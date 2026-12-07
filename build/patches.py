@@ -1523,3 +1523,39 @@ PAGE_PATCHES += [
         row='form#filters', label='form#filters > .field > label', button='form#filters > .btn')
         + 'html body form#filters:not(#iph-std) > .field{gap:0!important}', 'iph-std-toolbar') + "</body>"),
 ]
+
+
+# ---------------- Empty states: centered, 32px x 20px padding, a 15px semibold title, 13px grey text and any
+# buttons 14px below. On their own they are the standard white card; inside a card (Forum topics, Members
+# leaderboard, Calculators results) they sit flat so there is no card within a card.
+def std_empty_css(card='', flat='', title='', text='', action=''):
+    def q(sels, suffix=''):
+        return ','.join(f'html body {s.strip()}:not(#iph-std):not(#iph-b):not(#iph-g){suffix}' for s in sels.split(',') if s.strip())
+    base = ('display:block!important;text-align:center!important;padding:32px 20px!important;min-height:0!important;'
+            'font-size:13px!important;line-height:1.5!important;color:#6e6e73!important;box-sizing:border-box!important;')
+    css = ''
+    if card:
+        css += f'{q(card)}{{{base}background:#fff!important;border:1px solid #e8e8ed!important;border-radius:16px!important;box-shadow:none!important}}'
+    if flat:
+        css += f'{q(flat)}{{{base}background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}}'
+    if title:
+        css += f'{q(title)}{{display:block!important;font-size:15px!important;font-weight:600!important;line-height:1.35!important;color:#1d1d1f!important;margin:0 0 4px!important}}'
+    if text:
+        css += f'{q(text)}{{font-size:13px!important;line-height:1.5!important;color:#6e6e73!important;margin:0!important}}'
+    if action:
+        css += f'{q(action)}{{margin-top:14px!important}}'
+    return css
+MAIN_PATCHES += [
+    ('</head>', std_style(std_empty_css(
+        flat='#calculators #sc35Empty', card='#calculators .ref-tool-welcome', text='#calculators .ref-tool-welcome p'),
+        'iph-std-empty') + '</head>'),
+]
+PAGE_PATCHES += [
+    # Tool Kit wrote "No matching tools." as bare text into the tool grid.
+    ("pages/engineeringkit.html", "</body>", std_style(std_empty_css(card='#grid:not(:empty):not(:has(*))'), 'iph-std-empty') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_empty_css(
+        flat='#center .empty', title='#center .empty > strong', action='#center .empty > div'), 'iph-std-empty') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_empty_css(
+        flat='p.lb-empty', card='div.empty', title='div.empty > h3', text='div.empty > p', action='div.empty > .btn')
+        + 'html body div.empty.directory-empty:not(#iph-std):not(#iph-b):not(#iph-g){display:block!important}', 'iph-std-empty') + "</body>"),
+]
