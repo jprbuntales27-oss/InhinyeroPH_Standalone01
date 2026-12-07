@@ -1416,3 +1416,60 @@ PAGE_PATCHES += [
         'iph-std-head')
      + '<script id="iph-std-head-js">' + _CONTRIB_HEAD_JS + '</script></body>'),
 ]
+
+
+# ---------------- Sidebars: one look for navigation lists and one for info panels.
+# Navigation lists (Calculators, Tool Kit, Forum, Members' discipline and section links) sit on the page with no
+# card: 40px items with 10px corners, 12px semibold labels, grey pill counts, a light hover and the white active
+# item with the blue side bar Members already used. Info panels (Members, Exam Trends, Contribution) are the
+# standard white cards with 16px corners, 17px titles and 16px between them.
+def std_side_css(bare='', item='', active='', count='', title='', panel='', panel_title='', stack=''):
+    def q(sels, suffix=''):
+        return ','.join(f'html body {s.strip()}:not(#iph-std):not(#iph-b):not(#iph-g){suffix}' for s in sels.split(',') if s.strip())
+    css = ''
+    if bare:
+        css += f'{q(bare)}{{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}}'
+    if item:
+        css += (f'{q(item)}{{min-height:40px!important;padding:8px 10px!important;border-radius:10px!important;gap:10px!important;'
+                'font-size:12px!important;font-weight:600!important;line-height:1.3!important;color:#1d1d1f!important;'
+                'background:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important;box-sizing:border-box!important}'
+                f'{q(item, ":hover")}{{background:rgba(29,29,31,.05)!important}}')
+    if active:
+        css += f'{q(active)},{q(active, ":hover")}{{background:#fff!important;color:#1d1d1f!important;box-shadow:inset 3px 0 0 #0071e3!important}}'
+    if count:
+        css += (f'{q(count)}{{font-size:11px!important;font-weight:600!important;line-height:1.4!important;color:#6e6e73!important;'
+                'background:rgba(29,29,31,.06)!important;padding:2px 8px!important;border-radius:999px!important;margin-left:auto!important}')
+    if title:
+        css += f'{q(title)}{{font-size:17px!important;font-weight:700!important;letter-spacing:-.374px!important;line-height:1.25!important;color:#1d1d1f!important;margin:0 0 10px!important}}'
+    if panel:
+        css += f'{q(panel)}{{background:#fff!important;border:1px solid #e8e8ed!important;border-radius:16px!important;box-shadow:none!important}}'
+    if panel_title:
+        css += f'{q(panel_title)}{{font-size:17px!important;font-weight:700!important;letter-spacing:-.374px!important;line-height:1.25!important}}'
+    if stack:
+        css += f'{q(stack)}{{display:flex!important;flex-direction:column!important;gap:16px!important}}{q(stack, " > *")}{{margin-top:0!important;margin-bottom:0!important}}'
+    return css
+MAIN_PATCHES += [
+    ('</head>', std_style(std_side_css(
+        item='#calculators aside.ref-tool-sidebar .sc35-discipline-card',
+        active='#calculators aside.ref-tool-sidebar .sc35-discipline-card[aria-pressed="true"]',
+        count='#calculators aside.ref-tool-sidebar .sc35-card-count',
+        title='#calculators aside.ref-tool-sidebar .sc35-section-title h3'), 'iph-std-side') + '</head>'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_side_css(
+        item='aside nav > button', active='aside nav > button[aria-pressed="true"]', count='aside nav > button > b.cat-count',
+        title='aside .ek-sidebar-title'), 'iph-std-side') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_side_css(
+        bare='aside.left', item='aside.left button', active='aside.left button[aria-current="true"]'), 'iph-std-side') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_side_css(
+        item='.members-side .ref-disciplines > button,.members-side .side-links a',
+        active='.members-side .side-links a[aria-current="true"],.members-side .side-links a[aria-current="page"]',
+        count='.members-side .ref-disciplines > button > span',
+        panel='.members-side > .side-panel', panel_title='.members-side > section > h2,.members-side > nav > h2,.members-side .side-arcana-head > h2',
+        stack='.members-side'), 'iph-std-side') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(std_side_css(
+        panel='section.card', panel_title='section.latest-panel h2'), 'iph-std-side') + "</body>"),
+    ("pages/contribution.html", "</body>", std_style(std_side_css(
+        panel='section.panel', panel_title='aside.side section.panel h2', stack='aside.side')
+        + 'html body aside.side section.panel:not(#iph-std):not(#iph-b){padding:16px!important}', 'iph-std-side') + "</body>"),
+]
