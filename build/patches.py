@@ -1221,3 +1221,37 @@ PAGE_PATCHES += [
     (page, "</body>", std_motion_style(state=_STATE, enter='.overlay .modal', fade='.overlay') + "</body>")
     for page in ("pages/engineeringkit.html", "pages/forums.html", "pages/members.html", "pages/prc-statistics.html")
 ]
+
+# ---------------------------------------------------------------------------
+# Shadows and borders: one elevation scale, one border weight.
+#   resting cards: no shadow · hover: 0 4px 14px (cards standard) · selected tab: 0 1px 2px
+#   pop-overs, toasts, tooltips, floating buttons: 0 12px 32px rgba(29,29,31,.12) · modals: 0 24px 60px (modal standard)
+#   focus rings: 3px blue · borders 1px solid; footer divider 1px #d2d2d7
+_POP_SHADOW = '0 12px 32px rgba(29,29,31,.12)'
+def std_depth_css(flat='', pop='', focus='', footer='', active_bar=''):
+    B = lambda sel: _S('', ','.join(f'{x.strip()}:not(#iph-b)' for x in sel.split(',')))
+    rules = [
+        (flat, 'box-shadow:none!important'),
+        (pop, f'box-shadow:{_POP_SHADOW}!important'),
+        (focus, 'border-color:#0071e3!important;box-shadow:0 0 0 3px rgba(0,113,227,.15)!important'),
+        (footer, 'border-top:1px solid #d2d2d7!important'),
+        (active_bar, 'box-shadow:inset 3px 0 0 #0071e3!important'),
+    ]
+    return ''.join(f'{B(sel)}{{{decl}}}' for sel, decl in rules if sel)
+
+MAIN_PATCHES += [
+    ('</head>', std_style(std_depth_css(
+        flat='.about-card,.method-card,#prcMonths .prc-month',
+        pop='.toast,#toast,.dock-menu,.wm-tip,#iphAccMenu,button[aria-label="Open Members Chat"]',
+        focus='.browse-search:focus-within,.all-course-search:focus-within'), 'iph-std-depth') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_depth_css(pop='#toast'), 'iph-std-depth')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_depth_css(pop='#toast,.toast', footer='footer'), 'iph-std-depth') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(std_depth_css(pop='#toast,.toast,.tooltip,#tooltip', footer='footer'), 'iph-std-depth') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_depth_css(pop='#toast', focus='.search-big:focus-within'), 'iph-std-depth') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_depth_css(pop='#toast', focus='.search-big:focus-within',
+        active_bar='.members-side nav a[aria-current="true"],.members-side nav a[aria-current="page"]'), 'iph-std-depth') + "</body>"),
+]
