@@ -1,0 +1,1084 @@
+"""Edits applied to the bundled scripts so the site uses the real account service (build/static/account.js).
+
+Each patch must match exactly once, or the build stops: if the source HTML changes, update the patch.
+Asset ids: 31 = main site script, 32 = Forum page script, 33 = Members page script.
+Entries are (asset id, old text, new text); a regex entry uses ("re", pattern) as old text.
+"""
+
+MEMBERS_LOGIN = r"""function openLogin(){
+  openModal('Log in','MEMBER ACCESS',`<form class="form" id="loginForm" novalidate>
+   <div id="gArea"></div><div class="or"><span>or log in with your password</span></div>
+   <div class="fld"><label for="lId">Username or email *</label><input id="lId" required maxlength="160" autocomplete="username"/></div>
+   <div class="fld"><label for="lPass">Password *</label><input id="lPass" type="password" required maxlength="200" autocomplete="current-password"/></div>
+   <p class="err" hidden id="loginErr" role="alert"></p>
+   <div class="hint">Forgot your password? Ask a site admin to reset it for you.</div>
+   <div class="form-actions"><button class="btn btn-primary" type="submit">Log in</button><button class="btn btn-outline" id="toReg" type="button">Register instead</button></div></form>`);
+  $('#toReg').addEventListener('click',()=>openRegister(false));googleArea($('#gArea'));
+  $('#loginForm').addEventListener('submit',async e=>{
+    e.preventDefault();const f=e.target,er=$('#loginErr'),btn=f.querySelector('[type=submit]');er.hidden=true;
+    if(!f.checkValidity()){f.reportValidity();return}
+    if(!IPH_ACC){er.textContent='The account service is unavailable. Please try again later.';er.hidden=false;return}
+    const pw=$('#lPass').value;btn.disabled=true;
+    try{
+      const r=await IPH_ACC.login($('#lId').value.trim(),pw);
+      loadMemberData();closeModal();refreshAll();
+      if(r.user.mustChangePassword)openPasswordChange(pw);else toast('Logged in as @'+r.user.username+'.');
+    }catch(x){er.textContent=x.message;er.hidden=false;btn.disabled=false}
+  });
+}
+function openPasswordChange(resetPassword){
+  const u=IPH_ACC&&IPH_ACC.user;if(!u)return;
+  const askCurrent=u.hasPassword&&!resetPassword;
+  openModal('Change password','ACCOUNT SECURITY',`<form class="form" id="pwForm" novalidate>
+   ${resetPassword?'<div class="notice warn">An admin reset your password. Choose a new password now.</div>':''}
+   ${!u.hasPassword?'<div class="notice">Your account uses Google sign-in. You can also set a password to log in without Google.</div>':''}
+   ${askCurrent?'<div class="fld"><label for="pwCur">Current password *</label><input id="pwCur" type="password" required maxlength="200" autocomplete="current-password"/></div>':''}
+   <div class="fld"><label for="pwNew">New password *</label><input id="pwNew" type="password" required minlength="8" maxlength="200" autocomplete="new-password"/><div class="hint">At least 8 characters. Other devices will be signed out.</div></div>
+   <p class="err" hidden id="pwErr" role="alert"></p>
+   <div class="form-actions"><button class="btn btn-primary" type="submit">Save password</button><button class="btn btn-outline" id="pwCancel" type="button">${resetPassword?'Later':'Cancel'}</button></div></form>`);
+  $('#pwCancel').addEventListener('click',closeModal);
+  $('#pwForm').addEventListener('submit',async e=>{
+    e.preventDefault();const f=e.target,er=$('#pwErr');er.hidden=true;
+    if(!f.checkValidity()){f.reportValidity();return}
+    try{await IPH_ACC.changePassword(askCurrent?$('#pwCur').value:(resetPassword||''),$('#pwNew').value);closeModal();toast('Password changed.')}
+    catch(x){er.textContent=x.message;er.hidden=false}
+  });
+}
+function openDeleteAccount(){
+  const u=IPH_ACC&&IPH_ACC.user;if(!u)return;
+  openModal('Delete account','DELETE ACCOUNT',`<form class="form" id="delForm" novalidate>
+   <div class="notice warn">This permanently deletes your InhinyeroPH account and removes your profile from the directory. It cannot be undone.</div>
+   ${u.hasPassword
+     ?'<div class="fld"><label for="delPw">Enter your password to confirm *</label><input id="delPw" type="password" required maxlength="200" autocomplete="current-password"/></div>'
+     :`<div class="fld"><label for="delPw">Type your username (${safe(u.username)}) to confirm *</label><input id="delPw" required maxlength="40" autocomplete="off"/></div>`}
+   <p class="err" hidden id="delErr" role="alert"></p>
+   <div class="form-actions"><button class="btn btn-primary" style="background:#a63f3f;border-color:#a63f3f" type="submit">Delete my account</button><button class="btn btn-outline" id="delCancel" type="button">Cancel</button></div></form>`);
+  $('#delCancel').addEventListener('click',closeModal);
+  $('#delForm').addEventListener('submit',async e=>{
+    e.preventDefault();const f=e.target,er=$('#delErr');er.hidden=true;
+    if(!f.checkValidity()){f.reportValidity();return}
+    const v=$('#delPw').value,old=me;
+    try{await IPH_ACC.deleteAccount(u.hasPassword?{password:v}:{confirm:v.trim()})}catch(x){er.textContent=x.message;er.hidden=false;return}
+    if(old)dropStore('inhinyero-contribution-rev01:'+profileKey(old));
+    ['iph_member_contribs','iph_member_ntf_seen'].forEach(dropStore);
+    loadMemberData();closeModal();loadDirectory(true);refreshAll();toast('Your account was deleted.');
+  });
+}
+"""
+
+MEMBERS_GOOGLE = r"""function onGoogleCredential(resp){
+  if(!IPH_ACC){toast('The account service is unavailable. Please try again later.');return}
+  IPH_ACC.google(resp.credential).then(r=>{
+    loadMemberData();closeModal();loadDirectory(true);refreshAll();
+    if(r.created){openRegister(true);toast('Signed in with Google. Complete your profile to appear in the directory.')}
+    else toast((r.linked?'Your account is now linked to Google. Use "Continue with Google" to log in from now on. ':'')+'Logged in as @'+r.user.username+'.');
+  }).catch(e=>toast(e.message));
+}
+"""
+
+PATCHES = [
+    # ---------------- Members page (33)
+    ("33",
+     "const GOOGLE_CLIENT_ID=''; // Paste your Google OAuth client ID here once the site is hosted on a web address. Empty = Google sign-in is not connected.",
+     "const IPH_ACC=(()=>{try{return parent.IPH_ACCOUNT||null}catch(_){return null}})(); // real account service (account.js)"),
+    ("33",
+     "function googleArea(el){\n  if(!el)return;\n  if(GOOGLE_CLIENT_ID){",
+     "function googleArea(el){\n  if(!el)return;\n  const GOOGLE_CLIENT_ID=IPH_ACC&&IPH_ACC.googleClientId||'';\n  if(GOOGLE_CLIENT_ID){"),
+    # Without a Google client ID, hide the Google button and its "or" divider instead of showing a setup hint.
+    ("33",
+     "el.innerHTML='<button class=\"btn btn-outline google-btn\" id=\"gBtn\" type=\"button\">Continue with Google</button><div class=\"notice\" hidden id=\"gHint\" style=\"margin-top:10px\">Google sign-in is not connected yet. It needs the site hosted on a web address and a Google OAuth client ID entered in this file (search for GOOGLE_CLIENT_ID). Until then, use the form below.</div>';\n    $('#gBtn').addEventListener('click',()=>{$('#gHint').hidden=false});",
+     "el.innerHTML='';el.style.display='none';const or=el.nextElementSibling;if(or&&or.classList.contains('or'))or.style.display='none';"),
+    ("33", ("re", r"function onGoogleCredential\(resp\)\{.*?\n\}\n(?=function openRegister)"), MEMBERS_GOOGLE),
+    ("33", ("re", r"function openLogin\(\)\{.*?\n\}\n(?=\n/\* ---------------- contribute)"), MEMBERS_LOGIN),
+    # Registration and profile edits go to the server.
+    ("33",
+     "<div class=\"notice warn\"><strong>Prototype registration.</strong> Your profile is stored only in this browser. It is not a secure account because there is no server. ${edit?'':'The password is checked for strength and then discarded; it is never saved or sent.'}</div>",
+     "<div class=\"notice\">${edit?'Changes are saved to your InhinyeroPH account.':'Your account is stored on the InhinyeroPH server. Your password is stored hashed and is never shown to anyone, including admins.'}</div>"),
+    ("33", "Resized to a small thumbnail and kept in this browser only.", "Resized to a small thumbnail and shown on your public card."),
+    ("33", "(Recorded as a preference only; no emails are sent by this prototype.)", "(Recorded as a preference; no newsletter is sent yet.)"),
+    ("33",
+     "    const username=$('#rUser').value.trim();\n    if($('#rPass'))$('#rPass').value='';",
+     "    const username=$('#rUser').value.trim();\n    const password=$('#rPass')?$('#rPass').value:'';"),
+    ("33",
+     "    saveMemberProfile(profile);loadMemberData();closeModal();refreshAll();\n    toast(edit?'Profile updated in this browser.':'Welcome! Your profile was created in this browser.');",
+     "    const submitBtn=f.querySelector('[type=submit]');submitBtn.disabled=true;let saved;\n"
+     "    try{if(!IPH_ACC)throw Error('The account service is unavailable. Please try again later.');\n"
+     "      saved=edit?await IPH_ACC.saveProfile(profile,username):await IPH_ACC.register({username,email:profile.email,password,profile});}\n"
+     "    catch(x){submitBtn.disabled=false;return fail(x.message)}\n"
+     "    loadMemberData();closeModal();loadDirectory(true);refreshAll();\n"
+     "    toast(edit?'Profile saved.':'Welcome to InhinyeroPH, '+(profile.first||username)+'!');\n"
+     "    if(!edit&&saved.user.role==='admin')setTimeout(()=>toast('You are the site admin. Open the account menu and choose Admin to manage members.'),4400);"),
+    # Account menu: real logout, password change, admin link, account deletion.
+    ("33",
+     "<button data-act=\"edit\" type=\"button\">Edit profile and privacy</button>",
+     "<button data-act=\"edit\" type=\"button\">Edit profile and privacy</button><button data-act=\"password\" type=\"button\">Change password</button>${IPH_ACC&&IPH_ACC.user&&IPH_ACC.user.role==='admin'?'<button data-act=\"admin\" type=\"button\">Admin</button>':''}"),
+    ("33", "Delete my local profile</button>", "Delete my account</button>"),
+    ("33",
+     "  logout:()=>{session=false;store('iph_member_session',false);renderAuth();toast('Logged out. Your profile stays saved in this browser.')},",
+     "  logout:()=>{const done=()=>{loadMemberData();refreshAll();toast('Logged out.')};if(IPH_ACC)IPH_ACC.logout().then(done,e=>toast(e.message));else{session=false;store('iph_member_session',false);done()}},\n"
+     "  password:()=>openPasswordChange(),\n"
+     "  admin:()=>{window.top.location.href='/admin'},"),
+    ("33", ("re", r"  delete:\(\)=>\{if\(!confirm\('Delete your local profile.*?\n"), "  delete:()=>openDeleteAccount()\n"),
+    # Directory: everyone with a completed profile, from the server, plus you.
+    ("33",
+     "const allMembers=()=>me?[meMember()]:[];",
+     "let directoryMembers=[];\n"
+     "function loadDirectory(force){if(!IPH_ACC)return;IPH_ACC.members(force).then(list=>{directoryMembers=list.map(m=>({...m,certs:(m.certs||[]).map(name=>({name,verified:false})),expertise:m.expertise||[]}));refreshAll()}).catch(e=>console.warn('Directory unavailable:',e.message))}\n"
+     "const allMembers=()=>{const others=directoryMembers.filter(m=>!me||m.username!==me.username);return me?[meMember(),...others]:others};"),
+    ("33",
+     "refreshAll();\nrouteMember(window.IPH_START",
+     "refreshAll();\nloadDirectory();\nrouteMember(window.IPH_START"),
+    ("33",
+     "  loadMemberData();\n  refreshAll();\n  routeMember(e.data.start||'');",
+     "  loadMemberData();\n  loadDirectory(true);\n  refreshAll();\n  routeMember(e.data.start||'');"),
+
+    # ---------------- Forum page (32): use the real account for sign-in state.
+    ("32",
+     "function openLogin(){",
+     "function openLogin(){try{const A=window.top.IPH_ACCOUNT;if(A&&A.available&&!A.user){window.top.location.hash='#members-login';return}}catch(_){}"),
+    ("32",
+     "if(shared&&sharedOn&&!S.signedIn){S.signedIn=true;save()}}syncShared();",
+     "if(shared&&sharedOn&&!S.signedIn){S.signedIn=true;save()}else if(!(shared&&sharedOn)&&S.signedIn){try{if(window.top.IPH_ACCOUNT&&window.top.IPH_ACCOUNT.available){S.signedIn=false;save()}}catch(_){}}}syncShared();"),
+    ("32",
+     "logout:()=>{S.signedIn=false;save();renderAll();toast('Logged out.')}",
+     "logout:()=>{S.signedIn=false;save();renderAll();try{window.top.IPH_ACCOUNT&&window.top.IPH_ACCOUNT.logout()}catch(_){}toast('Logged out.')}"),
+
+    # ---------------- Main site (31): header "Sign In" button reflects the real account.
+    ("31",
+     "$('#loginButton').addEventListener('click',openLogin);syncLogin();",
+     "$('#loginButton').addEventListener('click',()=>{const A=window.IPH_ACCOUNT;if(!A||!A.available){openLogin();return}location.hash=A.user?'#members-profile':'#members-login'});\n"
+     "    (function(){const A=window.IPH_ACCOUNT,b=$('#loginButton');syncLogin();if(!A||!b)return;"
+     "const show=u=>{if(!A.available&&!u)return;b.textContent=u?(u.username.length>14?'Account':'@'+u.username):'Sign In';b.title=u?'Your InhinyeroPH profile':'Log in or register'};"
+     "A.ready.then(()=>show(A.user));A.onChange(show)})();"),
+]
+
+PATCHES += [
+    ("33", "const tagOf=m=>m.you?'<span class=\"tag you\">LOCAL</span>':'';", "const tagOf=m=>m.you?'<span class=\"tag you\">YOU</span>':'';"),
+    ("33", "<p>Create a local profile to appear in this directory.</p>", "<p>Register to appear in this directory.</p>"),
+    ("33", ("re", r"privacy:\['Privacy policy \(prototype summary\)',\[.*?\]\]"),
+     "privacy:['Privacy policy (summary)',["
+     "'Your account (username, email and password) and your profile are stored on the InhinyeroPH server, hosted by Cloudflare.',"
+     "'Passwords are stored only as a salted hash. Nobody, including site admins, can read your password.',"
+     "'Your email and zip code are never shown to other members. Your company and city are shown only if you choose to show them.',"
+     "'Drafts, forum activity and some preferences are still kept only in this browser for now.',"
+     "'You can delete your account at any time from the account menu. This removes your account and profile from the server.',"
+     "'A full privacy policy will be published before the community launches publicly.']]"),
+    ("33", "'This page is a demonstration prototype.',", "'InhinyeroPH is in early access, and features may change.',"),
+    ("33", "'Final terms must be prepared before any public launch.'", "'Full terms of use will be published before the community launches publicly.'"),
+]
+
+# Edits to bundled sub-pages: (page path, old text, new text).
+PAGE_PATCHES = [
+    ("pages/members.html",
+     '<div class="demo-bar"><strong>Standalone preview.</strong> Profiles, drafts, and forum activity are saved in this browser.</div>',
+     '<div class="demo-bar"><strong>Early access.</strong> Member accounts and profiles are live. Drafts and forum activity are still saved in this browser.</div>'),
+    ("pages/forums.html",
+     '<div class="demo-bar"><strong>Frontend demonstration.</strong> Posts, votes and sign-in are kept in this browser only.</div>',
+     '<div class="demo-bar"><strong>Early access.</strong> Sign-in uses your InhinyeroPH account. Posts and votes are still kept in this browser only.</div>'),
+]
+
+# Registration form: lowercase the username as it is typed, and say which field blocks the form
+# instead of relying on the browser's small validation tooltip.
+PATCHES += [
+    ("33",
+     "if(!edit){googleArea($('#gArea'));$('#regToLogin').addEventListener('click',openLogin);",
+     "$('#rUser').addEventListener('input',e=>{const i=e.target,v=i.value.toLowerCase().replace(/ +/g,'_');if(v!==i.value){const pos=i.selectionStart;i.value=v;i.setSelectionRange(pos,pos)}});"
+     "if(!edit){googleArea($('#gArea'));$('#regToLogin').addEventListener('click',openLogin);"),
+    ("33",
+     "    if(!f.checkValidity()){const bad=f.querySelector(':invalid');if(bad&&bad.closest('details'))bad.closest('details').open=true;f.reportValidity();return}",
+     "    if($('#rUser')&&!$('#rUser').readOnly)$('#rUser').value=$('#rUser').value.trim().toLowerCase();\n"
+     "    if(!f.checkValidity()){const bad=f.querySelector(':invalid');if(bad&&bad.closest('details'))bad.closest('details').open=true;"
+     "const name=bad&&(f.querySelector('label[for=\"'+bad.id+'\"]')?.textContent||'').replace(/Required/g,'').replace(/[:*]/g,'').trim();"
+     "fail(bad&&bad.id==='rUser'?'Username: use 3–20 lowercase letters, numbers or underscores (no spaces).':bad&&bad.id==='rAgree'?'Please agree to the terms and privacy policy.':'Please check: '+(name||'a required field')+'.');"
+     "f.reportValidity();return}"),
+]
+
+# ---------------- Forum on the server (asset 32): threads, replies, votes, accepted answers, closing,
+# deleting and reports go through /api/forum. Follow, Save, drafts and the theme stay in this browser.
+FORUM_SYNC = r"""const save=()=>store(KEY,S);
+const FACC=(()=>{try{return window.top.IPH_ACCOUNT||null}catch(_){return null}})();
+let SERVER_MEMBERS={},forumLive=false;
+function forumApi(method,path,body){return fetch(path,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined}).then(async r=>{let d={};try{d=await r.json()}catch(_){}if(!r.ok)throw Error(d.error||('Request failed ('+r.status+')'));return d})}
+function applyForum(d){
+  const myId=FACC&&FACC.user&&FACC.user.id,mine=new Set(d.myVotes||[]);SERVER_MEMBERS={};
+  const who=a=>{if(myId&&a.id===myId)return 'me';const k='u:'+(a.username||a.id);SERVER_MEMBERS[k]={name:a.name||'Former member',discipline:a.discipline,country:a.country,spec:a.spec,years:a.years,username:a.username,role:a.role};return k};
+  S.threads=d.threads.map(t=>{const author=who(t.author);return {...t,author,memberId:author==='me'?myId:null}});
+  S.replies={};for(const [tid,list] of Object.entries(d.replies||{}))S.replies[tid]=list.map(r=>{const author=who(r.author);return {...r,author,memberId:author==='me'?myId:null,helpful:Math.max(0,(r.helpful||0)-(mine.has(r.id)?1:0))}});
+  S.votes={};S.voteMembers={};mine.forEach(id=>{S.votes[id]=true;S.voteMembers[id]=myId});
+  S.accepted={};S.closed={};d.threads.forEach(t=>{S.accepted[t.id]=t.accepted||null;S.closed[t.id]=!!t.closed});
+  S.viewed={};forumLive=true;save();return d}
+function forumMutate(method,path,body){return forumApi(method,path,body).then(applyForum)}
+function forumLoad(){if(!FACC)return;FACC.ready.then(()=>{if(!FACC.available)return;return forumApi('GET','/api/forum').then(d=>{applyForum(d);renderAll()})}).catch(e=>console.warn('Forum unavailable:',e.message))}"""
+
+FORUM_REPORTS = r"""function openReports(){
+  if(canModerate()&&forumLive){
+    openModal('Flagged content','MODERATION','<p style="color:var(--muted)">Loading reports…</p>');
+    const draw=()=>forumApi('GET','/api/forum/reports').then(d=>{
+      const body=d.reports.length?d.reports.map(r=>`<div class="post" style="margin:0 0 10px"><strong>${esc(r.label||r.targetType)}</strong><div class="dmeta">${esc(r.reason)} · reported by @${esc(r.reporter)} · ${fmt(r.created)}</div>${r.note?`<p style="margin:6px 0 0">${esc(r.note)}</p>`:''}${r.excerpt?`<blockquote style="margin:8px 0;padding:6px 10px;border-left:3px solid #ddd;color:var(--muted)">${esc(r.excerpt)}</blockquote>`:''}<div class="post-actions">${r.threadId?`<button class="btn btn-outline btn-sm" data-open="${esc(r.threadId)}" type="button">View discussion</button>`:''}<button class="btn btn-outline btn-sm" data-resolve="${esc(r.id)}" data-how="remove" type="button">Remove content</button><button class="btn btn-outline btn-sm" data-resolve="${esc(r.id)}" data-how="dismiss" type="button">Dismiss report</button></div></div>`).join(''):'<p style="color:var(--muted)">No open reports.</p>';
+      const mb=document.querySelector('#overlay .modal-body');if(mb)mb.innerHTML=body;
+    }).catch(e=>{const mb=document.querySelector('#overlay .modal-body');if(mb)mb.innerHTML='<p class="err">'+esc(e.message)+'</p>'});
+    window.__forumReportsRedraw=draw;draw();return;
+  }"""
+
+PATCHES += [
+    ("32", "const save=()=>store(KEY,S);", FORUM_SYNC),
+    ("32",
+     "const member=id=>id==='me'?(currentUser()||{name:'You',id:'me',me:true}):({...SAMPLE_MEMBERS[id],id,sample:true});",
+     "const member=id=>id==='me'?(currentUser()||{name:'You',id:'me',me:true}):SERVER_MEMBERS[id]?{...SERVER_MEMBERS[id],id}:SAMPLE_MEMBERS[id]?({...SAMPLE_MEMBERS[id],id,sample:true}):{name:'Former member',id};"),
+    ("32",
+     "const role=()=>currentUser()?S.role:'guest';",
+     "const role=()=>{if(!currentUser())return 'guest';if(FACC&&FACC.available){const u=FACC.user;if(!u)return 'guest';return u.role==='admin'||u.role==='moderator'?u.role:'member'}return S.role};"),
+    ("32",
+     "<h4>Demonstration role</h4><select aria-label=\"Demonstration role\" id=\"roleSel\"><option value=\"member\">Registered member</option><option value=\"moderator\">Moderator</option><option value=\"admin\">Administrator</option></select><div class=\"note\">Roles are simulated here so the interface can be reviewed. Real permissions must be enforced by a backend.</div>",
+     "<div class=\"note\">Your role: ${role()==='admin'?'Administrator':role()==='moderator'?'Moderator':'Member'}</div>"),
+    ("32",
+     "S.viewed[id]=(S.viewed[id]||0)+1;save()}",
+     "S.viewed[id]=(S.viewed[id]||0)+1;save();if(forumLive)forumApi('POST','/api/forum/threads/'+encodeURIComponent(id)+'/view').catch(()=>{})}"),
+    ("32",
+     "function addReply(tid,text){if(!need())return;(S.replies[tid]=S.replies[tid]||[]).push({id:'u'+Date.now(),author:'me',memberId:currentUser().memberId||null,date:Date.now(),text,helpful:0});S.follow[tid]=true;save();renderCenter();renderRight();toast('Response posted and saved in this browser. You now follow this discussion.')}",
+     "function addReply(tid,text){if(!need())return;const btn=document.querySelector('#replyForm [type=submit]');if(btn)btn.disabled=true;"
+     "forumMutate('POST','/api/forum/threads/'+encodeURIComponent(tid)+'/replies',{text}).then(()=>{S.follow[tid]=true;save();renderCenter();renderRight();toast('Response posted. You now follow this discussion.')}).catch(e=>{if(btn)btn.disabled=false;toast(e.message)})}"),
+    ("32",
+     "const id='q'+Date.now();S.threads.unshift({...v,id,author:'me',memberId:currentUser().memberId||null,created:Date.now(),views:0});S.follow[id]=true;S.draft=null;save();closeModal();renderRight();renderMap();openThread(id);toast('Question published in this browser. Other members will see it once a backend is connected.')});",
+     "const btn=f.querySelector('[type=submit]');btn.disabled=true;er.hidden=true;"
+     "forumMutate('POST','/api/forum/threads',v).then(d=>{const id=d.created;S.follow[id]=true;S.draft=null;save();closeModal();renderRight();renderMap();openThread(id);toast('Question published.')}).catch(x=>{btn.disabled=false;er.textContent=x.message;er.hidden=false})});"),
+    ("32",
+     "Demonstration only: file names are recorded with the question. Storing and sharing files requires a production backend.",
+     "File uploads are not available yet. Describe drawings in the text, or link to them."),
+    ("32",
+     "if(S.votes[d.vote]){delete S.votes[d.vote];delete S.voteMembers[d.vote]}else{S.votes[d.vote]=true;S.voteMembers[d.vote]=currentUser().memberId||null}save();renderCenter();renderRight();return}",
+     "forumMutate('POST','/api/forum/replies/'+encodeURIComponent(d.vote)+'/vote',{on:!S.votes[d.vote]}).then(()=>{renderCenter();renderRight()}).catch(e=>toast(e.message));return}"),
+    ("32",
+     "const cur=t.replies.find(r=>r.accepted);S.accepted[t.id]=cur&&cur.id===d.accept?null:d.accept;save();renderCenter();renderRight();toast(S.accepted[t.id]?'Marked as the accepted solution.':'Accepted solution removed.');return}",
+     "const cur=t.replies.find(r=>r.accepted),next=cur&&cur.id===d.accept?null:d.accept;"
+     "forumMutate('POST','/api/forum/threads/'+encodeURIComponent(t.id)+'/accept',{replyId:next}).then(()=>{renderCenter();renderRight();toast(next?'Marked as the accepted solution.':'Accepted solution removed.')}).catch(e=>toast(e.message));return}"),
+    ("32",
+     "const t=allThreads().find(x=>x.id===d.closet);S.closed[t.id]=!t.closed;save();renderCenter();toast(S.closed[t.id]?'Discussion closed by moderator.':'Discussion reopened.');return}",
+     "const t=allThreads().find(x=>x.id===d.closet),next=!t.closed;"
+     "forumMutate('POST','/api/forum/threads/'+encodeURIComponent(t.id)+'/close',{closed:next}).then(()=>{renderCenter();toast(next?'Discussion closed by moderator.':'Discussion reopened.')}).catch(e=>toast(e.message));return}"),
+    # Delete buttons (own posts, or any post for moderators) and report targets.
+    ("32",
+     "<button class=\"btn btn-outline btn-sm\" data-report=\"reply by ${esc(m.name)}\" type=\"button\">Report</button>",
+     "${r.author==='me'||canModerate()?`<button class=\"btn btn-outline btn-sm\" data-delpost=\"reply:${r.id}\" type=\"button\">Delete</button>`:''}<button class=\"btn btn-outline btn-sm\" data-report=\"reply by ${esc(m.name)}\" data-rtarget=\"reply:${r.id}\" type=\"button\">Report</button>"),
+    ("32",
+     "<button class=\"btn btn-outline btn-sm\" data-report=\"discussion: ${esc(t.title)}\" type=\"button\">Report</button></div>",
+     "${owner||canModerate()?`<button class=\"btn btn-outline btn-sm\" data-delpost=\"thread:${t.id}\" type=\"button\">Delete discussion</button>`:''}<button class=\"btn btn-outline btn-sm\" data-report=\"discussion: ${esc(t.title)}\" data-rtarget=\"thread:${t.id}\" type=\"button\">Report</button></div>"),
+    ("32",
+     "  if(d.report){openReport(d.report);return}",
+     "  if(d.delpost){const [type,id]=d.delpost.split(':');if(!confirm(type==='thread'?'Delete this discussion and all its replies? This cannot be undone.':'Delete this response? This cannot be undone.'))return;"
+     "forumMutate('DELETE','/api/forum/'+(type==='thread'?'threads':'replies')+'/'+encodeURIComponent(id)).then(()=>{if(type==='thread'){openId=null;go()}else renderCenter();renderRight();toast(type==='thread'?'Discussion deleted.':'Response deleted.')}).catch(e=>toast(e.message));return}\n"
+     "  if(d.resolve){if(d.how==='remove'&&!confirm('Remove this content for everyone?'))return;"
+     "forumApi('POST','/api/forum/reports/'+encodeURIComponent(d.resolve),{action:d.how}).then(()=>{toast(d.how==='remove'?'Content removed.':'Report dismissed.');window.__forumReportsRedraw&&window.__forumReportsRedraw();forumLoad()}).catch(e=>toast(e.message));return}\n"
+     "  if(d.report){openReport(d.report,d.rtarget);return}"),
+    ("32", "function openReport(what){", "function openReport(what,target){"),
+    ("32",
+     "Recorded in this browser. A production site sends reports to a moderator queue.",
+     "Reports go to the site moderators. They see your username; the person you report does not."),
+    ("32",
+     "S.reports.push({what,why:$('#rWhy').value,note:$('#rNote').value.trim(),date:Date.now()});save();closeModal();toast('Report recorded. Thank you.')})}",
+     "const rep={what,why:$('#rWhy').value,note:$('#rNote').value.trim(),date:Date.now()},[tt,tid]=String(target||'').split(':');"
+     "if(!forumLive||!tid){S.reports.push(rep);save();closeModal();toast('Report recorded. Thank you.');return}"
+     "forumApi('POST','/api/forum/reports',{targetType:tt,targetId:tid,label:what,reason:rep.why,note:rep.note}).then(()=>{S.reports.push(rep);save();closeModal();toast('Report sent to the moderators. Thank you.')}).catch(x=>toast(x.message))})}"),
+    ("32", "function openReports(){", FORUM_REPORTS),
+    ("32",
+     "openModal(m.name,m.sample?'CONTRIBUTOR PROFILE · SAMPLE MEMBER':'YOUR PROFILE · DEMONSTRATION',",
+     "openModal(m.name,m.sample?'CONTRIBUTOR PROFILE · SAMPLE MEMBER':id==='me'?'YOUR PROFILE':'CONTRIBUTOR PROFILE',"),
+    ("32",
+     "function labelOf(id,a){",
+     "function labelOf(id,a){const sm=SERVER_MEMBERS[id];if(sm&&sm.role==='admin')return 'Administrator';if(sm&&sm.role==='moderator')return 'Moderator';"),
+    ("32",
+     "{syncShared();renderAll()}});",
+     "{syncShared();renderAll();forumLoad()}});\nforumLoad();"),
+]
+
+PAGE_PATCHES[1] = (
+    "pages/forums.html",
+    '<div class="demo-bar"><strong>Frontend demonstration.</strong> Posts, votes and sign-in are kept in this browser only.</div>',
+    '<div class="demo-bar"><strong>Early access.</strong> Questions, replies and votes are shared with all members. Follow, Save and drafts are kept in this browser.</div>',
+)
+
+# ---------------- Members Chat on the server (main document). Members only: guests see a sign-in prompt.
+# Polls /api/chat every 4 s while the panel is open and the tab is visible; only changes since the last poll come back.
+CHAT_LIVE = r"""function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(_e){}}
+ const ACC=window.IPH_ACCOUNT||null;
+ let liveRoom=null,since=0,serverMsgs=[],timer=null,loadingRoom=null,chatErr='',stick=true,firstLoad=true;
+ const serverMode=()=>!!(ACC&&ACC.available),signedIn=()=>serverMode()&&!!ACC.user;
+ function api(method,path,body){return fetch(path,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined}).then(async r=>{let d={};try{d=await r.json()}catch(_e){}if(!r.ok)throw Error(d.error||('Request failed ('+r.status+')'));return d})}
+ function merge(list){const before=serverMsgs.map(x=>x.id+(x.deleted?'x':'')).join();const by=new Map(serverMsgs.map(x=>[x.id,x]));list.forEach(x=>{if(x.deleted)by.delete(x.id);else by.set(x.id,x)});serverMsgs=[...by.values()].sort((a,b)=>a.created-b.created).slice(-200);return before!==serverMsgs.map(x=>x.id).join()}
+ function poll(){if(!signedIn()||panel.hidden)return;const room=state.room;if(liveRoom!==room){liveRoom=room;since=0;serverMsgs=[];firstLoad=true;stick=true}if(loadingRoom===room||document.hidden)return;loadingRoom=room;
+  api('GET','/api/chat?room='+encodeURIComponent(room)+(since?'&since='+since:'')).then(d=>{if(d.room!==liveRoom)return;const wasFirst=firstLoad;firstLoad=false;const changed=merge(d.messages);since=d.now;const hadErr=!!chatErr;chatErr='';if(changed||wasFirst||hadErr)drawMessages()}).catch(e=>{if(room!==liveRoom)return;chatErr=e.message;firstLoad=false;drawMessages()}).finally(()=>{if(loadingRoom===room)loadingRoom=null})}
+ function startLive(){if(!serverMode())return;clearInterval(timer);poll();timer=setInterval(poll,4000)}
+ function stopLive(){clearInterval(timer);timer=null}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&timer)poll()});
+ messages.addEventListener('scroll',()=>{stick=messages.scrollHeight-messages.scrollTop-messages.clientHeight<60});
+ function when(t){const d=new Date(t),now=new Date();const time=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return d.toDateString()===now.toDateString()?time:d.toLocaleDateString([],{month:'short',day:'numeric'})+' · '+time}
+ function initials(n){return String(n||'').trim().split(/\s+/).map(w=>Array.from(w)[0]).filter(Boolean).slice(0,2).join('').toUpperCase()||'?'}
+ function drawLive(room){
+  const compose=panel.querySelector('.ich-compose'),tag=panel.querySelector('.ich-preview');
+  panel.querySelector('.ich-compose-top').style.display='none';
+  if(!signedIn()){compose.style.display='none';tag.textContent='Members only';
+   const note=el('div','ich-note','Members Chat is for signed-in members. Log in or create a free account to read and join the conversation.');
+   const link=el('a','','Log in or register →');link.href='#members-login';link.setAttribute('data-site-link','');link.addEventListener('click',()=>close());note.append(document.createElement('br'),link);messages.append(note);return}
+  compose.style.display='';tag.textContent='Live';
+  messages.append(el('div','ich-note','Messages are visible to all signed-in members. Keep it professional: moderators can remove messages.'));
+  if(chatErr)messages.append(el('div','ich-note',chatErr));
+  const list=liveRoom===room.id?serverMsgs:[];
+  if(!list.length)messages.append(el('div','ich-note',firstLoad||liveRoom!==room.id?'Loading messages…':'No messages yet in '+room.label+'. Start the conversation.'));
+  const mod=ACC.user.role==='admin'||ACC.user.role==='moderator';
+  list.forEach(item=>{const row=el('div','ich-message'+(item.own?' own':''));const avatar=el('span','ich-avatar',initials(item.author.name));avatar.setAttribute('aria-hidden','true');
+   const content=el('div','ich-message-body');const author=el('div','ich-author',String(item.author.name).slice(0,40));
+   if(item.author.role==='admin'||item.author.role==='moderator')author.append(el('span','ich-message-badge',item.author.role==='admin'?'Admin':'Moderator'));
+   const bubble=el('div','ich-bubble',item.body);const meta=el('div','ich-meta',when(item.created));
+   if(item.own||mod){const del=el('button','','Delete');del.type='button';del.dataset.chatDel=item.id;del.style.cssText='margin-left:8px;border:0;background:none;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit';meta.append(del)}
+   content.append(author,bubble,meta);row.append(avatar,content);messages.append(row)});
+  if(stick)messages.scrollTop=messages.scrollHeight}
+ function sendLive(body){if(!signedIn())return;send.disabled=true;
+  api('POST','/api/chat',{room:state.room,body}).then(d=>{textInput.value='';chatErr='';if(liveRoom===d.message.room)merge([d.message]);stick=true;drawMessages()}).catch(e=>{chatErr=e.message;drawMessages()}).finally(()=>{send.disabled=!textInput.value.trim();textInput.focus()})}
+ messages.addEventListener('click',event=>{const b=event.target.closest('[data-chat-del]');if(!b)return;if(!confirm('Delete this message for everyone?'))return;
+  api('DELETE','/api/chat/'+encodeURIComponent(b.dataset.chatDel)).then(()=>{serverMsgs=serverMsgs.filter(x=>x.id!==b.dataset.chatDel);drawMessages()}).catch(e=>{chatErr=e.message;drawMessages()})});
+ if(ACC)ACC.onChange(()=>{liveRoom=null;if(!panel.hidden){drawUser();drawMessages();startLive()}});"""
+
+MAIN_PATCHES = [
+    (" function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(_e){}}", " " + CHAT_LIVE),
+    ("textInput.placeholder='Message '+room.short+'...';messages.replaceChildren();",
+     "textInput.placeholder='Message '+room.short+'...';messages.replaceChildren();if(serverMode()){drawLive(room);return}"),
+    ("let profile,session;try{profile=JSON.parse(localStorage.getItem('iph_member_profile')||'null');session=JSON.parse(localStorage.getItem('iph_member_session')||'false')}catch(_e){}\n  const active=",
+     "let profile,session;try{profile=JSON.parse(localStorage.getItem('iph_member_profile')||'null');session=JSON.parse(localStorage.getItem('iph_member_session')||'false')}catch(_e){}\n  if(serverMode()){profile=ACC.profile;session=!!ACC.user}\n  const active="),
+    ("panel.querySelector('.ich-user-name').textContent=active?profile.name:'Guest preview';",
+     "panel.querySelector('.ich-user-name').textContent=active?profile.name:(serverMode()?'Not signed in':'Guest preview');"),
+    ("const id=profile.memberId||profile.username;",
+     "const id=(window.IPH_ACCOUNT&&IPH_ACCOUNT.user&&IPH_ACCOUNT.user.id)||profile.memberId||profile.username;"),
+    ("drawUser();drawRooms();drawMessages();closeButton.focus()}",
+     "drawUser();drawRooms();drawMessages();startLive();closeButton.focus()}"),
+    ("function close(){panel.hidden=true;", "function close(){stopLive();panel.hidden=true;"),
+    ("state.room=button.dataset.room;save();", "state.room=button.dataset.room;save();if(serverMode())poll();"),
+    ("event.preventDefault();const body=textInput.value.trim();if(!body)return;\n",
+     "event.preventDefault();const body=textInput.value.trim();if(!body)return;if(serverMode()){sendLive(body);return}\n"),
+    ("panel.querySelector('.ich-user-card a').addEventListener('click',()=>{panel.hidden=true;",
+     "panel.querySelector('.ich-user-card a').addEventListener('click',()=>{stopLive();panel.hidden=true;"),
+    ('aria-label="Open Members Chat preview"', 'aria-label="Open Members Chat"'),
+    ('<section id="iphChatPanel" role="dialog" aria-modal="false" aria-label="Members Chat preview" hidden>',
+     '<section id="iphChatPanel" role="dialog" aria-modal="false" aria-label="Members Chat" hidden>'),
+]
+
+# Google button in English (the site's language), not the visitor's browser language.
+PATCHES += [("33", "renderButton(el,{theme:'outline',size:'large',text:'continue_with',width:320})",
+             "renderButton(el,{theme:'outline',size:'large',text:'continue_with',width:320,locale:'en'})")]
+
+# Header account menu: when signed in, the "@username" button opens a menu (profile, edit, admin, log out)
+# instead of jumping straight to the profile. Applied on top of the header patch above.
+ACCOUNT_MENU = r"""if(!A.user){location.hash='#members-login';return}iphAccountMenu($('#loginButton'),A)});
+    function iphAccountMenu(btn,A){let m=document.getElementById('iphAccMenu');if(m){m.remove();btn.setAttribute('aria-expanded','false');return}
+     const u=A.user,p=A.profile||{},r=btn.getBoundingClientRect(),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+     m=document.createElement('div');m.id='iphAccMenu';m.setAttribute('role','menu');m.setAttribute('aria-label','Account');
+     m.style.cssText='position:fixed;z-index:2147483000;top:'+(r.bottom+8)+'px;right:'+Math.max(8,innerWidth-r.right)+'px;min-width:220px;background:#fff;color:#1d1d1f;border:1px solid #e5e5ea;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:6px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif';
+     const item=(act,label,color)=>'<button type="button" role="menuitem" data-acc="'+act+'" style="display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font:inherit;cursor:pointer;color:'+(color||'inherit')+'">'+label+'</button>';
+     m.innerHTML='<div style="padding:8px 12px 10px;border-bottom:1px solid #eee;margin-bottom:4px"><strong>'+esc(p.name||u.username)+'</strong><div style="color:#6e6e73;font-size:12px">@'+esc(u.username)+(u.role==='admin'?' · Admin':u.role==='moderator'?' · Moderator':'')+'</div></div>'
+      +item('profile','View my profile')+item('edit','Edit profile')+(u.role==='admin'?item('admin','Admin panel'):'')+item('logout','Log out','#c0392b');
+     m.querySelectorAll('button').forEach(x=>{x.onmouseenter=x.onfocus=()=>x.style.background='#f2f2f7';x.onmouseleave=x.onblur=()=>x.style.background='none'});
+     const close=()=>{m.remove();btn.setAttribute('aria-expanded','false');document.removeEventListener('click',out,true);removeEventListener('keydown',key);removeEventListener('resize',close);removeEventListener('hashchange',close)};
+     const out=ev=>{if(!m.contains(ev.target)&&!btn.contains(ev.target))close()},key=ev=>{if(ev.key==='Escape'){close();btn.focus()}};
+     m.addEventListener('click',ev=>{const x=ev.target.closest('[data-acc]');if(!x)return;const a=x.dataset.acc;close();
+      if(a==='profile')location.hash='#members-profile';else if(a==='edit')location.hash='#members-register';else if(a==='admin')location.href='/admin';
+      else if(a==='logout')A.logout().then(()=>location.reload(),err=>alert(err.message))});
+     document.body.append(m);btn.setAttribute('aria-expanded','true');
+     setTimeout(()=>{document.addEventListener('click',out,true);addEventListener('keydown',key);addEventListener('resize',close);addEventListener('hashchange',close)});
+     m.querySelector('button').focus()}"""
+
+PATCHES += [
+    ("31", "location.hash=A.user?'#members-profile':'#members-login'});", ACCOUNT_MENU),
+    ("31", "b.title=u?'Your InhinyeroPH profile':'Log in or register'};",
+     "b.title=u?'Account menu':'Log in or register';if(u){b.setAttribute('aria-haspopup','menu');b.setAttribute('aria-expanded','false')}else{b.removeAttribute('aria-haspopup');b.removeAttribute('aria-expanded')}};"),
+]
+
+# Google sign-in moves to the top-level /google page (build/static/google.html). Inside the Members page, which is
+# an about:srcdoc frame, location.origin is "null" and Google refuses the request (Error 400: invalid_request).
+PATCHES += [("33",
+    "const start=()=>{google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogleCredential});google.accounts.id.renderButton(el,{theme:'outline',size:'large',text:'continue_with',width:320,locale:'en'})};",
+    "el.innerHTML='<button class=\"btn btn-outline google-btn\" type=\"button\" style=\"display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:320px\">"
+    "<svg width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path fill=\"#EA4335\" d=\"M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z\"/><path fill=\"#4285F4\" d=\"M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z\"/><path fill=\"#FBBC05\" d=\"M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z\"/><path fill=\"#34A853\" d=\"M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z\"/></svg>"
+    "Continue with Google</button>';el.querySelector('button').addEventListener('click',()=>{window.top.location.href='/google'});return;"
+    "const start=()=>{};")]
+
+# ---------------- Privacy: members are shown by username only, never by full name (server does the same in
+# publicMember / authorView). The full name stays in the account, editable in the profile form, and visible to admins.
+PATCHES += [
+    # Members page: your own card, account menu and welcome message.
+    ("33", "const meMember=()=>me?{...me,certs:", "const meMember=()=>me?{...me,name:me.username||me.name,certs:"),
+    ("33", "<h4>${safe(m.name)} · @${safe(m.username)}</h4>", "<h4>@${safe(m.username)}</h4>"),
+    ("33", "'Welcome to InhinyeroPH, '+(profile.first||username)+'!'", "'Welcome to InhinyeroPH, @'+username+'!'"),
+    # Forum: your own posts and menu.
+    ("32", "const p=(shared&&sharedOn)?{name:shared.name,", "const p=(shared&&sharedOn)?{name:shared.username||shared.name,"),
+    # Header account menu.
+    ("31", "<strong>'+esc(p.name||u.username)+'</strong><div style=\"color:#6e6e73;font-size:12px\">@'+esc(u.username)+(u.role==='admin'?' · Admin':u.role==='moderator'?' · Moderator':'')+'</div>",
+     "<strong>@'+esc(u.username)+'</strong><div style=\"color:#6e6e73;font-size:12px\">'+(u.role==='admin'?'Admin':u.role==='moderator'?'Moderator':'Member')+'</div>"),
+]
+MAIN_PATCHES += [
+    # Members Chat: the user card under the room list.
+    ("panel.querySelector('.ich-user-name').textContent=active?profile.name:(serverMode()?'Not signed in':'Guest preview');",
+     "panel.querySelector('.ich-user-name').textContent=active?(profile.username?'@'+profile.username:profile.name):(serverMode()?'Not signed in':'Guest preview');"),
+    # Footer: Privacy Policy and Terms of Use.
+    ('<a href="#aboutUs">About Us</a><a href="#contactUs">Contact Us</a></div>',
+     '<a href="#aboutUs">About Us</a><a href="#contactUs">Contact Us</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>'),
+    ('<span>© <span id="currentYear">2026</span> InhinyeroPH · Created for Filipino Engineers Worldwide.</span>',
+     '<span>© <span id="currentYear">2026</span> InhinyeroPH · Created for Filipino Engineers Worldwide. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>'),
+]
+PATCHES += [
+    # Username can be changed any time from Edit profile (the server checks format, uniqueness and 5 changes a day).
+    ("33", "value=\"${safe(p.username||'')}\" ${edit?'readonly':''} autocomplete=\"username\"/>`,'This is the name shown with your messages. 3–20 lowercase letters, numbers or underscore.')",
+     "value=\"${safe(p.username||'')}\" autocomplete=\"username\"/>`,edit?'You can change your username at any time. Your posts and messages show the new one, and you log in with it (or your email). Up to 5 changes a day.':'This is the name shown with your messages. 3–20 lowercase letters, numbers or underscore.')"),
+    ("33", "toast(edit?'Profile saved.':",
+     "toast(edit?(username!==(p.username||'')?'Profile saved. Your username is now @'+username+'.':'Profile saved.'):"),
+]
+
+PAGE_PATCHES += [
+    # Contribution form: pre-fill the username, not the full name.
+    ("pages/contribution.html", "Object.entries({name:profile.name,discipline:", "Object.entries({name:profile.username||profile.name,discipline:"),
+]
+
+# ---------------- One page-header style everywhere (matches Engineering Tools, Cost & Estimate and Board Exam):
+# pill "Back to Home", monospace breadcrumb, blue monospace eyebrow, 36px title, grey 13px lead, no card behind.
+def std_header_css(scope, back, crumb, eyebrow, h1, lead, head='', sub=''):
+    # ':not(#iph-std)' adds id-level specificity: some site rules carry an id inside :is() (e.g. #hero.hero).
+    S = lambda sel: ','.join(f'html body {scope} {x.strip()}:not(#iph-std)' for x in sel.split(','))
+    css = f"""
+{S(back)}{{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:7px 12px!important;margin:0 0 12px!important;border:1px solid rgba(134,134,139,.45)!important;border-radius:999px!important;background:#fff!important;color:#1d1d1f!important;font:700 12px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:normal!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important;min-height:0!important;width:auto!important}}
+{S(back.split(',')[0]+':hover')}{{background:#f5f5f7!important;border-color:rgba(134,134,139,.7)!important}}
+{S(crumb)}{{display:flex!important;align-items:center!important;gap:9px!important;flex-wrap:wrap!important;margin:0 0 14px!important;padding:0!important;font:400 12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace!important;color:#86868b!important;letter-spacing:normal!important;text-transform:none!important}}
+{S(crumb+' a')}{{color:#1d1d1f!important;font-weight:600!important;text-decoration:none!important}}
+{S(crumb+' a:hover')}{{text-decoration:underline!important}}
+{S(crumb+' strong')}{{color:#1d1d1f!important;font-weight:700!important}}
+{S(eyebrow)}{{display:block!important;margin:0!important;font:550 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#0071e3!important}}
+{S(h1)}{{margin:4px 0 6px!important;padding:0!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:36px!important;font-weight:680!important;line-height:1.08!important;letter-spacing:-.038em!important;color:#1d1d1f!important}}
+{S(lead)}{{margin:0!important;max-width:760px!important;font-size:13px!important;line-height:1.65!important;font-weight:400!important;color:#86868b!important}}
+"""
+    if sub:
+        css += f"{S(sub)}{{margin:0 0 5px!important;font-size:15px!important;line-height:1.45!important;font-weight:740!important;color:#1d1d1f!important;letter-spacing:normal!important}}\n"
+    if head:
+        css += f"{S(head)}{{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}}\n"
+    css += f"""@media (max-width:760px){{{S(h1)}{{font-size:28px!important;letter-spacing:-.04em!important}}}}
+html[data-theme="dark"] body {scope} {back.split(',')[0]}{{background:#1c1c1e!important;color:#f5f5f7!important;border-color:rgba(235,235,245,.25)!important}}
+html[data-theme="dark"] body {scope} {h1.split(',')[0]},html[data-theme="dark"] body {scope} {crumb} a,html[data-theme="dark"] body {scope} {crumb} strong{{color:#f5f5f7!important}}
+"""
+    # The site's own overrides live in @layer iph-reference-priority, whose !important rules beat unlayered ones;
+    # joining that layer lets these (more specific) rules win.
+    # Some pages also style these in @layer iph-apple74, declared earlier (earlier layers win for !important):
+    # put the rules in both layers so the most specific rule wins wherever it is.
+    css = css.replace('min-height:0!important;width:auto!important', 'min-height:0!important;width:max-content!important;justify-self:start!important;align-self:flex-start!important')
+    return '<style id="iph-std-header">@layer iph-apple74{' + css + '}@layer iph-reference-priority{' + css + '}</style>'
+
+COMMUNITY_HEAD = std_header_css('.iph-community-head', '.iph-community-back', '.iph-community-crumb', '.iph-community-kicker',
+                                '.iph-community-title h1', '.iph-community-title p', head='')
+# Forum and Members: no white band behind the header, and show the eyebrow like every other section.
+COMMUNITY_HEAD = COMMUNITY_HEAD.replace('}</style>',
+    'html body .iph-community-head{background:transparent!important;box-shadow:none!important;border:0!important}'
+    'html body .iph-community-head .iph-community-title{border-radius:0!important;background:transparent!important}}</style>')
+
+PAGE_PATCHES += [
+    ("pages/forums.html", "</body>", COMMUNITY_HEAD + "</body>"),
+    ("pages/members.html", "</body>", COMMUNITY_HEAD + "</body>"),
+    ("pages/engineeringkit.html", "</body>",
+     std_header_css('.ek-module-header', '.ek-back', '.ek-crumb', '.ek-heading .eyebrow', '.ek-heading h1', '.ek-heading p',
+                    head='.ek-heading', sub='.ek-heading h2') + "</body>"),
+    ("pages/prc-statistics.html", "</body>",
+     std_header_css('main', '.iph-page-back', 'nav.crumb', '.modulehead .eyebrow', '.modulehead h1', '.modulehead .lead') + "</body>"),
+]
+
+# What's New (main document): same header pieces as the other sections.
+MAIN_PATCHES += [
+    ('<a class="feature-back" href="#top" data-site-link>← Back to home</a>\n    <h1 id="newsTitle" tabindex="-1">What’s New</h1>',
+     '<a class="feature-back iph-wn-back" href="#top" data-site-link>← Back to Home</a>\n'
+     '    <nav class="iph-wn-crumb" aria-label="What’s New breadcrumb"><a href="#top" data-site-link>Home</a><span aria-hidden="true">›</span><strong>What’s New</strong></nav>\n'
+     '    <div class="iph-wn-head"><div class="iph-wn-eyebrow">Site updates · InhinyeroPH</div><h1 id="newsTitle" tabindex="-1">What’s New</h1>'
+     '<p class="iph-wn-lead">New tools, features and fixes, newest first.</p></div>'),
+    ('</head>', std_header_css('.news-inner', '.iph-wn-back', '.iph-wn-crumb', '.iph-wn-eyebrow', '.iph-wn-head h1', '.iph-wn-lead')
+     .replace('}</style>', 'html body .news-inner .iph-wn-head{margin:0 0 20px!important}}</style>') + '</head>'),
+]
+
+MAIN_PATCHES += [
+    # Engineering Tools had no "Back to Home" button; every other section has one.
+    ('<div class="container sc35-shell">\n    <nav class="sc35-breadcrumb iph-std-breadcrumb"',
+     '<div class="container sc35-shell">\n    <a class="feature-back iph-std-back" href="#top">← Back to Home</a>\n    <nav class="sc35-breadcrumb iph-std-breadcrumb"'),
+    # Blue eyebrow on Engineering Tools and Cost & Estimate too (Board Exam, Exam Trends, Forum… use blue).
+    # iph-apple74 is declared before iph-reference-priority, so its !important rules win there; join it.
+    ('</head>', '<style id="iph-std-eyebrow">@layer iph-apple74{'
+     'html body :is(#calculators,#cost-estimate,#exams) .iph-std-header :is(.eyebrow,.iph-std-kicker,.sc35-kicker){color:#0071e3!important;font:550 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.12em!important;text-transform:uppercase!important}'
+     'html body #calculators .iph-std-back{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:7px 12px!important;margin:0 0 12px!important;border:1px solid rgba(134,134,139,.45)!important;border-radius:999px!important;background:#fff!important;color:#1d1d1f!important;font:700 12px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;text-decoration:none!important;width:max-content!important;justify-self:start!important;align-self:start!important}'
+     '}</style></head>'),
+]
+
+# ---------------- One tab bar and one search box everywhere.
+# Tabs: grey track (#f5f5f7, 1px #e8e8ed, 12px radius, 4px padding); 44px tabs, 14px/600, 8px radius;
+# the selected tab is solid blue with white text (as on Board Exam, Cost & Estimate, Forum, Exam Trends).
+# The site's shared tab script (asset 82) writes these as inline !important styles, so change its values;
+# pages it does not reach get the same look from CSS.
+PATCHES += [
+    ("82", "function update() {\n      let selected = null;",
+     # Pages sit in frames that can be narrow while loading: go by the browser window's width.
+     "function update() {\n      let width = view.innerWidth;\n      try { width = view.top.innerWidth; } catch (error) {}\n      const narrow = width <= 760;\n      let selected = null;"),
+    ("82", "padding: 'var(--iph-tab-padding, 8px 10px)', 'min-height': 'var(--iph-tab-min-height, 36px)'",
+     "padding: narrow ? '8px 12px' : '8px 14px', 'min-height': '44px'"),
+    ("82", "'border-radius': toolTabs ? '8px' : '6px'", "'border-radius': '8px'"),
+    # Some sections give the track a 54px min-height, which stretches the tabs past 44px.
+    ("82", "border: '0px', 'border-radius': '0px', background: 'transparent',",
+     "border: '0px', 'border-radius': '0px', background: 'transparent', 'min-height': '0px', height: 'auto',"),
+    ("82", "'font-size': 'var(--iph-tab-font-size, 12px)'", "'font-size': narrow ? '13px' : '14px'"),
+    ("82", "background: selectedNow ? (toolTabs ? 'var(--tool-selection)' : 'var(--iph-tab-active-color, #0071E3)') : 'transparent',\n"
+           "          color: selectedNow ? (toolTabs ? '#005dbb' : '#FFFFFF') : '#1D1D1F',",
+     "background: selectedNow ? '#0071E3' : 'transparent',\n          color: selectedNow ? '#FFFFFF' : '#1D1D1F',"),
+    ("82", "(toolTabs ? 'inset 0 0 0 1px #c5dfff' : ", "("),
+    ("82", "background: selectedNow && !toolTabs ?", "background: selectedNow ?"),
+    ("82", "color: selectedNow ? (toolTabs ? '#005dbb' : '#FFFFFF') : '#1D1D1F'\n", "color: selectedNow ? '#FFFFFF' : '#1D1D1F'\n"),
+]
+
+def _std_wrap(css):
+    return '@layer iph-apple74{' + css + '}@layer iph-reference-priority{' + css + '}'
+
+def _S(scope, sel):
+    return ','.join(f'html body {scope} {x.strip()}:not(#iph-std)'.replace('  ', ' ') for x in sel.split(','))
+
+def std_tabs_css(strip, tab, selected):
+    T = lambda suffix='': ','.join(f'{t.strip()}{suffix}' for t in tab.split(','))
+    sel = ','.join(f'{t.strip()}:is({selected})' for t in tab.split(','))
+    hov = ','.join(f'{t.strip()}:not({selected}):hover' for t in tab.split(','))
+    return f"""
+{_S('', strip)}{{min-height:0!important;height:auto!important;background:#f5f5f7!important;border:1px solid #e8e8ed!important;border-radius:12px!important;padding:4px!important;gap:4px!important;box-shadow:none!important}}
+{_S('', T())}{{flex:1 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:44px!important;height:auto!important;padding:8px 14px!important;margin:0!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#1d1d1f!important;font-size:14px!important;font-weight:600!important;line-height:1.4!important;letter-spacing:normal!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:none!important}}
+{_S('', hov)}{{background:#e8e8ed!important;color:#1d1d1f!important}}
+{_S('', sel)}{{background:#0071e3!important;color:#fff!important;box-shadow:0 1px 2px rgba(29,29,31,.078)!important}}
+@media (max-width:760px){{{_S('', T())}{{font-size:13px!important;padding:8px 12px!important}}}}
+"""
+
+def std_search_css(box, field):
+    # One border on the box, none on the field inside it; 48px tall, white, 10px radius, 13px text.
+    return f"""
+{_S('', box)}{{box-sizing:border-box!important;min-height:48px!important;height:48px!important;background:#fff!important;border:1px solid #d2d2d7!important;border-radius:10px!important;box-shadow:none!important}}
+{_S('', box.split(',')[0] + ':focus-within')}{{border-color:#0071e3!important;box-shadow:0 0 0 3px rgba(0,113,227,.15)!important}}
+{_S('', field)}{{height:100%!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;font-size:13px!important;color:#1d1d1f!important}}
+"""
+
+def std_style(css, sid='iph-std-controls'):
+    return f'<style id="{sid}">' + _std_wrap(css) + '</style>'
+
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(
+        std_tabs_css('#ekQuickNav', '#ekQuickNav > button', '.active,[aria-pressed="true"]') +
+        std_search_css('.ek-module-header .ek-search-wrap', '.ek-module-header .ek-search-wrap input')) + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(
+        std_tabs_css('nav.module-tabs', 'nav.module-tabs > button', '.active,[aria-selected="true"]')) + "</body>"),
+    ("pages/forums.html", "</body>", std_style(
+        std_tabs_css('.iph-community-tabstrip', '.iph-community-tabstrip > button,.iph-community-tabstrip > a', '[aria-current="true"],[aria-current="page"]') +
+        std_search_css('label.search-big', 'label.search-big input')) + "</body>"),
+    ("pages/members.html", "</body>", std_style(
+        std_tabs_css('.iph-community-tabstrip', '.iph-community-tabstrip > button,.iph-community-tabstrip > a', '[aria-current="true"],[aria-current="page"]')) + "</body>"),
+]
+
+MAIN_PATCHES += [
+    ('</head>', std_style(
+        std_search_css('#calculators .sc35-search', '#calculators .sc35-search input') +
+        std_search_css('#exams .iph-ee-combo', '#exams .iph-ee-combo input')
+        # The Board Exam field keeps its own left padding (room for the icon).
+    ) + '</head>'),
+]
+
+# Cost & Estimate (a srcdoc frame inside the main document, so its HTML is escaped here): its tab bar sat in an
+# extra white bordered box; drop that box so the grey tab track looks like every other section's.
+_COST_TABS = std_style("html body #iph-cost-app .ip36-tabs-wrap:not(#iph-std){background:transparent!important;border:0!important;"
+                       "border-radius:0!important;padding:0!important;box-shadow:none!important}", 'iph-std-cost-tabs')
+MAIN_PATCHES += [
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     _COST_TABS.replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+
+# ---------------- One button style everywhere: pill-shaped, 13px/600, 40px tall (36px/12px for small ones).
+# Primary = solid blue, secondary = white with a grey outline (like the "Back to Home" pill).
+# No display rule: pages hide/show buttons by changing display.
+def std_buttons_css(primary='', secondary='', small='', active=''):
+    css = ''
+    base = ('border-radius:999px!important;font-size:13px!important;font-weight:600!important;line-height:1.2!important;'
+            'min-height:40px!important;height:auto!important;padding:0 18px!important;letter-spacing:normal!important;text-transform:none!important;'
+            'text-decoration:none!important;box-shadow:none!important;')
+    if primary:
+        css += f"{_S('', primary)}{{{base}background:#0071e3!important;color:#fff!important;border:1px solid #0071e3!important}}"
+        css += f"{_S('', ','.join(p.strip() + ':hover' for p in primary.split(',')))}{{background:#0062c4!important;border-color:#0062c4!important}}"
+    if secondary:
+        css += f"{_S('', secondary)}{{{base}background:#fff!important;color:#1d1d1f!important;border:1px solid rgba(134,134,139,.45)!important}}"
+        css += f"{_S('', ','.join(p.strip() + ':hover' for p in secondary.split(',')))}{{background:#f5f5f7!important;border-color:rgba(134,134,139,.7)!important}}"
+    # Links styled as buttons don't centre their text vertically the way <button> does: make them inline-flex.
+    links = ','.join(x.strip() + ':is(a):not([hidden]):not([style*="display: none"]):not([style*="display:none"])' for x in (primary + ',' + secondary).split(',') if x.strip())
+    if links:
+        css += f"{_S('', links)}{{display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important}}"
+    if active:
+        css += f"{_S('', active)}{{background:#0071e3!important;color:#fff!important;border-color:#0071e3!important}}"
+    if small:
+        # Extra id-level :not() so the small size beats the primary/secondary rules above.
+        css += f"{_S('', ','.join(x.strip() + ':not(#iph-std-sm)' for x in small.split(',')))}{{min-height:36px!important;padding:0 14px!important;font-size:12px!important}}"
+    return css
+
+_COMMUNITY_BTNS = std_style(std_buttons_css(
+    primary='.btn.btn-primary:not(.fab)',
+    secondary='.btn.btn-outline,.btn.ghost,.btn:not(.btn-primary):not(.btn-outline):not(.ghost):not(.fab):not(.btn-danger)',
+    small='.btn.btn-sm'), 'iph-std-buttons')
+
+PAGE_PATCHES += [
+    ("pages/forums.html", "</body>", _COMMUNITY_BTNS + "</body>"),
+    ("pages/members.html", "</body>", _COMMUNITY_BTNS + "</body>"),
+    # Exam Trends: the chart's segmented Line/Bar and year-range switches stay as they are.
+    ("pages/prc-statistics.html", "</body>", std_style(std_buttons_css(
+        primary='.btn.primary',
+        secondary='.btn:not(.primary):not(.view-switch .btn)',
+        active='.btn.active:not(.view-switch .btn)',
+        small='.btn:not(.view-switch .btn)'), 'iph-std-buttons') + "</body>"),
+    # Tool Kit: its base rule gives every plain button 3px corners; same-specificity rule placed later wins,
+    # and class-styled buttons (cards, chips, nav) keep their own look.
+    ("pages/engineeringkit.html", "</body>",
+     '<style id="iph-std-buttons-kit">button{border-radius:999px;font-weight:600}</style>' +
+     std_style(std_buttons_css(primary='button.primary')) .replace('iph-std-controls', 'iph-std-buttons') + "</body>"),
+]
+
+MAIN_PATCHES += [
+    ('</head>', std_style(std_buttons_css(
+        primary='#exams .btn.btn-primary,.news-inner .btn.btn-primary',
+        secondary='#exams .btn.btn-outline,.news-inner .btn.btn-outline',
+        small='#exams .btn.btn-sm,.news-inner .btn.btn-sm'), 'iph-std-buttons') + '</head>'),
+    # Cost & Estimate (escaped srcdoc frame inside the main document).
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_buttons_css(
+         primary='#iph-cost-app .ip36-primary,#iph-cost-app .btn.primary',
+         secondary='#iph-cost-app .btn:not(.primary)',
+         small='#iph-cost-app .btn.small'), 'iph-std-cost-buttons')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+
+# ---------------- Calculator buttons. Every calculator page links the shared site stylesheet (asset 72), so the
+# standard goes there, scoped to sheet pages (the main document is data-iph-sheet="platform" and is left out).
+_CALC = 'html[data-iph-sheet]:not([data-iph-sheet="platform"]) body '
+_CALC_BTN_CSS = std_buttons_css(
+    primary='.btn.primary,.btn.pri,.btn.go,.btn.btn-primary:not(.fab),button.pri,button.primary:not(.btn),'
+            ':is(.btns,.btnrow,.actions,.toolbar) > button.pri',
+    secondary='.btn:not(.primary):not(.pri):not(.go):not(.btn-primary):not(.fab):not(.dng):not(.danger):not(.view-switch .btn)',
+    active='.btn.active:not(.view-switch .btn)',
+    small='.btn.small,.btn.tiny,.btn.btn-sm')
+# Plain buttons in a calculator's action row (Reset example, Save…) are secondary buttons.
+_CALC_BTN_CSS += std_buttons_css(secondary=':is(.btns,.btnrow,.actions,.toolbar) > button:not([class]),button.sec')
+_CALC_BTN_CSS += (
+    # Danger buttons keep their red, only take the shape.
+    f"{_S('', '.btn.dng,.btn.danger')}{{border-radius:999px!important;font-size:13px!important;font-weight:600!important;min-height:40px!important;padding:11px 18px!important}}"
+    # Plain buttons without a class: pill corners and the same weight.
+    # Segmented switches (.seg) keep their joined shape.
+    f"{_S('', 'button:not([class]):not([role=tab]):not(.seg button),button.noprint:not([role=tab]):not(.seg button),button.iph-save-copy,button.add,button.tabadd,button.lg-up')}{{border-radius:999px!important;font-weight:600!important}}"
+    # In-calculator view tabs (Calculation sheet / Schedule / MTO): same look as the site's tab bars.
+    f"{_S('', '.tabs[role=tablist]')}{{background:#f5f5f7!important;border:1px solid #e8e8ed!important;border-radius:12px!important;padding:4px!important;gap:4px!important}}"
+    f"{_S('', '.tabs[role=tablist] [role=tab]')}{{min-height:40px!important;padding:8px 14px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#1d1d1f!important;font-size:14px!important;font-weight:600!important;box-shadow:none!important}}"
+    f"{_S('', '.tabs[role=tablist] [role=tab]:not([aria-selected=true]):hover')}{{background:#e8e8ed!important}}"
+    f"{_S('', '.tabs[role=tablist] [role=tab][aria-selected=true]')}{{background:#0071e3!important;color:#fff!important}}"
+)
+PATCHES += [
+    ("72", ("re", r"\Z"), '\n' + _std_wrap(_CALC_BTN_CSS.replace('html body ', _CALC)) + '\n'),
+]
+
+# The calculator header (main document): report toolbar buttons and the "Back to Engineering Tools" button.
+MAIN_PATCHES += [
+    ('</head>', std_style(
+        std_buttons_css(secondary='#iph67ReportActions button', small='#iph67ReportActions button') +
+        f"{_S('', '#iph67ReportActions button[aria-pressed=true]')}{{border-color:#0071e3!important;color:#0071e3!important}}"
+        f"{_S('', '#sc35ToolBack')}{{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:7px 12px!important;"
+        "min-height:0!important;border:1px solid rgba(134,134,139,.45)!important;border-radius:999px!important;background:#fff!important;"
+        "color:#1d1d1f!important;font:700 12px/1.2 system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif!important;box-shadow:none!important}"
+        f"{_S('', '#sc35ToolBack:hover')}{{background:#f5f5f7!important}}", 'iph-std-calc-shell') + '</head>'),
+]
+
+# Home page (main document): hero, resource cards, learning paths, contributors, contact and About teaser.
+# The light-blue pill links become the standard white secondary button.
+MAIN_PATCHES += [
+    ('</head>', std_style(std_buttons_css(
+        # The hero button has its own id-level rule (46px); match it with a more specific selector.
+        primary='.btn.btn-primary:not(.fab),#top > .hero .iph20-actions > a.btn.btn-primary',
+        secondary='.btn.btn-outline,.iph-resource-card > a,.iph-learn-jump,.section-head > a.inline-link,.wm-ph-toggle,'
+                  '.iph-learn-steps button[data-learn-complete]',
+        active='.iph-learn-steps button[data-learn-complete][aria-pressed=true]',
+        small='.btn.btn-sm,.wm-ph-toggle,.iph-learn-steps button[data-learn-complete]'), 'iph-std-home-buttons') + '</head>'),
+]
+
+# ---------------- Form fields and dropdowns: white, 1px #d2d2d7, 10px corners, 40px tall, 14px text, blue focus ring.
+# Compact fields (calculator sheets, table cells) keep their size so printed sheets don't reflow, and share the rest.
+_FX = (':not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]):not([type=file]):not([type=color])'
+       ':not([type=submit]):not([type=button]):not([type=image]):not([type=reset])')
+
+def _fields(sel):
+    out = []
+    for x in sel.split(','):
+        x = x.strip()
+        if not x:
+            continue
+        for tag in ('input', 'select', 'textarea'):
+            if x.endswith('*'):
+                out.append(x[:-1] + tag + (_FX if tag == 'input' else ''))
+        if not x.endswith('*'):
+            out.append(x + (_FX if x.split()[-1].startswith('input') or x.split()[-1].startswith('#') else ''))
+    return ','.join(out)
+
+def std_fields_css(full='', compact=''):
+    css = ''
+    focus = 'border-color:#0071e3!important;box-shadow:0 0 0 3px rgba(0,113,227,.15)!important;outline:0!important'
+    if full:
+        f = _fields(full)
+        css += (f"{_S('', f)}{{box-sizing:border-box!important;background-color:#fff!important;border:1px solid #d2d2d7!important;"
+                "border-radius:10px!important;font-size:14px!important;font-weight:400!important;color:#1d1d1f!important;box-shadow:none!important}")
+        inputs = ','.join(x for x in f.split(',') if not x.strip().split(' ')[-1].startswith('textarea') and 'textarea' not in x.split(' ')[-1])
+        css += f"{_S('', inputs)}{{min-height:40px!important;height:40px!important;padding:0 12px!important}}"
+        sels = ','.join(x for x in f.split(',') if x.strip().split(' ')[-1].startswith('select'))
+        if sels:
+            css += f"{_S('', sels)}{{padding-right:32px!important}}"
+        tas = ','.join(x for x in f.split(',') if x.strip().split(' ')[-1].startswith('textarea'))
+        if tas:
+            css += f"{_S('', tas)}{{padding:10px 12px!important;line-height:1.5!important}}"
+        css += f"{_S('', ','.join(x + ':focus' for x in f.split(',')))}{{{focus}}}"
+    if compact:
+        c = _fields(compact)
+        css += (f"{_S('', c)}{{background-color:#fff!important;border:1px solid #d2d2d7!important;border-radius:6px!important;box-shadow:none!important}}"
+                f"{_S('', ','.join(x + ':focus' for x in c.split(',')))}{{{focus}}}")
+    return css
+
+PAGE_PATCHES += [
+    ("pages/forums.html", "</body>", std_style(std_fields_css(full='.tool-row *,.fld *,.modal form *'), 'iph-std-fields') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_fields_css(full='.fld *,.form *,.modal form *,#findMember'), 'iph-std-fields') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(std_fields_css(full='.filters *,.range-head *,.field *', compact='td *'), 'iph-std-fields') + "</body>"),
+    ("pages/engineeringkit.html", "</body>", std_style(std_fields_css(full='main *', compact='td *'), 'iph-std-fields')
+     .replace('main input' + _FX, 'main input' + _FX + ':not(#search)') + "</body>"),
+    ("pages/contribution.html", "</body>", std_style(std_fields_css(full='form *'), 'iph-std-fields') + "</body>"),
+]
+
+MAIN_PATCHES += [
+    ('</head>', std_style(std_fields_css(
+        full='#contactUs .field *,#exams .prc-select-wrap select,#exams #iphExamCalendarView,#exams #prcMonth,#exams #iphExamUpcomingSort,#exams #iphExamUpcomingSearch'),
+        'iph-std-fields') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_search_css('#iph-cost-app .ip36-search-bar', '#iph-cost-app #ip36Search') +
+               std_fields_css(full='#iph-cost-app .estimate-meta *,#iph-cost-app form *,#iph-cost-app .field *,#iph-cost-app label *',
+                              compact='#iph-cost-app td *'), 'iph-std-cost-fields')
+     .replace('input' + _FX, 'input' + _FX + ':not(#ip36Search)')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+
+# Calculators (shared stylesheet, asset 72): compact fields share border, corners and focus ring.
+# Title-block fields (.v, .tb-f, .tb-co) are borderless by design and are left alone.
+PATCHES += [
+    ("72", ("re", r"\Z"), '\n' + _std_wrap(std_fields_css(compact='.f *,.fld *,.field *,td select').replace('html body ', 'html[data-iph-layout="tool"] body ')) + '\n'),
+]
+
+# ---------------- Cards: white, 1px #e8e8ed, 16px corners, no resting shadow; clickable cards lift slightly on hover.
+# Cards nested inside a card use 12px corners. Background colours that mark a selected/tinted card are kept.
+def std_cards_css(cards='', hover='', nested='', keep_bg=''):
+    css = ''
+    if cards:
+        css += f"{_S('', cards)}{{border:1px solid #e8e8ed!important;border-radius:16px!important;box-shadow:none!important}}"
+        bg = ','.join(x for x in cards.split(',') if x.strip() and x.strip() not in [k.strip() for k in keep_bg.split(',')])
+        if bg:
+            css += f"{_S('', bg)}{{background-color:#fff!important}}"
+    if hover:
+        css += (f"{_S('', hover)}{{transition:border-color .15s ease,box-shadow .15s ease!important}}"
+                f"{_S('', ','.join(x.strip() + ':hover' for x in hover.split(',')))}{{border-color:#d2d2d7!important;box-shadow:0 4px 14px rgba(29,29,31,.06)!important}}")
+    if nested:
+        css += f"{_S('', nested)}{{border-radius:12px!important;box-shadow:none!important}}"
+    return css
+
+MAIN_PATCHES += [
+    ('</head>', std_style(std_cards_css(
+        cards='.iph-resource-card,.iph-learn-list,'
+              '#calculators .ref-tool-welcome,#exams .prc-controls,#exams .iph-ee-table-wrap,.news-inner .news-release',
+        hover='.iph-resource-card',
+        nested='.iph-learn-steps li,.wm-stat') +
+        # These home cards have id-level rules of their own: an extra :not(#…) outranks them.
+        std_cards_css(cards='.editorial-quick:not(#iph-b),.iph-learn-detail:not(#iph-b),.world-card:not(#iph-b)',
+                      hover='.editorial-quick:not(#iph-b)') +
+        # Learning-path picker cards keep their selected highlight (tinted background and border); corners only.
+        f"{_S('', '.iph-learn-pick:not(#iph-b)')}{{border-radius:16px!important;box-shadow:none!important}}"
+        f"{_S('', '.iph-learn-pick:not(#iph-b):not([aria-selected=true])')}{{border-color:#e8e8ed!important}}",
+        'iph-std-cards') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_cards_css(cards='#iph-cost-app .ip36-card,#iph-cost-app .ip36-quick-tool',
+                             hover='#iph-cost-app .ip36-card,#iph-cost-app .ip36-quick-tool'), 'iph-std-cost-cards')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_cards_css(
+        cards='.category-grid > button,.tile', hover='.category-grid > button,.tile', nested='.drop'), 'iph-std-cards') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_cards_css(
+        cards='div.card,aside.left', nested='div.map-stage'), 'iph-std-cards') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_cards_css(
+        cards='article.badge,div.stat,article.mcard,div.lb,div.map-card,aside.panel,section.side-panel,div.empty', hover='article.mcard', nested='.map-stage') +
+        f"{_S('', 'section.ref-summary')}{{border-radius:16px!important}}", 'iph-std-cards') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(std_cards_css(
+        cards='div.card,.coverage-kpi', hover='button.coverage-kpi'), 'iph-std-cards') + "</body>"),
+]
+
+# ---------------- Modals and pop-ups.
+# Modal: white, 1px #e8e8ed, 20px corners, soft deep shadow; dimmed blurred backdrop; 22px/700 title;
+# round grey close button. Pop-overs (menus, account menu): 16px corners, lighter shadow. Toasts: 12px corners.
+# Nothing here touches display/position/overflow, so opening, closing and scrolling behave as before.
+def std_modal_css(panel='', overlay='', title='', close='', popover='', toast='', dialog_backdrop=False):
+    css = ''
+    if panel:
+        css += f"{_S('', panel)}{{background-color:#fff!important;border:1px solid #e8e8ed!important;border-radius:20px!important;box-shadow:0 24px 60px rgba(29,29,31,.18)!important}}"
+    if overlay:
+        css += f"{_S('', overlay)}{{background-color:rgba(29,29,31,.5)!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}}"
+    if dialog_backdrop:
+        css += "dialog::backdrop{background:rgba(29,29,31,.5)!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}"
+    if title:
+        css += f"{_S('', title)}{{font-size:22px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:-.02em!important;color:#1d1d1f!important}}"
+    if close:
+        css += (f"{_S('', close)}{{width:36px!important;height:36px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:50%!important;"
+                "background:#f5f5f7!important;color:#1d1d1f!important;box-shadow:none!important}"
+                f"{_S('', ','.join(x.strip() + ':hover' for x in close.split(',')))}{{background:#e8e8ed!important}}")
+    if popover:
+        css += f"{_S('', popover)}{{background-color:#fff!important;border:1px solid #e8e8ed!important;border-radius:16px!important;box-shadow:0 12px 32px rgba(29,29,31,.12)!important}}"
+    if toast:
+        css += f"{_S('', toast)}{{border-radius:12px!important;background-color:#1d1d1f!important;color:#fff!important;font-size:13px!important;font-weight:500!important;box-shadow:0 12px 32px rgba(29,29,31,.25)!important}}"
+    return css
+
+_PAGE_MODALS = std_style(std_modal_css(
+    panel='.overlay .modal', overlay='.overlay', title='.modal .modal-head h2,.modal .modal-head h3,.modal [id$=Title]',
+    close='.modal .modal-head .icon-btn', toast='#toast'), 'iph-std-modals')
+
+PAGE_PATCHES += [
+    ("pages/forums.html", "</body>", _PAGE_MODALS + "</body>"),
+    ("pages/members.html", "</body>", _PAGE_MODALS + "</body>"),
+]
+
+MAIN_PATCHES += [
+    ('</head>', std_style(std_modal_css(
+        panel='#modalRoot .modal,#iphChatPanel', overlay='.modal-overlay', title='#modalTitle',
+        close='#modalRoot .modal-head .icon-btn', popover='.site-menu-panel,#iphAccMenu', toast='#toast',
+        dialog_backdrop=True), 'iph-std-modals') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_modal_css(panel='dialog', title='dialog h2,dialog h3', close='dialog .icon-btn', toast='#toast',
+                             dialog_backdrop=True), 'iph-std-cost-modals')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+
+# ---------------- Tables: card wrapper (1px #e8e8ed, 16px corners, white); light-grey header row with small
+# uppercase grey labels; 13px body text; thin row dividers; faint row hover. Calculator sheet tables are left alone.
+def std_table_css(wrap='', table='', head_row=''):
+    css = ''
+    if wrap:
+        css += f"{_S('', wrap)}{{background:#fff!important;border:1px solid #e8e8ed!important;border-radius:16px!important;box-shadow:none!important}}"
+    if table:
+        T = [t.strip() for t in table.split(',') if t.strip()]
+        J = lambda suf: ','.join(t + suf for t in T)
+        css += (f"{_S('', J(''))}{{border-collapse:collapse!important;border:0!important;font-size:13px!important}}"
+                f"{_S('', J(' th'))}{{background:#f5f5f7!important;color:#6e6e73!important;font-size:11px!important;font-weight:700!important;"
+                "text-transform:uppercase!important;letter-spacing:.04em!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;padding:10px 14px!important;border:0!important;border-bottom:1px solid #e8e8ed!important}"
+                f"{_S('', J(' td'))}{{color:#1d1d1f!important;font-size:13px!important;font-weight:400!important;padding:12px 14px!important;"
+                "border:0!important;border-bottom:1px solid #e8e8ed!important;background-color:transparent!important}"
+                f"{_S('', J(' tbody tr:last-child td'))}{{border-bottom:0!important}}"
+                f"{_S('', J(' tbody tr:hover td'))}{{background-color:#fafafc!important}}")
+    if head_row:
+        css += (f"{_S('', head_row)}{{background:#f5f5f7!important;border-bottom:1px solid #e8e8ed!important}}"
+                f"{_S('', ','.join(h.strip() + ' > *' for h in head_row.split(',')) + ',' + head_row)}{{color:#6e6e73!important;font-size:11px!important;font-weight:700!important;"
+                "text-transform:uppercase!important;letter-spacing:.04em!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important}")
+    return css
+
+MAIN_PATCHES += [
+    ('</head>', std_style(std_table_css(wrap='#exams .iph-ee-table-wrap', table='#exams .iph-ee-table'), 'iph-std-tables') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_table_css(wrap='#iph-cost-app .table-scroll', table='#iph-cost-app .published-table,#iph-cost-app .table-scroll table'), 'iph-std-cost-tables')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+PAGE_PATCHES += [
+    ("pages/prc-statistics.html", "</body>", std_style(std_table_css(wrap='.tablewrap', table='.tablewrap table'), 'iph-std-tables') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_table_css(head_row='.dlist .drow-head'), 'iph-std-tables') + "</body>"),
+]
+
+# ---------------- Badges and labels: one pill (999px), 11px/600, 2px 8px, no forced uppercase.
+# Neutral labels (counts, totals, kinds) are light grey; coloured status labels keep their colours (they carry meaning).
+def std_badge_css(neutral='', status=''):
+    shape = ('border-radius:999px!important;padding:2px 8px!important;font-size:11px!important;font-weight:600!important;'
+             'line-height:16px!important;letter-spacing:normal!important;text-transform:none!important;height:auto!important;min-height:0!important;')
+    css = ''
+    if neutral:
+        css += f"{_S('', neutral)}{{{shape}background:#f5f5f7!important;color:#6e6e73!important;border:0!important;box-shadow:none!important}}"
+    if status:
+        css += f"{_S('', status)}{{{shape}border:0!important}}"
+    return css
+
+# The shared tab script draws count badges in tabs with 4px corners: make them pills too.
+PATCHES += [
+    ("82", "'min-width': '20px', height: '20px', padding: '0px 6px', 'border-radius': '4px',",
+     "'min-width': '20px', height: '20px', padding: '0px 7px', 'border-radius': '999px',"),
+    ("82", "'font-size': '12px', 'font-weight': '700',", "'font-size': '11px', 'font-weight': '600',"),
+]
+MAIN_PATCHES += [
+    ('</head>', std_style(std_badge_css(
+        neutral='.sc35-card-count,.sc35-total,.iph-resource-kind',
+        status='#exams .iph-ee-chip'), 'iph-std-badges') + '</head>'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_badge_css(neutral='.ek-total'), 'iph-std-badges') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_badge_css(status='span.st'), 'iph-std-badges') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_badge_css(neutral='.ref-disciplines button > span', status='span.tag'), 'iph-std-badges') + "</body>"),
+]
+
+# ---------------------------------------------------------------------------
+# Headings and text styles: one type scale for every section.
+#   section title 21/700 · panel title 17/700 · item title 14/700
+#   field label 12/600 · description 13/400 · hint 12/400 · page lead 13/400 grey
+def std_type_css(section='', panel='', item='', label='', desc='', hint='', lead=''):
+    B = lambda sel: _S('', ','.join(f'{x.strip()}:not(#iph-b)' for x in sel.split(',')))
+    rules = [
+        (section, 'font-size:21px!important;font-weight:700!important;line-height:1.24!important;letter-spacing:-0.462px!important'),
+        (panel, 'font-size:17px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:-0.374px!important'),
+        (item, 'font-size:14px!important;font-weight:700!important;line-height:1.35!important;letter-spacing:-0.28px!important'),
+        (label, 'font-size:12px!important;font-weight:600!important;line-height:1.4!important;letter-spacing:normal!important;text-transform:none!important;color:#1d1d1f!important'),
+        (desc, 'font-size:13px!important;font-weight:400!important;line-height:1.5!important;letter-spacing:normal!important;color:#6e6e73!important'),
+        (hint, 'font-size:12px!important;font-weight:400!important;line-height:1.45!important;letter-spacing:normal!important;color:#6e6e73!important'),
+        (lead, 'font-size:13px!important;font-weight:400!important;color:#86868b!important'),
+    ]
+    return ''.join(f'{B(sel)}{{{decl}}}' for sel, decl in rules if sel)
+
+MAIN_PATCHES += [
+    ('</head>', std_style(std_type_css(
+        section='#estimateSheetTitle',
+        panel='#prcMonths .prc-month > h3,#exams .iph-ee-headline > h3,#sc35SectionTitle,#whats-new .news-entry > h3',
+        label='#cost-estimate .estimate-meta > label,#exams .iph-exam-discipline-row > label,#prcCalendar .prc-controls > label',
+        desc='#refToolWelcome > p',
+        hint='#estimateStatus',
+        lead='#cost-estimate .iph-std-heading-copy > p'), 'iph-std-type') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_type_css(desc='.ip36-quick-head p'), 'iph-std-type')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_type_css(
+        section='#catHeading,#quick > h2',
+        desc='aside > p.muted,#hero > div > p.muted',
+        hint='#coverage,#catSection .viewbar > small,#drop p.muted'), 'iph-std-type') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_type_css(
+        section='#mapTitle',
+        panel='.card.widget h3,#countryPanel > h3',
+        desc='#mapTitle ~ p',
+        hint='.card.widget p,#countryPanel p.hint'), 'iph-std-type') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_type_css(
+        section='#badgePaths .member-section-head > h3,.sec-head h2',
+        panel='.members-side .side-panel > h2,.members-side .side-arcana-head > h2,#refMemberSummary > h2',
+        label='.filters .fld > label',
+        desc='.member-section-head > p,.sec-head p',
+        hint='article.badge .badge-body > p,.path-card > p,.side-arcana-body > p'), 'iph-std-type') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(std_type_css(
+        item='.latest-item > h3',
+        label='#filters .field > label',
+        desc='.cardhead p',
+        hint='p.mini'), 'iph-std-type') + "</body>"),
+]
+
+# ---------------------------------------------------------------------------
+# Spacing and padding: one rhythm for every section.
+#   back pill 20px below the section top, 36px tall (small-button size)
+#   page header: 18px, a #d2d2d7 divider, then 18px to the tabs; tabs to content 18px
+#   panels 20px padding, tiles 16px padding, card grids 16px gaps
+def std_space_css(top='', back='', header='', strip='', panel='', tile='', grid='', extra=''):
+    B = lambda sel: _S('', ','.join(f'{x.strip()}:not(#iph-b)' for x in sel.split(',')))
+    rules = [
+        (top, 'padding-top:20px!important'),
+        (back, 'display:inline-flex!important;align-items:center!important;min-height:36px!important;height:auto!important;'
+               'padding:0 14px!important;font-size:12px!important;font-weight:600!important;line-height:1.2!important;box-sizing:border-box!important'),
+        (header, 'padding-bottom:18px!important;border-bottom:1px solid #d2d2d7!important;margin-bottom:18px!important'),
+        (strip, 'margin-bottom:18px!important'),
+        (panel, 'padding:20px!important'),
+        (tile, 'padding:16px!important'),
+        (grid, 'gap:16px!important'),
+    ]
+    return ''.join(f'{B(sel)}{{{decl}}}' for sel, decl in rules if sel) + extra
+
+MAIN_PATCHES += [
+    ('</head>', std_style(std_space_css(
+        top='section#whats-new',
+        back='#calculators a.feature-back,#cost-estimate a.feature-back,#exams a.feature-back,#whats-new a.feature-back',
+        header='#calculators .sc35-heading,#cost-estimate .feature-heading,#exams .feature-heading,#whats-new .iph-wn-head',
+        strip='#exams .unified-tabs-wrapper',
+        panel='#refToolWelcome',
+        tile='#prcCalendar .prc-controls',
+        grid='#prcMonths',
+        extra=_S('', '#calculators .sc35-breadcrumb button') + '{padding-top:0!important;padding-bottom:0!important}'
+              + _S('', '#calculators .sc35-heading-copy > .sc35-kicker') + '{display:block!important}'),
+        'iph-std-space') + '</head>'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_space_css(
+        back='#ekBack',
+        header='.ek-heading',
+        panel='#hero',
+        tile='.tile',
+        grid='#quickGrid,.grid:has(> .tile)',
+        extra=_S('', '.ek-header-toolbar') + '{row-gap:18px!important}'), 'iph-std-space') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_space_css(
+        top='div.container.iph-community-head',
+        back='.iph-community-back',
+        header='.iph-community-title',
+        panel='#center ~ * div.card:not(.widget),main div.card:not(.widget):not(#left)',
+        tile='.card.widget',
+        grid='#layout,*:has(> .card.widget)',
+        extra=_S('', 'div.container.iph-community-head') + '{padding-bottom:0!important}'
+              + _S('', 'nav.container:has(.iph-community-tabstrip)') + '{margin-bottom:18px!important}'
+              + _S('', 'nav.container .unified-tabs-wrapper') + '{margin-bottom:0!important}'), 'iph-std-space') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_space_css(
+        top='div.container.iph-community-head',
+        back='.iph-community-back',
+        header='.iph-community-title',
+        panel='.map-card,#countryPanel,div.stat',
+        tile='article.mcard,article.badge,article.path-card',
+        grid='*:has(> article.mcard),#badges,#profilePaths,*:has(> div.stat),.members-side,*:has(> .map-card)',
+        extra=_S('', 'div.container.iph-community-head') + '{padding-bottom:0!important}'
+              + _S('', 'nav.container:has(.iph-community-tabstrip)') + '{margin-bottom:18px!important}'
+              + _S('', 'nav.container .unified-tabs-wrapper') + '{margin-bottom:0!important}'), 'iph-std-space') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(std_space_css(
+        top='main#top',
+        back='.iph-page-back',
+        header='.modulehead',
+        strip='.unified-tabs-wrapper:has(> nav.module-tabs)',
+        tile='.coverage-kpi',
+        extra=_S('', 'div.layout:has(> main#top)') + '{padding-top:0!important}'), 'iph-std-space') + "</body>"),
+]
+
+# ---------------------------------------------------------------------------
+# Icons: one size scale and one stroke weight.
+#   tab and search icons 18px · icons inside text buttons 16px · icon-only buttons 18px
+#   icon tiles: small 28px box / 16px icon (8px corners), medium 36/20 (10px), large 48/24 (12px)
+#   line icons drawn at a 1.8 stroke
+def std_icon_css(i18='', i16='', chip_s='', chip_m='', chip_l=''):
+    B = lambda sel: _S('', ','.join(f'{x.strip()}:not(#iph-b)' for x in sel.split(',')))
+    svg = lambda sel: ','.join(f'{x.strip()} svg' for x in sel.split(','))
+    icon = lambda px: f'width:{px}px!important;height:{px}px!important;min-width:{px}px!important;flex:none!important;stroke-width:1.8!important'
+    chip = lambda px, r: (f'width:{px}px!important;height:{px}px!important;min-width:{px}px!important;flex:none!important;'
+                         f'border-radius:{r}px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important')
+    css = ''
+    if i18: css += f'{B(i18)}{{{icon(18)}}}'
+    if i16: css += f'{B(i16)}{{{icon(16)}}}'
+    for sel, box, r, px in ((chip_s, 28, 8, 16), (chip_m, 36, 10, 20), (chip_l, 48, 12, 24)):
+        if sel: css += f'{B(sel)}{{{chip(box, r)}}}{B(svg(sel))}{{{icon(px)}}}'
+    return css
+
+MAIN_PATCHES += [
+    ('</head>', std_style(std_icon_css(
+        i18='#sc35Quick > button.tab-btn svg,.iph-exam-tabs > button svg,.sc35-search svg',
+        chip_s='.sc35-card-icon'), 'iph-std-icons') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_icon_css(
+        i18='.tabs > button.tab svg,.ip36-search-bar svg',
+        i16='.ip36-primary svg,.ip36-quick-tool svg',
+        chip_m='.ip36-icon'), 'iph-std-icons')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_icon_css(
+        i18='#ekQuickNav > button svg,.ek-search-wrap svg,.tile > button.star svg',
+        chip_s='#nav > button > span.cat-icon',
+        chip_m='#chips > button > span.cat-icon',
+        chip_l='.tile > span.glyph,#drop > .glyph'), 'iph-std-icons') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_icon_css(
+        i18='.search-big svg',
+        i16='.ref-forum-views > button svg,.iph-community-title .btn svg'), 'iph-std-icons') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_icon_css(
+        i18='.iph-community-tabstrip > a svg,.toggle > button svg,button.icon-btn svg'), 'iph-std-icons') + "</body>"),
+]

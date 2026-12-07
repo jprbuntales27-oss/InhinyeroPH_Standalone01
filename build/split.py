@@ -1,0 +1,223 @@
+"""Split the single-file InhinyeroPH site into a static folder Cloudflare can serve.
+
+Usage:  python -I build/split.py <source.html> <out_dir>
+
+The source file embeds every tool page and asset inside one <script id="iph-standalone-bundle">.
+Cloudflare limits a static file to 25 MiB, so this script writes them out as separate files:
+
+  out/index.html            the main document, with the bundle replaced by a small loader
+  out/assets/<hash>.<ext>   CSS, JS, images and fonts (content-addressed, so cached forever)
+  out/pages/<hash>.html     tool pages and sub-pages, fetched only when opened
+  out/vendor/...            third-party libraries previously loaded from public CDNs
+
+The source file is never modified.
+"""
+import base64
+import hashlib
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from patches import MAIN_PATCHES, PAGE_PATCHES, PATCHES  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+VENDOR_SRC = HERE / "vendor-src" / "node_modules"
+
+# Public CDN URL -> (package file, served path). Versions match the URLs exactly.
+VENDOR = {
+    "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js": ("jspdf/dist/jspdf.umd.min.js", "vendor/jspdf-2.5.1/jspdf.umd.min.js"),
+    "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js": ("html2canvas/dist/html2canvas.min.js", "vendor/html2canvas-1.4.1/html2canvas.min.js"),
+    "https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.1.1/pdfobject.min.js": ("pdfobject/pdfobject.min.js", "vendor/pdfobject-2.1.1/pdfobject.min.js"),
+    "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js": ("pdf-lib/dist/pdf-lib.min.js", "vendor/pdf-lib-1.17.1/pdf-lib.min.js"),
+    "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js": ("jszip/dist/jszip.min.js", "vendor/jszip-3.10.1/jszip.min.js"),
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs": ("pdfjs-dist/build/pdf.min.mjs", "vendor/pdfjs-dist-4.10.38/pdf.min.mjs"),
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs": ("pdfjs-dist/build/pdf.worker.min.mjs", "vendor/pdfjs-dist-4.10.38/pdf.worker.min.mjs"),
+    "https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js": ("qrcodejs/qrcode.min.js", "vendor/qrcodejs-1.0.0/qrcode.min.js"),
+    "https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js": ("jsbarcode/dist/JsBarcode.all.min.js", "vendor/jsbarcode-3.11.6/JsBarcode.all.min.js"),
+}
+
+EXT = {
+    "application/json": "json", "text/css": "css", "text/javascript": "js",
+    "image/png": "png", "image/webp": "webp", "image/gif": "gif", "image/jpeg": "jpg",
+    "image/svg+xml": "svg", "font/woff2": "woff2", "font/opentype": "otf",
+}
+MARKER = re.compile(r"__IPH_ASSET_(\d+)__")
+
+# Each synchronous page() caller becomes an asynchronous fill(frame, ...) call.
+CALLER_PATCHES_ASSET31 = [
+    ("frame.srcdoc=window.IPH_BUNDLE.page('pages/unit-converter.html');",
+     "window.IPH_BUNDLE.fill(frame,'pages/unit-converter.html');"),
+    ("frame.srcdoc=window.IPH_BUNDLE.page('pages/'+name+'.html',start);",
+     "window.IPH_BUNDLE.fill(frame,'pages/'+name+'.html',start);"),
+    ("frame.srcdoc=window.IPH_BUNDLE.page(tool.url);",
+     "window.IPH_BUNDLE.fill(frame,tool.url);"),
+]
+# This caller sits inside a doubly HTML-escaped srcdoc attribute of the main document.
+CALLER_PATCH_MAIN = (
+    "frame.srcdoc=window.top.IPH_BUNDLE.page(&amp;#x27;pages/boq-project-schedule.html&amp;#x27;,model);",
+    "window.top.IPH_BUNDLE.fill(frame,&amp;#x27;pages/boq-project-schedule.html&amp;#x27;,model);",
+)
+
+
+def h(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()[:16]
+
+
+def replace_once(text, old, new, where):
+    n = text.count(old)
+    if n != 1:
+        sys.exit(f"patch target found {n} times in {where}: {old[:80]}")
+    return text.replace(old, new)
+
+
+def vendorize(text):
+    for cdn, (_, served) in VENDOR.items():
+        text = text.replace(cdn, "/" + served)
+    return text
+
+
+def main(src, out):
+    src, out = Path(src), Path(out)
+    html = src.read_text(encoding="utf-8").replace("\r\n", "\n")
+
+    # --- locate the bundle script -------------------------------------------------------------
+    open_tag = '<script id="iph-standalone-bundle">'
+    s0 = html.index(open_tag)
+    s1 = html.index("</script>", s0) + len("</script>")
+    bundle = html[s0:s1]
+    dec = json.JSONDecoder()
+    a_at = bundle.index("const assets=") + len("const assets=")
+    assets, a_end = dec.raw_decode(bundle, a_at)
+    p_at = bundle.index("pages=", a_end) + len("pages=")
+    pages, _ = dec.raw_decode(bundle, p_at)
+    print(f"bundle: {len(assets)} assets, {len(pages)} pages")
+
+    # page() builds each sub-page from the stored HTML plus pieces of the main document; keep that
+    # code verbatim and only swap where the HTML comes from.
+    m = re.search(r"function page\(path,start=''\)\{const p=pages\[path\];if\(!p\)throw Error\('Missing bundled page '\+path\);(.*?)\}\nwindow\.IPH_BUNDLE=", bundle, re.S)
+    if not m:
+        sys.exit("could not find page() in the bundle")
+    page_body = m.group(1)  # uses p, path, start, marker, url()
+
+    out.mkdir(parents=True, exist_ok=True)
+    for child in out.iterdir():
+        shutil.rmtree(child) if child.is_dir() else child.unlink()
+    (out / "assets").mkdir()
+    (out / "pages").mkdir()
+
+    # --- assets ---------------------------------------------------------------------------------
+    for old, new in CALLER_PATCHES_ASSET31:
+        assets["31"][1] = replace_once(assets["31"][1], old, new, "asset 31")
+
+    # Real accounts (build/patches.py): members, forum and header use the /api account service.
+    for aid, old, new in PATCHES:
+        text = assets[aid][1]
+        if isinstance(old, tuple):
+            found = re.findall(old[1], text, re.S)
+            if len(found) != 1:
+                sys.exit(f"patch regex matched {len(found)} times in asset {aid}: {old[1][:80]}")
+            assets[aid][1] = re.sub(old[1], lambda _m: new, text, count=1, flags=re.S)
+        else:
+            assets[aid][1] = replace_once(text, old, new, f"asset {aid}")
+
+    asset_url = {}
+
+    def write_asset(aid, stack=()):
+        if aid in asset_url:
+            return asset_url[aid]
+        if aid in stack:
+            sys.exit(f"asset cycle at {aid}")
+        mime, body, *rest = assets[aid]
+        ext = EXT.get(mime) or sys.exit(f"unknown type {mime}")
+        if rest and rest[0]:
+            data = base64.b64decode(body)
+        else:
+            body = MARKER.sub(lambda mm: write_asset(mm.group(1), stack + (aid,)), body)
+            data = vendorize(body).encode("utf-8")
+        name = f"assets/{h(data)}.{ext}"
+        (out / name).write_bytes(data)
+        asset_url[aid] = "/" + name
+        return asset_url[aid]
+
+    for aid in assets:
+        write_asset(aid)
+
+    # --- pages ----------------------------------------------------------------------------------
+    for path, old, new in PAGE_PATCHES:
+        pages[path] = replace_once(pages[path], old, new, path)
+    page_url = {}
+    for path, body in pages.items():
+        body = vendorize(MARKER.sub(lambda mm: asset_url[mm.group(1)], body))
+        data = body.encode("utf-8")
+        name = f"pages/{h(data)}.html"
+        (out / name).write_bytes(data)
+        page_url[path] = "/" + name
+
+    # --- vendor libraries -----------------------------------------------------------------------
+    for cdn, (pkg_file, served) in VENDOR.items():
+        dst = out / served
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(VENDOR_SRC / pkg_file, dst)
+
+    # --- static files (Cloudflare _headers etc.) ---------------------------------------------
+    for f in (HERE / "static").iterdir():
+        shutil.copyfile(f, out / f.name)
+
+    # --- new loader -----------------------------------------------------------------------------
+    manifest = json.dumps({"a": asset_url, "p": page_url}, separators=(",", ":")).replace("</", "<\\/")
+    loader = (
+        open_tag + "\n(function(){'use strict';\n"
+        "// Split build: assets and pages are separate files on the server (see build/split.py).\n"
+        f"const M={manifest};\n"
+        "const marker=/__IPH_ASSET_(\\d+)__/g, cache=Object.create(null);\n"
+        "function url(id){const u=M.a[id];if(!u)throw Error('Missing asset '+id);return u;}\n"
+        "function src(path){const u=M.p[path];if(!u)throw Error('Missing page '+path);return u;}\n"
+        f"function build(p,path,start){{{page_body}}}\n"
+        # A 404 means the site was redeployed while this tab was open: reload once to pick up the new file list.
+        "function stale(){try{if(sessionStorage.getItem('iph_stale_reload'))return false;sessionStorage.setItem('iph_stale_reload','1')}catch(_){return false}location.reload();return true}\n"
+        "function load(path){return cache[path]??=fetch(src(path)).then(r=>{if(r.status===404&&stale())return new Promise(()=>{});if(!r.ok)throw Error(r.status+' '+path);try{sessionStorage.removeItem('iph_stale_reload')}catch(_){}return r.text()}).catch(e=>{delete cache[path];throw e});}\n"
+        "function pageAsync(path,start=''){return load(path).then(p=>build(p,path,start));}\n"
+        # Synchronous fallback for any caller not converted to fill(); blocks while it downloads.
+        "function page(path,start=''){const x=new XMLHttpRequest();x.open('GET',src(path),false);x.send();if(x.status!==200)throw Error(x.status+' '+path);return build(x.responseText,path,start);}\n"
+        "function fill(frame,path,start=''){return pageAsync(path,start).then(h=>{frame.srcdoc=h},e=>{console.error(e);"
+        "frame.srcdoc='<!doctype html><meta charset=utf-8><body style=\"font:16px system-ui;padding:2rem;color:#333\">'"
+        "+'<h2>This page could not load</h2><p>Check your connection and try again.</p>'"
+        "+'<button onclick=\"top.location.reload()\">Reload</button>';});}\n"
+        "window.IPH_BUNDLE={url,page,pageAsync,fill,paths:Object.keys(M.p)};\n"
+        "})();\n</script>"
+    )
+
+    # account.js defines window.IPH_ACCOUNT before the site scripts run.
+    html = html[:s0] + '<script src="/account.js"></script>\n' + loader + html[s1:]
+    html = replace_once(html, *CALLER_PATCH_MAIN, "index.html")
+    for old, new in MAIN_PATCHES:  # edits to the main document (e.g. Members Chat)
+        html = replace_once(html, old, new, "index.html")
+    html = vendorize(html)
+
+    # Large inline images in markup/CSS become cacheable files. Images held in JavaScript string
+    # constants stay inline, since code may draw them onto a canvas or into a PDF.
+    def extract(mm):
+        if html[max(0, mm.start() - 12):mm.start()].endswith(('="', "='")) and \
+                re.search(r"(?:const|let|var)\s+\w+\s*=\s*[\"']$", html[max(0, mm.start() - 40):mm.start()]):
+            return mm.group(0)
+        data = base64.b64decode(mm.group(2))
+        name = f"assets/{h(data)}.{EXT[mm.group(1)]}"
+        (out / name).write_bytes(data)
+        return "/" + name
+
+    html = re.sub(r"data:(image/(?:png|webp|jpeg|gif));base64,([A-Za-z0-9+/=]{20000,})", extract, html)
+    (out / "index.html").write_text(html, encoding="utf-8", newline="\n")
+
+    total = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
+    biggest = max((f for f in out.rglob("*") if f.is_file()), key=lambda f: f.stat().st_size)
+    print(f"index.html {len(html.encode()):,} bytes; {sum(1 for _ in out.rglob('*') if _.is_file())} files, {total:,} bytes total")
+    print(f"largest file: {biggest.relative_to(out)} {biggest.stat().st_size:,} bytes")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    main(sys.argv[1], sys.argv[2])

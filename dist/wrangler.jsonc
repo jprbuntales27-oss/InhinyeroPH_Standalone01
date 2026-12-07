@@ -1,0 +1,27 @@
+{
+  // InhinyeroPH: static site in ./public plus the account API in src/worker.js.
+  // Deploy with: npx.cmd wrangler deploy   (run migrations first, see DEPLOY.md)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "inhinyeroph",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Only API calls run the Worker; every other file is served directly.
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "inhinyeroph-db",
+      "database_id": "e40fa308-8080-4e9b-be4a-882b412f1dea",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Paste the Google OAuth "Web client" ID here to turn on "Continue with Google".
+    "GOOGLE_CLIENT_ID": "1098279555928-9go6ibc4lttiag5jtfcjr291s3kpvb42.apps.googleusercontent.com"
+  }
+}
