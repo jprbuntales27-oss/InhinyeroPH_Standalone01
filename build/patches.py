@@ -1364,3 +1364,55 @@ PAGE_PATCHES += [
         'margin-left:max(24px,calc((100% - 1280px) / 2))!important;margin-right:max(24px,calc((100% - 1280px) / 2))!important}',
         'iph-std-footer-note') + "</body>"),
 ]
+
+
+# ---------------- Page headers: back pill, breadcrumb, kicker, title, lead and a divider, the same on every page.
+_HEAD_LEAD = 'font-size:13px!important;font-weight:400!important;line-height:21.45px!important;color:#86868b!important;letter-spacing:normal!important;margin:0!important'
+MAIN_PATCHES += [
+    # Calculators: its bold sub-title read as a second heading; style it as part of the grey lead like other pages.
+    ('</head>', std_style('html body #calculators .sc35-heading-copy > h2:not(#iph-std):not(#iph-b){' + _HEAD_LEAD + '}',
+                          'iph-std-head') + '</head>'),
+]
+_CONTRIB_HEAD_JS = r"""(function(){function run(){var m=document.querySelector('body > main'),h=m&&m.querySelector(':scope > section.hero');
+if(!h||document.querySelector('.iph-std-hback'))return;var w=document.createElement('div');
+w.innerHTML='<a class="iph-std-hback" href="#">← Back to Home</a><nav class="iph-std-hcrumb" aria-label="Breadcrumb"><a href="#">Home</a><span aria-hidden="true">›</span><strong>Contribute</strong></nav>';
+[].forEach.call(w.querySelectorAll('a'),function(a){a.addEventListener('click',function(e){e.preventDefault();try{window.top.location.hash='top'}catch(_){var b=document.getElementById('returnSite');if(b)b.click()}})});
+m.insertBefore(w.firstChild,h);m.insertBefore(w.firstChild,h)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();"""
+_MONO = 'ui-monospace,SFMono-Regular,Consolas,monospace'
+_SANS = 'system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(
+        'html body .ek-heading h1 + h2:not(#iph-std):not(#iph-b){' + _HEAD_LEAD + '}', 'iph-std-head') + "</body>"),
+    # Forum and Members: the same divider under the header as the other pages.
+    *[(page, "</body>", std_style(
+        'html body .iph-community-title:not(#iph-std):not(#iph-b){padding-bottom:18px!important;'
+        'border-bottom:1px solid #d2d2d7!important;margin-bottom:18px!important}', 'iph-std-head') + "</body>")
+      for page in ("pages/forums.html", "pages/members.html")],
+    # Contribution: drop its second logo bar (the site header is already above it) and give it the standard
+    # back pill, breadcrumb and header in place of the card-style hero.
+    ("pages/contribution.html", "</body>", std_style(
+        'html body > header:not(#iph-std){display:none!important}'
+        'html body > main:not(#iph-std){margin-top:20px!important;padding-top:0!important}'
+        'html body a.iph-std-hback:not(#iph-std){display:inline-flex!important;align-items:center!important;gap:7px!important;'
+        'height:36px!important;padding:0 14px!important;border:1px solid rgba(134,134,139,.45)!important;border-radius:999px!important;'
+        'background:#fff!important;color:#1d1d1f!important;font:600 12px/14.4px ' + _SANS + '!important;text-decoration:none!important;'
+        'margin:0 0 12px!important;box-sizing:border-box!important}'
+        'html body a.iph-std-hback:not(#iph-std):hover{background:#f5f5f7!important}'
+        'html body nav.iph-std-hcrumb:not(#iph-std){display:flex!important;align-items:center!important;gap:9px!important;'
+        'margin:0 0 14px!important;font:400 12px/17.4px ' + _MONO + '!important;color:#86868b!important}'
+        'html body nav.iph-std-hcrumb:not(#iph-std) a{color:#1d1d1f!important;font-weight:600!important;text-decoration:none!important}'
+        'html body nav.iph-std-hcrumb:not(#iph-std) strong{color:#1d1d1f!important;font-weight:700!important}'
+        'html body main > section.hero:not(#iph-std):not(#iph-b){padding:0 0 18px!important;margin:0 0 18px!important;border:0!important;'
+        'border-bottom:1px solid #d2d2d7!important;border-radius:0!important;background:none!important;box-shadow:none!important}'
+        'html body main > section.hero:not(#iph-std) > .eyebrow{font:550 10px/15px ' + _MONO + '!important;letter-spacing:1.2px!important;'
+        'text-transform:uppercase!important;color:#0066cc!important;margin:0!important}'
+        'html body main > section.hero:not(#iph-std) > h1{font:680 36px/38.88px ' + _SANS + '!important;letter-spacing:-1.368px!important;'
+        'color:#1d1d1f!important;margin:4px 0 6px!important}'
+        'html body main > section.hero:not(#iph-std) > p{' + _HEAD_LEAD + ';max-width:760px!important}'
+        'html body main > section.hero:not(#iph-std) > small{display:block!important;font-size:12px!important;line-height:1.5!important;'
+        'color:#86868b!important;margin:6px 0 0!important}'
+        '@media (max-width:760px){html body main > section.hero:not(#iph-std) > h1{font-size:28px!important;line-height:30.24px!important;letter-spacing:-.04em!important}}',
+        'iph-std-head')
+     + '<script id="iph-std-head-js">' + _CONTRIB_HEAD_JS + '</script></body>'),
+]
