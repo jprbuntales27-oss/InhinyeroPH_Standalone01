@@ -937,6 +937,8 @@ async function feedRoute(req, env, url, path, method) {
   let m;
   if (path === '/api/feed' && method === 'GET') return feedList(req, env, url);
   if (path === '/api/feed/posts' && method === 'POST') return feedCreate(req, env);
+  if (path === '/api/feed/photos' && method === 'POST') return feedPhotoUpload(req, env, url);
+  if ((m = path.match(/^\/api\/feed\/photos\/([\w-]{4,40})$/)) && method === 'GET') return feedPhotoGet(env, m[1]);
   if ((m = path.match(/^\/api\/feed\/posts\/([\w-]{4,40})$/))) {
     if (method === 'GET') return json(await feedOne(env, m[1], await currentUser(req, env)));
     if (method === 'PUT') return feedEdit(req, env, m[1]);
@@ -970,6 +972,7 @@ function feedPostView(r, user) {
     id: r.id, author: r.author_id, kind: r.kind, discipline: r.discipline, title: r.title, body: r.body, tag: r.tag,
     created: r.created_at, edited: r.edited_at || null, helpful: r.helpful, comments: r.ncomments, mine: !!r.mine,
     own: !!user && r.author_id === user.id,
+    photo: r.photo_id ? { id: r.photo_id, w: r.photo_w, h: r.photo_h } : null,
   };
 }
 
@@ -1044,11 +1047,13 @@ async function feedOne(env, id, user) {
   return { post, authors: await feedAuthors(env, [post.author]) };
 }
 
-function feedFields(b, kind) {
+function feedFields(b, kind, hasPhoto = false) {
   const lim = FEED_KINDS[kind];
   const title = text(b.title, lim.title[0], lim.title[1], 'The title');
-  if (kind === 'post' && !String(b.body ?? '').trim()) fail(400, 'Write something to post.');
-  const body = text(b.body, lim.body[0], lim.body[1], kind === 'question' ? 'The details' : kind === 'article' ? 'The article' : 'The post');
+  if (kind === 'post' && !hasPhoto && !String(b.body ?? '').trim()) fail(400, 'Write something or add a photo to post.');
+  if (kind === 'post' && hasPhoto && !String(b.body ?? '').trim()) b = { ...b, body: '' };
+  const body = kind === 'post' && hasPhoto && !b.body ? ''
+    : text(b.body, lim.body[0], lim.body[1], kind === 'question' ? 'The details' : kind === 'article' ? 'The article' : 'The post');
   if (!FEED_DISCIPLINES.includes(b.discipline)) fail(400, 'Choose an engineering discipline.');
   const tag = String(b.tag || '').trim().replace(/^#+/, '').replace(/\s+/g, ' ').slice(0, 40);
   return { title, body, discipline: b.discipline, tag };
@@ -1058,22 +1063,77 @@ async function feedCreate(req, env) {
   const user = await requireUser(req, env);
   const b = await readJson(req);
   const kind = Object.hasOwn(FEED_KINDS, b.kind) ? b.kind : 'post';
-  const f = feedFields(b, kind);
+  let photo = null;
+  if (b.photo != null && b.photo !== '') {
+    if (typeof b.photo !== 'string' || !FEED_ID.test(b.photo)) fail(400, 'That photo is not valid.');
+    photo = await env.DB.prepare('SELECT id, width, height FROM feed_photos WHERE id = ? AND owner_id = ? AND post_id IS NULL').bind(b.photo, user.id).first();
+    if (!photo) fail(400, 'That photo has expired. Please add it again.');
+  }
+  const f = feedFields(b, kind, !!photo);
   const limited = 'You have posted a lot recently. Please wait a while before posting again.';
   await throttle(env, [[`feed-post:${user.id}`, 10, 3600000, limited], [`feed-post-day:${user.id}`, 40, DAY, limited]]);
   await note(env, `feed-post:${user.id}`);
   await note(env, `feed-post-day:${user.id}`);
   const id = newId('f'), now = Date.now();
-  await env.DB.prepare('INSERT INTO feed_posts (id, author_id, kind, discipline, title, body, tag, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-    .bind(id, user.id, kind, f.discipline, f.title, f.body, f.tag, now, now).run();
+  const insert = env.DB.prepare(`INSERT INTO feed_posts (id, author_id, kind, discipline, title, body, tag, photo_id, photo_w, photo_h, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind(id, user.id, kind, f.discipline, f.title, f.body, f.tag, photo ? photo.id : null, photo ? photo.width : null, photo ? photo.height : null, now, now);
+  if (photo) await env.DB.batch([insert, env.DB.prepare('UPDATE feed_photos SET post_id = ? WHERE id = ?').bind(id, photo.id)]);
+  else await insert.run();
   return json(await feedOne(env, id, user));
+}
+
+// Photo upload: the raw image bytes, already shrunk by the browser. Returns an id to send with the new post.
+const FEED_PHOTO_MAX = 1500000;
+const FEED_PHOTO_TYPES = {
+  'image/jpeg': b => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
+  'image/png': b => b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47,
+  'image/webp': b => b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50,
+};
+async function feedPhotoUpload(req, env, url) {
+  const user = await requireUser(req, env);
+  const mime = String(req.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+  if (!Object.hasOwn(FEED_PHOTO_TYPES, mime)) fail(415, 'Photos must be JPG, PNG or WebP.');
+  if (Number(req.headers.get('Content-Length') || 0) > FEED_PHOTO_MAX) fail(413, 'That photo is too large.');
+  const bytes = new Uint8Array(await req.arrayBuffer());
+  if (!bytes.length) fail(400, 'The photo is empty.');
+  if (bytes.length > FEED_PHOTO_MAX) fail(413, 'That photo is too large.');
+  if (!FEED_PHOTO_TYPES[mime](bytes)) fail(415, 'That file is not a JPG, PNG or WebP photo.');
+  const dim = v => Math.min(10000, Math.max(1, Math.round(Number(v) || 0)));
+  const w = dim(url.searchParams.get('w')), h = dim(url.searchParams.get('h'));
+  const limited = 'You have uploaded a lot of photos recently. Please wait a while before adding another.';
+  await throttle(env, [[`feed-photo:${user.id}`, 20, 3600000, limited], [`feed-photo-day:${user.id}`, 60, DAY, limited]]);
+  await note(env, `feed-photo:${user.id}`);
+  await note(env, `feed-photo-day:${user.id}`);
+  const id = newId('p'), now = Date.now();
+  // Photos that were uploaded but never posted are cleared after a day.
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM feed_photos WHERE owner_id = ? AND post_id IS NULL AND created_at < ?').bind(user.id, now - DAY),
+    env.DB.prepare('INSERT INTO feed_photos (id, owner_id, post_id, mime, width, height, bytes, data, created_at) VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?)')
+      .bind(id, user.id, mime, w, h, bytes.length, bytes, now),
+  ]);
+  return json({ id, w, h });
+}
+
+async function feedPhotoGet(env, id) {
+  const r = await env.DB.prepare(`SELECT f.mime, f.data FROM feed_photos f JOIN feed_posts p ON p.id = f.post_id
+    WHERE f.id = ? AND p.deleted = 0 AND p.photo_id = f.id`).bind(id).first();
+  if (!r) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+  return new Response(r.data instanceof ArrayBuffer ? r.data : new Uint8Array(r.data), {
+    headers: {
+      'Content-Type': r.mime, 'X-Content-Type-Options': 'nosniff',
+      'Content-Security-Policy': "default-src 'none'; sandbox",
+      // Short shared cache so a deleted post's photo stops showing soon; browsers keep it for a day.
+      'Cache-Control': 'public, max-age=86400, s-maxage=600',
+    },
+  });
 }
 
 async function feedEdit(req, env, id) {
   const user = await requireUser(req, env);
-  const row = (await env.DB.prepare('SELECT author_id, kind FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
+  const row = (await env.DB.prepare('SELECT author_id, kind, photo_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
   if (row.author_id !== user.id) fail(403, 'You can only edit your own posts.');
-  const f = feedFields(await readJson(req), row.kind);
+  const f = feedFields(await readJson(req), row.kind, !!row.photo_id);
   const now = Date.now();
   await env.DB.prepare('UPDATE feed_posts SET discipline = ?, title = ?, body = ?, tag = ?, edited_at = ?, updated_at = ? WHERE id = ?')
     .bind(f.discipline, f.title, f.body, f.tag, now, now, id).run();

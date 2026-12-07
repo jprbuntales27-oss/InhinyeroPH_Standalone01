@@ -76,7 +76,7 @@ body.iph-home #sectionDock { display: none !important; }
 .iphf-compose-top { display: flex; align-items: center; gap: 12px; }
 .iphf-trigger { flex: 1; text-align: left; height: 46px; padding: 0 18px !important; border: 1px solid rgba(134, 134, 139, .45) !important; border-radius: 999px; color: var(--f-muted); background: #fff; }
 .iphf-trigger:hover { background: var(--f-bg) !important; }
-.iphf-compose-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 10px; }
+.iphf-compose-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 10px; }
 .iphf-compose-opts button { display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--f-muted); }
 .iphf-compose-opts button:hover { background: var(--f-bg); color: var(--f-ink); }
 .iphf-compose-opts .fi { color: var(--f-blue); }
@@ -224,10 +224,32 @@ dialog.iphf-dialog form { margin: 0; }
   .iphf-intro h1 { font-size: 26px; }
   .iphf-date { display: none; }
   .iphf-search { flex: 1 1 100%; margin: 0 0 8px; }
-  .iphf-compose-opts button { font-size: 12px; gap: 5px; }
+  .iphf-compose-opts { grid-template-columns: repeat(2, 1fr); }
+  .iphf-compose-opts button { font-size: 12px; gap: 5px; height: 36px; }
+  .iphf-photo img { max-height: 520px; }
   .iphf-actions button { font-size: 12px; gap: 4px; }
   .iphf-row2 { grid-template-columns: 1fr; }
   .iphf-seg { grid-template-columns: repeat(2, 1fr); }
   .iphf-mobile-only { display: flex !important; }
 }
 .iphf-mobile-only { display: none !important; }
+
+/* Photos on posts */
+.iphf-photo { display: block; width: 100%; margin: 12px 0 0; padding: 0; border: 0; border-block: 1px solid var(--f-line); background: var(--f-bg); cursor: zoom-in; }
+.iphf-photo img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: contain; background: var(--f-bg); }
+.iphf-dialog .iphf-photo-add { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 84px; padding: 12px; border: 1.5px dashed #d2d2d7; border-radius: 12px; background: #fafafc; color: #1d1d1f; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; }
+.iphf-dialog .iphf-photo-add:hover, .iphf-dialog #iphfPhotoBox.drop .iphf-photo-add { border-color: #0071e3; background: #f2f7fe; }
+.iphf-dialog .iphf-photo-add:disabled { cursor: progress; opacity: .7; }
+.iphf-dialog .iphf-photo-add .fi { width: 26px; height: 26px; color: #0071e3; flex: none; }
+.iphf-dialog .iphf-photo-add small { display: block; font-size: 12px; font-weight: 400; color: #6e6e73; }
+.iphf-dialog .iphf-photo-prev { position: relative; border-radius: 12px; overflow: hidden; background: #f5f5f7; border: 1px solid #e8e8ed; }
+.iphf-dialog .iphf-photo-prev img { display: block; width: 100%; max-height: 300px; object-fit: contain; }
+.iphf-dialog .iphf-photo-x { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgba(29, 29, 31, .72); color: #fff; font-size: 20px; line-height: 32px; cursor: pointer; }
+.iphf-dialog .iphf-photo-x:hover { background: rgba(29, 29, 31, .9); }
+dialog.iphf-lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 48px 16px 16px; border: 0; background: rgba(0, 0, 0, .92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; }
+dialog.iphf-lightbox:not([open]) { display: none; }
+dialog.iphf-lightbox::backdrop { background: rgba(0, 0, 0, .6); }
+dialog.iphf-lightbox img { max-width: 100%; max-height: calc(100vh - 140px); object-fit: contain; border-radius: 4px; }
+.iphf-lb-cap { max-width: 720px; margin: 0; color: #f5f5f7; font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; }
+.iphf-lb-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; font-size: 26px; line-height: 40px; cursor: pointer; }
+.iphf-lb-x:hover { background: rgba(255, 255, 255, .26); }

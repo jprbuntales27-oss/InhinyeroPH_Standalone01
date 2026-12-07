@@ -64,6 +64,7 @@
     up: '<path d="M12 19V5m-6 6 6-6 6 6"/>',
     trend: '<path d="m3 17 6-6 4 4 8-8m-5 0h5v5"/>',
     logout: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',
+    photo: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
   };
   const ico = (n, cls = 'fi') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -181,7 +182,8 @@
     const u = me();
     $('#iphfComposer').innerHTML = `<div class="iphf-compose-top">${avatar(u ? { username: u.username, photo: myProfile().photo } : null)}
       <button class="iphf-trigger" type="button" data-compose="post">${u ? 'Share your engineering knowledge…' : 'Sign in to share your engineering knowledge…'}</button></div>
-      <div class="iphf-compose-opts"><button type="button" data-compose="question">${ico('ask')}Ask a question</button>
+      <div class="iphf-compose-opts"><button type="button" data-compose="photo">${ico('photo')}Photo</button>
+      <button type="button" data-compose="question">${ico('ask')}Ask a question</button>
       <button type="button" data-compose="article">${ico('article')}Write article</button>
       <button type="button" data-compose="calculation">${ico('calc')}Share calculation</button></div>`;
   }
@@ -228,6 +230,7 @@
         ${p.body ? `<div class="iphf-text${clamp ? ' clamp' : ''}">${linkify(p.body)}</div>${long ? `<button class="iphf-seemore" type="button" data-act="more">${clamp ? '…see more' : 'See less'}</button>` : ''}` : ''}
         ${p.kind === 'calculation' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Check it with Engineering Tools</b><span>Open the InhinyeroPH calculators</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
       </div>
+      ${p.photo ? `<button class="iphf-photo" type="button" data-act="photo" aria-label="View photo full size"><img src="${photoUrl(p.photo)}" width="${+p.photo.w || 1}" height="${+p.photo.h || 1}" alt="Photo shared by ${esc(handle(a))}" loading="lazy" decoding="async"></button>` : ''}
       <div class="iphf-counts"><span>${p.helpful} helpful</span><button type="button" data-act="comments">${p.comments} ${p.comments === 1 ? 'comment' : 'comments'}</button></div>
       <div class="iphf-actions">
         <button type="button" class="${p.mine ? 'on' : ''}" data-act="helpful" aria-pressed="${p.mine}"${own ? ' title="You cannot mark your own post"' : ''}>${ico('like')}Helpful</button>
@@ -373,6 +376,47 @@
   }, 60000);
 
   // ---------------------------------------------------------------- dialogs
+  // ---------------------------------------------------------------- photos
+  const photoUrl = ph => '/api/feed/photos/' + encodeURIComponent(ph.id);
+  // Shrink a chosen photo in the browser (at most 1600 px on the long side, JPEG) so uploads stay small and fast.
+  async function shrinkPhoto(file) {
+    if (!file) throw new Error('Choose a photo.');
+    if (file.type && !file.type.startsWith('image/')) throw new Error('Choose a photo (JPG, PNG or WebP).');
+    if (file.size > 25e6) throw new Error('That photo is over 25 MB. Choose a smaller one.');
+    const src = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('This photo can’t be opened here. Try a JPG or PNG.')); i.src = src; });
+      const w0 = img.naturalWidth, h0 = img.naturalHeight;
+      if (!w0 || !h0) throw new Error('This photo can’t be opened here. Try a JPG or PNG.');
+      if (Math.min(w0, h0) < 80) throw new Error('That photo is too small. Choose one at least 80 px wide and tall.');
+      const k = Math.min(1, 1600 / Math.max(w0, h0)), w = Math.round(w0 * k), h = Math.round(h0 * k);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+      let q = 0.86, blob;
+      do { blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); q -= 0.12; } while (blob && blob.size > 1.4e6 && q > 0.4);
+      if (!blob || blob.size > 1.45e6) throw new Error('That photo could not be prepared. Try another one.');
+      return { blob, w, h, url: URL.createObjectURL(blob) };
+    } finally { URL.revokeObjectURL(src); }
+  }
+  async function uploadPhoto(ph) {
+    const r = await fetch(`/api/feed/photos?w=${ph.w}&h=${ph.h}`, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'image/jpeg' }, body: ph.blob });
+    let d = {}; try { d = await r.json(); } catch (_) {}
+    if (!r.ok) { const e = new Error(d.error || 'The photo could not be uploaded (' + r.status + ').'); e.status = r.status; throw e; }
+    return d.id;
+  }
+  function viewPhoto(p) {
+    document.querySelector('dialog.iphf-lightbox')?.remove();
+    const d = document.createElement('dialog');
+    d.className = 'iphf-lightbox';
+    d.setAttribute('aria-label', 'Photo');
+    d.innerHTML = `<button type="button" class="iphf-lb-x" aria-label="Close" data-close>×</button><img src="${photoUrl(p.photo)}" alt="Photo shared by ${esc(handle(author(p.author)))}">`
+      + (p.body || p.title ? `<p class="iphf-lb-cap">${esc((p.title ? p.title + ' — ' : '') + p.body).slice(0, 400)}</p>` : '');
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    d.showModal();
+  }
+
   function dialog(title, bodyHtml) {
     document.querySelector('dialog.iphf-dialog')?.remove();
     const d = document.createElement('dialog');
@@ -397,7 +441,10 @@
 
   function compose(kind = 'post', post = null) {
     if (!needUser()) return;
+    const pickNow = kind === 'photo';
+    if (pickNow) kind = 'post';
     const editing = !!post;
+    let photo = null;
     let k = editing ? post.kind : kind;
     const pd = myProfile().discipline;
     const discDefault = post ? post.discipline : (DISCIPLINES.find(([n]) => pd && (n === pd || n.toLowerCase().startsWith(String(pd).toLowerCase().split(/[ &/]/)[0]))) || [])[0] || '';
@@ -409,6 +456,8 @@
         <datalist id="iphfTags">${SUGGESTED.map(([t]) => `<option value="${esc(t)}">`).join('')}${((S.sidebars && S.sidebars.trending) || []).map(t => `<option value="${esc(t.tag)}">`).join('')}</datalist>
         <label class="iphf-field" id="iphfTitleField"><span id="iphfTitleLabel">Title</span><input name="title" maxlength="150" value="${esc(post ? post.title : '')}"></label>
         <label class="iphf-field"><span id="iphfBodyLabel">Content</span><textarea name="body" maxlength="20000">${esc(post ? post.body : '')}</textarea><span class="iphf-counter" id="iphfCount"></span></label>
+        ${editing ? (post.photo ? `<div class="iphf-photo-prev"><img src="${photoUrl(post.photo)}" alt=""></div><p class="iphf-note" style="margin-top:-6px">The photo stays as posted. To change it, delete this post and post again.</p>` : '')
+          : `<div id="iphfPhotoBox"></div><input type="file" id="iphfPhotoFile" accept="image/jpeg,image/png,image/webp,image/gif,image/*" hidden>`}
         <p class="iphf-note">Posts are public. Share your own work, check figures before you post, and don’t include confidential project details.</p>
         <p class="iphf-err" id="iphfErr" hidden></p>
         <div class="iphf-dactions"><button type="button" class="cancel" data-close>Cancel</button><button type="submit" class="go">${editing ? 'Save changes' : 'Post'}</button></div>
@@ -428,19 +477,56 @@
     const count = () => { const n = f.body.value.length; d.querySelector('#iphfCount').textContent = `${n.toLocaleString()} / ${LIMITS[k][1].toLocaleString()}`; };
     d.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind)));
     f.body.addEventListener('input', count);
+    const box = d.querySelector('#iphfPhotoBox'), file = d.querySelector('#iphfPhotoFile');
+    const drawPhoto = (busy = false) => {
+      if (!box) return;
+      box.innerHTML = photo
+        ? `<div class="iphf-photo-prev"><img src="${photo.url}" alt="Selected photo"><button type="button" class="iphf-photo-x" data-photo-remove aria-label="Remove photo">×</button></div>`
+        : `<button type="button" class="iphf-photo-add" data-photo-add${busy ? ' disabled' : ''}>${ico('photo')}<span>${busy ? 'Preparing photo…' : 'Add a photo'}<small>JPG, PNG or WebP · you can also paste or drop one here</small></span></button>`;
+    };
+    const takePhoto = async fl => {
+      const err = d.querySelector('#iphfErr');
+      drawPhoto(true);
+      try {
+        const next = await shrinkPhoto(fl);
+        if (photo) URL.revokeObjectURL(photo.url);
+        photo = next; err.hidden = true;
+      } catch (x) { err.textContent = x.message; err.hidden = false; }
+      drawPhoto();
+    };
+    if (box) {
+      drawPhoto();
+      box.addEventListener('click', e => {
+        if (e.target.closest('[data-photo-add]')) file.click();
+        if (e.target.closest('[data-photo-remove]')) { URL.revokeObjectURL(photo.url); photo = null; drawPhoto(); }
+      });
+      file.addEventListener('change', () => { if (file.files[0]) takePhoto(file.files[0]); file.value = ''; });
+      f.addEventListener('paste', e => { const it = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith('image/')); if (it) { e.preventDefault(); takePhoto(it); } });
+      d.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); box.classList.add('drop'); } });
+      d.addEventListener('dragleave', e => { if (e.target === d || !d.contains(e.relatedTarget)) box.classList.remove('drop'); });
+      d.addEventListener('drop', e => { box.classList.remove('drop'); const it = [...(e.dataTransfer?.files || [])].find(x => x.type.startsWith('image/')); if (it) { e.preventDefault(); takePhoto(it); } });
+      d.addEventListener('close', () => { if (photo) URL.revokeObjectURL(photo.url); });
+    }
     setKind(k);
     (k === 'post' && !editing ? f.body : fTitle).focus();
+    if (pickNow && file) file.click();
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const err = d.querySelector('#iphfErr'), btn = f.querySelector('.go');
       const v = { kind: k, discipline: f.discipline.value, tag: f.tag.value.trim(), title: fTitle.value.trim(), body: f.body.value.trim() };
       const problem = !v.discipline ? 'Choose an engineering discipline.'
         : k !== 'post' && v.title.length < 10 ? (k === 'question' ? 'Write your question in at least 10 characters.' : 'Give it a title of at least 10 characters.')
-        : v.body.length < MIN_BODY[k] ? (k === 'post' ? 'Write something to post.' : k === 'article' ? 'An article needs at least 100 characters.' : 'Add the inputs, method and results (at least 30 characters).')
+        : v.body.length < (k === 'post' && (photo || (editing && post.photo)) ? 0 : MIN_BODY[k]) ? (k === 'post' ? 'Write something or add a photo to post.' : k === 'article' ? 'An article needs at least 100 characters.' : 'Add the inputs, method and results (at least 30 characters).')
         : '';
       if (problem) { err.textContent = problem; err.hidden = false; return; }
       err.hidden = true; btn.disabled = true;
       try {
+        if (photo && !editing) {
+          btn.textContent = 'Uploading photo…';
+          if (!photo.id) photo.id = await uploadPhoto(photo);
+          v.photo = photo.id;
+          btn.textContent = 'Posting…';
+        }
         const r = editing ? await api('PUT', '/api/feed/posts/' + encodeURIComponent(post.id), v) : await api('POST', '/api/feed/posts', v);
         Object.assign(S.authors, r.authors || {});
         d.close();
@@ -449,7 +535,10 @@
         await load();
         window.scrollTo({ top: root.offsetTop - 80, behavior: 'smooth' });
         toast(k === 'question' ? 'Question posted.' : 'Posted to the feed.');
-      } catch (x) { btn.disabled = false; err.textContent = x.status === 401 ? 'Your session has ended. Please sign in again.' : x.message; err.hidden = false; }
+      } catch (x) {
+        btn.disabled = false; btn.textContent = editing ? 'Save changes' : 'Post';
+        if (photo && /expired/i.test(x.message)) photo.id = null;
+        err.textContent = x.status === 401 ? 'Your session has ended. Please sign in again.' : x.message; err.hidden = false; }
     });
   }
 
@@ -565,6 +654,7 @@
     if (act === 'menu') { openMenu(el, p); return; }
     if (act === 'more') { S.expanded.has(p.id) ? S.expanded.delete(p.id) : S.expanded.add(p.id); redrawPost(p.id); return; }
     if (act === 'share') { share(p); return; }
+    if (act === 'photo') { viewPhoto(p); return; }
     if (act === 'save') {
       saved = saved.includes(p.id) ? saved.filter(x => x !== p.id) : [...saved, p.id]; writeList(KEY_SAVED, saved);
       toast(saved.includes(p.id) ? 'Saved. Find it under Saved.' : 'Removed from Saved.');

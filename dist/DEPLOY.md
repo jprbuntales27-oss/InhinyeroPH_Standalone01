@@ -65,7 +65,8 @@ npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote
 - Code: `../build/static/feed.js` and `feed.css`, added to the main page by the last `MAIN_PATCHES` entry in `../build/patches.py` (their URLs carry a content hash, so a new build is never served from an old cache). API: `/api/feed` in `src/worker.js`. Data: `migrations/0004_feed.sql`.
 - Anyone can read. Signed-in members can write a post, question, article or calculation, mark other members' posts Helpful, comment, edit and delete their own posts, and delete comments on their own posts. Save and Follow stay in each visitor's browser. A link like `/#post-<id>` (the post menu's "Copy link") opens that post at the top of the feed.
 - Reports from the feed join the forum's queue: Forum → **Review flagged content**. Moderators and admins can also delete any post or comment straight from the feed. Deletes are soft (`deleted = 1`, `deleted_by`).
-- Limits per member: 10 posts an hour and 40 a day, 60 comments an hour. Text only for now: no image uploads.
+- Limits per member: 10 posts an hour and 40 a day, 60 comments an hour, 20 photo uploads an hour and 60 a day.
+- Photos: a member can add one photo to a post (Photo button, or paste or drop one into the post form); a post with a photo needs no caption. The browser shrinks it to at most 1600 px (JPEG, under 1.5 MB) and uploads it to `/api/feed/photos`; it is stored in D1 (`feed_photos`, `migrations/0006_feed_photos.sql`) and served from `/api/feed/photos/<id>` only while its post exists. Uploaded photos that were never posted are cleared after a day. Editing a post keeps its photo.
 - The discipline list is `FEED_DISCIPLINES` in `src/worker.js` and `DISCIPLINES` in `feed.js`; change both together.
 
 ## Messages (private, member to member)
