@@ -1473,3 +1473,48 @@ PAGE_PATCHES += [
         panel='section.panel', panel_title='aside.side section.panel h2', stack='aside.side')
         + 'html body aside.side section.panel:not(#iph-std):not(#iph-b){padding:16px!important}', 'iph-std-side') + "</body>"),
 ]
+
+
+# ---------------- Toolbars: search bars and filter rows look and space the same everywhere.
+# Search bars are 48px with 10px corners, 14px inset and a 10px icon gap. Filter rows are one wrapping row with
+# 12px gaps, aligned on their bottom edge, fields sharing the width (labels 12px semibold, 6px above the field),
+# and buttons in them 40px tall so they line up with the fields. Members' 2x2 grid and Forum's row, which left
+# "Latest activity" alone on a second line, now fit on one row on desktop.
+def std_toolbar_css(search='', search_input='', row='', field='', label='', button='', fixed=''):
+    def q(sels, suffix=''):
+        return ','.join(f'html body {s.strip()}:not(#iph-std):not(#iph-b):not(#iph-g){suffix}' for s in sels.split(',') if s.strip())
+    css = ''
+    if search:
+        css += (f'{q(search)}{{display:flex!important;align-items:center!important;height:48px!important;min-height:48px!important;'
+                'padding:0 14px!important;gap:10px!important;border-radius:10px!important;box-sizing:border-box!important}')
+    if search_input:
+        css += f'{q(search_input)}{{font-size:14px!important;height:100%!important;padding:0!important}}'
+    if row:
+        css += (f'{q(row)}{{display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;'
+                'column-gap:12px!important;row-gap:12px!important;grid-template-columns:none!important}')
+    if field:
+        css += f'{q(field)}{{flex:1 1 140px!important;width:auto!important;min-width:0!important;max-width:none!important}}'
+    if fixed:
+        css += f'{q(fixed)}{{flex:0 0 auto!important}}'
+    if label:
+        css += f'{q(label)}{{display:block!important;font-size:12px!important;font-weight:600!important;line-height:1.4!important;color:#1d1d1f!important;margin:0 0 6px!important}}'
+    if button:
+        css += f'{q(button)}{{height:40px!important;min-height:40px!important}}'
+    return css
+MAIN_PATCHES += [
+    ('</head>', std_style(std_toolbar_css(search='#calculators .sc35-search', search_input='#calculators #sc35Search'),
+                          'iph-std-toolbar') + '</head>'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_toolbar_css(
+        search='.ek-search-wrap', search_input='.ek-search-wrap #search'), 'iph-std-toolbar') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_toolbar_css(
+        search='#center .search-big', search_input='#center .search-big #q', row='#center .tool-row',
+        field='#center .tool-row > select', fixed='#center .tool-row > .btn'), 'iph-std-toolbar') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_toolbar_css(
+        row='.filters .filter-row', field='.filters .filter-row > .fld', fixed='.filters .filter-row > .toggle',
+        label='.filters .filter-row > .fld > label'), 'iph-std-toolbar') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(std_toolbar_css(
+        row='form#filters', label='form#filters > .field > label', button='form#filters > .btn')
+        + 'html body form#filters:not(#iph-std) > .field{gap:0!important}', 'iph-std-toolbar') + "</body>"),
+]
