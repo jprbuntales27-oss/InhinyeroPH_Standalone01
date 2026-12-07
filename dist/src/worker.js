@@ -1,0 +1,742 @@
+// InhinyeroPH account API (Cloudflare Worker + D1).
+// Everything outside /api/ is served from ./public as static files.
+
+const SESSION_COOKIE = '__Host-iph_sess';
+const SESSION_DAYS = 30;
+const PBKDF2_ITERATIONS = 100000; // the Workers runtime maximum for PBKDF2
+const MAX_BODY = 120000;
+const DAY = 86400000;
+
+class HttpError extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+const fail = (status, message) => { throw new HttpError(status, message); };
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    try {
+      return await route(request, env, ctx, url);
+    } catch (e) {
+      if (e instanceof HttpError) return json({ error: e.message }, e.status);
+      console.error(e);
+      return json({ error: 'Something went wrong on the server. Please try again.' }, 500);
+    }
+  },
+};
+
+// ---------------------------------------------------------------- routing
+
+async function route(req, env, ctx, url) {
+  const method = req.method, path = url.pathname;
+  if (method !== 'GET' && method !== 'HEAD') checkOrigin(req, url);
+
+  if (path === '/api/config' && method === 'GET') return json({ googleClientId: env.GOOGLE_CLIENT_ID || '' });
+  if (path === '/api/me' && method === 'GET') {
+    const user = await currentUser(req, env);
+    return json(user ? accountView(user) : { user: null });
+  }
+  if (path === '/api/register' && method === 'POST') return register(req, env, ctx);
+  if (path === '/api/login' && method === 'POST') return login(req, env, ctx);
+  if (path === '/api/logout' && method === 'POST') return logout(req, env);
+  if (path === '/api/auth/google' && method === 'POST') return googleSignIn(req, env);
+  if (path === '/api/me/profile' && method === 'PUT') return saveProfile(req, env);
+  if (path === '/api/me/password' && method === 'POST') return changePassword(req, env);
+  if (path === '/api/me' && method === 'DELETE') return deleteMe(req, env);
+  if (path === '/api/members' && method === 'GET') return members(env);
+  if (path === '/api/admin/users' && method === 'GET') return adminUsers(req, env);
+  const m = path.match(/^\/api\/admin\/users\/([0-9a-f-]{36})$/);
+  if (m && method === 'POST') return adminAction(req, env, m[1]);
+  if (path.startsWith('/api/forum')) return forumRoute(req, env, path, method);
+  if (path.startsWith('/api/chat')) return chatRoute(req, env, path, method);
+  fail(404, 'Not found.');
+}
+
+// Browsers send Origin on cross-site and same-site POSTs; refuse writes from other sites.
+function checkOrigin(req, url) {
+  const origin = req.headers.get('Origin');
+  if (!origin || origin !== url.origin) fail(403, 'Request refused: wrong origin.');
+}
+
+// ---------------------------------------------------------------- handlers
+
+async function register(req, env, ctx) {
+  const ip = clientIp(req);
+  await throttle(env, [[`register-ip:${ip}`, 5, 3600000]]);
+  const body = await readJson(req);
+  const username = String(body.username || '').trim().toLowerCase();
+  const email = normEmail(body.email);
+  const password = String(body.password || '');
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) fail(400, 'Username must be 3–20 lowercase letters, numbers or underscores.');
+  if (!email) fail(400, 'Enter a valid email address.');
+  checkPasswordRules(password);
+  await note(env, `register-ip:${ip}`);
+
+  const taken = await env.DB.prepare('SELECT username, email FROM users WHERE username = ? OR email = ?').bind(username, email).all();
+  for (const row of taken.results) {
+    if (row.username === username) fail(409, 'That username is already taken.');
+    if (row.email === email) fail(409, 'An account with that email already exists. Log in instead.');
+  }
+
+  const id = crypto.randomUUID(), now = Date.now();
+  const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first('n');
+  const role = count === 0 ? 'admin' : 'member'; // the first account becomes the site admin
+  const profile = cleanProfile(body.profile);
+  await env.DB.prepare(
+    'INSERT INTO users (id, username, email, password_hash, role, profile, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+  ).bind(id, username, email, await hashPassword(password), role, JSON.stringify(profile), now, now).run();
+  ctx.waitUntil(prune(env));
+
+  const user = await userById(env, id);
+  return withSession(env, user, accountView(user));
+}
+
+async function login(req, env, ctx) {
+  const ip = clientIp(req);
+  const body = await readJson(req);
+  const id = String(body.id || '').trim().toLowerCase();
+  const password = String(body.password || '');
+  if (!id || !password) fail(400, 'Enter your username or email and your password.');
+  await throttle(env, [[`login-ip:${ip}`, 20, 900000], [`login-id:${id}`, 8, 900000]]);
+
+  const user = await env.DB.prepare('SELECT * FROM users WHERE username = ? OR email = ?').bind(id, id).first();
+  // Hash even when the account does not exist, so response time does not reveal which usernames exist.
+  const ok = await verifyPassword(password, user?.password_hash);
+  if (!user || !ok) {
+    await note(env, `login-ip:${ip}`);
+    await note(env, `login-id:${id}`);
+    if (user && !user.password_hash) fail(401, 'This account uses Google sign-in. Use "Continue with Google".');
+    fail(401, 'Wrong username, email or password.');
+  }
+  if (user.status !== 'active') fail(403, 'This account is disabled. Contact the site admin.');
+  await env.DB.prepare('DELETE FROM auth_attempts WHERE bucket = ?').bind(`login-id:${id}`).run();
+  ctx.waitUntil(prune(env));
+  return withSession(env, user, accountView(user));
+}
+
+async function logout(req, env) {
+  const token = readCookie(req, SESSION_COOKIE);
+  if (token) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256Hex(token)).run();
+  return json({ user: null }, 200, { 'Set-Cookie': clearCookie() });
+}
+
+async function googleSignIn(req, env) {
+  if (!env.GOOGLE_CLIENT_ID) fail(400, 'Google sign-in is not set up on this site yet.');
+  const { credential } = await readJson(req);
+  const claims = await verifyGoogleToken(String(credential || ''), env.GOOGLE_CLIENT_ID);
+  const email = normEmail(claims.email);
+  if (!email || claims.email_verified !== true) fail(400, 'Your Google account email is not verified.');
+
+  let user = await env.DB.prepare('SELECT * FROM users WHERE google_sub = ?').bind(claims.sub).first();
+  let created = false, linked = false;
+  if (!user) {
+    user = await env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(email).first();
+    if (user) {
+      // Emails typed at registration are not verified, so whoever set that password may not own the address.
+      // Google has proven ownership: hand the account to the Google user and drop the old password and sessions.
+      await env.DB.batch([
+        env.DB.prepare('UPDATE users SET google_sub = ?, password_hash = NULL, updated_at = ? WHERE id = ?').bind(claims.sub, Date.now(), user.id),
+        env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
+      ]);
+      linked = !!user.password_hash;
+      user = await userById(env, user.id);
+    } else {
+      const id = crypto.randomUUID(), now = Date.now();
+      const username = await freeUsername(env, email.split('@')[0]);
+      const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first('n');
+      const profile = cleanProfile({ name: claims.name || username, first: claims.given_name || '', last: claims.family_name || '' });
+      await env.DB.prepare(
+        'INSERT INTO users (id, username, email, google_sub, role, profile, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+      ).bind(id, username, email, claims.sub, count === 0 ? 'admin' : 'member', JSON.stringify(profile), now, now).run();
+      user = await userById(env, id);
+      created = true;
+    }
+  }
+  if (user.status !== 'active') fail(403, 'This account is disabled. Contact the site admin.');
+  return withSession(env, user, { ...accountView(user), created, linked });
+}
+
+async function saveProfile(req, env) {
+  const user = await requireUser(req, env);
+  const body = await readJson(req);
+  const profile = cleanProfile(body.profile);
+  const email = body.profile && body.profile.email !== undefined ? normEmail(body.profile.email) : user.email;
+  if (!email) fail(400, 'Enter a valid email address.');
+  if (email !== user.email) {
+    if (user.google_sub) fail(400, 'Your email comes from your Google account and cannot be changed here.');
+    const other = await env.DB.prepare('SELECT id FROM users WHERE email = ? AND id != ?').bind(email, user.id).first();
+    if (other) fail(409, 'Another account already uses that email.');
+  }
+  // Members may change their username at any time (posts and chat follow automatically: they store the account id).
+  let username = user.username;
+  if (body.username !== undefined && String(body.username).trim().toLowerCase() !== user.username) {
+    username = String(body.username).trim().toLowerCase();
+    if (!/^[a-z0-9_]{3,20}$/.test(username)) fail(400, 'Username must be 3–20 lowercase letters, numbers or underscores.');
+    const taken = await env.DB.prepare('SELECT id FROM users WHERE username = ? AND id != ?').bind(username, user.id).first();
+    if (taken) fail(409, 'That username is already taken.');
+    await throttle(env, [[`rename:${user.id}`, 5, DAY]]);
+    await note(env, `rename:${user.id}`);
+  }
+  await env.DB.prepare('UPDATE users SET profile = ?, email = ?, username = ?, updated_at = ? WHERE id = ?')
+    .bind(JSON.stringify(profile), email, username, Date.now(), user.id).run();
+  return json(accountView(await userById(env, user.id)));
+}
+
+async function changePassword(req, env) {
+  const user = await requireUser(req, env);
+  const { current, next } = await readJson(req);
+  if (user.password_hash && !(await verifyPassword(String(current || ''), user.password_hash))) fail(401, 'Your current password is wrong.');
+  checkPasswordRules(String(next || ''));
+  const token = readCookie(req, SESSION_COOKIE);
+  await env.DB.batch([
+    env.DB.prepare('UPDATE users SET password_hash = ?, must_change_password = 0, updated_at = ? WHERE id = ?').bind(await hashPassword(String(next)), Date.now(), user.id),
+    // Sign out every other device.
+    env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash != ?').bind(user.id, await sha256Hex(token)),
+  ]);
+  return json(accountView(await userById(env, user.id)));
+}
+
+async function deleteMe(req, env) {
+  const user = await requireUser(req, env);
+  const { password, confirm } = await readJson(req);
+  if (user.password_hash) {
+    if (!(await verifyPassword(String(password || ''), user.password_hash))) fail(401, 'Your password is wrong.');
+  } else if (confirm !== user.username) fail(400, 'Type your username to confirm.');
+  if (user.role === 'admin') {
+    const admins = await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE role = 'admin' AND status = 'active'").first('n');
+    if (admins <= 1) fail(400, 'You are the only admin. Make another member admin before deleting your account.');
+  }
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
+    env.DB.prepare('DELETE FROM users WHERE id = ?').bind(user.id),
+  ]);
+  return json({ user: null }, 200, { 'Set-Cookie': clearCookie() });
+}
+
+async function members(env) {
+  const rows = await env.DB.prepare("SELECT id, username, role, profile, created_at, google_sub FROM users WHERE status = 'active' ORDER BY created_at").all();
+  const list = rows.results.map(publicMember).filter(m => m.discipline); // only completed profiles appear
+  return json({ members: list }, 200, { 'Cache-Control': 'no-store' });
+}
+
+async function adminUsers(req, env) {
+  await requireAdmin(req, env);
+  const rows = await env.DB.prepare('SELECT id, username, email, role, status, must_change_password, google_sub, password_hash IS NOT NULL AS has_password, created_at, profile FROM users ORDER BY created_at DESC').all();
+  return json({
+    users: rows.results.map(r => ({
+      id: r.id, username: r.username, email: r.email, role: r.role, status: r.status,
+      name: parseProfile(r.profile).name || '', google: !!r.google_sub, hasPassword: !!r.has_password,
+      mustChangePassword: !!r.must_change_password, created: r.created_at,
+    })),
+  });
+}
+
+async function adminAction(req, env, targetId) {
+  const admin = await requireAdmin(req, env);
+  const { action } = await readJson(req);
+  const target = await userById(env, targetId);
+  if (!target) fail(404, 'No such user.');
+  if (target.id === admin.id && ['disable', 'make-member', 'delete'].includes(action)) fail(400, 'You cannot do that to your own account.');
+  const now = Date.now(), db = env.DB;
+  const dropSessions = db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(target.id);
+  switch (action) {
+    case 'reset-password': {
+      const temp = tempPassword();
+      await db.batch([
+        db.prepare('UPDATE users SET password_hash = ?, must_change_password = 1, updated_at = ? WHERE id = ?').bind(await hashPassword(temp), now, target.id),
+        dropSessions,
+      ]);
+      return json({ ok: true, tempPassword: temp });
+    }
+    case 'disable': await db.batch([db.prepare("UPDATE users SET status = 'disabled', updated_at = ? WHERE id = ?").bind(now, target.id), dropSessions]); break;
+    case 'enable': await db.prepare("UPDATE users SET status = 'active', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
+    case 'make-admin': await db.prepare("UPDATE users SET role = 'admin', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
+    case 'make-moderator': await db.prepare("UPDATE users SET role = 'moderator', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
+    case 'make-member': await db.prepare("UPDATE users SET role = 'member', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
+    case 'delete': await db.batch([dropSessions, db.prepare('DELETE FROM users WHERE id = ?').bind(target.id)]); break;
+    default: fail(400, 'Unknown action.');
+  }
+  return json({ ok: true });
+}
+
+// ---------------------------------------------------------------- users and sessions
+
+async function currentUser(req, env) {
+  const token = readCookie(req, SESSION_COOKIE);
+  if (!token) return null;
+  return env.DB.prepare(
+    "SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ? AND u.status = 'active'"
+  ).bind(await sha256Hex(token), Date.now()).first();
+}
+async function requireUser(req, env) {
+  return (await currentUser(req, env)) || fail(401, 'Please log in first.');
+}
+async function requireAdmin(req, env) {
+  const user = await requireUser(req, env);
+  if (user.role !== 'admin') fail(403, 'Admins only.');
+  return user;
+}
+const userById = (env, id) => env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(id).first();
+
+async function withSession(env, user, payload) {
+  const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  const now = Date.now();
+  await env.DB.prepare('INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)')
+    .bind(await sha256Hex(token), user.id, now, now + SESSION_DAYS * DAY).run();
+  const cookie = `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`;
+  return json(payload, 200, { 'Set-Cookie': cookie });
+}
+const clearCookie = () => `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+
+// What the signed-in user sees about themself.
+function accountView(user) {
+  const profile = parseProfile(user.profile);
+  return {
+    user: {
+      id: user.id, username: user.username, email: user.email, role: user.role,
+      google: !!user.google_sub, hasPassword: !!user.password_hash, mustChangePassword: !!user.must_change_password,
+    },
+    profile: { ...profile, memberId: user.id, username: user.username, email: user.email, joined: user.created_at, google: !!user.google_sub },
+  };
+}
+
+// What everyone sees in the directory: private fields are removed here, not just hidden in the page.
+function publicMember(row) {
+  const p = parseProfile(row.profile), pv = p.privacy || {};
+  return {
+    memberId: row.id, username: row.username, name: row.username, role: row.role, // full names are never shown to others
+    userType: p.userType || '', jobRole: p.jobRole || '', discipline: p.discipline || '', industry: p.industry || '',
+    country: p.country || '', expertise: p.expertise || [], certs: p.certs || [], years: p.years ?? '',
+    photo: p.photo || '', joined: row.created_at, google: !!row.google_sub, privacy: pv,
+    title: pv.title !== false ? p.title || '' : '',
+    region: pv.region !== false ? p.region || '' : '',
+    bio: pv.bio !== false ? p.bio || '' : '',
+    company: pv.company === true ? p.company || '' : '',
+    city: pv.city === true ? p.city || '' : '',
+  };
+}
+
+async function freeUsername(env, base) {
+  let name = String(base).toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 16);
+  if (name.length < 3) name = (name + '_ph').slice(0, 16);
+  for (let i = 0; i < 50; i++) {
+    const candidate = i ? `${name}${Math.floor(Math.random() * 9000) + 1000}` : name;
+    if (!(await env.DB.prepare('SELECT 1 FROM users WHERE username = ?').bind(candidate).first())) return candidate;
+  }
+  fail(500, 'Could not pick a username. Please try again.');
+}
+
+// ---------------------------------------------------------------- profile validation
+
+const STR = { name: 101, first: 50, last: 50, userType: 60, jobRole: 80, discipline: 80, industry: 80, company: 80, zip: 12, country: 80, city: 60, region: 80, title: 80, bio: 600 };
+const LISTS = { expertise: [8, 60], certs: [8, 100] };
+const PRIVACY = ['title', 'region', 'bio', 'company', 'city'];
+
+function cleanProfile(input) {
+  const p = input && typeof input === 'object' ? input : {}, out = {};
+  for (const [k, max] of Object.entries(STR)) if (typeof p[k] === 'string') out[k] = p[k].trim().slice(0, max);
+  for (const [k, [n, max]] of Object.entries(LISTS)) {
+    if (Array.isArray(p[k])) out[k] = p[k].filter(x => typeof x === 'string').map(x => x.trim().slice(0, max)).filter(Boolean).slice(0, n);
+  }
+  if (p.years !== undefined && p.years !== '') {
+    const y = Number(p.years);
+    if (Number.isFinite(y) && y >= 0 && y <= 60) out.years = Math.round(y);
+  }
+  if (typeof p.newsletter === 'boolean') out.newsletter = p.newsletter;
+  if (typeof p.photo === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo) && p.photo.length <= 60000) out.photo = p.photo;
+  if (p.privacy && typeof p.privacy === 'object') {
+    out.privacy = {};
+    for (const k of PRIVACY) if (typeof p.privacy[k] === 'boolean') out.privacy[k] = p.privacy[k];
+  }
+  if (!out.name && (out.first || out.last)) out.name = `${out.first || ''} ${out.last || ''}`.trim();
+  return out;
+}
+function parseProfile(text) { try { return JSON.parse(text) || {}; } catch { return {}; } }
+
+// ---------------------------------------------------------------- passwords
+
+function checkPasswordRules(pw) {
+  if (pw.length < 8) fail(400, 'Use a password of at least 8 characters.');
+  if (pw.length > 200) fail(400, 'That password is too long.');
+}
+
+async function derive(password, salt, iterations) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, key, 256));
+}
+async function hashPassword(password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const hash = await derive(password, salt, PBKDF2_ITERATIONS);
+  return `pbkdf2$${PBKDF2_ITERATIONS}$${b64(salt)}$${b64(hash)}`;
+}
+const DUMMY_SALT = new Uint8Array(16);
+async function verifyPassword(password, stored) {
+  const parts = String(stored || '').split('$');
+  if (parts.length !== 4 || parts[0] !== 'pbkdf2') {
+    await derive(password, DUMMY_SALT, PBKDF2_ITERATIONS);
+    return false;
+  }
+  const expected = unb64(parts[3]);
+  const actual = await derive(password, unb64(parts[2]), Number(parts[1]));
+  return actual.length === expected.length && crypto.subtle.timingSafeEqual(actual, expected);
+}
+function tempPassword() {
+  const alphabet = 'abcdefghjkmnpqrstuvwxyzACDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = crypto.getRandomValues(new Uint8Array(14));
+  return Array.from(bytes, b => alphabet[b % alphabet.length]).join('');
+}
+
+// ---------------------------------------------------------------- Google ID tokens
+
+let googleKeyCache = { keys: null, expires: 0 };
+async function googleKeys(force) {
+  if (!force && googleKeyCache.keys && Date.now() < googleKeyCache.expires) return googleKeyCache.keys;
+  const r = await fetch('https://www.googleapis.com/oauth2/v3/certs');
+  if (!r.ok) fail(502, 'Could not reach Google. Please try again.');
+  const maxAge = /max-age=(\d+)/.exec(r.headers.get('Cache-Control') || '');
+  googleKeyCache = { keys: (await r.json()).keys, expires: Date.now() + (maxAge ? Number(maxAge[1]) * 1000 : 3600000) };
+  return googleKeyCache.keys;
+}
+async function verifyGoogleToken(token, clientId) {
+  const parts = token.split('.');
+  if (parts.length !== 3) fail(400, 'Google sign-in returned an invalid token.');
+  let header, claims;
+  try { header = JSON.parse(new TextDecoder().decode(unb64(parts[0]))); claims = JSON.parse(new TextDecoder().decode(unb64(parts[1]))); }
+  catch { fail(400, 'Google sign-in returned an invalid token.'); }
+  if (header.alg !== 'RS256') fail(400, 'Google sign-in returned an invalid token.');
+  let jwk = (await googleKeys()).find(k => k.kid === header.kid);
+  if (!jwk) jwk = (await googleKeys(true)).find(k => k.kid === header.kid);
+  if (!jwk) fail(400, 'Google sign-in returned an invalid token.');
+  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  const valid = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, unb64(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+  const now = Date.now() / 1000;
+  if (!valid || claims.aud !== clientId || !['accounts.google.com', 'https://accounts.google.com'].includes(claims.iss) ||
+      !(claims.exp > now) || !claims.sub) fail(400, 'Google sign-in could not be verified. Please try again.');
+  return claims;
+}
+
+// ---------------------------------------------------------------- throttling
+
+async function throttle(env, rules) {
+  for (const [bucket, limit, windowMs] of rules) {
+    const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM auth_attempts WHERE bucket = ? AND ts > ?').bind(bucket, Date.now() - windowMs).first('n');
+    if (n >= limit) fail(429, 'Too many attempts. Please wait 15 minutes and try again.');
+  }
+}
+const note = (env, bucket) => env.DB.prepare('INSERT INTO auth_attempts (bucket, ts) VALUES (?, ?)').bind(bucket, Date.now()).run();
+async function prune(env) {
+  const now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM auth_attempts WHERE ts < ?').bind(now - DAY),
+    env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now),
+  ]);
+}
+
+// ---------------------------------------------------------------- helpers
+
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
+  });
+}
+async function readJson(req) {
+  if (!(req.headers.get('Content-Type') || '').includes('application/json')) fail(415, 'Send JSON.');
+  const text = await req.text();
+  if (text.length > MAX_BODY) fail(413, 'That is too much data. Try a smaller profile picture.');
+  try { const v = JSON.parse(text); return v && typeof v === 'object' ? v : {}; } catch { fail(400, 'Invalid JSON.'); }
+}
+function readCookie(req, name) {
+  for (const part of (req.headers.get('Cookie') || '').split(';')) {
+    const i = part.indexOf('=');
+    if (i > 0 && part.slice(0, i).trim() === name) return part.slice(i + 1).trim();
+  }
+  return '';
+}
+const clientIp = req => req.headers.get('CF-Connecting-IP') || 'local';
+function normEmail(v) {
+  const e = String(v || '').trim().toLowerCase();
+  return e.length <= 160 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : '';
+}
+async function sha256Hex(text) {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+  return Array.from(d, b => b.toString(16).padStart(2, '0')).join('');
+}
+const b64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+const b64url = bytes => b64(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function unb64(s) {
+  const t = String(s).replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(t + '='.repeat((4 - (t.length % 4)) % 4));
+  return Uint8Array.from(bin, c => c.charCodeAt(0));
+}
+
+// ---------------------------------------------------------------- forum
+
+const FORUM_IDS = new Set(['electrical', 'mechanical', 'plumbing', 'fire', 'piping', 'process', 'ic', 'bms', 'civil', 'cp',
+  'construction', 'tc', 'pm', 'codes', 'software', 'careers']);
+const REPORT_REASONS = ['Incorrect or unsafe technical content', 'Confidential or proprietary information', 'Disrespectful behaviour', 'Spam or promotion', 'Other'];
+const isMod = user => user && (user.role === 'admin' || user.role === 'moderator');
+const newId = prefix => prefix + crypto.randomUUID().replace(/-/g, '').slice(0, 20);
+
+async function forumRoute(req, env, path, method) {
+  let m;
+  if (path === '/api/forum' && method === 'GET') return json(await forumPayload(env, await currentUser(req, env)));
+  if (path === '/api/forum/threads' && method === 'POST') return createThread(req, env);
+  if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/replies$/)) && method === 'POST') return createReply(req, env, m[1]);
+  if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/accept$/)) && method === 'POST') return acceptReply(req, env, m[1]);
+  if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/close$/)) && method === 'POST') return closeThread(req, env, m[1]);
+  if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/view$/)) && method === 'POST') {
+    await env.DB.prepare('UPDATE forum_threads SET views = views + 1 WHERE id = ? AND deleted = 0').bind(m[1]).run();
+    return json({ ok: true });
+  }
+  if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})$/)) && method === 'DELETE') return deletePost(req, env, 'thread', m[1]);
+  if ((m = path.match(/^\/api\/forum\/replies\/([\w-]{4,40})$/)) && method === 'DELETE') return deletePost(req, env, 'reply', m[1]);
+  if ((m = path.match(/^\/api\/forum\/replies\/([\w-]{4,40})\/vote$/)) && method === 'POST') return voteReply(req, env, m[1]);
+  if (path === '/api/forum/reports' && method === 'POST') return createReport(req, env);
+  if (path === '/api/forum/reports' && method === 'GET') return listReports(req, env);
+  if ((m = path.match(/^\/api\/forum\/reports\/([\w-]{4,40})$/)) && method === 'POST') return resolveReport(req, env, m[1]);
+  fail(404, 'Not found.');
+}
+
+function authorView(row, prefix = 'a_') {
+  const id = row[prefix + 'id'];
+  if (!row[prefix + 'username']) return { id, username: '', name: 'Former member', discipline: '', country: '', spec: '', years: '' };
+  const p = parseProfile(row[prefix + 'profile']);
+  return {
+    id, username: row[prefix + 'username'], name: row[prefix + 'username'], discipline: p.discipline || '', // username only, never the full name
+    country: p.country || '', spec: (p.expertise || []).join(', '), years: p.years ?? '', role: row[prefix + 'role'] || 'member',
+  };
+}
+
+// The whole forum in one response. Fine while the community is small; paginate once it grows.
+async function forumPayload(env, user) {
+  const db = env.DB;
+  const [threads, replies, counts, mine] = await db.batch([
+    db.prepare(`SELECT t.*, u.id AS a_id, u.username AS a_username, u.profile AS a_profile, u.role AS a_role
+      FROM forum_threads t LEFT JOIN users u ON u.id = t.author_id WHERE t.deleted = 0 ORDER BY t.created_at DESC`),
+    db.prepare(`SELECT r.*, u.id AS a_id, u.username AS a_username, u.profile AS a_profile, u.role AS a_role
+      FROM forum_replies r JOIN forum_threads t ON t.id = r.thread_id LEFT JOIN users u ON u.id = r.author_id
+      WHERE r.deleted = 0 AND t.deleted = 0 ORDER BY r.created_at`),
+    db.prepare('SELECT v.reply_id, COUNT(*) AS n FROM forum_votes v JOIN forum_replies r ON r.id = v.reply_id WHERE r.deleted = 0 GROUP BY v.reply_id'),
+    db.prepare('SELECT v.reply_id FROM forum_votes v JOIN forum_replies r ON r.id = v.reply_id JOIN forum_threads t ON t.id = r.thread_id WHERE v.user_id = ? AND r.deleted = 0 AND t.deleted = 0').bind(user ? user.id : ''),
+  ]);
+  const helpful = Object.fromEntries(counts.results.map(r => [r.reply_id, r.n]));
+  const byThread = {};
+  for (const r of replies.results) {
+    (byThread[r.thread_id] ||= []).push({ id: r.id, author: authorView({ ...r, a_id: r.author_id }), date: r.created_at, text: r.text, helpful: helpful[r.id] || 0 });
+  }
+  return {
+    threads: threads.results.map(t => ({
+      id: t.id, author: authorView({ ...t, a_id: t.author_id }), forum: t.forum, sub: t.sub, title: t.title, body: t.body,
+      standard: t.standard, tags: safeJsonArray(t.tags), stage: t.stage, jurisdiction: t.jurisdiction, params: t.params,
+      closed: !!t.closed, accepted: t.accepted_reply_id || null, views: t.views, created: t.created_at,
+    })),
+    replies: byThread,
+    myVotes: mine.results.map(r => r.reply_id),
+    role: user ? user.role : 'guest',
+  };
+}
+function safeJsonArray(text) { try { const v = JSON.parse(text); return Array.isArray(v) ? v : []; } catch { return []; } }
+
+function text(v, min, max, label) {
+  const s = String(v ?? '').trim();
+  if (s.length < min) fail(400, `${label} is too short (at least ${min} characters).`);
+  if (s.length > max) fail(400, `${label} is too long (at most ${max} characters).`);
+  return s;
+}
+
+async function createThread(req, env) {
+  const user = await requireUser(req, env);
+  const b = await readJson(req);
+  const title = text(b.title, 12, 150, 'The title');
+  const body = text(b.body, 30, 8000, 'The description');
+  const standard = text(b.standard, 1, 160, 'The code or standard');
+  const forum = String(b.forum || '');
+  if (!FORUM_IDS.has(forum)) fail(400, 'Choose an engineering discipline.');
+  const sub = text(b.sub, 1, 100, 'The subforum');
+  const tags = (Array.isArray(b.tags) ? b.tags : []).filter(t => typeof t === 'string').map(t => t.trim().toLowerCase().slice(0, 30)).filter(Boolean).slice(0, 5);
+  if (!tags.length) fail(400, 'Add at least one engineering tag.');
+  await throttle(env, [[`thread:${user.id}`, 10, 3600000]]);
+  await note(env, `thread:${user.id}`);
+  const id = newId('t'), now = Date.now();
+  await env.DB.prepare(`INSERT INTO forum_threads (id, author_id, forum, sub, title, body, standard, tags, stage, jurisdiction, params, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(id, user.id, forum, sub, title, body, standard, JSON.stringify(tags),
+    String(b.stage || '').slice(0, 40), String(b.jurisdiction || '').trim().slice(0, 60), String(b.params || '').trim().slice(0, 300), now, now).run();
+  return json({ ...(await forumPayload(env, user)), created: id });
+}
+
+async function liveThread(env, id) {
+  return (await env.DB.prepare('SELECT * FROM forum_threads WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That discussion no longer exists.');
+}
+
+async function createReply(req, env, threadId) {
+  const user = await requireUser(req, env);
+  const thread = await liveThread(env, threadId);
+  if (thread.closed && !isMod(user)) fail(403, 'This discussion is closed.');
+  const body = text((await readJson(req)).text, 3, 8000, 'The response');
+  await throttle(env, [[`reply:${user.id}`, 30, 3600000]]);
+  await note(env, `reply:${user.id}`);
+  const id = newId('r'), now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO forum_replies (id, thread_id, author_id, text, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)').bind(id, threadId, user.id, body, now, now),
+    env.DB.prepare('UPDATE forum_threads SET updated_at = ? WHERE id = ?').bind(now, threadId),
+  ]);
+  return json({ ...(await forumPayload(env, user)), created: id });
+}
+
+async function voteReply(req, env, replyId) {
+  const user = await requireUser(req, env);
+  const reply = await env.DB.prepare('SELECT r.author_id FROM forum_replies r JOIN forum_threads t ON t.id = r.thread_id WHERE r.id = ? AND r.deleted = 0 AND t.deleted = 0').bind(replyId).first();
+  if (!reply) fail(404, 'That response no longer exists.');
+  if (reply.author_id === user.id) fail(400, 'You cannot vote for your own response.');
+  const { on } = await readJson(req);
+  if (on) await env.DB.prepare('INSERT OR IGNORE INTO forum_votes (reply_id, user_id, created_at) VALUES (?, ?, ?)').bind(replyId, user.id, Date.now()).run();
+  else await env.DB.prepare('DELETE FROM forum_votes WHERE reply_id = ? AND user_id = ?').bind(replyId, user.id).run();
+  return json(await forumPayload(env, user));
+}
+
+async function acceptReply(req, env, threadId) {
+  const user = await requireUser(req, env);
+  const thread = await liveThread(env, threadId);
+  if (thread.author_id !== user.id && !isMod(user)) fail(403, 'Only the person who asked, or a moderator, can choose the accepted solution.');
+  const { replyId } = await readJson(req);
+  if (replyId) {
+    const ok = await env.DB.prepare('SELECT 1 FROM forum_replies WHERE id = ? AND thread_id = ? AND deleted = 0').bind(replyId, threadId).first();
+    if (!ok) fail(400, 'That response is not part of this discussion.');
+  }
+  await env.DB.prepare('UPDATE forum_threads SET accepted_reply_id = ?, updated_at = ? WHERE id = ?').bind(replyId || null, Date.now(), threadId).run();
+  return json(await forumPayload(env, user));
+}
+
+async function closeThread(req, env, threadId) {
+  const user = await requireUser(req, env);
+  if (!isMod(user)) fail(403, 'Only moderators can close or reopen a discussion.');
+  await liveThread(env, threadId);
+  const { closed } = await readJson(req);
+  await env.DB.prepare('UPDATE forum_threads SET closed = ?, updated_at = ? WHERE id = ?').bind(closed ? 1 : 0, Date.now(), threadId).run();
+  return json(await forumPayload(env, user));
+}
+
+async function deletePost(req, env, type, id) {
+  const user = await requireUser(req, env);
+  const table = type === 'thread' ? 'forum_threads' : 'forum_replies';
+  const row = await env.DB.prepare(`SELECT author_id FROM ${table} WHERE id = ? AND deleted = 0`).bind(id).first();
+  if (!row) fail(404, 'That post no longer exists.');
+  if (row.author_id !== user.id && !isMod(user)) fail(403, 'You can only delete your own posts.');
+  const now = Date.now(), stmts = [env.DB.prepare(`UPDATE ${table} SET deleted = 1, deleted_by = ?, updated_at = ? WHERE id = ?`).bind(user.id, now, id)];
+  if (type === 'reply') stmts.push(env.DB.prepare('UPDATE forum_threads SET accepted_reply_id = NULL WHERE accepted_reply_id = ?').bind(id));
+  // Reports about removed content are settled automatically.
+  stmts.push(env.DB.prepare("UPDATE forum_reports SET status = 'removed', resolved_by = ?, resolved_at = ? WHERE target_type = ? AND target_id = ? AND status = 'open'").bind(user.id, now, type, id));
+  await env.DB.batch(stmts);
+  return json(await forumPayload(env, user));
+}
+
+async function createReport(req, env) {
+  const user = await requireUser(req, env);
+  const b = await readJson(req);
+  const type = b.targetType === 'thread' ? 'thread' : b.targetType === 'reply' ? 'reply' : fail(400, 'Unknown content.');
+  const targetId = String(b.targetId || '');
+  const table = type === 'thread' ? 'forum_threads' : 'forum_replies';
+  if (!/^[\w-]{4,40}$/.test(targetId) || !(await env.DB.prepare(`SELECT 1 FROM ${table} WHERE id = ? AND deleted = 0`).bind(targetId).first())) fail(404, 'That post no longer exists.');
+  const reason = REPORT_REASONS.includes(b.reason) ? b.reason : 'Other';
+  await throttle(env, [[`report:${user.id}`, 20, DAY]]);
+  await note(env, `report:${user.id}`);
+  await env.DB.prepare('INSERT INTO forum_reports (id, reporter_id, target_type, target_id, label, reason, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(newId('p'), user.id, type, targetId, String(b.label || '').slice(0, 200), reason, String(b.note || '').trim().slice(0, 800), Date.now()).run();
+  return json({ ok: true });
+}
+
+async function listReports(req, env) {
+  const user = await requireUser(req, env);
+  if (!isMod(user)) fail(403, 'Moderators only.');
+  const rows = await env.DB.prepare(`SELECT p.*, u.username AS reporter,
+      COALESCE(t.title, rt.title) AS thread_title, COALESCE(t.id, rr.thread_id) AS thread_id, COALESCE(t.body, rr.text) AS excerpt
+    FROM forum_reports p LEFT JOIN users u ON u.id = p.reporter_id
+    LEFT JOIN forum_threads t ON p.target_type = 'thread' AND t.id = p.target_id
+    LEFT JOIN forum_replies rr ON p.target_type = 'reply' AND rr.id = p.target_id
+    LEFT JOIN forum_threads rt ON rt.id = rr.thread_id
+    WHERE p.status = 'open' ORDER BY p.created_at DESC LIMIT 200`).all();
+  return json({
+    reports: rows.results.map(r => ({
+      id: r.id, targetType: r.target_type, targetId: r.target_id, label: r.label, reason: r.reason, note: r.note,
+      reporter: r.reporter || 'former member', created: r.created_at, threadId: r.thread_id, threadTitle: r.thread_title || '',
+      excerpt: String(r.excerpt || '').slice(0, 300),
+    })),
+  });
+}
+
+async function resolveReport(req, env, reportId) {
+  const user = await requireUser(req, env);
+  if (!isMod(user)) fail(403, 'Moderators only.');
+  const report = await env.DB.prepare("SELECT * FROM forum_reports WHERE id = ? AND status = 'open'").bind(reportId).first();
+  if (!report) fail(404, 'That report was already handled.');
+  const { action } = await readJson(req);
+  const now = Date.now();
+  if (action === 'remove') {
+    const table = report.target_type === 'thread' ? 'forum_threads' : 'forum_replies';
+    const stmts = [
+      env.DB.prepare(`UPDATE ${table} SET deleted = 1, deleted_by = ?, updated_at = ? WHERE id = ?`).bind(user.id, now, report.target_id),
+      env.DB.prepare("UPDATE forum_reports SET status = 'removed', resolved_by = ?, resolved_at = ? WHERE target_type = ? AND target_id = ? AND status = 'open'").bind(user.id, now, report.target_type, report.target_id),
+    ];
+    if (report.target_type === 'reply') stmts.push(env.DB.prepare('UPDATE forum_threads SET accepted_reply_id = NULL WHERE accepted_reply_id = ?').bind(report.target_id));
+    await env.DB.batch(stmts);
+  } else if (action === 'dismiss') {
+    await env.DB.prepare("UPDATE forum_reports SET status = 'dismissed', resolved_by = ?, resolved_at = ? WHERE id = ?").bind(user.id, now, reportId).run();
+  } else fail(400, 'Unknown action.');
+  return json({ ok: true });
+}
+
+// ---------------------------------------------------------------- members chat
+// Members only, for reading and writing. Clients poll GET /api/chat?room=..&since=.. while the panel is open:
+// the first call returns the latest 100 messages, later calls only rows created or deleted after `since`.
+
+const CHAT_ROOMS = new Set(['general', 'electrical', 'mechanical', 'civil', 'plumbing', 'fire', 'exams']);
+
+function chatView(row, me) {
+  const a = authorView(row);
+  return {
+    id: row.id, room: row.room, body: row.deleted ? '' : row.body, deleted: !!row.deleted, created: row.created_at, updated: row.updated_at,
+    author: { username: a.username, name: a.name, role: a.role || 'member' }, own: row.author_id === me.id,
+  };
+}
+
+const CHAT_SELECT = `SELECT c.*, u.id AS a_id, u.username AS a_username, u.profile AS a_profile, u.role AS a_role
+  FROM chat_messages c LEFT JOIN users u ON u.id = c.author_id`;
+
+async function chatRoute(req, env, path, method) {
+  const user = await currentUser(req, env);
+  if (!user) fail(401, 'Log in to use Members Chat.');
+  let m;
+  if (path === '/api/chat' && method === 'GET') {
+    const url = new URL(req.url), room = url.searchParams.get('room') || 'general';
+    if (!CHAT_ROOMS.has(room)) fail(400, 'Unknown chat room.');
+    const since = Number(url.searchParams.get('since')) || 0;
+    const now = Date.now(); // taken before the query, so nothing written meanwhile is skipped by the next poll
+    const rows = since > 0
+      ? await env.DB.prepare(`${CHAT_SELECT} WHERE c.room = ? AND c.updated_at >= ? ORDER BY c.created_at LIMIT 200`).bind(room, since).all()
+      : await env.DB.prepare(`SELECT * FROM (${CHAT_SELECT} WHERE c.room = ? AND c.deleted = 0 ORDER BY c.created_at DESC LIMIT 100) ORDER BY created_at`).bind(room).all();
+    return json({ room, messages: rows.results.map(r => chatView(r, user)), role: user.role, now });
+  }
+  if (path === '/api/chat' && method === 'POST') {
+    const b = await readJson(req);
+    const room = String(b.room || '');
+    if (!CHAT_ROOMS.has(room)) fail(400, 'Unknown chat room.');
+    const body = text(b.body, 1, 1000, 'The message');
+    await throttle(env, [[`chat-min:${user.id}`, 10, 60000], [`chat-day:${user.id}`, 500, 86400000]]);
+    await note(env, `chat-min:${user.id}`);
+    await note(env, `chat-day:${user.id}`);
+    const id = newId('m'), now = Date.now();
+    await env.DB.prepare('INSERT INTO chat_messages (id, room, author_id, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind(id, room, user.id, body, now, now).run();
+    const row = await env.DB.prepare(`${CHAT_SELECT} WHERE c.id = ?`).bind(id).first();
+    return json({ message: chatView(row, user) });
+  }
+  if ((m = path.match(/^\/api\/chat\/([\w-]{4,40})$/)) && method === 'DELETE') {
+    const msg = await env.DB.prepare('SELECT * FROM chat_messages WHERE id = ? AND deleted = 0').bind(m[1]).first();
+    if (!msg) fail(404, 'That message was already deleted.');
+    if (msg.author_id !== user.id && !isMod(user)) fail(403, 'You can only delete your own messages.');
+    await env.DB.prepare('UPDATE chat_messages SET deleted = 1, deleted_by = ?, updated_at = ? WHERE id = ?').bind(user.id, Date.now(), msg.id).run();
+    return json({ ok: true });
+  }
+  fail(404, 'Not found.');
+}
