@@ -1180,3 +1180,44 @@ PAGE_PATCHES += [
               + _S('', '#actTabs > button.tab[aria-pressed="true"]') + '{background-color:#0071e3!important;border-color:#0071e3!important;color:#fff!important}'),
         'iph-std-colors') + "</body>"),
 ]
+
+# ---------------------------------------------------------------------------
+# Motion: one timing everywhere.
+#   hover / focus / selected changes 0.15s ease · panels open with a 0.2s fade and 6px rise
+#   backdrops fade in over 0.2s · scroll reveals keep their own 0.5s · reduced motion turns it all off
+_MOTION_STATE = ('transition-property:background-color,border-color,color,box-shadow,opacity,transform!important;'
+                 'transition-duration:.15s!important;transition-timing-function:ease!important')
+# translate/scale (not transform) so panels that centre themselves with a transform stay put.
+_MOTION_KEYFRAMES = ('@keyframes iph-enter{from{opacity:0;translate:0 6px;scale:.98}to{opacity:1;translate:0 0;scale:1}}'
+                     '@keyframes iph-fade{from{opacity:0}to{opacity:1}}')
+_MOTION_REDUCE = ('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;'
+                  'animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}')
+
+def std_motion_css(state='', enter='', fade=''):
+    B = lambda sel: _S('', ','.join(f'{x.strip()}:not(#iph-b)' for x in sel.split(',')))
+    css = ''
+    if state: css += f'{B(state)}{{{_MOTION_STATE}}}'
+    if enter: css += f'{B(enter)}{{animation:iph-enter .2s cubic-bezier(.2,.8,.2,1) both!important}}'
+    if fade: css += f'{B(fade)}{{animation:iph-fade .2s ease both!important}}'
+    return css
+
+def std_motion_style(state='', enter='', fade='', escape=False):
+    # Keyframes and the reduced-motion rule sit outside the layers so they always apply.
+    html = std_style(std_motion_css(state, enter, fade), 'iph-std-motion') + f'<style id="iph-std-motion-base">{_MOTION_KEYFRAMES}{_MOTION_REDUCE}</style>'
+    return html.replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') if escape else html
+
+_STATE = ('button:not(.reveal),a:not(.reveal),input,select,textarea,summary,[role=tab],.tab-btn,'
+          '.iph-learn-pick,.iph-resource-card,.sc35-discipline-card,article.mcard,.tile,.ip36-card')
+
+MAIN_PATCHES += [
+    ('</head>', std_motion_style(
+        state=_STATE,
+        enter='#modalRoot .modal,#iphChatPanel:not([hidden]),#iphAccMenu:not([hidden]),.site-menu-panel:not([hidden])',
+        fade='.modal-overlay') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_motion_style(state=_STATE, enter='dialog[open]', escape=True) + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+PAGE_PATCHES += [
+    (page, "</body>", std_motion_style(state=_STATE, enter='.overlay .modal', fade='.overlay') + "</body>")
+    for page in ("pages/engineeringkit.html", "pages/forums.html", "pages/members.html", "pages/prc-statistics.html")
+]
