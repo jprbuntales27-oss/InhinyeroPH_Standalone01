@@ -1306,3 +1306,61 @@ PAGE_PATCHES += [
         std_grid_css([('html body .overview-split:not(#iph-std)', *_SIDE_R, 901)])
         + std_gap_css('.ref-trend-kpis'), 'iph-std-grid') + "</body>"),
 ]
+
+
+# ---------------- Footers: every page shows the same site footer.
+# The full-page tools (Tool Kit, Forum, Members, Exam Trends, Contribution) run in frames that cover the main
+# document, so its footer is hidden there. Forum, Members and Exam Trends had their own copies (each styled
+# differently, without the Privacy/Terms links); Tool Kit and Contribution had none. Each frame now shows a clone of
+# the main footer with its computed styles (re-copied on resize so its breakpoints follow), and clicks are passed to
+# the real footer links so they behave the same. The small page notes share one style.
+_SITE_FOOTER_JS = r"""(function(){
+var T;try{T=window.top.document}catch(e){return}
+if(!T||T===document)return;
+var SKIP=/^(width|height|inline-size|block-size|transform-origin|perspective-origin|grid-template-(columns|rows|areas)|margin-(left|right|inline-start|inline-end)|transition.*|animation.*)$/;
+var box=null,lastW=0,timer=0;
+function copy(s,d){var cs=T.defaultView.getComputedStyle(s),keep=/^(img|svg|path|circle|rect|line|polyline|g)$/i.test(s.tagName)||!!s.closest('.brand');
+for(var i=0;i<cs.length;i++){var p=cs[i];if(p.indexOf('--')===0||/^(transition|animation)/.test(p))continue;if(!keep&&SKIP.test(p))continue;d.style.setProperty(p,cs.getPropertyValue(p),'important')}
+if(keep)return;var ml=cs.marginLeft,mr=cs.marginRight,c=ml===mr&&parseFloat(ml)>0;
+d.style.setProperty('margin-left',c?'auto':ml,'important');d.style.setProperty('margin-right',c?'auto':mr,'important');
+if(c&&parseFloat(cs.width)<parseFloat(cs.maxWidth)-0.5)d.style.setProperty('width','calc(100% - '+2*parseFloat(ml)+'px)','important');
+if(cs.display.indexOf('grid')>=0){var w=cs.gridTemplateColumns.split(' ').map(parseFloat).filter(function(n){return n>0});
+if(w.length)d.style.setProperty('grid-template-columns',w.map(function(n){return 'minmax(0,'+(n/w[0]).toFixed(4)+'fr)'}).join(' '),'important')}}
+function place(){var s=box.style,de=document.documentElement;
+s.setProperty('grid-column','1 / -1','important');s.setProperty('position','relative','important');s.setProperty('z-index','30','important');s.setProperty('margin-left','0px','important');s.setProperty('margin-right','0px','important');
+s.setProperty('max-width','none','important');s.setProperty('box-sizing','border-box','important');s.setProperty('width',de.clientWidth+'px','important');
+s.setProperty('margin-left',-(box.getBoundingClientRect().left+(window.scrollX||0))+'px','important');
+s.setProperty('margin-bottom',-(parseFloat(getComputedStyle(document.body).paddingBottom)||0)+'px','important')}
+function build(){var src=T.querySelector('body > footer');if(!src||!src.querySelector('.footer-grid')||!document.body)return;
+lastW=document.documentElement.clientWidth;var cl=src.cloneNode(true),a=[src].concat([].slice.call(src.querySelectorAll('*'))),b=[cl].concat([].slice.call(cl.querySelectorAll('*'))),i;
+for(i=0;i<a.length;i++)copy(a[i],b[i]);
+for(i=0;i<b.length;i++){b[i].removeAttribute('id');b[i].removeAttribute('class')}
+var la=src.querySelectorAll('a,button');[].forEach.call(cl.querySelectorAll('a,button'),function(el,k){var o=la[k];if(!o)return;
+if(o.href)el.setAttribute('href',o.href);el.setAttribute('target','_top');
+el.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();o.click()})});
+cl.setAttribute('data-iph-site-footer','');
+if(box)box.replaceWith(cl);else{var old=document.querySelector('footer:not([data-iph-site-footer]) .footer-grid');old=old&&old.closest('footer');
+if(old){old.style.setProperty('display','none','important');old.after(cl)}else document.body.appendChild(cl)}
+box=cl;place()}
+function soon(){clearTimeout(timer);timer=setTimeout(function(){if(!box||document.documentElement.clientWidth!==lastW)build();else place()},150)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+window.addEventListener('load',function(){box?place():build()});window.addEventListener('resize',soon);
+})();"""
+_NOTE_FOOTER_CSS = ('html body footer:not([data-iph-site-footer]):not(:has(.footer-grid)):not(#iph-std):not(#iph-b){'
+                    'margin:32px 0 0!important;padding:16px 0 0!important;border:0!important;border-top:1px solid #d2d2d7!important;'
+                    'background:none!important;box-shadow:none!important;font-size:12px!important;line-height:1.5!important;'
+                    'color:#6e6e73!important;text-align:left!important}')
+PAGE_PATCHES += [
+    (page, "</body>", std_style(_NOTE_FOOTER_CSS, 'iph-std-footer')
+     + '<script id="iph-site-footer">' + _SITE_FOOTER_JS + '</script></body>')
+    for page in ("pages/engineeringkit.html", "pages/forums.html", "pages/members.html",
+                 "pages/prc-statistics.html", "pages/contribution.html")
+]
+PAGE_PATCHES += [
+    # Contribution's note sat outside the content column; line it up with <main> (1280px max, 24px gutters).
+    ("pages/contribution.html", "</body>", std_style(
+        'html body > footer:not([data-iph-site-footer]):not(#iph-std):not(#iph-b):not(#iph-c){'
+        'box-sizing:border-box!important;width:auto!important;max-width:1280px!important;'
+        'margin-left:max(24px,calc((100% - 1280px) / 2))!important;margin-right:max(24px,calc((100% - 1280px) / 2))!important}',
+        'iph-std-footer-note') + "</body>"),
+]
