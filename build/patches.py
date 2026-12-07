@@ -123,7 +123,7 @@ PATCHES = [
     ("33",
      "const allMembers=()=>me?[meMember()]:[];",
      "let directoryMembers=[];\n"
-     "function loadDirectory(force){if(!IPH_ACC)return;IPH_ACC.members(force).then(list=>{directoryMembers=list.map(m=>({...m,certs:(m.certs||[]).map(name=>({name,verified:false})),expertise:m.expertise||[]}));refreshAll()}).catch(e=>console.warn('Directory unavailable:',e.message))}\n"
+     "function loadDirectory(force){if(!IPH_ACC)return;const R=document.documentElement;R.classList.add('iph-loading');IPH_ACC.members(force).finally(()=>R.classList.remove('iph-loading')).then(list=>{directoryMembers=list.map(m=>({...m,certs:(m.certs||[]).map(name=>({name,verified:false})),expertise:m.expertise||[]}));refreshAll()}).catch(e=>console.warn('Directory unavailable:',e.message))}\n"
      "const allMembers=()=>{const others=directoryMembers.filter(m=>!me||m.username!==me.username);return me?[meMember(),...others]:others};"),
     ("33",
      "refreshAll();\nrouteMember(window.IPH_START",
@@ -208,11 +208,11 @@ function applyForum(d){
   S.accepted={};S.closed={};d.threads.forEach(t=>{S.accepted[t.id]=t.accepted||null;S.closed[t.id]=!!t.closed});
   S.viewed={};forumLive=true;save();return d}
 function forumMutate(method,path,body){return forumApi(method,path,body).then(applyForum)}
-function forumLoad(){if(!FACC)return;FACC.ready.then(()=>{if(!FACC.available)return;return forumApi('GET','/api/forum').then(d=>{applyForum(d);renderAll()})}).catch(e=>console.warn('Forum unavailable:',e.message))}"""
+function forumLoad(){if(!FACC)return;const R=document.documentElement;R.classList.add('iph-loading');FACC.ready.then(()=>{if(!FACC.available)return;return forumApi('GET','/api/forum').then(d=>{applyForum(d);renderAll()})}).catch(e=>console.warn('Forum unavailable:',e.message)).finally(()=>R.classList.remove('iph-loading'))}"""
 
 FORUM_REPORTS = r"""function openReports(){
   if(canModerate()&&forumLive){
-    openModal('Flagged content','MODERATION','<p style="color:var(--muted)">Loading reports…</p>');
+    openModal('Flagged content','MODERATION','<div class="iph-std-loading" role="status"><span class="iph-std-spinner" aria-hidden="true"></span>Loading reports…</div>');
     const draw=()=>forumApi('GET','/api/forum/reports').then(d=>{
       const body=d.reports.length?d.reports.map(r=>`<div class="post" style="margin:0 0 10px"><strong>${esc(r.label||r.targetType)}</strong><div class="dmeta">${esc(r.reason)} · reported by @${esc(r.reporter)} · ${fmt(r.created)}</div>${r.note?`<p style="margin:6px 0 0">${esc(r.note)}</p>`:''}${r.excerpt?`<blockquote style="margin:8px 0;padding:6px 10px;border-left:3px solid #ddd;color:var(--muted)">${esc(r.excerpt)}</blockquote>`:''}<div class="post-actions">${r.threadId?`<button class="btn btn-outline btn-sm" data-open="${esc(r.threadId)}" type="button">View discussion</button>`:''}<button class="btn btn-outline btn-sm" data-resolve="${esc(r.id)}" data-how="remove" type="button">Remove content</button><button class="btn btn-outline btn-sm" data-resolve="${esc(r.id)}" data-how="dismiss" type="button">Dismiss report</button></div></div>`).join(''):'<p style="color:var(--muted)">No open reports.</p>';
       const mb=document.querySelector('#overlay .modal-body');if(mb)mb.innerHTML=body;
@@ -323,7 +323,7 @@ CHAT_LIVE = r"""function save(){try{localStorage.setItem(key,JSON.stringify(stat
   messages.append(el('div','ich-note','Messages are visible to all signed-in members. Keep it professional: moderators can remove messages.'));
   if(chatErr)messages.append(el('div','ich-note',chatErr));
   const list=liveRoom===room.id?serverMsgs:[];
-  if(!list.length)messages.append(el('div','ich-note',firstLoad||liveRoom!==room.id?'Loading messages…':'No messages yet in '+room.label+'. Start the conversation.'));
+  if(!list.length){const busy=firstLoad||liveRoom!==room.id;const n=el('div',busy?'ich-note iph-std-loading':'ich-note',busy?'Loading messages…':'No messages yet in '+room.label+'. Start the conversation.');if(busy){n.setAttribute('role','status');n.insertAdjacentHTML('afterbegin','<span class="iph-std-spinner" aria-hidden="true"></span>')}messages.append(n)}
   const mod=ACC.user.role==='admin'||ACC.user.role==='moderator';
   list.forEach(item=>{const row=el('div','ich-message'+(item.own?' own':''));const avatar=el('span','ich-avatar',initials(item.author.name));avatar.setAttribute('aria-hidden','true');
    const content=el('div','ich-message-body');const author=el('div','ich-author',String(item.author.name).slice(0,40));
@@ -1081,4 +1081,541 @@ PAGE_PATCHES += [
         i16='.ref-forum-views > button svg,.iph-community-title .btn svg'), 'iph-std-icons') + "</body>"),
     ("pages/members.html", "</body>", std_style(std_icon_css(
         i18='.iph-community-tabstrip > a svg,.toggle > button svg,button.icon-btn svg'), 'iph-std-icons') + "</body>"),
+]
+
+# ---------------------------------------------------------------------------
+# Tab icons for Forum and Exam Trends, the two tab bars that had none.
+# 18px line icons at a 1.8 stroke, matching the other sections' tabs.
+def tab_icon_script(selector, attr, icons):
+    import json
+    return ("<script id=\"iph-tab-icons\">(function(){var I=" + json.dumps(icons) + ";"
+            "function run(){document.querySelectorAll(" + json.dumps(selector) + ").forEach(function(b){"
+            "if(b.querySelector('svg.iph-tab-icon'))return;var p=I[b.getAttribute(" + json.dumps(attr) + ")||''];if(!p)return;"
+            "b.insertAdjacentHTML('afterbegin','<svg class=\"iph-tab-icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" "
+            "fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" "
+            "style=\"width:18px;height:18px;flex:none\">'+p+'</svg>')})}"
+            "run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})})();</script>")
+
+_FORUM_TAB_ICONS = {
+    '': '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',
+    'design,codes': '<path d="M3 21l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L7 20z"/><path d="M14.5 6.5l3 3"/>',
+    'construction,tc': '<path d="M3 18h18"/><path d="M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8.3V5h4v3.3"/>',
+    'pm': '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 13l2 2 4-4"/>',
+    'careers': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/>',
+}
+_TRENDS_TAB_ICONS = {
+    'overview': '<path d="M3 20h18"/><path d="M6 20v-7M11 20V5M16 20v-9M21 20v-4"/>',
+    'disciplines': '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    'schools': '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5"/>',
+    'trends': '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    'regions': '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    'data': '<ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13"/><path d="M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/>',
+    'quality': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/>',
+}
+PAGE_PATCHES += [
+    ("pages/forums.html", "</body>", tab_icon_script('#viewNav > button', 'data-ref-group', _FORUM_TAB_ICONS) + "</body>"),
+    ("pages/prc-statistics.html", "</body>", tab_icon_script('nav.module-tabs > button', 'data-page', _TRENDS_TAB_ICONS) + "</body>"),
+]
+
+# ---------------------------------------------------------------------------
+# Colours: one palette everywhere.
+#   text #1d1d1f / #6e6e73 / #86868b · blue text (kickers, links) #0066cc · blue fills #0071e3
+#   borders #e8e8ed (soft) and #d2d2d7 (fields) · surfaces #fff, #f5f5f7, light blue #e8f2ff
+#   status tints red / orange / green at 12%
+def std_color_css(blue_text='', text='', text2='', soft_border='', blue_border='', surface='', blue_bg='',
+                  dark_bg='', fill='', red='', orange='', green='', extra=''):
+    B = lambda sel: _S('', ','.join(f'{x.strip()}:not(#iph-b)' for x in sel.split(',')))
+    rules = [
+        (blue_text, 'color:#0066cc!important'),
+        (text, 'color:#1d1d1f!important'),
+        (text2, 'color:#6e6e73!important'),
+        (soft_border, 'border-color:#e8e8ed!important'),
+        (blue_border, 'border-color:#c5dfff!important'),
+        (surface, 'background-color:#f5f5f7!important'),
+        (blue_bg, 'background-color:#e8f2ff!important'),
+        (dark_bg, 'background-color:#1d1d1f!important'),
+        (fill, 'background-color:#0071e3!important'),
+        (red, 'background-color:rgba(255,59,48,.12)!important'),
+        (orange, 'background-color:rgba(255,149,0,.12)!important'),
+        (green, 'background-color:rgba(52,199,89,.12)!important'),
+    ]
+    return ''.join(f'{B(sel)}{{{decl}}}' for sel, decl in rules if sel) + extra
+
+MAIN_PATCHES += [
+    ('</head>', std_style(std_color_css(
+        blue_text='.eyebrow:not(.callout .eyebrow),.sc35-kicker,.iph-std-kicker,.iph-wn-eyebrow,.ph-value-number',
+        text2='.wm-stat > small,.editorial-quick span > small',
+        soft_border='.sc35-disclaimer,#cost-estimate .container > details,.wm-stage',
+        blue_border='#aboutTeaser > .container',
+        surface='ol.iph-learn-steps > li,.iph-learn-progress',
+        blue_bg='#aboutTeaser > .container',
+        dark_bg='.callout',
+        red='.prc-event.filing,.prc-key.filing > .prc-legend-icon,.ph-value-number.rose',
+        orange='.prc-event.target,.prc-key.target > .prc-legend-icon',
+        green='.prc-key.released > .prc-legend-icon')
+        + std_fields_css(full='#cost-estimate .estimate-meta *', compact='#cost-estimate .estimate-sheet td *'),
+        'iph-std-colors') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_color_css(
+        text='.ip36-quick-tool > strong',
+        soft_border='.ip36-labor-footnote,.ip36-about',
+        red='.ip36-icon.ip36-red'), 'iph-std-colors')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_color_css(blue_text='.eyebrow'), 'iph-std-colors') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(std_color_css(
+        blue_text='.eyebrow',
+        fill='.latest-item > .rate',
+        red='.card.kpi:nth-child(4) > .symbol'),
+        'iph-std-colors') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_color_css(
+        blue_text='.iph-community-kicker',
+        soft_border='#center,.dlist,.seg,.tagcloud > button,#mapStage',
+        surface='.seg'), 'iph-std-colors') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_color_css(
+        blue_text='.iph-community-kicker,div.stat > strong',
+        soft_border='.filter-row > .toggle,article.mcard .mstats,.card-arcana > .badge-link,#lbPeriod,.members-side > .side-panel,button.icon-btn',
+        extra=_S('', '#actTabs > button.tab[aria-pressed="false"]') + '{border-color:rgba(134,134,139,.45)!important}'
+              + _S('', '#actTabs > button.tab[aria-pressed="true"]') + '{background-color:#0071e3!important;border-color:#0071e3!important;color:#fff!important}'),
+        'iph-std-colors') + "</body>"),
+]
+
+# ---------------------------------------------------------------------------
+# Motion: one timing everywhere.
+#   hover / focus / selected changes 0.15s ease · panels open with a 0.2s fade and 6px rise
+#   backdrops fade in over 0.2s · scroll reveals keep their own 0.5s · reduced motion turns it all off
+_MOTION_STATE = ('transition-property:background-color,border-color,color,box-shadow,opacity,transform!important;'
+                 'transition-duration:.15s!important;transition-timing-function:ease!important')
+# translate/scale (not transform) so panels that centre themselves with a transform stay put.
+_MOTION_KEYFRAMES = ('@keyframes iph-enter{from{opacity:0;translate:0 6px;scale:.98}to{opacity:1;translate:0 0;scale:1}}'
+                     '@keyframes iph-fade{from{opacity:0}to{opacity:1}}')
+_MOTION_REDUCE = ('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;'
+                  'animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}')
+
+def std_motion_css(state='', enter='', fade=''):
+    B = lambda sel: _S('', ','.join(f'{x.strip()}:not(#iph-b)' for x in sel.split(',')))
+    css = ''
+    if state: css += f'{B(state)}{{{_MOTION_STATE}}}'
+    if enter: css += f'{B(enter)}{{animation:iph-enter .2s cubic-bezier(.2,.8,.2,1) both!important}}'
+    if fade: css += f'{B(fade)}{{animation:iph-fade .2s ease both!important}}'
+    return css
+
+def std_motion_style(state='', enter='', fade='', escape=False):
+    # Keyframes and the reduced-motion rule sit outside the layers so they always apply.
+    html = std_style(std_motion_css(state, enter, fade), 'iph-std-motion') + f'<style id="iph-std-motion-base">{_MOTION_KEYFRAMES}{_MOTION_REDUCE}</style>'
+    return html.replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') if escape else html
+
+_STATE = ('button:not(.reveal),a:not(.reveal),input,select,textarea,summary,[role=tab],.tab-btn,'
+          '.iph-learn-pick,.iph-resource-card,.sc35-discipline-card,article.mcard,.tile,.ip36-card')
+
+MAIN_PATCHES += [
+    ('</head>', std_motion_style(
+        state=_STATE,
+        enter='#modalRoot .modal,#iphChatPanel:not([hidden]),#iphAccMenu:not([hidden]),.site-menu-panel:not([hidden])',
+        fade='.modal-overlay') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_motion_style(state=_STATE, enter='dialog[open]', escape=True) + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+PAGE_PATCHES += [
+    (page, "</body>", std_motion_style(state=_STATE, enter='.overlay .modal', fade='.overlay') + "</body>")
+    for page in ("pages/engineeringkit.html", "pages/forums.html", "pages/members.html", "pages/prc-statistics.html")
+]
+
+# ---------------------------------------------------------------------------
+# Shadows and borders: one elevation scale, one border weight.
+#   resting cards: no shadow · hover: 0 4px 14px (cards standard) · selected tab: 0 1px 2px
+#   pop-overs, toasts, tooltips, floating buttons: 0 12px 32px rgba(29,29,31,.12) · modals: 0 24px 60px (modal standard)
+#   focus rings: 3px blue · borders 1px solid; footer divider 1px #d2d2d7
+_POP_SHADOW = '0 12px 32px rgba(29,29,31,.12)'
+def std_depth_css(flat='', pop='', focus='', footer='', active_bar=''):
+    B = lambda sel: _S('', ','.join(f'{x.strip()}:not(#iph-b)' for x in sel.split(',')))
+    rules = [
+        (flat, 'box-shadow:none!important'),
+        (pop, f'box-shadow:{_POP_SHADOW}!important'),
+        (focus, 'border-color:#0071e3!important;box-shadow:0 0 0 3px rgba(0,113,227,.15)!important'),
+        (footer, 'border-top:1px solid #d2d2d7!important'),
+        (active_bar, 'box-shadow:inset 3px 0 0 #0071e3!important'),
+    ]
+    return ''.join(f'{B(sel)}{{{decl}}}' for sel, decl in rules if sel)
+
+MAIN_PATCHES += [
+    ('</head>', std_style(std_depth_css(
+        flat='.about-card,.method-card,#prcMonths .prc-month',
+        pop='.toast,#toast,.dock-menu,.wm-tip,#iphAccMenu,button[aria-label="Open Members Chat"]',
+        focus='.browse-search:focus-within,.all-course-search:focus-within'), 'iph-std-depth') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_depth_css(pop='#toast'), 'iph-std-depth')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_depth_css(pop='#toast,.toast', footer='footer'), 'iph-std-depth') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(std_depth_css(pop='#toast,.toast,.tooltip,#tooltip', footer='footer'), 'iph-std-depth') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_depth_css(pop='#toast', focus='.search-big:focus-within'), 'iph-std-depth') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_depth_css(pop='#toast', focus='.search-big:focus-within',
+        active_bar='.members-side nav a[aria-current="true"],.members-side nav a[aria-current="page"]'), 'iph-std-depth') + "</body>"),
+]
+
+# ---------------------------------------------------------------------------
+# Layouts and grids: one grid system.
+#   content column max 1280px, aligned with the header logo on every page
+#   sidebars 260px with a 24px gutter on wide screens (>1100px), 235px with 16px below that
+#   card grids 16px gaps
+def std_grid_css(rules):
+    """rules: list of (selector, wide_cols, mid_cols, mid_min) — mid applies from mid_min px to 1100px."""
+    css = ''
+    for sel, wide, mid, mid_min in rules:
+        css += f'@media (min-width:1101px){{{sel}{{grid-template-columns:{wide}!important;column-gap:24px!important}}}}'
+        if mid:
+            css += f'@media (min-width:{mid_min}px) and (max-width:1100px){{{sel}{{grid-template-columns:{mid}!important;column-gap:16px!important}}}}'
+    return css
+
+def std_gap_css(sel):
+    return f"{_S('', ','.join(f'{x.strip()}:not(#iph-b)' for x in sel.split(',')))}{{column-gap:16px!important;row-gap:16px!important}}"
+
+_SIDE_L = ('260px minmax(0,1fr)', '235px minmax(0,1fr)')
+_SIDE_R = ('minmax(0,1fr) 260px', 'minmax(0,1fr) 235px')
+
+MAIN_PATCHES += [
+    ('</head>', std_style(
+        std_grid_css([('html body #calculators .sc35-shell:not(#iph-std)', *_SIDE_L, 821)])
+        + std_gap_css('#prcMonths'), 'iph-std-grid') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_gap_css('.ip36-cards,.ref-cost-lower'), 'iph-std-grid')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(
+        # The page body is the grid here; widen it by its own 24px padding so the content lines up at 1280px.
+        'html body:not(#iph-std){max-width:1328px!important}'
+        + std_grid_css([('html body:not(#iph-std)', *_SIDE_L, 981)])
+        # Phones: stack the sidebar above the content, like the other sidebar pages.
+        + '@media (max-width:700px){html body:not(#iph-std){grid-template-columns:minmax(0,1fr)!important}}'
+        + std_gap_css('#chips,#quickGrid'), 'iph-std-grid') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(
+        # Wide screens: left sidebar, topics and the community panel (#right) in its own 260px column, like the
+        # Members and Exam Trends side panels. Below 1101px #right spans a full row under the topics.
+        std_grid_css([('html body #layout:not(#iph-std):not(#iph-b):not(#iph-g)',
+                       '260px minmax(0,1fr) 260px', _SIDE_L[1], 701)])
+        + '@media (min-width:1101px){html body #layout:not(#iph-std) > #right{grid-column:3!important;grid-row:1!important}}'
+        # Keep grid children and the search row inside their column (it ran 12px off-screen on phones).
+        + 'html body #layout:not(#iph-std) > *{min-width:0!important}'
+        + 'html body #center .tool-row:not(#iph-std),html body #center .search-big:not(#iph-std){max-width:100%!important;min-width:0!important;box-sizing:border-box!important}',
+        'iph-std-grid') + "</body>"),
+    ("pages/members.html", "</body>", std_style(
+        std_grid_css([('html body .members-shell:not(#iph-std)', *_SIDE_R, 701)])
+        + std_gap_css('.filter-row,#feed'), 'iph-std-grid') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(
+        std_grid_css([('html body .overview-split:not(#iph-std)', *_SIDE_R, 901)])
+        + std_gap_css('.ref-trend-kpis'), 'iph-std-grid') + "</body>"),
+]
+
+
+# ---------------- Footers: every page shows the same site footer.
+# The full-page tools (Tool Kit, Forum, Members, Exam Trends, Contribution) run in frames that cover the main
+# document, so its footer is hidden there. Forum, Members and Exam Trends had their own copies (each styled
+# differently, without the Privacy/Terms links); Tool Kit and Contribution had none. Each frame now shows a clone of
+# the main footer with its computed styles (re-copied on resize so its breakpoints follow), and clicks are passed to
+# the real footer links so they behave the same. The small page notes share one style.
+_SITE_FOOTER_JS = r"""(function(){
+var T;try{T=window.top.document}catch(e){return}
+if(!T||T===document)return;
+var SKIP=/^(width|height|inline-size|block-size|transform-origin|perspective-origin|grid-template-(columns|rows|areas)|margin-(left|right|inline-start|inline-end)|transition.*|animation.*)$/;
+var box=null,lastW=0,timer=0;
+function copy(s,d){var cs=T.defaultView.getComputedStyle(s),keep=/^(img|svg|path|circle|rect|line|polyline|g)$/i.test(s.tagName)||!!s.closest('.brand');
+for(var i=0;i<cs.length;i++){var p=cs[i];if(p.indexOf('--')===0||/^(transition|animation)/.test(p))continue;if(!keep&&SKIP.test(p))continue;d.style.setProperty(p,cs.getPropertyValue(p),'important')}
+if(keep)return;var ml=cs.marginLeft,mr=cs.marginRight,c=ml===mr&&parseFloat(ml)>0;
+d.style.setProperty('margin-left',c?'auto':ml,'important');d.style.setProperty('margin-right',c?'auto':mr,'important');
+if(c&&parseFloat(cs.width)<parseFloat(cs.maxWidth)-0.5)d.style.setProperty('width','calc(100% - '+2*parseFloat(ml)+'px)','important');
+if(cs.display.indexOf('grid')>=0){var w=cs.gridTemplateColumns.split(' ').map(parseFloat).filter(function(n){return n>0});
+if(w.length)d.style.setProperty('grid-template-columns',w.map(function(n){return 'minmax(0,'+(n/w[0]).toFixed(4)+'fr)'}).join(' '),'important')}}
+function place(){var s=box.style,de=document.documentElement;
+s.setProperty('grid-column','1 / -1','important');s.setProperty('position','relative','important');s.setProperty('z-index','30','important');s.setProperty('margin-left','0px','important');s.setProperty('margin-right','0px','important');
+s.setProperty('max-width','none','important');s.setProperty('box-sizing','border-box','important');s.setProperty('width',de.clientWidth+'px','important');
+s.setProperty('margin-left',-(box.getBoundingClientRect().left+(window.scrollX||0))+'px','important');
+s.setProperty('margin-bottom',-(parseFloat(getComputedStyle(document.body).paddingBottom)||0)+'px','important')}
+function build(){var src=T.querySelector('body > footer');if(!src||!src.querySelector('.footer-grid')||!document.body)return;
+lastW=document.documentElement.clientWidth;var cl=src.cloneNode(true),a=[src].concat([].slice.call(src.querySelectorAll('*'))),b=[cl].concat([].slice.call(cl.querySelectorAll('*'))),i;
+for(i=0;i<a.length;i++)copy(a[i],b[i]);
+for(i=0;i<b.length;i++){b[i].removeAttribute('id');b[i].removeAttribute('class')}
+var la=src.querySelectorAll('a,button');[].forEach.call(cl.querySelectorAll('a,button'),function(el,k){var o=la[k];if(!o)return;
+if(o.href)el.setAttribute('href',o.href);el.setAttribute('target','_top');
+el.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();o.click()})});
+cl.setAttribute('data-iph-site-footer','');
+if(box)box.replaceWith(cl);else{var old=document.querySelector('footer:not([data-iph-site-footer]) .footer-grid');old=old&&old.closest('footer');
+if(old){old.style.setProperty('display','none','important');old.after(cl)}else document.body.appendChild(cl)}
+box=cl;place()}
+function soon(){clearTimeout(timer);timer=setTimeout(function(){if(!box||document.documentElement.clientWidth!==lastW)build();else place()},150)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+window.addEventListener('load',function(){box?place():build()});window.addEventListener('resize',soon);
+})();"""
+_NOTE_FOOTER_CSS = ('html body footer:not([data-iph-site-footer]):not(:has(.footer-grid)):not(#iph-std):not(#iph-b){'
+                    'margin:32px 0 0!important;padding:16px 0 0!important;border:0!important;border-top:1px solid #d2d2d7!important;'
+                    'background:none!important;box-shadow:none!important;font-size:12px!important;line-height:1.5!important;'
+                    'color:#6e6e73!important;text-align:left!important}')
+PAGE_PATCHES += [
+    (page, "</body>", std_style(_NOTE_FOOTER_CSS, 'iph-std-footer')
+     + '<script id="iph-site-footer">' + _SITE_FOOTER_JS + '</script></body>')
+    for page in ("pages/engineeringkit.html", "pages/forums.html", "pages/members.html",
+                 "pages/prc-statistics.html", "pages/contribution.html")
+]
+PAGE_PATCHES += [
+    # Contribution's note sat outside the content column; line it up with <main> (1280px max, 24px gutters).
+    ("pages/contribution.html", "</body>", std_style(
+        'html body > footer:not([data-iph-site-footer]):not(#iph-std):not(#iph-b):not(#iph-c){'
+        'box-sizing:border-box!important;width:auto!important;max-width:1280px!important;'
+        'margin-left:max(24px,calc((100% - 1280px) / 2))!important;margin-right:max(24px,calc((100% - 1280px) / 2))!important}',
+        'iph-std-footer-note') + "</body>"),
+]
+
+
+# ---------------- Page headers: back pill, breadcrumb, kicker, title, lead and a divider, the same on every page.
+_HEAD_LEAD = 'font-size:13px!important;font-weight:400!important;line-height:21.45px!important;color:#86868b!important;letter-spacing:normal!important;margin:0!important'
+MAIN_PATCHES += [
+    # Calculators: its bold sub-title read as a second heading; style it as part of the grey lead like other pages.
+    ('</head>', std_style('html body #calculators .sc35-heading-copy > h2:not(#iph-std):not(#iph-b){' + _HEAD_LEAD + '}',
+                          'iph-std-head') + '</head>'),
+]
+_CONTRIB_HEAD_JS = r"""(function(){function run(){var m=document.querySelector('body > main'),h=m&&m.querySelector(':scope > section.hero');
+if(!h||document.querySelector('.iph-std-hback'))return;var w=document.createElement('div');
+w.innerHTML='<a class="iph-std-hback" href="#">← Back to Home</a><nav class="iph-std-hcrumb" aria-label="Breadcrumb"><a href="#">Home</a><span aria-hidden="true">›</span><strong>Contribute</strong></nav>';
+[].forEach.call(w.querySelectorAll('a'),function(a){a.addEventListener('click',function(e){e.preventDefault();try{window.top.location.hash='top'}catch(_){var b=document.getElementById('returnSite');if(b)b.click()}})});
+m.insertBefore(w.firstChild,h);m.insertBefore(w.firstChild,h)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();"""
+_MONO = 'ui-monospace,SFMono-Regular,Consolas,monospace'
+_SANS = 'system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(
+        'html body .ek-heading h1 + h2:not(#iph-std):not(#iph-b){' + _HEAD_LEAD + '}', 'iph-std-head') + "</body>"),
+    # Forum and Members: the same divider under the header as the other pages.
+    *[(page, "</body>", std_style(
+        'html body .iph-community-title:not(#iph-std):not(#iph-b){padding-bottom:18px!important;'
+        'border-bottom:1px solid #d2d2d7!important;margin-bottom:18px!important}', 'iph-std-head') + "</body>")
+      for page in ("pages/forums.html", "pages/members.html")],
+    # Contribution: drop its second logo bar (the site header is already above it) and give it the standard
+    # back pill, breadcrumb and header in place of the card-style hero.
+    ("pages/contribution.html", "</body>", std_style(
+        'html body > header:not(#iph-std){display:none!important}'
+        'html body > main:not(#iph-std){margin-top:20px!important;padding-top:0!important}'
+        'html body a.iph-std-hback:not(#iph-std){display:inline-flex!important;align-items:center!important;gap:7px!important;'
+        'height:36px!important;padding:0 14px!important;border:1px solid rgba(134,134,139,.45)!important;border-radius:999px!important;'
+        'background:#fff!important;color:#1d1d1f!important;font:600 12px/14.4px ' + _SANS + '!important;text-decoration:none!important;'
+        'margin:0 0 12px!important;box-sizing:border-box!important}'
+        'html body a.iph-std-hback:not(#iph-std):hover{background:#f5f5f7!important}'
+        'html body nav.iph-std-hcrumb:not(#iph-std){display:flex!important;align-items:center!important;gap:9px!important;'
+        'margin:0 0 14px!important;font:400 12px/17.4px ' + _MONO + '!important;color:#86868b!important}'
+        'html body nav.iph-std-hcrumb:not(#iph-std) a{color:#1d1d1f!important;font-weight:600!important;text-decoration:none!important}'
+        'html body nav.iph-std-hcrumb:not(#iph-std) strong{color:#1d1d1f!important;font-weight:700!important}'
+        'html body main > section.hero:not(#iph-std):not(#iph-b){padding:0 0 18px!important;margin:0 0 18px!important;border:0!important;'
+        'border-bottom:1px solid #d2d2d7!important;border-radius:0!important;background:none!important;box-shadow:none!important}'
+        'html body main > section.hero:not(#iph-std) > .eyebrow{font:550 10px/15px ' + _MONO + '!important;letter-spacing:1.2px!important;'
+        'text-transform:uppercase!important;color:#0066cc!important;margin:0!important}'
+        'html body main > section.hero:not(#iph-std) > h1{font:680 36px/38.88px ' + _SANS + '!important;letter-spacing:-1.368px!important;'
+        'color:#1d1d1f!important;margin:4px 0 6px!important}'
+        'html body main > section.hero:not(#iph-std) > p{' + _HEAD_LEAD + ';max-width:760px!important}'
+        'html body main > section.hero:not(#iph-std) > small{display:block!important;font-size:12px!important;line-height:1.5!important;'
+        'color:#86868b!important;margin:6px 0 0!important}'
+        '@media (max-width:760px){html body main > section.hero:not(#iph-std) > h1{font-size:28px!important;line-height:30.24px!important;letter-spacing:-.04em!important}}',
+        'iph-std-head')
+     + '<script id="iph-std-head-js">' + _CONTRIB_HEAD_JS + '</script></body>'),
+]
+
+
+# ---------------- Sidebars: one look for navigation lists and one for info panels.
+# Navigation lists (Calculators, Tool Kit, Forum, Members' discipline and section links) sit on the page with no
+# card: 40px items with 10px corners, 12px semibold labels, grey pill counts, a light hover and the white active
+# item with the blue side bar Members already used. Info panels (Members, Exam Trends, Contribution) are the
+# standard white cards with 16px corners, 17px titles and 16px between them.
+def std_side_css(bare='', item='', active='', count='', title='', panel='', panel_title='', stack=''):
+    def q(sels, suffix=''):
+        return ','.join(f'html body {s.strip()}:not(#iph-std):not(#iph-b):not(#iph-g){suffix}' for s in sels.split(',') if s.strip())
+    css = ''
+    if bare:
+        css += f'{q(bare)}{{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}}'
+    if item:
+        css += (f'{q(item)}{{min-height:40px!important;padding:8px 10px!important;border-radius:10px!important;gap:10px!important;'
+                'font-size:12px!important;font-weight:600!important;line-height:1.3!important;color:#1d1d1f!important;'
+                'background:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important;box-sizing:border-box!important}'
+                f'{q(item, ":hover")}{{background:rgba(29,29,31,.05)!important}}')
+    if active:
+        css += f'{q(active)},{q(active, ":hover")}{{background:#fff!important;color:#1d1d1f!important;box-shadow:inset 3px 0 0 #0071e3!important}}'
+    if count:
+        css += (f'{q(count)}{{font-size:11px!important;font-weight:600!important;line-height:1.4!important;color:#6e6e73!important;'
+                'background:rgba(29,29,31,.06)!important;padding:2px 8px!important;border-radius:999px!important;margin-left:auto!important}')
+    if title:
+        css += f'{q(title)}{{font-size:17px!important;font-weight:700!important;letter-spacing:-.374px!important;line-height:1.25!important;color:#1d1d1f!important;margin:0 0 10px!important}}'
+    if panel:
+        css += f'{q(panel)}{{background:#fff!important;border:1px solid #e8e8ed!important;border-radius:16px!important;box-shadow:none!important}}'
+    if panel_title:
+        css += f'{q(panel_title)}{{font-size:17px!important;font-weight:700!important;letter-spacing:-.374px!important;line-height:1.25!important}}'
+    if stack:
+        css += f'{q(stack)}{{display:flex!important;flex-direction:column!important;gap:16px!important}}{q(stack, " > *")}{{margin-top:0!important;margin-bottom:0!important}}'
+    return css
+MAIN_PATCHES += [
+    ('</head>', std_style(std_side_css(
+        item='#calculators aside.ref-tool-sidebar .sc35-discipline-card',
+        active='#calculators aside.ref-tool-sidebar .sc35-discipline-card[aria-pressed="true"]',
+        count='#calculators aside.ref-tool-sidebar .sc35-card-count',
+        title='#calculators aside.ref-tool-sidebar .sc35-section-title h3'), 'iph-std-side') + '</head>'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_side_css(
+        item='aside nav > button', active='aside nav > button[aria-pressed="true"]', count='aside nav > button > b.cat-count',
+        title='aside .ek-sidebar-title'), 'iph-std-side') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_side_css(
+        bare='aside.left', item='aside.left button', active='aside.left button[aria-current="true"]')
+        # It stays in view while scrolling: give it the page colour so nothing shows through it.
+        + 'html body aside.left:not(#iph-std):not(#iph-b):not(#iph-g):not(#iph-s){background:#f5f5f7!important}', 'iph-std-side') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_side_css(
+        item='.members-side .ref-disciplines > button,.members-side .side-links a',
+        active='.members-side .side-links a[aria-current="true"],.members-side .side-links a[aria-current="page"]',
+        count='.members-side .ref-disciplines > button > span',
+        panel='.members-side > .side-panel', panel_title='.members-side > section > h2,.members-side > nav > h2,.members-side .side-arcana-head > h2',
+        stack='.members-side'), 'iph-std-side') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(std_side_css(
+        panel='section.card', panel_title='section.latest-panel h2'), 'iph-std-side') + "</body>"),
+    ("pages/contribution.html", "</body>", std_style(std_side_css(
+        panel='section.panel', panel_title='aside.side section.panel h2', stack='aside.side')
+        + 'html body aside.side section.panel:not(#iph-std):not(#iph-b){padding:16px!important}', 'iph-std-side') + "</body>"),
+]
+
+
+# ---------------- Toolbars: search bars and filter rows look and space the same everywhere.
+# Search bars are 48px with 10px corners, 14px inset and a 10px icon gap. Filter rows are one wrapping row with
+# 12px gaps, aligned on their bottom edge, fields sharing the width (labels 12px semibold, 6px above the field),
+# and buttons in them 40px tall so they line up with the fields. Members' 2x2 grid and Forum's row, which left
+# "Latest activity" alone on a second line, now fit on one row on desktop.
+def std_toolbar_css(search='', search_input='', row='', field='', label='', button='', fixed=''):
+    def q(sels, suffix=''):
+        return ','.join(f'html body {s.strip()}:not(#iph-std):not(#iph-b):not(#iph-g){suffix}' for s in sels.split(',') if s.strip())
+    css = ''
+    if search:
+        css += (f'{q(search)}{{display:flex!important;align-items:center!important;height:48px!important;min-height:48px!important;'
+                'padding:0 14px!important;gap:10px!important;border-radius:10px!important;box-sizing:border-box!important}')
+    if search_input:
+        css += f'{q(search_input)}{{font-size:14px!important;height:100%!important;padding:0!important}}'
+    if row:
+        css += (f'{q(row)}{{display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;'
+                'column-gap:12px!important;row-gap:12px!important;grid-template-columns:none!important}')
+    if field:
+        css += f'{q(field)}{{flex:1 1 140px!important;width:auto!important;min-width:0!important;max-width:none!important}}'
+    if fixed:
+        css += f'{q(fixed)}{{flex:0 0 auto!important}}'
+    if label:
+        css += f'{q(label)}{{display:block!important;font-size:12px!important;font-weight:600!important;line-height:1.4!important;color:#1d1d1f!important;margin:0 0 6px!important}}'
+    if button:
+        css += f'{q(button)}{{height:40px!important;min-height:40px!important}}'
+    return css
+MAIN_PATCHES += [
+    ('</head>', std_style(std_toolbar_css(search='#calculators .sc35-search', search_input='#calculators #sc35Search'),
+                          'iph-std-toolbar') + '</head>'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_toolbar_css(
+        search='.ek-search-wrap', search_input='.ek-search-wrap #search'), 'iph-std-toolbar') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_toolbar_css(
+        search='#center .search-big', search_input='#center .search-big #q', row='#center .tool-row',
+        field='#center .tool-row > select', fixed='#center .tool-row > .btn'), 'iph-std-toolbar') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_toolbar_css(
+        row='.filters .filter-row', field='.filters .filter-row > .fld', fixed='.filters .filter-row > .toggle',
+        label='.filters .filter-row > .fld > label'), 'iph-std-toolbar') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(std_toolbar_css(
+        row='form#filters', label='form#filters > .field > label', button='form#filters > .btn')
+        + 'html body form#filters:not(#iph-std) > .field{gap:0!important}', 'iph-std-toolbar') + "</body>"),
+]
+
+
+# ---------------- Empty states: centered, 32px x 20px padding, a 15px semibold title, 13px grey text and any
+# buttons 14px below. On their own they are the standard white card; inside a card (Forum topics, Members
+# leaderboard, Calculators results) they sit flat so there is no card within a card.
+def std_empty_css(card='', flat='', title='', text='', action=''):
+    def q(sels, suffix=''):
+        return ','.join(f'html body {s.strip()}:not(#iph-std):not(#iph-b):not(#iph-g){suffix}' for s in sels.split(',') if s.strip())
+    base = ('display:block!important;text-align:center!important;padding:32px 20px!important;min-height:0!important;'
+            'font-size:13px!important;line-height:1.5!important;color:#6e6e73!important;box-sizing:border-box!important;')
+    css = ''
+    if card:
+        css += f'{q(card)}{{{base}background:#fff!important;border:1px solid #e8e8ed!important;border-radius:16px!important;box-shadow:none!important}}'
+    if flat:
+        css += f'{q(flat)}{{{base}background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}}'
+    if title:
+        css += f'{q(title)}{{display:block!important;font-size:15px!important;font-weight:600!important;line-height:1.35!important;color:#1d1d1f!important;margin:0 0 4px!important}}'
+    if text:
+        css += f'{q(text)}{{font-size:13px!important;line-height:1.5!important;color:#6e6e73!important;margin:0!important}}'
+    if action:
+        css += f'{q(action)}{{margin-top:14px!important}}'
+    return css
+MAIN_PATCHES += [
+    ('</head>', std_style(std_empty_css(
+        flat='#calculators #sc35Empty', card='#calculators .ref-tool-welcome', text='#calculators .ref-tool-welcome p'),
+        'iph-std-empty') + '</head>'),
+]
+PAGE_PATCHES += [
+    # Tool Kit wrote "No matching tools." as bare text into the tool grid.
+    ("pages/engineeringkit.html", "</body>", std_style(std_empty_css(card='#grid:not(:empty):not(:has(*))'), 'iph-std-empty') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_empty_css(
+        flat='#center .empty', title='#center .empty > strong', action='#center .empty > div'), 'iph-std-empty') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_empty_css(
+        flat='p.lb-empty', card='div.empty', title='div.empty > h3', text='div.empty > p', action='div.empty > .btn')
+        + 'html body div.empty.directory-empty:not(#iph-std):not(#iph-b):not(#iph-g){display:block!important}', 'iph-std-empty') + "</body>"),
+]
+
+
+# ---------------- Loading states: one spinner (16px blue-on-grey ring, 0.8 s, as Tool Kit's busy icon) beside 13px
+# grey text, centered with the empty-state padding. Pages fetched into frames show it too (build/split.py).
+# Forum and Members mark the page while their server data loads, so "No discussions/members match" is not shown
+# before the list has arrived.
+def std_loading_css(empty='', label=''):
+    css = ('.iph-std-loading:not(#iph-std){display:flex!important;align-items:center!important;justify-content:center!important;'
+           'gap:8px!important;padding:32px 20px!important;font-size:13px!important;line-height:1.5!important;color:#6e6e73!important;text-align:center!important}'
+           '.iph-std-spinner:not(#iph-std),html.iph-loading .iph-std-empty-loading::before{content:""!important;flex:none!important;display:inline-block!important;'
+           'width:16px!important;height:16px!important;box-sizing:border-box!important;border:2px solid #e8e8ed!important;'
+           'border-top-color:#0071e3!important;border-radius:50%!important;animation:iph-spin .8s linear infinite!important}'
+           '@keyframes iph-spin{to{transform:rotate(360deg)}}'
+           '@media (prefers-reduced-motion:reduce){.iph-std-spinner:not(#iph-std){animation-duration:2.4s!important}}')
+    if empty:
+        sel = ','.join(f'html.iph-loading body {e.strip()}' for e in empty.split(','))
+        css += (f'{",".join(s + ":not(#iph-std):not(#iph-b):not(#iph-g):not(#iph-l)" for s in sel.split(","))}'
+                '{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font-size:0!important}'
+                f'{",".join(s + ":not(#iph-std):not(#iph-b):not(#iph-g):not(#iph-l) > *:not(#iph-std)" for s in sel.split(","))}{{display:none!important}}'
+                f'{",".join(s + "::before" for s in sel.split(","))}{{content:""!important;flex:none!important;width:16px!important;height:16px!important;'
+                'box-sizing:border-box!important;border:2px solid #e8e8ed!important;border-top-color:#0071e3!important;border-radius:50%!important;'
+                'animation:iph-spin .8s linear infinite!important}'
+                f'{",".join(s + "::after" for s in sel.split(","))}{{content:"{label}"!important;font-size:13px!important;color:#6e6e73!important}}')
+    return css
+MAIN_PATCHES += [
+    ('</head>', std_style(std_loading_css(), 'iph-std-loading') + '</head>'),
+]
+PAGE_PATCHES += [
+    ("pages/forums.html", "</body>", std_style(std_loading_css('#center .empty', 'Loading discussions…'), 'iph-std-loading') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_loading_css('div.empty.directory-empty', 'Loading members…'), 'iph-std-loading') + "</body>"),
+    # Tool Kit's processing card uses the same spinner already; give it the standard card corners.
+    ("pages/engineeringkit.html", "</body>", std_style(
+        'html body #ekProgress:not(#iph-std):not(#iph-b){border-radius:16px!important}', 'iph-std-loading') + "</body>"),
+]
+
+
+# ---------------- Engineering Board Exams page.
+MAIN_PATCHES += [
+    ('</head>', std_style(
+        # The calendar sat on a borderless white panel with no padding; let its cards sit on the page like elsewhere.
+        'html body #exams #prcCalendar:not(#iph-std):not(#iph-b){background:transparent!important;border-radius:0!important;box-shadow:none!important}'
+        # Month cards of 4, 5 and 6 weeks were three different heights.
+        'html body #exams #prcMonths:not(#iph-std):not(#iph-b){align-items:stretch!important}'
+        'html body #exams #prcMonths:not(#iph-std) > .prc-month{height:auto!important}'
+        # Month arrows: the standard round white secondary button, like Today beside them.
+        'html body #exams :is(#prcPrev,#prcNext):not(#iph-std):not(#iph-b){width:40px!important;height:40px!important;padding:0!important;'
+        'border-radius:999px!important;background:#fff!important;border:1px solid rgba(134,134,139,.45)!important}'
+        'html body #exams :is(#prcPrev,#prcNext):not(#iph-std):not(#iph-b):hover{background:#f5f5f7!important}'
+        # "Earliest first" was clipped and ran under the arrow in a 98px field.
+        'html body #exams #iphExamUpcomingSort:not(#iph-std):not(#iph-b){width:auto!important;min-width:160px!important;'
+        'padding-right:36px!important;flex:0 0 auto!important}'
+        # "Clear search" was an underlined text link; other pages use an outline "Clear filters" button.
+        'html body #exams #iphExamClearSearch:not(#iph-std):not(#iph-b){display:inline-flex!important;align-items:center!important;'
+        'height:40px!important;padding:0 16px!important;border:1px solid rgba(134,134,139,.45)!important;border-radius:999px!important;'
+        'background:#fff!important;color:#1d1d1f!important;font-size:12px!important;font-weight:600!important;text-decoration:none!important;'
+        'flex:0 0 auto!important;white-space:nowrap!important}'
+        'html body #exams #iphExamClearSearch:not(#iph-std):not(#iph-b):hover{background:#f5f5f7!important}'
+        'html body #exams .iph-ee-upcoming-controls:not(#iph-std):not(#iph-b){gap:12px!important;align-items:center!important}',
+        'iph-std-exams') + '</head>'),
 ]
