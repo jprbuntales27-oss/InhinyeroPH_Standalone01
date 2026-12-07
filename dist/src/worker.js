@@ -85,6 +85,7 @@ async function register(req, env, ctx) {
   const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first('n');
   const role = count === 0 ? 'admin' : 'member'; // the first account becomes the site admin
   const profile = cleanProfile(body.profile);
+  checkName(profile, body.profile);
   await env.DB.prepare(
     'INSERT INTO users (id, username, email, password_hash, role, profile, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
   ).bind(id, username, email, await hashPassword(password), role, JSON.stringify(profile), now, now).run();
@@ -147,7 +148,8 @@ async function googleSignIn(req, env) {
       const id = crypto.randomUUID(), now = Date.now();
       const username = await freeUsername(env, email.split('@')[0]);
       const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first('n');
-      const profile = cleanProfile({ name: claims.name || username, first: claims.given_name || '', last: claims.family_name || '' });
+      const profile = cleanProfile({ first: claims.given_name || '', last: claims.family_name || '' });
+      if (!hasName(profile)) { delete profile.first; delete profile.last; profile.name = ''; }
       await env.DB.prepare(
         'INSERT INTO users (id, username, email, google_sub, role, profile, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
       ).bind(id, username, email, claims.sub, count === 0 ? 'admin' : 'member', JSON.stringify(profile), now, now).run();
@@ -163,6 +165,18 @@ async function saveProfile(req, env) {
   const user = await requireUser(req, env);
   const body = await readJson(req);
   const profile = cleanProfile(body.profile);
+  checkName(profile, body.profile);
+  const old = parseProfile(user.profile), now0 = Date.now();
+  if (old.nameChangedAt) profile.nameChangedAt = old.nameChangedAt;
+  if (old.engrRemovedAt) {
+    profile.engrRemovedAt = old.engrRemovedAt;
+    if (profile.licensed && !old.licensed) fail(403, 'A site admin removed the "Engr." title from your account. Please contact the admins to have it restored.');
+  }
+  if (hasName(old) && fullName(old) !== fullName(profile)) {
+    const next = (old.nameChangedAt || 0) + NAME_CHANGE_GAP;
+    if (next > now0) fail(429, `You can change your name once every 30 days. You can change it again on ${new Date(next).toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Manila' })}.`);
+    profile.nameChangedAt = now0;
+  }
   const email = body.profile && body.profile.email !== undefined ? normEmail(body.profile.email) : user.email;
   if (!email) fail(400, 'Enter a valid email address.');
   if (email !== user.email) {
@@ -228,7 +242,8 @@ async function adminUsers(req, env) {
   return json({
     users: rows.results.map(r => ({
       id: r.id, username: r.username, email: r.email, role: r.role, status: r.status,
-      name: parseProfile(r.profile).name || '', google: !!r.google_sub, hasPassword: !!r.has_password,
+      name: shownName(parseProfile(r.profile), ''), licensed: !!parseProfile(r.profile).licensed, license: parseProfile(r.profile).license || '', engrRemoved: !!parseProfile(r.profile).engrRemovedAt,
+      google: !!r.google_sub, hasPassword: !!r.has_password,
       mustChangePassword: !!r.must_change_password, created: r.created_at,
     })),
   });
@@ -257,6 +272,18 @@ async function adminAction(req, env, targetId) {
     case 'make-moderator': await db.prepare("UPDATE users SET role = 'moderator', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
     case 'make-member': await db.prepare("UPDATE users SET role = 'member', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
     case 'delete': await db.batch([dropSessions, db.prepare('DELETE FROM users WHERE id = ?').bind(target.id)]); break;
+    case 'allow-engr': {
+      const tp = parseProfile(target.profile);
+      delete tp.engrRemovedAt;
+      await db.prepare('UPDATE users SET profile = ?, updated_at = ? WHERE id = ?').bind(JSON.stringify(tp), now, target.id).run();
+      break;
+    }
+    case 'remove-engr': {
+      const tp = parseProfile(target.profile);
+      tp.licensed = false; tp.license = ''; tp.engrRemovedAt = now;
+      await db.prepare('UPDATE users SET profile = ?, updated_at = ? WHERE id = ?').bind(JSON.stringify(tp), now, target.id).run();
+      break;
+    }
     default: fail(400, 'Unknown action.');
   }
   return json({ ok: true });
@@ -307,7 +334,7 @@ function accountView(user) {
 function publicMember(row) {
   const p = parseProfile(row.profile), pv = p.privacy || {};
   return {
-    memberId: row.id, username: row.username, name: row.username, role: row.role, // full names are never shown to others
+    memberId: row.id, username: row.username, name: shownName(p, row.username), fullName: fullName(p), engr: !!p.licensed && hasName(p), role: row.role,
     userType: p.userType || '', jobRole: p.jobRole || '', discipline: p.discipline || '', industry: p.industry || '',
     country: p.country || '', expertise: p.expertise || [], certs: p.certs || [], years: p.years ?? '',
     photo: p.photo || '', joined: row.created_at, google: !!row.google_sub, privacy: pv,
@@ -351,10 +378,46 @@ function cleanProfile(input) {
     out.privacy = {};
     for (const k of PRIVACY) if (typeof p.privacy[k] === 'boolean') out.privacy[k] = p.privacy[k];
   }
-  if (!out.name && (out.first || out.last)) out.name = `${out.first || ''} ${out.last || ''}`.trim();
+  for (const k of ['first', 'last']) if (out[k] !== undefined) out[k] = tidyName(out[k]);
+  out.suffix = NAME_SUFFIXES.includes(p.suffix) ? p.suffix : '';
+  out.licensed = p.licensed === true;
+  const lic = String(p.license ?? '').replace(/\D/g, '');
+  out.license = out.licensed && /^\d{5,10}$/.test(lic) ? lic : '';
+  if (out.licensed && !out.license) out.licensed = false;
+  out.name = fullName(out) || out.name || `${out.first || ''} ${out.last || ''}`.trim();
   return out;
 }
 function parseProfile(text) { try { return JSON.parse(text) || {}; } catch { return {}; } }
+
+// ---------------------------------------------------------------- real names
+// Members appear under their real name ("Engr." first when they say they hold a PRC license). The username stays the
+// account's unique id for profile links, log-in and member search, but is not shown as the person's name.
+const NAME_SUFFIXES = ['Jr.', 'Sr.', 'II', 'III', 'IV', 'V'];
+const NAME_RE = /^[\p{L}\p{M}](?:[\p{L}\p{M}.'’ -]*[\p{L}\p{M}.])?$/u;
+const NAME_CHANGE_GAP = 30 * DAY;
+// Tidy one name part: single spaces, no leading "Engr.", and Title Case when typed all upper or all lower case.
+function tidyName(v) {
+  let n = String(v ?? '').normalize('NFC').replace(/\s+/g, ' ').trim().replace(/^(engr\.?|engineer)\s+/i, '').slice(0, 50);
+  if (n && (n === n.toUpperCase() || n === n.toLowerCase())) {
+    n = n.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+  }
+  return n;
+}
+const validName = n => !!n && NAME_RE.test(n) && !/(.)\1\1/iu.test(n.replace(/[.\s'’-]/g, ''));
+const hasName = p => validName(p.first) && validName(p.last);
+const fullName = p => hasName(p) ? [p.first, p.last, NAME_SUFFIXES.includes(p.suffix) ? p.suffix : ''].filter(Boolean).join(' ') : '';
+// The name others see: "Engr. Juan Dela Cruz", or the username for an old account with no name yet.
+const shownName = (p, username) => fullName(p) ? (p.licensed ? 'Engr. ' : '') + fullName(p) : username;
+function checkName(p, raw) {
+  if (!p.first || !p.last) fail(400, 'Enter your first and last name. Your full name is shown on your posts and profile.');
+  for (const [k, label] of [['first', 'First name'], ['last', 'Last name']]) {
+    if (!validName(p[k])) fail(400, `${label}: use letters only (spaces, hyphens, periods and apostrophes are fine). Please use your real name.`);
+  }
+  if (raw && raw.licensed === true && !p.license) fail(400, 'Enter your PRC license number (5 to 10 digits) to show "Engr." before your name, or untick the PRC license box.');
+}
+function needName(user) {
+  if (!hasName(parseProfile(user.profile))) fail(403, 'Please add your first and last name to your profile first (Members → Edit profile).');
+}
 
 // ---------------------------------------------------------------- passwords
 
@@ -476,7 +539,7 @@ function unb64(s) {
 
 const FORUM_IDS = new Set(['electrical', 'mechanical', 'plumbing', 'fire', 'piping', 'process', 'ic', 'bms', 'civil', 'cp',
   'construction', 'tc', 'pm', 'codes', 'software', 'careers']);
-const REPORT_REASONS = ['Incorrect or unsafe technical content', 'Confidential or proprietary information', 'Disrespectful behaviour', 'Spam or promotion', 'Other'];
+const REPORT_REASONS = ['Incorrect or unsafe technical content', 'Confidential or proprietary information', 'Disrespectful behaviour', 'Spam or promotion', 'Not a real name or impersonation', 'Other'];
 const isMod = user => user && (user.role === 'admin' || user.role === 'moderator');
 // Reportable content: forum threads and replies, and home-feed posts and comments. Reports share one moderator queue.
 const REPORT_TABLES = { thread: 'forum_threads', reply: 'forum_replies', post: 'feed_posts', comment: 'feed_comments' };
@@ -507,7 +570,7 @@ function authorView(row, prefix = 'a_') {
   if (!row[prefix + 'username']) return { id, username: '', name: 'Former member', discipline: '', country: '', spec: '', years: '' };
   const p = parseProfile(row[prefix + 'profile']);
   return {
-    id, username: row[prefix + 'username'], name: row[prefix + 'username'], discipline: p.discipline || '', // username only, never the full name
+    id, username: row[prefix + 'username'], name: shownName(p, row[prefix + 'username']), discipline: p.discipline || '',
     country: p.country || '', spec: (p.expertise || []).join(', '), years: p.years ?? '', role: row[prefix + 'role'] || 'member',
   };
 }
@@ -551,6 +614,7 @@ function text(v, min, max, label) {
 
 async function createThread(req, env) {
   const user = await requireUser(req, env);
+  needName(user);
   const b = await readJson(req);
   const title = text(b.title, 12, 150, 'The title');
   const body = text(b.body, 30, 8000, 'The description');
@@ -575,6 +639,7 @@ async function liveThread(env, id) {
 
 async function createReply(req, env, threadId) {
   const user = await requireUser(req, env);
+  needName(user);
   const thread = await liveThread(env, threadId);
   if (thread.closed && !isMod(user)) fail(403, 'This discussion is closed.');
   const body = text((await readJson(req)).text, 3, 8000, 'The response');
@@ -759,7 +824,7 @@ const DM_MEMBER = 'id, username, role, profile, created_at, google_sub';
 function dmPerson(row) {
   if (!row) return { id: '', username: 'deleted member', title: '', photo: '', gone: true };
   const p = publicMember(row);
-  return { id: row.id, username: row.username, role: row.role, title: p.title || p.jobRole || '', discipline: p.discipline, photo: p.photo };
+  return { id: row.id, username: row.username, name: p.name, role: row.role, title: p.title || p.jobRole || '', discipline: p.discipline, photo: p.photo };
 }
 const dmMessage = (r, me) => ({
   id: r.id, threadId: r.thread_id, mine: r.sender_id === me.id, body: r.deleted ? '' : r.body,
@@ -826,9 +891,11 @@ async function dmRoute(req, env, url, path, method) {
 
   // Members to start a conversation with.
   if (path === '/api/dm/people' && method === 'GET') {
-    const term = String(q.get('q') || '').trim().toLowerCase().slice(0, 30).replace(/[!%_]/g, (c) => '!' + c);
+    const term = String(q.get('q') || '').trim().replace(/^engr\.?\s*/i, '').toLowerCase().slice(0, 40).replace(/[!%_]/g, (c) => '!' + c);
     const rows = term
-      ? await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND id <> ? AND username LIKE ? ESCAPE '!' ORDER BY username LIMIT 12`).bind(user.id, `%${term}%`).all()
+      ? await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND id <> ?
+          AND (username LIKE ?2 ESCAPE '!' OR lower(coalesce(json_extract(profile, '$.name'), '')) LIKE ?2 ESCAPE '!')
+          ORDER BY lower(coalesce(json_extract(profile, '$.last'), username)) LIMIT 12`).bind(user.id, `%${term}%`).all()
       : await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND id <> ? ORDER BY created_at DESC LIMIT 12`).bind(user.id).all();
     return json({ people: rows.results.map(dmPerson) });
   }
@@ -865,6 +932,7 @@ async function dmRoute(req, env, url, path, method) {
 
   // Send: to an existing thread, or to a member by username (starts the thread).
   if (path === '/api/dm/messages' && method === 'POST') {
+    needName(user);
     const b = await readJson(req);
     const body = text(b.body, 1, 2000, 'The message');
     let thread;
@@ -962,7 +1030,7 @@ async function feedAuthors(env, ids) {
   const out = {};
   for (const r of rows.results) {
     const p = publicMember(r);
-    out[r.id] = { id: r.id, username: r.username, role: r.role, title: p.title, discipline: p.discipline, country: p.country, photo: p.photo };
+    out[r.id] = { id: r.id, username: r.username, name: p.name, engr: p.engr, role: r.role, title: p.title, discipline: p.discipline, country: p.country, photo: p.photo };
   }
   return out;
 }
@@ -1061,6 +1129,7 @@ function feedFields(b, kind, hasPhoto = false) {
 
 async function feedCreate(req, env) {
   const user = await requireUser(req, env);
+  needName(user);
   const b = await readJson(req);
   const kind = Object.hasOwn(FEED_KINDS, b.kind) ? b.kind : 'post';
   let photo = null;
@@ -1183,6 +1252,7 @@ async function feedComments(env, postId, user) {
 
 async function feedComment(req, env, postId) {
   const user = await requireUser(req, env);
+  needName(user);
   const body = text((await readJson(req)).body, 1, 2000, 'The comment');
   if (!(await env.DB.prepare('SELECT 1 FROM feed_posts WHERE id = ? AND deleted = 0').bind(postId).first())) fail(404, 'That post no longer exists.');
   await throttle(env, [[`feed-comment:${user.id}`, 60, 3600000, 'You have commented a lot recently. Please wait a while before commenting again.']]);

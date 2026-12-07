@@ -27,7 +27,7 @@
     ['Board Exam', '#exams', 'calendar'], ['Exam Trends', '#prc-statistics', 'chart'], ['Forum', '#forums', 'forum'],
   ];
   const SUGGESTED = [['Data Center Design', 'Infrastructure & critical power'], ['PRC Board Exams', 'Licensure & career preparation'], ['Power System Analysis', 'Electrical engineering']];
-  const REPORT_REASONS = ['Incorrect or unsafe technical content', 'Confidential or proprietary information', 'Disrespectful behaviour', 'Spam or promotion', 'Other'];
+  const REPORT_REASONS = ['Incorrect or unsafe technical content', 'Confidential or proprietary information', 'Disrespectful behaviour', 'Spam or promotion', 'Not a real name or impersonation', 'Other'];
   const TABS = [['all', 'For you'], ['following', 'Following'], ['question', 'Questions'], ['unanswered', 'Unanswered'], ['saved', 'Saved']];
   const KEY_SAVED = 'iph_feed_saved', KEY_FOLLOW = 'iph_feed_following';
 
@@ -84,6 +84,9 @@
   let saved = readList(KEY_SAVED), following = readList(KEY_FOLLOW);
   const me = () => (A && A.user) || null;
   const myProfile = () => (A && A.profile) || {};
+  // The signed-in member's own name as others see it ("Engr." first for PRC-licensed engineers).
+  const myName = () => { const p = myProfile(), u = me(); return p.name ? (p.licensed ? 'Engr. ' : '') + p.name : u ? '@' + u.username : ''; };
+  const meCard = () => ({ username: me().username, name: myName(), photo: myProfile().photo });
   const isMod = () => !!me() && (me().role === 'admin' || me().role === 'moderator');
 
   async function api(method, path, body) {
@@ -115,14 +118,16 @@
   }
   const fullDate = ts => new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ts));
 
+  const initialsOf = n => String(n || '').replace(/^Engr\.\s+/, '').split(/\s+/).filter(Boolean).map(w => [...w][0]).slice(0, 2).join('').toUpperCase();
   function avatar(a, size = '') {
     const cls = 'iphf-av' + (size ? ' ' + size : '');
     if (a && a.photo && /^data:image\/(jpeg|png|webp);base64,/.test(a.photo)) return `<span class="${cls}"><img src="${esc(a.photo)}" alt=""></span>`;
-    const name = (a && (a.username || a.name)) || '';
-    return `<span class="${cls}" aria-hidden="true">${esc(name ? name.slice(0, 2) : '') || ico('user')}</span>`;
+    const txt = a && a.name && !a.name.startsWith('@') ? initialsOf(a.name) : ((a && a.username) || '').slice(0, 2);
+    return `<span class="${cls}" aria-hidden="true">${esc(txt) || ico('user')}</span>`;
   }
   const author = id => S.authors[id] || { id, username: '', former: true };
-  const handle = a => a.former || !a.username ? 'Former member' : '@' + a.username;
+  // Members appear under their real name; the username is only a fallback for an old account without one.
+  const handle = a => a.former || !a.username ? 'Former member' : a.name || '@' + a.username;
   const roleBadge = a => a.role === 'admin' ? '<span class="iphf-badge">Admin</span>' : a.role === 'moderator' ? '<span class="iphf-badge">Moderator</span>' : '';
   const headline = a => [a.title, a.discipline].filter(Boolean).join(' · ') || (a.former ? '' : 'InhinyeroPH member');
 
@@ -163,8 +168,7 @@
       return;
     }
     const p = myProfile(), st = (S.sidebars && S.sidebars.me) || { posts: 0, helpful: 0 };
-    const a = { username: u.username, photo: p.photo };
-    el.innerHTML = `<div class="iphf-cover"></div><div class="iphf-prof">${avatar(a)}<h2>@${esc(u.username)}</h2>
+    el.innerHTML = `<div class="iphf-cover"></div><div class="iphf-prof">${avatar(meCard())}<h2>${esc(myName())}</h2>
       <p class="iphf-sub">${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'Complete your profile to introduce yourself')}</p>
       <div class="iphf-stats"><div><b>${st.posts}</b><span>Posts</span></div><div><b>${st.helpful}</b><span>Helpful received</span></div></div>
       <a class="iphf-link" href="#members-profile">${ico('user')}<span>My profile</span></a>
@@ -180,7 +184,7 @@
 
   function renderComposer() {
     const u = me();
-    $('#iphfComposer').innerHTML = `<div class="iphf-compose-top">${avatar(u ? { username: u.username, photo: myProfile().photo } : null)}
+    $('#iphfComposer').innerHTML = `<div class="iphf-compose-top">${avatar(u ? meCard() : null)}
       <button class="iphf-trigger" type="button" data-compose="post">${u ? 'Share your engineering knowledge…' : 'Sign in to share your engineering knowledge…'}</button></div>
       <div class="iphf-compose-opts"><button type="button" data-compose="photo">${ico('photo')}Photo</button>
       <button type="button" data-compose="question">${ico('ask')}Ask a question</button>
@@ -251,7 +255,7 @@
           ${x.canDelete ? `<button type="button" data-delcomment="${esc(x.id)}">Delete</button>` : me() && !x.own ? `<button type="button" data-repcomment="${esc(x.id)}">Report</button>` : ''}</div>
           <div class="iphf-text">${linkify(x.body)}</div></div></div>`; }).join('');
     const u = me();
-    const form = u ? `<form class="iphf-cform" data-cform="${esc(p.id)}">${avatar({ username: u.username, photo: myProfile().photo }, 'xs')}
+    const form = u ? `<form class="iphf-cform" data-cform="${esc(p.id)}">${avatar(meCard(), 'xs')}
         <textarea name="body" required maxlength="2000" rows="1" placeholder="${p.kind === 'question' ? 'Write an answer…' : 'Add a comment…'}" aria-label="Your comment"></textarea>
         <button class="iphf-btn primary" type="submit">Post</button></form>`
       : `<p class="iphf-note" style="margin-top:12px"><button class="iphf-seemore" type="button" data-signin style="color:#0071e3">Sign in</button> to join the discussion.</p>`;

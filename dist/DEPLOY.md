@@ -59,6 +59,13 @@ npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote
 - Deleting is a soft delete: the row stays in the database with `deleted = 1` and `deleted_by`. Posts by a deleted account stay up as "Former member".
 - Limits per member: 10 new questions an hour, 30 replies an hour, 20 reports a day.
 
+## Real names
+
+- Members appear under their full name everywhere (feed, comments, Messages, Forum, Members, header): first name, last name and an optional suffix (Jr., Sr., II–V). A member who ticks "I am a PRC-licensed engineer" and gives a license number appears as "Engr. Juan Dela Cruz". Server: `shownName()` / `publicMember()` in `src/worker.js`; nothing is stored in a new table (the names live in the profile JSON).
+- The username stays the account's unique id: profile links, log-in and member search. It is not shown as the person's name.
+- Rules: letters only (with ñ, accents, spaces, hyphens, periods, apostrophes); ALL-CAPS or all-lowercase names are put in Title Case; a typed "Engr." is removed from the name field. A name can be changed once every 30 days (setting it the first time does not count). Accounts without a first and last name cannot post, comment, start forum discussions or send messages until they add one.
+- The PRC license number is private: only admins see it, on the admin page, where **Remove Engr. title** clears it (the member cannot add it back until an admin chooses **Allow Engr. title again**). Reports can use the reason "Not a real name or impersonation".
+
 ## Home news feed
 
 - The home page is a LinkedIn-style feed: a profile card and discipline filters on the left, posts in the middle, tools, trending topics and top contributors on the right. It replaces the old landing sections on Home; any link to one of them (Contact Us, Learning Paths, Contributors, …) shows the landing page again, and Home brings the feed back.

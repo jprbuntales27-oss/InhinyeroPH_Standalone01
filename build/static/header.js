@@ -118,14 +118,16 @@
   function avatarHtml(u, p) {
     if (!u) return ico('user');
     if (p && p.photo && /^data:image\/(jpeg|png|webp);base64,/.test(p.photo)) return `<img src="${esc(p.photo)}" alt="">`;
+    if (p && p.first && p.last) return esc(([...p.first][0] + [...p.last][0]).toUpperCase());
     return esc(u.username.slice(0, 2));
   }
+  const shownName = (u, p) => p && p.name && p.first ? (p.licensed ? 'Engr. ' : '') + p.name : '@' + u.username;
   function renderMe() {
     const u = A && A.user, p = (A && A.profile) || {};
     box.querySelectorAll('[data-me-av]').forEach(el => { el.innerHTML = avatarHtml(u, p); });
     const m = $('#iphh-menu-me');
     m.innerHTML = u
-      ? `<div class="who"><span class="iphh-av">${avatarHtml(u, p)}</span><span><b>@${esc(u.username)}</b><span>${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></div>
+      ? `<div class="who"><span class="iphh-av">${avatarHtml(u, p)}</span><span><b>${esc(shownName(u, p))}</b><span>${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></div>
          <a href="#members-profile">${ico('user')}<span>My profile</span></a>
          <a href="#members-register">${ico('gear')}<span>Profile settings</span></a>
          <button type="button" data-hact="saved">${ico('save')}<span>Saved posts</span></button>

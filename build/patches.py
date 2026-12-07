@@ -400,23 +400,16 @@ PATCHES += [("33",
     "Continue with Google</button>';el.querySelector('button').addEventListener('click',()=>{window.top.location.href='/google'});return;"
     "const start=()=>{};")]
 
-# ---------------- Privacy: members are shown by username only, never by full name (server does the same in
-# publicMember / authorView). The full name stays in the account, editable in the profile form, and visible to admins.
+# ---------------- Real names: members are shown by their full name ("Engr." first for PRC-licensed engineers), as the
+# server does in publicMember / authorView. The username stays for profile links, log-in and member search.
 PATCHES += [
-    # Members page: your own card, account menu and welcome message.
-    ("33", "const meMember=()=>me?{...me,certs:", "const meMember=()=>me?{...me,name:me.username||me.name,certs:"),
-    ("33", "<h4>${safe(m.name)} · @${safe(m.username)}</h4>", "<h4>@${safe(m.username)}</h4>"),
-    ("33", "'Welcome to InhinyeroPH, '+(profile.first||username)+'!'", "'Welcome to InhinyeroPH, @'+username+'!'"),
+    # Members page: your own card and account menu.
+    ("33", "const meMember=()=>me?{...me,certs:", "const meMember=()=>me?{...me,name:me.first&&me.last?(me.licensed?'Engr. ':'')+(me.name||me.first+' '+me.last):'@'+me.username,certs:"),
+    ("33", "<h4>${safe(m.name)} · @${safe(m.username)}</h4>", "<h4>${safe(m.name||'@'+m.username)}</h4>"),
     # Forum: your own posts and menu.
-    ("32", "const p=(shared&&sharedOn)?{name:shared.name,", "const p=(shared&&sharedOn)?{name:shared.username||shared.name,"),
-    # Header account menu.
-    ("31", "<strong>'+esc(p.name||u.username)+'</strong><div style=\"color:#6e6e73;font-size:12px\">@'+esc(u.username)+(u.role==='admin'?' · Admin':u.role==='moderator'?' · Moderator':'')+'</div>",
-     "<strong>@'+esc(u.username)+'</strong><div style=\"color:#6e6e73;font-size:12px\">'+(u.role==='admin'?'Admin':u.role==='moderator'?'Moderator':'Member')+'</div>"),
+    ("32", "const p=(shared&&sharedOn)?{name:shared.name,", "const p=(shared&&sharedOn)?{name:shared.first&&shared.last?(shared.licensed?'Engr. ':'')+shared.name:'@'+(shared.username||''),"),
 ]
 MAIN_PATCHES += [
-    # Members Chat: the user card under the room list.
-    ("panel.querySelector('.ich-user-name').textContent=active?profile.name:(serverMode()?'Not signed in':'Guest preview');",
-     "panel.querySelector('.ich-user-name').textContent=active?(profile.username?'@'+profile.username:profile.name):(serverMode()?'Not signed in':'Guest preview');"),
     # Footer: Privacy Policy and Terms of Use.
     ('<a href="#aboutUs">About Us</a><a href="#contactUs">Contact Us</a></div>',
      '<a href="#aboutUs">About Us</a><a href="#contactUs">Contact Us</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>'),
@@ -432,8 +425,8 @@ PATCHES += [
 ]
 
 PAGE_PATCHES += [
-    # Contribution form: pre-fill the username, not the full name.
-    ("pages/contribution.html", "Object.entries({name:profile.name,discipline:", "Object.entries({name:profile.username||profile.name,discipline:"),
+    # Contribution form: pre-fill the member's full name (members appear under their real name).
+    ("pages/contribution.html", "Object.entries({name:profile.name,discipline:", "Object.entries({name:profile.name||profile.username,discipline:"),
 ]
 
 # ---------------- One page-header style everywhere (matches Engineering Tools, Cost & Estimate and Board Exam):
@@ -1688,4 +1681,30 @@ MAIN_PATCHES += [
     ('</head>', f'<link rel="stylesheet" href="/messenger.css?v={_feed_version("messenger.css")}"></head>'),
     ('</body>', _hide_home_back('#iphChatLauncher', '#iphChatPanel')
      + f'<script src="/messenger.js?v={_feed_version("messenger.js")}" defer></script></body>'),
+]
+
+
+# ---------------- Real names: members appear under their full name ("Engr." first for PRC-licensed engineers).
+# The username stays for profile links, log-in and member search. Server side: shownName() in dist/src/worker.js.
+NAME_SUFFIXES_JS = "['Jr.','Sr.','II','III','IV','V']"
+PATCHES += [
+    # Registration and Edit profile: explain the username, add suffix, real-name notice and the PRC license box.
+    ("33", "edit?'You can change your username at any time. Your posts and messages show the new one, and you log in with it (or your email). Up to 5 changes a day.':'This is the name shown with your messages.",
+     "edit?'Used for your profile link and to log in (with your email). Members see your full name, not your username. Up to 5 changes a day.':'Used for your profile link and to log in. Members see your full name, not your username."),
+    ("33", "   ${row('rRole','Job role',false,",
+     "   ${row('rSuffix','Suffix',false,`<select id=\"rSuffix\">${optList(" + NAME_SUFFIXES_JS + ",p.suffix||'','None')}</select>`)}\n"
+     "   <div class=\"rrow\"><span class=\"rlabel\"></span><div class=\"notice\" style=\"margin:0\">Your full name is shown on your posts, comments, messages and profile, so please use your real name. You can change it once every 30 days.</div></div>\n"
+     "   ${row('rLicensed','PRC license',false,`<label class=\"check\"><input id=\"rLicensed\" type=\"checkbox\" ${p.licensed?'checked':''}/> I am a PRC-licensed engineer. Show <b>Engr.</b> before my name.</label><div id=\"rLicWrap\" ${p.licensed?'':'hidden'} style=\"margin-top:8px\"><input id=\"rLicense\" inputmode=\"numeric\" maxlength=\"10\" pattern=\"[0-9]{5,10}\" placeholder=\"PRC license number\" aria-label=\"PRC license number\" value=\"${safe(p.license||'')}\"/><div class=\"hint\">Kept private: only site admins can see it, to check the title if it is reported. Using \\u201cEngr.\\u201d without a PRC license is not allowed.</div></div>`)}\n"
+     "   ${row('rRole','Job role',false,"),
+    ("33", "$('#regCancel').addEventListener('click',closeModal);",
+     "$('#regCancel').addEventListener('click',closeModal);"
+     "const licSync=()=>{const on=$('#rLicensed').checked;$('#rLicWrap').hidden=!on;$('#rLicense').required=on};$('#rLicensed').addEventListener('change',()=>{licSync();if($('#rLicensed').checked)$('#rLicense').focus()});licSync();"),
+    ("33", "fail(bad&&bad.id==='rUser'?",
+     "fail(bad&&bad.id==='rLicense'?'PRC license number: enter 5 to 10 digits, or untick the PRC license box.':bad&&bad.id==='rUser'?"),
+    ("33", "name:(first+' '+last).trim(),first,last,",
+     "name:[first,last,$('#rSuffix').value].filter(Boolean).join(' '),first,last,suffix:$('#rSuffix').value,licensed:$('#rLicensed').checked,license:$('#rLicense').value.replace(/\\D/g,''),"),
+    # Avatar initials skip "Engr.".
+    ("33", "const initials=n=>n.split(/\\s+/)", "const initials=n=>String(n||'').replace(/^Engr\\.\\s+/,'').split(/\\s+/)"),
+    # Forum avatars: initials from the name, skipping "Engr.".
+    ("32", "esc((m.name||'?').split(/\\s+/)", "esc((m.name||'?').replace(/^Engr\\.\\s+/,'').split(/\\s+/)"),
 ]

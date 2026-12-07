@@ -67,9 +67,11 @@ function render(){
       acts.push(u.status==='active'?['disable','Disable']:['enable','Enable']);
       if(u.role==='admin')acts.push(['make-member','Remove admin']);
       else{acts.push(['make-admin','Make admin']);acts.push(u.role==='moderator'?['make-member','Remove moderator']:['make-moderator','Make moderator'])}
+      if(u.licensed)acts.push(['remove-engr','Remove Engr. title']);
+      else if(u.engrRemoved)acts.push(['allow-engr','Allow Engr. title again']);
       acts.push(['delete','Delete','danger']);
     }
-    return `<tr><td><strong>${esc(u.name||u.username)}</strong>${self?' <span class="tag">you</span>':''}<small>@${esc(u.username)} · ${esc(u.email)}</small><small>Joined ${new Date(u.created).toLocaleDateString()}</small></td>
+    return `<tr><td><strong>${esc(u.name||u.username)}</strong>${self?' <span class="tag">you</span>':''}<small>@${esc(u.username)} · ${esc(u.email)}</small><small>Joined ${new Date(u.created).toLocaleDateString()}</small>${u.licensed?`<small>PRC license no. ${esc(u.license)} (self-reported)</small>`:''}</td>
       <td>${u.role==='admin'?'<span class="tag admin">admin</span>':u.role==='moderator'?'<span class="tag admin">moderator</span>':'<span class="tag">member</span>'}${u.status!=='active'?'<span class="tag off">disabled</span>':''}${u.mustChangePassword?'<span class="tag">temp password</span>':''}</td>
       <td>${[u.hasPassword?'Password':'',u.google?'Google':''].filter(Boolean).join(' + ')||'—'}</td>
       <td>${acts.map(([a,label,cls])=>`<button type="button" class="${cls||''}" data-id="${u.id}" data-act="${a}">${label}</button>`).join('')}</td></tr>`;
@@ -94,6 +96,8 @@ $('#rows').addEventListener('click',async e=>{
     'make-member':`Make @${u.username} a regular member again (removes admin or moderator rights)?`,
     'make-moderator':`Make @${u.username} a forum moderator? Moderators can close discussions, delete posts and handle reports.`,
     delete:`Permanently delete @${u.username}? This cannot be undone.`,
+    'allow-engr':`Let ${u.name||'@'+u.username} add the "Engr." title again from their profile?`,
+    'remove-engr':`Remove the "Engr." title from ${u.name||'@'+u.username}? Their PRC license number is cleared and they cannot add the title back themselves.`,
   }[act];
   if(confirmText&&!confirm(confirmText))return;
   b.disabled=true;say('');

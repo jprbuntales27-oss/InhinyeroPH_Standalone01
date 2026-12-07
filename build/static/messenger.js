@@ -35,13 +35,15 @@
   const HUES = [211, 262, 330, 24, 145, 188, 45, 290];
   function avatar(p, size = 40) {
     const name = (p && p.username) || '';
+    const ini = p && p.name ? String(p.name).replace(/^Engr\.\s+/, '').split(/\s+/).filter(Boolean).map(w => [...w][0]).slice(0, 2).join('').toUpperCase() : name.slice(0, 2);
     const st = `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.38)}px`;
     if (p && p.photo && /^data:image\/(jpeg|png|webp);base64,/.test(p.photo)) return `<span class="ims-av" style="${st}"><img src="${esc(p.photo)}" alt=""></span>`;
     let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     const hue = HUES[h % HUES.length];
-    return `<span class="ims-av" style="${st};background:hsl(${hue} 70% 92%);color:hsl(${hue} 55% 38%)" aria-hidden="true">${name ? esc(name.slice(0, 2)) : ico('user')}</span>`;
+    return `<span class="ims-av" style="${st};background:hsl(${hue} 70% 92%);color:hsl(${hue} 55% 38%)" aria-hidden="true">${ini ? esc(ini) : ico('user')}</span>`;
   }
-  const nameOf = p => (p && !p.gone && p.username) ? '@' + p.username : 'Deleted member';
+  // Members appear under their real name; the username is only a fallback for an old account without one.
+  const nameOf = p => (p && !p.gone && p.username) ? p.name || '@' + p.username : 'Deleted member';
   function ago(ts) {
     const s = Math.max(0, (Date.now() - ts) / 1000);
     if (s < 60) return 'now';
@@ -126,7 +128,7 @@
     const keep = panel.querySelector('.ims-search input');
     const hadFocus = keep && document.activeElement === keep, pos = keep ? keep.selectionStart : 0;
     const q = S.query.trim().toLowerCase();
-    const list = q ? S.threads.filter(t => (t.with.username || '').includes(q)) : S.threads;
+    const list = q ? S.threads.filter(t => ((t.with.name || '') + ' ' + (t.with.username || '')).toLowerCase().includes(q.replace(/^engr\.?\s*/, ''))) : S.threads;
     let body;
     if (!S.inboxLoaded && !S.inboxErr) body = '<div class="ims-loading"><span></span><span></span><span></span></div>';
     else if (S.inboxErr) body = `<p class="ims-note">${esc(S.inboxErr)}</p>`;
@@ -140,7 +142,7 @@
         (q && !list.length && !people.length ? `<p class="ims-note">No members match “${esc(S.query)}”.</p>` : '');
     }
     panel.innerHTML = head('Chats', { actions: `<button type="button" class="ims-icon" data-act="new" aria-label="New message" title="New message">${ico('edit')}</button>` }) +
-      `<label class="ims-search">${ico('search')}<input type="search" placeholder="Search members" aria-label="Search conversations and members" value="${esc(S.query)}" autocomplete="off"></label>
+      `<label class="ims-search">${ico('search')}<input type="search" placeholder="Search by name" aria-label="Search conversations and members" value="${esc(S.query)}" autocomplete="off"></label>
       <div class="ims-list" role="list">${body}</div>`;
     if (hadFocus) { const i = panel.querySelector('.ims-search input'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (_) {} }
   }
@@ -151,7 +153,7 @@
     const q = S.query.trim().toLowerCase();
     const results = S.peopleFor === q ? S.people : null;
     panel.innerHTML = head('New message', { back: true }) +
-      `<label class="ims-to"><span>To:</span><input type="search" placeholder="Type a username" aria-label="Find a member by username" value="${esc(S.query)}" autocomplete="off"></label>
+      `<label class="ims-to"><span>To:</span><input type="search" placeholder="Type a name" aria-label="Find a member by name" value="${esc(S.query)}" autocomplete="off"></label>
       <div class="ims-list" role="list">${results === null ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
         : results.length ? `<h3 class="ims-sub">${q ? 'Members' : 'Suggested'}</h3>` + results.map(personRow).join('') : `<p class="ims-note">No members match “${esc(S.query)}”.</p>`}</div>`;
     const i = panel.querySelector('.ims-to input'); i.focus(); if (pos !== null) try { i.setSelectionRange(pos, pos); } catch (_) {}
