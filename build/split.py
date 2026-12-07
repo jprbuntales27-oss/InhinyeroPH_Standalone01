@@ -26,6 +26,25 @@ from patches import MAIN_PATCHES, PAGE_PATCHES, PATCHES  # noqa: E402
 HERE = Path(__file__).resolve().parent
 VENDOR_SRC = HERE / "vendor-src" / "node_modules"
 
+# Frame documents for a page that is still downloading, or that failed to download. They use the site's standard
+# loading state (blue-on-grey ring, 13px grey text) and empty-state card (white, 16px corners, outline button).
+# In the loader their "</" is written "<\/" so they can sit inside its <script>.
+_FRAME_CSS = ('html,body{margin:0;min-height:100%;background:#f5f5f7}'
+              'body{min-height:100vh;display:grid;place-items:center;font:13px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#6e6e73}')
+LOADING_DOC = ('<!doctype html><meta charset=utf-8><style>' + _FRAME_CSS +
+               '.l{display:flex;align-items:center;gap:8px;animation:f .2s .3s both}'
+               '.s{width:16px;height:16px;box-sizing:border-box;border:2px solid #e8e8ed;border-top-color:#0071e3;border-radius:50%;animation:s .8s linear infinite}'
+               '@keyframes s{to{transform:rotate(360deg)}}@keyframes f{from{opacity:0}}'
+               '@media (prefers-reduced-motion:reduce){.s{animation-duration:2.4s}}'
+               '</style><div class=l role=status><span class=s aria-hidden=true></span>Loading…</div>')
+ERROR_DOC = ('<!doctype html><meta charset=utf-8><style>' + _FRAME_CSS +
+             '.c{background:#fff;border:1px solid #e8e8ed;border-radius:16px;padding:32px 20px;text-align:center;max-width:420px;margin:24px}'
+             'h2{font-size:15px;font-weight:600;line-height:1.35;color:#1d1d1f;margin:0 0 4px}p{margin:0}'
+             'button{margin-top:14px;height:40px;padding:0 16px;border:1px solid rgba(134,134,139,.45);border-radius:999px;background:#fff;'
+             'color:#1d1d1f;font:600 12px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}'
+             'button:hover{background:#f5f5f7}</style><div class=c role=alert><h2>This page could not load</h2>'
+             '<p>Check your connection and try again.</p><button onclick="top.location.reload()">Reload</button></div>')
+
 # Public CDN URL -> (package file, served path). Versions match the URLs exactly.
 VENDOR = {
     "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js": ("jspdf/dist/jspdf.umd.min.js", "vendor/jspdf-2.5.1/jspdf.umd.min.js"),
@@ -182,10 +201,12 @@ def main(src, out):
         "function pageAsync(path,start=''){return load(path).then(p=>build(p,path,start));}\n"
         # Synchronous fallback for any caller not converted to fill(); blocks while it downloads.
         "function page(path,start=''){const x=new XMLHttpRequest();x.open('GET',src(path),false);x.send();if(x.status!==200)throw Error(x.status+' '+path);return build(x.responseText,path,start);}\n"
-        "function fill(frame,path,start=''){return pageAsync(path,start).then(h=>{frame.srcdoc=h},e=>{console.error(e);"
-        "frame.srcdoc='<!doctype html><meta charset=utf-8><body style=\"font:16px system-ui;padding:2rem;color:#333\">'"
-        "+'<h2>This page could not load</h2><p>Check your connection and try again.</p>'"
-        "+'<button onclick=\"top.location.reload()\">Reload</button>';});}\n"
+        # While a page downloads its frame shows the site's standard loading state (after 0.3 s, so quick loads
+        # don't flash); a failed download shows the standard empty-state card with a Reload button.
+        f"const LOADING_DOC={json.dumps(LOADING_DOC).replace('</', '<\\/')},"
+        f"ERROR_DOC={json.dumps(ERROR_DOC).replace('</', '<\\/')};\n"
+        "function fill(frame,path,start=''){if(!(path in cache))frame.srcdoc=LOADING_DOC;"
+        "return pageAsync(path,start).then(h=>{frame.srcdoc=h},e=>{console.error(e);frame.srcdoc=ERROR_DOC;});}\n"
         "window.IPH_BUNDLE={url,page,pageAsync,fill,paths:Object.keys(M.p)};\n"
         "})();\n</script>"
     )

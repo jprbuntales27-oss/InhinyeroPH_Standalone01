@@ -123,7 +123,7 @@ PATCHES = [
     ("33",
      "const allMembers=()=>me?[meMember()]:[];",
      "let directoryMembers=[];\n"
-     "function loadDirectory(force){if(!IPH_ACC)return;IPH_ACC.members(force).then(list=>{directoryMembers=list.map(m=>({...m,certs:(m.certs||[]).map(name=>({name,verified:false})),expertise:m.expertise||[]}));refreshAll()}).catch(e=>console.warn('Directory unavailable:',e.message))}\n"
+     "function loadDirectory(force){if(!IPH_ACC)return;const R=document.documentElement;R.classList.add('iph-loading');IPH_ACC.members(force).finally(()=>R.classList.remove('iph-loading')).then(list=>{directoryMembers=list.map(m=>({...m,certs:(m.certs||[]).map(name=>({name,verified:false})),expertise:m.expertise||[]}));refreshAll()}).catch(e=>console.warn('Directory unavailable:',e.message))}\n"
      "const allMembers=()=>{const others=directoryMembers.filter(m=>!me||m.username!==me.username);return me?[meMember(),...others]:others};"),
     ("33",
      "refreshAll();\nrouteMember(window.IPH_START",
@@ -208,11 +208,11 @@ function applyForum(d){
   S.accepted={};S.closed={};d.threads.forEach(t=>{S.accepted[t.id]=t.accepted||null;S.closed[t.id]=!!t.closed});
   S.viewed={};forumLive=true;save();return d}
 function forumMutate(method,path,body){return forumApi(method,path,body).then(applyForum)}
-function forumLoad(){if(!FACC)return;FACC.ready.then(()=>{if(!FACC.available)return;return forumApi('GET','/api/forum').then(d=>{applyForum(d);renderAll()})}).catch(e=>console.warn('Forum unavailable:',e.message))}"""
+function forumLoad(){if(!FACC)return;const R=document.documentElement;R.classList.add('iph-loading');FACC.ready.then(()=>{if(!FACC.available)return;return forumApi('GET','/api/forum').then(d=>{applyForum(d);renderAll()})}).catch(e=>console.warn('Forum unavailable:',e.message)).finally(()=>R.classList.remove('iph-loading'))}"""
 
 FORUM_REPORTS = r"""function openReports(){
   if(canModerate()&&forumLive){
-    openModal('Flagged content','MODERATION','<p style="color:var(--muted)">Loading reports…</p>');
+    openModal('Flagged content','MODERATION','<div class="iph-std-loading" role="status"><span class="iph-std-spinner" aria-hidden="true"></span>Loading reports…</div>');
     const draw=()=>forumApi('GET','/api/forum/reports').then(d=>{
       const body=d.reports.length?d.reports.map(r=>`<div class="post" style="margin:0 0 10px"><strong>${esc(r.label||r.targetType)}</strong><div class="dmeta">${esc(r.reason)} · reported by @${esc(r.reporter)} · ${fmt(r.created)}</div>${r.note?`<p style="margin:6px 0 0">${esc(r.note)}</p>`:''}${r.excerpt?`<blockquote style="margin:8px 0;padding:6px 10px;border-left:3px solid #ddd;color:var(--muted)">${esc(r.excerpt)}</blockquote>`:''}<div class="post-actions">${r.threadId?`<button class="btn btn-outline btn-sm" data-open="${esc(r.threadId)}" type="button">View discussion</button>`:''}<button class="btn btn-outline btn-sm" data-resolve="${esc(r.id)}" data-how="remove" type="button">Remove content</button><button class="btn btn-outline btn-sm" data-resolve="${esc(r.id)}" data-how="dismiss" type="button">Dismiss report</button></div></div>`).join(''):'<p style="color:var(--muted)">No open reports.</p>';
       const mb=document.querySelector('#overlay .modal-body');if(mb)mb.innerHTML=body;
@@ -323,7 +323,7 @@ CHAT_LIVE = r"""function save(){try{localStorage.setItem(key,JSON.stringify(stat
   messages.append(el('div','ich-note','Messages are visible to all signed-in members. Keep it professional: moderators can remove messages.'));
   if(chatErr)messages.append(el('div','ich-note',chatErr));
   const list=liveRoom===room.id?serverMsgs:[];
-  if(!list.length)messages.append(el('div','ich-note',firstLoad||liveRoom!==room.id?'Loading messages…':'No messages yet in '+room.label+'. Start the conversation.'));
+  if(!list.length){const busy=firstLoad||liveRoom!==room.id;const n=el('div',busy?'ich-note iph-std-loading':'ich-note',busy?'Loading messages…':'No messages yet in '+room.label+'. Start the conversation.');if(busy){n.setAttribute('role','status');n.insertAdjacentHTML('afterbegin','<span class="iph-std-spinner" aria-hidden="true"></span>')}messages.append(n)}
   const mod=ACC.user.role==='admin'||ACC.user.role==='moderator';
   list.forEach(item=>{const row=el('div','ich-message'+(item.own?' own':''));const avatar=el('span','ich-avatar',initials(item.author.name));avatar.setAttribute('aria-hidden','true');
    const content=el('div','ich-message-body');const author=el('div','ich-author',String(item.author.name).slice(0,40));
@@ -1558,4 +1558,64 @@ PAGE_PATCHES += [
     ("pages/members.html", "</body>", std_style(std_empty_css(
         flat='p.lb-empty', card='div.empty', title='div.empty > h3', text='div.empty > p', action='div.empty > .btn')
         + 'html body div.empty.directory-empty:not(#iph-std):not(#iph-b):not(#iph-g){display:block!important}', 'iph-std-empty') + "</body>"),
+]
+
+
+# ---------------- Loading states: one spinner (16px blue-on-grey ring, 0.8 s, as Tool Kit's busy icon) beside 13px
+# grey text, centered with the empty-state padding. Pages fetched into frames show it too (build/split.py).
+# Forum and Members mark the page while their server data loads, so "No discussions/members match" is not shown
+# before the list has arrived.
+def std_loading_css(empty='', label=''):
+    css = ('.iph-std-loading:not(#iph-std){display:flex!important;align-items:center!important;justify-content:center!important;'
+           'gap:8px!important;padding:32px 20px!important;font-size:13px!important;line-height:1.5!important;color:#6e6e73!important;text-align:center!important}'
+           '.iph-std-spinner:not(#iph-std),html.iph-loading .iph-std-empty-loading::before{content:""!important;flex:none!important;display:inline-block!important;'
+           'width:16px!important;height:16px!important;box-sizing:border-box!important;border:2px solid #e8e8ed!important;'
+           'border-top-color:#0071e3!important;border-radius:50%!important;animation:iph-spin .8s linear infinite!important}'
+           '@keyframes iph-spin{to{transform:rotate(360deg)}}'
+           '@media (prefers-reduced-motion:reduce){.iph-std-spinner:not(#iph-std){animation-duration:2.4s!important}}')
+    if empty:
+        sel = ','.join(f'html.iph-loading body {e.strip()}' for e in empty.split(','))
+        css += (f'{",".join(s + ":not(#iph-std):not(#iph-b):not(#iph-g):not(#iph-l)" for s in sel.split(","))}'
+                '{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font-size:0!important}'
+                f'{",".join(s + ":not(#iph-std):not(#iph-b):not(#iph-g):not(#iph-l) > *:not(#iph-std)" for s in sel.split(","))}{{display:none!important}}'
+                f'{",".join(s + "::before" for s in sel.split(","))}{{content:""!important;flex:none!important;width:16px!important;height:16px!important;'
+                'box-sizing:border-box!important;border:2px solid #e8e8ed!important;border-top-color:#0071e3!important;border-radius:50%!important;'
+                'animation:iph-spin .8s linear infinite!important}'
+                f'{",".join(s + "::after" for s in sel.split(","))}{{content:"{label}"!important;font-size:13px!important;color:#6e6e73!important}}')
+    return css
+MAIN_PATCHES += [
+    ('</head>', std_style(std_loading_css(), 'iph-std-loading') + '</head>'),
+]
+PAGE_PATCHES += [
+    ("pages/forums.html", "</body>", std_style(std_loading_css('#center .empty', 'Loading discussions…'), 'iph-std-loading') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_loading_css('div.empty.directory-empty', 'Loading members…'), 'iph-std-loading') + "</body>"),
+    # Tool Kit's processing card uses the same spinner already; give it the standard card corners.
+    ("pages/engineeringkit.html", "</body>", std_style(
+        'html body #ekProgress:not(#iph-std):not(#iph-b){border-radius:16px!important}', 'iph-std-loading') + "</body>"),
+]
+
+
+# ---------------- Engineering Board Exams page.
+MAIN_PATCHES += [
+    ('</head>', std_style(
+        # The calendar sat on a borderless white panel with no padding; let its cards sit on the page like elsewhere.
+        'html body #exams #prcCalendar:not(#iph-std):not(#iph-b){background:transparent!important;border-radius:0!important;box-shadow:none!important}'
+        # Month cards of 4, 5 and 6 weeks were three different heights.
+        'html body #exams #prcMonths:not(#iph-std):not(#iph-b){align-items:stretch!important}'
+        'html body #exams #prcMonths:not(#iph-std) > .prc-month{height:auto!important}'
+        # Month arrows: the standard round white secondary button, like Today beside them.
+        'html body #exams :is(#prcPrev,#prcNext):not(#iph-std):not(#iph-b){width:40px!important;height:40px!important;padding:0!important;'
+        'border-radius:999px!important;background:#fff!important;border:1px solid rgba(134,134,139,.45)!important}'
+        'html body #exams :is(#prcPrev,#prcNext):not(#iph-std):not(#iph-b):hover{background:#f5f5f7!important}'
+        # "Earliest first" was clipped and ran under the arrow in a 98px field.
+        'html body #exams #iphExamUpcomingSort:not(#iph-std):not(#iph-b){width:auto!important;min-width:160px!important;'
+        'padding-right:36px!important;flex:0 0 auto!important}'
+        # "Clear search" was an underlined text link; other pages use an outline "Clear filters" button.
+        'html body #exams #iphExamClearSearch:not(#iph-std):not(#iph-b){display:inline-flex!important;align-items:center!important;'
+        'height:40px!important;padding:0 16px!important;border:1px solid rgba(134,134,139,.45)!important;border-radius:999px!important;'
+        'background:#fff!important;color:#1d1d1f!important;font-size:12px!important;font-weight:600!important;text-decoration:none!important;'
+        'flex:0 0 auto!important;white-space:nowrap!important}'
+        'html body #exams #iphExamClearSearch:not(#iph-std):not(#iph-b):hover{background:#f5f5f7!important}'
+        'html body #exams .iph-ee-upcoming-controls:not(#iph-std):not(#iph-b){gap:12px!important;align-items:center!important}',
+        'iph-std-exams') + '</head>'),
 ]
