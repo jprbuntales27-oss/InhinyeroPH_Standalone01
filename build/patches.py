@@ -1116,3 +1116,67 @@ PAGE_PATCHES += [
     ("pages/forums.html", "</body>", tab_icon_script('#viewNav > button', 'data-ref-group', _FORUM_TAB_ICONS) + "</body>"),
     ("pages/prc-statistics.html", "</body>", tab_icon_script('nav.module-tabs > button', 'data-page', _TRENDS_TAB_ICONS) + "</body>"),
 ]
+
+# ---------------------------------------------------------------------------
+# Colours: one palette everywhere.
+#   text #1d1d1f / #6e6e73 / #86868b · blue text (kickers, links) #0066cc · blue fills #0071e3
+#   borders #e8e8ed (soft) and #d2d2d7 (fields) · surfaces #fff, #f5f5f7, light blue #e8f2ff
+#   status tints red / orange / green at 12%
+def std_color_css(blue_text='', text='', text2='', soft_border='', blue_border='', surface='', blue_bg='',
+                  dark_bg='', fill='', red='', orange='', green='', extra=''):
+    B = lambda sel: _S('', ','.join(f'{x.strip()}:not(#iph-b)' for x in sel.split(',')))
+    rules = [
+        (blue_text, 'color:#0066cc!important'),
+        (text, 'color:#1d1d1f!important'),
+        (text2, 'color:#6e6e73!important'),
+        (soft_border, 'border-color:#e8e8ed!important'),
+        (blue_border, 'border-color:#c5dfff!important'),
+        (surface, 'background-color:#f5f5f7!important'),
+        (blue_bg, 'background-color:#e8f2ff!important'),
+        (dark_bg, 'background-color:#1d1d1f!important'),
+        (fill, 'background-color:#0071e3!important'),
+        (red, 'background-color:rgba(255,59,48,.12)!important'),
+        (orange, 'background-color:rgba(255,149,0,.12)!important'),
+        (green, 'background-color:rgba(52,199,89,.12)!important'),
+    ]
+    return ''.join(f'{B(sel)}{{{decl}}}' for sel, decl in rules if sel) + extra
+
+MAIN_PATCHES += [
+    ('</head>', std_style(std_color_css(
+        blue_text='.eyebrow:not(.callout .eyebrow),.sc35-kicker,.iph-std-kicker,.iph-wn-eyebrow,.ph-value-number',
+        text2='.wm-stat > small,.editorial-quick span > small',
+        soft_border='.sc35-disclaimer,#cost-estimate .container > details,.wm-stage',
+        blue_border='#aboutTeaser > .container',
+        surface='ol.iph-learn-steps > li,.iph-learn-progress',
+        blue_bg='#aboutTeaser > .container',
+        dark_bg='.callout',
+        red='.prc-event.filing,.prc-key.filing > .prc-legend-icon,.ph-value-number.rose',
+        orange='.prc-event.target,.prc-key.target > .prc-legend-icon',
+        green='.prc-key.released > .prc-legend-icon')
+        + std_fields_css(full='#cost-estimate .estimate-meta *', compact='#cost-estimate .estimate-sheet td *'),
+        'iph-std-colors') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_color_css(
+        text='.ip36-quick-tool > strong',
+        soft_border='.ip36-labor-footnote,.ip36-about',
+        red='.ip36-icon.ip36-red'), 'iph-std-colors')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(std_color_css(blue_text='.eyebrow'), 'iph-std-colors') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(std_color_css(
+        blue_text='.eyebrow',
+        fill='.latest-item > .rate',
+        red='.card.kpi:nth-child(4) > .symbol'),
+        'iph-std-colors') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(std_color_css(
+        blue_text='.iph-community-kicker',
+        soft_border='#center,.dlist,.seg,.tagcloud > button,#mapStage',
+        surface='.seg'), 'iph-std-colors') + "</body>"),
+    ("pages/members.html", "</body>", std_style(std_color_css(
+        blue_text='.iph-community-kicker,div.stat > strong',
+        soft_border='.filter-row > .toggle,article.mcard .mstats,.card-arcana > .badge-link,#lbPeriod,.members-side > .side-panel,button.icon-btn',
+        extra=_S('', '#actTabs > button.tab[aria-pressed="false"]') + '{border-color:rgba(134,134,139,.45)!important}'
+              + _S('', '#actTabs > button.tab[aria-pressed="true"]') + '{background-color:#0071e3!important;border-color:#0071e3!important;color:#fff!important}'),
+        'iph-std-colors') + "</body>"),
+]
