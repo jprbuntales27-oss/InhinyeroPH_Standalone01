@@ -1619,3 +1619,73 @@ MAIN_PATCHES += [
         'html body #exams .iph-ee-upcoming-controls:not(#iph-std):not(#iph-b){gap:12px!important;align-items:center!important}',
         'iph-std-exams') + '</head>'),
 ]
+
+
+# ---------------- Home news feed (build/static/feed.js, feed.css; API in dist/src/worker.js /api/feed).
+# A LinkedIn-style feed replaces the landing sections on Home. The small inline script marks Home before the first
+# paint, so the old hero does not flash; feed.js keeps body.iph-home in step with the page views afterwards.
+# The files keep fixed names, so each URL carries a hash of its content: a new build is never served from an old cache.
+def _feed_version(name):
+    import hashlib
+    from pathlib import Path
+    return hashlib.sha256((Path(__file__).resolve().parent / "static" / name).read_bytes()).hexdigest()[:10]
+
+
+MAIN_PATCHES += [
+    ('</head>', f'<link rel="stylesheet" href="/feed.css?v={_feed_version("feed.css")}"></head>'),
+    ('<main id="top">',
+     '<main id="top"><section id="iphFeed" aria-label="Community news feed"></section>'
+     "<script>(function(){var h=location.hash;if(!h||h==='#top'||/^#post-/.test(h))document.body.classList.add('iph-home')})()</script>"
+     f'<script src="/feed.js?v={_feed_version("feed.js")}" defer></script>'),
+]
+
+
+# ---------------- Minimalist header (build/static/header.js, header.css). The new header is built inside the site's own
+# <header class="site-header">, at its end, so the logo image above it is already parsed and the old header (hidden by
+# header.css) never shows. Staying inside that element keeps the sticky header and --header-h working for every page.
+MAIN_PATCHES += [
+    ('</head>', f'<link rel="stylesheet" href="/header.css?v={_feed_version("header.css")}"></head>'),
+    ('<div aria-hidden="true" class="scroll-progress" id="scrollProgress"></div>\n</header>',
+     '<div aria-hidden="true" class="scroll-progress" id="scrollProgress"></div>\n'
+     f'<div id="iphHeader"></div><script src="/header.js?v={_feed_version("header.js")}"></script>\n</header>'),
+]
+
+# No "← Back to Home" buttons or "Home › …" breadcrumbs: the header already leads home and to every page.
+# The site's styles sit in cascade layers, and for !important rules the first-declared layer wins over the
+# rest (and over unlayered rules). iph-apple74 is declared first on every page (the framed pages get it
+# inserted at the top of <head> when they load), so the rule goes in that layer, with four :not(#id) to
+# outrank the button styles already in it.
+def _hide_home_back(*sels):
+    return ('<style id="iph-no-home-back">@layer iph-apple74{'
+            + ','.join(f'html body {s}:not(#iph-a):not(#iph-b):not(#iph-c):not(#iph-d)' for s in sels)
+            + '{display:none!important}}</style>')
+
+_HOME_BACK_PAGES = {
+    "pages/forums.html": ('.iph-community-back', '.iph-community-crumb'),
+    "pages/members.html": ('.iph-community-back', '.iph-community-crumb'),
+    "pages/engineeringkit.html": ('.ek-back', '.ek-crumb'),
+    "pages/prc-statistics.html": ('.iph-page-back', 'nav.crumb'),
+    "pages/contribution.html": ('.iph-std-hback', '.iph-std-hcrumb'),
+}
+for _page, _sels in _HOME_BACK_PAGES.items():
+    PAGE_PATCHES += [(_page, '</body>', _hide_home_back(*_sels) + '</body>')]
+MAIN_PATCHES += [
+    ('</body>', _hide_home_back('.feature-back', '.iph-std-back', '.iph-wn-back', '#aboutBack',
+                                '.iph-std-breadcrumb', '.sc35-breadcrumb', '.iph-wn-crumb') + '</body>'),
+]
+
+# Share Your Knowledge: the Completion checklist only shows progress, so its steps are plain rows, not links.
+PAGE_PATCHES += [
+    ("pages/contribution.html",
+     "let a=document.createElement('a');a.className='step';a.href='#s'+(i+1);",
+     "let a=document.createElement('div');a.className='step';"),
+]
+
+# Messages: private one-to-one messages in a Messenger-style panel (static/messenger.js, /api/dm in the Worker).
+# It replaces the room-based Members Chat, whose button and panel are hidden here (in the site's first layer,
+# see _hide_home_back) and whose button now opens Messages.
+MAIN_PATCHES += [
+    ('</head>', f'<link rel="stylesheet" href="/messenger.css?v={_feed_version("messenger.css")}"></head>'),
+    ('</body>', _hide_home_back('#iphChatLauncher', '#iphChatPanel')
+     + f'<script src="/messenger.js?v={_feed_version("messenger.js")}" defer></script></body>'),
+]

@@ -50,6 +50,8 @@ async function route(req, env, ctx, url) {
   if (m && method === 'POST') return adminAction(req, env, m[1]);
   if (path.startsWith('/api/forum')) return forumRoute(req, env, path, method);
   if (path.startsWith('/api/chat')) return chatRoute(req, env, path, method);
+  if (path.startsWith('/api/dm')) return dmRoute(req, env, url, path, method);
+  if (path.startsWith('/api/feed')) return feedRoute(req, env, url, path, method);
   fail(404, 'Not found.');
 }
 
@@ -419,9 +421,9 @@ async function verifyGoogleToken(token, clientId) {
 // ---------------------------------------------------------------- throttling
 
 async function throttle(env, rules) {
-  for (const [bucket, limit, windowMs] of rules) {
+  for (const [bucket, limit, windowMs, message] of rules) {
     const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM auth_attempts WHERE bucket = ? AND ts > ?').bind(bucket, Date.now() - windowMs).first('n');
-    if (n >= limit) fail(429, 'Too many attempts. Please wait 15 minutes and try again.');
+    if (n >= limit) fail(429, message || 'Too many attempts. Please wait 15 minutes and try again.');
   }
 }
 const note = (env, bucket) => env.DB.prepare('INSERT INTO auth_attempts (bucket, ts) VALUES (?, ?)').bind(bucket, Date.now()).run();
@@ -476,6 +478,8 @@ const FORUM_IDS = new Set(['electrical', 'mechanical', 'plumbing', 'fire', 'pipi
   'construction', 'tc', 'pm', 'codes', 'software', 'careers']);
 const REPORT_REASONS = ['Incorrect or unsafe technical content', 'Confidential or proprietary information', 'Disrespectful behaviour', 'Spam or promotion', 'Other'];
 const isMod = user => user && (user.role === 'admin' || user.role === 'moderator');
+// Reportable content: forum threads and replies, and home-feed posts and comments. Reports share one moderator queue.
+const REPORT_TABLES = { thread: 'forum_threads', reply: 'forum_replies', post: 'feed_posts', comment: 'feed_comments' };
 const newId = prefix => prefix + crypto.randomUUID().replace(/-/g, '').slice(0, 20);
 
 async function forumRoute(req, env, path, method) {
@@ -634,9 +638,9 @@ async function deletePost(req, env, type, id) {
 async function createReport(req, env) {
   const user = await requireUser(req, env);
   const b = await readJson(req);
-  const type = b.targetType === 'thread' ? 'thread' : b.targetType === 'reply' ? 'reply' : fail(400, 'Unknown content.');
+  const type = Object.hasOwn(REPORT_TABLES, b.targetType) ? b.targetType : fail(400, 'Unknown content.');
   const targetId = String(b.targetId || '');
-  const table = type === 'thread' ? 'forum_threads' : 'forum_replies';
+  const table = REPORT_TABLES[type];
   if (!/^[\w-]{4,40}$/.test(targetId) || !(await env.DB.prepare(`SELECT 1 FROM ${table} WHERE id = ? AND deleted = 0`).bind(targetId).first())) fail(404, 'That post no longer exists.');
   const reason = REPORT_REASONS.includes(b.reason) ? b.reason : 'Other';
   await throttle(env, [[`report:${user.id}`, 20, DAY]]);
@@ -650,11 +654,14 @@ async function listReports(req, env) {
   const user = await requireUser(req, env);
   if (!isMod(user)) fail(403, 'Moderators only.');
   const rows = await env.DB.prepare(`SELECT p.*, u.username AS reporter,
-      COALESCE(t.title, rt.title) AS thread_title, COALESCE(t.id, rr.thread_id) AS thread_id, COALESCE(t.body, rr.text) AS excerpt
+      COALESCE(t.title, rt.title, fp.title) AS thread_title, COALESCE(t.id, rr.thread_id) AS thread_id,
+      COALESCE(t.body, rr.text, fp.body, fc.body) AS excerpt
     FROM forum_reports p LEFT JOIN users u ON u.id = p.reporter_id
     LEFT JOIN forum_threads t ON p.target_type = 'thread' AND t.id = p.target_id
     LEFT JOIN forum_replies rr ON p.target_type = 'reply' AND rr.id = p.target_id
     LEFT JOIN forum_threads rt ON rt.id = rr.thread_id
+    LEFT JOIN feed_posts fp ON p.target_type = 'post' AND fp.id = p.target_id
+    LEFT JOIN feed_comments fc ON p.target_type = 'comment' AND fc.id = p.target_id
     WHERE p.status = 'open' ORDER BY p.created_at DESC LIMIT 200`).all();
   return json({
     reports: rows.results.map(r => ({
@@ -673,7 +680,7 @@ async function resolveReport(req, env, reportId) {
   const { action } = await readJson(req);
   const now = Date.now();
   if (action === 'remove') {
-    const table = report.target_type === 'thread' ? 'forum_threads' : 'forum_replies';
+    const table = REPORT_TABLES[report.target_type] || fail(400, 'Unknown content.');
     const stmts = [
       env.DB.prepare(`UPDATE ${table} SET deleted = 1, deleted_by = ?, updated_at = ? WHERE id = ?`).bind(user.id, now, report.target_id),
       env.DB.prepare("UPDATE forum_reports SET status = 'removed', resolved_by = ?, resolved_at = ? WHERE target_type = ? AND target_id = ? AND status = 'open'").bind(user.id, now, report.target_type, report.target_id),
@@ -739,4 +746,389 @@ async function chatRoute(req, env, path, method) {
     return json({ ok: true });
   }
   fail(404, 'Not found.');
+}
+
+// ---------------------------------------------------------------- direct messages
+// Private one-to-one conversations (the Messenger-style chat). Members only. Only the two people in a thread
+// can read it. Clients poll while the panel is open: GET /api/dm/threads?since=.. for the inbox and
+// GET /api/dm/threads/:id?since=.. for an open conversation; both return only what changed after `since`.
+
+const DM_PAGE = 40;
+const DM_MEMBER = 'id, username, role, profile, created_at, google_sub';
+
+function dmPerson(row) {
+  if (!row) return { id: '', username: 'deleted member', title: '', photo: '', gone: true };
+  const p = publicMember(row);
+  return { id: row.id, username: row.username, role: row.role, title: p.title || p.jobRole || '', discipline: p.discipline, photo: p.photo };
+}
+const dmMessage = (r, me) => ({
+  id: r.id, threadId: r.thread_id, mine: r.sender_id === me.id, body: r.deleted ? '' : r.body,
+  deleted: !!r.deleted, created: r.created_at, updated: r.updated_at,
+});
+const dmPair = (x, y) => (x < y ? [x, y] : [y, x]);
+
+async function dmThreadFor(env, user, id) {
+  const t = await env.DB.prepare('SELECT * FROM dm_threads WHERE id = ?').bind(id).first();
+  if (!t || (t.user_a !== user.id && t.user_b !== user.id)) fail(404, 'Conversation not found.');
+  return t;
+}
+async function dmMarkRead(env, threadId, userId, at) {
+  await env.DB.prepare(`INSERT INTO dm_reads (thread_id, user_id, last_read_at) VALUES (?, ?, ?)
+    ON CONFLICT (thread_id, user_id) DO UPDATE SET last_read_at = MAX(last_read_at, excluded.last_read_at)`).bind(threadId, userId, at).run();
+}
+
+// The inbox: every conversation with the other member, the last message, and how many are unread.
+async function dmInbox(env, user, since) {
+  const rows = await env.DB.prepare(`
+    SELECT t.id, t.last_message_at, t.created_at,
+      CASE WHEN t.user_a = ?1 THEN t.user_b ELSE t.user_a END AS other_id,
+      (SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1) AS my_read,
+      (SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id <> ?1) AS their_read,
+      (SELECT COUNT(*) FROM dm_messages m WHERE m.thread_id = t.id AND m.sender_id <> ?1 AND m.deleted = 0
+         AND m.created_at > COALESCE((SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1), 0)) AS unread
+    FROM dm_threads t
+    WHERE (t.user_a = ?1 OR t.user_b = ?1) AND t.last_message_at >= ?2
+    ORDER BY t.last_message_at DESC LIMIT 100`).bind(user.id, since).all();
+  const list = rows.results;
+  if (!list.length) return [];
+  const ids = list.map(r => r.id), others = [...new Set(list.map(r => r.other_id))];
+  const [people, lasts] = await Promise.all([
+    env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND id IN (${others.map(() => '?').join(',')})`).bind(...others).all(),
+    env.DB.prepare(`SELECT m.* FROM dm_messages m JOIN (SELECT thread_id, MAX(created_at) AS at FROM dm_messages
+        WHERE thread_id IN (${ids.map(() => '?').join(',')}) GROUP BY thread_id) x ON x.thread_id = m.thread_id AND x.at = m.created_at`).bind(...ids).all(),
+  ]);
+  const byId = Object.fromEntries(people.results.map(r => [r.id, r]));
+  const last = Object.fromEntries(lasts.results.map(r => [r.thread_id, r]));
+  return list.map(r => ({
+    id: r.id, with: dmPerson(byId[r.other_id]), updated: r.last_message_at, unread: r.unread,
+    myRead: r.my_read || 0, theirRead: r.their_read || 0, last: last[r.id] ? dmMessage(last[r.id], user) : null,
+  }));
+}
+
+async function dmRoute(req, env, url, path, method) {
+  const user = await currentUser(req, env);
+  if (!user) fail(401, 'Log in to send and read messages.');
+  const q = url.searchParams;
+  let m;
+
+  // Unread total for the header badge. Cheap enough to poll.
+  if (path === '/api/dm/unread' && method === 'GET') {
+    const r = await env.DB.prepare(`SELECT COUNT(*) AS n FROM dm_messages m JOIN dm_threads t ON t.id = m.thread_id
+      WHERE (t.user_a = ?1 OR t.user_b = ?1) AND m.sender_id <> ?1 AND m.deleted = 0
+        AND m.created_at > COALESCE((SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1), 0)`).bind(user.id).first();
+    return json({ unread: r.n });
+  }
+
+  if (path === '/api/dm/threads' && method === 'GET') {
+    const now = Date.now(); // taken before the query, so nothing written meanwhile is skipped by the next poll
+    return json({ threads: await dmInbox(env, user, Number(q.get('since')) || 0), now });
+  }
+
+  // Members to start a conversation with.
+  if (path === '/api/dm/people' && method === 'GET') {
+    const term = String(q.get('q') || '').trim().toLowerCase().slice(0, 30).replace(/[!%_]/g, (c) => '!' + c);
+    const rows = term
+      ? await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND id <> ? AND username LIKE ? ESCAPE '!' ORDER BY username LIMIT 12`).bind(user.id, `%${term}%`).all()
+      : await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND id <> ? ORDER BY created_at DESC LIMIT 12`).bind(user.id).all();
+    return json({ people: rows.results.map(dmPerson) });
+  }
+
+  // Open (or prepare) the conversation with one member, by username. No thread is created until the first message.
+  if ((m = path.match(/^\/api\/dm\/with\/([a-z0-9_]{3,20})$/)) && method === 'GET') {
+    const other = await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE username = ? AND status = 'active'`).bind(m[1]).first();
+    if (!other) fail(404, 'That member was not found.');
+    if (other.id === user.id) fail(400, 'You cannot message yourself.');
+    const [a, b] = dmPair(user.id, other.id);
+    const t = await env.DB.prepare('SELECT id FROM dm_threads WHERE user_a = ? AND user_b = ?').bind(a, b).first();
+    return json({ threadId: t ? t.id : null, with: dmPerson(other) });
+  }
+
+  // One conversation: the latest messages (or older ones with ?before=, or changes with ?since=). Reading marks it read.
+  if ((m = path.match(/^\/api\/dm\/threads\/([\w-]{4,40})$/)) && method === 'GET') {
+    const t = await dmThreadFor(env, user, m[1]);
+    const since = Number(q.get('since')) || 0, before = Number(q.get('before')) || 0;
+    const now = Date.now();
+    const rows = since
+      ? await env.DB.prepare('SELECT * FROM dm_messages WHERE thread_id = ? AND updated_at >= ? ORDER BY created_at LIMIT 200').bind(t.id, since).all()
+      : await env.DB.prepare(`SELECT * FROM (SELECT * FROM dm_messages WHERE thread_id = ? ${before ? 'AND created_at < ?' : ''}
+          ORDER BY created_at DESC LIMIT ${DM_PAGE + 1}) ORDER BY created_at`).bind(...(before ? [t.id, before] : [t.id])).all();
+    let list = rows.results, more = false;
+    if (!since && list.length > DM_PAGE) { list = list.slice(1); more = true; }
+    if (!before) await dmMarkRead(env, t.id, user.id, now);
+    const otherId = t.user_a === user.id ? t.user_b : t.user_a;
+    const [other, read] = await Promise.all([
+      env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE id = ? AND status = 'active'`).bind(otherId).first(),
+      env.DB.prepare('SELECT last_read_at FROM dm_reads WHERE thread_id = ? AND user_id = ?').bind(t.id, otherId).first(),
+    ]);
+    return json({ id: t.id, with: dmPerson(other), messages: list.map(r => dmMessage(r, user)), more, theirRead: read ? read.last_read_at : 0, now });
+  }
+
+  // Send: to an existing thread, or to a member by username (starts the thread).
+  if (path === '/api/dm/messages' && method === 'POST') {
+    const b = await readJson(req);
+    const body = text(b.body, 1, 2000, 'The message');
+    let thread;
+    if (b.threadId) thread = await dmThreadFor(env, user, String(b.threadId));
+    else {
+      const other = await env.DB.prepare("SELECT id FROM users WHERE username = ? AND status = 'active'").bind(String(b.to || '').toLowerCase()).first();
+      if (!other) fail(404, 'That member was not found.');
+      if (other.id === user.id) fail(400, 'You cannot message yourself.');
+      const [a, c] = dmPair(user.id, other.id);
+      thread = await env.DB.prepare('SELECT * FROM dm_threads WHERE user_a = ? AND user_b = ?').bind(a, c).first();
+      if (!thread) {
+        await throttle(env, [[`dm-new:${user.id}`, 20, 86400000, 'You have started many new conversations today. Please try again tomorrow.']]);
+        await note(env, `dm-new:${user.id}`);
+        const id = newId('d'), now = Date.now();
+        await env.DB.prepare('INSERT OR IGNORE INTO dm_threads (id, user_a, user_b, last_message_at, created_at) VALUES (?, ?, ?, ?, ?)').bind(id, a, c, now, now).run();
+        thread = await env.DB.prepare('SELECT * FROM dm_threads WHERE user_a = ? AND user_b = ?').bind(a, c).first();
+      }
+    }
+    await throttle(env, [[`dm-min:${user.id}`, 30, 60000, 'You are sending messages too fast. Please wait a moment.'],
+      [`dm-day:${user.id}`, 1000, 86400000, "You have reached today's message limit. Please try again tomorrow."]]);
+    await note(env, `dm-min:${user.id}`);
+    await note(env, `dm-day:${user.id}`);
+    const id = newId('n'), now = Date.now();
+    await env.DB.batch([
+      env.DB.prepare('INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)').bind(id, thread.id, user.id, body, now, now),
+      env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, thread.id),
+    ]);
+    await dmMarkRead(env, thread.id, user.id, now);
+    const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id).first();
+    return json({ threadId: thread.id, message: dmMessage(row, user) });
+  }
+
+  // Unsend: only your own message. It shows as "Message removed" to both people.
+  if ((m = path.match(/^\/api\/dm\/messages\/([\w-]{4,40})$/)) && method === 'DELETE') {
+    const msg = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(m[1]).first();
+    if (!msg || msg.deleted) fail(404, 'That message was already removed.');
+    if (msg.sender_id !== user.id) fail(403, 'You can only remove your own messages.');
+    const now = Date.now();
+    await env.DB.batch([
+      env.DB.prepare('UPDATE dm_messages SET deleted = 1, updated_at = ? WHERE id = ?').bind(now, msg.id),
+      env.DB.prepare('UPDATE dm_threads SET last_message_at = MAX(last_message_at, ?) WHERE id = ?').bind(now, msg.thread_id),
+    ]);
+    return json({ ok: true });
+  }
+  fail(404, 'Not found.');
+}
+
+// ---------------------------------------------------------------- home feed
+// The LinkedIn-style feed on the home page. Anyone can read it; members post, comment, mark posts Helpful and
+// report them (reports join the forum's moderator queue). Save and Follow stay in each visitor's browser.
+
+const FEED_KINDS = {
+  post: { title: [0, 150], body: [1, 3000] },
+  question: { title: [10, 150], body: [0, 5000] },
+  article: { title: [10, 150], body: [100, 20000] },
+  calculation: { title: [10, 150], body: [30, 8000] },
+};
+// Keep in step with DISCIPLINES in build/static/feed.js.
+const FEED_DISCIPLINES = ['Electrical', 'Mechanical', 'Civil & Structural', 'HVAC', 'Plumbing & Fire Protection',
+  'Instrumentation & Controls', 'Piping & Process', 'Construction & Project Management', 'Careers & Licensure', 'General Engineering'];
+const FEED_PAGE = 15;
+const FEED_ID = /^[\w-]{4,40}$/;
+const FEED_SELECT = `SELECT p.*,
+    (SELECT COUNT(*) FROM feed_reactions x WHERE x.post_id = p.id) AS helpful,
+    (SELECT COUNT(*) FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0) AS ncomments,
+    EXISTS (SELECT 1 FROM feed_reactions x WHERE x.post_id = p.id AND x.user_id = ?) AS mine
+  FROM feed_posts p`;
+
+async function feedRoute(req, env, url, path, method) {
+  let m;
+  if (path === '/api/feed' && method === 'GET') return feedList(req, env, url);
+  if (path === '/api/feed/posts' && method === 'POST') return feedCreate(req, env);
+  if ((m = path.match(/^\/api\/feed\/posts\/([\w-]{4,40})$/))) {
+    if (method === 'GET') return json(await feedOne(env, m[1], await currentUser(req, env)));
+    if (method === 'PUT') return feedEdit(req, env, m[1]);
+    if (method === 'DELETE') return feedDelete(req, env, 'post', m[1]);
+  }
+  if ((m = path.match(/^\/api\/feed\/posts\/([\w-]{4,40})\/helpful$/)) && method === 'POST') return feedHelpful(req, env, m[1]);
+  if ((m = path.match(/^\/api\/feed\/posts\/([\w-]{4,40})\/comments$/))) {
+    if (method === 'GET') return json(await feedComments(env, m[1], await currentUser(req, env)));
+    if (method === 'POST') return feedComment(req, env, m[1]);
+  }
+  if ((m = path.match(/^\/api\/feed\/comments\/([\w-]{4,40})$/)) && method === 'DELETE') return feedDelete(req, env, 'comment', m[1]);
+  fail(404, 'Not found.');
+}
+
+// Public card details for each author, keyed by account id. Respects the member's privacy choices (publicMember).
+async function feedAuthors(env, ids) {
+  const list = [...new Set(ids)].filter(Boolean).slice(0, 90);
+  if (!list.length) return {};
+  const rows = await env.DB.prepare(`SELECT id, username, role, profile, created_at, google_sub FROM users
+    WHERE status = 'active' AND id IN (${list.map(() => '?').join(',')})`).bind(...list).all();
+  const out = {};
+  for (const r of rows.results) {
+    const p = publicMember(r);
+    out[r.id] = { id: r.id, username: r.username, role: r.role, title: p.title, discipline: p.discipline, country: p.country, photo: p.photo };
+  }
+  return out;
+}
+
+function feedPostView(r, user) {
+  return {
+    id: r.id, author: r.author_id, kind: r.kind, discipline: r.discipline, title: r.title, body: r.body, tag: r.tag,
+    created: r.created_at, edited: r.edited_at || null, helpful: r.helpful, comments: r.ncomments, mine: !!r.mine,
+    own: !!user && r.author_id === user.id,
+  };
+}
+
+async function feedList(req, env, url) {
+  const user = await currentUser(req, env), q = url.searchParams, db = env.DB;
+  const where = ['p.deleted = 0'], binds = [];
+  const idList = name => String(q.get(name) || '').split(',').map(s => s.trim()).filter(s => FEED_ID.test(s)).slice(0, 100);
+  const inList = (column, ids) => { where.push(`${column} IN (${ids.map(() => '?').join(',')})`); binds.push(...ids); };
+  for (const [param, column] of [['ids', 'p.id'], ['authors', 'p.author_id']]) {
+    if (!q.has(param)) continue;
+    const ids = idList(param);
+    if (!ids.length) return json({ posts: [], authors: {}, hasMore: false, newCount: 0 });
+    inList(column, ids);
+  }
+  if (q.get('discipline')) { where.push('p.discipline = ?'); binds.push(String(q.get('discipline')).slice(0, 80)); }
+  if (Object.hasOwn(FEED_KINDS, q.get('kind') || '')) { where.push('p.kind = ?'); binds.push(q.get('kind')); }
+  if (q.get('unanswered') === '1') where.push("p.kind = 'question' AND NOT EXISTS (SELECT 1 FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0)");
+  if (q.get('tag')) { where.push('lower(p.tag) = lower(?)'); binds.push(String(q.get('tag')).slice(0, 60)); }
+  const term = String(q.get('q') || '').trim().slice(0, 80);
+  if (term) {
+    const like = '%' + term.replace(/[\\%_]/g, c => '\\' + c) + '%';
+    where.push("(p.title LIKE ? ESCAPE '\\' OR p.body LIKE ? ESCAPE '\\' OR p.tag LIKE ? ESCAPE '\\')");
+    binds.push(like, like, like);
+  }
+
+  // "since" only counts newer posts, for the "new posts" button; it returns no rows.
+  const since = Number(q.get('since')) || 0;
+  if (since) {
+    const n = await db.prepare(`SELECT COUNT(*) AS n FROM feed_posts p WHERE ${where.join(' AND ')} AND p.created_at > ?`).bind(...binds, since).first('n');
+    return json({ newCount: n });
+  }
+  const before = Number(q.get('before')) || 0;
+  if (before) { where.push('p.created_at < ?'); binds.push(before); }
+  const rows = await db.prepare(`${FEED_SELECT} WHERE ${where.join(' AND ')} ORDER BY p.created_at DESC LIMIT ?`)
+    .bind(user ? user.id : '', ...binds, FEED_PAGE + 1).all();
+  const posts = rows.results.slice(0, FEED_PAGE).map(r => feedPostView(r, user));
+  const out = { posts, hasMore: rows.results.length > FEED_PAGE, role: user ? user.role : 'guest' };
+  let authorIds = posts.map(p => p.author);
+
+  if (q.get('sidebars') === '1') {
+    const monthAgo = Date.now() - 30 * DAY;
+    const stmts = [
+      // Contributors this month: 3 points a post, 1 per Helpful from someone else, 1 per comment.
+      db.prepare(`SELECT author_id, SUM(s) AS score FROM (
+          SELECT author_id, 3 AS s FROM feed_posts WHERE deleted = 0 AND created_at > ?1
+          UNION ALL SELECT p.author_id, 1 FROM feed_reactions r JOIN feed_posts p ON p.id = r.post_id
+            WHERE p.deleted = 0 AND r.created_at > ?1 AND r.user_id != p.author_id
+          UNION ALL SELECT author_id, 1 FROM feed_comments WHERE deleted = 0 AND created_at > ?1
+        ) GROUP BY author_id ORDER BY score DESC LIMIT 8`).bind(monthAgo),
+      db.prepare(`SELECT MIN(tag) AS tag, COUNT(*) AS n FROM feed_posts WHERE deleted = 0 AND tag != '' AND created_at > ?
+        GROUP BY lower(tag) ORDER BY n DESC, MAX(created_at) DESC LIMIT 5`).bind(monthAgo),
+    ];
+    if (user) stmts.push(
+      db.prepare('SELECT COUNT(*) AS n FROM feed_posts WHERE author_id = ? AND deleted = 0').bind(user.id),
+      db.prepare('SELECT COUNT(*) AS n FROM feed_reactions r JOIN feed_posts p ON p.id = r.post_id WHERE p.author_id = ? AND p.deleted = 0').bind(user.id),
+    );
+    const [top, trending, myPosts, myHelpful] = await db.batch(stmts);
+    out.top = top.results.map(r => ({ author: r.author_id, score: r.score }));
+    out.trending = trending.results.map(r => ({ tag: r.tag, n: r.n }));
+    if (user) out.me = { posts: myPosts.results[0].n, helpful: myHelpful.results[0].n };
+    authorIds = authorIds.concat(out.top.map(t => t.author));
+  }
+  out.authors = await feedAuthors(env, authorIds);
+  if (out.top) out.top = out.top.filter(t => out.authors[t.author]).slice(0, 5);
+  return json(out);
+}
+
+async function feedOne(env, id, user) {
+  const r = await env.DB.prepare(`${FEED_SELECT} WHERE p.id = ? AND p.deleted = 0`).bind(user ? user.id : '', id).first();
+  if (!r) fail(404, 'That post no longer exists.');
+  const post = feedPostView(r, user);
+  return { post, authors: await feedAuthors(env, [post.author]) };
+}
+
+function feedFields(b, kind) {
+  const lim = FEED_KINDS[kind];
+  const title = text(b.title, lim.title[0], lim.title[1], 'The title');
+  if (kind === 'post' && !String(b.body ?? '').trim()) fail(400, 'Write something to post.');
+  const body = text(b.body, lim.body[0], lim.body[1], kind === 'question' ? 'The details' : kind === 'article' ? 'The article' : 'The post');
+  if (!FEED_DISCIPLINES.includes(b.discipline)) fail(400, 'Choose an engineering discipline.');
+  const tag = String(b.tag || '').trim().replace(/^#+/, '').replace(/\s+/g, ' ').slice(0, 40);
+  return { title, body, discipline: b.discipline, tag };
+}
+
+async function feedCreate(req, env) {
+  const user = await requireUser(req, env);
+  const b = await readJson(req);
+  const kind = Object.hasOwn(FEED_KINDS, b.kind) ? b.kind : 'post';
+  const f = feedFields(b, kind);
+  const limited = 'You have posted a lot recently. Please wait a while before posting again.';
+  await throttle(env, [[`feed-post:${user.id}`, 10, 3600000, limited], [`feed-post-day:${user.id}`, 40, DAY, limited]]);
+  await note(env, `feed-post:${user.id}`);
+  await note(env, `feed-post-day:${user.id}`);
+  const id = newId('f'), now = Date.now();
+  await env.DB.prepare('INSERT INTO feed_posts (id, author_id, kind, discipline, title, body, tag, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, user.id, kind, f.discipline, f.title, f.body, f.tag, now, now).run();
+  return json(await feedOne(env, id, user));
+}
+
+async function feedEdit(req, env, id) {
+  const user = await requireUser(req, env);
+  const row = (await env.DB.prepare('SELECT author_id, kind FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
+  if (row.author_id !== user.id) fail(403, 'You can only edit your own posts.');
+  const f = feedFields(await readJson(req), row.kind);
+  const now = Date.now();
+  await env.DB.prepare('UPDATE feed_posts SET discipline = ?, title = ?, body = ?, tag = ?, edited_at = ?, updated_at = ? WHERE id = ?')
+    .bind(f.discipline, f.title, f.body, f.tag, now, now, id).run();
+  return json(await feedOne(env, id, user));
+}
+
+// Soft delete, like the forum. Authors delete their own posts and comments, post authors may remove comments on
+// their posts, and moderators may remove anything. Open reports about the content are settled automatically.
+async function feedDelete(req, env, type, id) {
+  const user = await requireUser(req, env);
+  if (type === 'post') {
+    const row = (await env.DB.prepare('SELECT author_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
+    if (row.author_id !== user.id && !isMod(user)) fail(403, 'You can only delete your own posts.');
+  } else {
+    const row = (await env.DB.prepare(`SELECT c.author_id, p.author_id AS post_author FROM feed_comments c JOIN feed_posts p ON p.id = c.post_id
+      WHERE c.id = ? AND c.deleted = 0`).bind(id).first()) || fail(404, 'That comment no longer exists.');
+    if (row.author_id !== user.id && row.post_author !== user.id && !isMod(user)) fail(403, 'You can only delete your own comments, or comments on your posts.');
+  }
+  const now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare(`UPDATE ${REPORT_TABLES[type]} SET deleted = 1, deleted_by = ?, updated_at = ? WHERE id = ?`).bind(user.id, now, id),
+    env.DB.prepare("UPDATE forum_reports SET status = 'removed', resolved_by = ?, resolved_at = ? WHERE target_type = ? AND target_id = ? AND status = 'open'").bind(user.id, now, type, id),
+  ]);
+  return json({ ok: true });
+}
+
+async function feedHelpful(req, env, id) {
+  const user = await requireUser(req, env);
+  const row = (await env.DB.prepare('SELECT author_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
+  if (row.author_id === user.id) fail(400, 'You cannot mark your own post as helpful.');
+  const { on } = await readJson(req);
+  if (on) await env.DB.prepare('INSERT OR IGNORE INTO feed_reactions (post_id, user_id, created_at) VALUES (?, ?, ?)').bind(id, user.id, Date.now()).run();
+  else await env.DB.prepare('DELETE FROM feed_reactions WHERE post_id = ? AND user_id = ?').bind(id, user.id).run();
+  const helpful = await env.DB.prepare('SELECT COUNT(*) AS n FROM feed_reactions WHERE post_id = ?').bind(id).first('n');
+  return json({ helpful, mine: !!on });
+}
+
+async function feedComments(env, postId, user) {
+  const post = (await env.DB.prepare('SELECT author_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(postId).first()) || fail(404, 'That post no longer exists.');
+  const rows = await env.DB.prepare('SELECT id, author_id, body, created_at FROM feed_comments WHERE post_id = ? AND deleted = 0 ORDER BY created_at LIMIT 300').bind(postId).all();
+  const comments = rows.results.map(r => {
+    const own = !!user && r.author_id === user.id;
+    return { id: r.id, author: r.author_id, body: r.body, created: r.created_at, own, canDelete: own || (!!user && (post.author_id === user.id || isMod(user))) };
+  });
+  return { comments, authors: await feedAuthors(env, comments.map(c => c.author)) };
+}
+
+async function feedComment(req, env, postId) {
+  const user = await requireUser(req, env);
+  const body = text((await readJson(req)).body, 1, 2000, 'The comment');
+  if (!(await env.DB.prepare('SELECT 1 FROM feed_posts WHERE id = ? AND deleted = 0').bind(postId).first())) fail(404, 'That post no longer exists.');
+  await throttle(env, [[`feed-comment:${user.id}`, 60, 3600000, 'You have commented a lot recently. Please wait a while before commenting again.']]);
+  await note(env, `feed-comment:${user.id}`);
+  const now = Date.now();
+  await env.DB.prepare('INSERT INTO feed_comments (id, post_id, author_id, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(newId('k'), postId, user.id, body, now, now).run();
+  return json(await feedComments(env, postId, user));
 }

@@ -1,0 +1,683 @@
+/* InhinyeroPH home news feed.
+   A LinkedIn-style home page: members post, and other members mark posts Helpful, comment, share, save and report.
+   Posts, comments and Helpful marks live on the server (/api/feed, src/worker.js); Save and Follow stay in this browser.
+   The feed fills #iphFeed, which build/patches.py adds at the top of <main>. While Home is showing, body has the class
+   iph-home and feed.css hides the old landing sections; any link to one of them shows the landing page again. */
+(function () {
+  'use strict';
+  const root = document.getElementById('iphFeed');
+  if (!root) return;
+
+  // Keep in step with FEED_DISCIPLINES in dist/src/worker.js.
+  const DISCIPLINES = [
+    ['Electrical', 'bolt'], ['Mechanical', 'gear'], ['Civil & Structural', 'building'], ['HVAC', 'wind'],
+    ['Plumbing & Fire Protection', 'drop'], ['Instrumentation & Controls', 'meter'], ['Piping & Process', 'pipe'],
+    ['Construction & Project Management', 'helmet'], ['Careers & Licensure', 'cap'], ['General Engineering', 'globe'],
+  ];
+  const KINDS = {
+    post: { label: 'Post', verb: 'Create a post', meta: 'Post' },
+    question: { label: 'Question', verb: 'Ask an engineering question', meta: 'Question' },
+    article: { label: 'Article', verb: 'Write an article', meta: 'Article' },
+    calculation: { label: 'Calculation', verb: 'Share a calculation', meta: 'Calculation' },
+  };
+  const LIMITS = { post: [0, 3000], question: [10, 5000], article: [10, 20000], calculation: [10, 8000] };
+  const MIN_BODY = { post: 1, question: 0, article: 100, calculation: 30 };
+  const TOOLS = [
+    ['Engineering Tools', '#calculators', 'calc'], ['Tool Kit', '#engineeringkit', 'tool'], ['Cost & Estimate', '#cost-estimate', 'meter'],
+    ['Board Exam', '#exams', 'calendar'], ['Exam Trends', '#prc-statistics', 'chart'], ['Forum', '#forums', 'forum'],
+  ];
+  const SUGGESTED = [['Data Center Design', 'Infrastructure & critical power'], ['PRC Board Exams', 'Licensure & career preparation'], ['Power System Analysis', 'Electrical engineering']];
+  const REPORT_REASONS = ['Incorrect or unsafe technical content', 'Confidential or proprietary information', 'Disrespectful behaviour', 'Spam or promotion', 'Other'];
+  const TABS = [['all', 'For you'], ['following', 'Following'], ['question', 'Questions'], ['unanswered', 'Unanswered'], ['saved', 'Saved']];
+  const KEY_SAVED = 'iph_feed_saved', KEY_FOLLOW = 'iph_feed_following';
+
+  const ICONS = {
+    bolt: '<path d="m13 2-9 12h7l-1 8 10-12h-7z"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    building: '<path d="M3 21V8h8V3h10v18zM6 12h2m-2 4h2m6-8h4m-4 4h4m-4 4h4"/>',
+    wind: '<path d="M2 8h14a3 3 0 1 0-3-3M2 12h18a2 2 0 1 1-2 2M2 16h10a3 3 0 1 1-3 3"/>',
+    drop: '<path d="M12 2.7 6.3 9a7 7 0 1 0 11.4 0z"/>',
+    meter: '<circle cx="12" cy="13" r="8"/><path d="m12 13 4-4M8 17h8"/>',
+    pipe: '<path d="M3 7h10a4 4 0 0 1 4 4v10h4V11a8 8 0 0 0-8-8H3z"/>',
+    helmet: '<path d="M3 17h18v3H3zM5 17v-3a7 7 0 0 1 14 0v3M10 6v6m4-6v6"/>',
+    cap: '<path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5m4-2v6"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    calc: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h1m3 0h1m3 0h0M8 18h1m3 0h1m3 0h0"/>',
+    tool: '<path d="m14.7 6.3 3-3a5 5 0 0 1-6.6 6.6l-7.4 7.4a2 2 0 0 0 2.8 2.8l7.4-7.4a5 5 0 0 1 6.6-6.6l-3 3-2.4-.4z"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v5m10-5v5M3 10h18"/>',
+    chart: '<path d="M3 3v18h18M7 15l4-4 3 3 6-7"/>',
+    forum: '<path d="M3 4h14v11H9l-6 4zM19 8h2v11h-3l-4 3v-4"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',
+    save: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+    like: '<path d="M7 10v11H3V10zM7 10l4-7c2 0 3 1.5 2.5 4L13 10h6a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 21H7"/>',
+    comment: '<path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.6A8 8 0 1 1 21 12z"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+    ask: '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 1 1 4.1 2.8c-.8.4-1.2 1-1.2 1.9V14M12 17.5h0"/>',
+    article: '<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    dots: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+    trash: '<path d="M3 6h18M8 6V4h8v2m-9 0 1 15h8l1-15"/>',
+    flag: '<path d="M4 22V4m0 0h13l-2 4 2 4H4"/>',
+    arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+    up: '<path d="M12 19V5m-6 6 6-6 6 6"/>',
+    trend: '<path d="m3 17 6-6 4 4 8-8m-5 0h5v5"/>',
+    logout: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',
+  };
+  const ico = (n, cls = 'fi') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const linkify = s => esc(s).replace(/\bhttps?:\/\/[^\s<]+[^\s<.,;:!?)\]]/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer nofollow ugc">${u}</a>`);
+  const $ = (sel, el = root) => el.querySelector(sel);
+  const discIcon = d => (DISCIPLINES.find(x => x[0] === d) || [0, 'globe'])[1];
+
+  // ---------------------------------------------------------------- state
+  const A = window.IPH_ACCOUNT || null;
+  const S = {
+    tab: 'all', discipline: '', tag: '', q: '',
+    posts: [], authors: {}, hasMore: false, loading: false, error: '', live: true,
+    sidebars: null, open: new Set(), comments: {}, expanded: new Set(), shared: null, newCount: 0, reqId: 0,
+  };
+  const readList = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; } catch (_) { return []; } };
+  const writeList = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v.slice(-300))); } catch (_) {} };
+  let saved = readList(KEY_SAVED), following = readList(KEY_FOLLOW);
+  const me = () => (A && A.user) || null;
+  const myProfile = () => (A && A.profile) || {};
+  const isMod = () => !!me() && (me().role === 'admin' || me().role === 'moderator');
+
+  async function api(method, path, body) {
+    const r = await fetch(path, {
+      method, credentials: 'same-origin',
+      headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined,
+    });
+    let d = {};
+    try { d = await r.json(); } catch (_) {}
+    if (!r.ok) { const e = new Error(d.error || (r.status === 404 ? 'The feed service is not available here.' : 'Request failed (' + r.status + ').')); e.status = r.status; throw e; }
+    return d;
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    let t = document.querySelector('.iphf-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'iphf-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2800);
+  }
+
+  function ago(ts) {
+    const s = Math.max(0, (Date.now() - ts) / 1000);
+    if (s < 60) return 'Just now';
+    if (s < 3600) return Math.floor(s / 60) + 'm';
+    if (s < 86400) return Math.floor(s / 3600) + 'h';
+    if (s < 7 * 86400) return Math.floor(s / 86400) + 'd';
+    return new Intl.DateTimeFormat('en-PH', { month: 'short', day: 'numeric', year: new Date(ts).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }).format(new Date(ts));
+  }
+  const fullDate = ts => new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ts));
+
+  function avatar(a, size = '') {
+    const cls = 'iphf-av' + (size ? ' ' + size : '');
+    if (a && a.photo && /^data:image\/(jpeg|png|webp);base64,/.test(a.photo)) return `<span class="${cls}"><img src="${esc(a.photo)}" alt=""></span>`;
+    const name = (a && (a.username || a.name)) || '';
+    return `<span class="${cls}" aria-hidden="true">${esc(name ? name.slice(0, 2) : '') || ico('user')}</span>`;
+  }
+  const author = id => S.authors[id] || { id, username: '', former: true };
+  const handle = a => a.former || !a.username ? 'Former member' : '@' + a.username;
+  const roleBadge = a => a.role === 'admin' ? '<span class="iphf-badge">Admin</span>' : a.role === 'moderator' ? '<span class="iphf-badge">Moderator</span>' : '';
+  const headline = a => [a.title, a.discipline].filter(Boolean).join(' · ') || (a.former ? '' : 'InhinyeroPH member');
+
+  // ---------------------------------------------------------------- page frame
+  const today = new Intl.DateTimeFormat('en-PH', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date());
+  root.innerHTML = `<div class="iphf-wrap">
+    <div class="iphf-intro"><div><div class="iphf-eyebrow">For Filipino engineers worldwide</div><h1>Engineering community</h1>
+      <p>Connect with peers. Share expertise. Build your career.</p></div><div class="iphf-date">${esc(today)}</div></div>
+    <div class="iphf-layout">
+      <aside class="iphf-col iphf-left iphf-side" aria-label="Your profile and disciplines">
+        <section class="iphf-card" id="iphfProfile"></section>
+        <section class="iphf-card iphf-pad"><h2 class="iphf-h">Engineering disciplines</h2><div id="iphfDisc"></div>
+          <a class="iphf-more" href="#forums">Open the Forum →</a></section>
+      </aside>
+      <section class="iphf-col" aria-label="Community feed">
+        <section class="iphf-card iphf-composer" id="iphfComposer"></section>
+        <div class="iphf-filters" id="iphfFilters"></div>
+        <div class="iphf-feed" id="iphfFeedList" aria-live="polite"></div>
+      </section>
+      <aside class="iphf-col iphf-right iphf-side" aria-label="Tools and community">
+        <section class="iphf-card iphf-pad"><h2 class="iphf-h">Engineering tools</h2>
+          ${TOOLS.map(([n, h, i]) => `<a class="iphf-link" href="${h}">${ico(i)}<span>${esc(n)}</span></a>`).join('')}
+          <a class="iphf-more" href="#calculators">View all tools →</a></section>
+        <section class="iphf-card iphf-pad"><h2 class="iphf-h">Trending topics <span style="color:#0071e3">${ico('trend')}</span></h2><div id="iphfTrending"></div></section>
+        <section class="iphf-card iphf-pad"><h2 class="iphf-h">Top contributors</h2><p class="iphf-sub" style="margin:-4px 0 6px">Most active members in the last 30 days</p><div id="iphfTop"></div>
+          <a class="iphf-more" href="#members">Discover members →</a></section>
+        <div class="iphf-foot"><a href="#aboutUs">About</a> · <a href="#contactUs">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>InhinyeroPH © ${new Date().getFullYear()} · Engineering knowledge, shared.</div>
+      </aside>
+    </div></div>`;
+
+  function renderProfile() {
+    const el = $('#iphfProfile'), u = me();
+    if (!u) {
+      el.innerHTML = `<div class="iphf-cover"></div><div class="iphf-prof iphf-guest">${avatar(null)}<h2>Welcome to InhinyeroPH</h2>
+        <p>Sign in to post, comment and mark answers helpful. Reading is open to everyone.</p>
+        <button class="iphf-btn primary block" type="button" data-signin>Sign in</button>
+        <a class="iphf-btn outline block" href="#members-register">Register</a></div>`;
+      return;
+    }
+    const p = myProfile(), st = (S.sidebars && S.sidebars.me) || { posts: 0, helpful: 0 };
+    const a = { username: u.username, photo: p.photo };
+    el.innerHTML = `<div class="iphf-cover"></div><div class="iphf-prof">${avatar(a)}<h2>@${esc(u.username)}</h2>
+      <p class="iphf-sub">${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'Complete your profile to introduce yourself')}</p>
+      <div class="iphf-stats"><div><b>${st.posts}</b><span>Posts</span></div><div><b>${st.helpful}</b><span>Helpful received</span></div></div>
+      <a class="iphf-link" href="#members-profile">${ico('user')}<span>My profile</span></a>
+      <button class="iphf-link${S.tab === 'saved' ? ' on' : ''}" type="button" data-tab="saved">${ico('save')}<span>Saved posts</span><span class="n">${saved.length}</span></button>
+      <button class="iphf-link${S.tab === 'following' ? ' on' : ''}" type="button" data-tab="following">${ico('like')}<span>Following</span><span class="n">${following.length}</span></button>
+      <a class="iphf-link" href="#members-register">${ico('edit')}<span>Edit profile</span></a>
+      <button class="iphf-link" type="button" data-signout>${ico('logout')}<span>Sign out</span></button></div>`;
+  }
+
+  function renderDisciplines() {
+    $('#iphfDisc').innerHTML = DISCIPLINES.map(([n, i]) => `<button class="iphf-link${S.discipline === n ? ' on' : ''}" type="button" data-disc="${esc(n)}">${ico(i)}<span>${esc(n)}</span></button>`).join('');
+  }
+
+  function renderComposer() {
+    const u = me();
+    $('#iphfComposer').innerHTML = `<div class="iphf-compose-top">${avatar(u ? { username: u.username, photo: myProfile().photo } : null)}
+      <button class="iphf-trigger" type="button" data-compose="post">${u ? 'Share your engineering knowledge…' : 'Sign in to share your engineering knowledge…'}</button></div>
+      <div class="iphf-compose-opts"><button type="button" data-compose="question">${ico('ask')}Ask a question</button>
+      <button type="button" data-compose="article">${ico('article')}Write article</button>
+      <button type="button" data-compose="calculation">${ico('calc')}Share calculation</button></div>`;
+  }
+
+  function renderFilters() {
+    const active = S.discipline || S.tag || S.q;
+    $('#iphfFilters').innerHTML = `<div class="iphf-tabs" role="tablist" aria-label="Filter the feed">${TABS.map(([k, n]) =>
+      `<button type="button" role="tab" aria-selected="${S.tab === k}" class="${S.tab === k ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}</div>
+      <form class="iphf-search" role="search" id="iphfSearch">${ico('search')}<input type="search" name="q" maxlength="80" placeholder="Search posts" aria-label="Search posts" value="${esc(S.q)}"></form>
+      ${active ? `<div class="iphf-active" style="flex-basis:100%;padding:0 0 10px">Showing
+        ${S.discipline ? `<span class="iphf-chip">${esc(S.discipline)}<button type="button" data-clear="discipline" aria-label="Clear discipline">×</button></span>` : ''}
+        ${S.tag ? `<span class="iphf-chip">#${esc(S.tag)}<button type="button" data-clear="tag" aria-label="Clear topic">×</button></span>` : ''}
+        ${S.q ? `<span class="iphf-chip">“${esc(S.q)}”<button type="button" data-clear="q" aria-label="Clear search">×</button></span>` : ''}</div>` : ''}`;
+  }
+
+  function renderSidebars() {
+    const sb = S.sidebars || {};
+    const trending = (sb.trending || []).length ? sb.trending.map(t => [t.tag, t.n + (t.n === 1 ? ' post' : ' posts') + ' this month']) : SUGGESTED;
+    $('#iphfTrending').innerHTML = (sb.trending && sb.trending.length ? '' : '<p class="iphf-sub" style="margin:-4px 0 4px">Suggested topics to start with</p>') +
+      trending.map(([t, d]) => `<button class="iphf-trend" type="button" data-topic="${esc(t)}"><b>#${esc(t)}</b><span>${esc(d)}</span></button>`).join('');
+    const top = sb.top || [];
+    $('#iphfTop').innerHTML = top.length ? top.map((t, i) => { const a = author(t.author);
+      return `<div class="iphf-rank">${avatar(a, 'sm')}<span style="min-width:0"><b>${esc(handle(a))}</b><span class="iphf-sub">${esc(a.discipline || 'Member')}</span></span><span class="n">#${i + 1}</span></div>`; }).join('')
+      : '<p class="iphf-sub">No activity yet this month. Post, comment and help others to appear here.</p>';
+  }
+
+  // ---------------------------------------------------------------- posts
+  function postHtml(p, opts = {}) {
+    const a = author(p.author), own = p.own, isSaved = saved.includes(p.id), isOpen = S.open.has(p.id);
+    const followable = !own && !a.former;
+    const followingNow = following.includes(p.author);
+    const long = p.body.length > 360 || (p.body.match(/\n/g) || []).length > 5;
+    const clamp = long && !S.expanded.has(p.id);
+    const kind = KINDS[p.kind] || KINDS.post;
+    return `<article class="iphf-card${opts.shared ? ' iphf-shared' : ''}" data-post="${esc(p.id)}">
+      ${opts.shared ? '<div class="iphf-shared-label">Shared post</div>' : ''}
+      <div class="iphf-post-head">${avatar(a)}<div class="iphf-meta"><strong>${esc(handle(a))}</strong>${roleBadge(a)}
+        <div class="iphf-sub">${esc(headline(a))}</div>
+        <div class="iphf-sub" title="${esc(fullDate(p.created))}">${esc(kind.meta)} · ${esc(p.discipline)} · ${esc(ago(p.created))}${p.edited ? ' · Edited' : ''}</div></div>
+        ${followable ? `<button class="iphf-follow${followingNow ? ' on' : ''}" type="button" data-act="follow" aria-pressed="${followingNow}">${followingNow ? 'Following' : '+ Follow'}</button>` : ''}
+        <button class="iphf-menu-btn" type="button" data-act="menu" aria-label="More actions for this post" aria-haspopup="menu">${ico('dots')}</button></div>
+      <div class="iphf-post-body">${p.tag ? `<button class="iphf-tag" type="button" data-topic="${esc(p.tag)}">#${esc(p.tag)}</button>` : ''}
+        ${p.title ? `<h3>${esc(p.title)}</h3>` : ''}
+        ${p.body ? `<div class="iphf-text${clamp ? ' clamp' : ''}">${linkify(p.body)}</div>${long ? `<button class="iphf-seemore" type="button" data-act="more">${clamp ? '…see more' : 'See less'}</button>` : ''}` : ''}
+        ${p.kind === 'calculation' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Check it with Engineering Tools</b><span>Open the InhinyeroPH calculators</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
+      </div>
+      <div class="iphf-counts"><span>${p.helpful} helpful</span><button type="button" data-act="comments">${p.comments} ${p.comments === 1 ? 'comment' : 'comments'}</button></div>
+      <div class="iphf-actions">
+        <button type="button" class="${p.mine ? 'on' : ''}" data-act="helpful" aria-pressed="${p.mine}"${own ? ' title="You cannot mark your own post"' : ''}>${ico('like')}Helpful</button>
+        <button type="button" class="${isOpen ? 'on' : ''}" data-act="comments" aria-expanded="${isOpen}">${ico('comment')}Comment</button>
+        <button type="button" data-act="share">${ico('share')}Share</button>
+        <button type="button" class="${isSaved ? 'on' : ''}" data-act="save" aria-pressed="${isSaved}">${ico('save')}${isSaved ? 'Saved' : 'Save'}</button>
+      </div>
+      ${isOpen ? commentsHtml(p) : ''}
+    </article>`;
+  }
+
+  function commentsHtml(p) {
+    const c = S.comments[p.id];
+    const list = !c ? '<div class="iphf-loading"><span class="iphf-spin"></span>Loading comments…</div>'
+      : c.error ? `<p class="iphf-err" style="margin-top:12px">${esc(c.error)}</p>`
+      : c.list.map(x => { const a = author(x.author);
+        return `<div class="iphf-comment">${avatar(a, 'xs')}<div class="iphf-bubble"><div class="iphf-bubble-head"><strong>${esc(handle(a))}</strong>${roleBadge(a)}<span class="iphf-sub" title="${esc(fullDate(x.created))}">${esc(ago(x.created))}</span>
+          ${x.canDelete ? `<button type="button" data-delcomment="${esc(x.id)}">Delete</button>` : me() && !x.own ? `<button type="button" data-repcomment="${esc(x.id)}">Report</button>` : ''}</div>
+          <div class="iphf-text">${linkify(x.body)}</div></div></div>`; }).join('');
+    const u = me();
+    const form = u ? `<form class="iphf-cform" data-cform="${esc(p.id)}">${avatar({ username: u.username, photo: myProfile().photo }, 'xs')}
+        <textarea name="body" required maxlength="2000" rows="1" placeholder="${p.kind === 'question' ? 'Write an answer…' : 'Add a comment…'}" aria-label="Your comment"></textarea>
+        <button class="iphf-btn primary" type="submit">Post</button></form>`
+      : `<p class="iphf-note" style="margin-top:12px"><button class="iphf-seemore" type="button" data-signin style="color:#0071e3">Sign in</button> to join the discussion.</p>`;
+    return `<div class="iphf-comments">${form}${list}</div>`;
+  }
+
+  function emptyHtml() {
+    const msg = {
+      following: ['No posts from people you follow', following.length ? 'The members you follow have not posted yet.' : 'Select “+ Follow” on a post to see that member’s posts here.'],
+      saved: ['No saved posts', 'Save helpful posts to build your own reference library.'],
+      unanswered: ['No unanswered questions', 'Every question has at least one answer. Nice work, everyone.'],
+      question: ['No questions yet', 'Ask the community about a design problem, a code requirement or the board exam.'],
+    }[S.tab] || (S.discipline || S.tag || S.q ? ['No matching posts', 'Try another discipline, topic or search.'] : ['No posts yet', 'Be the first to share engineering knowledge with the community.']);
+    const cta = S.tab === 'question' || (S.tab === 'all' && !S.discipline && !S.tag && !S.q)
+      ? `<button class="iphf-btn primary" type="button" data-compose="${S.tab === 'question' ? 'question' : 'post'}">${S.tab === 'question' ? 'Ask a question' : 'Create a post'}</button>` : '';
+    return `<div class="iphf-card iphf-empty"><h3>${esc(msg[0])}</h3><p>${esc(msg[1])}</p>${cta}</div>`;
+  }
+
+  function renderFeed() {
+    const el = $('#iphfFeedList');
+    if (!S.live) { el.innerHTML = '<div class="iphf-card iphf-empty"><h3>The news feed is offline here</h3><p>Posts load from the InhinyeroPH server. Open the live site to read and share posts.</p></div>'; return; }
+    let html = S.newCount ? `<button class="iphf-btn primary iphf-newpill" type="button" data-act="fresh">${ico('up')}${S.newCount} new ${S.newCount === 1 ? 'post' : 'posts'}</button>` : '';
+    if (S.shared && !S.posts.some(p => p.id === S.shared.id)) html += postHtml(S.shared, { shared: true });
+    if (S.error && !S.posts.length) html += `<div class="iphf-card iphf-empty"><h3>The feed could not load</h3><p>${esc(S.error)}</p><button class="iphf-btn outline" type="button" data-act="retry">Try again</button></div>`;
+    else if (!S.posts.length && S.loading) html += '<div class="iphf-card"><div class="iphf-loading" role="status"><span class="iphf-spin"></span>Loading posts…</div></div>';
+    else if (!S.posts.length) html += emptyHtml();
+    html += S.posts.map(p => postHtml(p, { shared: S.shared && S.shared.id === p.id })).join('');
+    if (S.posts.length) html += S.hasMore ? `<button class="iphf-btn outline" type="button" data-act="loadmore" style="justify-self:center"${S.loading ? ' disabled' : ''}>${S.loading ? 'Loading…' : 'Show more posts'}</button>` : '<p class="iphf-end">You’re all caught up.</p>';
+    el.innerHTML = html;
+  }
+
+  function renderAll() { renderProfile(); renderDisciplines(); renderComposer(); renderFilters(); renderSidebars(); renderFeed(); }
+  function redrawPost(id) {
+    const el = root.querySelector(`[data-post="${CSS.escape(id)}"]`), p = findPost(id);
+    if (!el || !p) return renderFeed();
+    // Keep a half-written comment, and its cursor, when the card is redrawn (comments loading, a Helpful count changing).
+    const ta = el.querySelector('.iphf-cform textarea'), typing = ta && document.activeElement === ta;
+    const draft = ta ? { v: ta.value, a: ta.selectionStart, b: ta.selectionEnd } : null;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = postHtml(p, { shared: S.shared && S.shared.id === id });
+    const fresh = tmp.firstElementChild;
+    el.replaceWith(fresh);
+    const nta = fresh.querySelector('.iphf-cform textarea');
+    if (nta && draft) { nta.value = draft.v; if (typing) { nta.focus(); nta.setSelectionRange(draft.a, draft.b); } }
+  }
+  const findPost = id => S.posts.find(p => p.id === id) || (S.shared && S.shared.id === id ? S.shared : null);
+  function updatePost(id, fn) {
+    for (const p of [...S.posts, S.shared].filter(Boolean)) if (p.id === id) fn(p);
+    redrawPost(id);
+  }
+
+  // ---------------------------------------------------------------- loading
+  function query(extra = {}) {
+    const q = new URLSearchParams();
+    if (S.tab === 'saved') q.set('ids', saved.slice(-100).join(','));
+    if (S.tab === 'following') q.set('authors', following.slice(-100).join(','));
+    if (S.tab === 'question') q.set('kind', 'question');
+    if (S.tab === 'unanswered') q.set('unanswered', '1');
+    if (S.discipline) q.set('discipline', S.discipline);
+    if (S.tag) q.set('tag', S.tag);
+    if (S.q) q.set('q', S.q);
+    for (const [k, v] of Object.entries(extra)) q.set(k, v);
+    return q.toString();
+  }
+
+  async function load(more = false) {
+    if (more && (S.loading || !S.hasMore)) return;
+    const id = ++S.reqId;
+    S.loading = true; S.error = '';
+    if (!more) { S.posts = []; S.hasMore = false; S.newCount = 0; }
+    renderFeed();
+    try {
+      const extra = more ? { before: S.posts[S.posts.length - 1].created } : { sidebars: '1' };
+      const d = await api('GET', '/api/feed?' + query(extra));
+      if (id !== S.reqId) return;
+      Object.assign(S.authors, d.authors || {});
+      S.posts = more ? S.posts.concat(d.posts) : d.posts;
+      S.hasMore = !!d.hasMore;
+      if (!more) { S.sidebars = { top: d.top, trending: d.trending, me: d.me }; renderSidebars(); renderProfile(); }
+    } catch (e) {
+      if (id !== S.reqId) return;
+      if (e.status === 404) S.live = false;
+      S.error = e.message;
+      if (more) toast(e.message);
+    } finally {
+      if (id === S.reqId) { S.loading = false; renderFeed(); }
+    }
+  }
+
+  // Deep links: /#post-<id> opens that post at the top of the feed.
+  async function openShared() {
+    const m = /^#post-([\w-]{4,40})$/.exec(location.hash);
+    if (!m) return;
+    try {
+      const d = await api('GET', '/api/feed/posts/' + encodeURIComponent(m[1]));
+      Object.assign(S.authors, d.authors || {});
+      S.shared = d.post;
+      S.open.add(d.post.id); loadComments(d.post.id);
+      renderFeed();
+      requestAnimationFrame(() => root.querySelector(`[data-post="${CSS.escape(d.post.id)}"]`)?.scrollIntoView({ block: 'center' }));
+    } catch (e) { toast(e.status === 404 ? 'That post is no longer available.' : e.message); }
+  }
+
+  async function loadComments(id) {
+    try {
+      const d = await api('GET', '/api/feed/posts/' + encodeURIComponent(id) + '/comments');
+      Object.assign(S.authors, d.authors || {});
+      S.comments[id] = { list: d.comments };
+      updatePost(id, p => { p.comments = d.comments.length; });
+    } catch (e) { S.comments[id] = { error: e.message }; redrawPost(id); }
+  }
+
+  // "N new posts" button: a light count check once a minute while Home is visible.
+  setInterval(async () => {
+    if (!S.live || document.hidden || !document.body.classList.contains('iph-home') || S.loading || S.tab === 'saved') return;
+    const newest = S.posts.reduce((m, p) => Math.max(m, p.created), 0);
+    if (!newest) return;
+    try {
+      const d = await api('GET', '/api/feed?' + query({ since: newest }));
+      if (d.newCount && d.newCount !== S.newCount) { S.newCount = d.newCount; renderFeed(); }
+    } catch (_) {}
+  }, 60000);
+
+  // ---------------------------------------------------------------- dialogs
+  function dialog(title, bodyHtml) {
+    document.querySelector('dialog.iphf-dialog')?.remove();
+    const d = document.createElement('dialog');
+    d.className = 'iphf-dialog';
+    d.innerHTML = `<div class="iphf-dhead"><h2>${esc(title)}</h2><button type="button" aria-label="Close" data-close>×</button></div><div class="iphf-dbody">${bodyHtml}</div>`;
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    d.showModal();
+    return d;
+  }
+
+  function signIn() {
+    const b = document.getElementById('loginButton');
+    if (b) b.click(); else location.hash = '#members-login';
+  }
+  function needUser() {
+    if (me()) return true;
+    if (A && !A.available) { toast('Signing in needs the InhinyeroPH server.'); return false; }
+    signIn(); return false;
+  }
+
+  function compose(kind = 'post', post = null) {
+    if (!needUser()) return;
+    const editing = !!post;
+    let k = editing ? post.kind : kind;
+    const pd = myProfile().discipline;
+    const discDefault = post ? post.discipline : (DISCIPLINES.find(([n]) => pd && (n === pd || n.toLowerCase().startsWith(String(pd).toLowerCase().split(/[ &/]/)[0]))) || [])[0] || '';
+    const d = dialog(editing ? 'Edit post' : KINDS[k].verb, `<form id="iphfCompose" novalidate>
+      <div class="iphf-dbody" style="padding:0">
+        ${editing ? '' : `<div class="iphf-seg" role="radiogroup" aria-label="Type of post">${Object.entries(KINDS).map(([key, v]) => `<button type="button" role="radio" data-kind="${key}">${v.label}</button>`).join('')}</div>`}
+        <div class="iphf-row2"><label class="iphf-field">Discipline<select name="discipline" required><option value="">Choose…</option>${DISCIPLINES.map(([n]) => `<option${n === discDefault ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+          <label class="iphf-field"><span>Topic <small>(optional)</small></span><input name="tag" maxlength="40" placeholder="e.g. Data Center Design" list="iphfTags" value="${esc(post ? post.tag : S.tag)}"></label></div>
+        <datalist id="iphfTags">${SUGGESTED.map(([t]) => `<option value="${esc(t)}">`).join('')}${((S.sidebars && S.sidebars.trending) || []).map(t => `<option value="${esc(t.tag)}">`).join('')}</datalist>
+        <label class="iphf-field" id="iphfTitleField"><span id="iphfTitleLabel">Title</span><input name="title" maxlength="150" value="${esc(post ? post.title : '')}"></label>
+        <label class="iphf-field"><span id="iphfBodyLabel">Content</span><textarea name="body" maxlength="20000">${esc(post ? post.body : '')}</textarea><span class="iphf-counter" id="iphfCount"></span></label>
+        <p class="iphf-note">Posts are public. Share your own work, check figures before you post, and don’t include confidential project details.</p>
+        <p class="iphf-err" id="iphfErr" hidden></p>
+        <div class="iphf-dactions"><button type="button" class="cancel" data-close>Cancel</button><button type="submit" class="go">${editing ? 'Save changes' : 'Post'}</button></div>
+      </div></form>`);
+    const f = d.querySelector('form'), fTitle = f.elements.namedItem('title'); // f.title would be the form's own title attribute
+    const setKind = key => {
+      k = key;
+      d.querySelector('.iphf-dhead h2').textContent = editing ? 'Edit post' : KINDS[k].verb;
+      d.querySelectorAll('[data-kind]').forEach(b => { const on = b.dataset.kind === k; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+      d.querySelector('#iphfTitleLabel').innerHTML = k === 'post' ? 'Headline <small>(optional)</small>' : k === 'question' ? 'Your question' : 'Title';
+      fTitle.placeholder = k === 'question' ? 'e.g. How do you size a transformer for motor loads?' : k === 'post' ? 'Add a short headline' : 'Enter a clear engineering topic';
+      d.querySelector('#iphfBodyLabel').innerHTML = { post: 'What do you want to share?', question: 'Details <small>(optional)</small>', article: 'Article', calculation: 'Inputs, method and results' }[k];
+      f.body.placeholder = { post: 'Share an insight, a project milestone or a lesson learned…', question: 'Give the context: loads, codes, constraints, what you have tried…', article: 'Write at least 100 characters. Use blank lines between paragraphs.', calculation: 'List the inputs, the method or code clause, and the results.' }[k];
+      f.body.maxLength = LIMITS[k][1];
+      count();
+    };
+    const count = () => { const n = f.body.value.length; d.querySelector('#iphfCount').textContent = `${n.toLocaleString()} / ${LIMITS[k][1].toLocaleString()}`; };
+    d.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind)));
+    f.body.addEventListener('input', count);
+    setKind(k);
+    (k === 'post' && !editing ? f.body : fTitle).focus();
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = d.querySelector('#iphfErr'), btn = f.querySelector('.go');
+      const v = { kind: k, discipline: f.discipline.value, tag: f.tag.value.trim(), title: fTitle.value.trim(), body: f.body.value.trim() };
+      const problem = !v.discipline ? 'Choose an engineering discipline.'
+        : k !== 'post' && v.title.length < 10 ? (k === 'question' ? 'Write your question in at least 10 characters.' : 'Give it a title of at least 10 characters.')
+        : v.body.length < MIN_BODY[k] ? (k === 'post' ? 'Write something to post.' : k === 'article' ? 'An article needs at least 100 characters.' : 'Add the inputs, method and results (at least 30 characters).')
+        : '';
+      if (problem) { err.textContent = problem; err.hidden = false; return; }
+      err.hidden = true; btn.disabled = true;
+      try {
+        const r = editing ? await api('PUT', '/api/feed/posts/' + encodeURIComponent(post.id), v) : await api('POST', '/api/feed/posts', v);
+        Object.assign(S.authors, r.authors || {});
+        d.close();
+        if (editing) { updatePost(post.id, p => Object.assign(p, r.post)); toast('Post updated.'); return; }
+        if (S.tab !== 'all' || S.discipline || S.tag || S.q) { Object.assign(S, { tab: 'all', discipline: '', tag: '', q: '' }); renderFilters(); renderDisciplines(); }
+        await load();
+        window.scrollTo({ top: root.offsetTop - 80, behavior: 'smooth' });
+        toast(k === 'question' ? 'Question posted.' : 'Posted to the feed.');
+      } catch (x) { btn.disabled = false; err.textContent = x.status === 401 ? 'Your session has ended. Please sign in again.' : x.message; err.hidden = false; }
+    });
+  }
+
+  function report(type, id, label) {
+    if (!needUser()) return;
+    const d = dialog('Report ' + (type === 'post' ? 'post' : 'comment'), `<form novalidate><div class="iphf-dbody" style="padding:0">
+      <label class="iphf-field">Reason<select name="reason">${REPORT_REASONS.map(r => `<option>${esc(r)}</option>`).join('')}</select></label>
+      <label class="iphf-field"><span>Details <small>(optional)</small></span><textarea name="note" maxlength="800" style="min-height:90px"></textarea></label>
+      <p class="iphf-note">Reports go to the site moderators. They see your username; the person you report does not.</p>
+      <p class="iphf-err" hidden></p>
+      <div class="iphf-dactions"><button type="button" class="cancel" data-close>Cancel</button><button type="submit" class="go">Send report</button></div></div></form>`);
+    const f = d.querySelector('form');
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = f.querySelector('.go'); btn.disabled = true;
+      try {
+        await api('POST', '/api/forum/reports', { targetType: type, targetId: id, label, reason: f.reason.value, note: f.note.value.trim() });
+        d.close(); toast('Report sent to the moderators. Thank you.');
+      } catch (x) { btn.disabled = false; const er = f.querySelector('.iphf-err'); er.textContent = x.message; er.hidden = false; }
+    });
+  }
+
+  function confirmBox(title, text, go, label = 'Delete') {
+    const d = dialog(title, `<p style="margin:0">${esc(text)}</p><div class="iphf-dactions"><button type="button" class="cancel" data-close>Cancel</button><button type="button" class="go danger">${esc(label)}</button></div>`);
+    const b = d.querySelector('.go');
+    b.addEventListener('click', async () => { b.disabled = true; try { await go(); d.close(); } catch (x) { b.disabled = false; toast(x.message); } });
+    b.focus();
+  }
+
+  let menuEl = null;
+  function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null; } }
+  function openMenu(btn, p) {
+    closeMenu();
+    const own = p.own, items = [['link', 'Copy link to post', 'copy']];
+    if (own) items.push(['edit', 'Edit post', 'edit']);
+    if (own || isMod()) items.push(['trash', 'Delete post', 'delete', 'danger']);
+    if (!own) items.push(['flag', 'Report post', 'report']);
+    menuEl = document.createElement('div');
+    menuEl.className = 'iphf-menu'; menuEl.setAttribute('role', 'menu');
+    menuEl.innerHTML = items.map(([i, n, a, c]) => `<button type="button" role="menuitem" data-menu="${a}" class="${c || ''}">${ico(i)}${esc(n)}</button>`).join('');
+    root.appendChild(menuEl);
+    const r = btn.getBoundingClientRect(), base = root.getBoundingClientRect();
+    menuEl.style.top = (r.bottom - base.top + 4) + 'px';
+    menuEl.style.left = Math.max(8, r.right - base.left - menuEl.offsetWidth) + 'px';
+    root.style.position = 'relative';
+    menuEl.querySelector('button').focus();
+    menuEl.addEventListener('click', e => {
+      const a = e.target.closest('[data-menu]')?.dataset.menu;
+      closeMenu();
+      if (a === 'copy') share(p);
+      if (a === 'edit') compose(p.kind, p);
+      if (a === 'report') report('post', p.id, `feed post by ${handle(author(p.author))}${p.title ? ': ' + p.title : ''}`);
+      if (a === 'delete') confirmBox('Delete post?', own ? 'This removes your post and its comments from the feed for everyone.' : 'Remove this post for everyone? As a moderator, your name is recorded with the removal.', async () => {
+        await api('DELETE', '/api/feed/posts/' + encodeURIComponent(p.id));
+        S.posts = S.posts.filter(x => x.id !== p.id);
+        if (S.shared && S.shared.id === p.id) S.shared = null;
+        if (own && S.sidebars && S.sidebars.me) { S.sidebars.me.posts = Math.max(0, S.sidebars.me.posts - 1); renderProfile(); }
+        renderFeed(); toast('Post deleted.');
+      });
+    });
+  }
+
+  async function share(p) {
+    const url = location.origin + '/#post-' + p.id;
+    try { await navigator.clipboard.writeText(url); toast('Link copied. Paste it anywhere to share this post.'); }
+    catch (_) {
+      const d = dialog('Share post', `<label class="iphf-field">Copy this link<input readonly value="${esc(url)}"></label><div class="iphf-dactions"><button type="button" class="cancel" data-close>Done</button></div>`);
+      const i = d.querySelector('input'); i.focus(); i.select();
+    }
+  }
+
+  // ---------------------------------------------------------------- events
+  root.addEventListener('click', async e => {
+    const t = e.target;
+    if (menuEl && !t.closest('.iphf-menu')) closeMenu();
+    let el;
+    if ((el = t.closest('[data-signin]'))) { signIn(); return; }
+    if ((el = t.closest('[data-signout]'))) {
+      el.disabled = true;
+      A.logout().then(() => toast('You are signed out.'), x => { el.disabled = false; toast(x.message); });
+      return;
+    }
+    if ((el = t.closest('[data-compose]'))) { compose(el.dataset.compose); return; }
+    if ((el = t.closest('[data-tab]'))) {
+      const tab = el.dataset.tab;
+      S.tab = S.tab === tab && tab !== 'all' && el.classList.contains('iphf-link') ? 'all' : tab;
+      renderFilters(); renderProfile(); load(); return;
+    }
+    if ((el = t.closest('[data-disc]'))) { S.discipline = S.discipline === el.dataset.disc ? '' : el.dataset.disc; renderDisciplines(); renderFilters(); load(); window.scrollTo({ top: root.offsetTop - 80, behavior: 'smooth' }); return; }
+    if ((el = t.closest('[data-topic]'))) { S.tag = el.dataset.topic; S.tab = 'all'; renderFilters(); load(); window.scrollTo({ top: root.offsetTop - 80, behavior: 'smooth' }); return; }
+    if ((el = t.closest('[data-clear]'))) { S[el.dataset.clear] = ''; renderFilters(); renderDisciplines(); load(); return; }
+    if ((el = t.closest('[data-delcomment]'))) {
+      const cid = el.dataset.delcomment, pid = el.closest('[data-post]').dataset.post;
+      confirmBox('Delete comment?', 'This removes the comment for everyone.', async () => {
+        await api('DELETE', '/api/feed/comments/' + encodeURIComponent(cid));
+        const c = S.comments[pid]; if (c && c.list) c.list = c.list.filter(x => x.id !== cid);
+        updatePost(pid, p => { p.comments = Math.max(0, p.comments - 1); }); toast('Comment deleted.');
+      });
+      return;
+    }
+    if ((el = t.closest('[data-repcomment]'))) {
+      const cid = el.dataset.repcomment, pid = el.closest('[data-post]').dataset.post;
+      const c = (S.comments[pid]?.list || []).find(x => x.id === cid);
+      report('comment', cid, 'feed comment by ' + handle(author(c ? c.author : '')));
+      return;
+    }
+    if (!(el = t.closest('[data-act]'))) return;
+    const act = el.dataset.act;
+    if (act === 'retry' || act === 'fresh') { load(); return; }
+    if (act === 'loadmore') { load(true); return; }
+    const card = el.closest('[data-post]'), p = card && findPost(card.dataset.post);
+    if (!p) return;
+    if (act === 'menu') { openMenu(el, p); return; }
+    if (act === 'more') { S.expanded.has(p.id) ? S.expanded.delete(p.id) : S.expanded.add(p.id); redrawPost(p.id); return; }
+    if (act === 'share') { share(p); return; }
+    if (act === 'save') {
+      saved = saved.includes(p.id) ? saved.filter(x => x !== p.id) : [...saved, p.id]; writeList(KEY_SAVED, saved);
+      toast(saved.includes(p.id) ? 'Saved. Find it under Saved.' : 'Removed from Saved.');
+      if (S.tab === 'saved' && !saved.includes(p.id)) { S.posts = S.posts.filter(x => x.id !== p.id); renderFeed(); } else redrawPost(p.id);
+      renderProfile(); return;
+    }
+    if (act === 'follow') {
+      const on = !following.includes(p.author);
+      following = on ? [...following, p.author] : following.filter(x => x !== p.author); writeList(KEY_FOLLOW, following);
+      toast(on ? `Following ${handle(author(p.author))}.` : `Unfollowed ${handle(author(p.author))}.`);
+      renderFeed(); renderProfile(); return;
+    }
+    if (act === 'comments') {
+      if (S.open.has(p.id)) S.open.delete(p.id);
+      else { S.open.add(p.id); if (!S.comments[p.id] || S.comments[p.id].error) { delete S.comments[p.id]; loadComments(p.id); } }
+      redrawPost(p.id);
+      if (S.open.has(p.id) && me()) root.querySelector(`[data-cform="${CSS.escape(p.id)}"] textarea`)?.focus();
+      return;
+    }
+    if (act === 'helpful') {
+      if (!needUser()) return;
+      if (p.own) { toast('You cannot mark your own post as helpful.'); return; }
+      const on = !p.mine;
+      updatePost(p.id, x => { x.mine = on; x.helpful += on ? 1 : -1; });
+      try { const r = await api('POST', '/api/feed/posts/' + encodeURIComponent(p.id) + '/helpful', { on }); updatePost(p.id, x => { x.mine = r.mine; x.helpful = r.helpful; }); }
+      catch (x) { updatePost(p.id, y => { y.mine = !on; y.helpful += on ? -1 : 1; }); toast(x.message); }
+    }
+  });
+
+  root.addEventListener('submit', async e => {
+    const f = e.target;
+    if (f.id === 'iphfSearch') {
+      e.preventDefault();
+      S.q = f.q.value.trim(); renderFilters(); load(); return;
+    }
+    if (f.dataset.cform) {
+      e.preventDefault();
+      const id = f.dataset.cform, body = f.body.value.trim(), btn = f.querySelector('button[type=submit]');
+      if (!body || !needUser()) return;
+      btn.disabled = true;
+      try {
+        const d = await api('POST', '/api/feed/posts/' + encodeURIComponent(id) + '/comments', { body });
+        f.body.value = ''; // before the redraw below, which keeps whatever is left in the box
+        Object.assign(S.authors, d.authors || {});
+        S.comments[id] = { list: d.comments };
+        updatePost(id, p => { p.comments = d.comments.length; });
+        root.querySelector(`[data-cform="${CSS.escape(id)}"] textarea`)?.focus();
+      } catch (x) { btn.disabled = false; toast(x.message); }
+    }
+  });
+  // Enter posts a comment; Shift+Enter adds a line.
+  root.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menuEl) { closeMenu(); return; }
+    const ta = e.target.closest('.iphf-cform textarea');
+    if (ta && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ta.form.requestSubmit(); }
+  });
+  root.addEventListener('input', e => {
+    const ta = e.target.closest('.iphf-cform textarea');
+    if (ta) { ta.style.height = 'auto'; ta.style.height = Math.min(160, ta.scrollHeight + 2) + 'px'; }
+  });
+  document.addEventListener('click', e => { if (menuEl && !root.contains(e.target)) closeMenu(); });
+  // The header's Me menu → "Saved posts".
+  document.addEventListener('iph:feed-tab', e => {
+    const tab = e.detail;
+    if (!TABS.some(([k]) => k === tab)) return;
+    S.tab = tab; renderFilters(); renderProfile(); load();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ---------------------------------------------------------------- Home vs. landing page
+  // body.iph-home is set while no page view (body.view-*) is open and the landing page was not asked for.
+  const main = document.getElementById('top');
+  let landing = false;
+  const landingTarget = hash => {
+    if (!hash || hash === '#' || hash === '#top' || /^#post-/.test(hash)) return null;
+    let el = null;
+    try { el = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (_) {}
+    return el && main && main.contains(el) && !root.contains(el) && el !== main ? el : null;
+  };
+  function syncHome() {
+    // A page opened in #pageHost (Forum, Members …) counts as a page view too.
+    const host = document.getElementById('pageHost');
+    const view = [...document.body.classList].some(c => c.startsWith('view-')) || !!(host && !host.hidden);
+    const want = !view && !landing;
+    if (document.body.classList.contains('iph-home') !== want) document.body.classList.toggle('iph-home', want);
+  }
+  function setLanding(on) { if (landing !== on) { landing = on; syncHome(); } }
+  new MutationObserver(syncHome).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  const hostEl = document.getElementById('pageHost');
+  if (hostEl) { new MutationObserver(syncHome).observe(hostEl, { attributes: true, attributeFilter: ['hidden'] }); syncHome(); }
+  // Runs before the browser (or the site's router) follows the link, so the target section is visible
+  // when it scrolls there. Capture on window: the router stops the click at document for its own links.
+  window.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (href === '#top' || href === '#') setLanding(false);
+    else if (landingTarget(href)) setLanding(true);
+  }, true);
+  window.addEventListener('hashchange', () => {
+    if (landingTarget(location.hash)) setLanding(true);
+    else if (!location.hash || location.hash === '#top') setLanding(false);
+    if (/^#post-/.test(location.hash)) { setLanding(false); openShared(); }
+  });
+  if (landingTarget(location.hash)) landing = true;
+  syncHome();
+
+  // ---------------------------------------------------------------- start
+  renderAll();
+  const start = () => { load(); openShared(); };
+  if (A && A.ready) {
+    A.ready.then(() => { if (!A.available) { S.live = false; renderAll(); return; } renderAll(); start(); });
+    let last = A.user ? A.user.id : null;
+    A.onChange(u => { const id = u ? u.id : null; if (id === last) { renderProfile(); renderComposer(); return; } last = id; S.comments = {}; renderAll(); if (A.available) load(); });
+  } else start();
+})();

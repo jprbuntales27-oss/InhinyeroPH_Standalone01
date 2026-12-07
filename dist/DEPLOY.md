@@ -15,6 +15,8 @@ npm.cmd run build
 npx.cmd wrangler deploy
 ```
 
+The build needs Python 3.11 or newer.
+
 If the build stops with "patch target found 0 times", the source HTML changed in a spot that `build/patches.py` edits. Update that patch.
 
 ## Run locally (site + API + a local test database)
@@ -57,7 +59,24 @@ npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote
 - Deleting is a soft delete: the row stays in the database with `deleted = 1` and `deleted_by`. Posts by a deleted account stay up as "Former member".
 - Limits per member: 10 new questions an hour, 30 replies an hour, 20 reports a day.
 
-## Members Chat
+## Home news feed
+
+- The home page is a LinkedIn-style feed: a profile card and discipline filters on the left, posts in the middle, tools, trending topics and top contributors on the right. It replaces the old landing sections on Home; any link to one of them (Contact Us, Learning Paths, Contributors, …) shows the landing page again, and Home brings the feed back.
+- Code: `../build/static/feed.js` and `feed.css`, added to the main page by the last `MAIN_PATCHES` entry in `../build/patches.py` (their URLs carry a content hash, so a new build is never served from an old cache). API: `/api/feed` in `src/worker.js`. Data: `migrations/0004_feed.sql`.
+- Anyone can read. Signed-in members can write a post, question, article or calculation, mark other members' posts Helpful, comment, edit and delete their own posts, and delete comments on their own posts. Save and Follow stay in each visitor's browser. A link like `/#post-<id>` (the post menu's "Copy link") opens that post at the top of the feed.
+- Reports from the feed join the forum's queue: Forum → **Review flagged content**. Moderators and admins can also delete any post or comment straight from the feed. Deletes are soft (`deleted = 1`, `deleted_by`).
+- Limits per member: 10 posts an hour and 40 a day, 60 comments an hour. Text only for now: no image uploads.
+- The discipline list is `FEED_DISCIPLINES` in `src/worker.js` and `DISCIPLINES` in `feed.js`; change both together.
+
+## Messages (private, member to member)
+
+- A Messenger-style inbox: one-to-one conversations, unread badges on the blue Messages button and on the header's Messaging icon, "Seen" receipts, and members can remove their own messages (soft delete). It replaces the old Members Chat: that button and panel are hidden, and anything that still opens it opens Messages.
+- Code: `../build/static/messenger.js` and `messenger.css`, added to the main page by the messenger entry in `MAIN_PATCHES` in `../build/patches.py`. API: `/api/dm/...` in `src/worker.js`. Data: `migrations/0005_direct_messages.sql`.
+- Updates by polling: an open conversation every 3 s, the inbox every 6 s, the unread count every 30 s while the panel is closed, nothing while the tab is hidden.
+- Limits per member: 20 new conversations a day, 30 messages a minute, 1000 a day; up to 2000 characters a message.
+
+## Members Chat (old, hidden)
+
 
 - Messages are stored in D1 (`migrations/0003_chat.sql`), in 7 fixed rooms (General, Electrical, Mechanical, Civil, Plumbing, Fire, PRC Study). The room list is `CHAT_ROOMS` in `src/worker.js` and `rooms` in the chat script of the source HTML; change both together.
 - Members only: guests see a sign-in prompt and cannot read messages. Names come from each member's profile.

@@ -1,0 +1,100 @@
+/* InhinyeroPH minimalist header (build/static/header.js): logo and search on the left, icon navigation on the right.
+   It sits inside the site's own <header class="site-header">, whose old contents are hidden, so the site's sticky
+   header, its --header-h height variable and the pages that sit below it keep working. Site palette: #0071e3 blue,
+   #1d1d1f text, #6e6e73 muted, #e8e8ed lines. */
+
+html body header.site-header > :not(#iphHeader):not(.scroll-progress) { display: none !important; }
+html body header.site-header { background: #fff !important; border-bottom: 1px solid #e8e8ed !important; box-shadow: none !important; padding: 0 !important; min-height: 0 !important; height: auto !important; backdrop-filter: none !important; }
+
+#iphHeader { --h-blue: #0071e3; --h-ink: #1d1d1f; --h-muted: #6e6e73; --h-line: #e8e8ed; --h-soft: #f5f5f7;
+  color: var(--h-ink); font: 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+:where(#iphHeader) * { box-sizing: border-box; }
+:where(#iphHeader) :is(button, input) { font: inherit; color: inherit; }
+:where(#iphHeader) button { cursor: pointer; background: none; border: 0; padding: 0; margin: 0; }
+:where(#iphHeader) a { color: inherit; text-decoration: none; }
+#iphHeader :is(button, a, input):focus-visible { outline: 2px solid var(--h-blue); outline-offset: 2px; }
+#iphHeader svg.hi { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Same width as the site's page container (.container), so the header lines up with every page. */
+.iphh-inner { box-sizing: border-box; width: var(--iph-content-width, min(1280px, calc(100% - 48px))); max-width: var(--iph-content-max, 1280px); margin: 0 auto; min-height: 60px; display: flex; align-items: stretch; gap: 16px; padding: 0; }
+.iphh-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+.iphh-brand { display: flex; align-items: center; flex: none; height: 44px; border-radius: 8px; }
+.iphh-brand img { display: block; height: 36px; width: auto; max-width: 150px; object-fit: contain; }
+
+/* search */
+.iphh-search { position: relative; width: 260px; min-width: 0; }
+.iphh-field { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid #d2d2d7; border-radius: 999px; background: var(--h-soft); }
+.iphh-field:focus-within { background: #fff; border-color: var(--h-blue); box-shadow: 0 0 0 3px rgba(0, 113, 227, .15); }
+#iphHeader .iphh-field svg.hi { width: 16px; height: 16px; color: var(--h-muted); }
+html body header.site-header #iphHeader .iphh-field input { flex: 1; min-width: 0; height: 100%; border: 0 !important; outline: none !important; background: none !important; box-shadow: none !important; padding: 0 !important; font-size: 13px; }
+.iphh-field input::-webkit-search-cancel-button { display: none; }
+
+/* navigation */
+.iphh-nav { display: flex; align-items: stretch; gap: 0; }
+.iphh-item { position: relative; display: flex; align-items: stretch; }
+.iphh-btn { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 70px; padding: 6px 6px 7px !important; color: var(--h-muted) !important; font-size: 11px; font-weight: 500; white-space: nowrap; transition: color .15s, background .15s; }
+.iphh-btn:hover, .iphh-btn[aria-expanded="true"] { color: var(--h-ink) !important; background: var(--h-soft) !important; }
+.iphh-btn.on { color: var(--h-ink) !important; font-weight: 600; }
+.iphh-btn.on::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--h-ink); }
+.iphh-label { display: flex; align-items: center; gap: 2px; height: 14px; line-height: 14px; }
+#iphHeader .iphh-label svg.hi { width: 10px; height: 10px; stroke-width: 2.2; }
+.iphh-me { border-left: 1px solid var(--h-line); margin-left: 4px; padding-left: 4px; }
+.iphh-av { flex: none; width: 22px; height: 22px; min-height: 22px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: #e8f2ff; color: var(--h-blue); font-size: 9px; font-weight: 700; text-transform: uppercase; }
+#iphHeader .iphh-av svg.hi { width: 16px; height: 16px; }
+.iphh-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* menus */
+.iphh-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 300; min-width: 230px; padding: 8px; background: #fff; border: 1px solid var(--h-line); border-radius: 14px; box-shadow: 0 14px 36px rgba(29, 29, 31, .12); }
+.iphh-menu[hidden] { display: none !important; }
+.iphh-menu h2 { margin: 0; padding: 8px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--h-muted); }
+.iphh-menu :is(a, button) { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px !important; border-radius: 9px; font-size: 13px; text-align: left; color: var(--h-ink) !important; white-space: nowrap; }
+.iphh-menu :is(a, button):hover, .iphh-menu :is(a, button):focus-visible { background: var(--h-soft) !important; }
+#iphHeader .iphh-menu :is(a, button) svg.hi { width: 18px; height: 18px; color: var(--h-blue); }
+.iphh-menu .sep { height: 1px; background: var(--h-line); margin: 6px 4px; }
+.iphh-menu .who { padding: 8px 10px 10px; display: flex; align-items: center; gap: 10px; }
+.iphh-menu .who .iphh-av { width: 36px; height: 36px; min-height: 36px; font-size: 13px; }
+.iphh-menu .who b { display: block; font-size: 14px; }
+.iphh-menu .who span { font-size: 12px; color: var(--h-muted); }
+.iphh-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4px; }
+.iphh-wide { width: 470px; }
+.iphh-searchmenu { left: 0; right: auto; width: 100%; min-width: 280px; }
+.iphh-searchmenu p { margin: 0; padding: 8px 10px; font-size: 12px; color: var(--h-muted); }
+.iphh-searchmenu .q { font-weight: 600; }
+
+.iphh-mobile { display: none !important; }
+
+.iphh-count { position: absolute; top: 3px; left: calc(50% + 5px); min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px; border: 2px solid #fff; background: #e41e3f; color: #fff; font-size: 10px; font-weight: 700; line-height: 13px; text-align: center; }
+.iphh-count[hidden] { display: none; }
+
+@media (max-width: 1200px) {
+  .iphh-inner { gap: 8px; }
+  .iphh-btn { min-width: 58px; }
+  .iphh-search { width: 210px; }
+}
+@media (max-width: 1000px) {
+  .iphh-inner { flex-wrap: wrap; gap: 0; min-height: 0; }
+  .iphh-left { flex: 1 1 100%; height: 54px; gap: 10px; }
+  .iphh-search { width: auto; flex: 1; }
+  .iphh-mobile { display: flex !important; }
+  .iphh-extra { display: none !important; }
+  .iphh-nav { width: 100%; height: 52px; justify-content: space-between; border-top: 1px solid var(--h-line); }
+  .iphh-nav > .iphh-item { flex: 1; min-width: 0; justify-content: center; }
+  .iphh-btn { min-width: 0; width: 100%; font-size: 10px; padding-inline: 2px !important; }
+  .iphh-me { border: 0; margin: 0; padding: 0; }
+  .iphh-left .iphh-item .iphh-btn { min-width: 40px; padding: 4px !important; }
+  .iphh-left .iphh-item .iphh-label { display: none; }
+  .iphh-nav .iphh-menu { position: fixed; top: calc(var(--header-h, 107px) + 6px); right: 12px; max-width: calc(100vw - 24px); max-height: calc(100vh - var(--header-h, 107px) - 24px); overflow: auto; }
+  .iphh-wide { width: 420px; }
+}
+@media (max-width: 760px) {
+  .iphh-inner { width: calc(100% - 28px); }
+}
+@media (max-width: 480px) {
+  .iphh-brand img { height: 30px; max-width: 112px; }
+  .iphh-grid { grid-template-columns: 1fr; }
+  .iphh-wide { width: 280px; }
+  .iphh-btn { font-size: 9px; }
+  #iphHeader .iphh-btn > svg.hi { width: 20px; height: 20px; }
+  .iphh-av { width: 20px; height: 20px; min-height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .iphh-btn { transition: none; } }

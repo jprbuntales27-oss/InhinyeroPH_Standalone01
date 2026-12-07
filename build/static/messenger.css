@@ -1,0 +1,163 @@
+/* InhinyeroPH Messenger (messenger.js): Messenger-style private messages. The site's CSS is aggressive, so
+   resets sit in :where() and a few properties carry !important. */
+.ims-launcher, .ims-panel {
+  --m-ink: #1d1d1f; --m-muted: #6e6e73; --m-line: #e8e8ed; --m-soft: #f2f2f5; --m-blue: #0071e3; --m-blue-2: #0a84ff;
+  font: 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--m-ink);
+}
+:where(.ims-panel) *, :where(.ims-panel) *::before, :where(.ims-panel) *::after { box-sizing: border-box; }
+:where(.ims-panel) :is(h2, h3, p) { margin: 0; }
+:where(.ims-panel) :is(button, input, textarea) { font: inherit; color: inherit; }
+:where(.ims-panel) button { cursor: pointer; background: none; border: 0; padding: 0; margin: 0; }
+.ims-i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The old room-based Members Chat is replaced by this. */
+html body #iphChatLauncher, html body #iphChatPanel { display: none !important; }
+
+/* ---------------------------------------------------------------- launcher */
+html body .ims-launcher {
+  position: fixed !important; right: 24px; bottom: 24px; z-index: 2147482000; display: inline-flex !important; align-items: center; gap: 8px;
+  height: 48px; padding: 0 20px 0 16px !important; border: 0 !important; border-radius: 999px !important; cursor: pointer;
+  background: var(--m-blue) !important; color: #fff !important; font-weight: 600 !important; font-size: 14px !important;
+  box-shadow: 0 8px 24px rgba(0, 113, 227, .32), 0 2px 6px rgba(0, 0, 0, .12) !important; transition: transform .15s, box-shadow .15s;
+}
+.ims-launcher:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(0, 113, 227, .38), 0 2px 6px rgba(0, 0, 0, .12) !important; }
+.ims-launcher:focus-visible { outline: 3px solid rgba(0, 113, 227, .35); outline-offset: 3px; }
+.ims-launcher .ims-i { width: 22px; height: 22px; stroke-width: 1.8; }
+.ims-badge {
+  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; border: 2px solid #fff;
+  background: #e41e3f; color: #fff; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center;
+}
+.ims-badge[hidden] { display: none; }
+html.ims-open .ims-launcher { display: none !important; }
+
+/* ---------------------------------------------------------------- panel */
+.ims-panel {
+  position: fixed; right: 24px; bottom: 24px; z-index: 2147482001; width: 380px; height: min(620px, calc(100vh - 110px));
+  display: flex; flex-direction: column; overflow: hidden; background: #fff; border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .18), 0 2px 8px rgba(0, 0, 0, .08); border: 1px solid rgba(0, 0, 0, .06);
+  animation: ims-in .18s ease-out;
+}
+.ims-panel[hidden] { display: none; }
+@keyframes ims-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.ims-head { display: flex; align-items: center; gap: 8px; padding: 14px 12px 8px 16px; flex: none; }
+.ims-head h2 { flex: 1; font-size: 22px; font-weight: 700; letter-spacing: -.01em; color: var(--m-ink); }
+.ims-head-actions { display: flex; gap: 4px; margin-left: auto; }
+html body .ims-icon {
+  width: 36px; height: 36px; display: grid !important; place-items: center; border-radius: 50% !important;
+  background: var(--m-soft) !important; color: var(--m-ink) !important; transition: background .15s;
+}
+.ims-icon:hover { background: #e6e6eb !important; }
+.ims-head .ims-icon[data-act="back"] { background: none !important; margin-left: -8px; }
+.ims-head .ims-icon[data-act="back"]:hover { background: var(--m-soft) !important; }
+.ims-head .ims-icon[data-act="back"] .ims-i { width: 22px; height: 22px; stroke: var(--m-blue); stroke-width: 2.4; }
+
+.ims-search, .ims-to { display: flex; align-items: center; gap: 8px; margin: 4px 16px 8px; padding: 0 12px; height: 38px; border-radius: 999px; background: var(--m-soft); color: var(--m-muted); flex: none; }
+.ims-search .ims-i { width: 16px; height: 16px; }
+html body .ims-panel .ims-search input, html body .ims-panel .ims-to input {
+  flex: 1; min-width: 0; height: 100%; border: 0 !important; outline: none !important; background: none !important; box-shadow: none !important;
+  padding: 0 !important; margin: 0 !important; font-size: 14px !important; color: var(--m-ink) !important; border-radius: 0 !important;
+}
+.ims-to { border-radius: 0; background: none; margin: 0; padding: 0 16px; height: 44px; border-bottom: 1px solid var(--m-line); }
+.ims-to span { color: var(--m-muted); font-weight: 500; }
+
+.ims-list { flex: 1; overflow-y: auto; padding: 0 8px 8px; overscroll-behavior: contain; }
+.ims-sub { font-size: 13px; font-weight: 600; color: var(--m-muted); padding: 10px 8px 4px; }
+.ims-row { display: flex !important; align-items: center; gap: 12px; width: 100%; padding: 8px !important; border-radius: 10px !important; text-align: left; transition: background .12s; }
+.ims-row:hover { background: var(--m-soft) !important; }
+.ims-row.on { background: #eaf3ff !important; }
+.ims-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ims-row-name { font-size: 15px; font-weight: 500; color: var(--m-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ims-row-last { display: flex; gap: 4px; font-size: 13px; color: var(--m-muted); min-width: 0; }
+.ims-snip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ims-dotsep, .ims-when { flex: none; }
+.ims-row.unread .ims-row-name, .ims-row.unread .ims-snip { font-weight: 700; color: var(--m-ink); }
+.ims-unread { width: 12px; height: 12px; border-radius: 50%; background: var(--m-blue); flex: none; }
+
+.ims-av { flex: none; display: inline-grid; place-items: center; border-radius: 50%; overflow: hidden; font-weight: 700; text-transform: uppercase; background: #e8f2ff; color: var(--m-blue); }
+.ims-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ims-av .ims-i { width: 55%; height: 55%; }
+
+.ims-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 48px 28px; color: var(--m-muted); }
+.ims-empty > .ims-i { width: 56px; height: 56px; color: var(--m-blue); stroke-width: 1.4; margin-bottom: 4px; }
+.ims-empty h3 { font-size: 17px; font-weight: 700; color: var(--m-ink); }
+.ims-empty p { font-size: 14px; max-width: 260px; }
+html body .ims-btn { margin-top: 10px; height: 38px; padding: 0 20px !important; border-radius: 999px !important; background: var(--m-blue) !important; color: #fff !important; font-weight: 600 !important; }
+.ims-btn:hover { background: #0062c4 !important; }
+.ims-link { color: var(--m-blue); font-size: 13px; text-decoration: none; }
+.ims-link:hover { text-decoration: underline; }
+.ims-note { padding: 16px 12px; color: var(--m-muted); font-size: 13px; text-align: center; }
+.ims-loading { display: flex; justify-content: center; gap: 5px; padding: 32px 0; }
+.ims-loading span { width: 7px; height: 7px; border-radius: 50%; background: #c7c7cc; animation: ims-dot 1s infinite ease-in-out; }
+.ims-loading span:nth-child(2) { animation-delay: .15s; } .ims-loading span:nth-child(3) { animation-delay: .3s; }
+@keyframes ims-dot { 0%, 80%, 100% { opacity: .3; transform: scale(.8); } 40% { opacity: 1; transform: none; } }
+
+/* ---------------------------------------------------------------- conversation */
+.ims-thread { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.ims-thead { padding: 8px 10px 8px 12px; border-bottom: 1px solid var(--m-line); box-shadow: 0 1px 2px rgba(0, 0, 0, .03); }
+.ims-who { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.ims-who strong { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ims-who span { font-size: 12px; color: var(--m-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ims-msgs { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 12px 6px; display: flex; flex-direction: column; overscroll-behavior: contain; }
+.ims-intro { margin: auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 24px 16px; }
+.ims-intro strong { font-size: 17px; margin-top: 8px; } .ims-intro span { font-size: 13px; color: var(--m-muted); }
+.ims-intro p { font-size: 13px; color: var(--m-muted); margin-top: 10px; }
+html body .ims-older { align-self: center; margin: 4px 0 10px; padding: 6px 14px !important; border-radius: 999px !important; background: var(--m-soft) !important; font-size: 12px !important; font-weight: 600 !important; color: var(--m-ink) !important; }
+.ims-day { align-self: center; margin: 14px 0 8px; font-size: 11px; font-weight: 600; color: var(--m-muted); text-transform: uppercase; letter-spacing: .02em; }
+
+.ims-msg { display: flex; align-items: flex-end; gap: 8px; margin-top: 8px; max-width: 100%; }
+.ims-msg.jp { margin-top: 2px; }
+.ims-msg.mine { justify-content: flex-end; }
+.ims-av-gap { width: 28px; flex: none; }
+.ims-bubble {
+  max-width: 76%; padding: 8px 12px; border-radius: 18px; font-size: 14.5px; line-height: 1.38; white-space: pre-wrap; overflow-wrap: anywhere;
+  background: #f0f0f3; color: var(--m-ink);
+}
+.ims-msg.mine .ims-bubble { background: linear-gradient(180deg, var(--m-blue-2), var(--m-blue)); color: #fff; }
+.ims-msg.mine.jn .ims-bubble { border-bottom-right-radius: 5px; }
+.ims-msg.mine.jp .ims-bubble { border-top-right-radius: 5px; }
+.ims-msg.theirs.jn .ims-bubble { border-bottom-left-radius: 5px; }
+.ims-msg.theirs.jp .ims-bubble { border-top-left-radius: 5px; }
+.ims-bubble a { color: inherit; text-decoration: underline; }
+.ims-msg.removed .ims-bubble { background: none !important; color: var(--m-muted) !important; border: 1px solid var(--m-line); font-style: italic; font-size: 13px; }
+.ims-msg.pending .ims-bubble { opacity: .6; }
+.ims-msg.failed .ims-bubble { background: #fde8eb !important; color: #a1001a !important; }
+html body .ims-unsend { width: 28px; height: 28px; display: grid !important; place-items: center; border-radius: 50% !important; color: var(--m-muted) !important; opacity: 0; transition: opacity .12s, background .12s; align-self: center; }
+.ims-msg:hover .ims-unsend, .ims-unsend:focus-visible { opacity: 1; }
+.ims-unsend:hover { background: var(--m-soft) !important; }
+.ims-unsend .ims-i { width: 16px; height: 16px; }
+.ims-status { align-self: flex-end; font-size: 11px; color: var(--m-muted); margin: 3px 4px 0; }
+.ims-status.fail { color: #c4001d; }
+.ims-status button { color: inherit; text-decoration: underline; font-size: inherit; }
+.ims-err { margin: 0 12px 6px; padding: 8px 10px; border-radius: 10px; background: #fff1f2; color: #a1001a; font-size: 12px; }
+.ims-err[hidden] { display: none; }
+
+.ims-compose { display: flex; align-items: flex-end; gap: 8px; padding: 8px 10px 12px 12px; flex: none; }
+html body .ims-panel .ims-input {
+  flex: 1; min-height: 38px; max-height: 120px; resize: none; overflow-y: auto; padding: 9px 14px !important; margin: 0 !important;
+  border: 0 !important; border-radius: 20px !important; background: var(--m-soft) !important; box-shadow: none !important; outline: none !important;
+  font-size: 14.5px !important; line-height: 20px !important; color: var(--m-ink) !important; min-width: 0;
+}
+.ims-input:focus { background: #ececf1 !important; }
+html body .ims-send { width: 38px; height: 38px; display: grid !important; place-items: center; border-radius: 50% !important; color: var(--m-blue) !important; flex: none; transition: background .12s, color .12s; }
+.ims-send:hover:not(:disabled) { background: var(--m-soft) !important; }
+.ims-send:disabled { color: #c7c7cc !important; cursor: default; }
+.ims-send .ims-i { width: 22px; height: 22px; }
+.ims-panel :is(button, a, input, textarea):focus-visible { outline: 2px solid rgba(0, 113, 227, .45); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- phones */
+@media (max-width: 600px) {
+  html body .ims-launcher { right: 16px; bottom: 16px; height: 52px; width: 52px; padding: 0 !important; justify-content: center; }
+  .ims-launcher > span { display: none; }
+  .ims-panel { inset: 0; width: auto; height: auto; border-radius: 0; border: 0; animation: none; }
+  html.ims-open, html.ims-open body { overflow: hidden !important; }
+}
+@media (prefers-reduced-motion: reduce) { .ims-panel, .ims-loading span { animation: none; } .ims-launcher { transition: none; } }
+
+/* The site's first cascade layer (iph-apple74) puts a focus ring on every input with !important. Layered
+   !important beats unlayered rules, so the fields' own look is restored inside that layer, at higher weight. */
+@layer iph-apple74 {
+  html body #imsPanel :is(.ims-search input, .ims-to input, .ims-input):not(#ims-a):not(#ims-b):not(#ims-c) {
+    outline: none !important; border: 0 !important; box-shadow: none !important;
+  }
+}

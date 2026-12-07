@@ -187,6 +187,9 @@ def main(src, out):
 
     # --- new loader -----------------------------------------------------------------------------
     manifest = json.dumps({"a": asset_url, "p": page_url}, separators=(",", ":")).replace("</", "<\\/")
+    # Built outside the f-strings below: a backslash inside an f-string expression needs Python 3.12.
+    loading_js = json.dumps(LOADING_DOC).replace("</", "<\\/")
+    error_js = json.dumps(ERROR_DOC).replace("</", "<\\/")
     loader = (
         open_tag + "\n(function(){'use strict';\n"
         "// Split build: assets and pages are separate files on the server (see build/split.py).\n"
@@ -203,8 +206,7 @@ def main(src, out):
         "function page(path,start=''){const x=new XMLHttpRequest();x.open('GET',src(path),false);x.send();if(x.status!==200)throw Error(x.status+' '+path);return build(x.responseText,path,start);}\n"
         # While a page downloads its frame shows the site's standard loading state (after 0.3 s, so quick loads
         # don't flash); a failed download shows the standard empty-state card with a Reload button.
-        f"const LOADING_DOC={json.dumps(LOADING_DOC).replace('</', '<\\/')},"
-        f"ERROR_DOC={json.dumps(ERROR_DOC).replace('</', '<\\/')};\n"
+        f"const LOADING_DOC={loading_js},ERROR_DOC={error_js};\n"
         "function fill(frame,path,start=''){if(!(path in cache))frame.srcdoc=LOADING_DOC;"
         "return pageAsync(path,start).then(h=>{frame.srcdoc=h},e=>{console.error(e);frame.srcdoc=ERROR_DOC;});}\n"
         "window.IPH_BUNDLE={url,page,pageAsync,fill,paths:Object.keys(M.p)};\n"
