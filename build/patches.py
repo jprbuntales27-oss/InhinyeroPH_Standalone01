@@ -1293,8 +1293,11 @@ PAGE_PATCHES += [
         + '@media (max-width:700px){html body:not(#iph-std){grid-template-columns:minmax(0,1fr)!important}}'
         + std_gap_css('#chips,#quickGrid'), 'iph-std-grid') + "</body>"),
     ("pages/forums.html", "</body>", std_style(
-        # The right-hand panel always spans a full row below, so a third column only left an empty strip.
-        std_grid_css([('html body #layout:not(#iph-std):not(#iph-b):not(#iph-g)', *_SIDE_L, 701)])
+        # Wide screens: left sidebar, topics and the community panel (#right) in its own 260px column, like the
+        # Members and Exam Trends side panels. Below 1101px #right spans a full row under the topics.
+        std_grid_css([('html body #layout:not(#iph-std):not(#iph-b):not(#iph-g)',
+                       '260px minmax(0,1fr) 260px', _SIDE_L[1], 701)])
+        + '@media (min-width:1101px){html body #layout:not(#iph-std) > #right{grid-column:3!important;grid-row:1!important}}'
         # Keep grid children and the search row inside their column (it ran 12px off-screen on phones).
         + 'html body #layout:not(#iph-std) > *{min-width:0!important}'
         + 'html body #center .tool-row:not(#iph-std),html body #center .search-big:not(#iph-std){max-width:100%!important;min-width:0!important;box-sizing:border-box!important}',
@@ -1460,7 +1463,9 @@ PAGE_PATCHES += [
         item='aside nav > button', active='aside nav > button[aria-pressed="true"]', count='aside nav > button > b.cat-count',
         title='aside .ek-sidebar-title'), 'iph-std-side') + "</body>"),
     ("pages/forums.html", "</body>", std_style(std_side_css(
-        bare='aside.left', item='aside.left button', active='aside.left button[aria-current="true"]'), 'iph-std-side') + "</body>"),
+        bare='aside.left', item='aside.left button', active='aside.left button[aria-current="true"]')
+        # It stays in view while scrolling: give it the page colour so nothing shows through it.
+        + 'html body aside.left:not(#iph-std):not(#iph-b):not(#iph-g):not(#iph-s){background:#f5f5f7!important}', 'iph-std-side') + "</body>"),
     ("pages/members.html", "</body>", std_style(std_side_css(
         item='.members-side .ref-disciplines > button,.members-side .side-links a',
         active='.members-side .side-links a[aria-current="true"],.members-side .side-links a[aria-current="page"]',
