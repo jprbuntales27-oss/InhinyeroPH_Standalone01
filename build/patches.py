@@ -1082,3 +1082,37 @@ PAGE_PATCHES += [
     ("pages/members.html", "</body>", std_style(std_icon_css(
         i18='.iph-community-tabstrip > a svg,.toggle > button svg,button.icon-btn svg'), 'iph-std-icons') + "</body>"),
 ]
+
+# ---------------------------------------------------------------------------
+# Tab icons for Forum and Exam Trends, the two tab bars that had none.
+# 18px line icons at a 1.8 stroke, matching the other sections' tabs.
+def tab_icon_script(selector, attr, icons):
+    import json
+    return ("<script id=\"iph-tab-icons\">(function(){var I=" + json.dumps(icons) + ";"
+            "function run(){document.querySelectorAll(" + json.dumps(selector) + ").forEach(function(b){"
+            "if(b.querySelector('svg.iph-tab-icon'))return;var p=I[b.getAttribute(" + json.dumps(attr) + ")||''];if(!p)return;"
+            "b.insertAdjacentHTML('afterbegin','<svg class=\"iph-tab-icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" "
+            "fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" "
+            "style=\"width:18px;height:18px;flex:none\">'+p+'</svg>')})}"
+            "run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})})();</script>")
+
+_FORUM_TAB_ICONS = {
+    '': '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',
+    'design,codes': '<path d="M3 21l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L7 20z"/><path d="M14.5 6.5l3 3"/>',
+    'construction,tc': '<path d="M3 18h18"/><path d="M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8.3V5h4v3.3"/>',
+    'pm': '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 13l2 2 4-4"/>',
+    'careers': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/>',
+}
+_TRENDS_TAB_ICONS = {
+    'overview': '<path d="M3 20h18"/><path d="M6 20v-7M11 20V5M16 20v-9M21 20v-4"/>',
+    'disciplines': '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    'schools': '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5"/>',
+    'trends': '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    'regions': '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    'data': '<ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13"/><path d="M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/>',
+    'quality': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/>',
+}
+PAGE_PATCHES += [
+    ("pages/forums.html", "</body>", tab_icon_script('#viewNav > button', 'data-ref-group', _FORUM_TAB_ICONS) + "</body>"),
+    ("pages/prc-statistics.html", "</body>", tab_icon_script('nav.module-tabs > button', 'data-page', _TRENDS_TAB_ICONS) + "</body>"),
+]
