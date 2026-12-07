@@ -1255,3 +1255,54 @@ PAGE_PATCHES += [
     ("pages/members.html", "</body>", std_style(std_depth_css(pop='#toast', focus='.search-big:focus-within',
         active_bar='.members-side nav a[aria-current="true"],.members-side nav a[aria-current="page"]'), 'iph-std-depth') + "</body>"),
 ]
+
+# ---------------------------------------------------------------------------
+# Layouts and grids: one grid system.
+#   content column max 1280px, aligned with the header logo on every page
+#   sidebars 260px with a 24px gutter on wide screens (>1100px), 235px with 16px below that
+#   card grids 16px gaps
+def std_grid_css(rules):
+    """rules: list of (selector, wide_cols, mid_cols, mid_min) — mid applies from mid_min px to 1100px."""
+    css = ''
+    for sel, wide, mid, mid_min in rules:
+        css += f'@media (min-width:1101px){{{sel}{{grid-template-columns:{wide}!important;column-gap:24px!important}}}}'
+        if mid:
+            css += f'@media (min-width:{mid_min}px) and (max-width:1100px){{{sel}{{grid-template-columns:{mid}!important;column-gap:16px!important}}}}'
+    return css
+
+def std_gap_css(sel):
+    return f"{_S('', ','.join(f'{x.strip()}:not(#iph-b)' for x in sel.split(',')))}{{column-gap:16px!important;row-gap:16px!important}}"
+
+_SIDE_L = ('260px minmax(0,1fr)', '235px minmax(0,1fr)')
+_SIDE_R = ('minmax(0,1fr) 260px', 'minmax(0,1fr) 235px')
+
+MAIN_PATCHES += [
+    ('</head>', std_style(
+        std_grid_css([('html body #calculators .sc35-shell:not(#iph-std)', *_SIDE_L, 821)])
+        + std_gap_css('#prcMonths'), 'iph-std-grid') + '</head>'),
+    ('&lt;style id=&quot;ref-cost&quot;&gt;',
+     std_style(std_gap_css('.ip36-cards,.ref-cost-lower'), 'iph-std-grid')
+     .replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;') + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+]
+PAGE_PATCHES += [
+    ("pages/engineeringkit.html", "</body>", std_style(
+        # The page body is the grid here; widen it by its own 24px padding so the content lines up at 1280px.
+        'html body:not(#iph-std){max-width:1328px!important}'
+        + std_grid_css([('html body:not(#iph-std)', *_SIDE_L, 981)])
+        # Phones: stack the sidebar above the content, like the other sidebar pages.
+        + '@media (max-width:700px){html body:not(#iph-std){grid-template-columns:minmax(0,1fr)!important}}'
+        + std_gap_css('#chips,#quickGrid'), 'iph-std-grid') + "</body>"),
+    ("pages/forums.html", "</body>", std_style(
+        # The right-hand panel always spans a full row below, so a third column only left an empty strip.
+        std_grid_css([('html body #layout:not(#iph-std):not(#iph-b):not(#iph-g)', *_SIDE_L, 701)])
+        # Keep grid children and the search row inside their column (it ran 12px off-screen on phones).
+        + 'html body #layout:not(#iph-std) > *{min-width:0!important}'
+        + 'html body #center .tool-row:not(#iph-std),html body #center .search-big:not(#iph-std){max-width:100%!important;min-width:0!important;box-sizing:border-box!important}',
+        'iph-std-grid') + "</body>"),
+    ("pages/members.html", "</body>", std_style(
+        std_grid_css([('html body .members-shell:not(#iph-std)', *_SIDE_R, 701)])
+        + std_gap_css('.filter-row,#feed'), 'iph-std-grid') + "</body>"),
+    ("pages/prc-statistics.html", "</body>", std_style(
+        std_grid_css([('html body .overview-split:not(#iph-std)', *_SIDE_R, 901)])
+        + std_gap_css('.ref-trend-kpis'), 'iph-std-grid') + "</body>"),
+]
