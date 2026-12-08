@@ -48,7 +48,7 @@ npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote
 
 ## Names and usernames
 
-- Members appear by username everywhere (directory, forum, chat, reports). The Worker never sends full names to other people (`publicMember`, `authorView`); the page shows your own username too. Full names stay in the account, editable in Edit profile, and visible to admins in `/admin`.
+- Members appear under their full name (see Real names below); the username is the account's id. **Edit profile** opens inside the Members page (not a pop-up) and has no PRC license option: the box is offered at registration only, and a saved license stays as it is.
 - Members can change their username any time in Edit profile (up to 5 changes a day). Posts and messages follow automatically, since they store the account id. A freed username can be taken by someone else.
 
 ## Forum
@@ -58,6 +58,8 @@ npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote
 - Moderators and admins can also close or reopen discussions, delete any post, and handle reports: Forum → **Review flagged content** → Remove content or Dismiss report. Make someone a moderator in `/admin`.
 - Deleting is a soft delete: the row stays in the database with `deleted = 1` and `deleted_by`. Posts by a deleted account stay up as "Former member".
 - Limits per member: 10 new questions an hour, 30 replies an hour, 20 reports a day.
+- "Applicable code or standard" and "Engineering tags" are optional. **Others** is a discipline of its own and the last subforum in every discipline (`FORUM_IDS` in `src/worker.js` and the `CATEGORIES` patch in `../build/patches.py`).
+- Every new discussion also appears in the home feed as a forum card (a feed post of kind `forum` pointing at the thread; `FORUM_FEED_DISCIPLINE` maps forums to feed disciplines). Replying happens in the Forum: the card's Reply button opens the discussion. Deleting either the discussion or its card deletes both. Discussions from before this change were added to the feed by migration 0007.
 
 ## Real names
 
@@ -75,13 +77,32 @@ npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote
 - Limits per member: 10 posts an hour and 40 a day, 60 comments an hour, 20 photo uploads an hour and 60 a day.
 - Photos: a member can add one photo to a post (Photo button, or paste or drop one into the post form); a post with a photo needs no caption. The browser shrinks it to at most 1600 px (JPEG, under 1.5 MB) and uploads it to `/api/feed/photos`; it is stored in D1 (`feed_photos`, `migrations/0006_feed_photos.sql`) and served from `/api/feed/photos/<id>` only while its post exists. Uploaded photos that were never posted are cleared after a day. Editing a post keeps its photo.
 - The discipline list is `FEED_DISCIPLINES` in `src/worker.js` and `DISCIPLINES` in `feed.js`; change both together.
+- **For you**, for a signed-in member with no filter, mixes the newest 300 posts: posts from connections in random order, each followed by one or two of the latest posts from everyone else (`feedMix` in `src/worker.js`). The order is fixed for one page load, so "Show more posts" continues it. Guests and filtered views are newest first.
+- **+ Follow** on posts became **+ Connect**, and the Following tab became **Connections**.
 
 ## Messages (private, member to member)
 
 - A Messenger-style inbox: one-to-one conversations, unread badges on the blue Messages button and on the header's Messaging icon, "Seen" receipts, and members can remove their own messages (soft delete). It replaces the old Members Chat: that button and panel are hidden, and anything that still opens it opens Messages.
 - Code: `../build/static/messenger.js` and `messenger.css`, added to the main page by the messenger entry in `MAIN_PATCHES` in `../build/patches.py`. API: `/api/dm/...` in `src/worker.js`. Data: `migrations/0005_direct_messages.sql`.
-- Updates by polling: an open conversation every 3 s, the inbox every 6 s, the unread count every 30 s while the panel is closed, nothing while the tab is hidden.
+- Updates by polling: an open conversation every 3 s, the inbox every 6 s; while the panel is closed, the unread count comes from the live check (see Notifications). Nothing while the tab is hidden.
 - Limits per member: 20 new conversations a day, 30 messages a minute, 1000 a day; up to 2000 characters a message.
+- Only connected members can message each other (the server refuses otherwise). "New message" lists only your connections. An old conversation with someone you are no longer connected with stays readable, with a Connect button in place of the message box.
+- The Messages icon is InhinyeroPH's own: a hexagonal, hex-nut-shaped speech bubble with two lines of text (`chat` in `header.js` and `messenger.js`).
+
+## Connections
+
+- Members connect like on LinkedIn: **Connect** on a feed post, a member card or a profile sends a request; the other member accepts or declines it from the notification bell or from **My network** at the top of the Members page. Either can withdraw or remove it later.
+- Connected members can message each other, see each other's posts under the feed's **Connections** tab and mixed into **For you**, and are notified of each other's new feed posts and forum discussions.
+- Code: `../build/static/connect.js` (`window.IPH_CONNECT`; the framed Members page uses it as `parent.IPH_CONNECT`), Members page buttons and My network in `_MEMBERS_CONNECT` in `../build/patches.py`. API: `/api/connections` in `src/worker.js`. Data: `migrations/0007_connections_notifications.sql`.
+- Limit: 50 connection requests a day per member.
+
+## Notifications
+
+- The bell in the header (it replaced What's New, which is still under **More**) opens a small pop-up list, like Facebook's: connection requests (with Accept / Decline) and acceptances, new feed posts and forum discussions from connections, messages from connections (one entry per conversation, cleared when you read it), and announcements.
+- The red count is notifications not seen yet; opening the bell clears it. Unread entries keep a blue dot until opened; **Mark all as read** clears them all.
+- Admins see **+ Announcement** in the pop-up: the text (and an optional link starting with `#`, `/` or `https://`) goes to every active member. Up to 10 a day.
+- Code: `../build/static/connect.js` and `connect.css`, loaded in `<head>` by `MAIN_PATCHES`. API: `/api/notifications` in `src/worker.js`.
+- Live updates without refreshing: the page asks `/api/live` (new notifications + unread messages, two small D1 counts) every 5 s while the tab is visible, every 30 s after 5 minutes with no mouse or keyboard use, and not at all while the tab is hidden (it checks at once when the tab comes back). When a number goes up, the badges change, the browser tab title shows the count, and the newest notification pops up at the bottom left for 7 s; clicking it opens it. Messages from the conversation already open on screen don't pop up. Each open tab of a signed-in member makes about 720 requests an hour while active; watch the Workers request count on the Cloudflare dashboard as the community grows (a WebSocket push service would replace this).
 
 ## Members Chat (old, hidden)
 

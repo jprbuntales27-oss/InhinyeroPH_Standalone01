@@ -1,4 +1,5 @@
-/* InhinyeroPH Messenger: private one-to-one messages between members, in a Messenger-style panel.
+/* InhinyeroPH Messenger: private one-to-one messages between connected members, in a Messenger-style panel.
+   Members can message each other once they are connected (connect.js / IPH_CONNECT); the server enforces it too.
    Replaces the old room-based Members Chat. Talks to /api/dm/* in the Worker (src/worker.js).
    Open it with window.IPH_MESSENGER.open() or .openWith('username'). */
 (function () {
@@ -9,7 +10,8 @@
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ICONS = {
-    chat: '<path d="M12 3C7 3 3 6.7 3 11.3c0 2.5 1.2 4.7 3.1 6.2V21l3.3-1.8c.8.2 1.7.3 2.6.3 5 0 9-3.7 9-8.2S17 3 12 3Z"/><path d="m7.5 13.3 3-3.2 2.3 2.3 3.7-2.4-3 3.2-2.3-2.3Z" fill="currentColor"/>',
+    // InhinyeroPH's own messages mark: a hexagonal (hex-nut) speech bubble with two lines of text.
+    chat: '<path d="M12 2.5 19.8 7v9L12 20.5l-3.1-1.8L4.5 21.5l.9-4.8L4.2 16V7Z"/><path d="M8.6 10h6.8M8.6 13.4h4.4"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
@@ -132,7 +134,7 @@
     let body;
     if (!S.inboxLoaded && !S.inboxErr) body = '<div class="ims-loading"><span></span><span></span><span></span></div>';
     else if (S.inboxErr) body = `<p class="ims-note">${esc(S.inboxErr)}</p>`;
-    else if (!S.threads.length && !q) body = `<div class="ims-empty">${ico('chat')}<h3>No messages yet</h3><p>Start a private conversation with another member.</p>
+    else if (!S.threads.length && !q) body = `<div class="ims-empty">${ico('chat')}<h3>No messages yet</h3><p>Start a private conversation with one of your connections.</p>
       <button type="button" class="ims-btn" data-act="new">New message</button></div>`;
     else {
       const known = new Set(S.threads.map(t => t.with.username));
@@ -155,7 +157,9 @@
     panel.innerHTML = head('New message', { back: true }) +
       `<label class="ims-to"><span>To:</span><input type="search" placeholder="Type a name" aria-label="Find a member by name" value="${esc(S.query)}" autocomplete="off"></label>
       <div class="ims-list" role="list">${results === null ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
-        : results.length ? `<h3 class="ims-sub">${q ? 'Members' : 'Suggested'}</h3>` + results.map(personRow).join('') : `<p class="ims-note">No members match “${esc(S.query)}”.</p>`}</div>`;
+        : results.length ? `<h3 class="ims-sub">${q ? 'Connections' : 'Your connections'}</h3>` + results.map(personRow).join('')
+        : q ? `<p class="ims-note">None of your connections match “${esc(S.query)}”.</p>`
+        : `<div class="ims-empty">${ico('chat')}<h3>No connections yet</h3><p>You can message members once you are connected. Find engineers on the Members page and send a connection request.</p><a class="ims-btn" href="#members" data-act="close">Find members</a></div>`}</div>`;
     const i = panel.querySelector('.ims-to input'); i.focus(); if (pos !== null) try { i.setSelectionRange(pos, pos); } catch (_) {}
   }
 
@@ -187,7 +191,43 @@
     else if (atBottom || t.stick) { box.scrollTop = box.scrollHeight; t.stick = false; }
     else box.scrollTop = prevTop;
     const err = panel.querySelector('.ims-err'); err.hidden = !S.err; err.textContent = S.err;
+    gate(t);
   }
+
+  // Not connected (any more): the conversation stays readable, but sending waits for a connection.
+  function gate(t) {
+    const ta = panel.querySelector('.ims-input'), send = panel.querySelector('.ims-send'), compose = panel.querySelector('.ims-compose');
+    if (!ta || !compose) return;
+    let bar = panel.querySelector('.ims-gate');
+    if (t.connected === false && !t.with.gone) {
+      const st = window.IPH_CONNECT ? window.IPH_CONNECT.status(t.with.username) : 'none';
+      const btn = st === 'out' ? '<button type="button" class="ims-btn ghost" disabled>Request sent</button>'
+        : st === 'in' ? '<button type="button" class="ims-btn" data-act="conn-accept">Accept request</button>'
+        : '<button type="button" class="ims-btn" data-act="conn-request">Connect</button>';
+      if (!bar) { bar = document.createElement('div'); bar.className = 'ims-gate'; compose.before(bar); }
+      bar.innerHTML = `<p>${st === 'out' ? 'Your connection request is waiting.' : st === 'in' ? `${esc(nameOf(t.with))} wants to connect.` : 'You are not connected.'} You can message ${esc(nameOf(t.with))} once you are connected.</p>${btn}`;
+      ta.disabled = true; ta.placeholder = 'Connect to send messages'; send.disabled = true;
+    } else {
+      if (bar) bar.remove();
+      if (ta.disabled && !t.with.gone) { ta.disabled = false; ta.placeholder = 'Aa'; send.disabled = !ta.value.trim(); }
+    }
+  }
+  async function connectAct(kind) {
+    const t = S.thread; if (!t || !window.IPH_CONNECT) return;
+    try {
+      await window.IPH_CONNECT[kind](t.with.username);
+      if (kind === 'accept') t.connected = true;
+      render();
+    } catch (e) { S.err = e.message; render(); }
+  }
+  // Connections changed elsewhere (accepted from the bell, removed on Members): update the open conversation.
+  document.addEventListener('iph:connections', () => {
+    const t = S.thread;
+    if (!t || !window.IPH_CONNECT || !window.IPH_CONNECT.loaded) return;
+    const connected = window.IPH_CONNECT.status(t.with.username) === 'connected';
+    if (connected !== t.connected) { t.connected = connected; if (S.open && S.view === 'thread') render(); }
+    else if (S.open && S.view === 'thread') gate(t);
+  });
 
   function messagesHtml(t) {
     const list = [...t.messages.values()].sort((a, b) => a.created - b.created);
@@ -254,7 +294,7 @@
   }
 
   function openThread(t) {
-    S.thread = { id: t.id, with: t.with, messages: new Map(), more: false, theirRead: t.theirRead || 0, since: 0, loading: !!t.id, stick: true };
+    S.thread = { id: t.id, with: t.with, messages: new Map(), more: false, theirRead: t.theirRead || 0, since: 0, loading: !!t.id, stick: true, connected: t.connected };
     S.view = 'thread'; S.err = ''; render();
     if (t.id) loadThread(true);
     const row = S.threads.find(x => x.id === t.id);
@@ -269,7 +309,7 @@
     if (known) { openThread(known); return; }
     try {
       const d = await api('GET', '/api/dm/with/' + encodeURIComponent(username));
-      openThread({ id: d.threadId, with: d.with });
+      openThread({ id: d.threadId, with: d.with, connected: d.connected });
     } catch (e) { S.view = 'inbox'; S.inboxErr = e.message; render(); }
   }
 
@@ -285,6 +325,7 @@
       }
       if (first) t.more = d.more;
       if (d.theirRead !== t.theirRead) { t.theirRead = d.theirRead; changed = true; }
+      if (d.connected !== t.connected) { t.connected = d.connected; changed = true; }
       t.with = d.with; t.since = d.now; t.loading = false;
       if (changed) render();
     } catch (e) { if (S.thread !== t) return; t.loading = false; S.err = e.message; render(); }
@@ -332,7 +373,9 @@
   }
 
   // ---------------------------------------------------------------- polling
-  // While open: the conversation every 3 s, or the inbox every 6 s. While closed: the unread count every 30 s.
+  // While open: the conversation every 3 s, or the inbox every 6 s. While closed, the unread count comes from
+  // connect.js's live check (every 5 s, 'iph:dm-count'); without it, every 30 s here.
+  const LIVE = () => !!window.IPH_LIVE;
   function poll() {
     clearTimeout(S.timer);
     if (!me()) return;
@@ -340,13 +383,22 @@
       if (!document.hidden) {
         if (S.open && S.view === 'thread' && S.thread && S.thread.id) loadThread(false);
         else if (S.open) loadInbox();
-        else loadUnread();
+        else if (!LIVE()) loadUnread();
       }
       poll();
     };
+    if (!S.open && LIVE()) return;
     S.timer = setTimeout(tick, S.open ? (S.view === 'thread' ? 3000 : 6000) : 30000);
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && me()) { if (S.open) (S.view === 'thread' ? loadThread(false) : loadInbox()); else loadUnread(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && me()) { if (S.open) (S.view === 'thread' ? loadThread(false) : loadInbox()); else if (!LIVE()) loadUnread(); } });
+  // A new message arrived (live check): update the badges, or the open inbox / conversation right away.
+  document.addEventListener('iph:dm-count', e => {
+    if (!me()) return;
+    const n = Number(e.detail) || 0;
+    setUnread(n); // the server's count; reading a conversation lowers it on the next check
+    if (!S.open) return;
+    if (S.view === 'thread' && S.thread && S.thread.id) loadThread(false); else loadInbox();
+  });
 
   // ---------------------------------------------------------------- open / close
   function show() {
@@ -380,6 +432,8 @@
       if (a === 'older') { loadOlder(); return; }
       if (a === 'signin') { close(); const b = document.getElementById('loginButton'); if (b) b.click(); else location.hash = '#members-login'; return; }
       if (a === 'register') { close(); return; }
+      if (a === 'conn-request') { connectAct('request'); return; }
+      if (a === 'conn-accept') { connectAct('accept'); return; }
     }
     const tr = e.target.closest('.ims-row[data-thread]');
     if (tr) { const t = S.threads.find(x => x.id === tr.dataset.thread); if (t) { S.query = ''; openThread(t); } return; }
@@ -427,10 +481,12 @@
     S.threads = []; S.inboxSince = 0; S.inboxLoaded = false; S.inboxErr = ''; S.thread = null; S.view = 'inbox';
     delete panel.dataset.thread;
     setUnread(0);
-    if (id) { if (S.open) loadInbox(); else loadUnread(); }
+    if (id) { if (S.open) loadInbox(); else if (!LIVE()) loadUnread(); }
     render(); poll();
   }
   if (A) { A.onChange(onAccount); if (A.ready) A.ready.then(onAccount, onAccount); }
 
-  window.IPH_MESSENGER = { open, close, openWith, get unread() { return S.unread; } };
+  window.IPH_MESSENGER = { open, close, openWith, get unread() { return S.unread; },
+    // The member whose conversation is on screen now (connect.js doesn't pop up their messages).
+    get activeWith() { return S.open && S.view === 'thread' && S.thread && !document.hidden ? S.thread.with.username : null; } };
 })();
