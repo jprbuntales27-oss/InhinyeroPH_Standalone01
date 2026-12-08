@@ -253,7 +253,10 @@
   });
   panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(true); } });
   document.addEventListener('click', e => {
-    if (!N.open || panel.contains(e.target) || e.target.closest('[data-top="notif"], [data-top="notif-m"]')) return;
+    // composedPath, not contains(): clicking All or Unread redraws the list, so the clicked button is no
+    // longer in the panel by the time this runs, and the panel used to close itself.
+    const path = e.composedPath();
+    if (!N.open || path.includes(panel) || path.some(n => n.closest && n.closest('[data-top="notif"], [data-top="notif-m"]'))) return;
     close();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && N.open) close(true); });

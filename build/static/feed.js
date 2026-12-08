@@ -24,15 +24,12 @@
   };
   const LIMITS = { post: [0, 3000], question: [10, 5000], article: [10, 20000], calculation: [10, 8000] };
   const MIN_BODY = { post: 1, question: 0, article: 100, calculation: 30 };
-  const TOOLS = [
-    ['Engineering Tools', '#calculators', 'calc'], ['Tool Kit', '#engineeringkit', 'tool'], ['Cost & Estimate', '#cost-estimate', 'meter'],
-    ['Board Exam', '#exams', 'calendar'], ['Exam Trends', '#prc-statistics', 'chart'], ['Forum', '#forums', 'forum'],
-  ];
   const SUGGESTED = [['Data Center Design', 'Infrastructure & critical power'], ['PRC Board Exams', 'Licensure & career preparation'], ['Power System Analysis', 'Electrical engineering']];
   const REPORT_REASONS = ['Incorrect or unsafe technical content', 'Confidential or proprietary information', 'Disrespectful behaviour', 'Spam or promotion', 'Not a real name or impersonation', 'Other'];
   const TABS = [['all', 'For you'], ['connections', 'Connections'], ['question', 'Questions'], ['unanswered', 'Unanswered'], ['saved', 'Saved']];
   const KEY_SAVED = 'iph_feed_saved';
   const FORUM_KIND = { label: 'Forum', meta: 'Forum discussion' };
+  const TOOL_KIND = { label: 'New tool', meta: 'New engineering tool' };
 
   const ICONS = {
     bolt: '<path d="m13 2-9 12h7l-1 8 10-12h-7z"/>',
@@ -128,6 +125,7 @@
   const initialsOf = n => String(n || '').replace(/^Engr\.\s+/, '').split(/\s+/).filter(Boolean).map(w => [...w][0]).slice(0, 2).join('').toUpperCase();
   function avatar(a, size = '') {
     const cls = 'iphf-av' + (size ? ' ' + size : '');
+    if (a && a.system) return `<span class="${cls} iphf-av-sys"><img src="/badges/nav-tools.png" alt=""></span>`;
     if (a && a.photo && /^data:image\/(jpeg|png|webp);base64,/.test(a.photo)) return `<span class="${cls}"><img src="${esc(a.photo)}" alt=""></span>`;
     const txt = a && a.name && !a.name.startsWith('@') ? initialsOf(a.name) : ((a && a.username) || '').slice(0, 2);
     return `<span class="${cls}" aria-hidden="true">${esc(txt) || ico('user')}</span>`;
@@ -135,7 +133,7 @@
   const author = id => S.authors[id] || { id, username: '', former: true };
   // Members appear under their real name; the username is only a fallback for an old account without one.
   const handle = a => a.former || !a.username ? 'Former member' : a.name || '@' + a.username;
-  const roleBadge = a => a.role === 'admin' ? '<span class="iphf-badge">Admin</span>' : a.role === 'moderator' ? '<span class="iphf-badge">Moderator</span>' : '';
+  const roleBadge = a => a.system ? '<span class="iphf-badge">Official</span>' : a.role === 'admin' ? '<span class="iphf-badge">Admin</span>' : a.role === 'moderator' ? '<span class="iphf-badge">Moderator</span>' : '';
   const headline = a => [a.title, a.discipline].filter(Boolean).join(' · ') || (a.former ? '' : 'InhinyeroPH member');
 
   // ---------------------------------------------------------------- page frame
@@ -152,9 +150,7 @@
         <div class="iphf-feed" id="iphfFeedList" aria-live="polite"></div>
       </section>
       <aside class="iphf-col iphf-right iphf-side" aria-label="Tools and community">
-        <section class="iphf-card iphf-pad"><h2 class="iphf-h">Engineering tools</h2>
-          ${TOOLS.map(([n, h, i]) => `<a class="iphf-link" href="${h}">${ico(i)}<span>${esc(n)}</span></a>`).join('')}
-          <a class="iphf-more" href="#calculators">View all tools →</a></section>
+        <!-- The Engineering tools card is gone: the header's Tools menu has the same links. -->
         <section class="iphf-card iphf-pad"><h2 class="iphf-h">Trending topics <span style="color:#0071e3">${ico('trend')}</span></h2><div id="iphfTrending"></div></section>
         <section class="iphf-card iphf-pad"><h2 class="iphf-h">Top contributors</h2><p class="iphf-sub" style="margin:-4px 0 6px">Most active members in the last 30 days</p><div id="iphfTop"></div>
           <a class="iphf-more" href="#members">Discover members →</a></section>
@@ -176,7 +172,6 @@
       <p class="iphf-sub">${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'Complete your profile to introduce yourself')}</p>
       <div class="iphf-stats"><div><b>${st.posts}</b><span>Posts</span></div></div>
       <a class="iphf-link" href="#members-profile">${ico('user')}<span>My profile</span></a>
-      <button class="iphf-link${S.tab === 'saved' ? ' on' : ''}" type="button" data-tab="saved">${ico('save')}<span>Saved posts</span><span class="n">${saved.length}</span></button>
       <button class="iphf-link${S.tab === 'connections' ? ' on' : ''}" type="button" data-tab="connections">${ico('user')}<span>Connections</span><span class="n">${CN() ? CN().connections.length : 0}</span></button>
       ${CN() && CN().incoming.length ? `<a class="iphf-link" href="#members">${ico('like')}<span>Invitations</span><span class="n">${CN().incoming.length}</span></a>` : ''}
       <a class="iphf-link" href="#members-register">${ico('edit')}<span>Edit profile</span></a>
@@ -223,10 +218,10 @@
   // ---------------------------------------------------------------- posts
   function postHtml(p, opts = {}) {
     const a = author(p.author), own = p.own, isSaved = saved.includes(p.id), isOpen = S.open.has(p.id);
-    const st = own || a.former ? 'self' : connStatus(p.author);
+    const st = own || a.former || a.system ? 'self' : connStatus(p.author);
     const long = p.body.length > 360 || (p.body.match(/\n/g) || []).length > 5;
     const clamp = long && !S.expanded.has(p.id);
-    const kind = p.kind === 'forum' ? FORUM_KIND : KINDS[p.kind] || KINDS.post, forum = p.kind === 'forum';
+    const kind = p.kind === 'forum' ? FORUM_KIND : p.kind === 'tool' ? TOOL_KIND : KINDS[p.kind] || KINDS.post, forum = p.kind === 'forum';
     return `<article class="iphf-card${opts.shared ? ' iphf-shared' : ''}" data-post="${esc(p.id)}">
       ${opts.shared ? '<div class="iphf-shared-label">Shared post</div>' : ''}
       <div class="iphf-post-head">${avatar(a)}<div class="iphf-meta"><strong>${esc(handle(a))}</strong>${roleBadge(a)}
@@ -240,6 +235,7 @@
         ${p.title ? `<h3>${esc(p.title)}</h3>` : ''}
         ${p.body ? `<div class="iphf-text${clamp ? ' clamp' : ''}">${linkify(p.body)}</div>${long ? `<button class="iphf-seemore" type="button" data-act="more">${clamp ? '…see more' : 'See less'}</button>` : ''}` : ''}
         ${forum ? `<button class="iphf-attach" type="button" data-act="forum">${ico('forum')}<span><b>Join the discussion in the Forum</b><span>Read the replies and add your answer</span></span><span class="arrow">${ico('arrow')}</span></button>` : ''}
+        ${p.kind === 'tool' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Engineering Tools</b><span>See the full list of tools</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
         ${p.kind === 'calculation' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Check it with Engineering Tools</b><span>Open the InhinyeroPH calculators</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
       </div>
       ${p.photo ? `<button class="iphf-photo" type="button" data-act="photo" aria-label="View photo full size"><img src="${photoUrl(p.photo)}" width="${+p.photo.w || 1}" height="${+p.photo.h || 1}" alt="Photo shared by ${esc(handle(a))}" loading="lazy" decoding="async"></button>` : ''}
@@ -257,23 +253,29 @@
 
   // ---------------------------------------------------------------- reactions
   // Keep in step with FEED_REACTIONS in src/worker.js.
+  // Icons: build/static/badges/react-<k>.png (cut out by build/badges.py).
   const REACTIONS = [
-    { k: 'like', e: '👍', label: 'Like' }, { k: 'celebrate', e: '👏', label: 'Celebrate' }, { k: 'support', e: '🤝', label: 'Support' },
-    { k: 'love', e: '❤️', label: 'Love' }, { k: 'insightful', e: '💡', label: 'Insightful' }, { k: 'funny', e: '😂', label: 'Funny' },
+    { k: 'like', label: 'Appreciate', tip: 'Show your approval and support' },
+    { k: 'celebrate', label: 'Celebrate', tip: 'Recognize achievements and milestones' },
+    { k: 'support', label: 'Support', tip: 'Show encouragement and help a fellow member' },
+    { k: 'love', label: 'Love', tip: 'Express strong appreciation or admiration' },
+    { k: 'insightful', label: 'Insightful', tip: 'Something useful, informative or thought-provoking' },
+    { k: 'funny', label: 'Funny', tip: 'Something light, entertaining or amusing' },
   ];
+  const rIcon = (r, cls) => `<img class="${cls}" src="/badges/react-${r.k}.png" alt="" width="64" height="64" decoding="async">`;
   const reactionOf = k => REACTIONS.find(r => r.k === k);
   function reactSummary(p) {
     const counts = p.reactions || {}, total = p.helpful || 0;
     if (!total) return '<span></span>';
     const top = REACTIONS.filter(r => counts[r.k]).sort((a, b) => counts[b.k] - counts[a.k]).slice(0, 3);
     const title = REACTIONS.filter(r => counts[r.k]).map(r => `${r.label} ${counts[r.k]}`).join(' · ');
-    return `<span class="iphf-rsum" title="${esc(title)}"><span class="iphf-remo">${top.map(r => `<i>${r.e}</i>`).join('')}</span>${total}</span>`;
+    return `<span class="iphf-rsum" title="${esc(title)}"><span class="iphf-remo">${top.map(r => rIcon(r, 'iphf-rsm')).join('')}</span>${total}</span>`;
   }
   function reactButton(p) {
     const cur = reactionOf(p.my);
     return `<div class="iphf-react${S.rquiet === p.id ? ' quiet' : ''}">
-      <button type="button" class="iphf-react-btn${cur ? ' on r-' + cur.k : ''}" data-act="react" aria-pressed="${!!cur}" aria-label="${cur ? `${cur.label}d. Remove your reaction` : 'Like. Hold for more reactions'}">${cur ? `<span class="iphf-remo1">${cur.e}</span>` : ico('like')}${cur ? cur.label : 'Like'}</button>
-      <div class="iphf-rtray" role="group" aria-label="Reactions">${REACTIONS.map(r => `<button type="button" data-react="${r.k}" class="${p.my === r.k ? 'on' : ''}" aria-label="${r.label}" title="${r.label}"><span>${r.e}</span></button>`).join('')}</div>
+      <button type="button" class="iphf-react-btn${cur ? ' on r-' + cur.k : ''}" data-act="react" aria-pressed="${!!cur}" aria-label="${cur ? `Your reaction: ${cur.label}. Remove it` : 'Appreciate. Hold for more reactions'}">${cur ? rIcon(cur, 'iphf-rbtn') : ico('like')}${cur ? cur.label : 'Appreciate'}</button>
+      <div class="iphf-rtray" role="group" aria-label="Reactions">${REACTIONS.map(r => `<button type="button" data-react="${r.k}" class="${p.my === r.k ? 'on' : ''}" aria-label="${r.label}" title="${r.label}: ${r.tip}">${rIcon(r, 'iphf-rpick')}<em>${r.label}</em></button>`).join('')}</div>
     </div>`;
   }
   async function setReaction(p, kind) {
@@ -545,7 +547,26 @@
     signIn(); return false;
   }
 
-  function compose(kind = 'post', post = null) {
+  // Map a profile discipline (Members page values, or free text) to a feed discipline.
+  function discFromProfile(pd) {
+    const v = String(pd || '').toLowerCase();
+    if (!v) return '';
+    const rules = [
+      [/hvac|air.?cond|refriger/, 'HVAC'],
+      [/instrument|control|automation|bms/, 'Instrumentation & Controls'],
+      [/plumb|fire|sanitary/, 'Plumbing & Fire Protection'],
+      [/pip|chemical|process|petro/, 'Piping & Process'],
+      [/project|construct|manage/, 'Construction & Project Management'],
+      [/civil|struct|architect|geotech/, 'Civil & Structural'],
+      [/electronic|communication|electric/, 'Electrical'],
+      [/mechanic/, 'Mechanical'],
+    ];
+    const hit = rules.find(([re]) => re.test(v));
+    const name = hit ? hit[1] : 'General Engineering';
+    return DISCIPLINES.some(([n]) => n === name) ? name : '';
+  }
+
+  function compose(kind = 'post', post = null, initialFile = null) {
     if (!needUser()) return;
     const pickNow = kind === 'photo' || kind === 'video' ? kind : '';
     if (pickNow) kind = 'post';
@@ -553,7 +574,7 @@
     let photo = null, video = null;
     let k = editing ? post.kind : kind;
     const pd = myProfile().discipline;
-    const discDefault = post ? post.discipline : (DISCIPLINES.find(([n]) => pd && (n === pd || n.toLowerCase().startsWith(String(pd).toLowerCase().split(/[ &/]/)[0]))) || [])[0] || '';
+    const discDefault = post ? post.discipline : (DISCIPLINES.some(([n]) => n === pd) ? pd : discFromProfile(pd));
     const d = dialog(editing ? 'Edit post' : KINDS[k].verb, `<form id="iphfCompose" novalidate>
       <div class="iphf-dbody" style="padding:0">
         ${editing ? '' : `<div class="iphf-seg" role="radiogroup" aria-label="Type of post">${Object.entries(KINDS).map(([key, v]) => `<button type="button" role="radio" data-kind="${key}">${v.label}</button>`).join('')}</div>`}
@@ -636,6 +657,8 @@
     }
     setKind(k);
     (k === 'post' && !editing ? f.body : fTitle).focus();
+    if (window.IPH_EMOJI) window.IPH_EMOJI.attach(f.body, f.body.closest('label'));
+    if (initialFile && !editing) takeFile(initialFile);
     if (pickNow === 'photo' && file) file.click();
     if (pickNow === 'video' && vfile) vfile.click();
     f.addEventListener('submit', async e => {
@@ -878,6 +901,21 @@
     if (ta) { ta.style.height = 'auto'; ta.style.height = Math.min(160, ta.scrollHeight + 2) + 'px'; }
   });
   document.addEventListener('click', e => { if (menuEl && !root.contains(e.target)) closeMenu(); });
+  // Drag a photo or video onto the home post box to start a post with it.
+  {
+    const hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
+    const card = () => root.querySelector('#iphfComposer');
+    root.addEventListener('dragover', e => { const c = card(); if (!c || !hasFiles(e) || !c.contains(e.target)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; c.classList.add('iphf-drop'); });
+    root.addEventListener('dragleave', e => { const c = card(); if (c && !c.contains(e.relatedTarget)) c.classList.remove('iphf-drop'); });
+    root.addEventListener('drop', e => {
+      const c = card(); if (!c || !c.contains(e.target)) return;
+      c.classList.remove('iphf-drop');
+      const fl = [...(e.dataTransfer?.files || [])].find(x => /^(image|video)\//.test(x.type) || /\.(mp4|mov|webm)$/i.test(x.name));
+      if (!fl) return;
+      e.preventDefault();
+      compose('post', null, fl);
+    });
+  }
   // The header's Me menu → "Saved posts".
   document.addEventListener('iph:feed-tab', e => {
     const tab = e.detail;

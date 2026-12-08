@@ -1032,9 +1032,68 @@ const FEED_SELECT = `SELECT p.*,
     (SELECT json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(x.kind = '${k}')`).join(', ')}) FROM feed_reactions x WHERE x.post_id = p.id) AS rkinds
   FROM feed_posts p`;
 
+// ---- New engineering tools announced in the feed.
+// The build writes /tools-manifest.json from the Engineering Tools list. At most every 10 minutes per Worker instance,
+// the feed compares it with feed_tool_announcements and posts each new tool as "InhinyeroPH" (author 'system').
+// The first check only records the current list, so the existing tools are not announced all at once.
+const FEED_SYSTEM = 'system';
+let toolsCheckedAt = 0;
+function toolDiscipline(t) {
+  const v = `${t.discipline || ''} ${t.disciplineName || ''}`.toLowerCase();
+  const rules = [[/hvac|refriger/, 'HVAC'], [/instrument|control/, 'Instrumentation & Controls'], [/plumb|fire/, 'Plumbing & Fire Protection'],
+    [/pip|process|chemical|cathodic|tank|pump/, 'Piping & Process'], [/project|construct/, 'Construction & Project Management'],
+    [/civil|struct|masonry|concrete/, 'Civil & Structural'], [/electr/, 'Electrical'], [/mechanic/, 'Mechanical']];
+  const hit = rules.find(([re]) => re.test(v));
+  return hit ? hit[1] : 'General Engineering';
+}
+async function feedAnnounceTools(req, env) {
+  const now = Date.now();
+  if (now - toolsCheckedAt < 10 * 60 * 1000) return;
+  toolsCheckedAt = now;
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL('/tools-manifest.json', req.url)));
+    if (!res.ok) return;
+    const man = await res.json();
+    const tools = (man.tools || []).filter(t => t && typeof t.id === 'string' && t.id && t.name).slice(0, 2000);
+    if (!tools.length) return;
+    const db = env.DB;
+    const known = new Set((await db.prepare('SELECT tool_id FROM feed_tool_announcements').all()).results.map(r => r.tool_id));
+    const fresh = tools.filter(t => !known.has(t.id));
+    if (!fresh.length) return;
+    const record = (t, postId) => db.prepare('INSERT OR IGNORE INTO feed_tool_announcements (tool_id, name, post_id, created_at) VALUES (?, ?, ?, ?)')
+      .bind(t.id, String(t.name).slice(0, 150), postId, now);
+    if (!known.size) { // first run: baseline only
+      for (let i = 0; i < fresh.length; i += 90) await db.batch(fresh.slice(i, i + 90).map(t => record(t, null)));
+      return;
+    }
+    const upcoming = man.status === 'upcoming';
+    const status = upcoming ? 'Status: Upcoming. It opens soon in Engineering Tools.' : 'Open it now in Engineering Tools.';
+    const post = (id, disc, title, body, tag) => db.prepare(`INSERT INTO feed_posts (id, author_id, kind, discipline, title, body, tag, created_at, updated_at)
+      VALUES (?, ?, 'tool', ?, ?, ?, ?, ?, ?)`).bind(id, FEED_SYSTEM, disc, title.slice(0, 150), body.slice(0, 3000), tag, now, now);
+    const stmts = [];
+    if (fresh.length <= 3) {
+      for (const t of fresh) {
+        const id = newId('p');
+        const where = [t.disciplineName, t.categoryName].filter(Boolean).join(' · ');
+        stmts.push(post(id, toolDiscipline(t), `New engineering tool: ${t.name}`,
+          [t.desc || '', where, status].filter(Boolean).join('\n\n'), 'Engineering Tools'), record(t, id));
+      }
+    } else {
+      const id = newId('p');
+      const discs = [...new Set(fresh.map(toolDiscipline))];
+      const list = fresh.slice(0, 40).map(t => `• ${t.name}${t.disciplineName ? ` (${t.disciplineName})` : ''}`).join('\n');
+      stmts.push(post(id, discs.length === 1 ? discs[0] : 'General Engineering', `${fresh.length} new engineering tools`,
+        list + (fresh.length > 40 ? `\n…and ${fresh.length - 40} more` : '') + '\n\n' + status, 'Engineering Tools'), ...fresh.map(t => record(t, id)));
+    }
+    for (let i = 0; i < stmts.length; i += 90) await db.batch(stmts.slice(i, i + 90));
+  } catch (e) {
+    console.log('tool announcements', e && e.message);
+  }
+}
+
 async function feedRoute(req, env, url, path, method) {
   let m;
-  if (path === '/api/feed' && method === 'GET') return feedList(req, env, url);
+  if (path === '/api/feed' && method === 'GET') { await feedAnnounceTools(req, env); return feedList(req, env, url); }
   if (path === '/api/feed/posts' && method === 'POST') return feedCreate(req, env);
   if (path === '/api/feed/photos' && method === 'POST') return feedPhotoUpload(req, env, url);
   if ((m = path.match(/^\/api\/feed\/photos\/([\w-]{4,40})$/)) && method === 'GET') return feedPhotoGet(env, m[1]);
@@ -1061,6 +1120,7 @@ async function feedAuthors(env, ids) {
   const rows = await env.DB.prepare(`SELECT id, username, role, profile, created_at, google_sub FROM users
     WHERE status = 'active' AND id IN (${list.map(() => '?').join(',')})`).bind(...list).all();
   const out = {};
+  if (list.includes(FEED_SYSTEM)) out[FEED_SYSTEM] = { id: FEED_SYSTEM, username: 'inhinyeroph', name: 'InhinyeroPH', role: 'system', system: true, title: 'Official announcement' };
   for (const r of rows.results) {
     const p = publicMember(r);
     out[r.id] = { id: r.id, username: r.username, name: p.name, engr: p.engr, role: r.role, title: p.title, discipline: p.discipline, country: p.country, photo: p.photo };
@@ -1159,7 +1219,7 @@ async function feedList(req, env, url) {
     authorIds = authorIds.concat(out.top.map(t => t.author));
   }
   out.authors = await feedAuthors(env, authorIds);
-  if (out.top) out.top = out.top.filter(t => out.authors[t.author]).slice(0, 5);
+  if (out.top) out.top = out.top.filter(t => t.author !== FEED_SYSTEM && out.authors[t.author]).slice(0, 5);
   return json(out);
 }
 

@@ -1636,6 +1636,7 @@ MAIN_PATCHES += [
     ('<main id="top">',
      '<main id="top"><section id="iphFeed" aria-label="Community news feed"></section>'
      "<script>(function(){var h=location.hash;if(!h||h==='#top'||/^#post-/.test(h))document.body.classList.add('iph-home')})()</script>"
+     f'<script src="/emoji.js?v={_feed_version("emoji.js")}" defer></script>'
      f'<script src="/feed.js?v={_feed_version("feed.js")}" defer></script>'),
 ]
 
@@ -1933,7 +1934,7 @@ _MEMBERS_FLOW_CSS = """
 .members-content #worldMap .mk text{fill:#ffffff!important}
 .members-content .arcana-guide .badges{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
 .members-content .arcana-guide .badge{padding:14px!important;align-items:stretch!important}
-.members-content .arcana-guide .badge-art-button{display:flex!important;align-items:center!important;justify-content:center!important;width:min(200px,100%)!important;aspect-ratio:1/1!important;margin:0 auto 4px!important;background:#f5f5f7!important;border-radius:14px!important;overflow:hidden!important}
+.members-content .arcana-guide .badge-art-button{display:flex!important;align-items:center!important;justify-content:center!important;width:min(200px,100%)!important;aspect-ratio:1/1!important;margin:0 auto 4px!important;background:transparent!important;border-radius:0!important;overflow:visible!important}
 .members-content .arcana-guide .badge-art-button .arcana-banner{width:88%!important;margin:0!important}
 .members-content .arcana-guide .badge-body{text-align:left!important}
 @media (max-width:1180px){.members-content .arcana-guide .badges{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
@@ -1965,4 +1966,74 @@ MAIN_PATCHES += [
      '#calculators .sc35-upcoming{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;'
      'background:#fff4e0;color:#9a5b00;font-size:11px;font-weight:650;letter-spacing:.02em;white-space:nowrap}'
      '</style></head>'),
+]
+
+# Badges are separate transparent PNGs without labels (build/badges.py writes build/static/badges/),
+# instead of crops of the labelled badge sheet. The Founder badge is listed first; no rule awards it
+# automatically: it is reserved for the founder's profile.
+PATCHES += [
+    ("33", """const BADGES=[
+  {id:'founding',""", """const BADGES=[
+  {id:'founder',name:'Founder',rule:'Reserved for the founder of InhinyeroPH.',reserved:true},
+  {id:'founding',"""),
+    ("33", """function badgeArt(badge,shape='seal'){
+  const index=BADGES.indexOf(badge),row=Math.floor(index/3),column=index%3;""",
+     """function badgeArt(badge,shape='seal'){
+  return `<span aria-hidden="true" class="arcana-${shape} iph-badge-png" style="--art-ratio:1/1;background:url(/badges/${badge.id}.png) center/contain no-repeat transparent!important;mix-blend-mode:normal!important;border-radius:0!important"></span>`;
+  const index=BADGES.indexOf(badge),row=Math.floor(index/3),column=index%3;"""),
+    ("33", """<small class="${badge.test?'':'review-status'}">${badge.test?'Activity milestone':'Moderator review'}</small>""",
+     """<small class="${badge.test?'':'review-status'}">${badge.reserved?'Reserved':badge.test?'Activity milestone':'Moderator review'}</small>"""),
+]
+MAIN_PATCHES += [
+    ("image.src=window.IPH_BUNDLE.url('74')", "image.src='/badges/founder.png'"),
+]
+PAGE_PATCHES += [
+    ("pages/members.html", "<p>12 badges for skills, service, and contributions.</p>", "<p>13 badges for skills, service, and contributions.</p>"),
+]
+
+# Duplicates removed: where a page offered the same thing twice, keep one. The page styles use layered
+# !important rules, so the extras are hidden with inline !important styles, re-applied as the page redraws.
+def _dedupe_script(hide, by_heading=(), extra=''):
+    import json as _json
+    return ("<script>(()=>{const H=" + _json.dumps(hide) + ",T=" + _json.dumps(list(by_heading)) + ";"
+            "const off=e=>{if(e&&e.style.getPropertyValue('display')!=='none')e.style.setProperty('display','none','important')};"
+            "const run=()=>{H.forEach(s=>document.querySelectorAll(s).forEach(off));"
+            "T.forEach(([box,head,text])=>document.querySelectorAll(box).forEach(b=>{const h=b.querySelector(head);if(h&&h.textContent.trim().startsWith(text))off(b)}));" + extra + "};"
+            "run();let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;run()})}}).observe(document.documentElement,{childList:true,subtree:true});})();</script>")
+
+PAGE_PATCHES += [
+    # Members: every sidebar panel repeats the main area (summary = Community at a glance, Browse by
+    # Discipline = the Discipline filter, Arcana badges card = the badges tab, the leaderboard links = Top
+    # contributors, Find member = the directory search, Newest members = Sort by newest). The labelled badge
+    # sheet repeats the badge list.
+    ("pages/members.html", "</body>", _dedupe_script(
+        [".members-shell > aside.members-side", "details.arcana-original"],
+        extra="document.querySelectorAll('.members-shell').forEach(e=>e.style.setProperty('grid-template-columns','minmax(0,1fr)','important'));") + "</body>"),
+    # Forum: keep "New Topic" (the extra "Ask a Question" buttons, the call-to-action card and the floating
+    # button go), one "All Discussions", the thread list (not a second "Featured discussions" list), and one
+    # contributors-by-country panel.
+    ("pages/forums.html", "</body>", _dedupe_script(
+        ["#center .tools .tool-row > button.btn-primary", "button.btn.fab", "#refForumViews > button:first-child"],
+        [["#right .card.widget", "h3", "Featured discussions"], ["#right .card.widget", "h3", "Engineering knowledge becomes"],
+         ["details.ref-community-extra", "summary", "Where contributing members work"]]) + "</body>"),
+]
+
+
+# ---------------- Emoji in the forum editors (static/emoji.js) and the profile discipline as the forum default.
+_FORUM_FROM_PROFILE = ("function iphForumFor(v){v=String(v||'').toLowerCase();if(!v)return '';"
+    "const r=[[/hvac|mechanic|air.?cond|refriger/,'mechanical'],[/fire/,'fire'],[/plumb|sanitary/,'plumbing'],"
+    "[/pip/,'piping'],[/chemical|process|petro/,'process'],[/bms|building management/,'bms'],"
+    "[/instrument|control|automation/,'ic'],[/cathodic/,'cp'],[/project|manage/,'pm'],[/construct/,'construction'],"
+    "[/civil|struct|architect|geotech/,'civil'],[/telecom|communication|electronic/,'tc'],[/electric/,'electrical'],"
+    "[/software|computer/,'software']];const h=r.find(x=>x[0].test(v));"
+    "return h&&FORUMS.some(f=>f.id===h[1])?h[1]:(FORUMS.some(f=>f.id==='others')?'others':'')}")
+PATCHES += [
+    ('32', "fo=d.forum||F.forum||'electrical'",
+     "fo=d.forum||iphForumFor(currentUser()?.discipline)||F.forum||'electrical'"),
+    ('32', "function openAsk(){", _FORUM_FROM_PROFILE + "function openAsk(){"),
+]
+PAGE_PATCHES += [
+    ("pages/forums.html", "</body>",
+     f'<script src="/emoji.js?v={_feed_version("emoji.js")}"></script>'
+     "<script>window.IPH_EMOJI&&IPH_EMOJI.watch('#aBody, #replyText')</script></body>"),
 ]

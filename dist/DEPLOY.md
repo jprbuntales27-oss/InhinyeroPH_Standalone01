@@ -76,7 +76,7 @@ npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote
 - Reports from the feed join the forum's queue: Forum → **Review flagged content**. Moderators and admins can also delete any post or comment straight from the feed. Deletes are soft (`deleted = 1`, `deleted_by`).
 - Limits per member: 10 posts an hour and 40 a day, 60 comments an hour, 20 photo uploads an hour and 60 a day.
 - Photos: a member can add one photo to a post (Photo button, or paste or drop one into the post form); a post with a photo needs no caption. The browser shrinks it to at most 1600 px (JPEG, under 1.5 MB) and uploads it to `/api/feed/photos`; it is stored in D1 (`feed_photos`, `migrations/0006_feed_photos.sql`) and served from `/api/feed/photos/<id>` only while its post exists. Uploaded photos that were never posted are cleared after a day. Editing a post keeps its photo.
-- Reactions: members react to a post with Like, Celebrate, Support, Love, Insightful or Funny (click Like; hover, Tab to, or hold it on a phone for the others). One reaction per member per post; members can react to their own posts. Stored in `feed_reactions.kind` (`migrations/0009_feed_reaction_kinds.sql`; earlier Helpful marks became Likes). The "Helpful received" count on the profile card is hidden for now.
+- Reactions: members react to a post with Appreciate (stored as `like`), Celebrate, Support, Love, Insightful or Funny (click Like; hover, Tab to, or hold it on a phone for the others). One reaction per member per post; members can react to their own posts. Stored in `feed_reactions.kind` (`migrations/0009_feed_reaction_kinds.sql`; earlier Helpful marks became Likes). The "Helpful received" count on the profile card is hidden for now.
 - Videos: a member can add one video to a post instead of a photo (Video button, or drop one into the post form). MP4, WebM or MOV, up to 50 MB and 10 minutes; 6 uploads an hour and 15 a day. The browser checks it can play the file (if not, it asks for MP4/H.264), takes a poster frame (stored like a photo) and uploads the video to `/api/feed/videos` with a progress bar. Videos are stored in the R2 bucket `inhinyeroph-media` (binding `MEDIA` in `wrangler.jsonc`; table `feed_videos`, `migrations/0008_feed_videos.sql`) and streamed from `/api/feed/videos/<id>` with seeking (Range requests) only while their post exists. Unposted videos are deleted after a day. Create the bucket once before the first deploy that includes videos:
 
       npx.cmd wrangler r2 bucket create inhinyeroph-media
@@ -144,3 +144,27 @@ Done on 2026-12-07: the Client ID is in `wrangler.jsonc`, and the Google Cloud p
 ## Engineering Tools: Upcoming
 
 Every discipline still lists its tools, but each tool is marked "Upcoming" and does not open (its links are removed, and a direct `#sizecalc-tool-…` link returns to the directory). This is one block at the end of `build/patches.py`; delete it and rebuild to open the tools again.
+
+## Badges and reaction icons
+
+The badge art (12 member badges, the Founder badge) and the six reaction icons are transparent PNGs without
+labels in `build/static/badges/`, served at `/badges/<name>.png`. They are cut out of their source pictures by
+`python -I build/badges.py <founder.jpg> <reactions.jpg>` (the member badges come from the badge sheet already
+in the site). The Founder badge is listed first on Members → Arcana badges and is not awarded by any rule yet;
+it is reserved for the founder's profile.
+
+## Header icons, emoji, discipline defaults, drag and drop
+- Header menu icons are PNGs in `build/static/badges/nav-*.png`, cut from the icon sheet by `python -I build/header_icons.py <sheet.jpg>`.
+- `static/emoji.js` adds an "Emoji" picker to the Feed post editor and to the Forum's new-topic and reply boxes.
+- The Feed and Forum editors pre-select the discipline from the member's profile (they can still change it).
+- Drag a photo or video onto the post box on the Home page to start a post with it.
+
+## New engineering tools are announced in the feed
+- Every build writes `public/tools-manifest.json` from the Engineering Tools list (`sizeCalcTools`).
+- When the feed loads (at most every 10 minutes per Worker instance), the Worker compares that list with the
+  `feed_tool_announcements` table (migration `0010`) and posts each new tool as "InhinyeroPH" (Official).
+  Three or fewer new tools get one post each; more than three get one round-up post.
+- The first check after this migration only records the existing tools, so they are not all announced.
+- To add a tool: add it to the tools list in the source page, build, apply migrations, deploy. The post appears by itself.
+- To skip announcing a tool, insert its id first:
+  `INSERT INTO feed_tool_announcements (tool_id, name, created_at) VALUES ('<id>', '<name>', 0);`

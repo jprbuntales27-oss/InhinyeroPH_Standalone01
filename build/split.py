@@ -184,7 +184,9 @@ def main(src, out):
 
     # --- static files (Cloudflare _headers etc.) ---------------------------------------------
     for f in (HERE / "static").iterdir():
-        if f.suffix in TEXT_EXT:
+        if f.is_dir():  # e.g. static/badges -> /badges/
+            shutil.copytree(f, out / f.name)
+        elif f.suffix in TEXT_EXT:
             (out / f.name).write_text(recolor(f.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
         else:
             shutil.copyfile(f, out / f.name)
@@ -243,10 +245,29 @@ def main(src, out):
     html = re.sub(r"data:(image/(?:png|webp|jpeg|gif));base64,([A-Za-z0-9+/=]{20000,})", extract, html)
     (out / "index.html").write_text(recolor(html), encoding="utf-8", newline="\n")
 
+    write_tools_manifest(out)
+
     total = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     biggest = max((f for f in out.rglob("*") if f.is_file()), key=lambda f: f.stat().st_size)
     print(f"index.html {len(html.encode()):,} bytes; {sum(1 for _ in out.rglob('*') if _.is_file())} files, {total:,} bytes total")
     print(f"largest file: {biggest.relative_to(out)} {biggest.stat().st_size:,} bytes")
+
+
+def write_tools_manifest(out):
+    """tools-manifest.json: the Engineering Tools list (sizeCalcTools) for the Worker, which announces new
+    tools in the feed. Status is "upcoming" while the tools are switched off (see the Upcoming patch)."""
+    for f in sorted((out / "assets").glob("*.js")):
+        s = f.read_text(encoding="utf-8")
+        i = s.find("sizeCalcTools=[")
+        if i < 0:
+            continue
+        tools, _ = json.JSONDecoder().raw_decode(s[i + len("sizeCalcTools="):])
+        keep = ("id", "name", "desc", "discipline", "disciplineName", "category", "categoryName")
+        data = {"status": "upcoming", "tools": [{k: t.get(k, "") for k in keep} for t in tools if t.get("id")]}
+        (out / "tools-manifest.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"tools-manifest.json: {len(data['tools'])} tools")
+        return
+    print("tools-manifest.json: no tool list found")
 
 
 if __name__ == "__main__":

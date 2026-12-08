@@ -253,30 +253,40 @@ dialog.iphf-lightbox img { max-width: 100%; max-height: calc(100vh - 140px); obj
 .iphf-lb-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; font-size: 26px; line-height: 40px; cursor: pointer; }
 .iphf-lb-x:hover { background: rgba(255, 255, 255, .26); }
 
-/* Reactions (Like, Celebrate, Support, Love, Insightful, Funny) */
+/* Reactions: Appreciate, Celebrate, Support, Love, Insightful, Funny (icons in /badges/react-*.png) */
 .iphf-rsum { display: inline-flex; align-items: center; gap: 6px; cursor: default; }
 .iphf-remo { display: inline-flex; }
-.iphf-remo i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #fff; font-style: normal; font-size: 12px; line-height: 1; }
-.iphf-remo i:first-child { margin-left: 0; }
+.iphf-rsm { width: 20px; height: 20px; margin-left: -5px; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; background: #fff; }
+.iphf-rsm:first-child { margin-left: 0; }
 .iphf-react { position: relative; display: flex; }
 .iphf-actions .iphf-react-btn { flex: 1; }
-.iphf-remo1 { font-size: 17px; line-height: 1; }
-.iphf-actions .iphf-react-btn.on { color: var(--f-blue); }
-.iphf-actions .iphf-react-btn.r-celebrate { color: #3f7d3a; }
-.iphf-actions .iphf-react-btn.r-support { color: #7a5ea8; }
-.iphf-actions .iphf-react-btn.r-love { color: #c2456a; }
-.iphf-actions .iphf-react-btn.r-insightful { color: #a8670c; }
-.iphf-actions .iphf-react-btn.r-funny { color: #1f7f8c; }
-.iphf-rtray { position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 20; display: flex; gap: 2px; padding: 6px; border-radius: 999px; background: #fff; box-shadow: 0 6px 24px rgba(29, 29, 31, .18), 0 0 0 1px rgba(29, 29, 31, .06); opacity: 0; visibility: hidden; transform: translateY(6px) scale(.96); transform-origin: left bottom; transition: opacity .15s, transform .15s, visibility 0s .15s; }
+.iphf-rbtn { width: 22px; height: 22px; }
+.iphf-actions .iphf-react-btn.on { color: #2f5fc4; }
+.iphf-actions .iphf-react-btn.r-celebrate { color: #2f8a3a; }
+.iphf-actions .iphf-react-btn.r-support { color: #7a46b8; }
+.iphf-actions .iphf-react-btn.r-love { color: #d0293a; }
+.iphf-actions .iphf-react-btn.r-insightful { color: #c47f0a; }
+.iphf-actions .iphf-react-btn.r-funny { color: #1688a0; }
+.iphf-rtray { position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 20; display: flex; gap: 2px; padding: 6px 8px; border-radius: 999px; background: #fff; box-shadow: 0 6px 24px rgba(29, 29, 31, .18), 0 0 0 1px rgba(29, 29, 31, .06); opacity: 0; visibility: hidden; transform: translateY(6px) scale(.96); transform-origin: left bottom; transition: opacity .15s, transform .15s, visibility 0s .15s; }
 .iphf-rtray::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; } /* bridge so the pointer can move from the button to the tray */
-.iphf-actions .iphf-rtray button { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; background: none; font-size: 26px; line-height: 1; transition: transform .12s; }
-.iphf-actions .iphf-rtray button span { display: block; transition: transform .12s; }
+.iphf-actions .iphf-rtray button { position: relative; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; background: none; }
+.iphf-rpick { display: block; width: 40px; height: 40px; transition: transform .12s; }
+.iphf-actions .iphf-rtray button em { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 3px 8px; border-radius: 999px; background: rgba(29, 29, 31, .86); color: #fff; font: 600 11px/1.4 inherit; font-style: normal; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .12s; }
 .iphf-actions .iphf-rtray button:hover, .iphf-actions .iphf-rtray button:focus-visible { background: none !important; }
-.iphf-actions .iphf-rtray button:hover span, .iphf-actions .iphf-rtray button:focus-visible span { transform: translateY(-4px) scale(1.25); }
+.iphf-actions .iphf-rtray button:hover .iphf-rpick, .iphf-actions .iphf-rtray button:focus-visible .iphf-rpick { transform: translateY(-5px) scale(1.25); }
+.iphf-actions .iphf-rtray button:hover em, .iphf-actions .iphf-rtray button:focus-visible em { opacity: 1; }
 .iphf-actions .iphf-rtray button.on { background: var(--f-bg) !important; }
 .iphf-react.open .iphf-rtray, .iphf-react:has(:focus-visible) .iphf-rtray { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 @media (hover: hover) {
   .iphf-react:hover .iphf-rtray { opacity: 1; visibility: visible; transform: none; transition: opacity .15s .4s, transform .15s .4s, visibility 0s .4s; }
 }
 .iphf-react.quiet .iphf-rtray { opacity: 0 !important; visibility: hidden !important; }
-@media (max-width: 520px) { .iphf-actions .iphf-rtray button { width: 38px; height: 38px; font-size: 23px; } }
+@media (max-width: 520px) { .iphf-actions .iphf-rtray button { width: 40px; height: 40px; } .iphf-rpick { width: 34px; height: 34px; } }
+
+/* Drag a file onto the home post box */
+#iphfComposer.iphf-drop{outline:2px dashed var(--iphf-accent,#5b7fd6);outline-offset:-4px;background:rgba(91,127,214,.06)}
+#iphfComposer.iphf-drop::after{content:"Drop a photo or video to post it";display:block;text-align:center;font-weight:600;padding:6px 0 2px;color:var(--iphf-accent,#5b7fd6)}
+
+/* Official InhinyeroPH announcements (new engineering tools) */
+.iphf-av.iphf-av-sys{background:#fff;border:1px solid rgba(0,0,0,.08)}
+.iphf-av.iphf-av-sys img{object-fit:contain;padding:18%}

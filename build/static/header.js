@@ -85,8 +85,11 @@
     : `<a href="${href}">${ico(icon)}<span>${esc(label)}</span></a>`;
   const menuHtml = (id, m) => `<div class="iphh-menu${m.grid ? ' iphh-wide' : ''}" id="iphh-menu-${id}" role="menu" hidden><h2>${esc(m.title)}</h2><div class="${m.grid ? 'iphh-grid' : ''}">${m.items.map(link).join('')}</div></div>`;
 
+  // Top-level menu icons: colour PNGs in /badges/nav-<name>.png (cut out by build/header_icons.py).
+  const NAV_ICON = { home: 'home', network: 'network', tools: 'tools', learn: 'learn', jobs: 'jobs', chat: 'chat', prc: 'prc', notif: 'bell', 'notif-m': 'bell', me: 'me', more: 'more' };
+  const navIcon = id => `<img class="hi-img" src="/badges/nav-${NAV_ICON[id]}.png" alt="" width="26" height="26" decoding="async">`;
   function itemHtml(d, cls = '') {
-    const visual = d.id === 'me' ? '<span class="iphh-av" data-me-av>' + ico('user') + '</span>' : ico(d.icon);
+    const visual = d.id === 'me' ? '<span class="iphh-av iphh-av-nav" data-me-av>' + navIcon('me') + '</span>' : NAV_ICON[d.id] ? navIcon(d.id) : ico(d.icon);
     const label = `<span class="iphh-label">${esc(d.label)}${d.menu ? ico('chev') : ''}</span>`;
     const attrs = d.menu ? `aria-haspopup="menu" aria-expanded="false" aria-controls="iphh-menu-${d.id}"` : '';
     const inner = `${visual}${label}`;
@@ -130,7 +133,9 @@
   const shownName = (u, p) => p && p.name && p.first ? (p.licensed ? 'Engr. ' : '') + p.name : '@' + u.username;
   function renderMe() {
     const u = A && A.user, p = (A && A.profile) || {};
-    box.querySelectorAll('[data-me-av]').forEach(el => { el.innerHTML = avatarHtml(u, p); });
+    // The Me button shows the member's photo if they have one, otherwise the Me icon.
+    const photo = u && p && p.photo && /^data:image\/(jpeg|png|webp);base64,/.test(p.photo);
+    box.querySelectorAll('[data-me-av]').forEach(el => { el.innerHTML = photo ? avatarHtml(u, p) : navIcon('me'); el.classList.toggle('iphh-av-nav', !photo); });
     const m = $('#iphh-menu-me');
     m.innerHTML = u
       ? `<div class="who"><span class="iphh-av">${avatarHtml(u, p)}</span><span><b>${esc(shownName(u, p))}</b><span>${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></div>
@@ -195,7 +200,7 @@
     if (act) { e.preventDefault(); closeMenus(); search.blur(); ACTIONS[act.dataset.hact]?.(act.dataset.q, act); return; }
     if (e.target.closest('a[href]')) { closeMenus(); searchMenu.hidden = true; search.setAttribute('aria-expanded', 'false'); }
   });
-  document.addEventListener('click', e => { if (!box.contains(e.target)) { closeMenus(); searchMenu.hidden = true; search.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('click', e => { if (!e.composedPath().includes(box)) { closeMenus(); searchMenu.hidden = true; search.setAttribute('aria-expanded', 'false'); } });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     const open = box.querySelector('[aria-expanded="true"]');
