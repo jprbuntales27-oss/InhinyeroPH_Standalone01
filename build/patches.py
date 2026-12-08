@@ -2102,16 +2102,95 @@ PATCHES += [
     ('33', "const badgesOf=(member,stats=statsFor(member.username))=>BADGES.filter(b=>b.test?.(member,stats));",
      "const badgesOf=(member,stats=statsFor(member.username))=>{const d=member.you?directoryMembers.find(x=>x.username===member.username)||member:member;return BADGES.filter(b=>(d.badgesAdd||[]).includes(b.id)||(!(d.badgesRemove||[]).includes(b.id)&&b.test?.(member,stats)))};"),
     ('33', ('regex', r"  openModal\(member\.name,'MEMBER PROFILE · SAVED IN THIS BROWSER',.*?tabs\[nextIndex\]\.click\(\);\n  \}\);\n\}"),
-     r"""  const edu=[member.school||'',member.gradYear==='studying'?'Currently studying':member.gradYear?'Class of '+member.gradYear:''].filter(Boolean).join(' · ');
-  const facts=[['Industry',industry],['Location',location],['Education',edu],['Experience',member.years?member.years+' years':'']].filter(f=>f[1]);
+     r"""  const d=member.you?directoryMembers.find(x=>x.username===member.username)||member:member;
+  const company=member.privacy?.company===true?member.company:'';
+  const role=publicTitle||member.jobRole||'';
+  const headline=[role,member.discipline?member.discipline+(/engineer/i.test(member.discipline)?'':' Engineering'):''].filter(Boolean).join(' · ');
+  const edu=member.gradYear==='studying'?'Currently studying':member.gradYear?'Class of '+member.gradYear:'';
   const bio=vis(member,'bio')&&member.bio?member.bio:'';
-  const empty=!bio&&!facts.length&&!member.expertise.length&&!earned.length;
-  openModal(member.name,'MEMBER PROFILE',`<div class="phead">${avatar(member,'lg')}<div class="phead-info"><h3>${safe(member.name)} ${tagOf(member)}</h3><p>${[safe(member.discipline),publicTitle&&safe(publicTitle)].filter(Boolean).join(' · ')}</p><p>${[safe(member.country&&cName(member.country)),member.joined?'Joined '+fmtDate(member.joined):''].filter(Boolean).join(' · ')}</p></div><div>${own?'<button class="btn btn-primary btn-sm" data-act="edit" type="button">Edit profile</button>':`<span class="iph-conn" data-conn-user="${safe(member.username)}" data-conn-full></span><button class="btn btn-outline btn-sm" data-report="profile of ${safe(member.name)}" type="button">Report</button>`}</div></div>
-    <div class="iph-pcard">${bio?`<p class="iph-pbio">${safe(bio)}</p>`:''}
-    ${facts.length?`<dl class="iph-pfacts">${facts.map(([label,value])=>`<dt>${label}</dt><dd>${safe(value)}</dd>`).join('')}</dl>`:''}
-    ${member.expertise.length?`<div class="iph-psec"><h4>Technical expertise</h4><div>${member.expertise.map(x=>`<span class="pill" style="margin:0 6px 6px 0">${safe(x)}</span>`).join('')}</div></div>`:''}
-    ${earned.length?`<div class="iph-psec"><h4>Badges</h4><div class="profile-seals">${earned.map(b=>badgeLink(b,'span')).join('')}</div></div>`:''}
-    ${empty?`<p class="iph-pempty">${own?'Add a short bio, your industry and expertise with Edit profile.':'This member has not shared more details yet.'}</p>`:''}</div>
-    <style>.iph-pcard{margin-top:14px;display:grid;gap:14px}.iph-pbio{margin:0;line-height:1.55;white-space:pre-line}.iph-pfacts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}.iph-pfacts dt{font-weight:600;opacity:.7}.iph-pfacts dd{margin:0}.iph-psec h4{margin:0 0 8px;font-size:.95rem}.iph-pempty{margin:0;opacity:.7}</style>`,false);
+  const ini=s=>`<span class="iph-pp-ico" aria-hidden="true">${s}</span>`;
+  const sec=(title,body,extra='')=>`<section class="iph-pp-card"><div class="iph-pp-h"><h3>${title}</h3>${extra}</div>${body}</section>`;
+  const editBtn=own?'<button class="iph-pp-edit" data-act="edit" type="button" aria-label="Edit profile">Edit</button>':'';
+  const checks=[['Profile photo',member.photo],['About you',bio],['Job title',role],['Industry',member.industry],['Institution',member.school],['Technical expertise',member.expertise.length],['Years of experience',member.years],['Licenses or certifications',member.certs.length||member.licensed]];
+  const done=checks.filter(c=>c[1]).length,pct=Math.round(done/checks.length*100);
+  const certs=[...(member.licensed||member.engr?['PRC-licensed engineer']:[]),...member.certs.map(c=>c.name)];
+  const details=[['Discipline',member.discipline],['Member type',member.userType],['Philippine home region',vis(member,'region')?member.region:''],['Member since',member.joined?fmtDate(member.joined):'']].filter(f=>f[1]);
+  const main=[
+    sec('About',bio?`<p class="iph-pp-bio">${safe(bio)}</p>`:`<p class="iph-pp-muted">${own?'Tell other engineers about your work, projects and interests.':'No summary shared yet.'}</p>`,editBtn),
+    sec('Experience',role||company||member.industry||member.years?`<div class="iph-pp-item">${ini('&#128188;')}<div><strong>${safe(role||'Engineer')}</strong><p>${[company,member.industry].filter(Boolean).map(safe).join(' · ')}</p>${member.years?`<p class="iph-pp-muted">${safe(String(member.years))} years of experience</p>`:''}${location?`<p class="iph-pp-muted">${safe(location)}</p>`:''}</div></div>`:`<p class="iph-pp-muted">No experience shared yet.</p>`,editBtn),
+    sec('Education',member.school?`<div class="iph-pp-item">${ini('&#127891;')}<div><strong>${safe(member.school)}</strong>${edu?`<p class="iph-pp-muted">${safe(edu)}</p>`:''}</div></div>`:`<p class="iph-pp-muted">No education shared yet.</p>`,editBtn),
+    sec('Technical expertise',member.expertise.length?`<div class="iph-pp-chips">${member.expertise.map(x=>`<span>${safe(x)}</span>`).join('')}</div>`:`<p class="iph-pp-muted">No expertise listed yet.</p>`,editBtn),
+    certs.length?sec('Licenses and certifications',certs.map(c=>`<div class="iph-pp-item">${ini('&#128220;')}<div><strong>${safe(c)}</strong><p class="iph-pp-muted">Self-reported</p></div></div>`).join('')):'',
+    sec('Activity','<div id="iphPpActivity"><p class="iph-pp-muted">Loading posts…</p></div>'),
+  ].join('');
+  const side=[
+    own?sec('Profile strength',`<div class="iph-pp-meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div><p><strong>${pct}%</strong> complete</p>${done<checks.length?`<p class="iph-pp-muted">Add: ${checks.filter(c=>!c[1]).map(c=>c[0]).join(', ')}.</p><button class="btn btn-primary btn-sm" data-act="edit" type="button">Complete your profile</button>`:'<p class="iph-pp-muted">Your profile is complete.</p>'}`):'',
+    sec('Badges',earned.length?`<div class="iph-pp-badges">${earned.map(b=>`<div>${badgeLink(b,'span')}</div>`).join('')}</div>`:`<p class="iph-pp-muted">No badges yet.</p>`,'<button class="iph-pp-edit" data-act="badgeGuide" type="button">Guide</button>'),
+    details.length?sec('Details',`<dl class="iph-pp-dl">${details.map(([l,v])=>`<dt>${l}</dt><dd>${safe(v)}</dd>`).join('')}</dl>`):'',
+  ].join('');
+  openPage('Member profile','MY COMMUNITY · PROFILE',`<button class="iph-pp-back" data-iph-back type="button">&#8592; Back to My Community</button>
+  <div class="iph-pp">
+    <section class="iph-pp-card iph-pp-top"><div class="iph-pp-cover"></div>
+      <div class="iph-pp-id"><div class="iph-pp-av">${avatar(member,'lg')}${member.online||member.you?'<span class="iph-pp-on" title="Online now"></span>':''}</div>
+        <div class="iph-pp-actions">${own?'<button class="btn btn-primary btn-sm" data-act="edit" type="button">Edit profile</button>':`<span class="iph-conn" data-conn-user="${safe(member.username)}" data-conn-full></span><button class="btn btn-outline btn-sm" data-report="profile of ${safe(member.name)}" type="button">Report</button>`}</div></div>
+      <div class="iph-pp-main"><h2>${safe(member.name)} ${tagOf(member)}</h2>
+        ${headline?`<p class="iph-pp-head">${safe(headline)}</p>`:''}
+        <p class="iph-pp-muted">${[location,member.school].filter(Boolean).map(safe).join(' · ')}</p>
+        <p class="iph-pp-muted">@${safe(member.username)}${member.joined?' · Joined '+fmtDate(member.joined):''}${member.online&&!member.you?' · <span class="iph-pp-live">Online now</span>':''}</p>
+        ${earned.length?`<div class="iph-pp-seals">${earned.slice(0,6).map(b=>badgeLink(b,'span')).join('')}</div>`:''}</div>
+    </section>
+    <div class="iph-pp-grid"><div class="iph-pp-col">${main}</div><aside class="iph-pp-col">${side}</aside></div>
+  </div>
+  <style>
+  .iph-editpage:has(.iph-pp){max-width:none;width:100%}
+  .iph-pp-back{border:0;background:none;color:#2f5fc4;font-weight:600;cursor:pointer;padding:4px 0;margin:0 0 10px}
+  .iph-pp{display:grid;gap:16px}
+  .iph-pp-card{background:#fff;border:1px solid rgba(29,29,31,.1);border-radius:14px;padding:18px 20px;box-shadow:0 1px 3px rgba(29,29,31,.05)}
+  .iph-pp-top{padding:0;overflow:hidden}
+  .iph-pp-cover{height:150px;background:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(120deg,#0b2f7a 0%,#1e5bd8 60%,#3b82f6 100%)}
+  .iph-pp-id{display:flex;justify-content:space-between;align-items:flex-end;padding:0 24px;margin-top:-64px}
+  .iph-pp-av{position:relative;border-radius:50%;padding:4px;background:#fff;line-height:0}
+  .iph-pp-av>*:first-child{width:128px!important;height:128px!important;font-size:40px!important;border-radius:50%!important}
+  .iph-pp-on{position:absolute;right:12px;bottom:12px;width:20px;height:20px;border-radius:50%;background:#22a447;border:3px solid #fff}
+  .iph-pp-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-bottom:6px}
+  .iph-pp-main{padding:10px 24px 22px}
+  .iph-pp-main h2{margin:0;font-size:1.6rem;line-height:1.25}
+  .iph-pp-head{margin:4px 0 6px;font-size:1.05rem}
+  .iph-pp-main p{margin:2px 0}
+  .iph-pp-muted{color:#6e6e73;margin:2px 0}
+  .iph-pp-live{color:#22a447;font-weight:600}
+  .iph-pp-seals{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .iph-pp-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+  .iph-pp-col{display:grid;gap:16px}
+  .iph-pp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .iph-pp-h h3{margin:0;font-size:1.1rem}
+  .iph-pp-edit{border:1px solid rgba(29,29,31,.15);background:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;cursor:pointer}
+  .iph-pp-bio{margin:0;line-height:1.6;white-space:pre-line}
+  .iph-pp-item{display:flex;gap:12px;padding:8px 0}
+  .iph-pp-item+.iph-pp-item{border-top:1px solid rgba(29,29,31,.08)}
+  .iph-pp-item strong{display:block}.iph-pp-item p{margin:2px 0}
+  .iph-pp-ico{flex:none;width:44px;height:44px;border-radius:10px;background:#eef3fd;display:grid;place-items:center;font-size:22px}
+  .iph-pp-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .iph-pp-chips span{padding:5px 12px;border-radius:999px;background:#eef3fd;color:#1d3f8f;font-size:.9rem}
+  .iph-pp-meter{height:8px;border-radius:99px;background:#e9e9ee;overflow:hidden;margin-bottom:8px}
+  .iph-pp-meter span{display:block;height:100%;background:linear-gradient(90deg,#1e5bd8,#22a447)}
+  .iph-pp-badges{display:flex;flex-wrap:wrap;gap:8px}
+  .iph-pp-dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 12px;margin:0}
+  .iph-pp-dl dt{color:#6e6e73}.iph-pp-dl dd{margin:0}
+  .iph-pp-post{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 0;cursor:pointer;font:inherit;color:inherit}
+  .iph-pp-post+.iph-pp-post{border-top:1px solid rgba(29,29,31,.08)}
+  .iph-pp-post:hover strong{text-decoration:underline}
+  .iph-pp-post small,.iph-pp-post strong{display:block}.iph-pp-post p{margin:2px 0;color:#424245;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  @media (max-width:860px){.iph-pp-grid{grid-template-columns:1fr}.iph-pp-id{padding:0 16px}.iph-pp-main{padding:10px 16px 18px}.iph-pp-av>*:first-child{width:104px!important;height:104px!important}}
+  </style>`);
+  $('#memberViewBody [data-iph-back]')?.addEventListener('click',closeModal);
+  const actBox=$('#iphPpActivity'),mid=d.memberId||member.memberId;
+  const goPost=id=>{try{parent.location.hash='#post-'+id}catch(_){location.hash='#post-'+id}};
+  if(actBox&&mid)fetch('/api/feed?authors='+encodeURIComponent(mid),{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+    const posts=(j.posts||[]).slice(0,5);
+    actBox.innerHTML=posts.length?posts.map(p=>`<button class="iph-pp-post" type="button" data-pp-post="${safe(p.id)}"><small class="iph-pp-muted">${safe(fmtDate(p.created))}${p.helpful?` · ${p.helpful} reaction${p.helpful>1?'s':''}`:''}${p.comments?` · ${p.comments} comment${p.comments>1?'s':''}`:''}</small><strong>${safe(p.title||(p.kind==='question'?'Question':'Post'))}</strong>${p.body?`<p>${safe(p.body)}</p>`:''}</button>`).join(''):`<p class="iph-pp-muted">${own?'You have not posted yet. Share something in the Engineering Feed.':'No posts yet.'}</p>`;
+    actBox.querySelectorAll('[data-pp-post]').forEach(b=>b.addEventListener('click',()=>goPost(b.dataset.ppPost)));
+  }).catch(()=>{actBox.innerHTML='<p class="iph-pp-muted">Posts could not be loaded.</p>'});
+  else if(actBox)actBox.innerHTML='<p class="iph-pp-muted">No posts yet.</p>';
 }"""),
 ]

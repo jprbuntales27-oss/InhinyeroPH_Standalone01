@@ -215,6 +215,10 @@
       : '<p class="iphf-sub">No activity yet this month. Post, comment and help others to appear here.</p>';
   }
 
+  // A member's name or picture opens their profile page in My Community.
+  const profLink = (a, inner, pic) => a && a.username && !a.former && !a.system
+    ? `<button type="button" class="iphf-plink${pic ? ' pic' : ''}" data-profile="${esc(a.username)}"${pic ? ` title="View profile" aria-label="View the profile of ${esc(handle(a))}"` : ''}>${inner}</button>` : inner;
+
   // ---------------------------------------------------------------- posts
   function postHtml(p, opts = {}) {
     const a = author(p.author), own = p.own, isSaved = saved.includes(p.id), isOpen = S.open.has(p.id);
@@ -224,7 +228,7 @@
     const kind = p.kind === 'forum' ? FORUM_KIND : p.kind === 'tool' ? TOOL_KIND : KINDS[p.kind] || KINDS.post, forum = p.kind === 'forum';
     return `<article class="iphf-card${opts.shared ? ' iphf-shared' : ''}" data-post="${esc(p.id)}">
       ${opts.shared ? '<div class="iphf-shared-label">Shared post</div>' : ''}
-      <div class="iphf-post-head">${avatar(a)}<div class="iphf-meta"><strong>${esc(handle(a))}</strong>${roleBadge(a)}
+      <div class="iphf-post-head">${profLink(a, avatar(a), true)}<div class="iphf-meta"><strong>${profLink(a, esc(handle(a)))}</strong>${roleBadge(a)}
         <div class="iphf-sub">${esc(headline(a))}</div>
         <div class="iphf-sub" title="${esc(fullDate(p.created))}">${esc(kind.meta)} · ${esc(p.discipline)} · ${esc(ago(p.created))}${p.edited ? ' · Edited' : ''}</div></div>
         ${st === 'none' ? '<button class="iphf-conn" type="button" data-act="connect">+ Connect</button>'
@@ -325,7 +329,7 @@
     const list = !c ? '<div class="iphf-loading"><span class="iphf-spin"></span>Loading comments…</div>'
       : c.error ? `<p class="iphf-err" style="margin-top:12px">${esc(c.error)}</p>`
       : c.list.map(x => { const a = author(x.author);
-        return `<div class="iphf-comment">${avatar(a, 'xs')}<div class="iphf-cwrap"><div class="iphf-bubble"><div class="iphf-bubble-head"><strong>${esc(handle(a))}</strong>${roleBadge(a)}<span class="iphf-sub" title="${esc(fullDate(x.created))}">${esc(ago(x.created))}</span>
+        return `<div class="iphf-comment">${profLink(a, avatar(a, 'xs'), true)}<div class="iphf-cwrap"><div class="iphf-bubble"><div class="iphf-bubble-head"><strong>${profLink(a, esc(handle(a)))}</strong>${roleBadge(a)}<span class="iphf-sub" title="${esc(fullDate(x.created))}">${esc(ago(x.created))}</span>
           ${x.canDelete ? `<button type="button" data-delcomment="${esc(x.id)}">Delete</button>` : me() && !x.own ? `<button type="button" data-repcomment="${esc(x.id)}">Report</button>` : ''}</div>
           <div class="iphf-text">${linkify(x.body)}</div></div>${commentReactHtml(x)}</div></div>`; }).join('');
     const u = me();
@@ -819,6 +823,7 @@
     const t = e.target;
     if (menuEl && !t.closest('.iphf-menu')) closeMenu();
     let el;
+    if ((el = t.closest('[data-profile]'))) { if (window.IPH_CONNECT) window.IPH_CONNECT.openProfile(el.dataset.profile); return; }
     if ((el = t.closest('[data-signin]'))) { signIn(); return; }
     if ((el = t.closest('[data-signout]'))) {
       el.disabled = true;

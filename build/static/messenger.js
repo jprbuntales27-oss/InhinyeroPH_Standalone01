@@ -90,7 +90,7 @@
   const launcher = document.createElement('button');
   launcher.type = 'button'; launcher.id = 'imsLauncher'; launcher.className = 'ims-launcher';
   launcher.setAttribute('aria-label', 'Open messages'); launcher.setAttribute('aria-haspopup', 'dialog');
-  launcher.innerHTML = `${ico('chat')}<span>Messages</span><b class="ims-badge" hidden></b>`;
+  launcher.innerHTML = `<img class="ims-launch-ico" src="/badges/nav-chat.png" alt="" width="26" height="26" decoding="async"><span>Messages</span><b class="ims-badge" hidden></b>`;
   const panel = document.createElement('section');
   panel.id = 'imsPanel'; panel.className = 'ims-panel'; panel.hidden = true;
   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Messages');

@@ -196,3 +196,9 @@ it is reserved for the founder's profile.
 - Messages: hover a message and choose the smiley to react. There are 6 quick reactions, and **+** opens the full emoji list. Each person has one reaction per message; select your reaction again to remove it.
 - The member profile card shows only the header, bio, industry, location, education, experience, expertise and earned badges.
 - Feed and comment reactions are now Like, Appreciate, Support, Love, Brilliant, Eureka! and Smile, with new icons cut from `build/art/reactions-7.jpg` by `build/reactions7.py`. Saved reactions keep their meaning (stored keys: like, celebrate = Appreciate, support, love, insightful = Brilliant, eureka (new), funny = Smile). Database unchanged.
+
+## Professional profile page (no database change)
+
+- A member's profile opens as a full page in My Community instead of a pop-up: cover, photo, name, headline, location and school, connect/message actions, then About, Experience, Education, Technical expertise, Licenses and certifications, and their latest feed posts, with Badges and Details at the side. Your own profile also shows a profile-strength meter with what to add next.
+- Names and pictures in the Engineering Feed (posts and comments) open that member's profile page.
+- The floating **Messages** button (bottom right) shows on every screen size again. It is white with the same chat icon as Engineer Connect in the header.
