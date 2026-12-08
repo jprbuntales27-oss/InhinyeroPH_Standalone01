@@ -54,6 +54,7 @@ async function route(req, env, ctx, url) {
   if (path.startsWith('/api/feed')) return feedRoute(req, env, url, path, method);
   if (path.startsWith('/api/connections')) return connRoute(req, env, url, path, method);
   if (path.startsWith('/api/notifications')) return notifRoute(req, env, url, path, method);
+  if (path === '/api/live' && method === 'GET') return liveCounts(req, env);
   fail(404, 'Not found.');
 }
 
@@ -1500,4 +1501,19 @@ async function notifRoute(req, env, url, path, method) {
     return json({ ok: true, sent: n });
   }
   fail(404, 'Not found.');
+}
+
+// ---------------------------------------------------------------- live counts
+// One light request the page repeats every few seconds while it is open: new notifications and unread messages.
+// When either number goes up, the page loads the details (the notification list, the inbox) and shows an alert.
+async function liveCounts(req, env) {
+  const user = await currentUser(req, env);
+  if (!user) return json({ user: false });
+  const [n, dm] = await env.DB.batch([
+    env.DB.prepare('SELECT COUNT(*) AS n FROM notifications WHERE user_id = ? AND seen_at IS NULL').bind(user.id),
+    env.DB.prepare(`SELECT COUNT(*) AS n FROM dm_messages m JOIN dm_threads t ON t.id = m.thread_id
+      WHERE (t.user_a = ?1 OR t.user_b = ?1) AND m.sender_id <> ?1 AND m.deleted = 0
+        AND m.created_at > COALESCE((SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1), 0)`).bind(user.id),
+  ]);
+  return json({ user: true, unseen: n.results[0].n, dm: dm.results[0].n });
 }

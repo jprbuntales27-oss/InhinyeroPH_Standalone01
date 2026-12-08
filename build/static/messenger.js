@@ -373,7 +373,9 @@
   }
 
   // ---------------------------------------------------------------- polling
-  // While open: the conversation every 3 s, or the inbox every 6 s. While closed: the unread count every 30 s.
+  // While open: the conversation every 3 s, or the inbox every 6 s. While closed, the unread count comes from
+  // connect.js's live check (every 5 s, 'iph:dm-count'); without it, every 30 s here.
+  const LIVE = () => !!window.IPH_LIVE;
   function poll() {
     clearTimeout(S.timer);
     if (!me()) return;
@@ -381,13 +383,22 @@
       if (!document.hidden) {
         if (S.open && S.view === 'thread' && S.thread && S.thread.id) loadThread(false);
         else if (S.open) loadInbox();
-        else loadUnread();
+        else if (!LIVE()) loadUnread();
       }
       poll();
     };
+    if (!S.open && LIVE()) return;
     S.timer = setTimeout(tick, S.open ? (S.view === 'thread' ? 3000 : 6000) : 30000);
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && me()) { if (S.open) (S.view === 'thread' ? loadThread(false) : loadInbox()); else loadUnread(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && me()) { if (S.open) (S.view === 'thread' ? loadThread(false) : loadInbox()); else if (!LIVE()) loadUnread(); } });
+  // A new message arrived (live check): update the badges, or the open inbox / conversation right away.
+  document.addEventListener('iph:dm-count', e => {
+    if (!me()) return;
+    const n = Number(e.detail) || 0;
+    setUnread(n); // the server's count; reading a conversation lowers it on the next check
+    if (!S.open) return;
+    if (S.view === 'thread' && S.thread && S.thread.id) loadThread(false); else loadInbox();
+  });
 
   // ---------------------------------------------------------------- open / close
   function show() {
@@ -470,10 +481,12 @@
     S.threads = []; S.inboxSince = 0; S.inboxLoaded = false; S.inboxErr = ''; S.thread = null; S.view = 'inbox';
     delete panel.dataset.thread;
     setUnread(0);
-    if (id) { if (S.open) loadInbox(); else loadUnread(); }
+    if (id) { if (S.open) loadInbox(); else if (!LIVE()) loadUnread(); }
     render(); poll();
   }
   if (A) { A.onChange(onAccount); if (A.ready) A.ready.then(onAccount, onAccount); }
 
-  window.IPH_MESSENGER = { open, close, openWith, get unread() { return S.unread; } };
+  window.IPH_MESSENGER = { open, close, openWith, get unread() { return S.unread; },
+    // The member whose conversation is on screen now (connect.js doesn't pop up their messages).
+    get activeWith() { return S.open && S.view === 'thread' && S.thread && !document.hidden ? S.thread.with.username : null; } };
 })();

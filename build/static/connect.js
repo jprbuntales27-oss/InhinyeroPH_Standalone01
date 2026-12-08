@@ -192,7 +192,7 @@
     place(); render();
     if (me()) {
       load().then(() => {
-        if (N.unseen || N.items.some(n => !n.seen)) { setUnseen(0); api('POST', '/api/notifications/seen').catch(() => {}); }
+        if (N.unseen || N.items.some(n => !n.seen)) { setUnseen(0); setTitle(); N.items.forEach(n => { n.seen = true; }); api('POST', '/api/notifications/seen').catch(() => {}); }
       });
       refresh();
     }
@@ -288,20 +288,96 @@
     f.text.focus();
   }
 
-  // ---------------------------------------------------------------- polling
-  // The new-notification count every 30 s while the page is visible; the list itself loads when the bell opens.
-  async function poll(now) {
-    clearTimeout(N.timer);
-    if (!me()) { setUnseen(0); return; }
+  // ---------------------------------------------------------------- live updates
+  // One small request (/api/live: new notifications + unread messages) every 5 s while the page is visible, every
+  // 30 s after 5 minutes without any mouse or keyboard use, and none while the tab is hidden (it checks again as
+  // soon as the tab is shown). When the notification count goes up, the list is loaded and the newest one pops up as
+  // an alert; the unread-message count goes to Messages (messenger.js) as the 'iph:dm-count' event.
+  const L = { timer: null, input: Date.now(), dm: -1, first: true, newest: 0 };
+  const markInput = () => { const idle = Date.now() - L.input > 300000; L.input = Date.now(); if (idle) live(); };
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => window.addEventListener(t, markInput, { passive: true, capture: true }));
+  const nextIn = () => (Date.now() - L.input > 300000 ? 30000 : 5000);
+
+  function setTitle() {
+    const n = N.unseen + Math.max(0, L.dm);
+    const base = document.title.replace(/^\(\d+\+?\)\s*/, ''); // pages may change the title; keep theirs
+    document.title = n ? `(${n > 99 ? '99+' : n}) ${base}` : base;
+  }
+
+  async function live(now) {
+    clearTimeout(L.timer);
+    if (!me()) { setUnseen(0); L.dm = -1; setTitle(); return; }
     if (now === true || !document.hidden) {
       try {
-        const d = await api('GET', '/api/notifications/count');
-        if (d.unseen !== N.unseen) { if (d.unseen > N.unseen) refresh(); setUnseen(d.unseen); if (N.open) load(); }
+        const d = await api('GET', '/api/live');
+        if (d.user) {
+          // A new message from someone whose earlier message is still unread updates that notification in place,
+          // so the notification count stays the same: a rise in unread messages counts as an arrival too.
+          if (!L.first && (d.unseen > N.unseen || (L.dm >= 0 && d.dm > L.dm))) arrived();
+          else if (d.unseen !== N.unseen && N.open) load();
+          if (L.first) primeNewest();
+          setUnseen(d.unseen);
+          if (d.dm !== L.dm) { L.dm = d.dm; document.dispatchEvent(new CustomEvent('iph:dm-count', { detail: d.dm })); }
+          L.first = false;
+          setTitle();
+        }
       } catch (_) {}
     }
-    N.timer = setTimeout(poll, 30000);
+    if (!document.hidden) L.timer = setTimeout(live, nextIn());
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && me()) poll(true); });
+  const poll = live;
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && me()) live(true); else clearTimeout(L.timer); });
+  window.addEventListener('focus', () => { if (me()) live(true); });
+
+  // Remember the newest notification already there when the page opened, so only later ones pop up.
+  async function primeNewest() {
+    try { const d = await api('GET', '/api/notifications'); N.items = d.items; N.loaded = true; L.newest = d.items.reduce((m, n) => Math.max(m, n.created), 0); } catch (_) {}
+  }
+
+  async function arrived() {
+    let d;
+    try { d = await api('GET', '/api/notifications'); } catch (_) { return; }
+    N.items = d.items; N.loaded = true; N.error = '';
+    if (N.open) render();
+    const fresh = d.items.filter(n => n.created > L.newest && !n.seen);
+    L.newest = d.items.reduce((m, n) => Math.max(m, n.created), L.newest);
+    if (fresh.some(n => n.type.startsWith('connect_'))) refresh();
+    // Don't pop up a message from the person whose conversation is open on screen.
+    const showing = window.IPH_MESSENGER && window.IPH_MESSENGER.activeWith;
+    const n = fresh.find(x => !(x.type === 'message' && x.actor && x.actor.username === showing));
+    if (n && !N.open) alertCard(n, fresh.length);
+  }
+
+  // ---------------------------------------------------------------- pop-up alert
+  const card = document.createElement('div');
+  card.className = 'ntf-toast'; card.hidden = true; card.setAttribute('role', 'status'); card.setAttribute('aria-live', 'polite');
+  const mountCard = () => document.body.appendChild(card);
+  if (document.body) mountCard(); else document.addEventListener('DOMContentLoaded', mountCard);
+  let cardTimer, cardItem = null;
+  function alertCard(n, count) {
+    cardItem = n;
+    const [color, path] = TYPE_ICON[n.type] || TYPE_ICON.announcement;
+    card.innerHTML = `<button type="button" class="ntf-toast-open" data-toast-open>
+        <span class="ntf-pic">${avatar(n.type === 'announcement' ? null : n.actor, 40)}<span class="ntf-type" style="background:${color}"><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg></span></span>
+        <span class="ntf-body"><span class="ntf-text">${textOf(n)}</span><span class="ntf-when new">${count > 1 ? `Just now · ${count - 1} more in Notifications` : 'Just now'}</span></span></button>
+      <button type="button" class="ntf-toast-x" data-toast-close aria-label="Dismiss">×</button>`;
+    card.hidden = false;
+    card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
+    clearTimeout(cardTimer); cardTimer = setTimeout(hideCard, 7000);
+  }
+  function hideCard() { card.hidden = true; cardItem = null; }
+  card.addEventListener('mouseenter', () => clearTimeout(cardTimer));
+  card.addEventListener('mouseleave', () => { cardTimer = setTimeout(hideCard, 3000); });
+  card.addEventListener('click', e => {
+    if (e.target.closest('[data-toast-close]')) { hideCard(); return; }
+    if (e.target.closest('[data-toast-open]') && cardItem) {
+      const n = cardItem; hideCard();
+      const item = N.items.find(x => x.id === n.id);
+      if (item) item.read = true;
+      api('POST', '/api/notifications/read', { id: n.id }).catch(() => {});
+      follow(n);
+    }
+  });
 
   let lastUser;
   function onAccount() {
@@ -309,9 +385,11 @@
     if (id === lastUser) return;
     lastUser = id;
     N.items = []; N.loaded = false; N.error = '';
-    setUnseen(0); refresh(); poll(true); render();
+    L.first = true; L.dm = -1; L.newest = 0; hideCard();
+    setUnseen(0); refresh(); live(true); render();
   }
   if (A) { A.onChange(onAccount); if (A.ready) A.ready.then(onAccount, onAccount); }
 
+  window.IPH_LIVE = { check: () => live(true) };
   window.IPH_NOTIFY = { open, close, toggle, refresh: () => poll(true), get unseen() { return N.unseen; } };
 })();
