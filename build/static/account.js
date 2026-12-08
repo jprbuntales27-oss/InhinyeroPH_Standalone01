@@ -71,4 +71,49 @@
   });
 
   window.IPH_ACCOUNT = A;
+
+  // ---------------------------------------------------------------- no "Register" for members
+  // While someone is signed in, every sign-up link and button (header, footer, banners, Members and Forum pages) is
+  // hidden, in this document and in every page frame, including ones rendered later. Signing out brings them back.
+  // Inline !important, because the site's layered !important button styles beat any stylesheet rule.
+  const REG_SEL = 'a[href="#members-register"],[data-top="members#register"],[data-top="#members-register"],' +
+                  'button[data-act="register"]:not([type="submit"])';
+  const watched = new WeakSet();
+  function sweep(doc) {
+    let list;
+    try { list = doc.querySelectorAll(REG_SEL); } catch (_) { return; }
+    list.forEach(el => {
+      if (user) {
+        if (el.hasAttribute('data-iph-reg')) return;
+        el.setAttribute('data-iph-reg', el.style.getPropertyValue('display') + '|' + el.style.getPropertyPriority('display'));
+        el.style.setProperty('display', 'none', 'important');
+      } else if (el.hasAttribute('data-iph-reg')) {
+        const [v, p] = el.getAttribute('data-iph-reg').split('|');
+        el.removeAttribute('data-iph-reg');
+        if (v) el.style.setProperty('display', v, p); else el.style.removeProperty('display');
+      }
+    });
+    doc.querySelectorAll('iframe').forEach(watchFrame);
+  }
+  function watchFrame(f) {
+    if (!watched.has(f)) { watched.add(f); f.addEventListener('load', () => watchDoc(f.contentDocument)); }
+    let d = null;
+    try { d = f.contentDocument; } catch (_) {}
+    if (d) watchDoc(d);
+  }
+  function watchDoc(doc) {
+    if (!doc || !doc.documentElement) return;
+    sweep(doc);
+    if (watched.has(doc)) return;
+    watched.add(doc);
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; sweep(doc); });
+    }).observe(doc.documentElement, { childList: true, subtree: true });
+  }
+  const start = () => watchDoc(document);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  listeners.add(() => sweep(document));
 })();

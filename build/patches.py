@@ -171,7 +171,7 @@ PATCHES += [
 PAGE_PATCHES = [
     ("pages/members.html",
      '<div class="demo-bar"><strong>Standalone preview.</strong> Profiles, drafts, and forum activity are saved in this browser.</div>',
-     '<div class="demo-bar"><strong>Early access.</strong> Member accounts and profiles are live. Drafts and forum activity are still saved in this browser.</div>'),
+     ''),  # no notice bar on the Members page
     ("pages/forums.html",
      '<div class="demo-bar"><strong>Frontend demonstration.</strong> Posts, votes and sign-in are kept in this browser only.</div>',
      '<div class="demo-bar"><strong>Early access.</strong> Sign-in uses your InhinyeroPH account. Posts and votes are still kept in this browser only.</div>'),
@@ -294,7 +294,7 @@ PATCHES += [
 PAGE_PATCHES[1] = (
     "pages/forums.html",
     '<div class="demo-bar"><strong>Frontend demonstration.</strong> Posts, votes and sign-in are kept in this browser only.</div>',
-    '<div class="demo-bar"><strong>Early access.</strong> Questions, replies and votes are shared with all members. Follow, Save and drafts are kept in this browser.</div>',
+    '',  # no notice bar on the forum page
 )
 
 # ---------------- Members Chat on the server (main document). Members only: guests see a sign-in prompt.
@@ -373,7 +373,7 @@ ACCOUNT_MENU = r"""if(!A.user){location.hash='#members-login';return}iphAccountM
      m=document.createElement('div');m.id='iphAccMenu';m.setAttribute('role','menu');m.setAttribute('aria-label','Account');
      m.style.cssText='position:fixed;z-index:2147483000;top:'+(r.bottom+8)+'px;right:'+Math.max(8,innerWidth-r.right)+'px;min-width:220px;background:#fff;color:#1d1d1f;border:1px solid #e5e5ea;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:6px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif';
      const item=(act,label,color)=>'<button type="button" role="menuitem" data-acc="'+act+'" style="display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font:inherit;cursor:pointer;color:'+(color||'inherit')+'">'+label+'</button>';
-     m.innerHTML='<div style="padding:8px 12px 10px;border-bottom:1px solid #eee;margin-bottom:4px"><strong>'+esc(p.name||u.username)+'</strong><div style="color:#6e6e73;font-size:12px">@'+esc(u.username)+(u.role==='admin'?' · Admin':u.role==='moderator'?' · Moderator':'')+'</div></div>'
+     m.innerHTML='<div style="padding:8px 12px 10px;border-bottom:1px solid #eee;margin-bottom:4px"><strong>'+esc(p.name||u.username)+'</strong>'+(u.role==='admin'||u.role==='moderator'?'<div style="color:#6e6e73;font-size:12px">'+(u.role==='admin'?'Admin':'Moderator')+'</div>':'')+'</div>'
       +item('profile','View my profile')+item('edit','Edit profile')+(u.role==='admin'?item('admin','Admin panel'):'')+item('logout','Log out','#c0392b');
      m.querySelectorAll('button').forEach(x=>{x.onmouseenter=x.onfocus=()=>x.style.background='#f2f2f7';x.onmouseleave=x.onblur=()=>x.style.background='none'});
      const close=()=>{m.remove();btn.setAttribute('aria-expanded','false');document.removeEventListener('click',out,true);removeEventListener('keydown',key);removeEventListener('resize',close);removeEventListener('hashchange',close)};
@@ -406,6 +406,11 @@ PATCHES += [
     # Members page: your own card and account menu.
     ("33", "const meMember=()=>me?{...me,certs:", "const meMember=()=>me?{...me,name:me.first&&me.last?(me.licensed?'Engr. ':'')+(me.name||me.first+' '+me.last):'@'+me.username,certs:"),
     ("33", "<h4>${safe(m.name)} · @${safe(m.username)}</h4>", "<h4>${safe(m.name||'@'+m.username)}</h4>"),
+    # Profiles never show the @username: member cards, the profile header and the member list rows.
+    ("33", "<small>@${safe(member.username)} ${tagOf(member)}</small>", "${tagOf(member)?`<small>${tagOf(member)}</small>`:''}"),
+    ("33", "<p>@${safe(member.username)} · ${safe(member.discipline)}${publicTitle?' · '+safe(publicTitle):''}</p>",
+     "<p>${[safe(member.discipline),publicTitle&&safe(publicTitle)].filter(Boolean).join(' · ')}</p>"),
+    ("33", '<small style="display:block">@${safe(r.m.username)}</small>', ''),
     # Forum: your own posts and menu.
     ("32", "const p=(shared&&sharedOn)?{name:shared.name,", "const p=(shared&&sharedOn)?{name:shared.first&&shared.last?(shared.licensed?'Engr. ':'')+shared.name:'@'+(shared.username||''),"),
 ]
@@ -1873,3 +1878,68 @@ _FORUM_OPEN_THREAD = r"""<script>
 </script>"""
 
 PAGE_PATCHES += [("pages/forums.html", "</body>", _FORUM_OPEN_THREAD + "</body>")]
+
+# Members page: no "Most messages" ranking. The Top contributors tabs follow the order of the Members side menu
+# (reaction score, solutions, points, resources), then the two time-based views.
+PAGE_PATCHES += [
+    ("pages/members.html",
+     '        <li><a href="#sec-leaders" data-rank="discussions">Most messages</a></li>\n', ''),
+]
+PATCHES += [
+    ("33",
+     " {id:'overall',label:'Points',col:'Points',val:s=>s.rep},\n"
+     " {id:'solutions',label:'Solutions',col:'Solutions',val:s=>s.solution},\n"
+     " {id:'helpful',label:'Reaction score',col:'Reactions',val:s=>s.helpful},\n"
+     " {id:'discussions',label:'Messages',col:'Messages',val:s=>s.participated},\n"
+     " {id:'resources',label:'Resources',col:'Resources',val:s=>s.resource},\n",
+     " {id:'helpful',label:'Reaction score',col:'Reactions',val:s=>s.helpful},\n"
+     " {id:'solutions',label:'Solutions',col:'Solutions',val:s=>s.solution},\n"
+     " {id:'overall',label:'Points',col:'Points',val:s=>s.rep},\n"
+     " {id:'resources',label:'Resources',col:'Resources',val:s=>s.resource},\n"),
+]
+# Top contributors opens on Reaction score, the first tab.
+PATCHES += [("33", "const lb={cat:'overall',period:'all',all:false};", "const lb={cat:'helpful',period:'all',all:false};")]
+
+# Members page: the collapsible sections (Arcana badges, Community at a glance, world map, recent activity) sit in the
+# main column under Top contributors, beside the side menu, instead of below both columns (which left a blank gap
+# whenever the main column was shorter than the side menu). Badge art shows as 200 x 200 thumbnails, four to a row.
+_MEMBERS_FLOW_CSS = """
+.members-content>details.ref-community-extra{width:auto!important;max-width:none!important;margin:18px 0 0!important;padding:0!important;background:#fff!important;border:1px solid #e8e8ed!important;border-radius:18px!important;overflow:hidden!important}
+.members-content>details.ref-community-extra>summary{display:flex!important;align-items:center!important;gap:8px!important;padding:16px 22px!important;font-size:15px!important;font-weight:700!important;color:#1d1d1f!important;cursor:pointer!important;list-style-position:inside!important}
+.members-content>details.ref-community-extra>summary::-webkit-details-marker{display:none!important}
+.members-content>details.ref-community-extra>summary{list-style:none!important}
+.members-content>details.ref-community-extra>summary::after{content:""!important;margin-left:auto!important;width:8px!important;height:8px!important;border-right:2px solid #6e6e73!important;border-bottom:2px solid #6e6e73!important;transform:rotate(45deg)!important;transition:transform .15s!important}
+.members-content>details.ref-community-extra[open]>summary::after{transform:rotate(-135deg)!important}
+.members-content>details.ref-community-extra[open]>summary{border-bottom:1px solid #f0f0f3!important}
+/* The box title already names the section; keep the repeated heading for screen readers only. */
+.members-content>details.ref-community-extra .sec-head h2,.members-content>details.ref-community-extra .member-section-head h2{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+.members-content>details.ref-community-extra>section{padding:22px!important;margin:0!important;background:transparent!important}
+.members-content>details.ref-community-extra .container{width:auto!important;max-width:none!important;padding-left:0!important;padding-right:0!important;margin:0!important}
+.members-content>details.ref-community-extra .sec-head{margin-bottom:18px!important}
+/* World map: the country colours pointed at a variable that is white here, so the map was white on white. */
+.members-content .map-wrap{gap:16px!important;align-items:stretch!important}
+.members-content .map-card,.members-content #countryPanel{padding:16px!important;margin:0!important}
+.members-content .map-stage{background:#f5f8fc!important;border:1px solid #e8e8ed!important}
+.members-content #worldMap .ctry{fill:#d9dee6!important;stroke:#ffffff!important;stroke-width:.45!important}
+.members-content #worldMap .ctry.has{fill:#9cc3f2!important}
+.members-content #worldMap .ctry.has:hover{fill:#6aa6ec!important}
+.members-content #worldMap .ctry.sel{fill:#ffd60a!important;stroke:#ff9500!important;stroke-width:.8!important}
+.members-content #worldMap .mk circle.core{fill:#0071e3!important;stroke:#ffffff!important}
+.members-content #worldMap .mk.sel circle.core{fill:#ff3b30!important}
+.members-content #worldMap .mk .ring{stroke:#0071e3!important}
+.members-content #worldMap .mk.sel .ring{stroke:#ff3b30!important}
+.members-content #worldMap .mk text{fill:#ffffff!important}
+.members-content .arcana-guide .badges{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+.members-content .arcana-guide .badge{padding:14px!important;align-items:stretch!important}
+.members-content .arcana-guide .badge-art-button{display:flex!important;align-items:center!important;justify-content:center!important;width:min(200px,100%)!important;aspect-ratio:1/1!important;margin:0 auto 4px!important;background:#f5f5f7!important;border-radius:14px!important;overflow:hidden!important}
+.members-content .arcana-guide .badge-art-button .arcana-banner{width:88%!important;margin:0!important}
+.members-content .arcana-guide .badge-body{text-align:left!important}
+@media (max-width:1180px){.members-content .arcana-guide .badges{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:760px){.members-content .arcana-guide .badges{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:420px){.members-content .arcana-guide .badges{grid-template-columns:1fr!important}}
+"""
+_MEMBERS_FLOW_JS = """<script>(()=>{const c=document.querySelector('.members-content');if(!c)return;
+document.querySelectorAll('main > details.ref-community-extra').forEach(d=>c.appendChild(d));})();</script>"""
+PAGE_PATCHES += [
+    ("pages/members.html", "</body>", std_style(_MEMBERS_FLOW_CSS, 'iph-members-flow') + _MEMBERS_FLOW_JS + "</body>"),
+]

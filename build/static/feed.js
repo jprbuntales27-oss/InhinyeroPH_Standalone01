@@ -139,8 +139,6 @@
 
   // ---------------------------------------------------------------- page frame
   root.innerHTML = `<div class="iphf-wrap">
-    <div class="iphf-intro"><div><div class="iphf-eyebrow">For Filipino engineers worldwide</div><h1>Engineering community</h1>
-      <p>Connect with peers. Share expertise. Build your career.</p></div></div>
     <div class="iphf-layout">
       <aside class="iphf-col iphf-left iphf-side" aria-label="Your profile and disciplines">
         <section class="iphf-card" id="iphfProfile"></section>
