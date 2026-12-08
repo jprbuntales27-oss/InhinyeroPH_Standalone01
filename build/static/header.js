@@ -21,6 +21,7 @@
     chart: '<path d="M3 3v18h18M7 16l4-5 4 2 5-7"/><path d="M16 6h4v4"/>',
     bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
     grid: '<rect x="3" y="3" width="4" height="4" rx=".5"/><rect x="10" y="3" width="4" height="4" rx=".5"/><rect x="17" y="3" width="4" height="4" rx=".5"/><rect x="3" y="10" width="4" height="4" rx=".5"/><rect x="10" y="10" width="4" height="4" rx=".5"/><rect x="17" y="10" width="4" height="4" rx=".5"/><rect x="3" y="17" width="4" height="4" rx=".5"/><rect x="10" y="17" width="4" height="4" rx=".5"/><rect x="17" y="17" width="4" height="4" rx=".5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     chev: '<path d="m6 9 6 6 6-6"/>',
@@ -126,7 +127,7 @@
   const A = window.IPH_ACCOUNT || null;
   function avatarHtml(u, p) {
     if (!u) return ico('user');
-    if (p && p.photo && /^data:image\/(jpeg|png|webp);base64,/.test(p.photo)) return `<img src="${esc(p.photo)}" alt="">`;
+    if (p && p.photo && /^(data:image\/(jpeg|png|webp);base64,|\/api\/avatars\/)/.test(p.photo)) return `<img src="${esc(p.photo)}" alt="">`;
     if (p && p.first && p.last) return esc(([...p.first][0] + [...p.last][0]).toUpperCase());
     return esc(u.username.slice(0, 2));
   }
@@ -134,12 +135,13 @@
   function renderMe() {
     const u = A && A.user, p = (A && A.profile) || {};
     // The Me button shows the member's photo if they have one, otherwise the Me icon.
-    const photo = u && p && p.photo && /^data:image\/(jpeg|png|webp);base64,/.test(p.photo);
+    const photo = u && p && p.photo && /^(data:image\/(jpeg|png|webp);base64,|\/api\/avatars\/)/.test(p.photo);
     box.querySelectorAll('[data-me-av]').forEach(el => { el.innerHTML = photo ? avatarHtml(u, p) : navIcon('me'); el.classList.toggle('iphh-av-nav', !photo); });
     const m = $('#iphh-menu-me');
     m.innerHTML = u
       ? `<div class="who"><span class="iphh-av">${avatarHtml(u, p)}</span><span><b>${esc(shownName(u, p))}</b><span>${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></div>
          <a href="#members-profile">${ico('user')}<span>My profile</span></a>
+         <button type="button" data-iph-photo>${ico('camera')}<span>${p.photo ? 'Change profile photo' : 'Add profile photo'}</span></button>
          <a href="#members-register">${ico('gear')}<span>Profile settings</span></a>
          <button type="button" data-hact="saved">${ico('save')}<span>Saved posts</span></button>
          ${u.role === 'admin' || u.role === 'moderator' ? `<a href="/admin">${ico('wrench')}<span>${u.role === 'admin' ? 'Admin and moderation' : 'Moderation'}</span></a>` : ''}

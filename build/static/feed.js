@@ -125,8 +125,8 @@
   const initialsOf = n => String(n || '').replace(/^Engr\.\s+/, '').split(/\s+/).filter(Boolean).map(w => [...w][0]).slice(0, 2).join('').toUpperCase();
   function avatar(a, size = '') {
     const cls = 'iphf-av' + (size ? ' ' + size : '');
-    if (a && a.system) return `<span class="${cls} iphf-av-sys"><img src="/badges/nav-tools.png" alt=""></span>`;
-    if (a && a.photo && /^data:image\/(jpeg|png|webp);base64,/.test(a.photo)) return `<span class="${cls}"><img src="${esc(a.photo)}" alt=""></span>`;
+    if (a && a.system) return `<span class="${cls} iphf-av-sys"><img src="/badges/inhinyeroph-avatar.png" alt=""></span>`;
+    if (a && a.photo && /^(data:image\/(jpeg|png|webp);base64,|\/api\/avatars\/)/.test(a.photo)) return `<span class="${cls}"><img src="${esc(a.photo)}" alt=""></span>`;
     const txt = a && a.name && !a.name.startsWith('@') ? initialsOf(a.name) : ((a && a.username) || '').slice(0, 2);
     return `<span class="${cls}" aria-hidden="true">${esc(txt) || ico('user')}</span>`;
   }
@@ -168,7 +168,8 @@
       return;
     }
     const p = myProfile(), st = (S.sidebars && S.sidebars.me) || { posts: 0, helpful: 0 };
-    el.innerHTML = `<div class="iphf-cover"></div><div class="iphf-prof">${avatar(meCard())}<h2>${esc(myName())}</h2>
+    const cam = window.IPH_PHOTO ? window.IPH_PHOTO.cameraButton(p.photo ? 'Change profile photo' : 'Add a profile photo') : '';
+    el.innerHTML = `<div class="iphf-cover"></div><div class="iphf-prof"><span class="iphf-avwrap">${avatar(meCard())}${cam}</span><h2>${esc(myName())}</h2>
       <p class="iphf-sub">${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'Complete your profile to introduce yourself')}</p>
       <div class="iphf-stats"><div><b>${st.posts}</b><span>Posts</span></div></div>
       <a class="iphf-link" href="#members-profile">${ico('user')}<span>My profile</span></a>

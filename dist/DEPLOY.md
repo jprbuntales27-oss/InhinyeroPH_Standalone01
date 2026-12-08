@@ -206,3 +206,9 @@ it is reserved for the founder's profile.
 ## Institution search (no database change)
 
 - The Institution field in registration and Edit profile is a search box with its own dropdown instead of the browser's long list. Type 2+ letters of the name, city or acronym (UP, PUP, TIP, Mapua). It shows up to 50 matches with the campus on a second line and matches highlighted, plus a fixed "Others" option. Arrow keys and Enter work; × clears the field.
+
+## Profile photos (no database change; uses the R2 bucket MEDIA)
+
+- Members change their photo with one click: the camera button on their photo (feed sidebar, their profile page), "Change profile photo" in the Me menu, "Add a photo" in Profile strength, or the photo field in Edit profile. A dialog lets them pick or drag a picture, position it in a circle (drag, zoom slider, mouse wheel, arrow keys) and save it at once. "Remove photo" is in the same dialog. On registration the photo is kept in the browser and uploaded right after the account is created.
+- Photos are stored as 512 px JPEGs in R2 at `avatars/<user id>/<time>.jpg`, served from `/api/avatars/...` with a one-year cache; the profile stores only that path. The old file is deleted when a photo is replaced or removed, and when an account is deleted. Older inline photos keep working.
+- The official InhinyeroPH account (announcements) uses `/badges/inhinyeroph-avatar.png`, made from the logo emblem. A square copy for an admin account is in `build/art/inhinyeroph-admin-photo.jpg`.

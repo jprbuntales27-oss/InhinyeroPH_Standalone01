@@ -30,6 +30,7 @@ export default {
 
 async function route(req, env, ctx, url) {
   const method = req.method, path = url.pathname;
+  let m0;
   if (method !== 'GET' && method !== 'HEAD') checkOrigin(req, url);
 
   if (path === '/api/config' && method === 'GET') return json({ googleClientId: env.GOOGLE_CLIENT_ID || '' });
@@ -45,6 +46,9 @@ async function route(req, env, ctx, url) {
   if (path === '/api/me/profile' && method === 'PUT') return saveProfile(req, env);
   if (path === '/api/me/password' && method === 'POST') return changePassword(req, env);
   if (path === '/api/me' && method === 'DELETE') return deleteMe(req, env);
+  if (path === '/api/me/photo' && method === 'POST') return savePhoto(req, env);
+  if (path === '/api/me/photo' && method === 'DELETE') return removePhoto(req, env);
+  if ((m0 = path.match(AVATAR_PATH)) && method === 'GET') return serveAvatar(req, env, m0);
   if (path === '/api/members' && method === 'GET') return members(env);
   if (path === '/api/admin/users' && method === 'GET') return adminUsers(req, env);
   if (path === '/api/admin/stats' && method === 'GET') return adminStats(req, env);
@@ -170,12 +174,55 @@ async function googleSignIn(req, env) {
   return withSession(env, user, { ...accountView(user), created, linked });
 }
 
+// ---------------------------------------------------------------- profile photos
+// The browser crops and resizes the photo (square JPEG, up to 512 px) and sends the bytes; they are kept in R2
+// under avatars/<user id>/<time>.jpg and the profile stores the path, so the member list stays small.
+const AVATAR_PATH = /^\/api\/avatars\/([a-z0-9-]{8,40})\/(\d{10,15})\.jpg$/;
+const AVATAR_MAX = 600 * 1024;
+const avatarKey = photo => { const m = AVATAR_PATH.exec(photo || ''); return m ? `avatars/${m[1]}/${m[2]}.jpg` : ''; };
+async function savePhoto(req, env) {
+  const user = await requireUser(req, env);
+  if (!env.MEDIA) fail(503, 'Photo uploads are not available right now.');
+  const mime = String(req.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+  if (mime !== 'image/jpeg') fail(415, 'Send the photo as a JPEG.');
+  if (Number(req.headers.get('Content-Length') || 0) > AVATAR_MAX) fail(413, 'That photo is too large.');
+  const bytes = new Uint8Array(await req.arrayBuffer());
+  if (bytes.length < 100 || bytes.length > AVATAR_MAX) fail(413, 'That photo is too large or empty.');
+  if (!FEED_PHOTO_TYPES['image/jpeg'](bytes)) fail(415, 'That file is not a JPEG photo.');
+  const limited = 'You have changed your photo many times recently. Please wait a while and try again.';
+  await throttle(env, [[`avatar:${user.id}`, 15, 3600000, limited]]);
+  await note(env, `avatar:${user.id}`);
+  const now = Date.now(), photo = `/api/avatars/${user.id}/${now}.jpg`;
+  await env.MEDIA.put(avatarKey(photo), bytes, { httpMetadata: { contentType: 'image/jpeg' } });
+  const old = parseProfile(user.profile), oldKey = avatarKey(old.photo);
+  await env.DB.prepare('UPDATE users SET profile = ?, updated_at = ? WHERE id = ?').bind(JSON.stringify({ ...old, photo }), now, user.id).run();
+  if (oldKey) await env.MEDIA.delete(oldKey).catch(() => {});
+  return json(accountView(await userById(env, user.id)));
+}
+async function removePhoto(req, env) {
+  const user = await requireUser(req, env);
+  const old = parseProfile(user.profile), oldKey = avatarKey(old.photo);
+  const { photo, ...rest } = old;
+  await env.DB.prepare('UPDATE users SET profile = ?, updated_at = ? WHERE id = ?').bind(JSON.stringify(rest), Date.now(), user.id).run();
+  if (oldKey && env.MEDIA) await env.MEDIA.delete(oldKey).catch(() => {});
+  return json(accountView(await userById(env, user.id)));
+}
+async function serveAvatar(req, env, m) {
+  if (!env.MEDIA) fail(404, 'Not found.');
+  const obj = await env.MEDIA.get(`avatars/${m[1]}/${m[2]}.jpg`);
+  if (!obj) return new Response('Not found', { status: 404 });
+  // Each upload gets a new path, so the file never changes and can be cached for a year.
+  return new Response(obj.body, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' } });
+}
+
 async function saveProfile(req, env) {
   const user = await requireUser(req, env);
   const body = await readJson(req);
   const profile = cleanProfile(body.profile);
   checkName(profile, body.profile);
   const old = parseProfile(user.profile), now0 = Date.now();
+  // An uploaded photo can only be kept, never pointed at someone else's.
+  if (AVATAR_PATH.test(profile.photo || '') && profile.photo !== old.photo) { if (old.photo) profile.photo = old.photo; else delete profile.photo; }
   if (old.nameChangedAt) profile.nameChangedAt = old.nameChangedAt;
   if (old.engrRemovedAt) {
     profile.engrRemovedAt = old.engrRemovedAt;
@@ -205,6 +252,7 @@ async function saveProfile(req, env) {
   }
   await env.DB.prepare('UPDATE users SET profile = ?, email = ?, username = ?, updated_at = ? WHERE id = ?')
     .bind(JSON.stringify(profile), email, username, Date.now(), user.id).run();
+  if (avatarKey(old.photo) && profile.photo !== old.photo && env.MEDIA) await env.MEDIA.delete(avatarKey(old.photo)).catch(() => {});
   return json(accountView(await userById(env, user.id)));
 }
 
@@ -237,6 +285,7 @@ async function deleteMe(req, env) {
     env.DB.prepare('DELETE FROM users WHERE id = ?').bind(user.id),
     ...forgetUser(env, user.id),
   ]);
+  await forgetAvatars(env, user.id);
   return json({ user: null }, 200, { 'Set-Cookie': clearCookie() });
 }
 
@@ -293,7 +342,7 @@ async function adminAction(req, env, targetId) {
     case 'make-admin': await db.prepare("UPDATE users SET role = 'admin', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
     case 'make-moderator': await db.prepare("UPDATE users SET role = 'moderator', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
     case 'make-member': await db.prepare("UPDATE users SET role = 'member', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
-    case 'delete': await db.batch([dropSessions, db.prepare('DELETE FROM users WHERE id = ?').bind(target.id), ...forgetUser(env, target.id)]); break;
+    case 'delete': await db.batch([dropSessions, db.prepare('DELETE FROM users WHERE id = ?').bind(target.id), ...forgetUser(env, target.id)]); await forgetAvatars(env, target.id); break;
     case 'badges': {
       const next = parseBadges(JSON.stringify({ add: body.add, remove: body.remove }));
       await db.prepare('UPDATE users SET badges = ?, updated_at = ? WHERE id = ?').bind(JSON.stringify(next), now, target.id).run();
@@ -527,6 +576,8 @@ function cleanProfile(input) {
     if (Number.isInteger(g) && g >= 1940 && g <= new Date().getFullYear() + 1) out.gradYear = g;
   }
   if (typeof p.photo === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo) && p.photo.length <= 60000) out.photo = p.photo;
+  // A photo uploaded with POST /api/me/photo (kept only when it is already the member's own; see saveProfile).
+  else if (typeof p.photo === 'string' && AVATAR_PATH.test(p.photo)) out.photo = p.photo;
   if (p.privacy && typeof p.privacy === 'object') {
     out.privacy = {};
     for (const k of PRIVACY) if (typeof p.privacy[k] === 'boolean') out.privacy[k] = p.privacy[k];
@@ -1818,6 +1869,10 @@ async function areConnected(env, x, y) {
 }
 
 // Statements that remove a deleted account's connections and notifications (added to the delete batch).
+async function forgetAvatars(env, id) {
+  if (!env.MEDIA) return;
+  try { const l = await env.MEDIA.list({ prefix: `avatars/${id}/` }); if (l.objects.length) await env.MEDIA.delete(l.objects.map(o => o.key)); } catch (_) {}
+}
 const forgetUser = (env, id) => [
   env.DB.prepare('DELETE FROM connections WHERE user_a = ? OR user_b = ?').bind(id, id),
   env.DB.prepare('DELETE FROM notifications WHERE user_id = ? OR actor_id = ?').bind(id, id),

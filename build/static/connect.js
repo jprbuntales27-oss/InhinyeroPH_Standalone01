@@ -81,7 +81,7 @@
   function avatar(p, size = 44) {
     const st = `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.36)}px`;
     if (!p) return `<span class="ntf-av ntf-av-site" style="${st}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span>`;
-    if (p.photo && /^data:image\/(jpeg|png|webp);base64,/.test(p.photo)) return `<span class="ntf-av" style="${st}"><img src="${esc(p.photo)}" alt=""></span>`;
+    if (p.photo && /^(data:image\/(jpeg|png|webp);base64,|\/api\/avatars\/)/.test(p.photo)) return `<span class="ntf-av" style="${st}"><img src="${esc(p.photo)}" alt=""></span>`;
     const ini = p.name ? String(p.name).replace(/^Engr\.\s+/, '').split(/\s+/).filter(Boolean).map(w => [...w][0]).slice(0, 2).join('').toUpperCase() : (p.username || '').slice(0, 2);
     let h = 0; for (const c of p.username || '') h = (h * 31 + c.charCodeAt(0)) >>> 0;
     const hue = HUES[h % HUES.length];

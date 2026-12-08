@@ -289,8 +289,8 @@ dialog.iphf-lightbox img { max-width: 100%; max-height: calc(100vh - 140px); obj
 #iphfComposer.iphf-drop::after{content:"Drop a photo or video to post it";display:block;text-align:center;font-weight:600;padding:6px 0 2px;color:var(--iphf-accent,#5b7fd6)}
 
 /* Official InhinyeroPH announcements (new engineering tools) */
-.iphf-av.iphf-av-sys{background:#fff;border:1px solid rgba(0,0,0,.08)}
-.iphf-av.iphf-av-sys img{object-fit:contain;padding:18%}
+.iphf-av.iphf-av-sys{background:#fff;border:0}
+.iphf-av.iphf-av-sys img{object-fit:cover;padding:0}
 
 /* Reactions on comments */
 .iphf-cwrap{flex:1;min-width:0}
@@ -316,3 +316,8 @@ img.iphf-rcsm{width:16px;height:16px;vertical-align:-3px;margin-right:2px}
 .iphf-plink.pic { display: inline-flex; flex: none; border-radius: 50%; }
 .iphf-plink.pic:hover { text-decoration: none; filter: brightness(.95); }
 .iphf-plink:focus-visible { outline: 2px solid #2f5fc4; outline-offset: 2px; border-radius: 4px; }
+
+/* Camera button on your own photo (static/photo.js) */
+.iphf-avwrap { position: relative; display: inline-block; }
+.iphf-avwrap .iphp-cam { width: 28px; height: 28px; right: -4px; bottom: 0; }
+.iphf-avwrap .iphp-cam svg { width: 15px; height: 15px; }

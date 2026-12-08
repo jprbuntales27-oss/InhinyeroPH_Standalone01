@@ -1793,7 +1793,7 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
       if(el.dataset.html!==html){el.dataset.html=html;el.innerHTML=html}
     });
   }
-  const av=p=>p.photo&&/^data:image\/(jpeg|png|webp);base64,/.test(p.photo)?`<span class="iph-net-av"><img src="${h(p.photo)}" alt=""></span>`
+  const av=p=>p.photo&&/^(data:image\/(jpeg|png|webp);base64,|\/api\/avatars\/)/.test(p.photo)?`<span class="iph-net-av"><img src="${h(p.photo)}" alt=""></span>`
     :`<span class="iph-net-av" aria-hidden="true">${h(String(p.name||p.username||'').replace(/^Engr\.\s+/,'').split(/\s+/).filter(Boolean).map(w=>[...w][0]).slice(0,2).join('').toUpperCase())}</span>`;
   const row=(p,acts)=>`<div class="iph-net-row">${av(p)}<div class="iph-net-who"><button type="button" data-net-profile="${h(p.username)}">${h(p.name||'@'+p.username)}</button><small>${h([p.title,p.discipline].filter(Boolean).join(' · ')||'InhinyeroPH member')}</small></div><div class="iph-net-acts">${acts}</div></div>`;
   function network(){
@@ -2251,4 +2251,33 @@ PATCHES += [
   }).catch(()=>{actBox.innerHTML='<p class="iph-pp-muted">Posts could not be loaded.</p>'});
   else if(actBox)actBox.innerHTML='<p class="iph-pp-muted">No posts yet.</p>';
 }"""),
+]
+
+# ---------------------------------------------------------------- Profile photo: one-click button, crop, instant save (static/photo.js)
+MAIN_PATCHES += [
+    ('</body>', f'<script src="/photo.js?v={_feed_version("photo.js")}" defer></script></body>'),
+]
+_PHOTO_JS = r"""const IPH_PH=()=>{try{return parent.IPH_PHOTO||null}catch(_){return null}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-iph-photo]');if(!b)return;e.preventDefault();const P=IPH_PH();if(P)P.open();else toast('Photo upload is not available here.')});
+try{parent.addEventListener('iph:photo',()=>{const pv=document.getElementById('rPhotoPrev'),ph=IPH_ACC&&IPH_ACC.profile&&IPH_ACC.profile.photo;if(pv)pv.innerHTML=ph?`<img src="${safe(ph)}" alt="">`:'';const t=document.getElementById('rPhotoBtn');if(t)t.textContent=ph?'Change photo':'Upload photo'})}catch(_){}
+function iphPhotoField(p,edit){const ph=edit?((IPH_ACC&&IPH_ACC.profile&&IPH_ACC.profile.photo)||p.photo||''):'';return `<div class="iph-phf"><span class="iph-phf-av" id="rPhotoPrev">${ph?`<img src="${safe(ph)}" alt="">`:''}</span><div><button type="button" class="btn btn-outline btn-sm" id="rPhotoBtn">${ph?'Change photo':'Upload photo'}</button><div class="hint">${edit?'Saved as soon as you choose it. Drag to position your face in the circle.':'Optional. Choose a clear photo of your face; it is added when you register.'}</div></div></div><style>.iph-phf{display:flex;align-items:center;gap:14px}.iph-phf-av{flex:none;width:64px;height:64px;border-radius:50%;background:#eef3fd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8fc0' stroke-width='1.6'%3E%3Ccircle cx='12' cy='9' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center/60% no-repeat;overflow:hidden}.iph-phf-av img{width:100%;height:100%;object-fit:cover}</style>`}
+function iphPhotoWire(edit){const b=$('#rPhotoBtn');if(!b)return;b.addEventListener('click',()=>{const P=IPH_PH();if(!P)return toast('Photo upload is not available here.');if(edit)P.open();else P.open({current:'',onPick:(blob,url)=>{window.__iphRegPhoto=blob;$('#rPhotoPrev').innerHTML=`<img src="${url}" alt="">`;b.textContent='Change photo'}})})}
+"""
+PATCHES += [
+    ('33', "function iphGoHome(){", _PHOTO_JS + "function iphGoHome(){"),
+    # The plain file field becomes the photo button (crop dialog); edit saves at once, registration uploads after the account exists.
+    ('33', """<div class="fld"><label for="rPhoto">Profile picture</label><input id="rPhoto" type="file" accept="image/*"/><div class="hint">Resized to a small thumbnail and shown on your public card.</div></div>""",
+     """<div class="fld"><label for="rPhotoBtn">Profile picture</label>${iphPhotoField(p,edit)}</div>"""),
+    ('33', "let photo=p.photo||'';const file=$('#rPhoto').files[0];if(file){try{photo=await thumb(file)}catch(x){return fail('That image could not be read. Try another file.')}}",
+     "let photo=edit?((IPH_ACC&&IPH_ACC.profile&&IPH_ACC.profile.photo)||p.photo||''):'';"),
+    ('33', "$('#regCancel').addEventListener('click',closeModal);iphSchoolSetup(p);", "$('#regCancel').addEventListener('click',closeModal);iphSchoolSetup(p);iphPhotoWire(edit);"),
+    ('33', "if(!edit)iphGoHome();if(!edit&&saved.user.role==='admin')setTimeout(",
+     "if(!edit&&window.__iphRegPhoto){const P=IPH_PH(),bl=window.__iphRegPhoto;window.__iphRegPhoto=null;if(P)P.uploadBlob(bl).catch(x=>toast('Your photo could not be added: '+x.message))}if(!edit)iphGoHome();if(!edit&&saved.user.role==='admin')setTimeout("),
+    # Profile page: camera button on your own photo, and "Add a photo" in Profile strength.
+    ('33', "<div class=\"iph-pp-av\">${avatar(member,'lg')}${member.online||member.you?'<span class=\"iph-pp-on\" title=\"Online now\"></span>':''}</div>",
+     "<div class=\"iph-pp-av\">${avatar(member,'lg')}${own&&IPH_PH()?IPH_PH().cameraButton(member.photo?'Change profile photo':'Add a profile photo'):(member.online||member.you?'<span class=\"iph-pp-on\" title=\"Online now\"></span>':'')}</div>"),
+    ('33', "<button class=\"btn btn-primary btn-sm\" data-act=\"edit\" type=\"button\">Complete your profile</button>",
+     "${member.photo?'':'<button class=\"btn btn-outline btn-sm\" data-iph-photo type=\"button\" style=\"margin-right:6px\">Add a photo</button>'}<button class=\"btn btn-primary btn-sm\" data-act=\"edit\" type=\"button\">Complete your profile</button>"),
+    ('33', "  $('#memberViewBody [data-iph-back]')?.addEventListener('click',closeModal);",
+     "  $('#memberViewBody [data-iph-back]')?.addEventListener('click',closeModal);try{IPH_PH()&&IPH_PH().addCss(document)}catch(_){}"),
 ]

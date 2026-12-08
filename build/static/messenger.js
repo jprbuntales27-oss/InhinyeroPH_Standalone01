@@ -49,7 +49,7 @@
     const name = (p && p.username) || '';
     const ini = p && p.name ? String(p.name).replace(/^Engr\.\s+/, '').split(/\s+/).filter(Boolean).map(w => [...w][0]).slice(0, 2).join('').toUpperCase() : name.slice(0, 2);
     const st = `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.38)}px`;
-    if (p && p.photo && /^data:image\/(jpeg|png|webp);base64,/.test(p.photo)) return `<span class="ims-av" style="${st}"><img src="${esc(p.photo)}" alt=""></span>`;
+    if (p && p.photo && /^(data:image\/(jpeg|png|webp);base64,|\/api\/avatars\/)/.test(p.photo)) return `<span class="ims-av" style="${st}"><img src="${esc(p.photo)}" alt=""></span>`;
     let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     const hue = HUES[h % HUES.length];
     return `<span class="ims-av" style="${st};background:hsl(${hue} 70% 92%);color:hsl(${hue} 55% 38%)" aria-hidden="true">${ini ? esc(ini) : ico('user')}</span>`;
