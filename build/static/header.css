@@ -18,8 +18,9 @@ html body header.site-header { background: #fff !important; border-bottom: 1px s
 /* Same width as the site's page container (.container), so the header lines up with every page. */
 .iphh-inner { box-sizing: border-box; width: var(--iph-content-width, min(1280px, calc(100% - 48px))); max-width: var(--iph-content-max, 1280px); margin: 0 auto; min-height: 60px; display: flex; align-items: stretch; gap: 16px; padding: 0; }
 .iphh-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
-.iphh-brand { display: flex; align-items: center; flex: none; height: 44px; border-radius: 8px; }
-.iphh-brand img { display: block; height: 36px; width: auto; max-width: 150px; object-fit: contain; }
+/* Same size as the logo in the site footer (185 px wide). */
+.iphh-brand { display: flex; align-items: center; flex: none; padding: 4px 0; border-radius: 8px; }
+.iphh-brand img { display: block; width: 185px; height: auto; max-width: none; object-fit: contain; }
 
 /* search */
 .iphh-search { position: relative; width: 260px; min-width: 0; }
@@ -90,7 +91,7 @@ html body header.site-header #iphHeader .iphh-field input { flex: 1; min-width: 
   .iphh-inner { width: calc(100% - 28px); }
 }
 @media (max-width: 480px) {
-  .iphh-brand img { height: 30px; max-width: 112px; }
+  .iphh-brand img { width: 130px; }
   .iphh-grid { grid-template-columns: 1fr; }
   .iphh-wide { width: 280px; }
   .iphh-btn { font-size: 9px; }

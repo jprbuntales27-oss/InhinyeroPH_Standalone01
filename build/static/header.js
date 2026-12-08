@@ -109,6 +109,10 @@
     <nav class="iphh-nav" aria-label="Main navigation">${NAV.map(d => itemHtml(d)).join('')}</nav>
   </div>`;
   const $ = s => box.querySelector(s);
+  // The site's shared form styles give every input a border and rounded corners with layered !important rules,
+  // which beat header.css. Inline !important wins, so the search text box stays borderless inside its pill.
+  { const st = $('#iphhSearch').style;
+    for (const [k, v] of [['border', '0'], ['border-radius', '0'], ['background', 'transparent'], ['box-shadow', 'none'], ['outline', 'none'], ['padding', '0'], ['height', '100%'], ['min-height', '0'], ['margin', '0']]) st.setProperty(k, v, 'important'); }
 
   // The site measures this header for --header-h (pages open below it). Keep it right as the header changes size.
   const syncHeight = () => document.documentElement.style.setProperty('--header-h', site.offsetHeight + 'px');
