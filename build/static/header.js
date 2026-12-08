@@ -1,5 +1,5 @@
 /* InhinyeroPH minimalist header: logo and search on the left, icon navigation on the right (Home, My Network, Tools,
-   Learn, Jobs, Messaging, PRC, What's New, Me, More). build/patches.py loads this script at the end of the site's
+   Learn, Jobs, Messaging, PRC, Notifications, Me, More). Notifications opens the floating list from connect.js. build/patches.py loads this script at the end of the site's
    <header class="site-header">, so it runs while the page is still loading and the old header never shows.
    Links use the site's own #routes, so the site's router opens every page as before. The old header stays in the
    page, hidden (header.css): its buttons still do the work for search, sign-in and the resources drawer. */
@@ -15,7 +15,9 @@
     calc: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h1m3 0h1m3 0h.1M8 14h1m3 0h1m3 0h.1M8 18h1m3 0h1m3 0h.1"/>',
     learn: '<path d="m2 10 10-5 10 5-10 5-10-5zm4 2v5c4 3 8 3 12 0v-5m4-2v7"/>',
     jobs: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18m-11 0v2h4v-2"/>',
-    chat: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9.4 9.4 0 0 1-3.5-.7L4 21l1.5-4.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1"/>',
+    // Messaging: a hexagonal speech bubble, shaped like a hex nut, with two lines of text. Our own mark, unlike the
+    // round bubbles other sites use.
+    chat: '<path d="M12 2.5 19.8 7v9L12 20.5l-3.1-1.8L4.5 21.5l.9-4.8L4.2 16V7Z"/><path d="M8.6 10h6.8M8.6 13.4h4.4"/>',
     chart: '<path d="M3 3v18h18M7 16l4-5 4 2 5-7"/><path d="M16 6h4v4"/>',
     bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
@@ -68,15 +70,15 @@
     { id: 'jobs', label: 'Jobs', icon: 'jobs', href: '#jobs' },
     { id: 'chat', label: 'Messaging', icon: 'chat', action: 'chat', extra: true },
     { id: 'prc', label: 'PRC', icon: 'chart', menu: 'prc', extra: true },
-    { id: 'news', label: "What's New", icon: 'bell', href: '#whats-new', extra: true },
+    { id: 'notif', label: 'Notifications', icon: 'bell', action: 'notifications', extra: true },
     { id: 'me', label: 'Me', menu: 'me' },
     { id: 'more', label: 'More', icon: 'grid', menu: 'more' },
   ];
   // Which top-level button lights up for a route.
-  const OWNER = { '#top': 'home', '': 'home', '#members': 'network', '#jobs': 'jobs', '#cv-builder': 'jobs', '#cv-cover-letter-builder': 'jobs', '#whats-new': 'news' };
+  const OWNER = { '#top': 'home', '': 'home', '#members': 'network', '#jobs': 'jobs', '#cv-builder': 'jobs', '#cv-cover-letter-builder': 'jobs', '#whats-new': 'more' };
   for (const [id, m] of Object.entries(MENUS)) for (const [, href] of m.items) if (href[0] === '#' && !(href in OWNER) && id !== 'more') OWNER[href] = id;
   const OWNER_PREFIX = [['#members', 'network']];
-  const VIEW_OWNER = { 'view-sizecalc': 'tools', 'view-estimate': 'tools', 'view-skills': 'learn', 'view-blog': 'learn', 'view-exams': 'prc', 'view-jobs': 'jobs', 'view-news': 'news', 'view-media': 'more', 'view-about': 'more' };
+  const VIEW_OWNER = { 'view-sizecalc': 'tools', 'view-estimate': 'tools', 'view-skills': 'learn', 'view-blog': 'learn', 'view-exams': 'prc', 'view-jobs': 'jobs', 'view-news': 'more', 'view-media': 'more', 'view-about': 'more' };
 
   const link = ([label, href, icon]) => href.startsWith('action:')
     ? `<button type="button" data-hact="${href.slice(7)}">${ico(icon)}<span>${esc(label)}</span></button>`
@@ -102,7 +104,7 @@
       <div class="iphh-search"><form class="iphh-field" role="search" id="iphhSearchForm">${ico('search')}
         <input id="iphhSearch" type="search" placeholder="Search" autocomplete="off" aria-label="Search InhinyeroPH" aria-controls="iphhSearchMenu" aria-expanded="false"></form>
         <div class="iphh-menu iphh-searchmenu" id="iphhSearchMenu" hidden></div></div>
-      ${itemHtml({ id: 'news-m', label: "What's New", icon: 'bell', href: '#whats-new' }, ' iphh-mobile')}
+      ${itemHtml({ id: 'notif-m', label: 'Notifications', icon: 'bell', action: 'notifications' }, ' iphh-mobile')}
     </div>
     <nav class="iphh-nav" aria-label="Main navigation">${NAV.map(d => itemHtml(d)).join('')}</nav>
   </div>`;
@@ -167,6 +169,7 @@
       document.dispatchEvent(new CustomEvent('iph:feed-tab', { detail: 'saved' }));
     },
     search: q => openSiteSearch(q),
+    notifications: (q, el) => window.IPH_NOTIFY && window.IPH_NOTIFY.toggle(el),
   };
 
   // Page links go through the site's own router (data-site-link): it closes whatever is open first —
@@ -185,7 +188,7 @@
     const b = e.target.closest('[aria-haspopup]');
     if (b && box.contains(b)) { e.preventDefault(); toggleMenu(b); return; }
     const act = e.target.closest('[data-hact]');
-    if (act) { e.preventDefault(); closeMenus(); search.blur(); ACTIONS[act.dataset.hact]?.(act.dataset.q); return; }
+    if (act) { e.preventDefault(); closeMenus(); search.blur(); ACTIONS[act.dataset.hact]?.(act.dataset.q, act); return; }
     if (e.target.closest('a[href]')) { closeMenus(); searchMenu.hidden = true; search.setAttribute('aria-expanded', 'false'); }
   });
   document.addEventListener('click', e => { if (!box.contains(e.target)) { closeMenus(); searchMenu.hidden = true; search.setAttribute('aria-expanded', 'false'); } });

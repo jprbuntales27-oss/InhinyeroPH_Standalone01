@@ -52,6 +52,8 @@ async function route(req, env, ctx, url) {
   if (path.startsWith('/api/chat')) return chatRoute(req, env, path, method);
   if (path.startsWith('/api/dm')) return dmRoute(req, env, url, path, method);
   if (path.startsWith('/api/feed')) return feedRoute(req, env, url, path, method);
+  if (path.startsWith('/api/connections')) return connRoute(req, env, url, path, method);
+  if (path.startsWith('/api/notifications')) return notifRoute(req, env, url, path, method);
   fail(404, 'Not found.');
 }
 
@@ -226,6 +228,7 @@ async function deleteMe(req, env) {
   await env.DB.batch([
     env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
     env.DB.prepare('DELETE FROM users WHERE id = ?').bind(user.id),
+    ...forgetUser(env, user.id),
   ]);
   return json({ user: null }, 200, { 'Set-Cookie': clearCookie() });
 }
@@ -271,7 +274,7 @@ async function adminAction(req, env, targetId) {
     case 'make-admin': await db.prepare("UPDATE users SET role = 'admin', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
     case 'make-moderator': await db.prepare("UPDATE users SET role = 'moderator', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
     case 'make-member': await db.prepare("UPDATE users SET role = 'member', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
-    case 'delete': await db.batch([dropSessions, db.prepare('DELETE FROM users WHERE id = ?').bind(target.id)]); break;
+    case 'delete': await db.batch([dropSessions, db.prepare('DELETE FROM users WHERE id = ?').bind(target.id), ...forgetUser(env, target.id)]); break;
     case 'allow-engr': {
       const tp = parseProfile(target.profile);
       delete tp.engrRemovedAt;
@@ -538,7 +541,12 @@ function unb64(s) {
 // ---------------------------------------------------------------- forum
 
 const FORUM_IDS = new Set(['electrical', 'mechanical', 'plumbing', 'fire', 'piping', 'process', 'ic', 'bms', 'civil', 'cp',
-  'construction', 'tc', 'pm', 'codes', 'software', 'careers']);
+  'construction', 'tc', 'pm', 'codes', 'software', 'careers', 'others']);
+// Forum discussions also show in the home feed; this maps each forum to a feed discipline (FEED_DISCIPLINES).
+const FORUM_FEED_DISCIPLINE = { electrical: 'Electrical', mechanical: 'Mechanical', civil: 'Civil & Structural',
+  plumbing: 'Plumbing & Fire Protection', fire: 'Plumbing & Fire Protection', piping: 'Piping & Process', process: 'Piping & Process',
+  ic: 'Instrumentation & Controls', bms: 'Instrumentation & Controls', construction: 'Construction & Project Management',
+  tc: 'Construction & Project Management', pm: 'Construction & Project Management', careers: 'Careers & Licensure' };
 const REPORT_REASONS = ['Incorrect or unsafe technical content', 'Confidential or proprietary information', 'Disrespectful behaviour', 'Spam or promotion', 'Not a real name or impersonation', 'Other'];
 const isMod = user => user && (user.role === 'admin' || user.role === 'moderator');
 // Reportable content: forum threads and replies, and home-feed posts and comments. Reports share one moderator queue.
@@ -618,18 +626,21 @@ async function createThread(req, env) {
   const b = await readJson(req);
   const title = text(b.title, 12, 150, 'The title');
   const body = text(b.body, 30, 8000, 'The description');
-  const standard = text(b.standard, 1, 160, 'The code or standard');
+  const standard = text(b.standard, 0, 160, 'The code or standard'); // optional
   const forum = String(b.forum || '');
   if (!FORUM_IDS.has(forum)) fail(400, 'Choose an engineering discipline.');
   const sub = text(b.sub, 1, 100, 'The subforum');
   const tags = (Array.isArray(b.tags) ? b.tags : []).filter(t => typeof t === 'string').map(t => t.trim().toLowerCase().slice(0, 30)).filter(Boolean).slice(0, 5);
-  if (!tags.length) fail(400, 'Add at least one engineering tag.');
   await throttle(env, [[`thread:${user.id}`, 10, 3600000]]);
   await note(env, `thread:${user.id}`);
   const id = newId('t'), now = Date.now();
   await env.DB.prepare(`INSERT INTO forum_threads (id, author_id, forum, sub, title, body, standard, tags, stage, jurisdiction, params, created_at, updated_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(id, user.id, forum, sub, title, body, standard, JSON.stringify(tags),
     String(b.stage || '').slice(0, 40), String(b.jurisdiction || '').trim().slice(0, 60), String(b.params || '').trim().slice(0, 300), now, now).run();
+  // The discussion also appears in the home feed, and the author's connections are notified.
+  await env.DB.prepare(`INSERT INTO feed_posts (id, author_id, kind, discipline, title, body, tag, thread_id, created_at, updated_at)
+    VALUES (?, ?, 'forum', ?, ?, ?, '', ?, ?, ?)`).bind('f' + id, user.id, FORUM_FEED_DISCIPLINE[forum] || 'General Engineering', title, body.slice(0, 3000), id, now, now).run();
+  await notifyConnections(env, user.id, 'forum_post', id, title);
   return json({ ...(await forumPayload(env, user)), created: id });
 }
 
@@ -694,6 +705,7 @@ async function deletePost(req, env, type, id) {
   if (row.author_id !== user.id && !isMod(user)) fail(403, 'You can only delete your own posts.');
   const now = Date.now(), stmts = [env.DB.prepare(`UPDATE ${table} SET deleted = 1, deleted_by = ?, updated_at = ? WHERE id = ?`).bind(user.id, now, id)];
   if (type === 'reply') stmts.push(env.DB.prepare('UPDATE forum_threads SET accepted_reply_id = NULL WHERE accepted_reply_id = ?').bind(id));
+  else stmts.push(env.DB.prepare('UPDATE feed_posts SET deleted = 1, deleted_by = ?, updated_at = ? WHERE thread_id = ? AND deleted = 0').bind(user.id, now, id));
   // Reports about removed content are settled automatically.
   stmts.push(env.DB.prepare("UPDATE forum_reports SET status = 'removed', resolved_by = ?, resolved_at = ? WHERE target_type = ? AND target_id = ? AND status = 'open'").bind(user.id, now, type, id));
   await env.DB.batch(stmts);
@@ -751,6 +763,9 @@ async function resolveReport(req, env, reportId) {
       env.DB.prepare("UPDATE forum_reports SET status = 'removed', resolved_by = ?, resolved_at = ? WHERE target_type = ? AND target_id = ? AND status = 'open'").bind(user.id, now, report.target_type, report.target_id),
     ];
     if (report.target_type === 'reply') stmts.push(env.DB.prepare('UPDATE forum_threads SET accepted_reply_id = NULL WHERE accepted_reply_id = ?').bind(report.target_id));
+    if (report.target_type === 'thread') stmts.push(env.DB.prepare('UPDATE feed_posts SET deleted = 1, deleted_by = ?, updated_at = ? WHERE thread_id = ? AND deleted = 0').bind(user.id, now, report.target_id));
+    if (report.target_type === 'post') stmts.push(env.DB.prepare(`UPDATE forum_threads SET deleted = 1, deleted_by = ?, updated_at = ?
+      WHERE id = (SELECT thread_id FROM feed_posts WHERE id = ?) AND deleted = 0`).bind(user.id, now, report.target_id));
     await env.DB.batch(stmts);
   } else if (action === 'dismiss') {
     await env.DB.prepare("UPDATE forum_reports SET status = 'dismissed', resolved_by = ?, resolved_at = ? WHERE id = ?").bind(user.id, now, reportId).run();
@@ -892,11 +907,13 @@ async function dmRoute(req, env, url, path, method) {
   // Members to start a conversation with.
   if (path === '/api/dm/people' && method === 'GET') {
     const term = String(q.get('q') || '').trim().replace(/^engr\.?\s*/i, '').toLowerCase().slice(0, 40).replace(/[!%_]/g, (c) => '!' + c);
+    // Only connections can be messaged, so only they are offered.
+    const mine = `id IN (SELECT CASE WHEN user_a = ?1 THEN user_b ELSE user_a END FROM connections WHERE (user_a = ?1 OR user_b = ?1) AND status = 'accepted')`;
     const rows = term
-      ? await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND id <> ?
+      ? await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND ${mine}
           AND (username LIKE ?2 ESCAPE '!' OR lower(coalesce(json_extract(profile, '$.name'), '')) LIKE ?2 ESCAPE '!')
           ORDER BY lower(coalesce(json_extract(profile, '$.last'), username)) LIMIT 12`).bind(user.id, `%${term}%`).all()
-      : await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND id <> ? ORDER BY created_at DESC LIMIT 12`).bind(user.id).all();
+      : await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND ${mine} ORDER BY lower(coalesce(json_extract(profile, '$.last'), username)) LIMIT 30`).bind(user.id).all();
     return json({ people: rows.results.map(dmPerson) });
   }
 
@@ -907,7 +924,7 @@ async function dmRoute(req, env, url, path, method) {
     if (other.id === user.id) fail(400, 'You cannot message yourself.');
     const [a, b] = dmPair(user.id, other.id);
     const t = await env.DB.prepare('SELECT id FROM dm_threads WHERE user_a = ? AND user_b = ?').bind(a, b).first();
-    return json({ threadId: t ? t.id : null, with: dmPerson(other) });
+    return json({ threadId: t ? t.id : null, with: dmPerson(other), connected: await areConnected(env, user.id, other.id) });
   }
 
   // One conversation: the latest messages (or older ones with ?before=, or changes with ?since=). Reading marks it read.
@@ -921,13 +938,19 @@ async function dmRoute(req, env, url, path, method) {
           ORDER BY created_at DESC LIMIT ${DM_PAGE + 1}) ORDER BY created_at`).bind(...(before ? [t.id, before] : [t.id])).all();
     let list = rows.results, more = false;
     if (!since && list.length > DM_PAGE) { list = list.slice(1); more = true; }
-    if (!before) await dmMarkRead(env, t.id, user.id, now);
     const otherId = t.user_a === user.id ? t.user_b : t.user_a;
-    const [other, read] = await Promise.all([
+    if (!before) {
+      await dmMarkRead(env, t.id, user.id, now);
+      // Reading the conversation also clears its message notification.
+      await env.DB.prepare("UPDATE notifications SET read_at = ?, seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND type = 'message' AND actor_id = ? AND read_at IS NULL")
+        .bind(now, now, user.id, otherId).run();
+    }
+    const [other, read, connected] = await Promise.all([
       env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE id = ? AND status = 'active'`).bind(otherId).first(),
       env.DB.prepare('SELECT last_read_at FROM dm_reads WHERE thread_id = ? AND user_id = ?').bind(t.id, otherId).first(),
+      areConnected(env, user.id, otherId),
     ]);
-    return json({ id: t.id, with: dmPerson(other), messages: list.map(r => dmMessage(r, user)), more, theirRead: read ? read.last_read_at : 0, now });
+    return json({ id: t.id, with: dmPerson(other), messages: list.map(r => dmMessage(r, user)), more, theirRead: read ? read.last_read_at : 0, connected, now });
   }
 
   // Send: to an existing thread, or to a member by username (starts the thread).
@@ -942,6 +965,7 @@ async function dmRoute(req, env, url, path, method) {
       if (!other) fail(404, 'That member was not found.');
       if (other.id === user.id) fail(400, 'You cannot message yourself.');
       const [a, c] = dmPair(user.id, other.id);
+      if (!(await areConnected(env, user.id, other.id))) fail(403, 'You can message members once you are connected. Send a connection request first.');
       thread = await env.DB.prepare('SELECT * FROM dm_threads WHERE user_a = ? AND user_b = ?').bind(a, c).first();
       if (!thread) {
         await throttle(env, [[`dm-new:${user.id}`, 20, 86400000, 'You have started many new conversations today. Please try again tomorrow.']]);
@@ -951,6 +975,8 @@ async function dmRoute(req, env, url, path, method) {
         thread = await env.DB.prepare('SELECT * FROM dm_threads WHERE user_a = ? AND user_b = ?').bind(a, c).first();
       }
     }
+    const otherId = thread.user_a === user.id ? thread.user_b : thread.user_a;
+    if (b.threadId && !(await areConnected(env, user.id, otherId))) fail(403, 'You can message members once you are connected. Send a connection request first.');
     await throttle(env, [[`dm-min:${user.id}`, 30, 60000, 'You are sending messages too fast. Please wait a moment.'],
       [`dm-day:${user.id}`, 1000, 86400000, "You have reached today's message limit. Please try again tomorrow."]]);
     await note(env, `dm-min:${user.id}`);
@@ -961,6 +987,7 @@ async function dmRoute(req, env, url, path, method) {
       env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, thread.id),
     ]);
     await dmMarkRead(env, thread.id, user.id, now);
+    await notifyMessage(env, otherId, user.id, body);
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id).first();
     return json({ threadId: thread.id, message: dmMessage(row, user) });
   }
@@ -1041,6 +1068,7 @@ function feedPostView(r, user) {
     created: r.created_at, edited: r.edited_at || null, helpful: r.helpful, comments: r.ncomments, mine: !!r.mine,
     own: !!user && r.author_id === user.id,
     photo: r.photo_id ? { id: r.photo_id, w: r.photo_w, h: r.photo_h } : null,
+    thread: r.thread_id || null,
   };
 }
 
@@ -1056,7 +1084,13 @@ async function feedList(req, env, url) {
     inList(column, ids);
   }
   if (q.get('discipline')) { where.push('p.discipline = ?'); binds.push(String(q.get('discipline')).slice(0, 80)); }
-  if (Object.hasOwn(FEED_KINDS, q.get('kind') || '')) { where.push('p.kind = ?'); binds.push(q.get('kind')); }
+  // Questions include forum discussions, which are questions too.
+  if (q.get('kind') === 'question') where.push("p.kind IN ('question', 'forum')");
+  else if (Object.hasOwn(FEED_KINDS, q.get('kind') || '')) { where.push('p.kind = ?'); binds.push(q.get('kind')); }
+  if (q.get('scope') === 'connections') {
+    if (!user) return json({ posts: [], authors: {}, hasMore: false, newCount: 0 });
+    where.push(`p.author_id IN (${CONNECTED_IDS})`); binds.push(user.id, user.id, user.id);
+  }
   if (q.get('unanswered') === '1') where.push("p.kind = 'question' AND NOT EXISTS (SELECT 1 FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0)");
   if (q.get('tag')) { where.push('lower(p.tag) = lower(?)'); binds.push(String(q.get('tag')).slice(0, 60)); }
   const term = String(q.get('q') || '').trim().slice(0, 80);
@@ -1074,10 +1108,17 @@ async function feedList(req, env, url) {
   }
   const before = Number(q.get('before')) || 0;
   if (before) { where.push('p.created_at < ?'); binds.push(before); }
-  const rows = await db.prepare(`${FEED_SELECT} WHERE ${where.join(' AND ')} ORDER BY p.created_at DESC LIMIT ?`)
-    .bind(user ? user.id : '', ...binds, FEED_PAGE + 1).all();
-  const posts = rows.results.slice(0, FEED_PAGE).map(r => feedPostView(r, user));
-  const out = { posts, hasMore: rows.results.length > FEED_PAGE, role: user ? user.role : 'guest' };
+  let posts, hasMore;
+  if (q.get('mix') === '1' && user && where.length === 1) {
+    // "For you" for a signed-in member with no filter: connections' posts in random order, mixed with the latest from others.
+    ({ posts, hasMore } = await feedMix(env, user, Number(q.get('seed')) >>> 0, Math.max(0, Math.min(40, Number(q.get('page')) || 0))));
+  } else {
+    const rows = await db.prepare(`${FEED_SELECT} WHERE ${where.join(' AND ')} ORDER BY p.created_at DESC LIMIT ?`)
+      .bind(user ? user.id : '', ...binds, FEED_PAGE + 1).all();
+    posts = rows.results.slice(0, FEED_PAGE).map(r => feedPostView(r, user));
+    hasMore = rows.results.length > FEED_PAGE;
+  }
+  const out = { posts, hasMore, role: user ? user.role : 'guest' };
   let authorIds = posts.map(p => p.author);
 
   if (q.get('sidebars') === '1') {
@@ -1106,6 +1147,29 @@ async function feedList(req, env, url) {
   out.authors = await feedAuthors(env, authorIds);
   if (out.top) out.top = out.top.filter(t => out.authors[t.author]).slice(0, 5);
   return json(out);
+}
+
+// The mixed "For you" order. The newest 300 posts are split into the member's connections' posts, shuffled, and
+// everyone else's, newest first; they are dealt out as one connection post, then one or two others, and so on.
+// The shuffle is seeded by the page load, so "Show more" continues the same order.
+async function feedMix(env, user, seed, page) {
+  const [rows, conn] = await Promise.all([
+    env.DB.prepare(`${FEED_SELECT} WHERE p.deleted = 0 ORDER BY p.created_at DESC LIMIT 300`).bind(user.id).all(),
+    env.DB.prepare(CONNECTED_IDS).bind(user.id, user.id, user.id).all(),
+  ]);
+  const ids = new Set(conn.results.map(r => r.id));
+  let a = (seed || 1) >>> 0;
+  const rnd = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const mine = [], others = [];
+  for (const r of rows.results) (ids.has(r.author_id) ? mine : others).push(r);
+  for (let i = mine.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [mine[i], mine[j]] = [mine[j], mine[i]]; }
+  const seq = [];
+  for (let i = 0, j = 0; i < mine.length || j < others.length;) {
+    if (i < mine.length) seq.push(mine[i++]);
+    for (let k = rnd() < 0.5 ? 1 : 2; k > 0 && j < others.length; k--) seq.push(others[j++]);
+  }
+  const start = page * FEED_PAGE;
+  return { posts: seq.slice(start, start + FEED_PAGE).map(r => feedPostView(r, user)), hasMore: seq.length > start + FEED_PAGE };
 }
 
 async function feedOne(env, id, user) {
@@ -1149,6 +1213,7 @@ async function feedCreate(req, env) {
     .bind(id, user.id, kind, f.discipline, f.title, f.body, f.tag, photo ? photo.id : null, photo ? photo.width : null, photo ? photo.height : null, now, now);
   if (photo) await env.DB.batch([insert, env.DB.prepare('UPDATE feed_photos SET post_id = ? WHERE id = ?').bind(id, photo.id)]);
   else await insert.run();
+  await notifyConnections(env, user.id, 'feed_post', id, f.title || f.body);
   return json(await feedOne(env, id, user));
 }
 
@@ -1202,6 +1267,7 @@ async function feedEdit(req, env, id) {
   const user = await requireUser(req, env);
   const row = (await env.DB.prepare('SELECT author_id, kind, photo_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
   if (row.author_id !== user.id) fail(403, 'You can only edit your own posts.');
+  if (row.kind === 'forum') fail(400, 'This post is a forum discussion. Open it in the Forum to change it.');
   const f = feedFields(await readJson(req), row.kind, !!row.photo_id);
   const now = Date.now();
   await env.DB.prepare('UPDATE feed_posts SET discipline = ?, title = ?, body = ?, tag = ?, edited_at = ?, updated_at = ? WHERE id = ?')
@@ -1213,9 +1279,11 @@ async function feedEdit(req, env, id) {
 // their posts, and moderators may remove anything. Open reports about the content are settled automatically.
 async function feedDelete(req, env, type, id) {
   const user = await requireUser(req, env);
+  let thread = null;
   if (type === 'post') {
-    const row = (await env.DB.prepare('SELECT author_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
+    const row = (await env.DB.prepare('SELECT author_id, thread_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
     if (row.author_id !== user.id && !isMod(user)) fail(403, 'You can only delete your own posts.');
+    thread = row.thread_id;
   } else {
     const row = (await env.DB.prepare(`SELECT c.author_id, p.author_id AS post_author FROM feed_comments c JOIN feed_posts p ON p.id = c.post_id
       WHERE c.id = ? AND c.deleted = 0`).bind(id).first()) || fail(404, 'That comment no longer exists.');
@@ -1225,6 +1293,11 @@ async function feedDelete(req, env, type, id) {
   await env.DB.batch([
     env.DB.prepare(`UPDATE ${REPORT_TABLES[type]} SET deleted = 1, deleted_by = ?, updated_at = ? WHERE id = ?`).bind(user.id, now, id),
     env.DB.prepare("UPDATE forum_reports SET status = 'removed', resolved_by = ?, resolved_at = ? WHERE target_type = ? AND target_id = ? AND status = 'open'").bind(user.id, now, type, id),
+    // A forum discussion's feed card: deleting it deletes the discussion too.
+    ...(thread ? [
+      env.DB.prepare('UPDATE forum_threads SET deleted = 1, deleted_by = ?, updated_at = ? WHERE id = ? AND deleted = 0').bind(user.id, now, thread),
+      env.DB.prepare("UPDATE forum_reports SET status = 'removed', resolved_by = ?, resolved_at = ? WHERE target_type = 'thread' AND target_id = ? AND status = 'open'").bind(user.id, now, thread),
+    ] : []),
   ]);
   return json({ ok: true });
 }
@@ -1261,4 +1334,170 @@ async function feedComment(req, env, postId) {
   await env.DB.prepare('INSERT INTO feed_comments (id, post_id, author_id, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(newId('k'), postId, user.id, body, now, now).run();
   return json(await feedComments(env, postId, user));
+}
+
+// ---------------------------------------------------------------- connections
+// Members connect like on LinkedIn: one asks, the other accepts. Connected members can message each other, and each
+// sees the other's new feed posts and forum discussions in their notifications and in "For you".
+
+// Account ids of a member's accepted connections. Bind the member's id three times.
+const CONNECTED_IDS = `SELECT CASE WHEN user_a = ? THEN user_b ELSE user_a END AS id FROM connections
+  WHERE (user_a = ? OR user_b = ?) AND status = 'accepted'`;
+
+async function areConnected(env, x, y) {
+  const [a, b] = dmPair(x, y);
+  return !!(await env.DB.prepare("SELECT 1 FROM connections WHERE user_a = ? AND user_b = ? AND status = 'accepted'").bind(a, b).first());
+}
+
+// Statements that remove a deleted account's connections and notifications (added to the delete batch).
+const forgetUser = (env, id) => [
+  env.DB.prepare('DELETE FROM connections WHERE user_a = ? OR user_b = ?').bind(id, id),
+  env.DB.prepare('DELETE FROM notifications WHERE user_id = ? OR actor_id = ?').bind(id, id),
+];
+
+async function connRoute(req, env, url, path, method) {
+  const user = await currentUser(req, env);
+  if (!user) fail(401, 'Log in to connect with other members.');
+  if (path === '/api/connections' && method === 'GET') return json(await connList(env, user));
+  const m = path.match(/^\/api\/connections\/(request|accept|remove)$/);
+  if (!m || method !== 'POST') fail(404, 'Not found.');
+  const username = String((await readJson(req)).username || '').trim().toLowerCase();
+  const other = /^[a-z0-9_]{3,20}$/.test(username)
+    ? await env.DB.prepare("SELECT id, username, profile FROM users WHERE username = ? AND status = 'active'").bind(username).first() : null;
+  if (!other) fail(404, 'That member was not found.');
+  if (other.id === user.id) fail(400, 'You cannot connect with yourself.');
+  const [a, b] = dmPair(user.id, other.id), now = Date.now();
+  const row = await env.DB.prepare('SELECT * FROM connections WHERE user_a = ? AND user_b = ?').bind(a, b).first();
+  const db = env.DB;
+
+  if (m[1] === 'request') {
+    needName(user);
+    if (row && row.status === 'accepted') return json(await connList(env, user));
+    if (row && row.requester_id === user.id) return json(await connList(env, user)); // already asked
+    if (row) { // they already asked you: asking back accepts
+      await db.prepare("UPDATE connections SET status = 'accepted', updated_at = ? WHERE user_a = ? AND user_b = ?").bind(now, a, b).run();
+      await notify(env, other.id, 'connect_accept', user.id, user.username, '');
+      await clearRequestNotice(env, user.id, other.id, now);
+      return json(await connList(env, user));
+    }
+    await throttle(env, [[`connect:${user.id}`, 50, DAY, 'You have sent many connection requests today. Please try again tomorrow.']]);
+    await note(env, `connect:${user.id}`);
+    await db.prepare("INSERT OR IGNORE INTO connections (user_a, user_b, requester_id, status, created_at, updated_at) VALUES (?, ?, ?, 'pending', ?, ?)")
+      .bind(a, b, user.id, now, now).run();
+    await notify(env, other.id, 'connect_request', user.id, user.username, '');
+    return json(await connList(env, user));
+  }
+  if (m[1] === 'accept') {
+    if (!row || row.status !== 'pending' || row.requester_id === user.id) fail(400, 'There is no connection request from that member.');
+    await db.prepare("UPDATE connections SET status = 'accepted', updated_at = ? WHERE user_a = ? AND user_b = ?").bind(now, a, b).run();
+    await notify(env, other.id, 'connect_accept', user.id, user.username, '');
+    await clearRequestNotice(env, user.id, other.id, now);
+    return json(await connList(env, user));
+  }
+  // remove: withdraw your request, decline theirs, or end a connection.
+  if (row) {
+    await db.batch([
+      db.prepare('DELETE FROM connections WHERE user_a = ? AND user_b = ?').bind(a, b),
+      // A request that was withdrawn or declined no longer waits in anyone's notifications.
+      db.prepare("DELETE FROM notifications WHERE type = 'connect_request' AND ((user_id = ? AND actor_id = ?) OR (user_id = ? AND actor_id = ?))").bind(user.id, other.id, other.id, user.id),
+    ]);
+  }
+  return json(await connList(env, user));
+}
+
+// The request notification stays in the list, read, once it has been answered.
+const clearRequestNotice = (env, userId, actorId, now) => env.DB.prepare(
+  "UPDATE notifications SET read_at = COALESCE(read_at, ?), seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND actor_id = ? AND type = 'connect_request'"
+).bind(now, now, userId, actorId).run();
+
+// Everyone the member is connected with, plus requests waiting either way.
+async function connList(env, user) {
+  const rows = await env.DB.prepare(`SELECT c.requester_id, c.status, c.updated_at, u.id, u.username, u.role, u.profile, u.created_at, u.google_sub
+    FROM connections c JOIN users u ON u.id = CASE WHEN c.user_a = ?1 THEN c.user_b ELSE c.user_a END
+    WHERE (c.user_a = ?1 OR c.user_b = ?1) AND u.status = 'active' ORDER BY c.updated_at DESC LIMIT 1000`).bind(user.id).all();
+  const out = { connections: [], incoming: [], outgoing: [] };
+  for (const r of rows.results) {
+    const person = { ...dmPerson(r), memberId: r.id, since: r.updated_at };
+    if (r.status === 'accepted') out.connections.push(person);
+    else (r.requester_id === user.id ? out.outgoing : out.incoming).push(person);
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- notifications
+// The bell in the header. Clients poll GET /api/notifications/count; opening the bell lists the latest 40 and marks
+// them seen (the red count clears); opening one marks it read.
+
+const NOTIF_TYPES = ['connect_request', 'connect_accept', 'feed_post', 'forum_post', 'announcement', 'message'];
+const NOTIF_ID = "'o' || lower(hex(randomblob(10)))";
+const clip = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
+
+const notify = (env, userId, type, actorId, target, text) => env.DB.prepare(
+  `INSERT INTO notifications (id, user_id, type, actor_id, target, text, created_at) VALUES (${NOTIF_ID}, ?, ?, ?, ?, ?, ?)`
+).bind(userId, type, actorId, target, clip(text, 160), Date.now()).run();
+
+// A new post or discussion: one notification for each of the author's connections.
+const notifyConnections = (env, actorId, type, target, text) => env.DB.prepare(
+  `INSERT INTO notifications (id, user_id, type, actor_id, target, text, created_at)
+   SELECT ${NOTIF_ID}, id, ?, ?, ?, ?, ? FROM (${CONNECTED_IDS})`
+).bind(type, actorId, target, clip(text, 160), Date.now(), actorId, actorId, actorId).run();
+
+// A new message: one notification per conversation, kept up to date until it is read.
+async function notifyMessage(env, userId, actorId, body) {
+  const actor = await env.DB.prepare('SELECT username FROM users WHERE id = ?').bind(actorId).first();
+  const now = Date.now();
+  const r = await env.DB.prepare(`UPDATE notifications SET text = ?, created_at = ?, seen_at = NULL
+    WHERE user_id = ? AND type = 'message' AND actor_id = ? AND read_at IS NULL`).bind(clip(body, 160), now, userId, actorId).run();
+  if (!r.meta || !r.meta.changes) await notify(env, userId, 'message', actorId, actor ? actor.username : '', body);
+}
+
+async function notifRoute(req, env, url, path, method) {
+  const user = await currentUser(req, env);
+  if (!user) fail(401, 'Log in to see your notifications.');
+  const db = env.DB, now = Date.now();
+  if (path === '/api/notifications/count' && method === 'GET') {
+    const n = await db.prepare('SELECT COUNT(*) AS n FROM notifications WHERE user_id = ? AND seen_at IS NULL').bind(user.id).first('n');
+    return json({ unseen: n });
+  }
+  if (path === '/api/notifications' && method === 'GET') {
+    const rows = await db.prepare(`SELECT n.*, u.id AS a_id, u.username AS a_username, u.role AS a_role, u.profile AS a_profile, u.created_at AS a_created, u.google_sub AS a_google
+      FROM notifications n LEFT JOIN users u ON u.id = n.actor_id AND u.status = 'active'
+      WHERE n.user_id = ? ORDER BY n.created_at DESC LIMIT 40`).bind(user.id).all();
+    const pending = new Set((await db.prepare("SELECT requester_id FROM connections WHERE (user_a = ?1 OR user_b = ?1) AND status = 'pending' AND requester_id <> ?1").bind(user.id).all()).results.map(r => r.requester_id));
+    const items = rows.results.filter(r => NOTIF_TYPES.includes(r.type)).map(r => ({
+      id: r.id, type: r.type, target: r.target, text: r.text, created: r.created_at, read: !!r.read_at, seen: !!r.seen_at,
+      actor: r.a_username ? dmPerson({ id: r.a_id, username: r.a_username, role: r.a_role, profile: r.a_profile, created_at: r.a_created, google_sub: r.a_google }) : null,
+      pending: r.type === 'connect_request' && pending.has(r.actor_id),
+    }));
+    return json({ items, now });
+  }
+  if (path === '/api/notifications/seen' && method === 'POST') {
+    await db.prepare('UPDATE notifications SET seen_at = ? WHERE user_id = ? AND seen_at IS NULL').bind(now, user.id).run();
+    return json({ ok: true });
+  }
+  if (path === '/api/notifications/read' && method === 'POST') {
+    const b = await readJson(req);
+    if (b.all) await db.prepare('UPDATE notifications SET read_at = ?, seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND read_at IS NULL').bind(now, now, user.id).run();
+    else {
+      const id = String(b.id || '');
+      if (!/^o[0-9a-f]{20}$/.test(id)) fail(400, 'Unknown notification.');
+      await db.prepare('UPDATE notifications SET read_at = COALESCE(read_at, ?), seen_at = COALESCE(seen_at, ?) WHERE id = ? AND user_id = ?').bind(now, now, id, user.id).run();
+    }
+    return json({ ok: true });
+  }
+  // Site and admin announcements: sent to every active member.
+  if (path === '/api/notifications/announce' && method === 'POST') {
+    if (user.role !== 'admin') fail(403, 'Admins only.');
+    const b = await readJson(req);
+    const body = text(b.text, 5, 300, 'The announcement');
+    let link = String(b.link || '').trim().slice(0, 300);
+    if (link && !/^(#[\w-]+|\/[\w./#?=&-]*|https:\/\/\S+)$/.test(link)) fail(400, 'The link must start with #, / or https://.');
+    await throttle(env, [[`announce:${user.id}`, 10, DAY, 'You have sent many announcements today. Please try again tomorrow.']]);
+    await note(env, `announce:${user.id}`);
+    await db.prepare(`INSERT INTO notifications (id, user_id, type, actor_id, target, text, created_at)
+      SELECT ${NOTIF_ID}, id, 'announcement', ?, ?, ?, ? FROM users WHERE status = 'active'`).bind(user.id, link, body, now).run();
+    const n = await db.prepare("SELECT COUNT(*) AS n FROM users WHERE status = 'active'").first('n');
+    return json({ ok: true, sent: n });
+  }
+  fail(404, 'Not found.');
 }

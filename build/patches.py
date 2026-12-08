@@ -1708,3 +1708,168 @@ PATCHES += [
     # Forum avatars: initials from the name, skipping "Engr.".
     ("32", "esc((m.name||'?').split(/\\s+/)", "esc((m.name||'?').replace(/^Engr\\.\\s+/,'').split(/\\s+/)"),
 ]
+
+
+# ---------------- Connections and notifications (build/static/connect.js, connect.css; API in dist/src/worker.js).
+# The header's bell opens the notifications pop-up; connect.js loads in <head> with defer, so it runs before the
+# deferred feed and Messages scripts that use window.IPH_CONNECT.
+MAIN_PATCHES += [
+    ('</head>', f'<link rel="stylesheet" href="/connect.css?v={_feed_version("connect.css")}">'
+                f'<script src="/connect.js?v={_feed_version("connect.js")}" defer></script></head>'),
+]
+
+# Members page: Edit profile opens in the page (the member view section) instead of a pop-up window, without the
+# PRC license option (registration keeps it; the saved license is kept as it is). Member cards and profiles get
+# Connect / Accept / Message buttons, and "My network" above the directory lists invitations and connections.
+PATCHES += [
+    ("33", "function openModal(title,eyebrow,body,wide){",
+     "function openPage(title,eyebrow,body){closeModal();setDirectoryVisible(false);setCurrentMemberLink(()=>false);"
+     "$('#memberViewTitle').textContent=title;$('#memberViewBody').innerHTML='<div class=\"iph-editpage\"><p class=\"iph-editpage-eyebrow\">'+eyebrow+'</p>'+body+'</div>';"
+     "$('#sec-member-views').classList.add('iph-editing');document.getElementById('sec-network')?.setAttribute('hidden','');"
+     "$('#memberViewTitle').focus({preventScroll:true});window.scrollTo({top:0});try{parent.scrollTo({top:0})}catch(_){}}\n"
+     "function openModal(title,eyebrow,body,wide){"),
+    ("33", "function closeModal(){$('#modalRoot').innerHTML='';",
+     "function closeModal(){if($('#memberViewBody .iph-editpage')){$('#sec-member-views').classList.remove('iph-editing');$('#memberViewBody').innerHTML='';"
+     "document.getElementById('sec-network')?.removeAttribute('hidden');showDirectory();window.scrollTo({top:0})}$('#modalRoot').innerHTML='';"),
+    ("33", "openModal(edit?'Edit your profile':'Register',", "(edit?openPage:openModal)(edit?'Edit your profile':'Register',"),
+    ("33", "   ${row('rLicensed','PRC license',false,", "   ${edit?'':row('rLicensed','PRC license',false,"),
+    ("33", "$('#rLicensed').addEventListener('change',()=>{licSync();if($('#rLicensed').checked)$('#rLicense').focus()});licSync();",
+     "if($('#rLicensed')){$('#rLicensed').addEventListener('change',()=>{licSync();if($('#rLicensed').checked)$('#rLicense').focus()});licSync()}"),
+    ("33", "licensed:$('#rLicensed').checked,license:$('#rLicense').value.replace(/\\D/g,''),",
+     "licensed:$('#rLicensed')?$('#rLicensed').checked:!!p.licensed,license:$('#rLicense')?$('#rLicense').value.replace(/\\D/g,''):(p.license||''),"),
+    ("33", ">View profile</button>\n  </article>",
+     ">View profile</button>\n  ${member.you?'':`<span class=\"iph-conn\" data-conn-user=\"${safe(member.username)}\"></span>`}</article>"),
+    ("33", ":`<button class=\"btn btn-outline btn-sm\" data-report=\"profile of ${safe(member.name)}\" type=\"button\">Report</button>`}",
+     ":`<span class=\"iph-conn\" data-conn-user=\"${safe(member.username)}\" data-conn-full></span><button class=\"btn btn-outline btn-sm\" data-report=\"profile of ${safe(member.name)}\" type=\"button\">Report</button>`}"),
+]
+
+_MEMBERS_CONNECT = r"""<style id="iph-connect">
+.iph-conn{display:flex;flex-wrap:wrap;gap:8px}.mcard .iph-conn{margin-top:8px}.mcard .iph-conn .btn{flex:1}
+.phead .iph-conn{margin-bottom:8px}
+#sec-network{margin-bottom:24px}#sec-network[hidden]{display:none!important}
+.iph-net{background:#fff;border:1px solid #e8e8ed;border-radius:16px;padding:20px}
+.iph-net h3{margin:0 0 10px;font-size:15px;font-weight:600}.iph-net h3 span{color:#6e6e73;font-weight:400}
+.iph-net p.hint{margin:0;color:#6e6e73;font-size:14px}
+.iph-net-group+.iph-net-group{margin-top:18px;padding-top:18px;border-top:1px solid #e8e8ed}
+.iph-net-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.iph-net-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #e8e8ed;border-radius:12px;min-width:0}
+.iph-net-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#e8f2ff;color:#0071e3;font-weight:700;font-size:14px}
+.iph-net-av img{width:100%;height:100%;object-fit:cover}
+.iph-net-who{flex:1;min-width:0}.iph-net-who b,.iph-net-who button{display:block;font-size:14px;font-weight:600;color:#1d1d1f;text-align:left;background:none;border:0;padding:0;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.iph-net-who button:hover{color:#0071e3;text-decoration:underline}
+.iph-net-who small{display:block;color:#6e6e73;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iph-net-acts{display:flex;gap:6px;flex:none}
+#sec-member-views.iph-editing #memberViewBody{background:#fff;border:1px solid #e8e8ed;border-radius:16px;padding:24px}
+.iph-editpage-eyebrow{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#6e6e73}
+</style>
+<script>
+(function(){
+  'use strict';
+  const C=()=>{try{return parent.IPH_CONNECT||null}catch(_){return null}};
+  const M=()=>{try{return parent.IPH_MESSENGER||null}catch(_){return null}};
+  const A=()=>{try{return parent.IPH_ACCOUNT||null}catch(_){return null}};
+  const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const signedIn=()=>!!(A()&&A().user);
+  const btn=(cls,act,label,user,extra='')=>`<button class="btn ${cls} btn-sm" type="button" data-conn="${act}" data-user="${h(user)}"${extra}>${label}</button>`;
+  function buttons(user,full){
+    const c=C(),st=c&&signedIn()?c.status(user):'none';
+    if(st==='self')return '';
+    if(st==='connected')return btn('btn-primary','message','Message',user)+(full?btn('btn-outline','remove','Remove connection',user,' data-confirm="1"'):'');
+    if(st==='out')return btn('btn-outline','remove','Pending · Withdraw',user);
+    if(st==='in')return btn('btn-primary','accept','Accept',user)+btn('btn-outline','remove','Decline',user);
+    return btn('btn-primary','request','Connect',user);
+  }
+  function fill(){
+    document.querySelectorAll('.iph-conn[data-conn-user]').forEach(el=>{
+      const html=buttons(el.dataset.connUser,el.hasAttribute('data-conn-full'));
+      if(el.dataset.html!==html){el.dataset.html=html;el.innerHTML=html}
+    });
+  }
+  const av=p=>p.photo&&/^data:image\/(jpeg|png|webp);base64,/.test(p.photo)?`<span class="iph-net-av"><img src="${h(p.photo)}" alt=""></span>`
+    :`<span class="iph-net-av" aria-hidden="true">${h(String(p.name||p.username||'').replace(/^Engr\.\s+/,'').split(/\s+/).filter(Boolean).map(w=>[...w][0]).slice(0,2).join('').toUpperCase())}</span>`;
+  const row=(p,acts)=>`<div class="iph-net-row">${av(p)}<div class="iph-net-who"><button type="button" data-net-profile="${h(p.username)}">${h(p.name||'@'+p.username)}</button><small>${h([p.title,p.discipline].filter(Boolean).join(' · ')||'InhinyeroPH member')}</small></div><div class="iph-net-acts">${acts}</div></div>`;
+  function network(){
+    let sec=document.getElementById('sec-network');
+    const dir=document.getElementById('sec-directory');
+    if(!dir)return;
+    if(!sec){sec=document.createElement('section');sec.id='sec-network';sec.setAttribute('aria-labelledby','netTitle');dir.before(sec)}
+    const c=C();
+    if(!signedIn()||!c){sec.innerHTML='';sec.hidden=true;return}
+    if(document.querySelector('#memberViewBody .iph-editpage'))sec.hidden=true;else sec.hidden=false;
+    const inc=c.incoming,con=c.connections,out=c.outgoing;
+    const groups=[];
+    if(inc.length)groups.push(`<div class="iph-net-group"><h3>Invitations <span>${inc.length}</span></h3><div class="iph-net-list">${inc.map(p=>row(p,btn('btn-primary','accept','Accept',p.username)+btn('btn-outline','remove','Decline',p.username))).join('')}</div></div>`);
+    if(con.length)groups.push(`<div class="iph-net-group"><h3>Your connections <span>${con.length}</span></h3><div class="iph-net-list">${con.map(p=>row(p,btn('btn-outline','message','Message',p.username))).join('')}</div></div>`);
+    if(out.length)groups.push(`<div class="iph-net-group"><h3>Sent requests <span>${out.length}</span></h3><div class="iph-net-list">${out.map(p=>row(p,btn('btn-outline','remove','Withdraw',p.username))).join('')}</div></div>`);
+    const html=`<div class="member-section-head"><h2 id="netTitle" tabindex="-1">My network</h2></div><div class="iph-net">${groups.join('')||'<p class="hint">Connect with engineers in the directory below. Once you are connected, you can message each other and see each other’s posts and forum discussions.</p>'}</div>`;
+    if(sec.dataset.html!==html){sec.dataset.html=html;sec.innerHTML=html}
+  }
+  function refresh(){fill();network()}
+  document.addEventListener('click',async e=>{
+    const p=e.target.closest('[data-net-profile]');
+    if(p){const u=p.dataset.netProfile;if(typeof byUser==='function'&&byUser(u))openProfile(u);return}
+    const b=e.target.closest('[data-conn]');if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    const c=C(),user=b.dataset.user,act=b.dataset.conn;
+    if(act==='message'){closeModal();M()&&M().openWith(user);return}
+    if(!signedIn()||!c){if(typeof openLogin==='function')openLogin();return}
+    if(b.dataset.confirm&&!confirm('Remove this connection? You will no longer be able to message each other.'))return;
+    b.disabled=true;
+    try{await c[act](user);if(typeof toast==='function')toast(act==='request'?(c.status(user)==='connected'?'You are now connected.':'Connection request sent.'):act==='accept'?'You are now connected.':act==='remove'?'Done.':'')}
+    catch(x){b.disabled=false;if(typeof toast==='function')toast(x.message)}
+    refresh();
+  },true);
+  let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(fill,30)}).observe(document.body,{childList:true,subtree:true});
+  try{parent.document.addEventListener('iph:connections',()=>{try{refresh()}catch(_){}})}catch(_){}
+  try{A()&&A().onChange(()=>setTimeout(()=>{const c=C();if(c)c.refresh();refresh()},0))}catch(_){}
+  // A notification asked for someone's profile (connect.js sets this, then opens #members).
+  setInterval(()=>{
+    let u;try{u=sessionStorage.getItem('iph_open_profile')}catch(_){return}
+    if(!u||typeof byUser!=='function')return;
+    if(byUser(u)){sessionStorage.removeItem('iph_open_profile');openProfile(u)}
+    else if(!window.__iphProfileWait){window.__iphProfileWait=Date.now()}
+    else if(Date.now()-window.__iphProfileWait>8000){sessionStorage.removeItem('iph_open_profile');window.__iphProfileWait=0;document.getElementById('sec-network')?.scrollIntoView({block:'start'})}
+  },500);
+  const c=C();if(c)c.refresh();
+  refresh();
+})();
+</script>"""
+
+PAGE_PATCHES += [
+    ("pages/members.html", '<button class="btn btn-primary" data-act="register" type="button">Join Directory</button>', ''),
+    ("pages/members.html", "</body>", _MEMBERS_CONNECT + "</body>"),
+]
+
+# Forum: "Applicable code or standard" and "Engineering tags" become optional, "Others" is added to the
+# discipline list (its own forum) and to every subforum list, and a thread can be opened from the feed or a
+# notification (connect.js sets iph_open_thread, then opens #forums).
+PATCHES += [
+    ("32", "const FORUMS=CATEGORIES.flatMap(",
+     "CATEGORIES.push({id:'others',name:'H. Others',forums:[{id:'others',name:'Others',subs:['General Discussion']}]});"
+     "CATEGORIES.forEach(c=>c.forums.forEach(f=>{if(!f.subs.includes('Others'))f.subs.push('Others')}));\n"
+     "const FORUMS=CATEGORIES.flatMap("),
+    ("32", '<label for="aStd">Applicable code or standard *</label><input id="aStd" maxlength="160" placeholder="e.g., IEC 60364-5-52; client specification" required ',
+     '<label for="aStd">Applicable code or standard <span>(optional)</span></label><input id="aStd" maxlength="160" placeholder="e.g., IEC 60364-5-52; client specification" '),
+    ("32", '<label for="aTags">Engineering tags *</label><input id="aTags" maxlength="120" placeholder="e.g., cable sizing, voltage drop" required ',
+     '<label for="aTags">Engineering tags <span>(optional)</span></label><input id="aTags" maxlength="120" placeholder="e.g., cable sizing, voltage drop" '),
+    ("32", "if(!v.tags.length){er.textContent='Add at least one engineering tag.';er.hidden=false;return}\n", "\n"),
+    ("32", "<dt>Applicable code or standard</dt><dd>${esc(t.standard||'Not stated')}</dd>",
+     "${t.standard?`<dt>Applicable code or standard</dt><dd>${esc(t.standard)}</dd>`:''}"),
+]
+
+_FORUM_OPEN_THREAD = r"""<script>
+(function(){
+  // Open a discussion asked for from the home feed or a notification, once the forum data has loaded.
+  let since=0;
+  setInterval(()=>{
+    let id;try{id=sessionStorage.getItem('iph_open_thread')}catch(_){return}
+    if(!id){since=0;return}
+    if(typeof allThreads==='function'&&allThreads().some(t=>t.id===id)){sessionStorage.removeItem('iph_open_thread');since=0;
+      try{closeModal()}catch(_){}openThread(id);window.scrollTo({top:0})}
+    else if(!since)since=Date.now();
+    else if(Date.now()-since>10000){sessionStorage.removeItem('iph_open_thread');since=0;if(typeof toast==='function')toast('That discussion is no longer available.')}
+  },400);
+})();
+</script>"""
+
+PAGE_PATCHES += [("pages/forums.html", "</body>", _FORUM_OPEN_THREAD + "</body>")]

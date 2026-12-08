@@ -1,0 +1,317 @@
+/* InhinyeroPH connections and notifications.
+   window.IPH_CONNECT: the signed-in member's connections and connection requests (/api/connections in src/worker.js),
+   shared by the header, the feed, Messages and the framed Members page (which reaches it as parent.IPH_CONNECT).
+   window.IPH_NOTIFY: the bell in the header. It opens a small floating list of notifications (/api/notifications):
+   connection requests and acceptances, new posts and forum discussions from connections, messages from connections,
+   and site announcements. Admins can send an announcement to every member from the same list. */
+(function () {
+  'use strict';
+  if (window.IPH_CONNECT) return;
+  const A = window.IPH_ACCOUNT || null;
+  const me = () => (A && A.user) || null;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  async function api(method, path, body) {
+    const r = await fetch(path, {
+      method, credentials: 'same-origin',
+      headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined,
+    });
+    let d = {};
+    try { d = await r.json(); } catch (_) {}
+    if (!r.ok) { const e = new Error(d.error || 'Request failed (' + r.status + ').'); e.status = r.status; throw e; }
+    return d;
+  }
+
+  // ---------------------------------------------------------------- connections
+  const C = { connections: [], incoming: [], outgoing: [], loaded: false, byUser: new Map(), byId: new Map() };
+  const listeners = new Set();
+  function setLists(d) {
+    C.connections = d.connections || []; C.incoming = d.incoming || []; C.outgoing = d.outgoing || []; C.loaded = true;
+    C.byUser = new Map(); C.byId = new Map();
+    for (const [list, st] of [[C.connections, 'connected'], [C.incoming, 'in'], [C.outgoing, 'out']]) {
+      for (const p of list) { C.byUser.set(p.username, st); C.byId.set(p.memberId || p.id, st); }
+    }
+    listeners.forEach(fn => { try { fn(); } catch (e) { console.error(e); } });
+    document.dispatchEvent(new CustomEvent('iph:connections'));
+  }
+  let loading = null;
+  function refresh() {
+    if (!me()) { setLists({}); C.loaded = false; return Promise.resolve(); }
+    if (!loading) loading = api('GET', '/api/connections').then(setLists, () => {}).finally(() => { loading = null; });
+    return loading;
+  }
+  // 'self' | 'connected' | 'in' (they asked you) | 'out' (you asked) | 'none'
+  function status(key) {
+    const u = me();
+    if (!u || !key) return 'none';
+    if (key === u.id || key === u.username) return 'self';
+    return C.byUser.get(key) || C.byId.get(key) || 'none';
+  }
+  async function act(kind, username) {
+    if (!me()) { signIn(); throw new Error('Please sign in first.'); }
+    const d = await api('POST', '/api/connections/' + kind, { username });
+    setLists(d);
+    return d;
+  }
+  const CONNECT = {
+    get loaded() { return C.loaded; },
+    get connections() { return C.connections; },
+    get incoming() { return C.incoming; },
+    get outgoing() { return C.outgoing; },
+    status, refresh,
+    request: u => act('request', u), accept: u => act('accept', u), remove: u => act('remove', u),
+    onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+  };
+  window.IPH_CONNECT = CONNECT;
+
+  function signIn() { const b = document.getElementById('loginButton'); if (b) b.click(); else location.hash = '#members-login'; }
+
+  // Opening something on another page: the hash change is what the site's router listens to.
+  function go(hash) {
+    if (location.hash === hash) window.dispatchEvent(new HashChangeEvent('hashchange'));
+    else location.hash = hash;
+  }
+  // The framed Forum and Members pages pick these up when they show (patches.py).
+  function openThread(id) { try { sessionStorage.setItem('iph_open_thread', id); } catch (_) {} go('#forums'); }
+  function openProfile(username) { try { sessionStorage.setItem('iph_open_profile', username); } catch (_) {} go('#members'); }
+  CONNECT.openThread = openThread; CONNECT.openProfile = openProfile;
+
+  // ---------------------------------------------------------------- notifications
+  const HUES = [211, 262, 330, 24, 145, 188, 45, 290];
+  function avatar(p, size = 44) {
+    const st = `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.36)}px`;
+    if (!p) return `<span class="ntf-av ntf-av-site" style="${st}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span>`;
+    if (p.photo && /^data:image\/(jpeg|png|webp);base64,/.test(p.photo)) return `<span class="ntf-av" style="${st}"><img src="${esc(p.photo)}" alt=""></span>`;
+    const ini = p.name ? String(p.name).replace(/^Engr\.\s+/, '').split(/\s+/).filter(Boolean).map(w => [...w][0]).slice(0, 2).join('').toUpperCase() : (p.username || '').slice(0, 2);
+    let h = 0; for (const c of p.username || '') h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const hue = HUES[h % HUES.length];
+    return `<span class="ntf-av" style="${st};background:hsl(${hue} 70% 92%);color:hsl(${hue} 55% 38%)" aria-hidden="true">${esc(ini)}</span>`;
+  }
+  const TYPE_ICON = {
+    connect_request: ['#0071e3', '<path d="M15 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="8.5" cy="7" r="3.5"/><path d="M19 8v6m3-3h-6"/>'],
+    connect_accept: ['#1e8e3e', '<path d="M15 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="8.5" cy="7" r="3.5"/><path d="m16 11 2 2 4-4"/>'],
+    feed_post: ['#0071e3', '<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>'],
+    forum_post: ['#8e44ad', '<path d="M3 4h14v11H9l-6 4zM19 8h2v11h-3l-4 3v-4"/>'],
+    announcement: ['#e8710a', '<path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/>'],
+    message: ['#0071e3', '<path d="M12 2.5 19.8 7v9L12 20.5l-3.1-1.8L4.5 21.5l.9-4.8L4.2 16V7Z"/>'],
+  };
+  const nameOf = n => (n.actor && (n.actor.name || '@' + n.actor.username)) || 'A former member';
+  function textOf(n) {
+    const who = `<b>${esc(nameOf(n))}</b>`, q = n.text ? `“${esc(n.text)}”` : '';
+    switch (n.type) {
+      case 'connect_request': return `${who} wants to connect with you.`;
+      case 'connect_accept': return `${who} accepted your connection request. You can now message each other.`;
+      case 'feed_post': return `${who} shared a new post${q ? ': ' + q : '.'}`;
+      case 'forum_post': return `${who} started a forum discussion${q ? ': ' + q : '.'}`;
+      case 'message': return `${who} sent you a message${q ? ': ' + q : '.'}`;
+      case 'announcement': return `<b>Announcement</b>${n.actor ? ` from ${esc(nameOf(n))}` : ''}: ${esc(n.text)}`;
+      default: return esc(n.text);
+    }
+  }
+  function ago(ts) {
+    const s = Math.max(0, (Date.now() - ts) / 1000);
+    if (s < 60) return 'Just now';
+    if (s < 3600) return Math.floor(s / 60) + 'm';
+    if (s < 86400) return Math.floor(s / 3600) + 'h';
+    if (s < 7 * 86400) return Math.floor(s / 86400) + 'd';
+    if (s < 30 * 86400) return Math.floor(s / (7 * 86400)) + 'w';
+    return new Intl.DateTimeFormat('en-PH', { month: 'short', day: 'numeric' }).format(new Date(ts));
+  }
+
+  const N = { open: false, items: [], loaded: false, error: '', filter: 'all', unseen: 0, timer: null, anchor: null };
+  const panel = document.createElement('section');
+  panel.className = 'ntf-panel'; panel.id = 'iphNotifications'; panel.hidden = true;
+  panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Notifications');
+  const mount = () => document.body.appendChild(panel);
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  function setUnseen(n) {
+    N.unseen = n;
+    document.querySelectorAll('[data-top="notif"], [data-top="notif-m"]').forEach(b => {
+      let badge = b.querySelector('.iphh-count');
+      if (!badge) { badge = document.createElement('b'); badge.className = 'iphh-count'; b.append(badge); }
+      badge.hidden = !n; badge.textContent = n > 99 ? '99+' : String(n);
+      b.setAttribute('aria-label', n ? `Notifications, ${n} new` : 'Notifications');
+    });
+  }
+
+  function itemHtml(n) {
+    const [color, path] = TYPE_ICON[n.type] || TYPE_ICON.announcement;
+    const actions = n.type === 'connect_request' && n.pending && n.actor
+      ? `<span class="ntf-acts"><button type="button" class="ntf-btn primary" data-accept="${esc(n.actor.username)}">Accept</button><button type="button" class="ntf-btn" data-decline="${esc(n.actor.username)}">Decline</button></span>` : '';
+    return `<div class="ntf-item${n.read ? '' : ' unread'}" role="listitem"><button type="button" class="ntf-open" data-open="${esc(n.id)}">
+      <span class="ntf-pic">${avatar(n.type === 'announcement' ? null : n.actor)}<span class="ntf-type" style="background:${color}"><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg></span></span>
+      <span class="ntf-body"><span class="ntf-text">${textOf(n)}</span><span class="ntf-when${n.read ? '' : ' new'}">${esc(ago(n.created))}</span></span>
+      ${n.read ? '' : '<span class="ntf-dot" aria-label="Unread"></span>'}</button>${actions}</div>`;
+  }
+
+  function render() {
+    if (!N.open) return;
+    const u = me();
+    let body;
+    if (!u) body = `<div class="ntf-empty"><h3>See what’s new for you</h3><p>Sign in to get notified about connection requests, messages, and posts from your connections.</p><button type="button" class="ntf-btn primary" data-signin>Sign in</button></div>`;
+    else if (!N.loaded && !N.error) body = '<div class="ntf-loading" role="status"><span></span><span></span><span></span></div>';
+    else if (N.error && !N.items.length) body = `<p class="ntf-note">${esc(N.error)}</p>`;
+    else {
+      const list = N.filter === 'unread' ? N.items.filter(n => !n.read) : N.items;
+      const fresh = list.filter(n => Date.now() - n.created < 86400000), older = list.filter(n => Date.now() - n.created >= 86400000);
+      body = list.length
+        ? (fresh.length ? `<h3 class="ntf-sub">New</h3>${fresh.map(itemHtml).join('')}` : '') + (older.length ? `<h3 class="ntf-sub">Earlier</h3>${older.map(itemHtml).join('')}` : '')
+        : `<div class="ntf-empty"><h3>${N.filter === 'unread' ? 'You’re all caught up' : 'No notifications yet'}</h3><p>${N.filter === 'unread' ? 'You have read every notification.' : 'Connect with other engineers to hear about their posts, forum discussions and messages.'}</p>${N.filter === 'unread' ? '' : '<a class="ntf-btn primary" href="#members" data-close>Find members</a>'}</div>`;
+    }
+    const admin = u && u.role === 'admin';
+    panel.innerHTML = `<header class="ntf-head"><h2>Notifications</h2>${u ? `<button type="button" class="ntf-link" data-readall${N.items.some(n => !n.read) ? '' : ' disabled'}>Mark all as read</button>` : ''}</header>
+      ${u ? `<div class="ntf-tabs" role="tablist"><button type="button" role="tab" aria-selected="${N.filter === 'all'}" data-filter="all">All</button><button type="button" role="tab" aria-selected="${N.filter === 'unread'}" data-filter="unread">Unread</button>
+        ${admin ? '<button type="button" class="ntf-announce" data-announce>+ Announcement</button>' : ''}</div>` : ''}
+      <div class="ntf-list" role="list">${body}</div>`;
+  }
+
+  function place() {
+    const b = N.anchor && N.anchor.isConnected ? N.anchor.getBoundingClientRect() : null;
+    const w = Math.min(380, window.innerWidth - 16);
+    panel.style.width = w + 'px';
+    const top = b ? b.bottom + 6 : 70;
+    panel.style.top = top + 'px';
+    panel.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, b ? b.right - w : window.innerWidth - w - 8)) + 'px';
+    panel.style.maxHeight = Math.max(240, window.innerHeight - top - 12) + 'px';
+  }
+
+  async function load() {
+    if (!me()) return;
+    try {
+      const d = await api('GET', '/api/notifications');
+      N.items = d.items; N.loaded = true; N.error = '';
+    } catch (e) { N.error = e.status === 401 ? 'Please sign in again to see your notifications.' : e.message; N.loaded = true; }
+    render();
+  }
+
+  function open(anchor) {
+    N.anchor = anchor || document.querySelector('[data-top="notif"]');
+    N.open = true; panel.hidden = false;
+    document.querySelectorAll('[data-top="notif"], [data-top="notif-m"]').forEach(b => b.setAttribute('aria-expanded', 'true'));
+    place(); render();
+    if (me()) {
+      load().then(() => {
+        if (N.unseen || N.items.some(n => !n.seen)) { setUnseen(0); api('POST', '/api/notifications/seen').catch(() => {}); }
+      });
+      refresh();
+    }
+    setTimeout(() => panel.querySelector('[data-filter], [data-signin], button')?.focus({ preventScroll: true }), 0);
+  }
+  function close(focusBack) {
+    if (!N.open) return;
+    N.open = false; panel.hidden = true;
+    document.querySelectorAll('[data-top="notif"], [data-top="notif-m"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    if (focusBack && N.anchor) N.anchor.focus();
+  }
+  const toggle = anchor => (N.open ? close() : open(anchor));
+
+  function follow(n) {
+    close();
+    switch (n.type) {
+      case 'feed_post': go('#post-' + n.target); break;
+      case 'forum_post': openThread(n.target); break;
+      case 'message': if (window.IPH_MESSENGER && n.actor) window.IPH_MESSENGER.openWith(n.actor.username); break;
+      case 'connect_request': case 'connect_accept': if (n.actor) openProfile(n.actor.username); break;
+      case 'announcement':
+        if (/^#[\w-]+$/.test(n.target)) go(n.target);
+        else if (/^\/[\w./#?=&-]*$/.test(n.target)) location.href = n.target;
+        else if (/^https:\/\//.test(n.target)) window.open(n.target, '_blank', 'noopener');
+        break;
+    }
+  }
+
+  panel.addEventListener('click', async e => {
+    const t = e.target;
+    let el;
+    if ((el = t.closest('[data-signin]'))) { close(); signIn(); return; }
+    if ((el = t.closest('[data-close]'))) { close(); return; }
+    if ((el = t.closest('[data-filter]'))) { N.filter = el.dataset.filter; render(); panel.querySelector(`[data-filter="${N.filter}"]`)?.focus(); return; }
+    if ((el = t.closest('[data-readall]'))) {
+      N.items.forEach(n => { n.read = true; }); render();
+      api('POST', '/api/notifications/read', { all: true }).catch(() => {});
+      return;
+    }
+    if ((el = t.closest('[data-announce]'))) { close(); announce(); return; }
+    if ((el = t.closest('[data-accept], [data-decline]'))) {
+      const user = el.dataset.accept || el.dataset.decline, yes = !!el.dataset.accept;
+      el.closest('.ntf-acts').querySelectorAll('button').forEach(b => { b.disabled = true; });
+      try {
+        await (yes ? CONNECT.accept(user) : CONNECT.remove(user));
+        N.items.forEach(n => { if (n.type === 'connect_request' && n.actor && n.actor.username === user) { n.pending = false; n.read = true; } });
+        if (!yes) N.items = N.items.filter(n => !(n.type === 'connect_request' && n.actor && n.actor.username === user));
+        render();
+      } catch (x) { alert(x.message); render(); }
+      return;
+    }
+    if ((el = t.closest('[data-open]'))) {
+      const n = N.items.find(x => x.id === el.dataset.open);
+      if (!n) return;
+      if (!n.read) { n.read = true; api('POST', '/api/notifications/read', { id: n.id }).catch(() => {}); }
+      follow(n);
+    }
+  });
+  panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(true); } });
+  document.addEventListener('click', e => {
+    if (!N.open || panel.contains(e.target) || e.target.closest('[data-top="notif"], [data-top="notif-m"]')) return;
+    close();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && N.open) close(true); });
+  window.addEventListener('resize', () => { if (N.open) place(); });
+  window.addEventListener('hashchange', () => close());
+
+  // ---------------------------------------------------------------- announcements (admins)
+  function announce() {
+    document.querySelector('dialog.ntf-dialog')?.remove();
+    const d = document.createElement('dialog');
+    d.className = 'ntf-dialog';
+    d.innerHTML = `<form method="dialog" novalidate><header class="ntf-head"><h2>New announcement</h2><button type="button" class="ntf-x" aria-label="Close" data-x>×</button></header>
+      <p class="ntf-note" style="padding:0">Every member gets this in their notifications.</p>
+      <label class="ntf-field">Message<textarea name="text" maxlength="300" required rows="4" placeholder="e.g. The November board exam results are out. See Exam Trends for the pass rates."></textarea></label>
+      <label class="ntf-field"><span>Link <small>(optional)</small></span><input name="link" maxlength="300" placeholder="#prc-statistics, /privacy or https://…"></label>
+      <p class="ntf-err" hidden></p>
+      <div class="ntf-dacts"><button type="button" class="ntf-btn" data-x>Cancel</button><button type="submit" class="ntf-btn primary">Send to all members</button></div></form>`;
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]')) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    const f = d.querySelector('form');
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const er = f.querySelector('.ntf-err'), btn = f.querySelector('[type=submit]');
+      const v = { text: f.text.value.trim(), link: f.link.value.trim() };
+      if (v.text.length < 5) { er.textContent = 'Write at least 5 characters.'; er.hidden = false; return; }
+      btn.disabled = true; er.hidden = true;
+      try { const r = await api('POST', '/api/notifications/announce', v); d.close(); alert(`Announcement sent to ${r.sent} ${r.sent === 1 ? 'member' : 'members'}.`); poll(true); }
+      catch (x) { er.textContent = x.message; er.hidden = false; btn.disabled = false; }
+    });
+    d.showModal();
+    f.text.focus();
+  }
+
+  // ---------------------------------------------------------------- polling
+  // The new-notification count every 30 s while the page is visible; the list itself loads when the bell opens.
+  async function poll(now) {
+    clearTimeout(N.timer);
+    if (!me()) { setUnseen(0); return; }
+    if (now === true || !document.hidden) {
+      try {
+        const d = await api('GET', '/api/notifications/count');
+        if (d.unseen !== N.unseen) { if (d.unseen > N.unseen) refresh(); setUnseen(d.unseen); if (N.open) load(); }
+      } catch (_) {}
+    }
+    N.timer = setTimeout(poll, 30000);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && me()) poll(true); });
+
+  let lastUser;
+  function onAccount() {
+    const id = me() ? me().id : null;
+    if (id === lastUser) return;
+    lastUser = id;
+    N.items = []; N.loaded = false; N.error = '';
+    setUnseen(0); refresh(); poll(true); render();
+  }
+  if (A) { A.onChange(onAccount); if (A.ready) A.ready.then(onAccount, onAccount); }
+
+  window.IPH_NOTIFY = { open, close, toggle, refresh: () => poll(true), get unseen() { return N.unseen; } };
+})();

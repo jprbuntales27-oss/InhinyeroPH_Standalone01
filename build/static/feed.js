@@ -1,6 +1,8 @@
 /* InhinyeroPH home news feed.
    A LinkedIn-style home page: members post, and other members mark posts Helpful, comment, share, save and report.
-   Posts, comments and Helpful marks live on the server (/api/feed, src/worker.js); Save and Follow stay in this browser.
+   Posts, comments and Helpful marks live on the server (/api/feed, src/worker.js); Save stays in this browser.
+   "+ Connect" on a post sends a connection request (connect.js). "For you" mixes posts from your connections, in random
+   order, with the latest posts from everyone else. New forum discussions appear here too, as forum cards.
    The feed fills #iphFeed, which build/patches.py adds at the top of <main>. While Home is showing, body has the class
    iph-home and feed.css hides the old landing sections; any link to one of them shows the landing page again. */
 (function () {
@@ -28,8 +30,9 @@
   ];
   const SUGGESTED = [['Data Center Design', 'Infrastructure & critical power'], ['PRC Board Exams', 'Licensure & career preparation'], ['Power System Analysis', 'Electrical engineering']];
   const REPORT_REASONS = ['Incorrect or unsafe technical content', 'Confidential or proprietary information', 'Disrespectful behaviour', 'Spam or promotion', 'Not a real name or impersonation', 'Other'];
-  const TABS = [['all', 'For you'], ['following', 'Following'], ['question', 'Questions'], ['unanswered', 'Unanswered'], ['saved', 'Saved']];
-  const KEY_SAVED = 'iph_feed_saved', KEY_FOLLOW = 'iph_feed_following';
+  const TABS = [['all', 'For you'], ['connections', 'Connections'], ['question', 'Questions'], ['unanswered', 'Unanswered'], ['saved', 'Saved']];
+  const KEY_SAVED = 'iph_feed_saved';
+  const FORUM_KIND = { label: 'Forum', meta: 'Forum discussion' };
 
   const ICONS = {
     bolt: '<path d="m13 2-9 12h7l-1 8 10-12h-7z"/>',
@@ -78,10 +81,13 @@
     tab: 'all', discipline: '', tag: '', q: '',
     posts: [], authors: {}, hasMore: false, loading: false, error: '', live: true,
     sidebars: null, open: new Set(), comments: {}, expanded: new Set(), shared: null, newCount: 0, reqId: 0,
+    page: 0, seed: 1,
   };
   const readList = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; } catch (_) { return []; } };
   const writeList = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v.slice(-300))); } catch (_) {} };
-  let saved = readList(KEY_SAVED), following = readList(KEY_FOLLOW);
+  let saved = readList(KEY_SAVED);
+  const CN = () => window.IPH_CONNECT || null;
+  const connStatus = id => (CN() ? CN().status(id) : 'none');
   const me = () => (A && A.user) || null;
   const myProfile = () => (A && A.profile) || {};
   // The signed-in member's own name as others see it ("Engr." first for PRC-licensed engineers).
@@ -132,10 +138,9 @@
   const headline = a => [a.title, a.discipline].filter(Boolean).join(' · ') || (a.former ? '' : 'InhinyeroPH member');
 
   // ---------------------------------------------------------------- page frame
-  const today = new Intl.DateTimeFormat('en-PH', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date());
   root.innerHTML = `<div class="iphf-wrap">
     <div class="iphf-intro"><div><div class="iphf-eyebrow">For Filipino engineers worldwide</div><h1>Engineering community</h1>
-      <p>Connect with peers. Share expertise. Build your career.</p></div><div class="iphf-date">${esc(today)}</div></div>
+      <p>Connect with peers. Share expertise. Build your career.</p></div></div>
     <div class="iphf-layout">
       <aside class="iphf-col iphf-left iphf-side" aria-label="Your profile and disciplines">
         <section class="iphf-card" id="iphfProfile"></section>
@@ -173,7 +178,8 @@
       <div class="iphf-stats"><div><b>${st.posts}</b><span>Posts</span></div><div><b>${st.helpful}</b><span>Helpful received</span></div></div>
       <a class="iphf-link" href="#members-profile">${ico('user')}<span>My profile</span></a>
       <button class="iphf-link${S.tab === 'saved' ? ' on' : ''}" type="button" data-tab="saved">${ico('save')}<span>Saved posts</span><span class="n">${saved.length}</span></button>
-      <button class="iphf-link${S.tab === 'following' ? ' on' : ''}" type="button" data-tab="following">${ico('like')}<span>Following</span><span class="n">${following.length}</span></button>
+      <button class="iphf-link${S.tab === 'connections' ? ' on' : ''}" type="button" data-tab="connections">${ico('user')}<span>Connections</span><span class="n">${CN() ? CN().connections.length : 0}</span></button>
+      ${CN() && CN().incoming.length ? `<a class="iphf-link" href="#members">${ico('like')}<span>Invitations</span><span class="n">${CN().incoming.length}</span></a>` : ''}
       <a class="iphf-link" href="#members-register">${ico('edit')}<span>Edit profile</span></a>
       <button class="iphf-link" type="button" data-signout>${ico('logout')}<span>Sign out</span></button></div>`;
   }
@@ -217,32 +223,34 @@
   // ---------------------------------------------------------------- posts
   function postHtml(p, opts = {}) {
     const a = author(p.author), own = p.own, isSaved = saved.includes(p.id), isOpen = S.open.has(p.id);
-    const followable = !own && !a.former;
-    const followingNow = following.includes(p.author);
+    const st = own || a.former ? 'self' : connStatus(p.author);
     const long = p.body.length > 360 || (p.body.match(/\n/g) || []).length > 5;
     const clamp = long && !S.expanded.has(p.id);
-    const kind = KINDS[p.kind] || KINDS.post;
+    const kind = p.kind === 'forum' ? FORUM_KIND : KINDS[p.kind] || KINDS.post, forum = p.kind === 'forum';
     return `<article class="iphf-card${opts.shared ? ' iphf-shared' : ''}" data-post="${esc(p.id)}">
       ${opts.shared ? '<div class="iphf-shared-label">Shared post</div>' : ''}
       <div class="iphf-post-head">${avatar(a)}<div class="iphf-meta"><strong>${esc(handle(a))}</strong>${roleBadge(a)}
         <div class="iphf-sub">${esc(headline(a))}</div>
         <div class="iphf-sub" title="${esc(fullDate(p.created))}">${esc(kind.meta)} · ${esc(p.discipline)} · ${esc(ago(p.created))}${p.edited ? ' · Edited' : ''}</div></div>
-        ${followable ? `<button class="iphf-follow${followingNow ? ' on' : ''}" type="button" data-act="follow" aria-pressed="${followingNow}">${followingNow ? 'Following' : '+ Follow'}</button>` : ''}
+        ${st === 'none' ? '<button class="iphf-conn" type="button" data-act="connect">+ Connect</button>'
+          : st === 'out' ? '<button class="iphf-conn pending" type="button" disabled>Pending</button>'
+          : st === 'in' ? '<button class="iphf-conn accept" type="button" data-act="accept">Accept</button>' : ''}
         <button class="iphf-menu-btn" type="button" data-act="menu" aria-label="More actions for this post" aria-haspopup="menu">${ico('dots')}</button></div>
       <div class="iphf-post-body">${p.tag ? `<button class="iphf-tag" type="button" data-topic="${esc(p.tag)}">#${esc(p.tag)}</button>` : ''}
         ${p.title ? `<h3>${esc(p.title)}</h3>` : ''}
         ${p.body ? `<div class="iphf-text${clamp ? ' clamp' : ''}">${linkify(p.body)}</div>${long ? `<button class="iphf-seemore" type="button" data-act="more">${clamp ? '…see more' : 'See less'}</button>` : ''}` : ''}
+        ${forum ? `<button class="iphf-attach" type="button" data-act="forum">${ico('forum')}<span><b>Join the discussion in the Forum</b><span>Read the replies and add your answer</span></span><span class="arrow">${ico('arrow')}</span></button>` : ''}
         ${p.kind === 'calculation' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Check it with Engineering Tools</b><span>Open the InhinyeroPH calculators</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
       </div>
       ${p.photo ? `<button class="iphf-photo" type="button" data-act="photo" aria-label="View photo full size"><img src="${photoUrl(p.photo)}" width="${+p.photo.w || 1}" height="${+p.photo.h || 1}" alt="Photo shared by ${esc(handle(a))}" loading="lazy" decoding="async"></button>` : ''}
-      <div class="iphf-counts"><span>${p.helpful} helpful</span><button type="button" data-act="comments">${p.comments} ${p.comments === 1 ? 'comment' : 'comments'}</button></div>
+      <div class="iphf-counts"><span>${p.helpful} helpful</span>${forum ? '<button type="button" data-act="forum">Forum discussion</button>' : `<button type="button" data-act="comments">${p.comments} ${p.comments === 1 ? 'comment' : 'comments'}</button>`}</div>
       <div class="iphf-actions">
         <button type="button" class="${p.mine ? 'on' : ''}" data-act="helpful" aria-pressed="${p.mine}"${own ? ' title="You cannot mark your own post"' : ''}>${ico('like')}Helpful</button>
-        <button type="button" class="${isOpen ? 'on' : ''}" data-act="comments" aria-expanded="${isOpen}">${ico('comment')}Comment</button>
+        ${forum ? `<button type="button" data-act="forum">${ico('forum')}Reply</button>` : `<button type="button" class="${isOpen ? 'on' : ''}" data-act="comments" aria-expanded="${isOpen}">${ico('comment')}Comment</button>`}
         <button type="button" data-act="share">${ico('share')}Share</button>
         <button type="button" class="${isSaved ? 'on' : ''}" data-act="save" aria-pressed="${isSaved}">${ico('save')}${isSaved ? 'Saved' : 'Save'}</button>
       </div>
-      ${isOpen ? commentsHtml(p) : ''}
+      ${isOpen && !forum ? commentsHtml(p) : ''}
     </article>`;
   }
 
@@ -264,7 +272,7 @@
 
   function emptyHtml() {
     const msg = {
-      following: ['No posts from people you follow', following.length ? 'The members you follow have not posted yet.' : 'Select “+ Follow” on a post to see that member’s posts here.'],
+      connections: ['No posts from your connections', CN() && CN().connections.length ? 'Your connections have not posted yet.' : 'Select “+ Connect” on a post, or find engineers on the Members page, to see their posts here.'],
       saved: ['No saved posts', 'Save helpful posts to build your own reference library.'],
       unanswered: ['No unanswered questions', 'Every question has at least one answer. Nice work, everyone.'],
       question: ['No questions yet', 'Ask the community about a design problem, a code requirement or the board exam.'],
@@ -311,7 +319,7 @@
   function query(extra = {}) {
     const q = new URLSearchParams();
     if (S.tab === 'saved') q.set('ids', saved.slice(-100).join(','));
-    if (S.tab === 'following') q.set('authors', following.slice(-100).join(','));
+    if (S.tab === 'connections') q.set('scope', 'connections');
     if (S.tab === 'question') q.set('kind', 'question');
     if (S.tab === 'unanswered') q.set('unanswered', '1');
     if (S.discipline) q.set('discipline', S.discipline);
@@ -321,18 +329,22 @@
     return q.toString();
   }
 
+  // "For you" with no filter, signed in: the server mixes connections' posts (shuffled with this seed) and the latest.
+  const mixed = () => S.tab === 'all' && !S.discipline && !S.tag && !S.q && !!me();
   async function load(more = false) {
     if (more && (S.loading || !S.hasMore)) return;
     const id = ++S.reqId;
     S.loading = true; S.error = '';
-    if (!more) { S.posts = []; S.hasMore = false; S.newCount = 0; }
+    if (!more) { S.posts = []; S.hasMore = false; S.newCount = 0; S.page = 0; S.seed = 1 + Math.floor(Math.random() * 2147483646); }
     renderFeed();
     try {
-      const extra = more ? { before: S.posts[S.posts.length - 1].created } : { sidebars: '1' };
+      const mix = mixed() ? { mix: '1', seed: S.seed, page: more ? S.page + 1 : 0 } : {};
+      const extra = more ? (mix.mix ? mix : { before: S.posts[S.posts.length - 1].created }) : { sidebars: '1', ...mix };
       const d = await api('GET', '/api/feed?' + query(extra));
       if (id !== S.reqId) return;
       Object.assign(S.authors, d.authors || {});
-      S.posts = more ? S.posts.concat(d.posts) : d.posts;
+      if (more && mix.mix) S.page++;
+      S.posts = more ? S.posts.concat(d.posts.filter(x => !S.posts.some(y => y.id === x.id))) : d.posts;
       S.hasMore = !!d.hasMore;
       if (!more) { S.sidebars = { top: d.top, trending: d.trending, me: d.me }; renderSidebars(); renderProfile(); }
     } catch (e) {
@@ -577,7 +589,7 @@
   function openMenu(btn, p) {
     closeMenu();
     const own = p.own, items = [['link', 'Copy link to post', 'copy']];
-    if (own) items.push(['edit', 'Edit post', 'edit']);
+    if (own && p.kind !== 'forum') items.push(['edit', 'Edit post', 'edit']);
     if (own || isMod()) items.push(['trash', 'Delete post', 'delete', 'danger']);
     if (!own) items.push(['flag', 'Report post', 'report']);
     menuEl = document.createElement('div');
@@ -595,7 +607,7 @@
       if (a === 'copy') share(p);
       if (a === 'edit') compose(p.kind, p);
       if (a === 'report') report('post', p.id, `feed post by ${handle(author(p.author))}${p.title ? ': ' + p.title : ''}`);
-      if (a === 'delete') confirmBox('Delete post?', own ? 'This removes your post and its comments from the feed for everyone.' : 'Remove this post for everyone? As a moderator, your name is recorded with the removal.', async () => {
+      if (a === 'delete') confirmBox(p.kind === 'forum' ? 'Delete discussion?' : 'Delete post?', p.kind === 'forum' ? 'This deletes the forum discussion and its replies for everyone, here and in the Forum.' : own ? 'This removes your post and its comments from the feed for everyone.' : 'Remove this post for everyone? As a moderator, your name is recorded with the removal.', async () => {
         await api('DELETE', '/api/feed/posts/' + encodeURIComponent(p.id));
         S.posts = S.posts.filter(x => x.id !== p.id);
         if (S.shared && S.shared.id === p.id) S.shared = null;
@@ -665,11 +677,16 @@
       if (S.tab === 'saved' && !saved.includes(p.id)) { S.posts = S.posts.filter(x => x.id !== p.id); renderFeed(); } else redrawPost(p.id);
       renderProfile(); return;
     }
-    if (act === 'follow') {
-      const on = !following.includes(p.author);
-      following = on ? [...following, p.author] : following.filter(x => x !== p.author); writeList(KEY_FOLLOW, following);
-      toast(on ? `Following ${handle(author(p.author))}.` : `Unfollowed ${handle(author(p.author))}.`);
-      renderFeed(); renderProfile(); return;
+    if (act === 'forum') { if (p.thread && CN()) CN().openThread(p.thread); return; }
+    if (act === 'connect' || act === 'accept') {
+      if (!needUser() || !CN()) return;
+      const who = author(p.author);
+      el.disabled = true;
+      try {
+        await (act === 'connect' ? CN().request(who.username) : CN().accept(who.username));
+        toast(act === 'connect' ? (connStatus(p.author) === 'connected' ? `You are now connected with ${handle(who)}.` : `Connection request sent to ${handle(who)}.`) : `You are now connected with ${handle(who)}.`);
+      } catch (x) { el.disabled = false; toast(x.message); }
+      return;
     }
     if (act === 'comments') {
       if (S.open.has(p.id)) S.open.delete(p.id);
@@ -765,6 +782,9 @@
   });
   if (landingTarget(location.hash)) landing = true;
   syncHome();
+
+  // Connection buttons and counts follow the member's connections (connect.js).
+  document.addEventListener('iph:connections', () => { renderProfile(); if (S.posts.length || S.shared) renderFeed(); });
 
   // ---------------------------------------------------------------- start
   renderAll();
