@@ -168,3 +168,31 @@ it is reserved for the founder's profile.
 - To add a tool: add it to the tools list in the source page, build, apply migrations, deploy. The post appears by itself.
 - To skip announcing a tool, insert its id first:
   `INSERT INTO feed_tool_announcements (tool_id, name, created_at) VALUES ('<id>', '<name>', 0);`
+
+## InhinyeroPH names, comment reactions, notifications, registration, admin, group chat, online map (migration 0011)
+- Header and labels use InhinyeroPH names: Engineering Feed, My Community, Engineering Academy, Career Hub,
+  Engineer Connect, Professional Connections, Direct Message (`static/header.js`, `build/patches.py`).
+- Comments in the feed have the same six reactions as posts (`feed_comment_reactions`).
+- The bell tells members when someone comments on or reacts to their post, reacts to their comment, replies to their
+  forum discussion, or marks their forum reply helpful; and about new group messages.
+- Register and Edit profile open on the Members page (no pop-up). Institution (from `static/institutions.json`, made
+  from the CHED list of higher education institutions, with "Others" + a text box) and Year graduated are required.
+- `/admin` is for admins and moderators: overview counts; Members (admins only: edit details, roles, reset password,
+  disable, delete); Feed posts, Feed comments, Forum discussions, Forum replies (remove / restore, close / reopen);
+  Reports (dismiss, remove the reported item).
+- Messages has group chats: the group icon in Engineer Connect starts one with two or more connections (up to 50).
+  Group details: rename, add people, leave.
+- Filipino Engineers Around the World shows only members online now (seen in the last 5 minutes; `users.last_seen_at`,
+  updated by the live check at most once a minute).
+
+## Home after sign-in, admin badges, message reactions, simpler profile card (migration 0012)
+
+- Apply `migrations/0012_badges_message_reactions.sql` to the remote database before deploying the worker:
+  `node node_modules/wrangler/bin/wrangler.js d1 migrations apply inhinyeroph-db --remote`
+  It adds `users.badges` (admin overrides, JSON `{add:[], remove:[]}`) and the `dm_reactions` table.
+- After logging in, registering or signing in with Google, members land on the main page (`#top`).
+- The "I am a PRC-licensed engineer" option is gone from registration and Edit profile. Members already marked licensed keep "Engr.".
+- Admin page → Members → **Badges**: set each badge to Automatic (its rule decides), Assigned (always shown) or Removed (never shown).
+- Messages: hover a message and choose the smiley to react. There are 6 quick reactions, and **+** opens the full emoji list. Each person has one reaction per message; select your reaction again to remove it.
+- The member profile card shows only the header, bio, industry, location, education, experience, expertise and earned badges.
+- Feed and comment reactions are now Like, Appreciate, Support, Love, Brilliant, Eureka! and Smile, with new icons cut from `build/art/reactions-7.jpg` by `build/reactions7.py`. Saved reactions keep their meaning (stored keys: like, celebrate = Appreciate, support, love, insightful = Brilliant, eureka (new), funny = Smile). Database unchanged.

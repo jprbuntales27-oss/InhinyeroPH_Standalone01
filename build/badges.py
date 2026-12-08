@@ -27,6 +27,7 @@ SHEET_IDS = ["founding", "first", "active", "solution", "solver", "resource",
 SHEET_ROWS = [(8, 258), (300, 545), (590, 822), (900, 1138)]
 SHEET_COLS = [(0, 299), (299, 598), (598, 896)]
 
+# The feed reactions now come from build/reactions7.py (7 icons); run it after this script.
 REACTIONS = ["like", "celebrate", "support", "love", "insightful", "funny"]
 
 

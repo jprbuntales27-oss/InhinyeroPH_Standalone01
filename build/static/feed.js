@@ -172,7 +172,7 @@
       <p class="iphf-sub">${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'Complete your profile to introduce yourself')}</p>
       <div class="iphf-stats"><div><b>${st.posts}</b><span>Posts</span></div></div>
       <a class="iphf-link" href="#members-profile">${ico('user')}<span>My profile</span></a>
-      <button class="iphf-link${S.tab === 'connections' ? ' on' : ''}" type="button" data-tab="connections">${ico('user')}<span>Connections</span><span class="n">${CN() ? CN().connections.length : 0}</span></button>
+      <button class="iphf-link${S.tab === 'connections' ? ' on' : ''}" type="button" data-tab="connections">${ico('user')}<span>Professional Connections</span><span class="n">${CN() ? CN().connections.length : 0}</span></button>
       ${CN() && CN().incoming.length ? `<a class="iphf-link" href="#members">${ico('like')}<span>Invitations</span><span class="n">${CN().incoming.length}</span></a>` : ''}
       <a class="iphf-link" href="#members-register">${ico('edit')}<span>Edit profile</span></a>
       <button class="iphf-link" type="button" data-signout>${ico('logout')}<span>Sign out</span></button></div>`;
@@ -255,12 +255,14 @@
   // Keep in step with FEED_REACTIONS in src/worker.js.
   // Icons: build/static/badges/react-<k>.png (cut out by build/badges.py).
   const REACTIONS = [
-    { k: 'like', label: 'Appreciate', tip: 'Show your approval and support' },
-    { k: 'celebrate', label: 'Celebrate', tip: 'Recognize achievements and milestones' },
-    { k: 'support', label: 'Support', tip: 'Show encouragement and help a fellow member' },
-    { k: 'love', label: 'Love', tip: 'Express strong appreciation or admiration' },
-    { k: 'insightful', label: 'Insightful', tip: 'Something useful, informative or thought-provoking' },
-    { k: 'funny', label: 'Funny', tip: 'Something light, entertaining or amusing' },
+    // The keys stay as saved before; only the names and pictures changed (celebrate = Appreciate, insightful = Brilliant, funny = Smile).
+    { k: 'like', label: 'Like', tip: 'I agree with this.' },
+    { k: 'celebrate', label: 'Appreciate', tip: 'Thank you for sharing.' },
+    { k: 'support', label: 'Support', tip: 'I’m with this idea or effort.' },
+    { k: 'love', label: 'Love', tip: 'I really like this.' },
+    { k: 'insightful', label: 'Brilliant', tip: 'A smart and valuable idea.' },
+    { k: 'eureka', label: 'Eureka!', tip: 'A breakthrough or new insight.' },
+    { k: 'funny', label: 'Smile', tip: 'This made me happy.' },
   ];
   const rIcon = (r, cls) => `<img class="${cls}" src="/badges/react-${r.k}.png" alt="" width="64" height="64" decoding="async">`;
   const reactionOf = k => REACTIONS.find(r => r.k === k);
@@ -274,7 +276,7 @@
   function reactButton(p) {
     const cur = reactionOf(p.my);
     return `<div class="iphf-react${S.rquiet === p.id ? ' quiet' : ''}">
-      <button type="button" class="iphf-react-btn${cur ? ' on r-' + cur.k : ''}" data-act="react" aria-pressed="${!!cur}" aria-label="${cur ? `Your reaction: ${cur.label}. Remove it` : 'Appreciate. Hold for more reactions'}">${cur ? rIcon(cur, 'iphf-rbtn') : ico('like')}${cur ? cur.label : 'Appreciate'}</button>
+      <button type="button" class="iphf-react-btn${cur ? ' on r-' + cur.k : ''}" data-act="react" aria-pressed="${!!cur}" aria-label="${cur ? `Your reaction: ${cur.label}. Remove it` : 'Like. Hold for more reactions'}">${cur ? rIcon(cur, 'iphf-rbtn') : ico('like')}${cur ? esc(cur.label) : 'Like'}</button>
       <div class="iphf-rtray" role="group" aria-label="Reactions">${REACTIONS.map(r => `<button type="button" data-react="${r.k}" class="${p.my === r.k ? 'on' : ''}" aria-label="${r.label}" title="${r.label}: ${r.tip}">${rIcon(r, 'iphf-rpick')}<em>${r.label}</em></button>`).join('')}</div>
     </div>`;
   }
@@ -293,14 +295,39 @@
     } catch (x) { updatePost(p.id, y => Object.assign(y, before, { mine: !!before.my })); toast(x.message); }
   }
 
+  // Reactions on comments: the same six as posts, in a small row under the comment.
+  function commentReactHtml(x) {
+    const counts = x.reactions || {}, total = Object.values(counts).reduce((a, b) => a + b, 0), cur = reactionOf(x.my);
+    const top = REACTIONS.filter(r => counts[r.k]).sort((a, b) => counts[b.k] - counts[a.k]).slice(0, 3);
+    const title = REACTIONS.filter(r => counts[r.k]).map(r => `${r.label} ${counts[r.k]}`).join(' · ');
+    return `<div class="iphf-cact" data-comment="${esc(x.id)}"><span class="iphf-creact">
+        <button type="button" class="iphf-creact-btn${cur ? ' on' : ''}" data-creact="${cur ? '' : 'like'}" aria-pressed="${!!cur}">${cur ? rIcon(cur, 'iphf-rcsm') + esc(cur.label) : 'Like'}</button>
+        <span class="iphf-ctray" role="group" aria-label="React to this comment">${REACTIONS.map(r => `<button type="button" data-creact="${x.my === r.k ? '' : r.k}" class="${x.my === r.k ? 'on' : ''}" aria-label="${r.label}" title="${r.label}">${rIcon(r, 'iphf-rcpick')}</button>`).join('')}</span></span>
+      ${total ? `<span class="iphf-csum" title="${esc(title)}">${top.map(r => rIcon(r, 'iphf-rcsm')).join('')}${total}</span>` : ''}</div>`;
+  }
+  async function setCommentReaction(pid, cid, kind) {
+    if (!needUser()) return;
+    const c = (S.comments[pid]?.list || []).find(x => x.id === cid);
+    if (!c) return;
+    const before = { my: c.my, reactions: { ...(c.reactions || {}) } };
+    const r = c.reactions = { ...(c.reactions || {}) };
+    if (c.my) { r[c.my] = (r[c.my] || 1) - 1; if (!r[c.my]) delete r[c.my]; }
+    if (kind) r[kind] = (r[kind] || 0) + 1;
+    c.my = kind; redrawPost(pid);
+    try {
+      const d = await api('POST', '/api/feed/comments/' + encodeURIComponent(cid) + '/react', { kind });
+      c.my = d.my; c.reactions = d.reactions; redrawPost(pid);
+    } catch (x) { Object.assign(c, before); redrawPost(pid); toast(x.message); }
+  }
+
   function commentsHtml(p) {
     const c = S.comments[p.id];
     const list = !c ? '<div class="iphf-loading"><span class="iphf-spin"></span>Loading comments…</div>'
       : c.error ? `<p class="iphf-err" style="margin-top:12px">${esc(c.error)}</p>`
       : c.list.map(x => { const a = author(x.author);
-        return `<div class="iphf-comment">${avatar(a, 'xs')}<div class="iphf-bubble"><div class="iphf-bubble-head"><strong>${esc(handle(a))}</strong>${roleBadge(a)}<span class="iphf-sub" title="${esc(fullDate(x.created))}">${esc(ago(x.created))}</span>
+        return `<div class="iphf-comment">${avatar(a, 'xs')}<div class="iphf-cwrap"><div class="iphf-bubble"><div class="iphf-bubble-head"><strong>${esc(handle(a))}</strong>${roleBadge(a)}<span class="iphf-sub" title="${esc(fullDate(x.created))}">${esc(ago(x.created))}</span>
           ${x.canDelete ? `<button type="button" data-delcomment="${esc(x.id)}">Delete</button>` : me() && !x.own ? `<button type="button" data-repcomment="${esc(x.id)}">Report</button>` : ''}</div>
-          <div class="iphf-text">${linkify(x.body)}</div></div></div>`; }).join('');
+          <div class="iphf-text">${linkify(x.body)}</div></div>${commentReactHtml(x)}</div></div>`; }).join('');
     const u = me();
     const form = u ? `<form class="iphf-cform" data-cform="${esc(p.id)}">${avatar(meCard(), 'xs')}
         <textarea name="body" required maxlength="2000" rows="1" placeholder="${p.kind === 'question' ? 'Write an answer…' : 'Add a comment…'}" aria-label="Your comment"></textarea>
@@ -820,6 +847,11 @@
       const cid = el.dataset.repcomment, pid = el.closest('[data-post]').dataset.post;
       const c = (S.comments[pid]?.list || []).find(x => x.id === cid);
       report('comment', cid, 'feed comment by ' + handle(author(c ? c.author : '')));
+      return;
+    }
+    if ((el = t.closest('[data-creact]'))) {
+      const pid = el.closest('[data-post]')?.dataset.post, cid = el.closest('[data-comment]')?.dataset.comment;
+      if (pid && cid) setCommentReaction(pid, cid, el.dataset.creact || null);
       return;
     }
     if ((el = t.closest('[data-react]'))) {

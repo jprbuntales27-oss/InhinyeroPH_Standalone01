@@ -253,7 +253,7 @@ dialog.iphf-lightbox img { max-width: 100%; max-height: calc(100vh - 140px); obj
 .iphf-lb-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; font-size: 26px; line-height: 40px; cursor: pointer; }
 .iphf-lb-x:hover { background: rgba(255, 255, 255, .26); }
 
-/* Reactions: Appreciate, Celebrate, Support, Love, Insightful, Funny (icons in /badges/react-*.png) */
+/* Reactions: Like, Appreciate, Support, Love, Brilliant, Eureka!, Smile (icons in /badges/react-*.png) */
 .iphf-rsum { display: inline-flex; align-items: center; gap: 6px; cursor: default; }
 .iphf-remo { display: inline-flex; }
 .iphf-rsm { width: 20px; height: 20px; margin-left: -5px; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; background: #fff; }
@@ -261,12 +261,13 @@ dialog.iphf-lightbox img { max-width: 100%; max-height: calc(100vh - 140px); obj
 .iphf-react { position: relative; display: flex; }
 .iphf-actions .iphf-react-btn { flex: 1; }
 .iphf-rbtn { width: 22px; height: 22px; }
-.iphf-actions .iphf-react-btn.on { color: #2f5fc4; }
-.iphf-actions .iphf-react-btn.r-celebrate { color: #2f8a3a; }
-.iphf-actions .iphf-react-btn.r-support { color: #7a46b8; }
-.iphf-actions .iphf-react-btn.r-love { color: #d0293a; }
-.iphf-actions .iphf-react-btn.r-insightful { color: #c47f0a; }
-.iphf-actions .iphf-react-btn.r-funny { color: #1688a0; }
+.iphf-actions .iphf-react-btn.on { color: #1877f2; }
+.iphf-actions .iphf-react-btn.r-celebrate { color: #23a03a; }
+.iphf-actions .iphf-react-btn.r-support { color: #7b4fc9; }
+.iphf-actions .iphf-react-btn.r-love { color: #e0383e; }
+.iphf-actions .iphf-react-btn.r-insightful { color: #d98a00; }
+.iphf-actions .iphf-react-btn.r-eureka { color: #4f46e5; }
+.iphf-actions .iphf-react-btn.r-funny { color: #c79400; }
 .iphf-rtray { position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 20; display: flex; gap: 2px; padding: 6px 8px; border-radius: 999px; background: #fff; box-shadow: 0 6px 24px rgba(29, 29, 31, .18), 0 0 0 1px rgba(29, 29, 31, .06); opacity: 0; visibility: hidden; transform: translateY(6px) scale(.96); transform-origin: left bottom; transition: opacity .15s, transform .15s, visibility 0s .15s; }
 .iphf-rtray::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; } /* bridge so the pointer can move from the button to the tray */
 .iphf-actions .iphf-rtray button { position: relative; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; background: none; }
@@ -290,3 +291,21 @@ dialog.iphf-lightbox img { max-width: 100%; max-height: calc(100vh - 140px); obj
 /* Official InhinyeroPH announcements (new engineering tools) */
 .iphf-av.iphf-av-sys{background:#fff;border:1px solid rgba(0,0,0,.08)}
 .iphf-av.iphf-av-sys img{object-fit:contain;padding:18%}
+
+/* Reactions on comments */
+.iphf-cwrap{flex:1;min-width:0}
+.iphf-cwrap>.iphf-bubble{max-width:100%}
+.iphf-cact{display:flex;align-items:center;gap:10px;margin:4px 0 0 8px;font-size:12px;color:#666}
+.iphf-creact{position:relative;display:inline-flex}
+.iphf-creact-btn{background:none;border:0;padding:2px 4px;font:inherit;font-weight:600;color:#666;cursor:pointer;display:inline-flex;align-items:center;gap:4px;border-radius:6px}
+.iphf-creact-btn:hover{background:rgba(0,0,0,.05)}
+.iphf-creact-btn.on{color:#2d5bd7}
+.iphf-ctray{position:absolute;bottom:calc(100% + 4px);left:0;display:none;gap:2px;padding:4px 6px;background:#fff;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.16);z-index:5;white-space:nowrap}
+.iphf-creact:hover .iphf-ctray,.iphf-creact:focus-within .iphf-ctray{display:flex}
+.iphf-creact::after{content:"";position:absolute;left:0;right:0;bottom:100%;height:6px}
+.iphf-ctray button{background:none;border:0;padding:2px;cursor:pointer;border-radius:50%;transition:transform .12s}
+.iphf-ctray button:hover,.iphf-ctray button:focus-visible{transform:scale(1.25)}
+.iphf-ctray button.on{background:rgba(45,91,215,.12)}
+img.iphf-rcpick{width:28px;height:28px;display:block}
+img.iphf-rcsm{width:16px;height:16px;vertical-align:-3px;margin-right:2px}
+.iphf-csum{display:inline-flex;align-items:center;gap:1px}

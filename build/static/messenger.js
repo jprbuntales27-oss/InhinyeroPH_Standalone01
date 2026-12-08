@@ -1,5 +1,5 @@
 /* InhinyeroPH Messenger: private one-to-one messages between connected members, in a Messenger-style panel.
-   Members can message each other once they are connected (connect.js / IPH_CONNECT); the server enforces it too.
+   Group chats (Engineering Circles) hold up to 50 connections. Members can message each other once they are connected (connect.js / IPH_CONNECT); the server enforces it too.
    Replaces the old room-based Members Chat. Talks to /api/dm/* in the Worker (src/worker.js).
    Open it with window.IPH_MESSENGER.open() or .openWith('username'). */
 (function () {
@@ -19,6 +19,8 @@
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
     more: '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+    group: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 13.6c3 .2 5.5 2.1 5.5 5"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.1" fill="currentColor" stroke="none"/>',
   };
   // Emoji picker for the message box, in a few everyday groups.
@@ -52,8 +54,16 @@
     const hue = HUES[h % HUES.length];
     return `<span class="ims-av" style="${st};background:hsl(${hue} 70% 92%);color:hsl(${hue} 55% 38%)" aria-hidden="true">${ini ? esc(ini) : ico('user')}</span>`;
   }
+  function groupAvatar(g, size = 40) {
+    const ms = (g.members || []).filter(m => !me() || m.username !== me().username).slice(0, 2);
+    if (ms.length < 2) return `<span class="ims-av ims-gav" style="width:${size}px;height:${size}px">${ico('group')}</span>`;
+    const s2 = Math.round(size * 0.68);
+    return `<span class="ims-gstack" style="width:${size}px;height:${size}px">${avatar(ms[1], s2)}${avatar(ms[0], s2)}</span>`;
+  }
+  const faceOf = (w, size) => w && w.group ? groupAvatar(w, size) : avatar(w, size);
+  const firstName = p => String((p && (p.name || p.username)) || '').replace(/^Engr\.\s+/, '').split(' ')[0];
   // Members appear under their real name; the username is only a fallback for an old account without one.
-  const nameOf = p => (p && !p.gone && p.username) ? p.name || '@' + p.username : 'Deleted member';
+  const nameOf = p => p && p.group ? p.name || 'Group chat' : (p && !p.gone && p.username) ? p.name || '@' + p.username : 'Deleted member';
   function ago(ts) {
     const s = Math.max(0, (Date.now() - ts) / 1000);
     if (s < 60) return 'now';
@@ -87,7 +97,8 @@
   document.body.append(panel, launcher);
 
   const S = {
-    open: false, view: 'inbox', // inbox | new | thread
+    open: false, view: 'inbox', // inbox | new | group (create) | thread | ginfo (group details)
+    pick: new Set(), gname: '', ginfoAdd: false,
     threads: [], inboxSince: 0, inboxLoaded: false, inboxErr: '',
     query: '', people: [], peopleFor: null,
     thread: null, // { id, with, messages: Map, more, theirRead, since, draftTo }
@@ -112,22 +123,25 @@
     if (!S.open) return;
     if (!me()) { renderGuest(); return; }
     if (S.view === 'thread' && S.thread) renderThread();
+    else if (S.view === 'ginfo' && S.thread) renderGroupInfo();
+    else if (S.view === 'group') renderGroupNew();
     else if (S.view === 'new') renderNew();
     else renderInbox();
   }
 
   function renderGuest() {
-    panel.innerHTML = head('Chats') + `<div class="ims-empty">${ico('chat')}<h3>Message other engineers</h3>
+    panel.innerHTML = head('Engineer Connect') + `<div class="ims-empty">${ico('chat')}<h3>Message other engineers</h3>
       <p>Sign in to send private messages to InhinyeroPH members and see your conversations.</p>
       <button type="button" class="ims-btn" data-act="signin">Sign in</button><a class="ims-link" href="#members-register" data-act="register">Create a free account</a></div>`;
   }
 
   function threadRow(t) {
     const last = t.last;
-    const snippet = !last ? 'Start the conversation' : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : (last.mine ? 'You: ' : '') + last.body.replace(/\s+/g, ' ');
+    const who = last && !last.mine && t.with.group ? firstName((t.with.members || []).find(m => m.id === last.sender)) : '';
+    const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : (last.mine ? 'You: ' : who ? who + ': ' : '') + last.body.replace(/\s+/g, ' ');
     const unread = t.unread > 0;
     return `<button type="button" class="ims-row${unread ? ' unread' : ''}${S.thread && S.thread.id === t.id ? ' on' : ''}" data-thread="${esc(t.id)}">
-      ${avatar(t.with, 48)}<span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(t.with))}</span>
+      ${faceOf(t.with, 48)}<span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(t.with))}</span>
       <span class="ims-row-last"><span class="ims-snip">${esc(snippet)}</span><span class="ims-dotsep">·</span><span class="ims-when">${ago(t.updated)}</span></span></span>
       ${unread ? `<span class="ims-unread" aria-label="${t.unread} unread"></span>` : ''}</button>`;
   }
@@ -151,7 +165,7 @@
         (people.length ? `<h3 class="ims-sub">More people</h3>${people.map(personRow).join('')}` : '') +
         (q && !list.length && !people.length ? `<p class="ims-note">No members match “${esc(S.query)}”.</p>` : '');
     }
-    panel.innerHTML = head('Chats', { actions: `<button type="button" class="ims-icon" data-act="new" aria-label="New message" title="New message">${ico('edit')}</button>` }) +
+    panel.innerHTML = head('Engineer Connect', { actions: `<button type="button" class="ims-icon" data-act="newgroup" aria-label="New group chat" title="New group chat (Engineering Circle)">${ico('group')}</button><button type="button" class="ims-icon" data-act="new" aria-label="New message" title="New message">${ico('edit')}</button>` }) +
       `<label class="ims-search">${ico('search')}<input type="search" placeholder="Search by name" aria-label="Search conversations and members" value="${esc(S.query)}" autocomplete="off"></label>
       <div class="ims-list" role="list">${body}</div>`;
     if (hadFocus) { const i = panel.querySelector('.ims-search input'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (_) {} }
@@ -165,26 +179,104 @@
     panel.innerHTML = head('New message', { back: true }) +
       `<label class="ims-to"><span>To:</span><input type="search" placeholder="Type a name" aria-label="Find a member by name" value="${esc(S.query)}" autocomplete="off"></label>
       <div class="ims-list" role="list">${results === null ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
-        : results.length ? `<h3 class="ims-sub">${q ? 'Connections' : 'Your connections'}</h3>` + results.map(personRow).join('')
+        : results.length ? `<h3 class="ims-sub">Professional Connections</h3>` + results.map(personRow).join('')
         : q ? `<p class="ims-note">None of your connections match “${esc(S.query)}”.</p>`
         : `<div class="ims-empty">${ico('chat')}<h3>No connections yet</h3><p>You can message members once you are connected. Find engineers on the Members page and send a connection request.</p><a class="ims-btn" href="#members" data-act="close">Find members</a></div>`}</div>`;
     const i = panel.querySelector('.ims-to input'); i.focus(); if (pos !== null) try { i.setSelectionRange(pos, pos); } catch (_) {}
   }
 
+  // ---------------------------------------------------------------- group chats
+  // Create: a name (optional) and two or more connections. Group details: members, rename, add people, leave.
+  const pickRow = p => `<label class="ims-row ims-pick"><input type="checkbox" data-pick="${esc(p.username)}"${S.pick.has(p.username) ? ' checked' : ''}>${avatar(p, 36)}
+    <span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(p))}</span><span class="ims-row-last"><span class="ims-snip">${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span></label>`;
+  function peopleList(exclude) {
+    const q = S.query.trim().toLowerCase(), results = S.peopleFor === q ? S.people.filter(p => !exclude || !exclude.has(p.username)) : null;
+    return results === null ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
+      : results.length ? results.map(pickRow).join('')
+      : `<p class="ims-note">${q ? `None of your connections match “${esc(S.query)}”.` : 'No connections to add. Connect with engineers on My Community first.'}</p>`;
+  }
+  function keepInput(sel) {
+    const i = panel.querySelector(sel);
+    return i ? { has: document.activeElement === i, pos: i.selectionStart } : { has: false, pos: null };
+  }
+  function restoreInput(sel, k) { const i = panel.querySelector(sel); if (i && k.has) { i.focus(); try { i.setSelectionRange(k.pos, k.pos); } catch (_) {} } }
+  function renderGroupNew() {
+    const kq = keepInput('.ims-to input'), kn = keepInput('.ims-gname');
+    panel.innerHTML = head('New group chat', { back: true }) +
+      `<div class="ims-gform"><input class="ims-gname" maxlength="60" placeholder="Group name (optional), e.g. Riyadh Electrical Engineers" aria-label="Group name" value="${esc(S.gname)}">
+        <p class="ims-note" style="margin:6px 0 0">Choose two or more of your connections. ${S.pick.size ? `<b>${S.pick.size} selected</b>` : ''}</p></div>
+      <label class="ims-to"><span>Add:</span><input type="search" placeholder="Search your connections" aria-label="Search your connections" value="${esc(S.query)}" autocomplete="off"></label>
+      <div class="ims-list" role="list">${peopleList()}</div>
+      <p class="ims-err"${S.err ? '' : ' hidden'}>${esc(S.err)}</p>
+      <div class="ims-gfoot"><button type="button" class="ims-btn" data-act="gcreate"${S.pick.size >= 2 && !S.sending ? '' : ' disabled'}>${S.sending ? 'Creating…' : 'Create group'}</button></div>`;
+    restoreInput('.ims-to input', kq); restoreInput('.ims-gname', kn);
+  }
+  function renderGroupInfo() {
+    const t = S.thread, g = t.with, mine = me() ? me().username : '';
+    const kq = keepInput('.ims-to input'), kn = keepInput('.ims-gname');
+    const members = (g.members || []).map(m => `<div class="ims-row ims-static">${avatar(m, 36)}<span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(m))}${m.username === mine ? ' <small>(you)</small>' : ''}${m.id === g.createdBy ? ' <small>· created the group</small>' : ''}</span>
+      <span class="ims-row-last"><span class="ims-snip">${esc([m.title, m.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span></div>`).join('');
+    const inGroup = new Set((g.members || []).map(m => m.username));
+    panel.innerHTML = head('Group details', { back: true }) +
+      `<div class="ims-gform"><label class="ims-glabel">Group name<span class="ims-grow"><input class="ims-gname" maxlength="60" value="${esc(S.gname)}" placeholder="${esc(g.name)}"><button type="button" class="ims-btn ghost" data-act="grename">Save</button></span></label></div>
+      <p class="ims-err"${S.err ? '' : ' hidden'}>${esc(S.err)}</p>
+      ${S.ginfoAdd ? `<label class="ims-to"><span>Add:</span><input type="search" placeholder="Search your connections" aria-label="Search your connections" value="${esc(S.query)}" autocomplete="off"></label>
+        <div class="ims-list ims-addlist" role="list">${peopleList(inGroup)}</div>
+        <div class="ims-gfoot"><button type="button" class="ims-btn ghost" data-act="gaddcancel">Cancel</button><button type="button" class="ims-btn" data-act="gaddsave"${S.pick.size ? '' : ' disabled'}>Add ${S.pick.size || ''}</button></div>`
+      : `<div class="ims-list" role="list"><h3 class="ims-sub">${(g.members || []).length} members</h3>${members}</div>
+        <div class="ims-gfoot"><button type="button" class="ims-btn ghost danger" data-act="gleave">Leave group</button><button type="button" class="ims-btn" data-act="gadd">Add people</button></div>`}`;
+    restoreInput('.ims-to input', kq); restoreInput('.ims-gname', kn);
+  }
+  async function createGroup() {
+    if (S.pick.size < 2 || S.sending) return;
+    S.sending = true; S.err = ''; render();
+    try {
+      const d = await api('POST', '/api/dm/groups', { name: S.gname.trim(), members: [...S.pick] });
+      S.sending = false; S.pick = new Set(); S.gname = ''; S.query = '';
+      S.inboxSince = 0; loadInbox();
+      openThread({ id: d.threadId, with: d.with, connected: true });
+    } catch (e) { S.sending = false; S.err = e.message; render(); }
+  }
+  async function groupAct(kind) {
+    const t = S.thread; if (!t || !t.id) return;
+    S.err = '';
+    try {
+      if (kind === 'rename') { const d = await api('PUT', '/api/dm/groups/' + encodeURIComponent(t.id), { name: S.gname.trim() }); t.with = d.with; S.gname = d.with.name; }
+      if (kind === 'add') { const d = await api('POST', '/api/dm/groups/' + encodeURIComponent(t.id) + '/members', { members: [...S.pick] }); t.with = d.with; S.pick = new Set(); S.ginfoAdd = false; S.query = ''; }
+      if (kind === 'leave') {
+        if (!confirm('Leave this group chat? You will stop getting its messages.')) return;
+        await api('POST', '/api/dm/groups/' + encodeURIComponent(t.id) + '/leave');
+        S.threads = S.threads.filter(x => x.id !== t.id); S.thread = null; S.view = 'inbox'; delete panel.dataset.thread;
+        S.inboxSince = 0; render(); loadInbox(); return;
+      }
+      S.inboxSince = 0; loadInbox(); render();
+    } catch (e) { S.err = e.message; render(); }
+  }
+  async function openThreadId(id) {
+    S.open = true; show();
+    if (!me()) { render(); return; }
+    let t = S.threads.find(x => x.id === id);
+    if (!t) { await loadInbox(); t = S.threads.find(x => x.id === id); }
+    if (t) openThread(t); else { S.view = 'inbox'; render(); }
+    poll();
+  }
+
   function renderThread() {
     const t = S.thread;
-    const subtitle = t.with.gone ? '' : [t.with.title, t.with.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member';
+    const subtitle = t.with.group ? (t.with.members || []).filter(m => !me() || m.username !== me().username).map(firstName).join(', ') + ' and you' : t.with.gone ? '' : [t.with.title, t.with.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member';
     const old = panel.querySelector('.ims-msgs');
     const atBottom = !old || old.scrollHeight - old.scrollTop - old.clientHeight < 60;
     const prevHeight = old ? old.scrollHeight : 0, prevTop = old ? old.scrollTop : 0;
     const draft = panel.querySelector('.ims-input');
     const draftText = draft ? draft.value : (t.draft || ''), hadFocus = draft && document.activeElement === draft;
-    if (!panel.querySelector('.ims-thread') || panel.dataset.thread !== (t.id || 'new:' + t.with.username)) {
+    const sig = t.with.group ? `${t.with.name}|${(t.with.members || []).length}` : '';
+    if (!panel.querySelector('.ims-thread') || panel.dataset.thread !== (t.id || 'new:' + t.with.username) || panel.dataset.sig !== sig) {
+      panel.dataset.sig = sig;
       panel.dataset.thread = t.id || 'new:' + t.with.username;
       panel.innerHTML = `<div class="ims-thread"><header class="ims-head ims-thead">
         <button type="button" class="ims-icon" data-act="back" aria-label="Back to chats">${ico('back')}</button>
-        ${avatar(t.with, 36)}<div class="ims-who"><strong>${esc(nameOf(t.with))}</strong><span>${esc(subtitle)}</span></div>
-        <div class="ims-head-actions"><button type="button" class="ims-icon" data-act="close" aria-label="Close messages">${ico('close')}</button></div></header>
+        ${faceOf(t.with, 36)}<div class="ims-who"><strong>${esc(nameOf(t.with))}</strong><span>${esc(subtitle)}</span></div>
+        <div class="ims-head-actions">${t.with.group ? `<button type="button" class="ims-icon" data-act="ginfo" aria-label="Group details" title="Group details">${ico('info')}</button>` : ''}<button type="button" class="ims-icon" data-act="close" aria-label="Close messages">${ico('close')}</button></div></header>
         <div class="ims-msgs" role="log" aria-live="polite" aria-label="Conversation with ${esc(nameOf(t.with))}"></div>
         <p class="ims-err" hidden></p>
         <div class="ims-emoji" hidden role="dialog" aria-label="Choose an emoji">${EMOJI.map(([g, list]) => `<p>${g}</p><div>${list.split(' ').map(x => `<button type="button" data-emoji="${x}" aria-label="${x}">${x}</button>`).join('')}</div>`).join('')}</div>
@@ -208,7 +300,7 @@
     const ta = panel.querySelector('.ims-input'), send = panel.querySelector('.ims-send'), compose = panel.querySelector('.ims-compose');
     if (!ta || !compose) return;
     let bar = panel.querySelector('.ims-gate');
-    if (t.connected === false && !t.with.gone) {
+    if (t.connected === false && !t.with.gone && !t.with.group) {
       const st = window.IPH_CONNECT ? window.IPH_CONNECT.status(t.with.username) : 'none';
       const btn = st === 'out' ? '<button type="button" class="ims-btn ghost" disabled>Request sent</button>'
         : st === 'in' ? '<button type="button" class="ims-btn" data-act="conn-accept">Accept request</button>'
@@ -241,6 +333,7 @@
   function messagesHtml(t) {
     const list = [...t.messages.values()].sort((a, b) => a.created - b.created);
     if (!list.length) {
+      if (t.with.group && !t.loading) return `<div class="ims-intro">${groupAvatar(t.with, 72)}<strong>${esc(nameOf(t.with))}</strong><span>${esc((t.with.members || []).length + ' members')}</span><p>Say hello to the group.</p></div>`;
       return t.loading ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
         : `<div class="ims-intro">${avatar(t.with, 72)}<strong>${esc(nameOf(t.with))}</strong><span>${esc([t.with.title, t.with.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span><p>Say hello and start the conversation.</p></div>`;
     }
@@ -249,16 +342,25 @@
     for (let i = 0; i < list.length; i++) {
       const m = list[i], prev = list[i - 1], next = list[i + 1];
       if (!prev || m.created - prev.created > 60 * 60 * 1000) html += `<div class="ims-day">${esc(dayLabel(m.created))}</div>`;
-      const joinPrev = prev && prev.mine === m.mine && m.created - prev.created < 5 * 60 * 1000 && !(m.created - prev.created > 3600000);
-      const joinNext = next && next.mine === m.mine && next.created - m.created < 5 * 60 * 1000;
+      const same = (a, b) => a.mine === b.mine && (!t.with.group || a.sender === b.sender);
+      const joinPrev = prev && same(prev, m) && m.created - prev.created < 5 * 60 * 1000 && !(m.created - prev.created > 3600000);
+      const joinNext = next && same(next, m) && next.created - m.created < 5 * 60 * 1000;
+      const from = t.with.group && !m.mine ? (t.with.members || []).find(x => x.id === m.sender) || { username: '', gone: true } : t.with;
+      if (t.with.group && !m.mine && !joinPrev) html += `<div class="ims-from">${esc(from.gone ? 'Former member' : nameOf(from))}</div>`;
       const cls = ['ims-msg', m.mine ? 'mine' : 'theirs', joinPrev ? 'jp' : '', joinNext ? 'jn' : '', m.deleted ? 'removed' : '', m.pending ? 'pending' : '', m.failed ? 'failed' : ''].filter(Boolean).join(' ');
       const bubble = m.deleted ? `<span class="ims-bubble">${m.mine ? 'You removed a message' : 'Message removed'}</span>`
         : `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${linkify(m.body)}</span>`;
       const tools = m.mine && !m.deleted && !m.pending && !m.failed ? `<button type="button" class="ims-unsend" data-unsend="${esc(m.id)}" aria-label="Remove message" title="Remove">${ico('more')}</button>` : '';
-      const av = !m.mine ? (joinNext ? '<span class="ims-av-gap"></span>' : avatar(t.with, 28)) : '';
-      html += `<div class="${cls}">${av}${tools}${bubble}</div>`;
+      const av = !m.mine ? (joinNext ? '<span class="ims-av-gap"></span>' : avatar(from, 28)) : '';
+      const canReact = !m.deleted && !m.pending && !m.failed && !String(m.id).startsWith('tmp');
+      const rbtn = canReact ? `<button type="button" class="ims-reactbtn" data-reactbtn="${esc(m.id)}" aria-label="React to message" title="React" aria-expanded="${S.reactFor === m.id}">${ico('smile')}</button>` : '';
+      const rbar = canReact && S.reactFor === m.id ? `<div class="ims-rbar" role="dialog" aria-label="Choose a reaction">${QUICK_REACT.map(x => `<button type="button" data-rx-pick="${x}" aria-label="React with ${x}"${(m.reactions || []).some(r => r.mine && r.e === x) ? ' class="on"' : ''}>${x}</button>`).join('')}<button type="button" class="ims-rmore" data-act="reactmore" aria-label="More emoji" title="More emoji">+</button></div>` : '';
+      html += `<div class="${cls}">${av}${m.mine ? rbtn + tools + bubble : bubble + rbtn + tools}${rbar}</div>`;
+      if (!m.deleted && (m.reactions || []).length) {
+        html += `<div class="ims-rx ${m.mine ? 'mine' : 'theirs'}">${m.reactions.map(r => `<button type="button" class="${r.mine ? 'on' : ''}" data-rx="${esc(m.id)}" data-e="${esc(r.e)}" title="${esc(reactWho(t, r))}" aria-label="${esc(r.e + ' ' + r.n + (r.mine ? ', including you. Select to remove yours' : ''))}">${esc(r.e)}${r.n > 1 ? `<span>${r.n}</span>` : ''}</button>`).join('')}</div>`;
+      }
       if (m.failed) html += `<div class="ims-status fail">Not sent. <button type="button" data-retry="${esc(m.id)}">Try again</button></div>`;
-      if (lastMine && m.id === lastMine.id && (!next || !list.slice(i + 1).some(x => !x.mine))) {
+      if (!t.with.group && lastMine && m.id === lastMine.id && (!next || !list.slice(i + 1).some(x => !x.mine))) {
         html += `<div class="ims-status">${t.theirRead >= m.created ? 'Seen' : 'Sent'}</div>`;
       }
     }
@@ -298,7 +400,7 @@
         if (seq !== peopleSeq) return;
         S.people = d.people; S.peopleFor = q;
       } catch (e) { if (seq !== peopleSeq) return; S.people = []; S.peopleFor = q; }
-      if (S.view === 'new' || S.view === 'inbox') render();
+      if (S.view === 'new' || S.view === 'inbox' || S.view === 'group' || S.view === 'ginfo') render();
     }, q ? 220 : 0);
   }
 
@@ -371,6 +473,28 @@
     }
   }
 
+  // ---------------------------------------------------------------- reactions (one per person, like Messenger)
+  const QUICK_REACT = ['👍', '❤️', '😂', '😮', '😢', '😡'];
+  function reactWho(t, r) {
+    const names = (r.who || []).map(id => id === (me() || {}).id ? 'You' : t.with.group ? nameOf((t.with.members || []).find(x => x.id === id) || { username: 'member' }) : nameOf(t.with));
+    return names.join(', ') || r.e;
+  }
+  async function react(id, emoji) {
+    const t = S.thread; if (!t) return;
+    const m = t.messages.get(id); if (!m) return;
+    const mine = (m.reactions || []).find(r => r.mine);
+    const next = mine && mine.e === emoji ? '' : emoji;
+    // Show it at once; the server's answer replaces it.
+    const uid = (me() || {}).id;
+    let list = (m.reactions || []).map(r => r.mine ? { ...r, n: r.n - 1, mine: false, who: (r.who || []).filter(x => x !== uid) } : r).filter(r => r.n > 0);
+    if (next) { const g = list.find(r => r.e === next); if (g) { g.n++; g.mine = true; g.who = [...(g.who || []), uid]; } else list.push({ e: next, n: 1, mine: true, who: [uid] }); }
+    m.reactions = list; S.reactFor = null; S.reactPick = false; toggleEmoji(false); render();
+    try {
+      const d = await api('POST', '/api/dm/messages/' + encodeURIComponent(id) + '/react', { emoji: next || null });
+      if (d.message) { t.messages.set(id, { ...m, ...d.message }); render(); }
+    } catch (e) { S.err = e.message; render(); }
+  }
+
   async function unsend(id) {
     const t = S.thread; if (!t) return;
     if (!confirm('Remove this message for both of you?')) return;
@@ -436,16 +560,33 @@
     if (act) {
       const a = act.dataset.act;
       if (a === 'close') { close(); return; }
+      if (a === 'back' && S.view === 'ginfo' && S.thread) { S.view = 'thread'; S.err = ''; delete panel.dataset.thread; render(); return; }
       if (a === 'back') { S.view = 'inbox'; S.thread = null; S.query = ''; S.err = ''; delete panel.dataset.thread; render(); loadInbox(); poll(); return; }
       if (a === 'new') { S.view = 'new'; S.query = ''; S.peopleFor = null; render(); findPeople(); return; }
+      if (a === 'newgroup') { S.view = 'group'; S.query = ''; S.peopleFor = null; S.pick = new Set(); S.gname = ''; S.err = ''; render(); findPeople(); return; }
+      if (a === 'gcreate') { createGroup(); return; }
+      if (a === 'ginfo') { S.view = 'ginfo'; S.gname = S.thread.with.name || ''; S.ginfoAdd = false; S.pick = new Set(); S.err = ''; render(); return; }
+      if (a === 'grename') { groupAct('rename'); return; }
+      if (a === 'gadd') { S.ginfoAdd = true; S.query = ''; S.peopleFor = null; S.pick = new Set(); render(); findPeople(); return; }
+      if (a === 'gaddcancel') { S.ginfoAdd = false; S.pick = new Set(); render(); return; }
+      if (a === 'gaddsave') { groupAct('add'); return; }
+      if (a === 'gleave') { groupAct('leave'); return; }
       if (a === 'older') { loadOlder(); return; }
       if (a === 'signin') { close(); const b = document.getElementById('loginButton'); if (b) b.click(); else location.hash = '#members-login'; return; }
       if (a === 'register') { close(); return; }
       if (a === 'conn-request') { connectAct('request'); return; }
       if (a === 'conn-accept') { connectAct('accept'); return; }
-      if (a === 'emoji') { const ta = panel.querySelector('.ims-input'); if (!ta || ta.disabled) return; toggleEmoji(); return; }
+      if (a === 'emoji') { const ta = panel.querySelector('.ims-input'); if (!ta || ta.disabled) return; S.reactPick = false; toggleEmoji(); return; }
+      if (a === 'reactmore') { S.reactPick = true; toggleEmoji(true); panel.querySelector('.ims-emoji button')?.focus(); return; }
     }
+    const rb = e.target.closest('[data-reactbtn]');
+    if (rb) { S.reactFor = S.reactFor === rb.dataset.reactbtn ? null : rb.dataset.reactbtn; S.reactPick = false; toggleEmoji(false); render(); return; }
+    const rp = e.target.closest('[data-rx-pick]');
+    if (rp && S.reactFor) { react(S.reactFor, rp.dataset.rxPick); return; }
+    const rx = e.target.closest('[data-rx]');
+    if (rx) { react(rx.dataset.rx, rx.dataset.e); return; }
     const em = e.target.closest('[data-emoji]');
+    if (em && S.reactPick && S.reactFor) { react(S.reactFor, em.dataset.emoji); return; }
     if (em) {
       const ta = panel.querySelector('.ims-input'); if (!ta || ta.disabled) return;
       const a = ta.selectionStart ?? ta.value.length, b = ta.selectionEnd ?? a;
@@ -454,7 +595,8 @@
       ta.dispatchEvent(new Event('input', { bubbles: true }));
       return;
     }
-    if (!e.target.closest('.ims-emoji')) toggleEmoji(false);
+    if (!e.target.closest('.ims-emoji')) { toggleEmoji(false); S.reactPick = false; }
+    if (S.reactFor && !e.target.closest('.ims-rbar')) { S.reactFor = null; render(); }
     const tr = e.target.closest('.ims-row[data-thread]');
     if (tr) { const t = S.threads.find(x => x.id === tr.dataset.thread); if (t) { S.query = ''; openThread(t); } return; }
     const pr = e.target.closest('.ims-row[data-person]');
@@ -471,14 +613,23 @@
     box.hidden = !show; btn.setAttribute('aria-expanded', String(show));
   }
   panel.addEventListener('input', e => {
+    if (e.target.matches('.ims-gname')) { S.gname = e.target.value; return; }
+    if (e.target.matches('[data-pick]')) return;
     if (e.target.matches('.ims-search input, .ims-to input')) {
       S.query = e.target.value;
       if (S.view === 'inbox') { render(); if (S.query.trim()) findPeople(); }
-      else findPeople();
+      else { if (S.view === 'group' || S.view === 'ginfo') render(); findPeople(); }
     }
     if (e.target.matches('.ims-input')) { grow(e.target); panel.querySelector('.ims-send').disabled = !e.target.value.trim(); }
   });
+  panel.addEventListener('change', e => {
+    const c = e.target.closest('[data-pick]');
+    if (!c) return;
+    if (c.checked) S.pick.add(c.dataset.pick); else S.pick.delete(c.dataset.pick);
+    render();
+  });
   panel.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && S.reactFor) { e.stopPropagation(); S.reactFor = null; S.reactPick = false; toggleEmoji(false); render(); return; }
     if (e.key === 'Escape' && panel.querySelector('.ims-emoji:not([hidden])')) { e.stopPropagation(); toggleEmoji(false); panel.querySelector('.ims-input')?.focus(); return; }
     if (e.key === 'Escape') { e.stopPropagation(); if (S.view !== 'inbox' && me()) panel.querySelector('[data-act="back"]')?.click(); else close(); return; }
     if (e.target.matches('.ims-input') && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); panel.querySelector('.ims-compose').requestSubmit(); }
@@ -514,7 +665,7 @@
   }
   if (A) { A.onChange(onAccount); if (A.ready) A.ready.then(onAccount, onAccount); }
 
-  window.IPH_MESSENGER = { open, close, openWith, get unread() { return S.unread; },
+  window.IPH_MESSENGER = { open, close, openWith, openThreadId, get unread() { return S.unread; },
     // The member whose conversation is on screen now (connect.js doesn't pop up their messages).
-    get activeWith() { return S.open && S.view === 'thread' && S.thread && !document.hidden ? S.thread.with.username : null; } };
+    get activeWith() { return S.open && S.view === 'thread' && S.thread && !document.hidden ? S.thread.with.username || S.thread.id : null; } };
 })();

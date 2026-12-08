@@ -1782,7 +1782,7 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
   function buttons(user,full){
     const c=C(),st=c&&signedIn()?c.status(user):'none';
     if(st==='self')return '';
-    if(st==='connected')return btn('btn-primary','message','Message',user)+(full?btn('btn-outline','remove','Remove connection',user,' data-confirm="1"'):'');
+    if(st==='connected')return btn('btn-primary','message','Direct Message',user)+(full?btn('btn-outline','remove','Remove connection',user,' data-confirm="1"'):'');
     if(st==='out')return btn('btn-outline','remove','Pending · Withdraw',user);
     if(st==='in')return btn('btn-primary','accept','Accept',user)+btn('btn-outline','remove','Decline',user);
     return btn('btn-primary','request','Connect',user);
@@ -1807,9 +1807,9 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
     const inc=c.incoming,con=c.connections,out=c.outgoing;
     const groups=[];
     if(inc.length)groups.push(`<div class="iph-net-group"><h3>Invitations <span>${inc.length}</span></h3><div class="iph-net-list">${inc.map(p=>row(p,btn('btn-primary','accept','Accept',p.username)+btn('btn-outline','remove','Decline',p.username))).join('')}</div></div>`);
-    if(con.length)groups.push(`<div class="iph-net-group"><h3>Your connections <span>${con.length}</span></h3><div class="iph-net-list">${con.map(p=>row(p,btn('btn-outline','message','Message',p.username))).join('')}</div></div>`);
+    if(con.length)groups.push(`<div class="iph-net-group"><h3>Professional Connections <span>${con.length}</span></h3><div class="iph-net-list">${con.map(p=>row(p,btn('btn-outline','message','Direct Message',p.username))).join('')}</div></div>`);
     if(out.length)groups.push(`<div class="iph-net-group"><h3>Sent requests <span>${out.length}</span></h3><div class="iph-net-list">${out.map(p=>row(p,btn('btn-outline','remove','Withdraw',p.username))).join('')}</div></div>`);
-    const html=`<div class="member-section-head"><h2 id="netTitle" tabindex="-1">My network</h2></div><div class="iph-net">${groups.join('')||'<p class="hint">Connect with engineers in the directory below. Once you are connected, you can message each other and see each other’s posts and forum discussions.</p>'}</div>`;
+    const html=`<div class="member-section-head"><h2 id="netTitle" tabindex="-1">My Community</h2></div><div class="iph-net">${groups.join('')||'<p class="hint">Connect with engineers in the directory below. Once you are connected, you can message each other and see each other’s posts and forum discussions.</p>'}</div>`;
     if(sec.dataset.html!==html){sec.dataset.html=html;sec.innerHTML=html}
   }
   function refresh(){fill();network()}
@@ -2036,4 +2036,82 @@ PAGE_PATCHES += [
     ("pages/forums.html", "</body>",
      f'<script src="/emoji.js?v={_feed_version("emoji.js")}"></script>'
      "<script>window.IPH_EMOJI&&IPH_EMOJI.watch('#aBody, #replyText')</script></body>"),
+]
+
+
+# ---------------------------------------------------------------- Registration on the page (not a pop-up), with a
+# required Institution (from static/institutions.json, or "Others" + a text box) and a required Year graduated.
+_SCHOOL_JS = r"""let IPH_SCHOOLS=null;
+function iphSchoolSetup(p){
+  const inp=$('#rSchool'),dl=$('#iphSchools'),wrap=$('#rSchoolOtherWrap'),other=$('#rSchoolOther');if(!inp)return;
+  const sync=()=>{const on=inp.value.trim().toLowerCase()==='others';wrap.hidden=!on;other.required=on;inp.setCustomValidity('')};
+  const fill=list=>{dl.innerHTML='<option value="Others">'+list.map(n=>'<option value="'+safe(n)+'">').join('');const cur=p.school||'';if(cur&&cur!=='Others'&&!list.includes(cur)){inp.value='Others';other.value=cur}sync()};
+  inp.addEventListener('input',sync);inp.addEventListener('change',sync);
+  if(IPH_SCHOOLS)fill(IPH_SCHOOLS);else fetch('/institutions.json').then(r=>r.json()).then(l=>{IPH_SCHOOLS=l;fill(l)}).catch(()=>{});
+}
+function iphSchoolValue(){const v=$('#rSchool').value.trim();return v.toLowerCase()==='others'?$('#rSchoolOther').value.trim():v}
+function iphSchoolCheck(){const inp=$('#rSchool');if(!inp)return;const v=inp.value.trim(),ok=!v||!IPH_SCHOOLS||v.toLowerCase()==='others'||IPH_SCHOOLS.includes(v);inp.setCustomValidity(ok?'':'Choose your institution from the list, or choose Others and type its name.')}
+function iphGradOptions(cur){const y=new Date().getFullYear();let h='<option value="">Select...</option><option value="studying"'+(cur==='studying'?' selected':'')+'>Currently studying</option>';for(let i=y;i>=1950;i--)h+='<option'+(String(cur)===String(i)?' selected':'')+'>'+i+'</option>';return h}
+"""
+PATCHES += [
+    ('33', "function openRegister(edit){", _SCHOOL_JS + "function openRegister(edit){"),
+    ('33', "(edit?openPage:openModal)(", "openPage("),
+    ('33', '<details class="more"><summary>More profile details and privacy (optional)</summary>',
+     """${row('rSchool','Institution (school)',true,`<input id="rSchool" list="iphSchools" maxlength="150" required autocomplete="off" placeholder="Start typing your school, or choose Others" value="${safe(p.school||'')}"/><datalist id="iphSchools"></datalist><div id="rSchoolOtherWrap" hidden style="margin-top:8px"><input id="rSchoolOther" maxlength="150" placeholder="Type the name of your institution" aria-label="Institution name"/></div>`,'Philippine higher education institutions. Not listed? Choose \u201cOthers\u201d and type the name.')}
+   ${row('rGrad','Year graduated',true,`<select id="rGrad" required>${iphGradOptions(p.gradYear||'')}</select>`)}
+   <details class="more"><summary>More profile details and privacy (optional)</summary>"""),
+    ('33', "$('#regCancel').addEventListener('click',closeModal);", "$('#regCancel').addEventListener('click',closeModal);iphSchoolSetup(p);"),
+    ('33', "if(!f.checkValidity()){const bad=", "iphSchoolCheck();if(!f.checkValidity()){const bad="),
+    ('33', "country:$('#rCountry').value,",
+     "country:$('#rCountry').value,school:iphSchoolValue(),gradYear:$('#rGrad').value==='studying'?'studying':($('#rGrad').value?Number($('#rGrad').value):''),"),
+]
+
+# ---------------------------------------------------------------- Filipino Engineers Around the World: online members only
+PATCHES += [
+    ('33', "for(const m of allMembers()){if(!xy(m.country))continue;", "for(const m of allMembers()){if(!xy(m.country)||!(m.online||m.you))continue;"),
+    ('33', "Filipino engineers registered in ${safe(cName(sel))}. The directory is filtered to this country.",
+     "Filipino engineers online now in ${safe(cName(sel))}. The directory is filtered to this country."),
+    ('33', "<h3>Participation by country</h3><p class=\"panel-sub\">${Object.keys(d).length} countries",
+     "<h3>Online now by country</h3><p class=\"panel-sub\">${Object.keys(d).length} countries"),
+    ('33', "<div class=\"kpi\"><strong>${v.members.length}</strong><span>Members</span></div>",
+     "<div class=\"kpi\"><strong>${v.members.length}</strong><span>Online now</span></div>"),
+]
+PAGE_PATCHES += [
+    ("pages/members.html", "Countries where participating members currently work, shown at country level only. Select a country to see its engineers and filter the directory.",
+     "Members who are online now, shown by the country where they work (country level only). Select a country to see who is online and filter the directory."),
+    ("pages/members.html", "Pulsing marker = members in that country (number shown)", "Pulsing marker = members online now in that country (number shown)"),
+]
+PATCHES += [
+    ('33', "${allMembers().length} members. ${Object.keys(d).length?'Select a marker to see members.':'No countries are represented yet.'}",
+     "${Object.values(d).reduce((n,c)=>n+c.members.length,0)} online now. ${Object.keys(d).length?'Select a marker to see who is online.':'No members are online right now.'}"),
+]
+
+# ---------------------------------------------------------------- InhinyeroPH names (Jobs → Career Hub, etc.; header in static/header.js)
+MAIN_PATCHES += [
+    ('<h1 id="jobsTitle">Jobs</h1>', '<h1 id="jobsTitle">Career Hub</h1>'),
+]
+
+# ---------------------------------------------------------------- Round C: home after login/register, no license option, admin badges, simple profile card
+PATCHES += [
+    ('33', "function openLogin", "function iphGoHome(){try{parent.location.hash='#top'}catch(_){location.hash='#top'}}\nfunction openLogin"),
+    ('33', "toast('Logged in as @'+r.user.username+'.');", "{toast('Logged in as @'+r.user.username+'.');iphGoHome()}"),
+    ('33', "if(!edit&&saved.user.role==='admin')setTimeout(", "if(!edit)iphGoHome();if(!edit&&saved.user.role==='admin')setTimeout("),
+    # "I am a PRC-licensed engineer" is no longer offered; members already marked licensed keep "Engr." (submit falls back to p.licensed).
+    ('33', "${edit?'':row('rLicensed','PRC license',false,", "${''&&row('rLicensed','PRC license',false,"),
+    # Admins can always show (badgesAdd) or hide (badgesRemove) a badge; otherwise the automatic rule decides.
+    ('33', "const badgesOf=(member,stats=statsFor(member.username))=>BADGES.filter(b=>b.test?.(member,stats));",
+     "const badgesOf=(member,stats=statsFor(member.username))=>{const d=member.you?directoryMembers.find(x=>x.username===member.username)||member:member;return BADGES.filter(b=>(d.badgesAdd||[]).includes(b.id)||(!(d.badgesRemove||[]).includes(b.id)&&b.test?.(member,stats)))};"),
+    ('33', ('regex', r"  openModal\(member\.name,'MEMBER PROFILE · SAVED IN THIS BROWSER',.*?tabs\[nextIndex\]\.click\(\);\n  \}\);\n\}"),
+     r"""  const edu=[member.school||'',member.gradYear==='studying'?'Currently studying':member.gradYear?'Class of '+member.gradYear:''].filter(Boolean).join(' · ');
+  const facts=[['Industry',industry],['Location',location],['Education',edu],['Experience',member.years?member.years+' years':'']].filter(f=>f[1]);
+  const bio=vis(member,'bio')&&member.bio?member.bio:'';
+  const empty=!bio&&!facts.length&&!member.expertise.length&&!earned.length;
+  openModal(member.name,'MEMBER PROFILE',`<div class="phead">${avatar(member,'lg')}<div class="phead-info"><h3>${safe(member.name)} ${tagOf(member)}</h3><p>${[safe(member.discipline),publicTitle&&safe(publicTitle)].filter(Boolean).join(' · ')}</p><p>${[safe(member.country&&cName(member.country)),member.joined?'Joined '+fmtDate(member.joined):''].filter(Boolean).join(' · ')}</p></div><div>${own?'<button class="btn btn-primary btn-sm" data-act="edit" type="button">Edit profile</button>':`<span class="iph-conn" data-conn-user="${safe(member.username)}" data-conn-full></span><button class="btn btn-outline btn-sm" data-report="profile of ${safe(member.name)}" type="button">Report</button>`}</div></div>
+    <div class="iph-pcard">${bio?`<p class="iph-pbio">${safe(bio)}</p>`:''}
+    ${facts.length?`<dl class="iph-pfacts">${facts.map(([label,value])=>`<dt>${label}</dt><dd>${safe(value)}</dd>`).join('')}</dl>`:''}
+    ${member.expertise.length?`<div class="iph-psec"><h4>Technical expertise</h4><div>${member.expertise.map(x=>`<span class="pill" style="margin:0 6px 6px 0">${safe(x)}</span>`).join('')}</div></div>`:''}
+    ${earned.length?`<div class="iph-psec"><h4>Badges</h4><div class="profile-seals">${earned.map(b=>badgeLink(b,'span')).join('')}</div></div>`:''}
+    ${empty?`<p class="iph-pempty">${own?'Add a short bio, your industry and expertise with Edit profile.':'This member has not shared more details yet.'}</p>`:''}</div>
+    <style>.iph-pcard{margin-top:14px;display:grid;gap:14px}.iph-pbio{margin:0;line-height:1.55;white-space:pre-line}.iph-pfacts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}.iph-pfacts dt{font-weight:600;opacity:.7}.iph-pfacts dd{margin:0}.iph-psec h4{margin:0 0 8px;font-size:.95rem}.iph-pempty{margin:0;opacity:.7}</style>`,false);
+}"""),
 ]

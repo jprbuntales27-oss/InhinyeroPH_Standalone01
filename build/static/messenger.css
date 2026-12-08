@@ -183,3 +183,42 @@ html body .ims-emoji button:hover, html body .ims-emoji button:focus-visible { b
 
 /* Wide screens show Messaging in the header, so the floating button would be a second way to the same thing. */
 @media (min-width: 1001px) { html body .ims-launcher { display: none !important; } }
+
+/* Group chats */
+.ims-gav{background:#eef1fb;color:#4a5bb5;display:inline-flex;align-items:center;justify-content:center}
+.ims-gav .ims-i{width:55%;height:55%}
+.ims-gstack{position:relative;display:inline-block;flex:none}
+.ims-gstack .ims-av{position:absolute;border:2px solid #fff;box-sizing:border-box}
+.ims-gstack .ims-av:first-child{right:0;top:0}
+.ims-gstack .ims-av:last-child{left:0;bottom:0}
+.ims-gform{padding:10px 14px 4px}
+.ims-gname{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid #d9dce6;border-radius:10px;font:inherit}
+.ims-glabel{display:block;font-size:12px;font-weight:600;color:#555}
+.ims-grow{display:flex;gap:8px;margin-top:6px}
+.ims-pick{cursor:pointer}
+.ims-pick input{width:18px;height:18px;margin:0 4px 0 2px;flex:none;accent-color:#4a5bb5}
+.ims-static{cursor:default}
+.ims-gfoot{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid #eceef3}
+.ims-btn.danger{color:#c0392b}
+.ims-from{font-size:11px;color:#777;margin:8px 0 2px 40px}
+.ims-row-name small{font-weight:400;color:#888}
+
+/* Reactions on messages (6 quick picks, + opens the full emoji list) */
+.ims-msg { position: relative; }
+html body .ims-reactbtn { width: 28px; height: 28px; display: grid !important; place-items: center; border-radius: 50% !important; color: var(--m-muted) !important; opacity: 0; transition: opacity .12s, background .12s; align-self: center; flex: none; }
+.ims-msg:hover .ims-reactbtn, .ims-reactbtn:focus-visible, .ims-reactbtn[aria-expanded="true"] { opacity: 1; }
+.ims-reactbtn:hover { background: var(--m-soft) !important; }
+.ims-reactbtn .ims-i { width: 16px; height: 16px; }
+.ims-rbar { position: absolute; bottom: calc(100% + 4px); z-index: 5; display: flex; align-items: center; gap: 2px; padding: 4px 6px; background: #fff; border: 1px solid var(--m-line, #e8e8ed); border-radius: 999px; box-shadow: 0 6px 20px rgba(29, 29, 31, .16); }
+.ims-msg.mine .ims-rbar { right: 0; }
+.ims-msg.theirs .ims-rbar { left: 36px; }
+html body .ims-rbar button { width: 34px; height: 34px; display: grid !important; place-items: center; border-radius: 50% !important; font-size: 22px; line-height: 1; transition: transform .12s, background .12s; }
+.ims-rbar button:hover { transform: scale(1.22); background: var(--m-soft) !important; }
+.ims-rbar button.on { background: var(--m-soft) !important; }
+html body .ims-rbar .ims-rmore { font-size: 20px; color: var(--m-muted) !important; background: var(--m-soft) !important; }
+.ims-rx { display: flex; flex-wrap: wrap; gap: 4px; margin: -6px 0 2px; position: relative; z-index: 1; }
+.ims-rx.mine { justify-content: flex-end; padding-right: 6px; }
+.ims-rx.theirs { padding-left: 42px; }
+html body .ims-rx button { display: inline-flex !important; align-items: center; gap: 3px; height: 22px; padding: 0 6px !important; border-radius: 999px !important; background: #fff !important; border: 1px solid var(--m-line, #e8e8ed) !important; box-shadow: 0 1px 3px rgba(29, 29, 31, .1); font-size: 13px; line-height: 1; cursor: pointer; }
+html body .ims-rx button.on { border-color: var(--m-blue, #0a66c2) !important; background: #eef5ff !important; }
+.ims-rx button span { font-size: 11px; color: var(--m-muted); }

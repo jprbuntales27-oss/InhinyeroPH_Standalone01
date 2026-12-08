@@ -94,7 +94,15 @@
     forum_post: ['#8e44ad', '<path d="M3 4h14v11H9l-6 4zM19 8h2v11h-3l-4 3v-4"/>'],
     announcement: ['#e8710a', '<path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/>'],
     message: ['#0071e3', '<path d="M12 2.5 19.8 7v9L12 20.5l-3.1-1.8L4.5 21.5l.9-4.8L4.2 16V7Z"/>'],
+    feed_comment: ['#0071e3', '<path d="M4 5h16v11H9l-5 4z"/>'],
+    forum_reply: ['#8e44ad', '<path d="M4 5h16v11H9l-5 4z"/>'],
+    feed_reaction: ['#e0457b', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
+    comment_reaction: ['#e0457b', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
+    group_message: ['#0071e3', '<path d="M12 2.5 19.8 7v9L12 20.5l-3.1-1.8L4.5 21.5l.9-4.8L4.2 16V7Z"/>'],
+    forum_vote: ['#1e8e3e', '<path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2l-2 6a2 2 0 0 1-2 2H7"/>'],
   };
+  // Reaction notifications carry "Reaction|snippet" in their text.
+  const splitReact = t => { const i = String(t || '').indexOf('|'); return i < 0 ? ['', String(t || '')] : [t.slice(0, i), t.slice(i + 1)]; };
   const nameOf = n => (n.actor && (n.actor.name || '@' + n.actor.username)) || 'A former member';
   function textOf(n) {
     const who = `<b>${esc(nameOf(n))}</b>`, q = n.text ? `“${esc(n.text)}”` : '';
@@ -104,6 +112,14 @@
       case 'feed_post': return `${who} shared a new post${q ? ': ' + q : '.'}`;
       case 'forum_post': return `${who} started a forum discussion${q ? ': ' + q : '.'}`;
       case 'message': return `${who} sent you a message${q ? ': ' + q : '.'}`;
+      case 'group_message': { const [g, t] = splitReact(n.text); return `${who} sent a message in <b>${esc(g || 'a group chat')}</b>${t ? ': “' + esc(t) + '”' : '.'}`; }
+      case 'feed_comment': return `${who} commented on your post${q ? ': ' + q : '.'}`;
+      case 'forum_reply': return `${who} replied to your forum discussion${q ? ': ' + q : '.'}`;
+      case 'forum_vote': return `${who} found your forum reply helpful${q ? ': ' + q : '.'}`;
+      case 'feed_reaction': case 'comment_reaction': {
+        const [r, t] = splitReact(n.text);
+        return `${who} reacted${r ? ' <b>' + esc(r) + '</b>' : ''} to your ${n.type === 'feed_reaction' ? 'post' : 'comment'}${t ? ': “' + esc(t) + '”' : '.'}`;
+      }
       case 'announcement': return `<b>Announcement</b>${n.actor ? ` from ${esc(nameOf(n))}` : ''}: ${esc(n.text)}`;
       default: return esc(n.text);
     }
@@ -209,8 +225,10 @@
   function follow(n) {
     close();
     switch (n.type) {
-      case 'feed_post': go('#post-' + n.target); break;
+      case 'feed_post': case 'feed_comment': case 'feed_reaction': case 'comment_reaction': go('#post-' + n.target); break;
+      case 'forum_reply': case 'forum_vote': openThread(n.target); break;
       case 'forum_post': openThread(n.target); break;
+      case 'group_message': if (window.IPH_MESSENGER && window.IPH_MESSENGER.openThreadId) window.IPH_MESSENGER.openThreadId(n.target); break;
       case 'message': if (window.IPH_MESSENGER && n.actor) window.IPH_MESSENGER.openWith(n.actor.username); break;
       case 'connect_request': case 'connect_accept': if (n.actor) openProfile(n.actor.username); break;
       case 'announcement':

@@ -35,6 +35,7 @@ async function route(req, env, ctx, url) {
   if (path === '/api/config' && method === 'GET') return json({ googleClientId: env.GOOGLE_CLIENT_ID || '' });
   if (path === '/api/me' && method === 'GET') {
     const user = await currentUser(req, env);
+    if (user) await touchSeen(env, user);
     return json(user ? accountView(user) : { user: null });
   }
   if (path === '/api/register' && method === 'POST') return register(req, env, ctx);
@@ -46,6 +47,9 @@ async function route(req, env, ctx, url) {
   if (path === '/api/me' && method === 'DELETE') return deleteMe(req, env);
   if (path === '/api/members' && method === 'GET') return members(env);
   if (path === '/api/admin/users' && method === 'GET') return adminUsers(req, env);
+  if (path === '/api/admin/stats' && method === 'GET') return adminStats(req, env);
+  if (path === '/api/admin/content' && method === 'GET') return adminContent(req, env, url);
+  if (path === '/api/admin/content' && method === 'POST') return adminContentAction(req, env);
   const m = path.match(/^\/api\/admin\/users\/([0-9a-f-]{36})$/);
   if (m && method === 'POST') return adminAction(req, env, m[1]);
   if (path.startsWith('/api/forum')) return forumRoute(req, env, path, method);
@@ -89,6 +93,8 @@ async function register(req, env, ctx) {
   const role = count === 0 ? 'admin' : 'member'; // the first account becomes the site admin
   const profile = cleanProfile(body.profile);
   checkName(profile, body.profile);
+  if (!profile.school) fail(400, 'Choose your institution (school). If it is not listed, choose Others and type its name.');
+  if (!profile.gradYear) fail(400, 'Choose the year you graduated.');
   await env.DB.prepare(
     'INSERT INTO users (id, username, email, password_hash, role, profile, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
   ).bind(id, username, email, await hashPassword(password), role, JSON.stringify(profile), now, now).run();
@@ -235,27 +241,39 @@ async function deleteMe(req, env) {
 }
 
 async function members(env) {
-  const rows = await env.DB.prepare("SELECT id, username, role, profile, created_at, google_sub FROM users WHERE status = 'active' ORDER BY created_at").all();
+  const rows = await env.DB.prepare("SELECT id, username, role, profile, created_at, google_sub, last_seen_at, badges FROM users WHERE status = 'active' ORDER BY created_at").all();
   const list = rows.results.map(publicMember).filter(m => m.discipline); // only completed profiles appear
   return json({ members: list }, 200, { 'Cache-Control': 'no-store' });
 }
 
 async function adminUsers(req, env) {
   await requireAdmin(req, env);
-  const rows = await env.DB.prepare('SELECT id, username, email, role, status, must_change_password, google_sub, password_hash IS NOT NULL AS has_password, created_at, profile FROM users ORDER BY created_at DESC').all();
+  const rows = await env.DB.prepare('SELECT id, username, email, role, status, must_change_password, google_sub, password_hash IS NOT NULL AS has_password, created_at, profile, last_seen_at, badges FROM users ORDER BY created_at DESC').all();
   return json({
     users: rows.results.map(r => ({
       id: r.id, username: r.username, email: r.email, role: r.role, status: r.status,
       name: shownName(parseProfile(r.profile), ''), licensed: !!parseProfile(r.profile).licensed, license: parseProfile(r.profile).license || '', engrRemoved: !!parseProfile(r.profile).engrRemovedAt,
       google: !!r.google_sub, hasPassword: !!r.has_password,
-      mustChangePassword: !!r.must_change_password, created: r.created_at,
+      mustChangePassword: !!r.must_change_password, created: r.created_at, lastSeen: r.last_seen_at || 0, badges: parseBadges(r.badges),
+      profile: (pp => Object.fromEntries(ADMIN_FIELDS.map(k => [k, pp[k] ?? ''])))(parseProfile(r.profile)),
     })),
   });
 }
 
+// Arcana badge ids (keep in step with BADGES in the Members page). Admins can always show (add) or hide (remove) one.
+const BADGE_IDS = ['founder', 'founding', 'first', 'active', 'solution', 'solver', 'resource', 'field', 'mentor', 'champion', 'expert', 'verified', 'builder'];
+function parseBadges(text) {
+  let b = {}; try { b = JSON.parse(text || '{}') || {}; } catch (_) {}
+  const list = v => [...new Set((Array.isArray(v) ? v : []).filter(x => BADGE_IDS.includes(x)))];
+  const add = list(b.add);
+  return { add, remove: list(b.remove).filter(x => !add.includes(x)) };
+}
+const ADMIN_FIELDS = ['first', 'last', 'suffix', 'userType', 'jobRole', 'discipline', 'industry', 'company', 'country', 'title', 'school', 'gradYear'];
+
 async function adminAction(req, env, targetId) {
   const admin = await requireAdmin(req, env);
-  const { action } = await readJson(req);
+  const body = await readJson(req);
+  const { action } = body;
   const target = await userById(env, targetId);
   if (!target) fail(404, 'No such user.');
   if (target.id === admin.id && ['disable', 'make-member', 'delete'].includes(action)) fail(400, 'You cannot do that to your own account.');
@@ -276,6 +294,29 @@ async function adminAction(req, env, targetId) {
     case 'make-moderator': await db.prepare("UPDATE users SET role = 'moderator', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
     case 'make-member': await db.prepare("UPDATE users SET role = 'member', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
     case 'delete': await db.batch([dropSessions, db.prepare('DELETE FROM users WHERE id = ?').bind(target.id), ...forgetUser(env, target.id)]); break;
+    case 'badges': {
+      const next = parseBadges(JSON.stringify({ add: body.add, remove: body.remove }));
+      await db.prepare('UPDATE users SET badges = ?, updated_at = ? WHERE id = ?').bind(JSON.stringify(next), now, target.id).run();
+      break;
+    }
+    case 'update': {
+      // Admin edits a member's account details: username, email and the main profile fields.
+      const old = parseProfile(target.profile), inP = body.profile && typeof body.profile === 'object' ? body.profile : {};
+      const pick = Object.fromEntries(ADMIN_FIELDS.filter(k => inP[k] !== undefined).map(k => [k, inP[k]]));
+      const clean = cleanProfile({ ...old, ...pick });
+      const merged = { ...old };
+      for (const k of ADMIN_FIELDS) if (k in pick) { if (clean[k] === undefined || clean[k] === '') delete merged[k]; else merged[k] = clean[k]; }
+      merged.name = fullName(merged) || merged.name || '';
+      checkName(merged);
+      const username = body.username === undefined ? target.username : String(body.username).trim().toLowerCase();
+      if (!/^[a-z0-9_]{3,20}$/.test(username)) fail(400, 'Username must be 3–20 lowercase letters, numbers or underscores.');
+      const email = body.email === undefined ? target.email : normEmail(body.email);
+      if (!email) fail(400, 'Enter a valid email address.');
+      const clash = await db.prepare('SELECT username, email FROM users WHERE (username = ? OR email = ?) AND id != ?').bind(username, email, target.id).first();
+      if (clash) fail(409, clash.username === username ? 'That username is already taken.' : 'Another account already uses that email.');
+      await db.prepare('UPDATE users SET username = ?, email = ?, profile = ?, updated_at = ? WHERE id = ?').bind(username, email, JSON.stringify(merged), now, target.id).run();
+      break;
+    }
     case 'allow-engr': {
       const tp = parseProfile(target.profile);
       delete tp.engrRemovedAt;
@@ -293,6 +334,93 @@ async function adminAction(req, env, targetId) {
   return json({ ok: true });
 }
 
+// ---------------------------------------------------------------- admin and moderation page (/admin)
+// Admins and moderators review feed posts, comments, forum discussions, replies and reports: remove, restore,
+// close or reopen. Only admins manage accounts (adminUsers / adminAction above).
+const ADMIN_CONTENT = {
+  feed_posts: { table: 'feed_posts', sql: "SELECT id, author_id, kind, discipline, title, body, '' AS parent, 0 AS closed, deleted, created_at FROM feed_posts", text: ['title', 'body'] },
+  feed_comments: { table: 'feed_comments', sql: "SELECT id, author_id, 'comment' AS kind, '' AS discipline, '' AS title, body, post_id AS parent, 0 AS closed, deleted, created_at FROM feed_comments", text: ['body'] },
+  forum_threads: { table: 'forum_threads', sql: "SELECT id, author_id, 'discussion' AS kind, forum AS discipline, title, body, '' AS parent, closed, deleted, created_at FROM forum_threads", text: ['title', 'body'] },
+  forum_replies: { table: 'forum_replies', sql: "SELECT id, author_id, 'reply' AS kind, '' AS discipline, '' AS title, text AS body, thread_id AS parent, 0 AS closed, deleted, created_at FROM forum_replies", text: ['text'] },
+};
+
+async function adminStats(req, env) {
+  await requireStaff(req, env);
+  const db = env.DB, since = Date.now() - ONLINE_MS;
+  const [u, on, fp, fc, ft, fr, rep] = await db.batch([
+    db.prepare("SELECT COUNT(*) AS n FROM users WHERE status = 'active'"),
+    db.prepare("SELECT COUNT(*) AS n FROM users WHERE status = 'active' AND last_seen_at > ?").bind(since),
+    db.prepare('SELECT COUNT(*) AS n FROM feed_posts WHERE deleted = 0'),
+    db.prepare('SELECT COUNT(*) AS n FROM feed_comments WHERE deleted = 0'),
+    db.prepare('SELECT COUNT(*) AS n FROM forum_threads WHERE deleted = 0'),
+    db.prepare('SELECT COUNT(*) AS n FROM forum_replies WHERE deleted = 0'),
+    db.prepare("SELECT COUNT(*) AS n FROM forum_reports WHERE status = 'open'"),
+  ]);
+  const n = r => r.results[0].n;
+  return json({ members: n(u), online: n(on), feedPosts: n(fp), feedComments: n(fc), forumThreads: n(ft), forumReplies: n(fr), openReports: n(rep) });
+}
+
+async function adminNames(env, ids) {
+  const list = [...new Set(ids)].filter(Boolean).slice(0, 90);
+  if (!list.length) return {};
+  const rows = await env.DB.prepare(`SELECT id, username, profile FROM users WHERE id IN (${list.map(() => '?').join(',')})`).bind(...list).all();
+  const out = Object.fromEntries(rows.results.map(r => [r.id, { username: r.username, name: shownName(parseProfile(r.profile), r.username) }]));
+  if (list.includes(FEED_SYSTEM)) out[FEED_SYSTEM] = { username: 'inhinyeroph', name: 'InhinyeroPH (system)' };
+  return out;
+}
+
+async function adminContent(req, env, url) {
+  await requireStaff(req, env);
+  const q = url.searchParams, type = q.get('type') || 'feed_posts', db = env.DB;
+  const before = Number(q.get('before')) || 0, term = String(q.get('q') || '').trim().slice(0, 80);
+  const like = '%' + term.replace(/[\\%_]/g, c => '\\' + c) + '%';
+  if (type === 'reports') {
+    const status = ['open', 'dismissed', 'removed'].includes(q.get('show')) ? q.get('show') : 'open';
+    const rows = await db.prepare(`SELECT * FROM forum_reports WHERE status = ? ${before ? 'AND created_at < ?' : ''} ORDER BY created_at DESC LIMIT 51`)
+      .bind(...(before ? [status, before] : [status])).all();
+    const list = rows.results.slice(0, 50);
+    const names = await adminNames(env, list.flatMap(r => [r.reporter_id, r.resolved_by]));
+    return json({ items: list.map(r => ({ id: r.id, kind: 'report', targetType: r.target_type, targetId: r.target_id, label: r.label, reason: r.reason, note: r.note, status: r.status,
+      reporter: names[r.reporter_id] || null, resolvedBy: names[r.resolved_by] || null, created: r.created_at })), hasMore: rows.results.length > 50 });
+  }
+  const def = ADMIN_CONTENT[type] || fail(400, 'Unknown content type.');
+  const where = [], binds = [];
+  const show = q.get('show') || 'live';
+  if (show === 'live') where.push('deleted = 0'); else if (show === 'removed') where.push('deleted = 1');
+  if (term) { where.push('(' + def.text.map(c => `${c} LIKE ? ESCAPE '\\'`).join(' OR ') + ')'); binds.push(...def.text.map(() => like)); }
+  if (before) { where.push('created_at < ?'); binds.push(before); }
+  const rows = await db.prepare(`${def.sql} ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY created_at DESC LIMIT 51`).bind(...binds).all();
+  const list = rows.results.slice(0, 50);
+  const names = await adminNames(env, list.map(r => r.author_id));
+  return json({ items: list.map(r => ({ id: r.id, kind: r.kind, discipline: r.discipline, title: r.title, body: String(r.body || '').slice(0, 600), parent: r.parent,
+    closed: !!r.closed, deleted: !!r.deleted, created: r.created_at, author: names[r.author_id] || { username: '', name: 'Former member' } })), hasMore: rows.results.length > 50 });
+}
+
+async function adminContentAction(req, env) {
+  const user = await requireStaff(req, env);
+  const b = await readJson(req), type = String(b.type || ''), id = String(b.id || ''), action = String(b.action || ''), now = Date.now(), db = env.DB;
+  if (!/^[\w-]{4,40}$/.test(id)) fail(400, 'Unknown item.');
+  if (type === 'reports') {
+    if (!['dismiss', 'reopen'].includes(action)) fail(400, 'Unknown action.');
+    await db.prepare('UPDATE forum_reports SET status = ?, resolved_by = ?, resolved_at = ? WHERE id = ?')
+      .bind(action === 'dismiss' ? 'dismissed' : 'open', action === 'dismiss' ? user.id : null, action === 'dismiss' ? now : null, id).run();
+    return json({ ok: true });
+  }
+  const def = ADMIN_CONTENT[type] || fail(400, 'Unknown content type.');
+  const stmts = [];
+  if (action === 'delete' || action === 'restore') {
+    const del = action === 'delete';
+    stmts.push(db.prepare(`UPDATE ${def.table} SET deleted = ?, deleted_by = ?, updated_at = ? WHERE id = ?`).bind(del ? 1 : 0, del ? user.id : null, now, id));
+    // A forum discussion is mirrored in the feed; keep the two in step.
+    if (type === 'forum_threads') stmts.push(db.prepare("UPDATE feed_posts SET deleted = ?, deleted_by = ?, updated_at = ? WHERE kind = 'forum' AND thread_id = ?").bind(del ? 1 : 0, del ? user.id : null, now, id));
+    if (del && (type === 'forum_threads' || type === 'forum_replies')) stmts.push(db.prepare("UPDATE forum_reports SET status = 'removed', resolved_by = ?, resolved_at = ? WHERE target_id = ? AND status = 'open'").bind(user.id, now, id));
+  } else if ((action === 'close' || action === 'reopen') && type === 'forum_threads') {
+    stmts.push(db.prepare('UPDATE forum_threads SET closed = ?, updated_at = ? WHERE id = ?').bind(action === 'close' ? 1 : 0, now, id));
+  } else fail(400, 'Unknown action.');
+  await db.batch(stmts);
+  return json({ ok: true });
+}
+
 // ---------------------------------------------------------------- users and sessions
 
 async function currentUser(req, env) {
@@ -304,6 +432,11 @@ async function currentUser(req, env) {
 }
 async function requireUser(req, env) {
   return (await currentUser(req, env)) || fail(401, 'Please log in first.');
+}
+async function requireStaff(req, env) {
+  const user = await requireUser(req, env);
+  if (!isMod(user)) fail(403, 'Admins and moderators only.');
+  return user;
 }
 async function requireAdmin(req, env) {
   const user = await requireUser(req, env);
@@ -334,6 +467,14 @@ function accountView(user) {
   };
 }
 
+// "Online now": the site was open in the last few minutes (the live check runs every few seconds while it is).
+const ONLINE_MS = 5 * 60 * 1000;
+async function touchSeen(env, user) {
+  const now = Date.now();
+  if (user.last_seen_at && now - user.last_seen_at < 60000) return;
+  await env.DB.prepare('UPDATE users SET last_seen_at = ? WHERE id = ?').bind(now, user.id).run();
+}
+
 // What everyone sees in the directory: private fields are removed here, not just hidden in the page.
 function publicMember(row) {
   const p = parseProfile(row.profile), pv = p.privacy || {};
@@ -342,6 +483,9 @@ function publicMember(row) {
     userType: p.userType || '', jobRole: p.jobRole || '', discipline: p.discipline || '', industry: p.industry || '',
     country: p.country || '', expertise: p.expertise || [], certs: p.certs || [], years: p.years ?? '',
     photo: p.photo || '', joined: row.created_at, google: !!row.google_sub, privacy: pv,
+    school: p.school || '', gradYear: p.gradYear || '',
+    ...(row.badges !== undefined ? (b => ({ badgesAdd: b.add, badgesRemove: b.remove }))(parseBadges(row.badges)) : {}),
+    online: !!row.last_seen_at && Date.now() - row.last_seen_at < ONLINE_MS,
     title: pv.title !== false ? p.title || '' : '',
     region: pv.region !== false ? p.region || '' : '',
     bio: pv.bio !== false ? p.bio || '' : '',
@@ -362,7 +506,7 @@ async function freeUsername(env, base) {
 
 // ---------------------------------------------------------------- profile validation
 
-const STR = { name: 101, first: 50, last: 50, userType: 60, jobRole: 80, discipline: 80, industry: 80, company: 80, zip: 12, country: 80, city: 60, region: 80, title: 80, bio: 600 };
+const STR = { school: 150, name: 101, first: 50, last: 50, userType: 60, jobRole: 80, discipline: 80, industry: 80, company: 80, zip: 12, country: 80, city: 60, region: 80, title: 80, bio: 600 };
 const LISTS = { expertise: [8, 60], certs: [8, 100] };
 const PRIVACY = ['title', 'region', 'bio', 'company', 'city'];
 
@@ -377,6 +521,11 @@ function cleanProfile(input) {
     if (Number.isFinite(y) && y >= 0 && y <= 60) out.years = Math.round(y);
   }
   if (typeof p.newsletter === 'boolean') out.newsletter = p.newsletter;
+  if (p.gradYear === 'studying') out.gradYear = 'studying';
+  else if (p.gradYear !== undefined && p.gradYear !== '') {
+    const g = Number(p.gradYear);
+    if (Number.isInteger(g) && g >= 1940 && g <= new Date().getFullYear() + 1) out.gradYear = g;
+  }
   if (typeof p.photo === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo) && p.photo.length <= 60000) out.photo = p.photo;
   if (p.privacy && typeof p.privacy === 'object') {
     out.privacy = {};
@@ -662,17 +811,20 @@ async function createReply(req, env, threadId) {
     env.DB.prepare('INSERT INTO forum_replies (id, thread_id, author_id, text, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)').bind(id, threadId, user.id, body, now, now),
     env.DB.prepare('UPDATE forum_threads SET updated_at = ? WHERE id = ?').bind(now, threadId),
   ]);
+  await notifyOwner(env, thread.author_id, 'forum_reply', user.id, threadId, body);
   return json({ ...(await forumPayload(env, user)), created: id });
 }
 
 async function voteReply(req, env, replyId) {
   const user = await requireUser(req, env);
-  const reply = await env.DB.prepare('SELECT r.author_id FROM forum_replies r JOIN forum_threads t ON t.id = r.thread_id WHERE r.id = ? AND r.deleted = 0 AND t.deleted = 0').bind(replyId).first();
+  const reply = await env.DB.prepare('SELECT r.author_id, r.thread_id, r.text FROM forum_replies r JOIN forum_threads t ON t.id = r.thread_id WHERE r.id = ? AND r.deleted = 0 AND t.deleted = 0').bind(replyId).first();
   if (!reply) fail(404, 'That response no longer exists.');
   if (reply.author_id === user.id) fail(400, 'You cannot vote for your own response.');
   const { on } = await readJson(req);
   if (on) await env.DB.prepare('INSERT OR IGNORE INTO forum_votes (reply_id, user_id, created_at) VALUES (?, ?, ?)').bind(replyId, user.id, Date.now()).run();
   else await env.DB.prepare('DELETE FROM forum_votes WHERE reply_id = ? AND user_id = ?').bind(replyId, user.id).run();
+  if (on) await notifyReaction(env, reply.author_id, 'forum_vote', user.id, reply.thread_id, reply.text);
+  else await unnotify(env, reply.author_id, 'forum_vote', user.id, reply.thread_id);
   return json(await forumPayload(env, user));
 }
 
@@ -835,6 +987,9 @@ async function chatRoute(req, env, path, method) {
 // GET /api/dm/threads/:id?since=.. for an open conversation; both return only what changed after `since`.
 
 const DM_PAGE = 40;
+// The member is in thread t: one of the pair, or a member of the group. Bind the member's id as ?1.
+const DM_MINE = '(t.user_a = ?1 OR t.user_b = ?1 OR t.id IN (SELECT thread_id FROM dm_members WHERE user_id = ?1))';
+const DM_GROUP_MAX = 50;
 const DM_MEMBER = 'id, username, role, profile, created_at, google_sub';
 
 function dmPerson(row) {
@@ -842,17 +997,62 @@ function dmPerson(row) {
   const p = publicMember(row);
   return { id: row.id, username: row.username, name: p.name, role: row.role, title: p.title || p.jobRole || '', discipline: p.discipline, photo: p.photo };
 }
-const dmMessage = (r, me) => ({
-  id: r.id, threadId: r.thread_id, mine: r.sender_id === me.id, body: r.deleted ? '' : r.body,
-  deleted: !!r.deleted, created: r.created_at, updated: r.updated_at,
+const dmMessage = (r, me, rx) => ({
+  id: r.id, threadId: r.thread_id, mine: r.sender_id === me.id, sender: r.sender_id, body: r.deleted ? '' : r.body,
+  deleted: !!r.deleted, created: r.created_at, updated: r.updated_at, reactions: r.deleted ? [] : (rx && rx[r.id]) || [],
 });
+// Reactions on the listed messages of one thread: { messageId: [{ e, n, mine, who: [ids] }] }.
+async function dmReactionsFor(env, threadId, list, me) {
+  if (!list.length) return {};
+  const from = Math.min(...list.map(r => r.created_at));
+  const rows = await env.DB.prepare(`SELECT x.message_id, x.emoji, x.user_id FROM dm_reactions x
+    WHERE x.message_id IN (SELECT id FROM dm_messages WHERE thread_id = ? AND created_at >= ?) ORDER BY x.created_at`).bind(threadId, from).all();
+  const out = {};
+  for (const r of rows.results) {
+    const arr = out[r.message_id] || (out[r.message_id] = []);
+    let g = arr.find(x => x.e === r.emoji);
+    if (!g) arr.push(g = { e: r.emoji, n: 0, mine: false, who: [] });
+    g.n++; g.who.push(r.user_id); if (r.user_id === me.id) g.mine = true;
+  }
+  return out;
+}
 const dmPair = (x, y) => (x < y ? [x, y] : [y, x]);
 
 async function dmThreadFor(env, user, id) {
   const t = await env.DB.prepare('SELECT * FROM dm_threads WHERE id = ?').bind(id).first();
+  if (t && t.is_group) {
+    if (!(await env.DB.prepare('SELECT 1 FROM dm_members WHERE thread_id = ? AND user_id = ?').bind(t.id, user.id).first())) fail(404, 'Conversation not found.');
+    return t;
+  }
   if (!t || (t.user_a !== user.id && t.user_b !== user.id)) fail(404, 'Conversation not found.');
   return t;
 }
+// A group as the client sees it in place of the other person: its name and its members.
+function dmGroupWith(t, members) {
+  const first = members.map(p => String(p.name || p.username).replace(/^Engr\.\s+/, '').split(' ')[0]);
+  return { group: true, id: t.id, username: '', name: t.name || first.slice(0, 3).join(', ') + (first.length > 3 ? ` +${first.length - 3}` : ''),
+    title: `${members.length} members`, discipline: '', photo: '', members, createdBy: t.created_by || '' };
+}
+async function dmGroupMembers(env, ids) {
+  if (!ids.length) return {};
+  const rows = await env.DB.prepare(`SELECT m.thread_id, ${DM_MEMBER.split(', ').map(c => 'u.' + c).join(', ')} FROM dm_members m JOIN users u ON u.id = m.user_id
+    WHERE u.status = 'active' AND m.thread_id IN (${ids.map(() => '?').join(',')}) ORDER BY m.joined_at`).bind(...ids).all();
+  const out = {};
+  for (const r of rows.results) (out[r.thread_id] = out[r.thread_id] || []).push(dmPerson(r));
+  return out;
+}
+async function dmGroupView(env, t) {
+  return dmGroupWith(t, (await dmGroupMembers(env, [t.id]))[t.id] || []);
+}
+// Usernames among the member's connections (only connections can be added to a group).
+async function dmConnectionsByName(env, user, names) {
+  if (!names.length) return [];
+  const rows = await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND username IN (${names.map(() => '?').join(',')})
+    AND id IN (SELECT CASE WHEN user_a = ? THEN user_b ELSE user_a END FROM connections WHERE (user_a = ? OR user_b = ?) AND status = 'accepted')`)
+    .bind(...names, user.id, user.id, user.id).all();
+  return rows.results;
+}
+const dmNames = list => [...new Set((Array.isArray(list) ? list : []).map(x => String(x).trim().toLowerCase()).filter(x => /^[a-z0-9_]{3,20}$/.test(x)))].slice(0, DM_GROUP_MAX);
 async function dmMarkRead(env, threadId, userId, at) {
   await env.DB.prepare(`INSERT INTO dm_reads (thread_id, user_id, last_read_at) VALUES (?, ?, ?)
     ON CONFLICT (thread_id, user_id) DO UPDATE SET last_read_at = MAX(last_read_at, excluded.last_read_at)`).bind(threadId, userId, at).run();
@@ -861,27 +1061,28 @@ async function dmMarkRead(env, threadId, userId, at) {
 // The inbox: every conversation with the other member, the last message, and how many are unread.
 async function dmInbox(env, user, since) {
   const rows = await env.DB.prepare(`
-    SELECT t.id, t.last_message_at, t.created_at,
+    SELECT t.id, t.last_message_at, t.created_at, t.is_group, t.name, t.created_by,
       CASE WHEN t.user_a = ?1 THEN t.user_b ELSE t.user_a END AS other_id,
       (SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1) AS my_read,
-      (SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id <> ?1) AS their_read,
+      (SELECT MAX(last_read_at) FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id <> ?1) AS their_read,
       (SELECT COUNT(*) FROM dm_messages m WHERE m.thread_id = t.id AND m.sender_id <> ?1 AND m.deleted = 0
          AND m.created_at > COALESCE((SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1), 0)) AS unread
     FROM dm_threads t
-    WHERE (t.user_a = ?1 OR t.user_b = ?1) AND t.last_message_at >= ?2
+    WHERE ${DM_MINE} AND t.last_message_at >= ?2
     ORDER BY t.last_message_at DESC LIMIT 100`).bind(user.id, since).all();
   const list = rows.results;
   if (!list.length) return [];
-  const ids = list.map(r => r.id), others = [...new Set(list.map(r => r.other_id))];
-  const [people, lasts] = await Promise.all([
-    env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND id IN (${others.map(() => '?').join(',')})`).bind(...others).all(),
+  const ids = list.map(r => r.id), others = [...new Set(list.filter(r => !r.is_group).map(r => r.other_id))];
+  const [people, lasts, groups] = await Promise.all([
+    others.length ? env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND id IN (${others.map(() => '?').join(',')})`).bind(...others).all() : { results: [] },
     env.DB.prepare(`SELECT m.* FROM dm_messages m JOIN (SELECT thread_id, MAX(created_at) AS at FROM dm_messages
         WHERE thread_id IN (${ids.map(() => '?').join(',')}) GROUP BY thread_id) x ON x.thread_id = m.thread_id AND x.at = m.created_at`).bind(...ids).all(),
+    dmGroupMembers(env, list.filter(r => r.is_group).map(r => r.id)),
   ]);
   const byId = Object.fromEntries(people.results.map(r => [r.id, r]));
   const last = Object.fromEntries(lasts.results.map(r => [r.thread_id, r]));
   return list.map(r => ({
-    id: r.id, with: dmPerson(byId[r.other_id]), updated: r.last_message_at, unread: r.unread,
+    id: r.id, with: r.is_group ? dmGroupWith(r, groups[r.id] || []) : dmPerson(byId[r.other_id]), updated: r.last_message_at, unread: r.unread,
     myRead: r.my_read || 0, theirRead: r.their_read || 0, last: last[r.id] ? dmMessage(last[r.id], user) : null,
   }));
 }
@@ -895,7 +1096,7 @@ async function dmRoute(req, env, url, path, method) {
   // Unread total for the header badge. Cheap enough to poll.
   if (path === '/api/dm/unread' && method === 'GET') {
     const r = await env.DB.prepare(`SELECT COUNT(*) AS n FROM dm_messages m JOIN dm_threads t ON t.id = m.thread_id
-      WHERE (t.user_a = ?1 OR t.user_b = ?1) AND m.sender_id <> ?1 AND m.deleted = 0
+      WHERE ${DM_MINE} AND m.sender_id <> ?1 AND m.deleted = 0
         AND m.created_at > COALESCE((SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1), 0)`).bind(user.id).first();
     return json({ unread: r.n });
   }
@@ -939,6 +1140,15 @@ async function dmRoute(req, env, url, path, method) {
           ORDER BY created_at DESC LIMIT ${DM_PAGE + 1}) ORDER BY created_at`).bind(...(before ? [t.id, before] : [t.id])).all();
     let list = rows.results, more = false;
     if (!since && list.length > DM_PAGE) { list = list.slice(1); more = true; }
+    if (t.is_group) {
+      if (!before) {
+        await dmMarkRead(env, t.id, user.id, now);
+        await env.DB.prepare("UPDATE notifications SET read_at = ?, seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND type = 'group_message' AND target = ? AND read_at IS NULL")
+          .bind(now, now, user.id, t.id).run();
+      }
+      const rxg = await dmReactionsFor(env, t.id, list, user);
+      return json({ id: t.id, with: await dmGroupView(env, t), messages: list.map(r => dmMessage(r, user, rxg)), more, theirRead: 0, connected: true, now });
+    }
     const otherId = t.user_a === user.id ? t.user_b : t.user_a;
     if (!before) {
       await dmMarkRead(env, t.id, user.id, now);
@@ -951,7 +1161,8 @@ async function dmRoute(req, env, url, path, method) {
       env.DB.prepare('SELECT last_read_at FROM dm_reads WHERE thread_id = ? AND user_id = ?').bind(t.id, otherId).first(),
       areConnected(env, user.id, otherId),
     ]);
-    return json({ id: t.id, with: dmPerson(other), messages: list.map(r => dmMessage(r, user)), more, theirRead: read ? read.last_read_at : 0, connected, now });
+    const rx = await dmReactionsFor(env, t.id, list, user);
+    return json({ id: t.id, with: dmPerson(other), messages: list.map(r => dmMessage(r, user, rx)), more, theirRead: read ? read.last_read_at : 0, connected, now });
   }
 
   // Send: to an existing thread, or to a member by username (starts the thread).
@@ -976,8 +1187,8 @@ async function dmRoute(req, env, url, path, method) {
         thread = await env.DB.prepare('SELECT * FROM dm_threads WHERE user_a = ? AND user_b = ?').bind(a, c).first();
       }
     }
-    const otherId = thread.user_a === user.id ? thread.user_b : thread.user_a;
-    if (b.threadId && !(await areConnected(env, user.id, otherId))) fail(403, 'You can message members once you are connected. Send a connection request first.');
+    const otherId = thread.is_group ? null : thread.user_a === user.id ? thread.user_b : thread.user_a;
+    if (!thread.is_group && b.threadId && !(await areConnected(env, user.id, otherId))) fail(403, 'You can message members once you are connected. Send a connection request first.');
     await throttle(env, [[`dm-min:${user.id}`, 30, 60000, 'You are sending messages too fast. Please wait a moment.'],
       [`dm-day:${user.id}`, 1000, 86400000, "You have reached today's message limit. Please try again tomorrow."]]);
     await note(env, `dm-min:${user.id}`);
@@ -988,9 +1199,78 @@ async function dmRoute(req, env, url, path, method) {
       env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, thread.id),
     ]);
     await dmMarkRead(env, thread.id, user.id, now);
-    await notifyMessage(env, otherId, user.id, body);
+    if (thread.is_group) await notifyGroup(env, thread, user.id, body);
+    else await notifyMessage(env, otherId, user.id, body);
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id).first();
     return json({ threadId: thread.id, message: dmMessage(row, user) });
+  }
+
+  // Group chats: create with two or more connections, rename, add connections, leave.
+  if (path === '/api/dm/groups' && method === 'POST') {
+    needName(user);
+    const b = await readJson(req);
+    const name = String(b.name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    const names = dmNames(b.members).filter(n => n !== user.username).slice(0, DM_GROUP_MAX - 1);
+    if (names.length < 2) fail(400, 'Choose at least two of your connections for a group chat.');
+    const people = await dmConnectionsByName(env, user, names);
+    if (people.length < 2) fail(400, 'You can add only your connections to a group chat.');
+    await throttle(env, [[`dm-group:${user.id}`, 10, 86400000, 'You have created many group chats today. Please try again tomorrow.']]);
+    await note(env, `dm-group:${user.id}`);
+    const id = newId('g'), now = Date.now();
+    await env.DB.batch([
+      env.DB.prepare('INSERT INTO dm_threads (id, user_a, user_b, last_message_at, created_at, is_group, name, created_by) VALUES (?, ?, ?, ?, ?, 1, ?, ?)').bind(id, id, 'group', now, now, name, user.id),
+      ...[user.id, ...people.map(p => p.id)].map(uid => env.DB.prepare('INSERT OR IGNORE INTO dm_members (thread_id, user_id, joined_at) VALUES (?, ?, ?)').bind(id, uid, now)),
+    ]);
+    const t = await env.DB.prepare('SELECT * FROM dm_threads WHERE id = ?').bind(id).first();
+    return json({ threadId: id, with: await dmGroupView(env, t) });
+  }
+  if ((m = path.match(/^\/api\/dm\/groups\/([\w-]{4,40})$/)) && method === 'PUT') {
+    const t = await dmThreadFor(env, user, m[1]);
+    if (!t.is_group) fail(400, 'Only group chats have a name.');
+    const name = String((await readJson(req)).name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    await env.DB.prepare('UPDATE dm_threads SET name = ? WHERE id = ?').bind(name, t.id).run();
+    return json({ with: await dmGroupView(env, { ...t, name }) });
+  }
+  if ((m = path.match(/^\/api\/dm\/groups\/([\w-]{4,40})\/members$/)) && method === 'POST') {
+    const t = await dmThreadFor(env, user, m[1]);
+    if (!t.is_group) fail(400, 'That is not a group chat.');
+    const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM dm_members WHERE thread_id = ?').bind(t.id).first('n');
+    const people = await dmConnectionsByName(env, user, dmNames((await readJson(req)).members).slice(0, Math.max(0, DM_GROUP_MAX - count)));
+    if (!people.length) fail(400, 'Choose connections to add (a group holds up to 50 people).');
+    const now = Date.now();
+    await env.DB.batch(people.map(p => env.DB.prepare('INSERT OR IGNORE INTO dm_members (thread_id, user_id, joined_at) VALUES (?, ?, ?)').bind(t.id, p.id, now)));
+    return json({ with: await dmGroupView(env, t) });
+  }
+  if ((m = path.match(/^\/api\/dm\/groups\/([\w-]{4,40})\/leave$/)) && method === 'POST') {
+    const t = await dmThreadFor(env, user, m[1]);
+    if (!t.is_group) fail(400, 'That is not a group chat.');
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM dm_members WHERE thread_id = ? AND user_id = ?').bind(t.id, user.id),
+      env.DB.prepare('DELETE FROM dm_reads WHERE thread_id = ? AND user_id = ?').bind(t.id, user.id),
+      env.DB.prepare("DELETE FROM notifications WHERE user_id = ? AND type = 'group_message' AND target = ?").bind(user.id, t.id),
+    ]);
+    return json({ ok: true });
+  }
+
+  // React to a message (one emoji per person; the same emoji again, or none, removes it).
+  if ((m = path.match(/^\/api\/dm\/messages\/([\w-]{4,40})\/react$/)) && method === 'POST') {
+    const msg = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ? AND deleted = 0').bind(m[1]).first();
+    if (!msg) fail(404, 'That message was removed.');
+    await dmThreadFor(env, user, msg.thread_id);
+    const emoji = String((await readJson(req)).emoji || '').trim();
+    if (emoji && (emoji.length > 16 || /[\s<>]/.test(emoji))) fail(400, 'Choose an emoji.');
+    await throttle(env, [[`dm-react:${user.id}`, 120, 60000, 'You are reacting too fast. Please wait a moment.']]);
+    await note(env, `dm-react:${user.id}`);
+    const now = Date.now();
+    await env.DB.batch([
+      emoji ? env.DB.prepare(`INSERT INTO dm_reactions (message_id, user_id, emoji, created_at) VALUES (?, ?, ?, ?)
+        ON CONFLICT (message_id, user_id) DO UPDATE SET emoji = excluded.emoji, created_at = excluded.created_at`).bind(msg.id, user.id, emoji, now)
+        : env.DB.prepare('DELETE FROM dm_reactions WHERE message_id = ? AND user_id = ?').bind(msg.id, user.id),
+      // The open conversation polls for messages changed since its last check, so the change reaches the others too.
+      env.DB.prepare('UPDATE dm_messages SET updated_at = ? WHERE id = ?').bind(now, msg.id),
+    ]);
+    const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(msg.id).first();
+    return json({ message: dmMessage(row, user, await dmReactionsFor(env, msg.thread_id, [row], user)) });
   }
 
   // Unsend: only your own message. It shows as "Message removed" to both people.
@@ -1024,7 +1304,7 @@ const FEED_DISCIPLINES = ['Electrical', 'Mechanical', 'Civil & Structural', 'HVA
 const FEED_PAGE = 15;
 const FEED_ID = /^[\w-]{4,40}$/;
 // Reactions a member can give a post, in the order the picker shows them. Keep in step with REACTIONS in build/static/feed.js.
-const FEED_REACTIONS = ['like', 'celebrate', 'support', 'love', 'insightful', 'funny'];
+const FEED_REACTIONS = ['like', 'celebrate', 'support', 'love', 'insightful', 'eureka', 'funny'];
 const FEED_SELECT = `SELECT p.*,
     (SELECT COUNT(*) FROM feed_reactions x WHERE x.post_id = p.id) AS helpful,
     (SELECT COUNT(*) FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0) AS ncomments,
@@ -1110,6 +1390,7 @@ async function feedRoute(req, env, url, path, method) {
     if (method === 'POST') return feedComment(req, env, m[1]);
   }
   if ((m = path.match(/^\/api\/feed\/comments\/([\w-]{4,40})$/)) && method === 'DELETE') return feedDelete(req, env, 'comment', m[1]);
+  if ((m = path.match(/^\/api\/feed\/comments\/([\w-]{4,40})\/react$/)) && method === 'POST') return feedCommentReact(req, env, m[1]);
   fail(404, 'Not found.');
 }
 
@@ -1462,13 +1743,15 @@ async function feedDelete(req, env, type, id) {
 // Set, change or remove the member's reaction to a post. The old /helpful route ({ on }) still works and means Like.
 async function feedReact(req, env, id, route) {
   const user = await requireUser(req, env);
-  (await env.DB.prepare('SELECT 1 FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
+  const post = (await env.DB.prepare('SELECT author_id, title, body FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
   const b = await readJson(req);
   const kind = route === 'helpful' ? (b.on ? 'like' : null) : b.kind ? String(b.kind) : null;
   if (kind && !FEED_REACTIONS.includes(kind)) fail(400, 'Unknown reaction.');
   if (kind) await env.DB.prepare(`INSERT INTO feed_reactions (post_id, user_id, created_at, kind) VALUES (?, ?, ?, ?)
     ON CONFLICT (post_id, user_id) DO UPDATE SET kind = excluded.kind`).bind(id, user.id, Date.now(), kind).run();
   else await env.DB.prepare('DELETE FROM feed_reactions WHERE post_id = ? AND user_id = ?').bind(id, user.id).run();
+  if (kind) await notifyReaction(env, post.author_id, 'feed_reaction', user.id, id, `${REACT_LABEL[kind]}|${post.title || post.body}`);
+  else await unnotify(env, post.author_id, 'feed_reaction', user.id, id);
   const r = await env.DB.prepare(`SELECT COUNT(*) AS n, json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(kind = '${k}')`).join(', ')}) AS rkinds
     FROM feed_reactions WHERE post_id = ?`).bind(id).first();
   return json({ helpful: r.n, reactions: feedReactionCounts(r.rkinds), my: kind, mine: !!kind });
@@ -1476,24 +1759,48 @@ async function feedReact(req, env, id, route) {
 
 async function feedComments(env, postId, user) {
   const post = (await env.DB.prepare('SELECT author_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(postId).first()) || fail(404, 'That post no longer exists.');
-  const rows = await env.DB.prepare('SELECT id, author_id, body, created_at FROM feed_comments WHERE post_id = ? AND deleted = 0 ORDER BY created_at LIMIT 300').bind(postId).all();
+  const [rows, rx] = await env.DB.batch([
+    env.DB.prepare('SELECT id, author_id, body, created_at FROM feed_comments WHERE post_id = ? AND deleted = 0 ORDER BY created_at LIMIT 300').bind(postId),
+    env.DB.prepare(`SELECT comment_id, kind, COUNT(*) AS n, SUM(user_id = ?) AS mine FROM feed_comment_reactions
+      WHERE comment_id IN (SELECT id FROM feed_comments WHERE post_id = ? AND deleted = 0) GROUP BY comment_id, kind`).bind(user ? user.id : '', postId),
+  ]);
+  const react = {};
+  for (const r of rx.results) { const o = react[r.comment_id] || (react[r.comment_id] = { reactions: {}, my: null }); o.reactions[r.kind] = r.n; if (r.mine) o.my = r.kind; }
   const comments = rows.results.map(r => {
-    const own = !!user && r.author_id === user.id;
-    return { id: r.id, author: r.author_id, body: r.body, created: r.created_at, own, canDelete: own || (!!user && (post.author_id === user.id || isMod(user))) };
+    const own = !!user && r.author_id === user.id, x = react[r.id] || { reactions: {}, my: null };
+    return { id: r.id, author: r.author_id, body: r.body, created: r.created_at, own, canDelete: own || (!!user && (post.author_id === user.id || isMod(user))), reactions: x.reactions, my: x.my };
   });
   return { comments, authors: await feedAuthors(env, comments.map(c => c.author)) };
+}
+
+async function feedCommentReact(req, env, commentId) {
+  const user = await requireUser(req, env);
+  const c = (await env.DB.prepare(`SELECT c.id, c.post_id, c.author_id, c.body FROM feed_comments c JOIN feed_posts p ON p.id = c.post_id
+    WHERE c.id = ? AND c.deleted = 0 AND p.deleted = 0`).bind(commentId).first()) || fail(404, 'That comment no longer exists.');
+  const b = await readJson(req);
+  const kind = b.kind ? String(b.kind) : null;
+  if (kind && !FEED_REACTIONS.includes(kind)) fail(400, 'Unknown reaction.');
+  if (kind) await env.DB.prepare(`INSERT INTO feed_comment_reactions (comment_id, user_id, kind, created_at) VALUES (?, ?, ?, ?)
+    ON CONFLICT (comment_id, user_id) DO UPDATE SET kind = excluded.kind`).bind(c.id, user.id, kind, Date.now()).run();
+  else await env.DB.prepare('DELETE FROM feed_comment_reactions WHERE comment_id = ? AND user_id = ?').bind(c.id, user.id).run();
+  if (kind) await notifyReaction(env, c.author_id, 'comment_reaction', user.id, c.post_id, `${REACT_LABEL[kind]}|${c.body}`);
+  else await unnotify(env, c.author_id, 'comment_reaction', user.id, c.post_id);
+  const rows = await env.DB.prepare('SELECT kind, COUNT(*) AS n FROM feed_comment_reactions WHERE comment_id = ? GROUP BY kind').bind(c.id).all();
+  return json({ reactions: Object.fromEntries(rows.results.map(r => [r.kind, r.n])), my: kind });
 }
 
 async function feedComment(req, env, postId) {
   const user = await requireUser(req, env);
   needName(user);
   const body = text((await readJson(req)).body, 1, 2000, 'The comment');
-  if (!(await env.DB.prepare('SELECT 1 FROM feed_posts WHERE id = ? AND deleted = 0').bind(postId).first())) fail(404, 'That post no longer exists.');
+  const post = await env.DB.prepare('SELECT author_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(postId).first();
+  if (!post) fail(404, 'That post no longer exists.');
   await throttle(env, [[`feed-comment:${user.id}`, 60, 3600000, 'You have commented a lot recently. Please wait a while before commenting again.']]);
   await note(env, `feed-comment:${user.id}`);
   const now = Date.now();
   await env.DB.prepare('INSERT INTO feed_comments (id, post_id, author_id, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(newId('k'), postId, user.id, body, now, now).run();
+  await notifyOwner(env, post.author_id, 'feed_comment', user.id, postId, body);
   return json(await feedComments(env, postId, user));
 }
 
@@ -1514,6 +1821,9 @@ async function areConnected(env, x, y) {
 const forgetUser = (env, id) => [
   env.DB.prepare('DELETE FROM connections WHERE user_a = ? OR user_b = ?').bind(id, id),
   env.DB.prepare('DELETE FROM notifications WHERE user_id = ? OR actor_id = ?').bind(id, id),
+  env.DB.prepare('DELETE FROM feed_comment_reactions WHERE user_id = ?').bind(id),
+  env.DB.prepare('DELETE FROM dm_members WHERE user_id = ?').bind(id),
+  env.DB.prepare('DELETE FROM dm_reactions WHERE user_id = ?').bind(id),
 ];
 
 async function connRoute(req, env, url, path, method) {
@@ -1589,13 +1899,44 @@ async function connList(env, user) {
 // The bell in the header. Clients poll GET /api/notifications/count; opening the bell lists the latest 40 and marks
 // them seen (the red count clears); opening one marks it read.
 
-const NOTIF_TYPES = ['connect_request', 'connect_accept', 'feed_post', 'forum_post', 'announcement', 'message'];
+const NOTIF_TYPES = ['connect_request', 'connect_accept', 'feed_post', 'forum_post', 'announcement', 'message',
+  'feed_comment', 'feed_reaction', 'comment_reaction', 'forum_reply', 'forum_vote', 'group_message'];
+const REACT_LABEL = { like: 'Like', celebrate: 'Appreciate', support: 'Support', love: 'Love', insightful: 'Brilliant', eureka: 'Eureka!', funny: 'Smile' };
 const NOTIF_ID = "'o' || lower(hex(randomblob(10)))";
 const clip = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
 
 const notify = (env, userId, type, actorId, target, text) => env.DB.prepare(
   `INSERT INTO notifications (id, user_id, type, actor_id, target, text, created_at) VALUES (${NOTIF_ID}, ?, ?, ?, ?, ?, ?)`
 ).bind(userId, type, actorId, target, clip(text, 160), Date.now()).run();
+
+// Someone replied to or reacted on a member's own post, comment or forum reply. Never for yourself or the system.
+async function notifyOwner(env, ownerId, type, actorId, target, text) {
+  if (!ownerId || ownerId === actorId || ownerId === FEED_SYSTEM) return;
+  await notify(env, ownerId, type, actorId, target, text);
+}
+// Reactions: one notification per person and item, updated when they change their reaction.
+async function notifyReaction(env, ownerId, type, actorId, target, text) {
+  if (!ownerId || ownerId === actorId || ownerId === FEED_SYSTEM) return;
+  const r = await env.DB.prepare(`UPDATE notifications SET text = ?, created_at = ?, seen_at = NULL
+    WHERE user_id = ? AND type = ? AND actor_id = ? AND target = ? AND read_at IS NULL`).bind(clip(text, 160), Date.now(), ownerId, type, actorId, target).run();
+  if (!r.meta || !r.meta.changes) await notify(env, ownerId, type, actorId, target, text);
+}
+const unnotify = (env, ownerId, type, actorId, target) => env.DB.prepare(
+  'DELETE FROM notifications WHERE user_id = ? AND type = ? AND actor_id = ? AND target = ? AND read_at IS NULL').bind(ownerId, type, actorId, target).run();
+
+// A new group message: one unread notification per member and group, kept up to date.
+async function notifyGroup(env, thread, actorId, body) {
+  const now = Date.now(), text = clip(`${thread.name || 'Group chat'}|${body}`, 160);
+  await env.DB.batch([
+    env.DB.prepare(`UPDATE notifications SET text = ?, actor_id = ?, created_at = ?, seen_at = NULL
+      WHERE type = 'group_message' AND target = ? AND read_at IS NULL AND user_id IN (SELECT user_id FROM dm_members WHERE thread_id = ? AND user_id <> ?)`)
+      .bind(text, actorId, now, thread.id, thread.id, actorId),
+    env.DB.prepare(`INSERT INTO notifications (id, user_id, type, actor_id, target, text, created_at)
+      SELECT ${NOTIF_ID}, m.user_id, 'group_message', ?, ?, ?, ? FROM dm_members m WHERE m.thread_id = ? AND m.user_id <> ?
+        AND NOT EXISTS (SELECT 1 FROM notifications n WHERE n.user_id = m.user_id AND n.type = 'group_message' AND n.target = ? AND n.read_at IS NULL)`)
+      .bind(actorId, thread.id, text, now, thread.id, actorId, thread.id),
+  ]);
+}
 
 // A new post or discussion: one notification for each of the author's connections.
 const notifyConnections = (env, actorId, type, target, text) => env.DB.prepare(
@@ -1669,10 +2010,11 @@ async function notifRoute(req, env, url, path, method) {
 async function liveCounts(req, env) {
   const user = await currentUser(req, env);
   if (!user) return json({ user: false });
+  await touchSeen(env, user);
   const [n, dm] = await env.DB.batch([
     env.DB.prepare('SELECT COUNT(*) AS n FROM notifications WHERE user_id = ? AND seen_at IS NULL').bind(user.id),
     env.DB.prepare(`SELECT COUNT(*) AS n FROM dm_messages m JOIN dm_threads t ON t.id = m.thread_id
-      WHERE (t.user_a = ?1 OR t.user_b = ?1) AND m.sender_id <> ?1 AND m.deleted = 0
+      WHERE ${DM_MINE} AND m.sender_id <> ?1 AND m.deleted = 0
         AND m.created_at > COALESCE((SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1), 0)`).bind(user.id),
   ]);
   return json({ user: true, unseen: n.results[0].n, dm: dm.results[0].n });
