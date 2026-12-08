@@ -202,3 +202,7 @@ it is reserved for the founder's profile.
 - A member's profile opens as a full page in My Community instead of a pop-up: cover, photo, name, headline, location and school, connect/message actions, then About, Experience, Education, Technical expertise, Licenses and certifications, and their latest feed posts, with Badges and Details at the side. Your own profile also shows a profile-strength meter with what to add next.
 - Names and pictures in the Engineering Feed (posts and comments) open that member's profile page.
 - The floating **Messages** button (bottom right) shows on every screen size again. It is white with the same chat icon as Engineer Connect in the header.
+
+## Institution search (no database change)
+
+- The Institution field in registration and Edit profile is a search box with its own dropdown instead of the browser's long list. Type 2+ letters of the name, city or acronym (UP, PUP, TIP, Mapua). It shows up to 50 matches with the campus on a second line and matches highlighted, plus a fixed "Others" option. Arrow keys and Enter work; × clears the field.

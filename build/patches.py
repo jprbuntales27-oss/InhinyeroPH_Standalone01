@@ -2041,13 +2041,71 @@ PAGE_PATCHES += [
 
 # ---------------------------------------------------------------- Registration on the page (not a pop-up), with a
 # required Institution (from static/institutions.json, or "Others" + a text box) and a required Year graduated.
-_SCHOOL_JS = r"""let IPH_SCHOOLS=null;
+_SCHOOL_JS = r"""let IPH_SCHOOLS=null,IPH_SCHOOL_KEYS=null;
+const iphNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function iphSchoolCss(){if(document.getElementById('iphSchCss'))return;const st=document.createElement('style');st.id='iphSchCss';st.textContent=`
+.iph-sch{position:relative}
+html body .iph-sch>input#rSchool{width:100%;padding-left:42px!important;padding-right:40px!important}
+.iph-sch-ico{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:#86868b;pointer-events:none}
+.iph-sch-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:none;color:#86868b;font-size:20px;line-height:1;cursor:pointer}
+.iph-sch-x:hover{background:#f2f2f5;color:#1d1d1f}
+.iph-sch-pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:#fff;border:1px solid rgba(29,29,31,.12);border-radius:12px;box-shadow:0 12px 32px rgba(29,29,31,.16);overflow:hidden}
+.iph-sch-list{max-height:320px;overflow-y:auto;margin:0;padding:6px;list-style:none}
+.iph-sch-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;line-height:1.35}
+.iph-sch-opt[aria-selected="true"]{background:#eef3fd}
+.iph-sch-opt .iph-sch-b{flex:none;width:30px;height:30px;border-radius:8px;background:#eef3fd;color:#1d3f8f;display:grid;place-items:center;font-size:12px;font-weight:700}
+.iph-sch-opt span small{display:block;color:#86868b;font-size:12px}
+.iph-sch-opt mark{background:none;color:#1e5bd8;font-weight:700}
+.iph-sch-opt.other{border-top:1px solid rgba(29,29,31,.08);border-radius:0 0 8px 8px;margin-top:4px}
+.iph-sch-opt.other .iph-sch-b{background:#f2f2f5;color:#424245;font-size:16px}
+.iph-sch-msg{padding:10px 14px;color:#6e6e73;font-size:13px}
+.iph-sch-foot{padding:8px 14px;border-top:1px solid rgba(29,29,31,.08);background:#fafafc;color:#6e6e73;font-size:12px}`;document.head.appendChild(st)}
 function iphSchoolSetup(p){
-  const inp=$('#rSchool'),dl=$('#iphSchools'),wrap=$('#rSchoolOtherWrap'),other=$('#rSchoolOther');if(!inp)return;
-  const sync=()=>{const on=inp.value.trim().toLowerCase()==='others';wrap.hidden=!on;other.required=on;inp.setCustomValidity('')};
-  const fill=list=>{dl.innerHTML='<option value="Others">'+list.map(n=>'<option value="'+safe(n)+'">').join('');const cur=p.school||'';if(cur&&cur!=='Others'&&!list.includes(cur)){inp.value='Others';other.value=cur}sync()};
-  inp.addEventListener('input',sync);inp.addEventListener('change',sync);
-  if(IPH_SCHOOLS)fill(IPH_SCHOOLS);else fetch('/institutions.json').then(r=>r.json()).then(l=>{IPH_SCHOOLS=l;fill(l)}).catch(()=>{});
+  const inp=$('#rSchool'),pop=$('#iphSchoolPop'),wrap=$('#rSchoolOtherWrap'),other=$('#rSchoolOther'),clr=$('#rSchoolClear');if(!inp||!pop)return;
+  iphSchoolCss();inp.style.setProperty('padding-left','42px','important');inp.style.setProperty('padding-right','40px','important');
+  let shown=[],active=-1;
+  const isOther=()=>inp.value.trim().toLowerCase()==='others';
+  const sync=()=>{const on=isOther();wrap.hidden=!on;other.required=on;inp.setCustomValidity('');clr.hidden=!inp.value};
+  const initials=n=>n.split(/[\s-]+/).filter(w=>/^[A-Z]/.test(w)&&!/^(Of|And|The|De|Del|La)$/.test(w)).slice(0,2).map(w=>w[0]).join('')||n[0];
+  const mark=(name,toks)=>{let h=safe(name);for(const t of toks){if(t.length<2)continue;h=h.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'\u0001$1\u0002')}return h.replace(/\u0001/g,'<mark>').replace(/\u0002/g,'</mark>')};
+  const split=n=>{const i=n.lastIndexOf('-');return i>0&&i>n.length-40?[n.slice(0,i),n.slice(i+1)]:[n,'']};
+  const close=()=>{pop.hidden=true;inp.setAttribute('aria-expanded','false');active=-1};
+  const pick=v=>{inp.value=v;sync();close();if(v==='Others')setTimeout(()=>other.focus(),0)};
+  const setActive=i=>{active=i;pop.querySelectorAll('.iph-sch-opt').forEach((o,k)=>{o.setAttribute('aria-selected',String(k===i));if(k===i){o.scrollIntoView({block:'nearest'});inp.setAttribute('aria-activedescendant',o.id)}})};
+  const render=()=>{
+    const q=iphNorm(inp.value),toks=q.split(' ').filter(Boolean);
+    let html='',total=0;shown=[];
+    if(!IPH_SCHOOLS)html='<div class="iph-sch-msg">Loading institutions…</div>';
+    else if(q.length<2)html=`<div class="iph-sch-msg">Type at least 2 letters of your school's name or city. ${IPH_SCHOOLS.length.toLocaleString()} Philippine institutions are listed.</div>`;
+    else{
+      const hits=[];
+      for(let i=0;i<IPH_SCHOOLS.length;i++){const k=IPH_SCHOOL_KEYS[i];if(!toks.every(t=>k.includes(t)))continue;const score=k.startsWith(q)?0:(' '+k).includes(' '+toks[0])?1:2;hits.push([score,IPH_SCHOOLS[i]])}
+      hits.sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1]));total=hits.length;shown=hits.slice(0,50).map(h=>h[1]);
+      html=shown.length?'':'<div class="iph-sch-msg">No institution matches. Check the spelling, or choose Others below.</div>';
+      html+=shown.map((n,i)=>{const [a,b]=split(n);return `<li class="iph-sch-opt" role="option" id="iphSch${i}" data-i="${i}" aria-selected="false"><b class="iph-sch-b" aria-hidden="true">${safe(initials(n))}</b><span>${mark(a,toks)}${b?`<small>${mark(b,toks)}</small>`:''}</span></li>`}).join('');
+    }
+    shown.push('Others');
+    html+=`<li class="iph-sch-opt other" role="option" id="iphSch${shown.length-1}" data-i="${shown.length-1}" aria-selected="false"><b class="iph-sch-b" aria-hidden="true">+</b><span>Others<small>My school is not listed. I will type its name.</small></span></li>`;
+    pop.innerHTML=`<ul class="iph-sch-list" role="listbox" id="iphSchList" aria-label="Institutions">${html}</ul>${total>50?`<div class="iph-sch-foot">Showing 50 of ${total.toLocaleString()} matches. Keep typing to narrow the list.</div>`:total?`<div class="iph-sch-foot">${total} match${total>1?'es':''}</div>`:''}`;
+    pop.hidden=false;inp.setAttribute('aria-expanded','true');active=-1;
+  };
+  inp.addEventListener('input',()=>{sync();render()});
+  inp.addEventListener('focus',render);
+  inp.addEventListener('blur',()=>setTimeout(close,150));
+  inp.addEventListener('keydown',e=>{
+    if(pop.hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){render();return}
+    const n=pop.querySelectorAll('.iph-sch-opt').length;
+    if(e.key==='ArrowDown'){e.preventDefault();setActive((active+1)%n)}
+    else if(e.key==='ArrowUp'){e.preventDefault();setActive((active-1+n)%n)}
+    else if(e.key==='Enter'&&!pop.hidden&&active>=0){e.preventDefault();pick(shown[active])}
+    else if(e.key==='Escape'&&!pop.hidden){e.preventDefault();e.stopPropagation();close()}
+  });
+  pop.addEventListener('mousedown',e=>{const o=e.target.closest('.iph-sch-opt');if(!o)return;e.preventDefault();pick(shown[Number(o.dataset.i)])});
+  clr.addEventListener('click',()=>{inp.value='';sync();inp.focus()});
+  const acr=n=>split(n)[0].split(/[\s-]+/).filter(w=>/^[A-Z]/.test(w)&&!/^(Of|And|The|De|Del|La|Ng)$/.test(w)).map(w=>w[0]).join('').toLowerCase();
+  const fill=list=>{IPH_SCHOOLS=list;IPH_SCHOOL_KEYS=list.map(n=>iphNorm(n)+' '+acr(n));const cur=p.school||'';if(cur&&cur!=='Others'&&!list.includes(cur)){inp.value='Others';other.value=cur}sync();if(document.activeElement===inp)render()};
+  sync();
+  if(IPH_SCHOOLS)fill(IPH_SCHOOLS);else fetch('/institutions.json').then(r=>r.json()).then(fill).catch(()=>{});
 }
 function iphSchoolValue(){const v=$('#rSchool').value.trim();return v.toLowerCase()==='others'?$('#rSchoolOther').value.trim():v}
 function iphSchoolCheck(){const inp=$('#rSchool');if(!inp)return;const v=inp.value.trim(),ok=!v||!IPH_SCHOOLS||v.toLowerCase()==='others'||IPH_SCHOOLS.includes(v);inp.setCustomValidity(ok?'':'Choose your institution from the list, or choose Others and type its name.')}
@@ -2057,7 +2115,7 @@ PATCHES += [
     ('33', "function openRegister(edit){", _SCHOOL_JS + "function openRegister(edit){"),
     ('33', "(edit?openPage:openModal)(", "openPage("),
     ('33', '<details class="more"><summary>More profile details and privacy (optional)</summary>',
-     """${row('rSchool','Institution (school)',true,`<input id="rSchool" list="iphSchools" maxlength="150" required autocomplete="off" placeholder="Start typing your school, or choose Others" value="${safe(p.school||'')}"/><datalist id="iphSchools"></datalist><div id="rSchoolOtherWrap" hidden style="margin-top:8px"><input id="rSchoolOther" maxlength="150" placeholder="Type the name of your institution" aria-label="Institution name"/></div>`,'Philippine higher education institutions. Not listed? Choose \u201cOthers\u201d and type the name.')}
+     """${row('rSchool','Institution (school)',true,`<div class="iph-sch"><svg class="iph-sch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="rSchool" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="iphSchList" maxlength="150" required autocomplete="off" spellcheck="false" placeholder="Search your school or city, e.g. Mapua, UP Diliman, Cebu" value="${safe(p.school||'')}"/><button type="button" class="iph-sch-x" id="rSchoolClear" aria-label="Clear institution" hidden>&times;</button><div class="iph-sch-pop" id="iphSchoolPop" hidden></div></div><div id="rSchoolOtherWrap" hidden style="margin-top:8px"><input id="rSchoolOther" maxlength="150" placeholder="Type the name of your institution" aria-label="Institution name"/></div>`,'Search by name or city. Not listed? Choose \u201cOthers\u201d and type the name.')}
    ${row('rGrad','Year graduated',true,`<select id="rGrad" required>${iphGradOptions(p.gradYear||'')}</select>`)}
    <details class="more"><summary>More profile details and privacy (optional)</summary>"""),
     ('33', "$('#regCancel').addEventListener('click',closeModal);", "$('#regCancel').addEventListener('click',closeModal);iphSchoolSetup(p);"),
