@@ -71,7 +71,7 @@ body.iph-home #sectionDock { display: none !important; }
 .iphf-compose-top { display: flex; align-items: center; gap: 12px; }
 .iphf-trigger { flex: 1; text-align: left; height: 46px; padding: 0 18px !important; border: 1px solid rgba(134, 134, 139, .45) !important; border-radius: 999px; color: var(--f-muted); background: #fff; }
 .iphf-trigger:hover { background: var(--f-bg) !important; }
-.iphf-compose-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 10px; }
+.iphf-compose-opts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 10px; }
 .iphf-compose-opts button { display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--f-muted); }
 .iphf-compose-opts button:hover { background: var(--f-bg); color: var(--f-ink); }
 .iphf-compose-opts .fi { color: var(--f-blue); }
@@ -215,9 +215,10 @@ dialog.iphf-dialog form { margin: 0; }
   .iphf-left { display: none; }
 
   .iphf-search { flex: 1 1 100%; margin: 0 0 8px; }
-  .iphf-compose-opts { grid-template-columns: repeat(2, 1fr); }
+  .iphf-compose-opts { grid-template-columns: repeat(3, 1fr); }
   .iphf-compose-opts button { font-size: 12px; gap: 5px; height: 36px; }
   .iphf-photo img { max-height: 520px; }
+  .iphf-video video { max-height: 520px; }
   .iphf-actions button { font-size: 12px; gap: 4px; }
   .iphf-row2 { grid-template-columns: 1fr; }
   .iphf-seg { grid-template-columns: repeat(2, 1fr); }
@@ -236,6 +237,13 @@ dialog.iphf-dialog form { margin: 0; }
 .iphf-dialog .iphf-photo-prev { position: relative; border-radius: 12px; overflow: hidden; background: #f5f5f7; border: 1px solid #e8e8ed; }
 .iphf-dialog .iphf-photo-prev img { display: block; width: 100%; max-height: 300px; object-fit: contain; }
 .iphf-dialog .iphf-photo-x { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgba(29, 29, 31, .72); color: #fff; font-size: 20px; line-height: 32px; cursor: pointer; }
+.iphf-video { margin: 12px 0 0; background: #000; border-block: 1px solid var(--f-line); }
+.iphf-video video { display: block; width: 100%; height: auto; max-height: 640px; background: #000; }
+.iphf-dialog .iphf-media-add { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.iphf-dialog .iphf-photo-prev video { display: block; width: 100%; max-height: 300px; background: #000; }
+.iphf-dialog .iphf-upbar { height: 6px; margin-top: 8px; border-radius: 3px; background: #e8e8ed; overflow: hidden; }
+.iphf-dialog .iphf-upbar i { display: block; width: 0; height: 100%; background: #0071e3; transition: width .2s; }
+@media (max-width: 520px) { .iphf-dialog .iphf-media-add { grid-template-columns: 1fr; } }
 .iphf-dialog .iphf-photo-x:hover { background: rgba(29, 29, 31, .9); }
 dialog.iphf-lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 48px 16px 16px; border: 0; background: rgba(0, 0, 0, .92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; }
 dialog.iphf-lightbox:not([open]) { display: none; }
@@ -244,3 +252,31 @@ dialog.iphf-lightbox img { max-width: 100%; max-height: calc(100vh - 140px); obj
 .iphf-lb-cap { max-width: 720px; margin: 0; color: #f5f5f7; font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; }
 .iphf-lb-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; font-size: 26px; line-height: 40px; cursor: pointer; }
 .iphf-lb-x:hover { background: rgba(255, 255, 255, .26); }
+
+/* Reactions (Like, Celebrate, Support, Love, Insightful, Funny) */
+.iphf-rsum { display: inline-flex; align-items: center; gap: 6px; cursor: default; }
+.iphf-remo { display: inline-flex; }
+.iphf-remo i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #fff; font-style: normal; font-size: 12px; line-height: 1; }
+.iphf-remo i:first-child { margin-left: 0; }
+.iphf-react { position: relative; display: flex; }
+.iphf-actions .iphf-react-btn { flex: 1; }
+.iphf-remo1 { font-size: 17px; line-height: 1; }
+.iphf-actions .iphf-react-btn.on { color: var(--f-blue); }
+.iphf-actions .iphf-react-btn.r-celebrate { color: #3f7d3a; }
+.iphf-actions .iphf-react-btn.r-support { color: #7a5ea8; }
+.iphf-actions .iphf-react-btn.r-love { color: #c2456a; }
+.iphf-actions .iphf-react-btn.r-insightful { color: #a8670c; }
+.iphf-actions .iphf-react-btn.r-funny { color: #1f7f8c; }
+.iphf-rtray { position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 20; display: flex; gap: 2px; padding: 6px; border-radius: 999px; background: #fff; box-shadow: 0 6px 24px rgba(29, 29, 31, .18), 0 0 0 1px rgba(29, 29, 31, .06); opacity: 0; visibility: hidden; transform: translateY(6px) scale(.96); transform-origin: left bottom; transition: opacity .15s, transform .15s, visibility 0s .15s; }
+.iphf-rtray::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; } /* bridge so the pointer can move from the button to the tray */
+.iphf-actions .iphf-rtray button { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; background: none; font-size: 26px; line-height: 1; transition: transform .12s; }
+.iphf-actions .iphf-rtray button span { display: block; transition: transform .12s; }
+.iphf-actions .iphf-rtray button:hover, .iphf-actions .iphf-rtray button:focus-visible { background: none !important; }
+.iphf-actions .iphf-rtray button:hover span, .iphf-actions .iphf-rtray button:focus-visible span { transform: translateY(-4px) scale(1.25); }
+.iphf-actions .iphf-rtray button.on { background: var(--f-bg) !important; }
+.iphf-react.open .iphf-rtray, .iphf-react:has(:focus-visible) .iphf-rtray { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (hover: hover) {
+  .iphf-react:hover .iphf-rtray { opacity: 1; visibility: visible; transform: none; transition: opacity .15s .4s, transform .15s .4s, visibility 0s .4s; }
+}
+.iphf-react.quiet .iphf-rtray { opacity: 0 !important; visibility: hidden !important; }
+@media (max-width: 520px) { .iphf-actions .iphf-rtray button { width: 38px; height: 38px; font-size: 23px; } }

@@ -68,6 +68,7 @@
     trend: '<path d="m3 17 6-6 4 4 8-8m-5 0h5v5"/>',
     logout: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',
     photo: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+    video: '<rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3z"/>',
   };
   const ico = (n, cls = 'fi') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -173,7 +174,7 @@
     const p = myProfile(), st = (S.sidebars && S.sidebars.me) || { posts: 0, helpful: 0 };
     el.innerHTML = `<div class="iphf-cover"></div><div class="iphf-prof">${avatar(meCard())}<h2>${esc(myName())}</h2>
       <p class="iphf-sub">${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'Complete your profile to introduce yourself')}</p>
-      <div class="iphf-stats"><div><b>${st.posts}</b><span>Posts</span></div><div><b>${st.helpful}</b><span>Helpful received</span></div></div>
+      <div class="iphf-stats"><div><b>${st.posts}</b><span>Posts</span></div></div>
       <a class="iphf-link" href="#members-profile">${ico('user')}<span>My profile</span></a>
       <button class="iphf-link${S.tab === 'saved' ? ' on' : ''}" type="button" data-tab="saved">${ico('save')}<span>Saved posts</span><span class="n">${saved.length}</span></button>
       <button class="iphf-link${S.tab === 'connections' ? ' on' : ''}" type="button" data-tab="connections">${ico('user')}<span>Connections</span><span class="n">${CN() ? CN().connections.length : 0}</span></button>
@@ -191,7 +192,8 @@
     $('#iphfComposer').innerHTML = `<div class="iphf-compose-top">${avatar(u ? meCard() : null)}
       <button class="iphf-trigger" type="button" data-compose="post">${u ? 'Share your engineering knowledge…' : 'Sign in to share your engineering knowledge…'}</button></div>
       <div class="iphf-compose-opts"><button type="button" data-compose="photo">${ico('photo')}Photo</button>
-      <button type="button" data-compose="question">${ico('ask')}Ask a question</button>
+      <button type="button" data-compose="video">${ico('video')}Video</button>
+      <button type="button" data-compose="question">${ico('ask')}Ask</button>
       <button type="button" data-compose="article">${ico('article')}Write article</button>
       <button type="button" data-compose="calculation">${ico('calc')}Share calculation</button></div>`;
   }
@@ -241,15 +243,52 @@
         ${p.kind === 'calculation' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Check it with Engineering Tools</b><span>Open the InhinyeroPH calculators</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
       </div>
       ${p.photo ? `<button class="iphf-photo" type="button" data-act="photo" aria-label="View photo full size"><img src="${photoUrl(p.photo)}" width="${+p.photo.w || 1}" height="${+p.photo.h || 1}" alt="Photo shared by ${esc(handle(a))}" loading="lazy" decoding="async"></button>` : ''}
-      <div class="iphf-counts"><span>${p.helpful} helpful</span>${forum ? '<button type="button" data-act="forum">Forum discussion</button>' : `<button type="button" data-act="comments">${p.comments} ${p.comments === 1 ? 'comment' : 'comments'}</button>`}</div>
+      ${p.video ? `<div class="iphf-video"><video controls playsinline preload="metadata" width="${+p.video.w || 16}" height="${+p.video.h || 9}"${p.video.poster ? ` poster="${photoUrl({ id: p.video.poster })}"` : ''} src="${videoUrl(p.video)}" aria-label="Video shared by ${esc(handle(a))}"></video></div>` : ''}
+      <div class="iphf-counts">${reactSummary(p)}${forum ? '<button type="button" data-act="forum">Forum discussion</button>' : `<button type="button" data-act="comments">${p.comments} ${p.comments === 1 ? 'comment' : 'comments'}</button>`}</div>
       <div class="iphf-actions">
-        <button type="button" class="${p.mine ? 'on' : ''}" data-act="helpful" aria-pressed="${p.mine}"${own ? ' title="You cannot mark your own post"' : ''}>${ico('like')}Helpful</button>
+        ${reactButton(p)}
         ${forum ? `<button type="button" data-act="forum">${ico('forum')}Reply</button>` : `<button type="button" class="${isOpen ? 'on' : ''}" data-act="comments" aria-expanded="${isOpen}">${ico('comment')}Comment</button>`}
         <button type="button" data-act="share">${ico('share')}Share</button>
         <button type="button" class="${isSaved ? 'on' : ''}" data-act="save" aria-pressed="${isSaved}">${ico('save')}${isSaved ? 'Saved' : 'Save'}</button>
       </div>
       ${isOpen && !forum ? commentsHtml(p) : ''}
     </article>`;
+  }
+
+  // ---------------------------------------------------------------- reactions
+  // Keep in step with FEED_REACTIONS in src/worker.js.
+  const REACTIONS = [
+    { k: 'like', e: '👍', label: 'Like' }, { k: 'celebrate', e: '👏', label: 'Celebrate' }, { k: 'support', e: '🤝', label: 'Support' },
+    { k: 'love', e: '❤️', label: 'Love' }, { k: 'insightful', e: '💡', label: 'Insightful' }, { k: 'funny', e: '😂', label: 'Funny' },
+  ];
+  const reactionOf = k => REACTIONS.find(r => r.k === k);
+  function reactSummary(p) {
+    const counts = p.reactions || {}, total = p.helpful || 0;
+    if (!total) return '<span></span>';
+    const top = REACTIONS.filter(r => counts[r.k]).sort((a, b) => counts[b.k] - counts[a.k]).slice(0, 3);
+    const title = REACTIONS.filter(r => counts[r.k]).map(r => `${r.label} ${counts[r.k]}`).join(' · ');
+    return `<span class="iphf-rsum" title="${esc(title)}"><span class="iphf-remo">${top.map(r => `<i>${r.e}</i>`).join('')}</span>${total}</span>`;
+  }
+  function reactButton(p) {
+    const cur = reactionOf(p.my);
+    return `<div class="iphf-react${S.rquiet === p.id ? ' quiet' : ''}">
+      <button type="button" class="iphf-react-btn${cur ? ' on r-' + cur.k : ''}" data-act="react" aria-pressed="${!!cur}" aria-label="${cur ? `${cur.label}d. Remove your reaction` : 'Like. Hold for more reactions'}">${cur ? `<span class="iphf-remo1">${cur.e}</span>` : ico('like')}${cur ? cur.label : 'Like'}</button>
+      <div class="iphf-rtray" role="group" aria-label="Reactions">${REACTIONS.map(r => `<button type="button" data-react="${r.k}" class="${p.my === r.k ? 'on' : ''}" aria-label="${r.label}" title="${r.label}"><span>${r.e}</span></button>`).join('')}</div>
+    </div>`;
+  }
+  async function setReaction(p, kind) {
+    if (!needUser()) return;
+    const before = { my: p.my || null, helpful: p.helpful, reactions: { ...(p.reactions || {}) } };
+    updatePost(p.id, x => {
+      const r = x.reactions = { ...(x.reactions || {}) };
+      if (x.my) { r[x.my] = (r[x.my] || 1) - 1; if (!r[x.my]) delete r[x.my]; x.helpful--; }
+      if (kind) { r[kind] = (r[kind] || 0) + 1; x.helpful++; }
+      x.my = kind; x.mine = !!kind;
+    });
+    try {
+      const d = await api('POST', '/api/feed/posts/' + encodeURIComponent(p.id) + '/react', { kind });
+      updatePost(p.id, x => { x.my = d.my; x.mine = d.mine; x.helpful = d.helpful; x.reactions = d.reactions; });
+    } catch (x) { updatePost(p.id, y => Object.assign(y, before, { mine: !!before.my })); toast(x.message); }
   }
 
   function commentsHtml(p) {
@@ -418,6 +457,59 @@
     if (!r.ok) { const e = new Error(d.error || 'The photo could not be uploaded (' + r.status + ').'); e.status = r.status; throw e; }
     return d.id;
   }
+  // ---------------------------------------------------------------- videos
+  const videoUrl = v => '/api/feed/videos/' + encodeURIComponent(v.id);
+  const VIDEO_MAX = 50 * 1024 * 1024, VIDEO_SECONDS = 10 * 60;
+  // Check a chosen video plays in this browser, read its size and length, and grab a poster frame.
+  async function prepareVideo(file) {
+    if (!file) throw new Error('Choose a video.');
+    const type = file.type || (/\.mov$/i.test(file.name) ? 'video/quicktime' : /\.webm$/i.test(file.name) ? 'video/webm' : /\.mp4$/i.test(file.name) ? 'video/mp4' : '');
+    if (!['video/mp4', 'video/webm', 'video/quicktime'].includes(type)) throw new Error('Choose an MP4, WebM or MOV video.');
+    if (file.size > VIDEO_MAX) throw new Error(`That video is ${(file.size / 1048576).toFixed(0)} MB. The limit is 50 MB: trim it or export it at a lower resolution.`);
+    const url = URL.createObjectURL(file);
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+    try {
+      await new Promise((ok, no) => { v.onloadedmetadata = ok; v.onerror = () => no(new Error('This video can’t be played in web browsers. Export it as MP4 (H.264) and try again.')); setTimeout(() => no(new Error('This video could not be read. Try an MP4 file.')), 15000); });
+      if (!v.videoWidth || !v.videoHeight) throw new Error('This video can’t be played in web browsers. Export it as MP4 (H.264) and try again.');
+      // Recorded WebM files often report an infinite length until the end is reached.
+      if (!isFinite(v.duration)) {
+        v.currentTime = 1e7;
+        await new Promise(ok => { v.onseeked = v.ondurationchange = () => isFinite(v.duration) && ok(); setTimeout(ok, 4000); });
+        v.onseeked = v.ondurationchange = null;
+      }
+      const dur = isFinite(v.duration) ? v.duration : 0;
+      if (dur > VIDEO_SECONDS) throw new Error('Videos can be up to 10 minutes long.');
+      let poster = null;
+      try {
+        v.currentTime = Math.min(1, dur / 3);
+        await new Promise(ok => { v.onseeked = ok; setTimeout(ok, 4000); });
+        const k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), w = Math.round(v.videoWidth * k), h = Math.round(v.videoHeight * k);
+        const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(v, 0, 0, w, h);
+        const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.8));
+        if (blob && blob.size < 1.4e6) poster = { blob, w, h };
+      } catch (_) { poster = null; }
+      return { file, type, url, w: v.videoWidth, h: v.videoHeight, d: dur, poster };
+    } catch (x) { URL.revokeObjectURL(url); throw x; }
+  }
+  // Upload with progress (fetch cannot report upload progress).
+  function uploadVideo(vid, onProgress) {
+    return new Promise((ok, no) => {
+      const x = new XMLHttpRequest();
+      x.open('POST', `/api/feed/videos?w=${vid.w}&h=${vid.h}&d=${vid.d.toFixed(1)}`);
+      x.withCredentials = true;
+      x.setRequestHeader('Content-Type', vid.type);
+      x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+      x.onload = () => {
+        let d = {}; try { d = JSON.parse(x.responseText); } catch (_) {}
+        if (x.status >= 200 && x.status < 300 && d.id) ok(d.id);
+        else { const e = new Error(d.error || (x.status === 413 ? 'That video is too large.' : 'The video could not be uploaded (' + x.status + ').')); e.status = x.status; no(e); }
+      };
+      x.onerror = () => no(new Error('The upload was interrupted. Check your connection and try again.'));
+      x.send(vid.file);
+    });
+  }
+
   function viewPhoto(p) {
     document.querySelector('dialog.iphf-lightbox')?.remove();
     const d = document.createElement('dialog');
@@ -455,10 +547,10 @@
 
   function compose(kind = 'post', post = null) {
     if (!needUser()) return;
-    const pickNow = kind === 'photo';
+    const pickNow = kind === 'photo' || kind === 'video' ? kind : '';
     if (pickNow) kind = 'post';
     const editing = !!post;
-    let photo = null;
+    let photo = null, video = null;
     let k = editing ? post.kind : kind;
     const pd = myProfile().discipline;
     const discDefault = post ? post.discipline : (DISCIPLINES.find(([n]) => pd && (n === pd || n.toLowerCase().startsWith(String(pd).toLowerCase().split(/[ &/]/)[0]))) || [])[0] || '';
@@ -470,8 +562,9 @@
         <datalist id="iphfTags">${SUGGESTED.map(([t]) => `<option value="${esc(t)}">`).join('')}${((S.sidebars && S.sidebars.trending) || []).map(t => `<option value="${esc(t.tag)}">`).join('')}</datalist>
         <label class="iphf-field" id="iphfTitleField"><span id="iphfTitleLabel">Title</span><input name="title" maxlength="150" value="${esc(post ? post.title : '')}"></label>
         <label class="iphf-field"><span id="iphfBodyLabel">Content</span><textarea name="body" maxlength="20000">${esc(post ? post.body : '')}</textarea><span class="iphf-counter" id="iphfCount"></span></label>
-        ${editing ? (post.photo ? `<div class="iphf-photo-prev"><img src="${photoUrl(post.photo)}" alt=""></div><p class="iphf-note" style="margin-top:-6px">The photo stays as posted. To change it, delete this post and post again.</p>` : '')
-          : `<div id="iphfPhotoBox"></div><input type="file" id="iphfPhotoFile" accept="image/jpeg,image/png,image/webp,image/gif,image/*" hidden>`}
+        ${editing ? (post.photo ? `<div class="iphf-photo-prev"><img src="${photoUrl(post.photo)}" alt=""></div><p class="iphf-note" style="margin-top:-6px">The photo stays as posted. To change it, delete this post and post again.</p>`
+            : post.video ? `<div class="iphf-photo-prev"><video src="${videoUrl(post.video)}" controls playsinline preload="metadata"></video></div><p class="iphf-note" style="margin-top:-6px">The video stays as posted. To change it, delete this post and post again.</p>` : '')
+          : `<div id="iphfPhotoBox"></div><input type="file" id="iphfPhotoFile" accept="image/jpeg,image/png,image/webp,image/gif,image/*" hidden><input type="file" id="iphfVideoFile" accept="video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm" hidden>`}
         <p class="iphf-note">Posts are public. Share your own work, check figures before you post, and don’t include confidential project details.</p>
         <p class="iphf-err" id="iphfErr" hidden></p>
         <div class="iphf-dactions"><button type="button" class="cancel" data-close>Cancel</button><button type="submit" class="go">${editing ? 'Save changes' : 'Post'}</button></div>
@@ -491,19 +584,37 @@
     const count = () => { const n = f.body.value.length; d.querySelector('#iphfCount').textContent = `${n.toLocaleString()} / ${LIMITS[k][1].toLocaleString()}`; };
     d.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind)));
     f.body.addEventListener('input', count);
-    const box = d.querySelector('#iphfPhotoBox'), file = d.querySelector('#iphfPhotoFile');
-    const drawPhoto = (busy = false) => {
+    const box = d.querySelector('#iphfPhotoBox'), file = d.querySelector('#iphfPhotoFile'), vfile = d.querySelector('#iphfVideoFile');
+    const drawPhoto = (busy = '') => {
       if (!box) return;
       box.innerHTML = photo
         ? `<div class="iphf-photo-prev"><img src="${photo.url}" alt="Selected photo"><button type="button" class="iphf-photo-x" data-photo-remove aria-label="Remove photo">×</button></div>`
-        : `<button type="button" class="iphf-photo-add" data-photo-add${busy ? ' disabled' : ''}>${ico('photo')}<span>${busy ? 'Preparing photo…' : 'Add a photo'}<small>JPG, PNG or WebP · you can also paste or drop one here</small></span></button>`;
+        : video
+        ? `<div class="iphf-photo-prev"><video src="${video.url}" controls playsinline muted preload="metadata"></video><button type="button" class="iphf-photo-x" data-photo-remove aria-label="Remove video">×</button></div>
+           <p class="iphf-note" style="margin:6px 0 0">${(video.file.size / 1048576).toFixed(1)} MB${video.d ? ` · ${Math.floor(video.d / 60)}:${String(Math.floor(video.d % 60)).padStart(2, '0')}` : ''}</p><div class="iphf-upbar" hidden><i></i></div>`
+        : `<div class="iphf-media-add"><button type="button" class="iphf-photo-add" data-photo-add${busy ? ' disabled' : ''}>${ico('photo')}<span>${busy === 'photo' ? 'Preparing photo…' : 'Add a photo'}<small>JPG, PNG or WebP</small></span></button>
+           <button type="button" class="iphf-photo-add" data-video-add${busy ? ' disabled' : ''}>${ico('video')}<span>${busy === 'video' ? 'Checking video…' : 'Add a video'}<small>MP4, WebM or MOV · up to 50 MB, 10 min</small></span></button></div>
+           <p class="iphf-note" style="margin:6px 0 0">You can also paste or drop a photo or video here.</p>`;
     };
+    const takeVideo = async fl => {
+      const err = d.querySelector('#iphfErr');
+      drawPhoto('video');
+      try {
+        const next = await prepareVideo(fl);
+        if (photo) { URL.revokeObjectURL(photo.url); photo = null; }
+        if (video) URL.revokeObjectURL(video.url);
+        video = next; err.hidden = true;
+      } catch (x) { err.textContent = x.message; err.hidden = false; }
+      drawPhoto();
+    };
+    const takeFile = fl => fl && (fl.type.startsWith('video/') || /\.(mp4|mov|webm)$/i.test(fl.name) ? takeVideo(fl) : fl.type.startsWith('image/') ? takePhoto(fl) : null);
     const takePhoto = async fl => {
       const err = d.querySelector('#iphfErr');
-      drawPhoto(true);
+      drawPhoto('photo');
       try {
         const next = await shrinkPhoto(fl);
         if (photo) URL.revokeObjectURL(photo.url);
+        if (video) { URL.revokeObjectURL(video.url); video = null; }
         photo = next; err.hidden = true;
       } catch (x) { err.textContent = x.message; err.hidden = false; }
       drawPhoto();
@@ -512,25 +623,28 @@
       drawPhoto();
       box.addEventListener('click', e => {
         if (e.target.closest('[data-photo-add]')) file.click();
-        if (e.target.closest('[data-photo-remove]')) { URL.revokeObjectURL(photo.url); photo = null; drawPhoto(); }
+        if (e.target.closest('[data-video-add]')) vfile.click();
+        if (e.target.closest('[data-photo-remove]')) { const m = photo || video; if (m) URL.revokeObjectURL(m.url); photo = null; video = null; drawPhoto(); }
       });
       file.addEventListener('change', () => { if (file.files[0]) takePhoto(file.files[0]); file.value = ''; });
-      f.addEventListener('paste', e => { const it = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith('image/')); if (it) { e.preventDefault(); takePhoto(it); } });
+      vfile.addEventListener('change', () => { if (vfile.files[0]) takeVideo(vfile.files[0]); vfile.value = ''; });
+      f.addEventListener('paste', e => { const it = [...(e.clipboardData?.files || [])].find(x => /^(image|video)\//.test(x.type)); if (it) { e.preventDefault(); takeFile(it); } });
       d.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); box.classList.add('drop'); } });
       d.addEventListener('dragleave', e => { if (e.target === d || !d.contains(e.relatedTarget)) box.classList.remove('drop'); });
-      d.addEventListener('drop', e => { box.classList.remove('drop'); const it = [...(e.dataTransfer?.files || [])].find(x => x.type.startsWith('image/')); if (it) { e.preventDefault(); takePhoto(it); } });
-      d.addEventListener('close', () => { if (photo) URL.revokeObjectURL(photo.url); });
+      d.addEventListener('drop', e => { box.classList.remove('drop'); const it = [...(e.dataTransfer?.files || [])].find(x => /^(image|video)\//.test(x.type) || /\.(mp4|mov|webm)$/i.test(x.name)); if (it) { e.preventDefault(); takeFile(it); } });
+      d.addEventListener('close', () => { if (photo) URL.revokeObjectURL(photo.url); if (video) URL.revokeObjectURL(video.url); });
     }
     setKind(k);
     (k === 'post' && !editing ? f.body : fTitle).focus();
-    if (pickNow && file) file.click();
+    if (pickNow === 'photo' && file) file.click();
+    if (pickNow === 'video' && vfile) vfile.click();
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const err = d.querySelector('#iphfErr'), btn = f.querySelector('.go');
       const v = { kind: k, discipline: f.discipline.value, tag: f.tag.value.trim(), title: fTitle.value.trim(), body: f.body.value.trim() };
       const problem = !v.discipline ? 'Choose an engineering discipline.'
         : k !== 'post' && v.title.length < 10 ? (k === 'question' ? 'Write your question in at least 10 characters.' : 'Give it a title of at least 10 characters.')
-        : v.body.length < (k === 'post' && (photo || (editing && post.photo)) ? 0 : MIN_BODY[k]) ? (k === 'post' ? 'Write something or add a photo to post.' : k === 'article' ? 'An article needs at least 100 characters.' : 'Add the inputs, method and results (at least 30 characters).')
+        : v.body.length < (k === 'post' && (photo || video || (editing && (post.photo || post.video))) ? 0 : MIN_BODY[k]) ? (k === 'post' ? 'Write something, or add a photo or video, to post.' : k === 'article' ? 'An article needs at least 100 characters.' : 'Add the inputs, method and results (at least 30 characters).')
         : '';
       if (problem) { err.textContent = problem; err.hidden = false; return; }
       err.hidden = true; btn.disabled = true;
@@ -539,6 +653,16 @@
           btn.textContent = 'Uploading photo…';
           if (!photo.id) photo.id = await uploadPhoto(photo);
           v.photo = photo.id;
+          btn.textContent = 'Posting…';
+        }
+        if (video && !editing) {
+          if (video.poster && !video.posterId) { btn.textContent = 'Preparing video…'; try { video.posterId = await uploadPhoto(video.poster); } catch (_) { video.posterId = null; } }
+          if (!video.id) {
+            const bar = d.querySelector('.iphf-upbar'), fill = bar && bar.querySelector('i');
+            if (bar) bar.hidden = false;
+            video.id = await uploadVideo(video, r => { btn.textContent = `Uploading video… ${Math.round(r * 100)}%`; if (fill) fill.style.width = (r * 100).toFixed(1) + '%'; });
+          }
+          v.video = video.id; if (video.posterId) v.poster = video.posterId;
           btn.textContent = 'Posting…';
         }
         const r = editing ? await api('PUT', '/api/feed/posts/' + encodeURIComponent(post.id), v) : await api('POST', '/api/feed/posts', v);
@@ -552,6 +676,7 @@
       } catch (x) {
         btn.disabled = false; btn.textContent = editing ? 'Save changes' : 'Post';
         if (photo && /expired/i.test(x.message)) photo.id = null;
+        if (video && /expired/i.test(x.message)) { video.id = null; video.posterId = null; }
         err.textContent = x.status === 401 ? 'Your session has ended. Please sign in again.' : x.message; err.hidden = false; }
     });
   }
@@ -625,6 +750,21 @@
   }
 
   // ---------------------------------------------------------------- events
+  // Touch: hold Like to pick a reaction. Mouse users get the picker on hover, keyboard users on Tab.
+  let holdTimer = 0;
+  const closeTrays = () => root.querySelectorAll('.iphf-react.open').forEach(x => x.classList.remove('open'));
+  root.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.iphf-react-btn');
+    if (!b || e.pointerType === 'mouse') return;
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => { b.dataset.held = '1'; closeTrays(); b.parentElement.classList.add('open'); }, 450);
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => root.addEventListener(ev, () => clearTimeout(holdTimer)));
+  root.addEventListener('contextmenu', e => { if (e.target.closest('.iphf-react-btn')) e.preventDefault(); });
+  root.addEventListener('mouseleave', e => { if (e.target.classList && e.target.classList.contains('iphf-react')) { e.target.classList.remove('quiet'); S.rquiet = null; } }, true);
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.iphf-react')) closeTrays(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTrays(); });
+
   root.addEventListener('click', async e => {
     const t = e.target;
     if (menuEl && !t.closest('.iphf-menu')) closeMenu();
@@ -657,6 +797,13 @@
       const cid = el.dataset.repcomment, pid = el.closest('[data-post]').dataset.post;
       const c = (S.comments[pid]?.list || []).find(x => x.id === cid);
       report('comment', cid, 'feed comment by ' + handle(author(c ? c.author : '')));
+      return;
+    }
+    if ((el = t.closest('[data-react]'))) {
+      const card = el.closest('[data-post]'), p = card && findPost(card.dataset.post);
+      el.closest('.iphf-react')?.classList.remove('open');
+      if (p) S.rquiet = p.id; // keep the picker closed until the pointer leaves it
+      if (p) setReaction(p, p.my === el.dataset.react ? null : el.dataset.react);
       return;
     }
     if (!(el = t.closest('[data-act]'))) return;
@@ -693,13 +840,9 @@
       if (S.open.has(p.id) && me()) root.querySelector(`[data-cform="${CSS.escape(p.id)}"] textarea`)?.focus();
       return;
     }
-    if (act === 'helpful') {
-      if (!needUser()) return;
-      if (p.own) { toast('You cannot mark your own post as helpful.'); return; }
-      const on = !p.mine;
-      updatePost(p.id, x => { x.mine = on; x.helpful += on ? 1 : -1; });
-      try { const r = await api('POST', '/api/feed/posts/' + encodeURIComponent(p.id) + '/helpful', { on }); updatePost(p.id, x => { x.mine = r.mine; x.helpful = r.helpful; }); }
-      catch (x) { updatePost(p.id, y => { y.mine = !on; y.helpful += on ? -1 : 1; }); toast(x.message); }
+    if (act === 'react') {
+      if (el.dataset.held) { delete el.dataset.held; return; } // a long press opened the picker
+      setReaction(p, p.my ? null : 'like');
     }
   });
 

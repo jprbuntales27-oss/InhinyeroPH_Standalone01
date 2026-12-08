@@ -19,7 +19,15 @@
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
     more: '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+    smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.1" fill="currentColor" stroke="none"/>',
   };
+  // Emoji picker for the message box, in a few everyday groups.
+  const EMOJI = [
+    ['Smileys', '😀 😃 😄 😁 😆 😅 😂 🤣 🙂 😉 😊 😇 🥰 😍 😘 😋 😎 🤓 🤩 🥳 🤔 🤨 😐 😶 🙄 😏 😬 😌 😴 😮 😯 😲 🥺 😢 😭 😤 😡 🤯 😳 🥵 🥶 😱 🤗 🤭 🤫 😷 🤒 🤕'],
+    ['Gestures', '👍 👎 👌 ✌️ 🤞 🤝 🙏 👏 🙌 👋 💪 👊 ✊ 🤙 👉 👈 👆 👇 ✋ 🫡 🫶 👀'],
+    ['Hearts', '❤️ 🧡 💛 💚 💙 💜 🤍 🖤 💯 ✨ ⭐ 🌟 🔥 🎉 🎊 🏆 🥇 🎯 ✅ ❌ ⚠️ ❓ ❗ 💡'],
+    ['Work', '👷 👷‍♀️ 👨‍💻 👩‍💻 🏗️ 🏢 🏭 🏠 🌉 🚧 🔧 🔩 ⚙️ 🛠️ ⚡ 🔌 💧 ❄️ 📐 📏 📊 📈 📉 📝 📄 📁 📅 ⏰ 💼 💻 📱 ☎️ 📧 🎓 📚 ☕ 🍔 🍜'],
+  ];
   const ico = n => `<svg class="ims-i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
   async function api(method, path, body) {
@@ -179,7 +187,8 @@
         <div class="ims-head-actions"><button type="button" class="ims-icon" data-act="close" aria-label="Close messages">${ico('close')}</button></div></header>
         <div class="ims-msgs" role="log" aria-live="polite" aria-label="Conversation with ${esc(nameOf(t.with))}"></div>
         <p class="ims-err" hidden></p>
-        <form class="ims-compose"><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
+        <div class="ims-emoji" hidden role="dialog" aria-label="Choose an emoji">${EMOJI.map(([g, list]) => `<p>${g}</p><div>${list.split(' ').map(x => `<button type="button" data-emoji="${x}" aria-label="${x}">${x}</button>`).join('')}</div>`).join('')}</div>
+        <form class="ims-compose"><button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
         <button type="submit" class="ims-send" aria-label="Send" disabled>${ico('send')}</button></form></div>`;
       const ta = panel.querySelector('.ims-input'); ta.value = draftText; grow(ta); panel.querySelector('.ims-send').disabled = !ta.value.trim() || t.with.gone;
       if (t.with.gone) { ta.disabled = true; ta.placeholder = 'This member is no longer on InhinyeroPH'; }
@@ -434,7 +443,18 @@
       if (a === 'register') { close(); return; }
       if (a === 'conn-request') { connectAct('request'); return; }
       if (a === 'conn-accept') { connectAct('accept'); return; }
+      if (a === 'emoji') { const ta = panel.querySelector('.ims-input'); if (!ta || ta.disabled) return; toggleEmoji(); return; }
     }
+    const em = e.target.closest('[data-emoji]');
+    if (em) {
+      const ta = panel.querySelector('.ims-input'); if (!ta || ta.disabled) return;
+      const a = ta.selectionStart ?? ta.value.length, b = ta.selectionEnd ?? a;
+      if (ta.value.length + em.dataset.emoji.length > ta.maxLength) return;
+      ta.setRangeText(em.dataset.emoji, a, b, 'end'); ta.focus();
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
+    if (!e.target.closest('.ims-emoji')) toggleEmoji(false);
     const tr = e.target.closest('.ims-row[data-thread]');
     if (tr) { const t = S.threads.find(x => x.id === tr.dataset.thread); if (t) { S.query = ''; openThread(t); } return; }
     const pr = e.target.closest('.ims-row[data-person]');
@@ -444,6 +464,12 @@
     const rt = e.target.closest('[data-retry]');
     if (rt && S.thread) { const m = S.thread.messages.get(rt.dataset.retry); if (m) { S.thread.messages.delete(m.id); send(m.body); } }
   });
+  function toggleEmoji(force) {
+    const box = panel.querySelector('.ims-emoji'), btn = panel.querySelector('.ims-emoji-btn');
+    if (!box) return;
+    const show = force ?? box.hidden;
+    box.hidden = !show; btn.setAttribute('aria-expanded', String(show));
+  }
   panel.addEventListener('input', e => {
     if (e.target.matches('.ims-search input, .ims-to input')) {
       S.query = e.target.value;
@@ -453,6 +479,7 @@
     if (e.target.matches('.ims-input')) { grow(e.target); panel.querySelector('.ims-send').disabled = !e.target.value.trim(); }
   });
   panel.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && panel.querySelector('.ims-emoji:not([hidden])')) { e.stopPropagation(); toggleEmoji(false); panel.querySelector('.ims-input')?.focus(); return; }
     if (e.key === 'Escape') { e.stopPropagation(); if (S.view !== 'inbox' && me()) panel.querySelector('[data-act="back"]')?.click(); else close(); return; }
     if (e.target.matches('.ims-input') && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); panel.querySelector('.ims-compose').requestSubmit(); }
   });
@@ -462,6 +489,7 @@
     const ta = panel.querySelector('.ims-input'), body = ta.value.trim();
     if (!body || (S.thread && S.thread.with.gone)) return;
     ta.value = ''; grow(ta); panel.querySelector('.ims-send').disabled = true; ta.focus();
+    toggleEmoji(false);
     send(body);
   });
 

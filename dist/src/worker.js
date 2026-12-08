@@ -1023,10 +1023,13 @@ const FEED_DISCIPLINES = ['Electrical', 'Mechanical', 'Civil & Structural', 'HVA
   'Instrumentation & Controls', 'Piping & Process', 'Construction & Project Management', 'Careers & Licensure', 'General Engineering'];
 const FEED_PAGE = 15;
 const FEED_ID = /^[\w-]{4,40}$/;
+// Reactions a member can give a post, in the order the picker shows them. Keep in step with REACTIONS in build/static/feed.js.
+const FEED_REACTIONS = ['like', 'celebrate', 'support', 'love', 'insightful', 'funny'];
 const FEED_SELECT = `SELECT p.*,
     (SELECT COUNT(*) FROM feed_reactions x WHERE x.post_id = p.id) AS helpful,
     (SELECT COUNT(*) FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0) AS ncomments,
-    EXISTS (SELECT 1 FROM feed_reactions x WHERE x.post_id = p.id AND x.user_id = ?) AS mine
+    (SELECT x.kind FROM feed_reactions x WHERE x.post_id = p.id AND x.user_id = ?) AS my_kind,
+    (SELECT json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(x.kind = '${k}')`).join(', ')}) FROM feed_reactions x WHERE x.post_id = p.id) AS rkinds
   FROM feed_posts p`;
 
 async function feedRoute(req, env, url, path, method) {
@@ -1035,12 +1038,14 @@ async function feedRoute(req, env, url, path, method) {
   if (path === '/api/feed/posts' && method === 'POST') return feedCreate(req, env);
   if (path === '/api/feed/photos' && method === 'POST') return feedPhotoUpload(req, env, url);
   if ((m = path.match(/^\/api\/feed\/photos\/([\w-]{4,40})$/)) && method === 'GET') return feedPhotoGet(env, m[1]);
+  if (path === '/api/feed/videos' && method === 'POST') return feedVideoUpload(req, env, url);
+  if ((m = path.match(/^\/api\/feed\/videos\/([\w-]{4,40})$/)) && (method === 'GET' || method === 'HEAD')) return feedVideoGet(req, env, m[1]);
   if ((m = path.match(/^\/api\/feed\/posts\/([\w-]{4,40})$/))) {
     if (method === 'GET') return json(await feedOne(env, m[1], await currentUser(req, env)));
     if (method === 'PUT') return feedEdit(req, env, m[1]);
     if (method === 'DELETE') return feedDelete(req, env, 'post', m[1]);
   }
-  if ((m = path.match(/^\/api\/feed\/posts\/([\w-]{4,40})\/helpful$/)) && method === 'POST') return feedHelpful(req, env, m[1]);
+  if ((m = path.match(/^\/api\/feed\/posts\/([\w-]{4,40})\/(react|helpful)$/)) && method === 'POST') return feedReact(req, env, m[1], m[2]);
   if ((m = path.match(/^\/api\/feed\/posts\/([\w-]{4,40})\/comments$/))) {
     if (method === 'GET') return json(await feedComments(env, m[1], await currentUser(req, env)));
     if (method === 'POST') return feedComment(req, env, m[1]);
@@ -1063,12 +1068,20 @@ async function feedAuthors(env, ids) {
   return out;
 }
 
+function feedReactionCounts(raw) {
+  let o = {}; try { o = JSON.parse(raw || '{}') || {}; } catch (_) {}
+  const out = {};
+  for (const k of FEED_REACTIONS) if (o[k] > 0) out[k] = o[k];
+  return out;
+}
+
 function feedPostView(r, user) {
   return {
     id: r.id, author: r.author_id, kind: r.kind, discipline: r.discipline, title: r.title, body: r.body, tag: r.tag,
-    created: r.created_at, edited: r.edited_at || null, helpful: r.helpful, comments: r.ncomments, mine: !!r.mine,
+    created: r.created_at, edited: r.edited_at || null, helpful: r.helpful, comments: r.ncomments, mine: !!r.my_kind, my: r.my_kind || null, reactions: feedReactionCounts(r.rkinds),
     own: !!user && r.author_id === user.id,
     photo: r.photo_id ? { id: r.photo_id, w: r.photo_w, h: r.photo_h } : null,
+    video: r.video_id ? { id: r.video_id, w: r.video_w, h: r.video_h, poster: r.video_poster || null } : null,
     thread: r.thread_id || null,
   };
 }
@@ -1203,17 +1216,32 @@ async function feedCreate(req, env) {
     photo = await env.DB.prepare('SELECT id, width, height FROM feed_photos WHERE id = ? AND owner_id = ? AND post_id IS NULL').bind(b.photo, user.id).first();
     if (!photo) fail(400, 'That photo has expired. Please add it again.');
   }
-  const f = feedFields(b, kind, !!photo);
+  let video = null, poster = null;
+  if (b.video != null && b.video !== '') {
+    if (photo) fail(400, 'A post can have a photo or a video, not both.');
+    if (typeof b.video !== 'string' || !FEED_ID.test(b.video)) fail(400, 'That video is not valid.');
+    video = await env.DB.prepare('SELECT id, width, height FROM feed_videos WHERE id = ? AND owner_id = ? AND post_id IS NULL').bind(b.video, user.id).first();
+    if (!video) fail(400, 'That video has expired. Please add it again.');
+    if (typeof b.poster === 'string' && FEED_ID.test(b.poster)) {
+      poster = await env.DB.prepare('SELECT id FROM feed_photos WHERE id = ? AND owner_id = ? AND post_id IS NULL').bind(b.poster, user.id).first();
+    }
+  }
+  const f = feedFields(b, kind, !!(photo || video));
   const limited = 'You have posted a lot recently. Please wait a while before posting again.';
   await throttle(env, [[`feed-post:${user.id}`, 10, 3600000, limited], [`feed-post-day:${user.id}`, 40, DAY, limited]]);
   await note(env, `feed-post:${user.id}`);
   await note(env, `feed-post-day:${user.id}`);
   const id = newId('f'), now = Date.now();
-  const insert = env.DB.prepare(`INSERT INTO feed_posts (id, author_id, kind, discipline, title, body, tag, photo_id, photo_w, photo_h, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .bind(id, user.id, kind, f.discipline, f.title, f.body, f.tag, photo ? photo.id : null, photo ? photo.width : null, photo ? photo.height : null, now, now);
-  if (photo) await env.DB.batch([insert, env.DB.prepare('UPDATE feed_photos SET post_id = ? WHERE id = ?').bind(id, photo.id)]);
-  else await insert.run();
+  const insert = env.DB.prepare(`INSERT INTO feed_posts (id, author_id, kind, discipline, title, body, tag, photo_id, photo_w, photo_h,
+      video_id, video_w, video_h, video_poster, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind(id, user.id, kind, f.discipline, f.title, f.body, f.tag, photo ? photo.id : null, photo ? photo.width : null, photo ? photo.height : null,
+      video ? video.id : null, video ? video.width : null, video ? video.height : null, poster ? poster.id : null, now, now);
+  const stmts = [insert];
+  if (photo) stmts.push(env.DB.prepare('UPDATE feed_photos SET post_id = ? WHERE id = ?').bind(id, photo.id));
+  if (video) stmts.push(env.DB.prepare('UPDATE feed_videos SET post_id = ? WHERE id = ?').bind(id, video.id));
+  if (poster) stmts.push(env.DB.prepare('UPDATE feed_photos SET post_id = ? WHERE id = ?').bind(id, poster.id));
+  await env.DB.batch(stmts);
   await notifyConnections(env, user.id, 'feed_post', id, f.title || f.body);
   return json(await feedOne(env, id, user));
 }
@@ -1250,9 +1278,77 @@ async function feedPhotoUpload(req, env, url) {
   return json({ id, w, h });
 }
 
+// Video upload: the raw video bytes (MP4, WebM or MOV, up to 50 MB), stored in R2. Returns an id for the new post.
+const FEED_VIDEO_MAX = 50 * 1024 * 1024;
+const FEED_VIDEO_TYPES = {
+  'video/mp4': b => b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70,       // ....ftyp
+  'video/quicktime': b => b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70,
+  'video/webm': b => b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3,
+};
+async function feedVideoUpload(req, env, url) {
+  const user = await requireUser(req, env);
+  needName(user);
+  if (!env.MEDIA) fail(503, 'Video uploads are not available right now.');
+  const mime = String(req.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+  if (!Object.hasOwn(FEED_VIDEO_TYPES, mime)) fail(415, 'Videos must be MP4, WebM or MOV.');
+  const size = Number(req.headers.get('Content-Length') || 0);
+  if (size > FEED_VIDEO_MAX) fail(413, 'That video is larger than 50 MB.');
+  const limited = 'You have uploaded a lot of videos recently. Please wait a while before adding another.';
+  await throttle(env, [[`feed-video:${user.id}`, 6, 3600000, limited], [`feed-video-day:${user.id}`, 15, DAY, limited]]);
+  const bytes = new Uint8Array(await req.arrayBuffer());
+  if (bytes.length < 16) fail(400, 'The video is empty.');
+  if (bytes.length > FEED_VIDEO_MAX) fail(413, 'That video is larger than 50 MB.');
+  if (!FEED_VIDEO_TYPES[mime](bytes)) fail(415, 'That file is not an MP4, WebM or MOV video.');
+  await note(env, `feed-video:${user.id}`);
+  await note(env, `feed-video-day:${user.id}`);
+  const q = url.searchParams, dim = v => Math.min(10000, Math.max(1, Math.round(Number(v) || 0)));
+  const w = dim(q.get('w')), h = dim(q.get('h')), duration = Math.max(0, Math.min(36000, Number(q.get('d')) || 0));
+  const id = newId('v'), now = Date.now();
+  await env.MEDIA.put(`videos/${id}`, bytes, { httpMetadata: { contentType: mime } });
+  // Videos that were uploaded but never posted are removed after a day (file and row).
+  const stale = await env.DB.prepare('SELECT id FROM feed_videos WHERE owner_id = ? AND post_id IS NULL AND created_at < ?').bind(user.id, now - DAY).all();
+  if (stale.results.length) {
+    await env.MEDIA.delete(stale.results.map(r => `videos/${r.id}`));
+    await env.DB.prepare(`DELETE FROM feed_videos WHERE id IN (${stale.results.map(() => '?').join(',')})`).bind(...stale.results.map(r => r.id)).run();
+  }
+  await env.DB.prepare('INSERT INTO feed_videos (id, owner_id, post_id, mime, width, height, duration, bytes, created_at) VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?)')
+    .bind(id, user.id, mime, w, h, duration, bytes.length, now).run();
+  return json({ id, w, h });
+}
+
+// Streams a posted video from R2, with byte ranges so players can seek.
+async function feedVideoGet(req, env, id) {
+  const notFound = () => new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+  if (!env.MEDIA) return notFound();
+  const row = await env.DB.prepare(`SELECT v.mime, v.bytes FROM feed_videos v JOIN feed_posts p ON p.id = v.post_id
+    WHERE v.id = ? AND p.deleted = 0 AND p.video_id = v.id`).bind(id).first();
+  if (!row) return notFound();
+  const total = row.bytes;
+  const headers = {
+    'Content-Type': row.mime, 'Accept-Ranges': 'bytes', 'X-Content-Type-Options': 'nosniff',
+    'Content-Security-Policy': "default-src 'none'; sandbox", 'Cache-Control': 'public, max-age=86400, s-maxage=600',
+  };
+  let start = 0, end = total - 1, partial = false;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('Range') || '');
+  if (m && (m[1] || m[2])) {
+    if (m[1]) { start = Number(m[1]); if (m[2]) end = Math.min(total - 1, Number(m[2])); }
+    else { start = Math.max(0, total - Number(m[2])); }
+    if (start > end || start >= total) return new Response(null, { status: 416, headers: { ...headers, 'Content-Range': `bytes */${total}` } });
+    partial = true;
+  }
+  const length = end - start + 1;
+  if (req.method === 'HEAD') return new Response(null, { status: partial ? 206 : 200, headers: { ...headers, 'Content-Length': String(length), ...(partial ? { 'Content-Range': `bytes ${start}-${end}/${total}` } : {}) } });
+  const obj = await env.MEDIA.get(`videos/${id}`, partial ? { range: { offset: start, length } } : undefined);
+  if (!obj) return notFound();
+  return new Response(obj.body, {
+    status: partial ? 206 : 200,
+    headers: { ...headers, 'Content-Length': String(length), ...(partial ? { 'Content-Range': `bytes ${start}-${end}/${total}` } : {}) },
+  });
+}
+
 async function feedPhotoGet(env, id) {
   const r = await env.DB.prepare(`SELECT f.mime, f.data FROM feed_photos f JOIN feed_posts p ON p.id = f.post_id
-    WHERE f.id = ? AND p.deleted = 0 AND p.photo_id = f.id`).bind(id).first();
+    WHERE f.id = ? AND p.deleted = 0 AND (p.photo_id = f.id OR p.video_poster = f.id)`).bind(id).first();
   if (!r) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
   return new Response(r.data instanceof ArrayBuffer ? r.data : new Uint8Array(r.data), {
     headers: {
@@ -1266,10 +1362,10 @@ async function feedPhotoGet(env, id) {
 
 async function feedEdit(req, env, id) {
   const user = await requireUser(req, env);
-  const row = (await env.DB.prepare('SELECT author_id, kind, photo_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
+  const row = (await env.DB.prepare('SELECT author_id, kind, photo_id, video_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
   if (row.author_id !== user.id) fail(403, 'You can only edit your own posts.');
   if (row.kind === 'forum') fail(400, 'This post is a forum discussion. Open it in the Forum to change it.');
-  const f = feedFields(await readJson(req), row.kind, !!row.photo_id);
+  const f = feedFields(await readJson(req), row.kind, !!(row.photo_id || row.video_id));
   const now = Date.now();
   await env.DB.prepare('UPDATE feed_posts SET discipline = ?, title = ?, body = ?, tag = ?, edited_at = ?, updated_at = ? WHERE id = ?')
     .bind(f.discipline, f.title, f.body, f.tag, now, now, id).run();
@@ -1303,15 +1399,19 @@ async function feedDelete(req, env, type, id) {
   return json({ ok: true });
 }
 
-async function feedHelpful(req, env, id) {
+// Set, change or remove the member's reaction to a post. The old /helpful route ({ on }) still works and means Like.
+async function feedReact(req, env, id, route) {
   const user = await requireUser(req, env);
-  const row = (await env.DB.prepare('SELECT author_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
-  if (row.author_id === user.id) fail(400, 'You cannot mark your own post as helpful.');
-  const { on } = await readJson(req);
-  if (on) await env.DB.prepare('INSERT OR IGNORE INTO feed_reactions (post_id, user_id, created_at) VALUES (?, ?, ?)').bind(id, user.id, Date.now()).run();
+  (await env.DB.prepare('SELECT 1 FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
+  const b = await readJson(req);
+  const kind = route === 'helpful' ? (b.on ? 'like' : null) : b.kind ? String(b.kind) : null;
+  if (kind && !FEED_REACTIONS.includes(kind)) fail(400, 'Unknown reaction.');
+  if (kind) await env.DB.prepare(`INSERT INTO feed_reactions (post_id, user_id, created_at, kind) VALUES (?, ?, ?, ?)
+    ON CONFLICT (post_id, user_id) DO UPDATE SET kind = excluded.kind`).bind(id, user.id, Date.now(), kind).run();
   else await env.DB.prepare('DELETE FROM feed_reactions WHERE post_id = ? AND user_id = ?').bind(id, user.id).run();
-  const helpful = await env.DB.prepare('SELECT COUNT(*) AS n FROM feed_reactions WHERE post_id = ?').bind(id).first('n');
-  return json({ helpful, mine: !!on });
+  const r = await env.DB.prepare(`SELECT COUNT(*) AS n, json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(kind = '${k}')`).join(', ')}) AS rkinds
+    FROM feed_reactions WHERE post_id = ?`).bind(id).first();
+  return json({ helpful: r.n, reactions: feedReactionCounts(r.rkinds), my: kind, mine: !!kind });
 }
 
 async function feedComments(env, postId, user) {

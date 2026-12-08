@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from patches import MAIN_PATCHES, PAGE_PATCHES, PATCHES  # noqa: E402
+from palette import TEXT_EXT, recolor  # noqa: E402  (site-wide pastel theme, see palette.py)
 
 HERE = Path(__file__).resolve().parent
 VENDOR_SRC = HERE / "vendor-src" / "node_modules"
@@ -155,7 +156,7 @@ def main(src, out):
             data = base64.b64decode(body)
         else:
             body = MARKER.sub(lambda mm: write_asset(mm.group(1), stack + (aid,)), body)
-            data = vendorize(body).encode("utf-8")
+            data = recolor(vendorize(body)).encode("utf-8")
         name = f"assets/{h(data)}.{ext}"
         (out / name).write_bytes(data)
         asset_url[aid] = "/" + name
@@ -169,7 +170,7 @@ def main(src, out):
         pages[path] = replace_once(pages[path], old, new, path)
     page_url = {}
     for path, body in pages.items():
-        body = vendorize(MARKER.sub(lambda mm: asset_url[mm.group(1)], body))
+        body = recolor(vendorize(MARKER.sub(lambda mm: asset_url[mm.group(1)], body)))
         data = body.encode("utf-8")
         name = f"pages/{h(data)}.html"
         (out / name).write_bytes(data)
@@ -183,7 +184,10 @@ def main(src, out):
 
     # --- static files (Cloudflare _headers etc.) ---------------------------------------------
     for f in (HERE / "static").iterdir():
-        shutil.copyfile(f, out / f.name)
+        if f.suffix in TEXT_EXT:
+            (out / f.name).write_text(recolor(f.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+        else:
+            shutil.copyfile(f, out / f.name)
 
     # --- new loader -----------------------------------------------------------------------------
     manifest = json.dumps({"a": asset_url, "p": page_url}, separators=(",", ":")).replace("</", "<\\/")
@@ -195,11 +199,16 @@ def main(src, out):
         "// Split build: assets and pages are separate files on the server (see build/split.py).\n"
         f"const M={manifest};\n"
         "const marker=/__IPH_ASSET_(\\d+)__/g, cache=Object.create(null);\n"
-        "function url(id){const u=M.a[id];if(!u)throw Error('Missing asset '+id);return u;}\n"
-        "function src(path){const u=M.p[path];if(!u)throw Error('Missing page '+path);return u;}\n"
+        # Asset files are cached for a year, and so is a 404 met while a deploy is still spreading. If a file
+        # fails, reload once with ?b=<stamp> on every asset and page URL: a new cache key the server ignores.
+        "const bust=(()=>{try{return sessionStorage.getItem('iph_bust')||''}catch(_){return ''}})(),q=u=>bust?u+'?b='+bust:u;\n"
+        "function url(id){const u=M.a[id];if(!u)throw Error('Missing asset '+id);return q(u);}\n"
+        "function src(path){const u=M.p[path];if(!u)throw Error('Missing page '+path);return q(u);}\n"
         f"function build(p,path,start){{{page_body}}}\n"
         # A 404 means the site was redeployed while this tab was open: reload once to pick up the new file list.
-        "function stale(){try{if(sessionStorage.getItem('iph_stale_reload'))return false;sessionStorage.setItem('iph_stale_reload','1')}catch(_){return false}location.reload();return true}\n"
+        "function stale(){try{if(sessionStorage.getItem('iph_stale_reload'))return false;sessionStorage.setItem('iph_stale_reload','1');sessionStorage.setItem('iph_bust',Date.now().toString(36))}catch(_){return false}location.reload();return true}\n"
+        # Once per tab session (bust stays set), so a file that is really missing cannot cause a reload loop.
+        "addEventListener('error',e=>{const t=e.target,u=t&&(t.tagName==='SCRIPT'?t.src:t.tagName==='LINK'?t.href:'');if(!bust&&u&&/^\\/(assets|pages)\\//.test(new URL(u,location.href).pathname)){try{sessionStorage.removeItem('iph_stale_reload')}catch(_){}stale();}},true);\n"
         "function load(path){return cache[path]??=fetch(src(path)).then(r=>{if(r.status===404&&stale())return new Promise(()=>{});if(!r.ok)throw Error(r.status+' '+path);try{sessionStorage.removeItem('iph_stale_reload')}catch(_){}return r.text()}).catch(e=>{delete cache[path];throw e});}\n"
         "function pageAsync(path,start=''){return load(path).then(p=>build(p,path,start));}\n"
         # Synchronous fallback for any caller not converted to fill(); blocks while it downloads.
@@ -232,7 +241,7 @@ def main(src, out):
         return "/" + name
 
     html = re.sub(r"data:(image/(?:png|webp|jpeg|gif));base64,([A-Za-z0-9+/=]{20000,})", extract, html)
-    (out / "index.html").write_text(html, encoding="utf-8", newline="\n")
+    (out / "index.html").write_text(recolor(html), encoding="utf-8", newline="\n")
 
     total = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     biggest = max((f for f in out.rglob("*") if f.is_file()), key=lambda f: f.stat().st_size)

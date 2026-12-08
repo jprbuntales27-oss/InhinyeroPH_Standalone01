@@ -1626,7 +1626,9 @@ MAIN_PATCHES += [
 def _feed_version(name):
     import hashlib
     from pathlib import Path
-    return hashlib.sha256((Path(__file__).resolve().parent / "static" / name).read_bytes()).hexdigest()[:10]
+    from palette import SIGNATURE  # a palette change must also change the file's version
+    data = (Path(__file__).resolve().parent / "static" / name).read_bytes() + SIGNATURE.encode()
+    return hashlib.sha256(data).hexdigest()[:10]
 
 
 MAIN_PATCHES += [
@@ -1942,4 +1944,25 @@ _MEMBERS_FLOW_JS = """<script>(()=>{const c=document.querySelector('.members-con
 document.querySelectorAll('main > details.ref-community-extra').forEach(d=>c.appendChild(d));})();</script>"""
 PAGE_PATCHES += [
     ("pages/members.html", "</body>", std_style(_MEMBERS_FLOW_CSS, 'iph-members-flow') + _MEMBERS_FLOW_JS + "</body>"),
+]
+
+# Engineering Tools: every discipline keeps its list of tools, but the tools are not open yet. Each one is
+# marked "Upcoming", its links are removed, and a tool link reached any other way returns to the directory.
+# To open the tools again, delete this block.
+PATCHES += [
+    ("31", """'<div class="sc35-tool" data-iph-tool-tone="'+tone+'">'+""",
+     """'<div class="sc35-tool is-upcoming" aria-disabled="true" data-iph-tool-tone="'+tone+'">'+"""),
+    ("31", """'<div class="sc35-tool-copy"><a class="sc35-tool-title" data-sizecalc-route href="#sizecalc-tool-'+safe(t.id)+'">'+safe(t.name)+'</a>'+""",
+     """'<div class="sc35-tool-copy"><span class="sc35-tool-title">'+safe(t.name)+'</span>'+"""),
+    ("31", """'<a class="sc35-open" href="#sizecalc-tool-'+safe(t.id)+'" data-sizecalc-route title="Open '+safe(t.name)+'" aria-label="Open '+safe(t.name)+'">'+sc35Icon('open')+'</a></div></div>';""",
+     """'<span class="sc35-upcoming" title="This tool is not available yet">Upcoming</span></div></div>';"""),
+    ("31", "function showStandaloneSizeCalc(tool){",
+     "function showStandaloneSizeCalc(tool){returnStandaloneToDirectory();return;"),
+]
+MAIN_PATCHES += [
+    ('</head>', '<style id="iph-tools-upcoming">'
+     '#calculators .sc35-tool.is-upcoming .sc35-tool-title{cursor:default!important;text-decoration:none!important}'
+     '#calculators .sc35-upcoming{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;'
+     'background:#fff4e0;color:#9a5b00;font-size:11px;font-weight:650;letter-spacing:.02em;white-space:nowrap}'
+     '</style></head>'),
 ]

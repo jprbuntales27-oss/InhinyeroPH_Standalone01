@@ -76,11 +76,19 @@ npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote
 - Reports from the feed join the forum's queue: Forum → **Review flagged content**. Moderators and admins can also delete any post or comment straight from the feed. Deletes are soft (`deleted = 1`, `deleted_by`).
 - Limits per member: 10 posts an hour and 40 a day, 60 comments an hour, 20 photo uploads an hour and 60 a day.
 - Photos: a member can add one photo to a post (Photo button, or paste or drop one into the post form); a post with a photo needs no caption. The browser shrinks it to at most 1600 px (JPEG, under 1.5 MB) and uploads it to `/api/feed/photos`; it is stored in D1 (`feed_photos`, `migrations/0006_feed_photos.sql`) and served from `/api/feed/photos/<id>` only while its post exists. Uploaded photos that were never posted are cleared after a day. Editing a post keeps its photo.
+- Reactions: members react to a post with Like, Celebrate, Support, Love, Insightful or Funny (click Like; hover, Tab to, or hold it on a phone for the others). One reaction per member per post; members can react to their own posts. Stored in `feed_reactions.kind` (`migrations/0009_feed_reaction_kinds.sql`; earlier Helpful marks became Likes). The "Helpful received" count on the profile card is hidden for now.
+- Videos: a member can add one video to a post instead of a photo (Video button, or drop one into the post form). MP4, WebM or MOV, up to 50 MB and 10 minutes; 6 uploads an hour and 15 a day. The browser checks it can play the file (if not, it asks for MP4/H.264), takes a poster frame (stored like a photo) and uploads the video to `/api/feed/videos` with a progress bar. Videos are stored in the R2 bucket `inhinyeroph-media` (binding `MEDIA` in `wrangler.jsonc`; table `feed_videos`, `migrations/0008_feed_videos.sql`) and streamed from `/api/feed/videos/<id>` with seeking (Range requests) only while their post exists. Unposted videos are deleted after a day. Create the bucket once before the first deploy that includes videos:
+
+      npx.cmd wrangler r2 bucket create inhinyeroph-media
+      npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote
+
 - The discipline list is `FEED_DISCIPLINES` in `src/worker.js` and `DISCIPLINES` in `feed.js`; change both together.
 - **For you**, for a signed-in member with no filter, mixes the newest 300 posts: posts from connections in random order, each followed by one or two of the latest posts from everyone else (`feedMix` in `src/worker.js`). The order is fixed for one page load, so "Show more posts" continues it. Guests and filtered views are newest first.
 - **+ Follow** on posts became **+ Connect**, and the Following tab became **Connections**.
 
 ## Messages (private, member to member)
+
+- The smiley button beside the message box opens an emoji picker; emojis go in at the cursor.
 
 - A Messenger-style inbox: one-to-one conversations, unread badges on the blue Messages button and on the header's Messaging icon, "Seen" receipts, and members can remove their own messages (soft delete). It replaces the old Members Chat: that button and panel are hidden, and anything that still opens it opens Messages.
 - Code: `../build/static/messenger.js` and `messenger.css`, added to the main page by the messenger entry in `MAIN_PATCHES` in `../build/patches.py`. API: `/api/dm/...` in `src/worker.js`. Data: `migrations/0005_direct_messages.sql`.
@@ -132,3 +140,7 @@ Done on 2026-12-07: the Client ID is in `wrangler.jsonc`, and the Google Cloud p
 - Files in `assets/`, `pages/` and `vendor/` are cached for a year. Their names change when their content changes. A tab left open during a deploy reloads itself once if it needs a file that no longer exists.
 - Still kept only in each visitor's browser: contribution drafts. File attachments on forum posts are not supported yet.
 - Login is rate-limited: 8 wrong passwords per account, or 20 per network, within 15 minutes triggers a 15-minute lockout.
+
+## Engineering Tools: Upcoming
+
+Every discipline still lists its tools, but each tool is marked "Upcoming" and does not open (its links are removed, and a direct `#sizecalc-tool-…` link returns to the directory). This is one block at the end of `build/patches.py`; delete it and rebuild to open the tools again.
