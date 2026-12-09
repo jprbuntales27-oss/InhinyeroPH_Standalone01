@@ -1,6 +1,9 @@
 # InhinyeroPH on Cloudflare
 
-Live: https://inhinyeroph.thryvoprints.workers.dev
+Live: https://inhinyeroph.com (also https://www.inhinyeroph.com and https://inhinyeroph.thryvoprints.workers.dev)
+
+- `inhinyeroph.com` and `www` are Worker custom domains set in `wrangler.jsonc` (`routes`). The domain is registered at WordPress.com, with its nameservers pointed to Cloudflare; Titan email records (MX, SPF, DKIM, DMARC) live in Cloudflare DNS. Don't add A/CNAME records for `@` or `www` in Cloudflare: the custom domains own those names.
+- Keep `"workers_dev": true` in `wrangler.jsonc`, or a deploy turns the workers.dev address off.
 
 - `public/` is generated from `../InhinyeroPH_PRC_Calendar_Rev79.html` by `../build/split.py`. Don't edit files in `public/` by hand: every build overwrites them.
 - `src/worker.js` is the account API (`/api/*`). Data is stored in the D1 database `inhinyeroph-db` (Asia-Pacific region).
