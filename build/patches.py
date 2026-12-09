@@ -1795,7 +1795,7 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
   }
   const av=p=>p.photo&&/^(data:image\/(jpeg|png|webp);base64,|\/api\/avatars\/)/.test(p.photo)?`<span class="iph-net-av"><img src="${h(p.photo)}" alt=""></span>`
     :`<span class="iph-net-av" aria-hidden="true">${h(String(p.name||p.username||'').replace(/^Engr\.\s+/,'').split(/\s+/).filter(Boolean).map(w=>[...w][0]).slice(0,2).join('').toUpperCase())}</span>`;
-  const row=(p,acts)=>`<div class="iph-net-row">${av(p)}<div class="iph-net-who"><button type="button" data-net-profile="${h(p.username)}">${h(p.name||'@'+p.username)}</button><small>${h([p.title,p.discipline].filter(Boolean).join(' · ')||'InhinyeroPH member')}</small></div><div class="iph-net-acts">${acts}</div></div>`;
+  const row=(p,acts)=>`<div class="iph-net-row">${av(p)}<div class="iph-net-who"><button type="button" data-net-profile="${h(p.username)}">${h(p.name||'@'+p.username)}</button><small>${h([p.discipline,p.title].filter(Boolean).join(' · ')||'InhinyeroPH member')}</small></div><div class="iph-net-acts">${acts}</div></div>`;
   function network(){
     let sec=document.getElementById('sec-network');
     const dir=document.getElementById('sec-directory');
@@ -2163,7 +2163,7 @@ PATCHES += [
      r"""  const d=member.you?directoryMembers.find(x=>x.username===member.username)||member:member;
   const company=member.privacy?.company===true?member.company:'';
   const role=publicTitle||member.jobRole||'';
-  const headline=[role,member.discipline?member.discipline+(/engineer/i.test(member.discipline)?'':' Engineering'):''].filter(Boolean).join(' · ');
+  const headline=[member.discipline?member.discipline+(/engineer/i.test(member.discipline)?'':' Engineering'):'',role].filter(Boolean).join(' · ');
   const edu=member.gradYear==='studying'?'Currently studying':member.gradYear?'Class of '+member.gradYear:'';
   const bio=vis(member,'bio')&&member.bio?member.bio:'';
   const ini=s=>`<span class="iph-pp-ico" aria-hidden="true">${s}</span>`;
@@ -2280,4 +2280,34 @@ PATCHES += [
      "${member.photo?'':'<button class=\"btn btn-outline btn-sm\" data-iph-photo type=\"button\" style=\"margin-right:6px\">Add a photo</button>'}<button class=\"btn btn-primary btn-sm\" data-act=\"edit\" type=\"button\">Complete your profile</button>"),
     ('33', "  $('#memberViewBody [data-iph-back]')?.addEventListener('click',closeModal);",
      "  $('#memberViewBody [data-iph-back]')?.addEventListener('click',closeModal);try{IPH_PH()&&IPH_PH().addCss(document)}catch(_){}"),
+]
+
+
+# ---------------------------------------------------------------- Round D: home after Google sign-in, emblem-only badges, discipline before job role
+_ROLE_ROW = "   ${row('rRole','Job role',false,`<select id=\"rRole\">${optList(JOB_ROLES,p.jobRole,'Select...')}</select>`)}\n"
+_DISC_ROW = "   ${row('rDisc','Job (engineering discipline)',true,`<select id=\"rDisc\" required>${optList(DISCIPLINES,p.discipline,'Select...')}</select>`)}\n"
+PATCHES += [
+    # Google: a returning member goes straight to the Engineering Feed; a new one completes the profile form first,
+    # then goes to the feed when it is saved (or closed with Cancel).
+    ('33', "else toast((r.linked?'Your account is now linked to Google. Use \"Continue with Google\" to log in from now on. ':'')+'Logged in as @'+r.user.username+'.');",
+     "else{toast((r.linked?'Your account is now linked to Google. Use \"Continue with Google\" to log in from now on. ':'')+'Logged in as @'+r.user.username+'.');iphGoHome()}"),
+    ('33', "if(r.created){openRegister(true);", "if(r.created){window.__iphGNew=1;openRegister(true);"),
+    ('33', "if(!edit)iphGoHome();if(!edit&&saved.user.role==='admin')setTimeout(",
+     "if(!edit||window.__iphGNew){window.__iphGNew=0;iphGoHome()}if(!edit&&saved.user.role==='admin')setTimeout("),
+    ('33', "$('#regCancel').addEventListener('click',closeModal);iphSchoolSetup(p);",
+     "$('#regCancel').addEventListener('click',closeModal);$('#regCancel').addEventListener('click',()=>{if(window.__iphGNew){window.__iphGNew=0;iphGoHome()}});iphSchoolSetup(p);"),
+    # Registration / Edit profile: the engineering discipline comes first, the job role after it.
+    ('33', _ROLE_ROW + _DISC_ROW, _DISC_ROW + _ROLE_ROW),
+    # Arcana badges show as the emblem alone (50 x 50), named by its tooltip and for screen readers.
+    ('33', "return `<${tag} class=\"badge-link\"${action}>${badgeArt(badge)}${safe(badge.name)}</${tag}>`;",
+     "return `<${tag} class=\"badge-link iph-emblem\"${action} title=\"${safe(badge.name)}\" aria-label=\"${safe(badge.name)}\"${tag==='button'?'':' role=\"img\"'}>${badgeArt(badge)}</${tag}>`;"),
+]
+PAGE_PATCHES += [
+    ("pages/members.html", "</head>",
+     "<style id=\"iph-emblem\">html body .badge-link.iph-emblem{width:50px!important;height:50px!important;padding:0!important;gap:0!important;"
+     "border:0!important;border-radius:0!important;background:transparent!important;justify-content:center;flex:none}"
+     "html body .badge-link.iph-emblem .arcana-seal,html body .badge-link.iph-emblem .iph-badge-png{width:50px!important;height:50px!important}"
+     "html body .badge-link.iph-emblem:hover{transform:translateY(-1px)}"
+     "html body .badge-link.iph-emblem:focus-visible{outline:2px solid #5d6bc9;outline-offset:2px;border-radius:50%!important}"
+     ".iph-pp-badges>div{display:contents}</style></head>"),
 ]

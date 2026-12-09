@@ -140,13 +140,14 @@
     const who = last && !last.mine && t.with.group ? firstName((t.with.members || []).find(m => m.id === last.sender)) : '';
     const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : (last.mine ? 'You: ' : who ? who + ': ' : '') + last.body.replace(/\s+/g, ' ');
     const unread = t.unread > 0;
+    const seenRow = last && last.mine && !last.deleted && t.theirRead >= last.created;
     return `<button type="button" class="ims-row${unread ? ' unread' : ''}${S.thread && S.thread.id === t.id ? ' on' : ''}" data-thread="${esc(t.id)}">
       ${faceOf(t.with, 48)}<span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(t.with))}</span>
       <span class="ims-row-last"><span class="ims-snip">${esc(snippet)}</span><span class="ims-dotsep">·</span><span class="ims-when">${ago(t.updated)}</span></span></span>
-      ${unread ? `<span class="ims-unread" aria-label="${t.unread} unread"></span>` : ''}</button>`;
+      ${unread ? `<span class="ims-unread" aria-label="${t.unread} unread"></span>` : seenRow ? `<span class="ims-row-seen" title="Seen" aria-label="Seen">${t.with.group ? 'Seen' : avatar(t.with, 16)}</span>` : ''}</button>`;
   }
   const personRow = p => `<button type="button" class="ims-row" data-person="${esc(p.username)}">${avatar(p, 40)}
-    <span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(p))}</span><span class="ims-row-last"><span class="ims-snip">${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span></button>`;
+    <span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(p))}</span><span class="ims-row-last"><span class="ims-snip">${esc([p.discipline, p.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span></button>`;
 
   function renderInbox() {
     const keep = panel.querySelector('.ims-search input');
@@ -188,7 +189,7 @@
   // ---------------------------------------------------------------- group chats
   // Create: a name (optional) and two or more connections. Group details: members, rename, add people, leave.
   const pickRow = p => `<label class="ims-row ims-pick"><input type="checkbox" data-pick="${esc(p.username)}"${S.pick.has(p.username) ? ' checked' : ''}>${avatar(p, 36)}
-    <span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(p))}</span><span class="ims-row-last"><span class="ims-snip">${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span></label>`;
+    <span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(p))}</span><span class="ims-row-last"><span class="ims-snip">${esc([p.discipline, p.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span></label>`;
   function peopleList(exclude) {
     const q = S.query.trim().toLowerCase(), results = S.peopleFor === q ? S.people.filter(p => !exclude || !exclude.has(p.username)) : null;
     return results === null ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
@@ -215,7 +216,7 @@
     const t = S.thread, g = t.with, mine = me() ? me().username : '';
     const kq = keepInput('.ims-to input'), kn = keepInput('.ims-gname');
     const members = (g.members || []).map(m => `<div class="ims-row ims-static">${avatar(m, 36)}<span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(m))}${m.username === mine ? ' <small>(you)</small>' : ''}${m.id === g.createdBy ? ' <small>· created the group</small>' : ''}</span>
-      <span class="ims-row-last"><span class="ims-snip">${esc([m.title, m.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span></div>`).join('');
+      <span class="ims-row-last"><span class="ims-snip">${esc([m.discipline, m.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span></div>`).join('');
     const inGroup = new Set((g.members || []).map(m => m.username));
     panel.innerHTML = head('Group details', { back: true }) +
       `<div class="ims-gform"><label class="ims-glabel">Group name<span class="ims-grow"><input class="ims-gname" maxlength="60" value="${esc(S.gname)}" placeholder="${esc(g.name)}"><button type="button" class="ims-btn ghost" data-act="grename">Save</button></span></label></div>
@@ -263,7 +264,7 @@
 
   function renderThread() {
     const t = S.thread;
-    const subtitle = t.with.group ? (t.with.members || []).filter(m => !me() || m.username !== me().username).map(firstName).join(', ') + ' and you' : t.with.gone ? '' : [t.with.title, t.with.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member';
+    const subtitle = t.with.group ? (t.with.members || []).filter(m => !me() || m.username !== me().username).map(firstName).join(', ') + ' and you' : t.with.gone ? '' : [t.with.discipline, t.with.title].filter(Boolean).join(' · ') || 'InhinyeroPH member';
     const old = panel.querySelector('.ims-msgs');
     const atBottom = !old || old.scrollHeight - old.scrollTop - old.clientHeight < 60;
     const prevHeight = old ? old.scrollHeight : 0, prevTop = old ? old.scrollTop : 0;
@@ -335,10 +336,24 @@
     if (!list.length) {
       if (t.with.group && !t.loading) return `<div class="ims-intro">${groupAvatar(t.with, 72)}<strong>${esc(nameOf(t.with))}</strong><span>${esc((t.with.members || []).length + ' members')}</span><p>Say hello to the group.</p></div>`;
       return t.loading ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
-        : `<div class="ims-intro">${avatar(t.with, 72)}<strong>${esc(nameOf(t.with))}</strong><span>${esc([t.with.title, t.with.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span><p>Say hello and start the conversation.</p></div>`;
+        : `<div class="ims-intro">${avatar(t.with, 72)}<strong>${esc(nameOf(t.with))}</strong><span>${esc([t.with.discipline, t.with.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span><p>Say hello and start the conversation.</p></div>`;
     }
     let html = t.more ? `<button type="button" class="ims-older" data-act="older">${t.loadingOlder ? 'Loading…' : 'Load earlier messages'}</button>` : '';
     const lastMine = [...list].reverse().find(m => m.mine && !m.pending && !m.failed);
+    // Seen marks (like Messenger): each other person's small photo sits under the latest message they have read.
+    // Nothing is shown for a message the reader sent themselves (they replied, so they have obviously seen it).
+    const readers = t.with.group
+      ? (t.reads || []).map(r => ({ p: (t.with.members || []).find(x => x.id === r.id), at: r.at })).filter(r => r.p)
+      : (t.theirRead ? [{ p: t.with, at: t.theirRead }] : []);
+    const seenOn = new Map();
+    const sent = list.filter(m => !m.pending && !m.failed && !String(m.id).startsWith('tmp'));
+    for (const r of readers) {
+      let hit = null;
+      for (const m of sent) if (m.created <= r.at) hit = m;
+      if (!hit || (!hit.mine && (!t.with.group || hit.sender === r.p.id))) continue;
+      if (!seenOn.has(hit.id)) seenOn.set(hit.id, []);
+      seenOn.get(hit.id).push(r.p);
+    }
     for (let i = 0; i < list.length; i++) {
       const m = list[i], prev = list[i - 1], next = list[i + 1];
       if (!prev || m.created - prev.created > 60 * 60 * 1000) html += `<div class="ims-day">${esc(dayLabel(m.created))}</div>`;
@@ -360,8 +375,12 @@
         html += `<div class="ims-rx ${m.mine ? 'mine' : 'theirs'}">${m.reactions.map(r => `<button type="button" class="${r.mine ? 'on' : ''}" data-rx="${esc(m.id)}" data-e="${esc(r.e)}" title="${esc(reactWho(t, r))}" aria-label="${esc(r.e + ' ' + r.n + (r.mine ? ', including you. Select to remove yours' : ''))}">${esc(r.e)}${r.n > 1 ? `<span>${r.n}</span>` : ''}</button>`).join('')}</div>`;
       }
       if (m.failed) html += `<div class="ims-status fail">Not sent. <button type="button" data-retry="${esc(m.id)}">Try again</button></div>`;
-      if (!t.with.group && lastMine && m.id === lastMine.id && (!next || !list.slice(i + 1).some(x => !x.mine))) {
-        html += `<div class="ims-status">${t.theirRead >= m.created ? 'Seen' : 'Sent'}</div>`;
+      const seen = seenOn.get(m.id);
+      if (seen) {
+        const who = seen.map(p => nameOf(p)).join(', '), extra = seen.length > 6 ? seen.length - 5 : 0;
+        html += `<div class="ims-seen" role="img" aria-label="${esc('Seen by ' + who)}" title="${esc('Seen by ' + who)}">${(extra ? seen.slice(0, 5) : seen).map(p => avatar(p, 16)).join('')}${extra ? `<span class="ims-seen-more">+${extra}</span>` : ''}</div>`;
+      } else if (lastMine && m.id === lastMine.id && !list.slice(i + 1).some(x => !x.mine)) {
+        html += `<div class="ims-status">Sent</div>`;
       }
     }
     return html;
@@ -436,6 +455,8 @@
       }
       if (first) t.more = d.more;
       if (d.theirRead !== t.theirRead) { t.theirRead = d.theirRead; changed = true; }
+      const reads = JSON.stringify(d.reads || []);
+      if (reads !== JSON.stringify(t.reads || [])) { t.reads = d.reads || []; changed = true; }
       if (d.connected !== t.connected) { t.connected = d.connected; changed = true; }
       t.with = d.with; t.since = d.now; t.loading = false;
       if (changed) render();

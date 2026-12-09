@@ -134,7 +134,7 @@
   // Members appear under their real name; the username is only a fallback for an old account without one.
   const handle = a => a.former || !a.username ? 'Former member' : a.name || '@' + a.username;
   const roleBadge = a => a.system ? '<span class="iphf-badge">Official</span>' : a.role === 'admin' ? '<span class="iphf-badge">Admin</span>' : a.role === 'moderator' ? '<span class="iphf-badge">Moderator</span>' : '';
-  const headline = a => [a.title, a.discipline].filter(Boolean).join(' · ') || (a.former ? '' : 'InhinyeroPH member');
+  const headline = a => [a.discipline, a.title].filter(Boolean).join(' · ') || (a.former ? '' : 'InhinyeroPH member');
 
   // ---------------------------------------------------------------- page frame
   root.innerHTML = `<div class="iphf-wrap">
@@ -168,9 +168,9 @@
       return;
     }
     const p = myProfile(), st = (S.sidebars && S.sidebars.me) || { posts: 0, helpful: 0 };
-    const cam = window.IPH_PHOTO ? window.IPH_PHOTO.cameraButton(p.photo ? 'Change profile photo' : 'Add a profile photo') : '';
+    const cam = ''; // No camera button here: the photo is changed from the Me menu or the profile page.
     el.innerHTML = `<div class="iphf-cover"></div><div class="iphf-prof"><span class="iphf-avwrap">${avatar(meCard())}${cam}</span><h2>${esc(myName())}</h2>
-      <p class="iphf-sub">${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'Complete your profile to introduce yourself')}</p>
+      <p class="iphf-sub">${esc([p.discipline, p.title].filter(Boolean).join(' · ') || 'Complete your profile to introduce yourself')}</p>
       <div class="iphf-stats"><div><b>${st.posts}</b><span>Posts</span></div></div>
       <a class="iphf-link" href="#members-profile">${ico('user')}<span>My profile</span></a>
       <button class="iphf-link${S.tab === 'connections' ? ' on' : ''}" type="button" data-tab="connections">${ico('user')}<span>Professional Connections</span><span class="n">${CN() ? CN().connections.length : 0}</span></button>

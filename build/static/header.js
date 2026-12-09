@@ -139,7 +139,7 @@
     box.querySelectorAll('[data-me-av]').forEach(el => { el.innerHTML = photo ? avatarHtml(u, p) : navIcon('me'); el.classList.toggle('iphh-av-nav', !photo); });
     const m = $('#iphh-menu-me');
     m.innerHTML = u
-      ? `<div class="who"><span class="iphh-av">${avatarHtml(u, p)}</span><span><b>${esc(shownName(u, p))}</b><span>${esc([p.title, p.discipline].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></div>
+      ? `<div class="who"><span class="iphh-av">${avatarHtml(u, p)}</span><span><b>${esc(shownName(u, p))}</b><span>${esc([p.discipline, p.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></div>
          <a href="#members-profile">${ico('user')}<span>My profile</span></a>
          <button type="button" data-iph-photo>${ico('camera')}<span>${p.photo ? 'Change profile photo' : 'Add profile photo'}</span></button>
          <a href="#members-register">${ico('gear')}<span>Profile settings</span></a>

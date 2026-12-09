@@ -132,7 +132,7 @@ async function loadUsers(){
   $('#uq').addEventListener('input',renderUsers);
   try{users=(await api('GET','/api/admin/users')).users;renderUsers()}catch(e){$('#rows').innerHTML=`<tr><td colspan="4" class="empty">${esc(e.message)}</td></tr>`}
 }
-const FIELDS=[['first','First name'],['last','Last name'],['suffix','Suffix'],['userType','User type'],['jobRole','Job role'],['title','Job title'],['discipline','Discipline'],['industry','Industry'],['company','Company'],['country','Country'],['school','Institution (school)','full'],['gradYear','Year graduated']];
+const FIELDS=[['first','First name'],['last','Last name'],['suffix','Suffix'],['userType','User type'],['discipline','Discipline'],['jobRole','Job role'],['title','Job title'],['industry','Industry'],['company','Company'],['country','Country'],['school','Institution (school)','full'],['gradYear','Year graduated']];
 function openEdit(u){
   const f=$('#editForm');
   f.innerHTML=`<h2>Edit ${esc(u.name||'@'+u.username)}</h2><div class="grid">

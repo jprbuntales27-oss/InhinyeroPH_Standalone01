@@ -220,3 +220,10 @@ it is reserved for the founder's profile.
 - build/static/header.css hides `#iphHeader .iphh-search` (the markup stays in header.js because its script references `#iphhSearch`).
 - On narrow screens the notification bell is pushed to the right edge.
 - No worker or database changes: build and deploy only.
+
+## Round D: Google sign-in to the feed, Seen marks, emblem badges, discipline before job role (no database change)
+- Google sign-in: a returning member goes straight to the Engineering Feed. A new Google member fills in the profile form first, then goes to the feed when it is saved (or cancelled).
+- Messages show Seen marks like Messenger: the reader's small photo sits under the latest message they have read (each member's photo in group chats; `GET /api/dm/threads/:id` now returns `reads` for groups). Your last message shows "Sent" until someone reads it. The inbox shows the person's small photo (or "Seen" for groups) when they have read your last message.
+- The camera button on the feed sidebar photo is gone. The photo is still changed from the Me menu or your profile page.
+- Arcana badges show as the emblem alone, 50 x 50 px; the badge name is in the tooltip and read by screen readers.
+- The engineering discipline comes before the job role: in the registration and Edit profile forms, on profile headlines, in the feed, in messages, on the connections list and in the admin edit form.

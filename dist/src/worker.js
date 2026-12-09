@@ -1197,8 +1197,13 @@ async function dmRoute(req, env, url, path, method) {
         await env.DB.prepare("UPDATE notifications SET read_at = ?, seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND type = 'group_message' AND target = ? AND read_at IS NULL")
           .bind(now, now, user.id, t.id).run();
       }
-      const rxg = await dmReactionsFor(env, t.id, list, user);
-      return json({ id: t.id, with: await dmGroupView(env, t), messages: list.map(r => dmMessage(r, user, rxg)), more, theirRead: 0, connected: true, now });
+      const [rxg, readRows] = await Promise.all([
+        dmReactionsFor(env, t.id, list, user),
+        env.DB.prepare('SELECT user_id, last_read_at FROM dm_reads WHERE thread_id = ? AND user_id <> ?').bind(t.id, user.id).all(),
+      ]);
+      // Seen marks: how far each other member has read (shown as their small photo under that message).
+      const reads = readRows.results.map(r => ({ id: r.user_id, at: r.last_read_at }));
+      return json({ id: t.id, with: await dmGroupView(env, t), messages: list.map(r => dmMessage(r, user, rxg)), more, theirRead: 0, reads, connected: true, now });
     }
     const otherId = t.user_a === user.id ? t.user_b : t.user_a;
     if (!before) {
