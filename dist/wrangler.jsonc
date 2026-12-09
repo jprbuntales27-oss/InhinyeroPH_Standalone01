@@ -12,6 +12,14 @@
     // Only API calls run the Worker; every other file is served directly.
     "run_worker_first": ["/api/*"]
   },
+  // Keep the inhinyeroph.thryvoprints.workers.dev address on: wrangler disables it when routes are set unless this is true.
+  "workers_dev": true,
+  "preview_urls": true,
+  // Custom domains (zone inhinyeroph.com is on Cloudflare).
+  "routes": [
+    { "pattern": "inhinyeroph.com", "custom_domain": true },
+    { "pattern": "www.inhinyeroph.com", "custom_domain": true }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
