@@ -212,7 +212,8 @@ def main(src, out):
             shutil.copytree(f, out / f.name)
         elif f.suffix in TEXT_EXT:
             text = f.read_text(encoding="utf-8")
-            if f.suffix == ".js" and f.name != "route.js":
+            # route.js is the router itself; sw.js (service worker, web push) has no page address to rewrite.
+            if f.suffix == ".js" and f.name not in ("route.js", "sw.js"):
                 text = route_main(text)
             (out / f.name).write_text(recolor(text), encoding="utf-8", newline="\n")
         else:
@@ -262,6 +263,9 @@ def main(src, out):
     # alert/confirm/prompt boxes (here and in every frame) before any code can call them; gate.js shows only the
     # login page to visitors who are not signed in.
     html = replace_once(html, "<head>", '<head><script src="/route.js"></script><script src="/dialog.js"></script><script src="/gate.js"></script>', "index.html")
+    # Web app manifest (static/manifest.webmanifest): lets members add the site to the Home Screen, which iPhone and
+    # iPad need before web push alerts work there.
+    html = replace_once(html, "</head>", '<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InhinyeroPH"></head>', "index.html")
 
     # Large inline images in markup/CSS become cacheable files. Images held in JavaScript string
     # constants stay inline, since code may draw them onto a canvas or into a PDF.

@@ -275,3 +275,30 @@ Database change: run `0016_message_voice.sql` remotely before deploying (adds `d
 No database change.
 - `build/static/connect.js`: the live check keeps running while the tab is hidden (every 20 s for the first 30 minutes hidden, then every minute), so the message sound still plays when another tab or app is in front. Optional computer alerts (`Notification`): when the tab is hidden, new notifications show as a system alert (one per notification even with several tabs open); clicking it opens the site at that item. Switched on with the bell button at the top of Connect (`iph_desktop_alerts`); the browser asks permission once.
 - `build/static/messenger.js`: with several tabs open, only the first tab to see a new unread total chimes (`iph_msg_dinged`).
+
+## Phone and computer alerts when InhinyeroPH is closed (web push, migration 0017)
+Members turn this on with the same bell button at the top of Connect. It then also works with no InhinyeroPH tab open or the phone locked, with the device's own notification sound.
+- `build/static/sw.js` (service worker, served at `/sw.js` so it covers the whole site; `split.py` leaves it out of the `location.hash` rewrite): shows each push as a system notification; clicking it focuses an open InhinyeroPH tab and opens the item there, or opens `/?iph_open=<item>`, which `connect.js` reads on load. If an InhinyeroPH tab is open and in front, it shows nothing and lets the page show its own card and chime.
+- `build/static/connect.js` (`IPH_ALERTS`): turning alerts on asks for permission, registers `/sw.js` and a push subscription, and saves it with `POST /api/push/subscribe` (once per member and device, again after a week). Turning off, or logging out, removes it (`/api/push/unsubscribe`). Members who had the older background-tab alerts on are moved to push on their next visit.
+- Server (`src/worker.js`, section "web push"): `migrations/0017_push_subscriptions.sql` stores one row per device (at most 10 per member). Pushes go out for single-member notifications (messages, group messages, connection requests and acceptances, comments, forum replies, helpful votes, reactions); not for posts to all connections or admin announcements to everyone (too many at once; they still appear in the bell). Encryption is RFC 8291 `aes128gcm`, signing is VAPID (RFC 8292), WebCrypto only. A subscription the push service answers 404 or 410 for is deleted. Sending runs after the response (`ctx.waitUntil`), at most 40 devices per event. Without the VAPID secrets, push stays off and the bell works as before (alerts in background tabs only).
+- `build/static/manifest.webmanifest` + `icon-192.png` / `icon-512.png`, linked from `index.html` by `split.py`: lets members install the site (Add to Home Screen). **iPhone and iPad** allow web push only for a site added to the Home Screen and opened from there (iOS 16.4 or newer). In Safari the bell explains this: Share → Add to Home Screen, open InhinyeroPH from the Home Screen, sign in, tap the bell.
+
+### Turning it on live (once)
+1. Make a VAPID key pair (run in this `dist` folder; it prints the two values, nothing is saved):
+
+   ```powershell
+   node -e "(async()=>{const S=crypto.subtle;const k=await S.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);console.log('VAPID_PUBLIC_KEY='+Buffer.from(await S.exportKey('raw',k.publicKey)).toString('base64url'));console.log('VAPID_PRIVATE_KEY='+(await S.exportKey('jwk',k.privateKey)).d)})()"
+   ```
+
+2. Store them as Worker secrets (each command asks for the value; paste it). The subject is a contact address for push services, `mailto:you@yourdomain` or `https://inhinyeroph.com`:
+
+   ```powershell
+   npx.cmd wrangler secret put VAPID_PUBLIC_KEY
+   npx.cmd wrangler secret put VAPID_PRIVATE_KEY
+   npx.cmd wrangler secret put VAPID_SUBJECT
+   ```
+
+   Keep the same key pair afterwards: a new pair makes every saved subscription stop working until each member's browser subscribes again (it does that on their next visit, since `connect.js` compares the key).
+3. Apply the migration before deploying the code: `npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote`, then build and deploy as usual.
+
+Never commit the keys. For local testing, put a separate test pair in `dist/.dev.vars` (ignored by git; same three names, one `NAME=value` per line); `wrangler dev` reads it.

@@ -16,6 +16,8 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return servePage(request, env, url);
+    // env.waitUntil lets deep code (web push after a notification) finish its work after the response is sent.
+    env = Object.create(env, { waitUntil: { value: p => ctx.waitUntil(p) } });
     try {
       return await route(request, env, ctx, url);
     } catch (e) {
@@ -79,6 +81,7 @@ async function route(req, env, ctx, url) {
   if (path.startsWith('/api/connections')) return connRoute(req, env, url, path, method);
   if (path.startsWith('/api/notifications')) return notifRoute(req, env, url, path, method);
   if (path === '/api/live' && method === 'GET') return liveCounts(req, env);
+  if (path.startsWith('/api/push/')) return pushRoute(req, env, path, method);
   fail(404, 'Not found.');
 }
 
@@ -1389,8 +1392,8 @@ async function dmRoute(req, env, url, path, method) {
       env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, thread.id),
     ]);
     await dmMarkRead(env, thread.id, user.id, now);
-    if (thread.is_group) await notifyGroup(env, thread, user.id, body);
-    else await notifyMessage(env, otherId, user.id, body);
+    if (thread.is_group) await notifyGroup(env, thread, user.id, body, false);
+    else await notifyMessage(env, otherId, user.id, body, false);
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(msg.id).first();
     return json({ message: dmMessage(row, user, await dmReactionsFor(env, thread.id, [row], user)) });
   }
@@ -2037,6 +2040,7 @@ const forgetUser = (env, id) => [
   env.DB.prepare('DELETE FROM feed_comment_reactions WHERE user_id = ?').bind(id),
   env.DB.prepare('DELETE FROM dm_members WHERE user_id = ?').bind(id),
   env.DB.prepare('DELETE FROM dm_reactions WHERE user_id = ?').bind(id),
+  env.DB.prepare('DELETE FROM push_subscriptions WHERE user_id = ?').bind(id),
 ];
 
 async function connRoute(req, env, url, path, method) {
@@ -2118,9 +2122,14 @@ const REACT_LABEL = { like: 'Like', celebrate: 'Appreciate', support: 'Support',
 const NOTIF_ID = "'o' || lower(hex(randomblob(10)))";
 const clip = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
 
-const notify = (env, userId, type, actorId, target, text) => env.DB.prepare(
+const addNotice = (env, userId, type, actorId, target, text) => env.DB.prepare(
   `INSERT INTO notifications (id, user_id, type, actor_id, target, text, created_at) VALUES (${NOTIF_ID}, ?, ?, ?, ?, ?, ?)`
 ).bind(userId, type, actorId, target, clip(text, 160), Date.now()).run();
+// A notification for one member, also sent as a web push to their devices that turned alerts on.
+async function notify(env, userId, type, actorId, target, text) {
+  await addNotice(env, userId, type, actorId, target, text);
+  queuePush(env, [userId], type, actorId, target);
+}
 
 // Someone replied to or reacted on a member's own post, comment or forum reply. Never for yourself or the system.
 async function notifyOwner(env, ownerId, type, actorId, target, text) {
@@ -2138,7 +2147,7 @@ const unnotify = (env, ownerId, type, actorId, target) => env.DB.prepare(
   'DELETE FROM notifications WHERE user_id = ? AND type = ? AND actor_id = ? AND target = ? AND read_at IS NULL').bind(ownerId, type, actorId, target).run();
 
 // A new group message: one unread notification per member and group, kept up to date.
-async function notifyGroup(env, thread, actorId, body) {
+async function notifyGroup(env, thread, actorId, body, push = true) {
   const now = Date.now(), text = clip(`${thread.name || 'Group chat'}|${body}`, 160);
   await env.DB.batch([
     env.DB.prepare(`UPDATE notifications SET text = ?, actor_id = ?, created_at = ?, seen_at = NULL
@@ -2149,6 +2158,9 @@ async function notifyGroup(env, thread, actorId, body) {
         AND NOT EXISTS (SELECT 1 FROM notifications n WHERE n.user_id = m.user_id AND n.type = 'group_message' AND n.target = ? AND n.read_at IS NULL)`)
       .bind(actorId, thread.id, text, now, thread.id, actorId, thread.id),
   ]);
+  if (!push) return;
+  const ids = (await env.DB.prepare('SELECT user_id FROM dm_members WHERE thread_id = ? AND user_id <> ?').bind(thread.id, actorId).all()).results.map(r => r.user_id);
+  queuePush(env, ids, 'group_message', actorId, thread.id);
 }
 
 // A new post or discussion: one notification for each of the author's connections.
@@ -2158,12 +2170,14 @@ const notifyConnections = (env, actorId, type, target, text) => env.DB.prepare(
 ).bind(type, actorId, target, clip(text, 160), Date.now(), actorId, actorId, actorId).run();
 
 // A new message: one notification per conversation, kept up to date until it is read.
-async function notifyMessage(env, userId, actorId, body) {
+// An edited message updates the notification without a new push (push = false).
+async function notifyMessage(env, userId, actorId, body, push = true) {
   const actor = await env.DB.prepare('SELECT username FROM users WHERE id = ?').bind(actorId).first();
-  const now = Date.now();
-  const r = await env.DB.prepare(`UPDATE notifications SET text = ?, created_at = ?, seen_at = NULL
-    WHERE user_id = ? AND type = 'message' AND actor_id = ? AND read_at IS NULL`).bind(clip(body, 160), now, userId, actorId).run();
-  if (!r.meta || !r.meta.changes) await notify(env, userId, 'message', actorId, actor ? actor.username : '', body);
+  const now = Date.now(), target = actor ? actor.username : '';
+  const r = await env.DB.prepare(`UPDATE notifications SET text = ?, created_at = ?, seen_at = NULL, target = ?
+    WHERE user_id = ? AND type = 'message' AND actor_id = ? AND read_at IS NULL`).bind(clip(body, 160), now, target, userId, actorId).run();
+  if (!r.meta || !r.meta.changes) await addNotice(env, userId, 'message', actorId, target, body);
+  if (push) queuePush(env, [userId], 'message', actorId, target);
 }
 
 async function notifRoute(req, env, url, path, method) {
@@ -2231,4 +2245,160 @@ async function liveCounts(req, env) {
         AND m.created_at > COALESCE((SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1), 0)`).bind(user.id),
   ]);
   return json({ user: true, unseen: n.results[0].n, dm: dm.results[0].n });
+}
+
+// ---------------------------------------------------------------- web push
+// Alerts on a member's phone or computer even when no InhinyeroPH tab is open: the browser gives a push subscription
+// (build/static/connect.js, IPH_ALERTS) and the service worker build/static/sw.js shows what arrives. Sending follows
+// RFC 8291 (aes128gcm payload encryption) and RFC 8292 (VAPID), with WebCrypto only. Keys are Worker secrets:
+// VAPID_PUBLIC_KEY (base64url, 65-byte uncompressed P-256 point), VAPID_PRIVATE_KEY (base64url, 32 bytes) and
+// VAPID_SUBJECT (mailto: or https: contact for push services). Without them, push is off and nothing else changes.
+
+const PUSH_MAX_DEVICES = 10;    // per member; the oldest subscription goes first
+const PUSH_MAX_SENDS = 40;      // per event, to stay well inside the Worker's subrequest limit
+const pushReady = env => !!(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY);
+
+async function pushRoute(req, env, path, method) {
+  if (path === '/api/push/key' && method === 'GET') return json({ key: pushReady(env) ? env.VAPID_PUBLIC_KEY : '' });
+  // Unsubscribing needs no session: the endpoint itself is the secret, and a member who logged out must still be able to.
+  if (path === '/api/push/unsubscribe' && method === 'POST') {
+    const endpoint = String((await readJson(req)).endpoint || '');
+    if (endpoint) await env.DB.prepare('DELETE FROM push_subscriptions WHERE endpoint = ?').bind(endpoint).run();
+    return json({ ok: true });
+  }
+  if (path === '/api/push/subscribe' && method === 'POST') {
+    const user = await requireUser(req, env);
+    if (!pushReady(env)) fail(503, 'Phone and computer alerts are not set up on this server yet.');
+    const b = await readJson(req), keys = b.keys || {};
+    const endpoint = String(b.endpoint || ''), p256dh = String(keys.p256dh || ''), auth = String(keys.auth || '');
+    let ok = endpoint.length <= 1000 && /^https:\/\//.test(endpoint) && /^[\w-]{80,100}$/.test(p256dh) && /^[\w-]{16,30}$/.test(auth);
+    if (ok) { try { ok = unb64(p256dh).length === 65 && unb64(auth).length === 16; } catch { ok = false; } }
+    if (!ok) fail(400, 'This browser gave an alert subscription the site cannot use.');
+    await throttle(env, [[`push-sub:${user.id}`, 30, DAY, 'You have turned alerts on many times today. Please try again tomorrow.']]);
+    await note(env, `push-sub:${user.id}`);
+    const now = Date.now(), ua = clip(req.headers.get('User-Agent'), 200);
+    await env.DB.batch([
+      env.DB.prepare(`INSERT INTO push_subscriptions (endpoint, user_id, p256dh, auth, user_agent, created_at) VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT(endpoint) DO UPDATE SET user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth,
+          user_agent = excluded.user_agent, created_at = excluded.created_at`).bind(endpoint, user.id, p256dh, auth, ua, now),
+      env.DB.prepare(`DELETE FROM push_subscriptions WHERE user_id = ?1 AND endpoint NOT IN
+        (SELECT endpoint FROM push_subscriptions WHERE user_id = ?1 ORDER BY created_at DESC LIMIT ${PUSH_MAX_DEVICES})`).bind(user.id),
+    ]);
+    return json({ ok: true });
+  }
+  fail(404, 'Not found.');
+}
+
+// Called right after a notification row is written or updated; the sending runs after the response (env.waitUntil).
+function queuePush(env, userIds, type, actorId, target) {
+  if (!pushReady(env) || !userIds.length) return;
+  const job = sendNotices(env, [...new Set(userIds)].slice(0, 90), type, actorId, target).catch(e => console.error('push', e));
+  if (env.waitUntil) env.waitUntil(job);
+}
+
+async function sendNotices(env, userIds, type, actorId, target) {
+  const ph = userIds.map(() => '?').join(',');
+  const subs = (await env.DB.prepare(`SELECT * FROM push_subscriptions WHERE user_id IN (${ph}) ORDER BY created_at DESC LIMIT ${PUSH_MAX_SENDS}`)
+    .bind(...userIds).all()).results;
+  if (!subs.length) return;
+  const [actor, notes] = await Promise.all([
+    actorId ? env.DB.prepare('SELECT id, username, role, profile, created_at, google_sub FROM users WHERE id = ?').bind(actorId).first() : null,
+    env.DB.prepare(`SELECT id, user_id, text FROM notifications WHERE user_id IN (${ph}) AND type = ? AND actor_id = ? AND target = ?
+      ORDER BY created_at DESC`).bind(...userIds, type, actorId, target).all(),
+  ]);
+  const latest = new Map();
+  for (const n of notes.results) if (!latest.has(n.user_id)) latest.set(n.user_id, n);
+  const person = actor ? dmPerson(actor) : null;
+  await Promise.all(subs.map(s => {
+    const n = latest.get(s.user_id);
+    return n ? sendPush(env, s, pushPayload(n, type, target, person)) : null;
+  }));
+}
+
+// What the service worker shows: title and body in plain text, plus what it needs to open the right place on click
+// (the same fields as an item of GET /api/notifications, for follow() in connect.js).
+function pushPayload(n, type, target, actor) {
+  const name = actor ? actor.name || '@' + actor.username : 'InhinyeroPH';
+  const cut = i => { const t = String(n.text || ''), k = t.indexOf('|'); return k < 0 ? ['', t][i] : [t.slice(0, k), t.slice(k + 1)][i]; };
+  const q = t => (t ? `: “${t}”` : '.');
+  let title = name, body;
+  switch (type) {
+    case 'message': body = n.text || 'Sent you a message.'; break;
+    case 'group_message': title = `${name} · ${cut(0) || 'Group chat'}`; body = cut(1) || 'New message.'; break;
+    case 'connect_request': body = 'Wants to connect with you.'; break;
+    case 'connect_accept': body = 'Accepted your connection request. You can now message each other.'; break;
+    case 'feed_comment': body = 'Commented on your post' + q(n.text); break;
+    case 'forum_reply': body = 'Replied to your forum discussion' + q(n.text); break;
+    case 'forum_vote': body = 'Found your forum reply helpful' + q(n.text); break;
+    case 'feed_reaction': case 'comment_reaction':
+      body = `Reacted ${cut(0) || ''} to your ${type === 'feed_reaction' ? 'post' : 'comment'}${q(cut(1))}`.replace(/\s+/g, ' '); break;
+    case 'announcement': title = 'InhinyeroPH announcement'; body = n.text; break;
+    default: body = n.text || 'You have a new notification.';
+  }
+  const photo = actor && /^\/api\/avatars\//.test(actor.photo || '') ? actor.photo : '';
+  return { id: n.id, type, target, title: clip(title, 80), body: clip(body, 200), icon: photo || '/icon-192.png',
+    actor: actor ? { username: actor.username, name: actor.name || '' } : null };
+}
+
+// One push. A 404 or 410 means the browser dropped the subscription: forget it.
+async function sendPush(env, sub, payload) {
+  try {
+    const body = await pushEncrypt(sub, new TextEncoder().encode(JSON.stringify(payload)));
+    const jwt = await vapidToken(env, new URL(sub.endpoint).origin);
+    const res = await fetch(sub.endpoint, {
+      method: 'POST', body,
+      headers: { 'Content-Type': 'application/octet-stream', 'Content-Encoding': 'aes128gcm', TTL: '86400', Urgency: 'high',
+        Authorization: `vapid t=${jwt}, k=${env.VAPID_PUBLIC_KEY}` },
+    });
+    if (res.status === 404 || res.status === 410) await env.DB.prepare('DELETE FROM push_subscriptions WHERE endpoint = ?').bind(sub.endpoint).run();
+    else if (res.ok) { if (!sub.last_ok_at || Date.now() - sub.last_ok_at > DAY) await env.DB.prepare('UPDATE push_subscriptions SET last_ok_at = ? WHERE endpoint = ?').bind(Date.now(), sub.endpoint).run(); }
+    else console.warn('push', res.status, new URL(sub.endpoint).host, (await res.text()).slice(0, 200));
+  } catch (e) { console.error('push', e); }
+}
+
+const cat = (...parts) => { const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out; };
+async function hmac(key, data) {
+  const k = await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return new Uint8Array(await crypto.subtle.sign('HMAC', k, data));
+}
+const utf8 = s => new TextEncoder().encode(s);
+
+// RFC 8291: an ECDH key per message, combined with the browser's key and auth secret; one aes128gcm record.
+async function pushEncrypt(sub, plain) {
+  const uaPublic = unb64(sub.p256dh), authSecret = unb64(sub.auth);
+  const pair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const asPublic = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey));
+  const uaKey = await crypto.subtle.importKey('raw', uaPublic, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const shared = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: uaKey }, pair.privateKey, 256));
+  const prkKey = await hmac(authSecret, shared);
+  const ikm = await hmac(prkKey, cat(utf8('WebPush: info\0'), uaPublic, asPublic, new Uint8Array([1])));
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const prk = await hmac(salt, ikm);
+  const cek = (await hmac(prk, cat(utf8('Content-Encoding: aes128gcm\0'), new Uint8Array([1])))).slice(0, 16);
+  const nonce = (await hmac(prk, cat(utf8('Content-Encoding: nonce\0'), new Uint8Array([1])))).slice(0, 12);
+  const key = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt']);
+  const sealed = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, cat(plain, new Uint8Array([2]))));
+  const header = new Uint8Array(21); // salt (16) | record size (4) | key id length (1)
+  header.set(salt); new DataView(header.buffer).setUint32(16, 4096); header[20] = asPublic.length;
+  return cat(header, asPublic, sealed);
+}
+
+// RFC 8292: a signed JWT per push service, reused for up to 12 hours.
+let vapidKey = null;
+const vapidTokens = new Map();
+async function vapidToken(env, aud) {
+  const now = Math.floor(Date.now() / 1000), hit = vapidTokens.get(aud);
+  if (hit && hit.exp - now > 3600) return hit.jwt;
+  if (!vapidKey || vapidKey.pub !== env.VAPID_PUBLIC_KEY) {
+    const pub = unb64(env.VAPID_PUBLIC_KEY);
+    const jwk = { kty: 'EC', crv: 'P-256', d: env.VAPID_PRIVATE_KEY, x: b64url(pub.slice(1, 33)), y: b64url(pub.slice(33, 65)), ext: true };
+    vapidKey = { pub: env.VAPID_PUBLIC_KEY, key: await crypto.subtle.importKey('jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']) };
+  }
+  const exp = now + 12 * 3600;
+  const part = o => b64url(utf8(JSON.stringify(o)));
+  const unsigned = `${part({ typ: 'JWT', alg: 'ES256' })}.${part({ aud, exp, sub: env.VAPID_SUBJECT || 'https://inhinyeroph.com' })}`;
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, vapidKey.key, utf8(unsigned));
+  const jwt = `${unsigned}.${b64url(sig)}`;
+  vapidTokens.set(aud, { jwt, exp });
+  return jwt;
 }

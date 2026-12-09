@@ -157,7 +157,13 @@
   }
   function soundBtn() {
     const on = soundOn(), A = window.IPH_ALERTS;
-    const alertsBtn = A && A.supported() ? (() => { const a = A.on(); return `<button type="button" class="ims-icon" data-act="alerts" aria-pressed="${a}" aria-label="${a ? 'Computer alerts on' : 'Computer alerts off'}" title="${a ? 'Alerts on when this tab is in the background (click to turn off)' : 'Get an alert when this tab is in the background'}">${ico(a ? 'bell' : 'belloff')}</button>`; })() : '';
+    // With web push (A.pushSupported) alerts also arrive when InhinyeroPH is closed or the phone is locked.
+    const alertsBtn = A && A.supported() ? (() => {
+      const a = A.on(), push = A.pushSupported && (A.pushSupported() || A.needsHomeScreen());
+      const tip = a ? (A.push() ? 'Alerts on, also when InhinyeroPH is closed (click to turn off)' : 'Alerts on when this tab is in the background (click to turn off)')
+        : (push ? 'Get alerts for messages and notifications, even when InhinyeroPH is closed' : 'Get an alert when this tab is in the background');
+      return `<button type="button" class="ims-icon" data-act="alerts" aria-pressed="${a}" aria-label="${a ? 'Alerts on' : 'Alerts off'}" title="${tip}">${ico(a ? 'bell' : 'belloff')}</button>`;
+    })() : '';
     return alertsBtn + `<button type="button" class="ims-icon" data-act="sound" aria-pressed="${on}" aria-label="${on ? 'Message sound on' : 'Message sound off'}" title="${on ? 'Message sound on (click to mute)' : 'Message sound off (click to turn on)'}">${ico(on ? 'sound' : 'mute')}</button>`;
   }
 
@@ -930,6 +936,7 @@
       if (a === 'alerts') {
         window.IPH_ALERTS.toggle().then(r => {
           if (r === 'denied') dlg().alert('Your browser is blocking alerts from InhinyeroPH. Allow notifications for this site in the browser settings (the icon at the left of the address bar), then try again.', { title: 'Alerts are blocked' });
+          if (r === 'homescreen') dlg().alert('On iPhone and iPad, alerts work in the InhinyeroPH Home Screen app. In Safari, tap the Share button, then "Add to Home Screen". Open InhinyeroPH from your Home Screen, sign in, and tap this bell again.', { title: 'Add InhinyeroPH to your Home Screen' });
           render();
         });
         return;

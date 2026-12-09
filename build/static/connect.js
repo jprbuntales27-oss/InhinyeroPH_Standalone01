@@ -398,7 +398,7 @@
   const ALERT_KEY = 'iph_desktop_alerts';
   const alertsOn = () => { try { return 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem(ALERT_KEY) === 'on'; } catch (_) { return false; } };
   function systemAlert(n) {
-    if (!alertsOn()) return;
+    if (!alertsOn() || P.active) return; // with web push on, the service worker shows the alert (with sound)
     try {
       const div = document.createElement('div'); div.innerHTML = textOf(n);
       const title = n.type === 'announcement' ? 'InhinyeroPH announcement' : nameOf(n);
@@ -413,17 +413,107 @@
       };
     } catch (_) {}
   }
+
+  // ---------------------------------------------------------------- web push (alerts when InhinyeroPH is closed)
+  // Turning alerts on also registers the service worker (/sw.js) and a push subscription, saved on the server
+  // (/api/push/subscribe in src/worker.js) for the signed-in member. Turning off, or logging out, removes it.
+  // iPhone and iPad allow web push only for a site added to the Home Screen and opened from there.
+  const P = { active: false, busy: null };
+  const PUSH_SENT = 'iph_push_sent';
+  const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && window.isSecureContext;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  const needsHomeScreen = () => isIOS && !standalone();
+  const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64u = s => { const t = s.replace(/-/g, '+').replace(/_/g, '/'); return Uint8Array.from(atob(t + '='.repeat((4 - t.length % 4) % 4)), c => c.charCodeAt(0)); };
+  async function currentSub() {
+    if (!pushSupported()) return null;
+    const reg = await navigator.serviceWorker.getRegistration('/');
+    return reg ? reg.pushManager.getSubscription() : null;
+  }
+  // Make sure this browser has a subscription and that the server has it for the signed-in member.
+  async function pushEnable() {
+    if (!pushSupported() || !me() || Notification.permission !== 'granted') return false;
+    const { key } = await api('GET', '/api/push/key');
+    if (!key) return false; // push not set up on this server: in-tab alerts still work
+    const reg = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+    await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (sub && sub.options && sub.options.applicationServerKey && b64u(sub.options.applicationServerKey) !== key) { await sub.unsubscribe(); sub = null; }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(key) });
+    // Saved once per member and device (again after a week), not on every page load.
+    const mark = me().id + '|' + sub.endpoint;
+    let sent = null; try { sent = JSON.parse(localStorage.getItem(PUSH_SENT) || 'null'); } catch (_) {}
+    if (!sent || sent.mark !== mark || Date.now() - sent.at > 7 * 864e5) {
+      await api('POST', '/api/push/subscribe', sub.toJSON());
+      try { localStorage.setItem(PUSH_SENT, JSON.stringify({ mark, at: Date.now() })); } catch (_) {}
+    }
+    P.active = true;
+    return true;
+  }
+  async function pushDisable() {
+    P.active = false;
+    try { localStorage.removeItem(PUSH_SENT); } catch (_) {}
+    const sub = await currentSub().catch(() => null);
+    if (!sub) return;
+    await api('POST', '/api/push/unsubscribe', { endpoint: sub.endpoint }).catch(() => {});
+    await sub.unsubscribe().catch(() => {});
+  }
+  const pushSync = () => (P.busy = (alertsOn() && me() ? pushEnable() : pushDisable()).catch(e => { console.warn('push', e); P.active = false; }).finally(() => { P.busy = null; }));
+
+  // Clicking a push alert: the service worker asks an open tab to open the item, or opens /?iph_open=<item>.
+  function openPushed(item) {
+    if (!item || !item.type) return;
+    const n = { id: item.id || '', type: item.type, target: item.target || '', actor: item.actor || null };
+    if (n.id) {
+      const known = N.items.find(x => x.id === n.id); if (known) known.read = true;
+      api('POST', '/api/notifications/read', { id: n.id }).catch(() => {});
+    }
+    // Messages open in the Connect panel, which may still be loading on a freshly opened tab.
+    const needsMessenger = n.type === 'message' || n.type === 'group_message';
+    let tries = 0;
+    (function go2() {
+      if (needsMessenger && !window.IPH_MESSENGER && tries++ < 60) { setTimeout(go2, 250); return; }
+      follow(n);
+    })();
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', e => {
+      const d = e.data || {};
+      if (d.iphOpen) { window.focus(); openPushed(d.iphOpen); }
+      else if (d.iphPush) live(true); // a tab in front: show the in-page card and chime now
+    });
+  }
+  const pendingOpen = (() => {
+    try {
+      const q = new URLSearchParams(location.search), raw = q.get('iph_open');
+      if (!raw) return null;
+      q.delete('iph_open');
+      const rest = q.toString();
+      // An absolute URL, so route.js does not carry the old query string over.
+      history.replaceState(history.state, '', location.origin + location.pathname + (rest ? '?' + rest : ''));
+      return JSON.parse(raw);
+    } catch (_) { return null; }
+  })();
+
   window.IPH_ALERTS = {
-    supported: () => 'Notification' in window,
+    // On iPhone and iPad outside the Home Screen app the button still shows, to explain how to get alerts there.
+    supported: () => 'Notification' in window || needsHomeScreen(),
     on: alertsOn,
-    // Switch on (asking the browser's permission the first time) or off. Resolves to the new state, or 'denied'.
+    push: () => P.active,
+    pushSupported,
+    needsHomeScreen,
+    // Switch on (asking the browser's permission the first time) or off. Resolves to the new state, 'denied', or
+    // 'homescreen' (iPhone/iPad Safari: add the site to the Home Screen first).
     async toggle() {
+      if (needsHomeScreen() && !alertsOn()) return 'homescreen';
       if (!('Notification' in window)) return false;
-      if (alertsOn()) { localStorage.setItem(ALERT_KEY, 'off'); return false; }
+      if (alertsOn()) { localStorage.setItem(ALERT_KEY, 'off'); await pushDisable(); return false; }
       let perm = Notification.permission;
       if (perm === 'default') perm = await Notification.requestPermission();
       if (perm !== 'granted') return 'denied';
       localStorage.setItem(ALERT_KEY, 'on');
+      await pushSync();
       return true;
     },
   };
@@ -463,12 +553,20 @@
   function onAccount() {
     const id = me() ? me().id : null;
     if (id === lastUser) return;
+    const prev = lastUser;
     lastUser = id;
     N.items = []; N.loaded = false; N.error = '';
     L.first = true; L.dm = -1; L.newest = 0; hideCard();
     setUnseen(0); refresh(); live(true); render();
+    // Signed in: keep this device's push subscription saved for them. Logged out: remove it, so the next person on
+    // this browser doesn't get their alerts. (Not on the first check of a visitor: there is nothing to remove.)
+    if (id || prev) pushSync();
   }
   if (A) { A.onChange(onAccount); if (A.ready) A.ready.then(onAccount, onAccount); }
+  if (pendingOpen) {
+    const tryOpen = () => { if (me()) openPushed(pendingOpen); };
+    if (A && A.ready) A.ready.then(tryOpen, tryOpen); else tryOpen();
+  }
 
   window.IPH_LIVE = { check: () => live(true) };
   window.IPH_NOTIFY = { open, close, toggle, refresh: () => poll(true), get unseen() { return N.unseen; } };

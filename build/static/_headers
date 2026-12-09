@@ -12,3 +12,10 @@
 # Library folders carry the version in their name.
 /vendor/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Service worker (web push): always check for a new version.
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600
