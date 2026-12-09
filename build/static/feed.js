@@ -216,7 +216,7 @@
       : '<p class="iphf-sub">No activity yet this month. Post, comment and help others to appear here.</p>';
   }
 
-  // A member's name or picture opens their profile page in My Community.
+  // A member's name or picture opens their profile page in Community.
   const profLink = (a, inner, pic) => a && a.username && !a.former && !a.system
     ? `<button type="button" class="iphf-plink${pic ? ' pic' : ''}" data-profile="${esc(a.username)}"${pic ? ` title="View profile" aria-label="View the profile of ${esc(handle(a))}"` : ''}>${inner}</button>` : inner;
 

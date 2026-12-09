@@ -1809,7 +1809,7 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
     if(inc.length)groups.push(`<div class="iph-net-group"><h3>Invitations <span>${inc.length}</span></h3><div class="iph-net-list">${inc.map(p=>row(p,btn('btn-primary','accept','Accept',p.username)+btn('btn-outline','remove','Decline',p.username))).join('')}</div></div>`);
     if(con.length)groups.push(`<div class="iph-net-group"><h3>Professional Connections <span>${con.length}</span></h3><div class="iph-net-list">${con.map(p=>row(p,btn('btn-outline','message','Direct Message',p.username))).join('')}</div></div>`);
     if(out.length)groups.push(`<div class="iph-net-group"><h3>Sent requests <span>${out.length}</span></h3><div class="iph-net-list">${out.map(p=>row(p,btn('btn-outline','remove','Withdraw',p.username))).join('')}</div></div>`);
-    const html=`<div class="member-section-head"><h2 id="netTitle" tabindex="-1">My Community</h2></div><div class="iph-net">${groups.join('')||'<p class="hint">Connect with engineers in the directory below. Once you are connected, you can message each other and see each other’s posts and forum discussions.</p>'}</div>`;
+    const html=`<div class="member-section-head"><h2 id="netTitle" tabindex="-1">Community</h2></div><div class="iph-net">${groups.join('')||'<p class="hint">Connect with engineers in the directory below. Once you are connected, you can message each other and see each other’s posts and forum discussions.</p>'}</div>`;
     if(sec.dataset.html!==html){sec.dataset.html=html;sec.innerHTML=html}
   }
   function refresh(){fill();network()}
@@ -2186,7 +2186,7 @@ PATCHES += [
     sec('Badges',earned.length?`<div class="iph-pp-badges">${earned.map(b=>`<div>${badgeLink(b,'span')}</div>`).join('')}</div>`:`<p class="iph-pp-muted">No badges yet.</p>`,'<button class="iph-pp-edit" data-act="badgeGuide" type="button">Guide</button>'),
     details.length?sec('Details',`<dl class="iph-pp-dl">${details.map(([l,v])=>`<dt>${l}</dt><dd>${safe(v)}</dd>`).join('')}</dl>`):'',
   ].join('');
-  openPage('Member profile','MY COMMUNITY · PROFILE',`<button class="iph-pp-back" data-iph-back type="button">&#8592; Back to My Community</button>
+  openPage('Member profile','COMMUNITY · PROFILE',`<button class="iph-pp-back" data-iph-back type="button">&#8592; Back to Community</button>
   <div class="iph-pp">
     <section class="iph-pp-card iph-pp-top"><div class="iph-pp-cover"></div>
       <div class="iph-pp-id"><div class="iph-pp-av">${avatar(member,'lg')}${member.online||member.you?'<span class="iph-pp-on" title="Online now"></span>':''}</div>
@@ -2339,16 +2339,22 @@ _MEMBER_CARD = r"""function memberCard(member,stats,why){
   const headline=[member.discipline,role].filter(Boolean).join(' · ')||'InhinyeroPH member';
   const place=[member.region&&vis(member,'region')?member.region:'',member.country?cName(member.country):''].filter(Boolean).join(', ');
   const u=safe(member.username);
+  let first=false;try{const c=parent.IPH_CONNECT;first=!member.you&&!!c&&c.status(member.username)==='connected'}catch(_){}
+  const pin='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
   return `<article class="mcard iph-mc ${member.you?'you':''}">
-    <div class="iph-mc-cover" aria-hidden="true"></div>
-    <button class="iph-mc-av" type="button" data-profile="${u}" tabindex="-1" aria-hidden="true">${avatar(member)}${member.online&&!member.you?'<span class="iph-mc-on"></span>':''}</button>
-    <div class="iph-mc-body">
-      <button class="member-name-button iph-mc-name" type="button" data-profile="${u}">${safe(member.name)}</button>${member.you?' <span class="tag you">YOU</span>':''}
-      <p class="iph-mc-head">${safe(headline)}</p>
-      ${place?`<p class="iph-mc-place">${safe(place)}</p>`:''}
-      ${why?`<p class="iph-mc-why">${safe(why)}</p>`:''}
-      <p class="iph-mc-stats">${stats.rep} ${stats.rep===1?'point':'points'}${member.joined?` · Joined ${fmtDate(member.joined)}`:''}</p>
+    ${first?'<span class="iph-mc-first" title="1st-degree connection"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>1st</span>':member.you?'<span class="iph-mc-first you">You</span>':''}
+    <div class="iph-mc-top">
+      <button class="iph-mc-av" type="button" data-profile="${u}" tabindex="-1" aria-hidden="true">${avatar(member)}${member.online&&!member.you?'<span class="iph-mc-on"></span>':''}</button>
+      <div class="iph-mc-body">
+        <button class="member-name-button iph-mc-name" type="button" data-profile="${u}">${safe(member.name)}</button>
+        <p class="iph-mc-head">${safe(headline)}</p>
+        ${place?`<p class="iph-mc-place">${pin}<span>${safe(place)}</span></p>`:''}
+      </div>
+    </div>
+    ${why?`<p class="iph-mc-why">${safe(why)}</p>`:''}
+    <div class="iph-mc-foot">
       ${strip?`<div class="card-arcana iph-mc-badges">${strip}</div>`:''}
+      <p class="iph-mc-stats">${stats.rep} ${stats.rep===1?'point':'points'}${member.joined?` · Joined ${fmtDate(member.joined)}`:''}</p>
     </div>
     <div class="iph-mc-actions">${member.you?'':`<span class="iph-conn" data-conn-user="${u}"></span>`}<button class="btn btn-outline btn-sm" type="button" data-profile="${u}">View profile</button></div>
   </article>`;
@@ -2398,32 +2404,46 @@ html body #memberGrid.member-grid:not(.list){grid-template-columns:repeat(4,minm
 @media(max-width:520px){html body #memberGrid.member-grid:not(.list){grid-template-columns:1fr!important}}
 html body #memberGrid .iph-dir-h{grid-column:1/-1;margin:6px 2px -2px!important;font-size:15px!important;font-weight:700;color:#2d2a3e}
 html body #memberGrid .iph-dir-h:first-child{margin-top:0!important}
-html body #memberGrid .mcard.iph-mc{position:relative;display:flex!important;flex-direction:column!important;align-items:center;text-align:center;gap:0!important;padding:0 0 14px!important;border-radius:14px!important;overflow:hidden;border:1px solid #e8e2f5!important;background:#fff!important;min-height:0!important}
-html body #memberGrid .mcard.iph-mc.you{border-color:#c9c3ef!important}
-html body #memberGrid .iph-mc-cover{align-self:stretch;height:54px;background:linear-gradient(135deg,#eef0fb,#e4e0f7)}
-html body #memberGrid .iph-mc-av{position:relative;margin-top:-34px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
-html body #memberGrid .iph-mc-av .avatar{width:68px!important;height:68px!important;font-size:22px!important;border:3px solid #fff;box-shadow:0 1px 3px rgba(45,42,62,.12)}
-html body #memberGrid .iph-mc-on{position:absolute;right:4px;bottom:4px;width:13px;height:13px;border-radius:50%;background:#1fa463;border:2px solid #fff}
-html body #memberGrid .iph-mc-body{padding:8px 14px 0;width:100%;flex:1;display:flex;flex-direction:column;align-items:center}
-html body #memberGrid .iph-mc-name{font-size:15px!important;font-weight:700!important;line-height:1.3;color:#2d2a3e;text-decoration:none}
+html body #memberGrid .mcard.iph-mc{position:relative;display:flex!important;flex-direction:column!important;align-items:stretch;text-align:left;gap:0!important;padding:18px!important;border-radius:16px!important;border:1px solid #e6e8ef!important;background:#fff!important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.05)!important;min-height:0!important}
+html body #memberGrid .mcard.iph-mc:hover{box-shadow:0 2px 4px rgba(15,23,42,.05),0 10px 24px rgba(15,23,42,.08)!important}
+html body #memberGrid .iph-mc-first{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 7px;border-radius:999px;background:#fdf1c7;color:#9a6b00;font-size:12px;font-weight:700;line-height:1.2}
+html body #memberGrid .iph-mc-first svg{width:13px;height:13px;color:#e0a100}
+html body #memberGrid .iph-mc-first.you{background:#eef0fb;color:#4c58b5;padding:3px 9px}
+html body #memberGrid .iph-mc-top{display:flex;align-items:center;gap:12px;padding-right:44px}
+html body #memberGrid .iph-mc-av{position:relative;flex:none;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+html body #memberGrid .iph-mc-av .avatar{width:60px!important;height:60px!important;font-size:20px!important;border:2px solid #fff;box-shadow:0 0 0 1px #e6e8ef}
+html body #memberGrid .iph-mc-on{position:absolute;right:2px;bottom:2px;width:12px;height:12px;border-radius:50%;background:#1fa463;border:2px solid #fff}
+html body #memberGrid .iph-mc-body{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:0}
+html body #memberGrid .iph-mc-name{max-width:100%;padding:0!important;font-size:16px!important;font-weight:700!important;line-height:1.25;color:#0f172a;text-align:left;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body #memberGrid .iph-mc-name:hover{text-decoration:underline}
-html body #memberGrid .iph-mc .tag.you{margin-top:3px}
-html body #memberGrid .iph-mc-head{margin:4px 0 0!important;font-size:12.5px!important;color:#4a4760;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-html body #memberGrid .iph-mc-place{margin:2px 0 0!important;font-size:12px!important;color:#7a7790}
-html body #memberGrid .iph-mc-why{margin:8px 0 0!important;font-size:11.5px!important;color:#4c58b5;background:#eef0fb;border-radius:999px;padding:3px 10px;line-height:1.35}
-html body #memberGrid .iph-mc-stats{margin:8px 0 0!important;font-size:11.5px!important;color:#7a7790}
-html body #memberGrid .iph-mc-badges{display:flex!important;justify-content:center;align-items:center;gap:6px!important;margin-top:8px!important;padding:0!important;border:0!important}
+html body #memberGrid .iph-mc-head{margin:3px 0 0!important;font-size:13px!important;color:#475569;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body #memberGrid .iph-mc-place{display:flex;align-items:center;gap:4px;margin:3px 0 0!important;font-size:12.5px!important;color:#64748b;min-width:0}
+html body #memberGrid .iph-mc-place svg{width:14px;height:14px;flex:none}
+html body #memberGrid .iph-mc-place span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #memberGrid .iph-mc-why{margin:10px 0 0!important;font-size:12px!important;color:#4c58b5;line-height:1.4}
+html body #memberGrid .iph-mc-foot{margin-top:14px;padding-top:12px;border-top:1px solid #eef0f4;display:flex;flex-direction:column;gap:8px}
+html body #memberGrid .iph-mc-stats{margin:0!important;font-size:12.5px!important;color:#64748b}
+html body #memberGrid .iph-mc-badges{display:flex!important;justify-content:flex-start;align-items:center;gap:6px!important;margin:0!important;padding:0!important;border:0!important}
 html body #memberGrid .iph-mc-more{font-size:12px;font-weight:700;color:#5d6bc9;background:#eef0fb;border:0;border-radius:999px;padding:4px 8px;cursor:pointer}
-html body #memberGrid .iph-mc-actions{width:100%;padding:12px 14px 0;display:flex;flex-direction:column;gap:6px;margin-top:auto}
-html body #memberGrid .iph-mc-actions .iph-conn{margin:0!important;display:flex;flex-direction:column;gap:6px}
-html body #memberGrid .iph-mc-actions .btn{width:100%;justify-content:center;border-radius:999px!important}
-html body #memberGrid.list .mcard.iph-mc{flex-direction:row!important;text-align:left;align-items:center;padding:12px 14px!important;gap:14px!important}
-html body #memberGrid.list .iph-mc-cover{display:none}
-html body #memberGrid.list .iph-mc-av{margin-top:0}
-html body #memberGrid.list .iph-mc-body{align-items:flex-start;padding:0}
-html body #memberGrid.list .iph-mc-badges{justify-content:flex-start}
-html body #memberGrid.list .iph-mc-actions{width:auto;min-width:170px;padding:0}
+html body #memberGrid .iph-mc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
+html body #memberGrid .iph-mc-actions .iph-conn{display:contents!important;margin:0!important}
+html body #memberGrid .iph-mc-actions .btn{flex:1 1 0;min-width:108px;min-height:36px;justify-content:center;border-radius:10px!important;font-size:13px!important;font-weight:600!important;white-space:nowrap;padding:0 10px!important}
+html body #memberGrid.list .mcard.iph-mc{flex-direction:row!important;flex-wrap:wrap;align-items:center;padding:14px 16px!important;gap:12px 18px!important}
+html body #memberGrid.list .iph-mc-first{position:static;order:5}
+html body #memberGrid.list .iph-mc-top{flex:1 1 260px;padding-right:0}
+html body #memberGrid.list .iph-mc-why{margin:0!important}
+html body #memberGrid.list .iph-mc-foot{margin:0;padding:0;border:0}
+html body #memberGrid.list .iph-mc-actions{padding:0;margin:0;min-width:230px}
 @media(max-width:640px){html body #memberGrid.list .mcard.iph-mc{flex-wrap:wrap}html body #memberGrid.list .iph-mc-actions{width:100%}}
 }
 </style></head>"""),
 ]
+
+# Round F: the site header already names the page, so the builders' own logo, title and "Careers / Jobs" link go.
+for _page in ("pages/cv-builder.html", "pages/cv-cover-letter-builder.html"):
+    PAGE_PATCHES += [
+        (_page, '<header class="topbar">\n  <div class="brand">', '<header class="topbar iph-nobrand">\n  <div class="brand" hidden>'),
+        (_page, '<a class="career-back" href="#jobs"', '<a class="career-back" hidden href="#jobs"'),
+        (_page, "</head>", "<style id=\"iph-nobrand\">.topbar.iph-nobrand .brand,.topbar.iph-nobrand .career-back{display:none!important}"
+                ".topbar.iph-nobrand{justify-content:flex-end!important}.topbar.iph-nobrand .top-actions{margin-left:auto!important}</style></head>"),
+    ]

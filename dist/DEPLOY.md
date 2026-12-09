@@ -236,3 +236,11 @@ Run `migrations/0013_message_edits_cleared.sql` on the remote database before de
 - Connect, Accept, Withdraw and Remove change the button at once; the server's answer then confirms it (or puts it back).
 - Member directory: cards in 4 columns on desktop (3, 2, 1 on smaller screens). "Suggested for you" is the default order: "Members you may know" (same school, discipline, company, region, country or industry, with the reason shown; not people you are already connected with) first, then everyone else in a random order that stays the same for the visit. The other sort options are unchanged.
 - Messages: your own messages can be edited (pencil); saving sends the message again, marked "Edited", unread and notified for the others. "Delete conversation" (trash in the conversation header and on each row of the list) removes it for you only; it comes back with the next new message, showing only the messages from then on.
+
+## Round F: site dialogs, delete for you, shorter menu labels, minimalist member cards (migration 0014)
+Run `migrations/0014_message_hidden.sql` on the remote database before deploying (`d1 migrations apply inhinyeroph-db --remote`).
+- `build/static/dialog.js` (loaded in `<head>` right after route.js) replaces the browser's alert / confirm / prompt boxes with the site's own modal, in the main page and in every same-origin frame. Older code that calls confirm() from a click, submit or Enter key gets "cancel" at first; choosing OK replays that same click, and the call then answers OK. Calls made any other way (after a timer or a download) still get the browser's box. New code uses `IPH_DIALOG.confirm / alert / prompt / choose`, which return promises.
+- Messenger: the trash on a message asks "Delete for everyone" (your own messages: shown as removed to all) or "Delete for you" (any message: hidden from you only, stored in `dm_hidden`; `DELETE /api/dm/messages/:id?for=me`).
+- Header labels: Academy, Community, Connect.
+- Member cards: avatar beside name, discipline · role and location, a "1st" mark on connections ("You" on your own card), badges, points and joined date, then two buttons.
+- CV Builder and Cover Letter Builder no longer repeat the site logo, their title and the "Careers / Jobs" link under the site header.

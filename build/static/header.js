@@ -52,13 +52,13 @@
     tools: { title: 'Engineering tools', grid: true, items: [
       ['Engineering Tools', '#calculators', 'calc'], ['Tool Kit', '#engineeringkit', 'wrench'], ['Cost & Estimate', '#cost-estimate', 'file'],
       ['Quantity Takeoff', '#quantity-takeoff', 'ruler'], ['Simulations', '#simulations', 'cpu'], ['Design Software', '#skills-training', 'spark']] },
-    learn: { title: 'Engineering Academy', items: [
+    learn: { title: 'Academy', items: [
       ['Learning Paths', '#learning-paths', 'learn'], ['Resources', '#learning-resources', 'folder'], ['Skills Training', '#skills-training', 'spark'], ['Tutorials', '#blog', 'book']] },
     jobs: { title: 'Career Hub', items: [
       ['Job Openings', '#jobs', 'jobs'], ['CV / Resume Builder', '#cv-builder', 'file'], ['Cover Letter Builder', '#cv-cover-letter-builder', 'file']] },
     prc: { title: 'PRC licensure', items: [['Board Exam', '#exams', 'cal'], ['Exam Trends', '#prc-statistics', 'chart']] },
     more: { title: 'More from InhinyeroPH', grid: true, items: [
-      ['Forum', '#forums', 'forum'], ['Engineer Connect', 'action:chat', 'chat'], ['Learning Paths', '#learning-paths', 'learn'], ['Tutorials', '#blog', 'book'],
+      ['Forum', '#forums', 'forum'], ['Connect', 'action:chat', 'chat'], ['Learning Paths', '#learning-paths', 'learn'], ['Tutorials', '#blog', 'book'],
       ['Board Exam', '#exams', 'cal'], ['Exam Trends', '#prc-statistics', 'chart'], ['Contributors', '#contributors', 'users'], ['Arcana Badges', '#members-badges', 'award'],
       ['Share Your Knowledge', '#contribution', 'plus'], ['CV Builder', '#cv-builder', 'file'], ['Cover Letter Builder', '#cv-cover-letter-builder', 'file'], ['Downloads', '#downloads', 'folder'],
       ['Archives', '#archives', 'book'], ['Media', '#media', 'spark'], ['Browse all resources', 'action:browse', 'list'], ["What's New", '#whats-new', 'bell'],
@@ -67,11 +67,11 @@
   // Top-level buttons. extra: hidden on narrow screens, where More carries the same links.
   const NAV = [
     { id: 'home', label: 'Feed', icon: 'home', href: '#top' },
-    { id: 'network', label: 'My Community', icon: 'users', href: '#members' },
+    { id: 'network', label: 'Community', icon: 'users', href: '#members' },
     { id: 'tools', label: 'Tools', icon: 'calc', menu: 'tools' },
-    { id: 'learn', label: 'Engineering Academy', icon: 'learn', menu: 'learn', extra: true },
+    { id: 'learn', label: 'Academy', icon: 'learn', menu: 'learn', extra: true },
     { id: 'jobs', label: 'Career Hub', icon: 'jobs', menu: 'jobs' },
-    { id: 'chat', label: 'Engineer Connect', icon: 'chat', action: 'chat', extra: true },
+    { id: 'chat', label: 'Connect', icon: 'chat', action: 'chat', extra: true },
     { id: 'prc', label: 'PRC', icon: 'chart', menu: 'prc', extra: true },
     { id: 'notif', label: 'Notifications', icon: 'bell', action: 'notifications', extra: true },
     { id: 'me', label: 'Me', menu: 'me' },
@@ -216,7 +216,7 @@
   // Typing shows matching pages; Enter (or the first row) runs the site's full search with the same words.
   const search = $('#iphhSearch'), searchMenu = $('#iphhSearchMenu');
   const PAGES = [...new Map([
-    ['Feed', '#top', 'home'], ['My Community', '#members', 'users'], ['Career Hub', '#jobs', 'jobs'], ["What's New", '#whats-new', 'bell'],
+    ['Feed', '#top', 'home'], ['Community', '#members', 'users'], ['Career Hub', '#jobs', 'jobs'], ["What's New", '#whats-new', 'bell'],
     ...Object.values(MENUS).flatMap(m => m.items), ['My profile', '#members-profile', 'user'], ['Register', '#members-register', 'plus'],
   ].map(i => [i[0], i])).values()];
   function updateSearch() {
@@ -252,7 +252,7 @@
     if (!badge) { badge = document.createElement('b'); badge.className = 'iphh-count'; b.append(badge); }
     const n = e.detail || 0;
     badge.hidden = !n; badge.textContent = n > 99 ? '99+' : String(n);
-    b.setAttribute('aria-label', n ? `Engineer Connect, ${n} unread` : 'Engineer Connect');
+    b.setAttribute('aria-label', n ? `Connect, ${n} unread` : 'Connect');
   });
 
   // ---------------------------------------------------------------- Engineering Tools entry points

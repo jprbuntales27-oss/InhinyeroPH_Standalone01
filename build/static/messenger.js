@@ -4,6 +4,8 @@
    Open it with window.IPH_MESSENGER.open() or .openWith('username'). */
 (function () {
   'use strict';
+  // The site's modal (dialog.js); the browser's own boxes if it is missing.
+  const dlg = () => window.IPH_DIALOG || { confirm: m => Promise.resolve(window.confirm(m)), choose: s => Promise.resolve(window.confirm(s.title) ? s.choices[0].value : null) };
   if (window.IPH_MESSENGER) return;
   const A = window.IPH_ACCOUNT || null;
   const me = () => (A && A.user) || null;
@@ -131,7 +133,7 @@
   }
 
   function renderGuest() {
-    panel.innerHTML = head('Engineer Connect') + `<div class="ims-empty">${ico('chat')}<h3>Message other engineers</h3>
+    panel.innerHTML = head('Connect') + `<div class="ims-empty">${ico('chat')}<h3>Message other engineers</h3>
       <p>Sign in to send private messages to InhinyeroPH members and see your conversations.</p>
       <button type="button" class="ims-btn" data-act="signin">Sign in</button><a class="ims-link" href="#members-register" data-act="register">Create a free account</a></div>`;
   }
@@ -167,7 +169,7 @@
         (people.length ? `<h3 class="ims-sub">More people</h3>${people.map(personRow).join('')}` : '') +
         (q && !list.length && !people.length ? `<p class="ims-note">No members match “${esc(S.query)}”.</p>` : '');
     }
-    panel.innerHTML = head('Engineer Connect', { actions: `<button type="button" class="ims-icon" data-act="newgroup" aria-label="New group chat" title="New group chat (Engineering Circle)">${ico('group')}</button><button type="button" class="ims-icon" data-act="new" aria-label="New message" title="New message">${ico('edit')}</button>` }) +
+    panel.innerHTML = head('Connect', { actions: `<button type="button" class="ims-icon" data-act="newgroup" aria-label="New group chat" title="New group chat (Engineering Circle)">${ico('group')}</button><button type="button" class="ims-icon" data-act="new" aria-label="New message" title="New message">${ico('edit')}</button>` }) +
       `<label class="ims-search">${ico('search')}<input type="search" placeholder="Search by name" aria-label="Search conversations and members" value="${esc(S.query)}" autocomplete="off"></label>
       <div class="ims-list" role="list">${body}</div>`;
     if (hadFocus) { const i = panel.querySelector('.ims-search input'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (_) {} }
@@ -195,7 +197,7 @@
     const q = S.query.trim().toLowerCase(), results = S.peopleFor === q ? S.people.filter(p => !exclude || !exclude.has(p.username)) : null;
     return results === null ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
       : results.length ? results.map(pickRow).join('')
-      : `<p class="ims-note">${q ? `None of your connections match “${esc(S.query)}”.` : 'No connections to add. Connect with engineers on My Community first.'}</p>`;
+      : `<p class="ims-note">${q ? `None of your connections match “${esc(S.query)}”.` : 'No connections to add. Connect with engineers in Community first.'}</p>`;
   }
   function keepInput(sel) {
     const i = panel.querySelector(sel);
@@ -246,7 +248,7 @@
       if (kind === 'rename') { const d = await api('PUT', '/api/dm/groups/' + encodeURIComponent(t.id), { name: S.gname.trim() }); t.with = d.with; S.gname = d.with.name; }
       if (kind === 'add') { const d = await api('POST', '/api/dm/groups/' + encodeURIComponent(t.id) + '/members', { members: [...S.pick] }); t.with = d.with; S.pick = new Set(); S.ginfoAdd = false; S.query = ''; }
       if (kind === 'leave') {
-        if (!confirm('Leave this group chat? You will stop getting its messages.')) return;
+        if (!(await dlg().confirm('You will stop getting its messages.', { title: 'Leave this group chat?', ok: 'Leave', tone: 'danger' }))) return;
         await api('POST', '/api/dm/groups/' + encodeURIComponent(t.id) + '/leave');
         S.threads = S.threads.filter(x => x.id !== t.id); S.thread = null; S.view = 'inbox'; delete panel.dataset.thread;
         S.inboxSince = 0; render(); loadInbox(); return;
@@ -367,8 +369,10 @@
       const cls = ['ims-msg', m.mine ? 'mine' : 'theirs', joinPrev ? 'jp' : '', joinNext ? 'jn' : '', m.deleted ? 'removed' : '', m.pending ? 'pending' : '', m.failed ? 'failed' : ''].filter(Boolean).join(' ');
       const bubble = m.deleted ? `<span class="ims-bubble">${m.mine ? 'You removed a message' : 'Message removed'}</span>`
         : `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${linkify(m.body)}</span>`;
-      const tools = m.mine && !m.deleted && !m.pending && !m.failed && !String(m.id).startsWith('tmp')
-        ? `<button type="button" class="ims-unsend ims-editbtn" data-edit="${esc(m.id)}" aria-label="Edit message" title="Edit">${ico('edit')}</button><button type="button" class="ims-unsend" data-unsend="${esc(m.id)}" aria-label="Remove message" title="Remove">${ico('trash')}</button>` : '';
+      const real = !m.pending && !m.failed && !String(m.id).startsWith('tmp');
+      const tools = real
+        ? (m.mine && !m.deleted ? `<button type="button" class="ims-unsend ims-editbtn" data-edit="${esc(m.id)}" aria-label="Edit message" title="Edit">${ico('edit')}</button>` : '')
+          + `<button type="button" class="ims-unsend" data-unsend="${esc(m.id)}" aria-label="Delete message" title="Delete">${ico('trash')}</button>` : '';
       const av = !m.mine ? (joinNext ? '<span class="ims-av-gap"></span>' : avatar(from, 28)) : '';
       const canReact = !m.deleted && !m.pending && !m.failed && !String(m.id).startsWith('tmp');
       const rbtn = canReact ? `<button type="button" class="ims-reactbtn" data-reactbtn="${esc(m.id)}" aria-label="React to message" title="React" aria-expanded="${S.reactFor === m.id}">${ico('smile')}</button>` : '';
@@ -554,7 +558,7 @@
     const t = S.threads.find(x => x.id === id) || (S.thread && S.thread.id === id ? S.thread : null);
     const who = t ? nameOf(t.with) : 'this person';
     const others = t && t.with.group ? 'the other members still have it' : `${who} still has it`;
-    if (!confirm(`Delete your conversation with ${who}? It is removed only for you; ${others}.`)) return;
+    if (!(await dlg().confirm(`It is removed only for you; ${others}.`, { title: `Delete your conversation with ${who}?`, ok: 'Delete', tone: 'danger' }))) return;
     try {
       await api('POST', '/api/dm/threads/' + encodeURIComponent(id) + '/clear');
       S.threads = S.threads.filter(x => x.id !== id);
@@ -564,12 +568,26 @@
     } catch (e) { if (S.view === 'thread') S.err = e.message; else S.inboxErr = e.message; render(); }
   }
 
+  // Delete a message: for everyone (your own messages only: it shows as removed to all) or just for you.
   async function unsend(id) {
     const t = S.thread; if (!t) return;
-    if (!confirm('Remove this message for both of you?')) return;
+    const m0 = t.messages.get(id); if (!m0) return;
+    const everyone = m0.mine && !m0.deleted;
+    const choice = await dlg().choose({
+      title: 'Delete this message?', tone: 'danger',
+      message: everyone ? 'Delete for everyone removes it for all people in this chat. Delete for you removes it only from your view.'
+        : 'It is removed only from your view; the others still see it.',
+      choices: [everyone && { value: 'all', label: 'Delete for everyone', danger: true }, { value: 'me', label: 'Delete for you', danger: !everyone, soft: everyone }].filter(Boolean),
+    });
+    if (!choice || S.thread !== t) return;
     try {
-      await api('DELETE', '/api/dm/messages/' + encodeURIComponent(id));
-      const m = t.messages.get(id); if (m) { m.deleted = true; m.body = ''; m.updated = Date.now(); }
+      if (choice === 'all') {
+        await api('DELETE', '/api/dm/messages/' + encodeURIComponent(id));
+        const m = t.messages.get(id); if (m) { m.deleted = true; m.body = ''; m.updated = Date.now(); }
+      } else {
+        await api('DELETE', '/api/dm/messages/' + encodeURIComponent(id) + '?for=me');
+        t.messages.delete(id);
+      }
       render(); S.inboxSince = 0; loadInbox();
     } catch (e) { S.err = e.message; render(); }
   }

@@ -1150,7 +1150,7 @@ async function dmInbox(env, user, since) {
   const [people, lasts, groups] = await Promise.all([
     others.length ? env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND id IN (${others.map(() => '?').join(',')})`).bind(...others).all() : { results: [] },
     env.DB.prepare(`SELECT m.* FROM dm_messages m JOIN (SELECT thread_id, MAX(created_at) AS at FROM dm_messages
-        WHERE thread_id IN (${ids.map(() => '?').join(',')}) GROUP BY thread_id) x ON x.thread_id = m.thread_id AND x.at = m.created_at`).bind(...ids).all(),
+        WHERE thread_id IN (${ids.map(() => '?').join(',')}) AND id NOT IN (SELECT message_id FROM dm_hidden WHERE user_id = ?) GROUP BY thread_id) x ON x.thread_id = m.thread_id AND x.at = m.created_at`).bind(...ids, user.id).all(),
     dmGroupMembers(env, list.filter(r => r.is_group).map(r => r.id)),
   ]);
   const byId = Object.fromEntries(people.results.map(r => [r.id, r]));
@@ -1209,9 +1209,9 @@ async function dmRoute(req, env, url, path, method) {
     const since = Number(q.get('since')) || 0, before = Number(q.get('before')) || 0;
     const now = Date.now(), cleared = await dmClearedAt(env, t.id, user.id);
     const rows = since
-      ? await env.DB.prepare('SELECT * FROM dm_messages WHERE thread_id = ? AND updated_at >= ? AND created_at > ? ORDER BY created_at LIMIT 200').bind(t.id, since, cleared).all()
-      : await env.DB.prepare(`SELECT * FROM (SELECT * FROM dm_messages WHERE thread_id = ? AND created_at > ? ${before ? 'AND created_at < ?' : ''}
-          ORDER BY created_at DESC LIMIT ${DM_PAGE + 1}) ORDER BY created_at`).bind(...(before ? [t.id, cleared, before] : [t.id, cleared])).all();
+      ? await env.DB.prepare('SELECT * FROM dm_messages WHERE thread_id = ? AND updated_at >= ? AND created_at > ? AND id NOT IN (SELECT message_id FROM dm_hidden WHERE user_id = ?) ORDER BY created_at LIMIT 200').bind(t.id, since, cleared, user.id).all()
+      : await env.DB.prepare(`SELECT * FROM (SELECT * FROM dm_messages WHERE thread_id = ? AND created_at > ? ${before ? 'AND created_at < ?' : ''} AND id NOT IN (SELECT message_id FROM dm_hidden WHERE user_id = ?)
+          ORDER BY created_at DESC LIMIT ${DM_PAGE + 1}) ORDER BY created_at`).bind(...(before ? [t.id, cleared, before, user.id] : [t.id, cleared, user.id])).all();
     let list = rows.results, more = false;
     if (!since && list.length > DM_PAGE) { list = list.slice(1); more = true; }
     if (t.is_group) {
@@ -1389,7 +1389,15 @@ async function dmRoute(req, env, url, path, method) {
     return json({ ok: true });
   }
 
-  // Unsend: only your own message. It shows as "Message removed" to both people.
+  // Delete for you: any message in a conversation you are in; only you stop seeing it.
+  if ((m = path.match(/^\/api\/dm\/messages\/([\w-]{4,40})$/)) && method === 'DELETE' && q.get('for') === 'me') {
+    const msg = await env.DB.prepare('SELECT id, thread_id FROM dm_messages WHERE id = ?').bind(m[1]).first();
+    if (!msg) fail(404, 'That message was not found.');
+    await dmThreadFor(env, user, msg.thread_id);
+    await env.DB.prepare('INSERT OR IGNORE INTO dm_hidden (message_id, user_id, hidden_at) VALUES (?, ?, ?)').bind(msg.id, user.id, Date.now()).run();
+    return json({ ok: true });
+  }
+  // Delete for everyone (unsend): only your own message. It shows as "Message removed" to both people.
   if ((m = path.match(/^\/api\/dm\/messages\/([\w-]{4,40})$/)) && method === 'DELETE') {
     const msg = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(m[1]).first();
     if (!msg || msg.deleted) fail(404, 'That message was already removed.');

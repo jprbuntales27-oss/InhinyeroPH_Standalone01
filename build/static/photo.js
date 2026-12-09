@@ -121,7 +121,7 @@
       foot.querySelector('[data-x]').onclick = close;
       const rm = foot.querySelector('[data-rm]');
       if (rm) rm.onclick = async () => {
-        if (!confirm('Remove your profile photo? Your initials will show instead.')) return;
+        if (!(await (window.IPH_DIALOG ? IPH_DIALOG.confirm('Your initials will show instead.', { title: 'Remove your profile photo?', ok: 'Remove', tone: 'danger' }) : Promise.resolve(confirm('Remove your profile photo?'))))) return;
         rm.disabled = true;
         try { await removePhoto(); toast('Your photo was removed.'); close(); } catch (x) { rm.disabled = false; err(x.message); }
       };

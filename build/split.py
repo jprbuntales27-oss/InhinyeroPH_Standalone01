@@ -258,8 +258,9 @@ def main(src, out):
         html = replace_once(html, old, new, "index.html")
     html = vendorize(html)
     html = route_main_scripts(html)
-    # The clean-address router runs before anything else reads the address.
-    html = replace_once(html, "<head>", '<head><script src="/route.js"></script>', "index.html")
+    # The clean-address router runs before anything else reads the address; dialog.js replaces the browser's
+    # alert/confirm/prompt boxes (here and in every frame) before any code can call them.
+    html = replace_once(html, "<head>", '<head><script src="/route.js"></script><script src="/dialog.js"></script>', "index.html")
 
     # Large inline images in markup/CSS become cacheable files. Images held in JavaScript string
     # constants stay inline, since code may draw them onto a canvas or into a PDF.
