@@ -12,7 +12,7 @@
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ICONS = {
-    // InhinyeroPH's own messages mark: a hexagonal (hex-nut) speech bubble with two lines of text.
+    // Messages mark: a rounded speech bubble with two lines of text.
     chat: '<path d="M20 11.5c0 4.1-3.6 7.5-8 7.5-1.2 0-2.3-.2-3.3-.6L4 20l1.3-3.6C4.5 15 4 13.3 4 11.5 4 7.4 7.6 4 12 4s8 3.4 8 7.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -23,6 +23,10 @@
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
     group: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 13.6c3 .2 5.5 2.1 5.5 5"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    attach: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/>',
+    play: '<path d="M9 7.5v9l7.5-4.5z" fill="currentColor" stroke="none"/>',
+    sound: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+    mute: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>',
     trash: '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>',
     smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.1" fill="currentColor" stroke="none"/>',
   };
@@ -108,7 +112,45 @@
     unread: 0, timer: null, sending: false, err: '',
   };
 
+  // ---------------------------------------------------------------- new-message sound
+  // A soft two-note chime made in the browser (no sound file). Browsers only allow sound after the person has
+  // clicked or typed on the page, so the audio is switched on at the first click or key press.
+  // Off switch: the speaker button at the top of Connect; the choice is kept in this browser.
+  const SOUND_KEY = 'iph_msg_sound';
+  let audio = null, lastDing = 0;
+  const soundOn = () => { try { return localStorage.getItem(SOUND_KEY) !== 'off'; } catch (_) { return true; } };
+  function unlockAudio() {
+    try {
+      if (!audio) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audio = new AC(); }
+      if (audio && audio.state === 'suspended') audio.resume();
+    } catch (_) {}
+  }
+  ['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, unlockAudio, { capture: true, passive: true }));
+  function ding() {
+    if (!soundOn() || !audio || audio.state !== 'running') return;
+    const now = Date.now();
+    if (now - lastDing < 1500) return; // one chime for a burst of messages
+    lastDing = now;
+    const t0 = audio.currentTime + 0.01;
+    [[784, 0], [1175, 0.12]].forEach(([f, d]) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t0 + d);
+      g.gain.linearRampToValueAtTime(0.16, t0 + d + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.38);
+      o.connect(g); g.connect(audio.destination);
+      o.start(t0 + d); o.stop(t0 + d + 0.4);
+    });
+  }
+  function soundBtn() {
+    const on = soundOn();
+    return `<button type="button" class="ims-icon" data-act="sound" aria-pressed="${on}" aria-label="${on ? 'Message sound on' : 'Message sound off'}" title="${on ? 'Message sound on (click to mute)' : 'Message sound off (click to turn on)'}">${ico(on ? 'sound' : 'mute')}</button>`;
+  }
+
   function setUnread(n) {
+    // More unread than before (not the first count after loading the page): a new message arrived.
+    if (S.unreadKnown && n > S.unread) ding();
+    S.unreadKnown = true;
     S.unread = n;
     const b = launcher.querySelector('.ims-badge');
     b.hidden = !n; b.textContent = n > 99 ? '99+' : String(n);
@@ -141,7 +183,7 @@
   function threadRow(t) {
     const last = t.last;
     const who = last && !last.mine && t.with.group ? firstName((t.with.members || []).find(m => m.id === last.sender)) : '';
-    const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : (last.mine ? 'You: ' : who ? who + ': ' : '') + last.body.replace(/\s+/g, ' ');
+    const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : (last.mine ? 'You: ' : who ? who + ': ' : '') + (last.body ? last.body.replace(/\s+/g, ' ') : last.media ? (last.media.kind === 'video' ? '🎥 Video' : '📷 Photo') : '');
     const unread = t.unread > 0;
     const seenRow = last && last.mine && !last.deleted && t.theirRead >= last.created;
     return `<div class="ims-rowwrap"><button type="button" class="ims-row${unread ? ' unread' : ''}${S.thread && S.thread.id === t.id ? ' on' : ''}" data-thread="${esc(t.id)}">
@@ -169,7 +211,7 @@
         (people.length ? `<h3 class="ims-sub">More people</h3>${people.map(personRow).join('')}` : '') +
         (q && !list.length && !people.length ? `<p class="ims-note">No members match “${esc(S.query)}”.</p>` : '');
     }
-    panel.innerHTML = head('Connect', { actions: `<button type="button" class="ims-icon" data-act="newgroup" aria-label="New group chat" title="New group chat (Engineering Circle)">${ico('group')}</button><button type="button" class="ims-icon" data-act="new" aria-label="New message" title="New message">${ico('edit')}</button>` }) +
+    panel.innerHTML = head('Connect', { actions: soundBtn() + `<button type="button" class="ims-icon" data-act="newgroup" aria-label="New group chat" title="New group chat (Engineering Circle)">${ico('group')}</button><button type="button" class="ims-icon" data-act="new" aria-label="New message" title="New message">${ico('edit')}</button>` }) +
       `<label class="ims-search">${ico('search')}<input type="search" placeholder="Search by name" aria-label="Search conversations and members" value="${esc(S.query)}" autocomplete="off"></label>
       <div class="ims-list" role="list">${body}</div>`;
     if (hadFocus) { const i = panel.querySelector('.ims-search input'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (_) {} }
@@ -285,18 +327,23 @@
         <p class="ims-err" hidden></p>
         <div class="ims-emoji" hidden role="dialog" aria-label="Choose an emoji">${EMOJI.map(([g, list]) => `<p>${g}</p><div>${list.split(' ').map(x => `<button type="button" data-emoji="${x}" aria-label="${x}">${x}</button>`).join('')}</div>`).join('')}</div>
         <div class="ims-editbar" hidden><span>${ico('edit')} Editing message. Saving sends it again.</span><button type="button" data-act="editcancel">Cancel</button></div>
-        <form class="ims-compose"><button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
+        <div class="ims-tray" hidden></div>
+        <form class="ims-compose"><button type="button" class="ims-icon ims-attach-btn" data-act="attach" aria-label="Send a photo or video" title="Photo or video">${ico('attach')}</button><input type="file" class="ims-file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/webm,video/quicktime" hidden><button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
         <button type="submit" class="ims-send" aria-label="Send" disabled>${ico('send')}</button></form></div>`;
-      const ta = panel.querySelector('.ims-input'); ta.value = draftText; grow(ta); panel.querySelector('.ims-send').disabled = !ta.value.trim() || t.with.gone;
+      const ta = panel.querySelector('.ims-input'); ta.value = draftText; grow(ta); panel.querySelector('.ims-send').disabled = !canSend(t, ta);
       if (t.with.gone) { ta.disabled = true; ta.placeholder = 'This member is no longer on InhinyeroPH'; }
       setTimeout(() => ta.focus(), 0);
     } else if (hadFocus) { /* keep focus and caret where they are */ }
     const box = panel.querySelector('.ims-msgs');
+    // Keep the photos and videos already on screen, so a video that is playing does not restart when the list redraws.
+    const keep = new Map([...box.querySelectorAll('.ims-media video, .ims-media img')].map(el => [el.getAttribute('src'), el]));
     box.innerHTML = messagesHtml(t);
+    if (keep.size) box.querySelectorAll('.ims-media video, .ims-media img').forEach(el => { const old = keep.get(el.getAttribute('src')); if (old) el.replaceWith(old); });
     if (t.loadingOlder === 'done') { box.scrollTop = box.scrollHeight - prevHeight + prevTop; t.loadingOlder = false; }
     else if (atBottom || t.stick) { box.scrollTop = box.scrollHeight; t.stick = false; }
     else box.scrollTop = prevTop;
     const err = panel.querySelector('.ims-err'); err.hidden = !S.err; err.textContent = S.err;
+    trayRender(t);
     gate(t);
   }
 
@@ -315,7 +362,7 @@
       ta.disabled = true; ta.placeholder = 'Connect to send messages'; send.disabled = true;
     } else {
       if (bar) bar.remove();
-      if (ta.disabled && !t.with.gone) { ta.disabled = false; ta.placeholder = 'Aa'; send.disabled = !ta.value.trim(); }
+      if (ta.disabled && !t.with.gone) { ta.disabled = false; ta.placeholder = 'Aa'; send.disabled = !canSend(t, ta); }
     }
   }
   async function connectAct(kind) {
@@ -366,12 +413,13 @@
       const joinNext = next && same(next, m) && next.created - m.created < 5 * 60 * 1000;
       const from = t.with.group && !m.mine ? (t.with.members || []).find(x => x.id === m.sender) || { username: '', gone: true } : t.with;
       if (t.with.group && !m.mine && !joinPrev) html += `<div class="ims-from">${esc(from.gone ? 'Former member' : nameOf(from))}</div>`;
-      const cls = ['ims-msg', m.mine ? 'mine' : 'theirs', joinPrev ? 'jp' : '', joinNext ? 'jn' : '', m.deleted ? 'removed' : '', m.pending ? 'pending' : '', m.failed ? 'failed' : ''].filter(Boolean).join(' ');
+      const cls = ['ims-msg', m.mine ? 'mine' : 'theirs', m.media && !m.deleted ? 'has-media' : '', joinPrev ? 'jp' : '', joinNext ? 'jn' : '', m.deleted ? 'removed' : '', m.pending ? 'pending' : '', m.failed ? 'failed' : ''].filter(Boolean).join(' ');
       const bubble = m.deleted ? `<span class="ims-bubble">${m.mine ? 'You removed a message' : 'Message removed'}</span>`
+        : m.media ? `<span class="ims-stack">${mediaHtml(m)}${m.body ? `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${linkify(m.body)}</span>` : ''}</span>`
         : `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${linkify(m.body)}</span>`;
       const real = !m.pending && !m.failed && !String(m.id).startsWith('tmp');
       const tools = real
-        ? (m.mine && !m.deleted ? `<button type="button" class="ims-unsend ims-editbtn" data-edit="${esc(m.id)}" aria-label="Edit message" title="Edit">${ico('edit')}</button>` : '')
+        ? (m.mine && !m.deleted && !m.media ? `<button type="button" class="ims-unsend ims-editbtn" data-edit="${esc(m.id)}" aria-label="Edit message" title="Edit">${ico('edit')}</button>` : '')
           + `<button type="button" class="ims-unsend" data-unsend="${esc(m.id)}" aria-label="Delete message" title="Delete">${ico('trash')}</button>` : '';
       const av = !m.mine ? (joinNext ? '<span class="ims-av-gap"></span>' : avatar(from, 28)) : '';
       const canReact = !m.deleted && !m.pending && !m.failed && !String(m.id).startsWith('tmp');
@@ -392,6 +440,102 @@
       }
     }
     return html;
+  }
+
+  // ---------------------------------------------------------------- photos and videos
+  const VIDEO_MAX = 50 * 1024 * 1024;
+  const mediaUrl = m => m.local || '/api/dm/media/' + encodeURIComponent(m.id);
+  const canSend = (t, ta) => !!t && !t.with.gone && (!!ta.value.trim() || !!(t.attach && t.attach.ready && !S.editing));
+  function mediaBox(md) {
+    // Shown at most 240 x 300 px, keeping the shape of the photo or video.
+    const w = md.w || 4, h = md.h || 3, k = Math.min(240 / w, 300 / h);
+    return `width:${Math.max(120, Math.round(w * k))}px;aspect-ratio:${w} / ${h}`;
+  }
+  function mediaHtml(m) {
+    const md = m.media, up = m.pending && md.local ? `<span class="ims-up"><span data-up="${esc(m.id)}" style="width:${Math.round((md.progress || 0) * 100)}%"></span></span>` : '';
+    if (md.kind === 'video') return `<span class="ims-media" style="${mediaBox(md)}"><video src="${esc(mediaUrl(md))}" controls playsinline preload="metadata" aria-label="Video"></video>${up}</span>`;
+    return `<button type="button" class="ims-media" style="${mediaBox(md)}" ${md.local ? '' : `data-media-open="${esc(md.id)}"`} aria-label="Open photo" title="${esc(fullTime(m.created))}"><img src="${esc(mediaUrl(md))}" alt="Photo" loading="lazy">${up}</button>`;
+  }
+  function viewMedia(id) {
+    document.querySelector('dialog.ims-lightbox')?.remove();
+    const d = document.createElement('dialog');
+    d.className = 'ims-lightbox';
+    d.innerHTML = `<img src="/api/dm/media/${encodeURIComponent(id)}" alt="Photo"><button type="button" aria-label="Close photo">${ico('close')}</button>`;
+    const shut = () => { if (d.open) d.close(); d.remove(); };
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('button')) shut(); });
+    d.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+    document.body.appendChild(d); d.showModal();
+  }
+  async function shrinkPhoto(file) {
+    if (file.size > 25e6) throw new Error('That photo is over 25 MB. Choose a smaller one.');
+    const src = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('This photo can’t be opened here. Try a JPG or PNG.')); i.src = src; });
+      const w0 = img.naturalWidth, h0 = img.naturalHeight;
+      if (!w0 || !h0) throw new Error('This photo can’t be opened here. Try a JPG or PNG.');
+      const k = Math.min(1, 1600 / Math.max(w0, h0)), w = Math.round(w0 * k), h = Math.round(h0 * k);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+      let q = 0.86, blob;
+      do { blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); q -= 0.12; } while (blob && blob.size > 1.4e6 && q > 0.4);
+      if (!blob || blob.size > 1.45e6) throw new Error('That photo could not be prepared. Try another one.');
+      return { kind: 'photo', body: blob, type: 'image/jpeg', w, h, url: URL.createObjectURL(blob) };
+    } finally { URL.revokeObjectURL(src); }
+  }
+  async function readVideo(file) {
+    const type = file.type || (/\.mov$/i.test(file.name) ? 'video/quicktime' : /\.webm$/i.test(file.name) ? 'video/webm' : 'video/mp4');
+    if (!['video/mp4', 'video/webm', 'video/quicktime'].includes(type)) throw new Error('Choose an MP4, WebM or MOV video.');
+    if (file.size > VIDEO_MAX) throw new Error(`That video is ${(file.size / 1048576).toFixed(0)} MB. The limit is 50 MB: trim it or export it at a lower resolution.`);
+    const url = URL.createObjectURL(file), v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = 'metadata'; v.src = url;
+    try {
+      await new Promise((ok, no) => { v.onloadedmetadata = ok; v.onerror = () => no(new Error('This video can’t be played in web browsers. Export it as MP4 (H.264) and try again.')); setTimeout(() => no(new Error('This video could not be read. Try an MP4 file.')), 15000); });
+      if (!v.videoWidth || !v.videoHeight) throw new Error('This video can’t be played in web browsers. Export it as MP4 (H.264) and try again.');
+      return { kind: 'video', body: file, type, w: v.videoWidth, h: v.videoHeight, d: isFinite(v.duration) ? v.duration : 0, url };
+    } catch (x) { URL.revokeObjectURL(url); throw x; }
+  }
+  async function pickMedia(t, file) {
+    dropAttach(t, true);
+    const isVideo = (file.type || '').startsWith('video/') || /\.(mp4|mov|webm)$/i.test(file.name);
+    const att = t.attach = { kind: isVideo ? 'video' : 'photo', ready: false, name: file.name };
+    S.err = ''; trayRender(t);
+    try {
+      Object.assign(att, await (isVideo ? readVideo(file) : shrinkPhoto(file)), { ready: true });
+    } catch (e) { if (t.attach === att) t.attach = null; S.err = e.message; }
+    if (S.thread === t) { render(); const ta = panel.querySelector('.ims-input'); if (ta) { panel.querySelector('.ims-send').disabled = !canSend(t, ta); ta.focus(); } }
+  }
+  function dropAttach(t, quiet) {
+    if (!t || !t.attach) return;
+    t.attach = null;
+    if (!quiet) { trayRender(t); const ta = panel.querySelector('.ims-input'); if (ta) panel.querySelector('.ims-send').disabled = !canSend(t, ta); }
+  }
+  function trayRender(t) {
+    const tray = panel.querySelector('.ims-tray'); if (!tray) return;
+    const a = t && t.attach;
+    tray.hidden = !a;
+    if (!a) { tray.innerHTML = ''; delete tray.dataset.url; return; }
+    if (tray.dataset.url === (a.url || 'wait')) return;
+    tray.dataset.url = a.url || 'wait';
+    const thumb = !a.ready ? '<span class="ims-tray-wait"><span></span><span></span><span></span></span>'
+      : a.kind === 'video' ? `<video src="${esc(a.url)}" muted playsinline preload="metadata"></video><span class="ims-tray-play">${ico('play')}</span>` : `<img src="${esc(a.url)}" alt="">`;
+    tray.innerHTML = `<span class="ims-tray-thumb">${thumb}<button type="button" data-act="unattach" aria-label="Remove ${a.kind}" title="Remove">${ico('close')}</button></span><span class="ims-tray-note">${a.ready ? (a.kind === 'video' ? 'Video ready to send' : 'Photo ready to send') + '. Add a message or press Send.' : 'Preparing…'}</span>`;
+  }
+  // Upload with progress (fetch cannot report upload progress).
+  function uploadMedia(att, onProgress) {
+    return new Promise((ok, no) => {
+      const x = new XMLHttpRequest();
+      x.open('POST', `/api/dm/media?kind=${att.kind}&w=${att.w}&h=${att.h}${att.kind === 'video' ? '&d=' + (att.d || 0).toFixed(1) : ''}`);
+      x.withCredentials = true;
+      x.setRequestHeader('Content-Type', att.type);
+      x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+      x.onload = () => {
+        let d = {}; try { d = JSON.parse(x.responseText); } catch (_) {}
+        if (x.status >= 200 && x.status < 300 && d.id) ok(d.id);
+        else no(new Error(d.error || (x.status === 413 ? 'That file is too large.' : 'The file could not be sent (' + x.status + ').')));
+      };
+      x.onerror = () => no(new Error('The upload was interrupted. Check your connection and try again.'));
+      x.send(att.body);
+    });
   }
 
   function grow(ta) { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; }
@@ -457,9 +601,10 @@
     try {
       const d = await api('GET', `/api/dm/threads/${encodeURIComponent(t.id)}${!first && t.since ? '?since=' + t.since : ''}`);
       if (S.thread !== t) return;
-      let changed = first;
+      let changed = first, fresh = false;
       for (const m of d.messages) {
         const cur = t.messages.get(m.id);
+        if (!first && !cur && !m.mine && !m.deleted) fresh = true;
         if (!cur || cur.updated !== m.updated) { t.messages.set(m.id, m); changed = true; }
       }
       if (first) t.more = d.more;
@@ -469,6 +614,8 @@
       if (d.connected !== t.connected) { t.connected = d.connected; changed = true; }
       t.with = d.with; t.since = d.now; t.loading = false;
       if (changed) render();
+      // A new message from the other person in the open conversation (it is read at once, so the count does not rise).
+      if (fresh) ding();
     } catch (e) { if (S.thread !== t) return; t.loading = false; S.err = e.message; render(); }
   }
 
@@ -484,13 +631,23 @@
     } catch (e) { t.loadingOlder = false; S.err = e.message; render(); }
   }
 
-  async function send(body, retryId) {
-    const t = S.thread; if (!t || !body) return;
+  async function send(body, retryId, att) {
+    const t = S.thread; if (!t || (!body && !att)) return;
     const tempId = retryId || 'tmp' + Math.random().toString(36).slice(2);
-    t.messages.set(tempId, { id: tempId, mine: true, body, created: Date.now(), updated: 0, pending: true });
+    const temp = { id: tempId, mine: true, body, created: Date.now(), updated: 0, pending: true, att,
+      media: att ? { kind: att.kind, w: att.w, h: att.h, local: att.url, progress: 0 } : null };
+    t.messages.set(tempId, temp);
     t.stick = true; S.err = ''; render();
     try {
-      const d = await api('POST', '/api/dm/messages', t.id ? { threadId: t.id, body } : { to: t.with.username, body });
+      let mediaId = null;
+      if (att) {
+        mediaId = att.uploaded || (att.uploaded = await uploadMedia(att, p => {
+          temp.media.progress = p;
+          const bar = panel.querySelector(`[data-up="${tempId}"]`); if (bar) bar.style.width = Math.round(p * 100) + '%';
+        }));
+      }
+      const msg = { body, ...(mediaId ? { media: mediaId } : {}) };
+      const d = await api('POST', '/api/dm/messages', t.id ? { threadId: t.id, ...msg } : { to: t.with.username, ...msg });
       if (S.thread !== t) return;
       t.messages.delete(tempId);
       t.messages.set(d.message.id, d.message);
@@ -652,6 +809,7 @@
       if (a === 'delthread') { if (S.thread && S.thread.id) clearThread(S.thread.id); return; }
       if (a === 'back') { stopEdit(false); S.view = 'inbox'; S.thread = null; S.query = ''; S.err = ''; delete panel.dataset.thread; render(); loadInbox(); poll(); return; }
       if (a === 'new') { S.view = 'new'; S.query = ''; S.peopleFor = null; render(); findPeople(); return; }
+      if (a === 'sound') { try { localStorage.setItem(SOUND_KEY, soundOn() ? 'off' : 'on'); } catch (_) {} unlockAudio(); if (soundOn()) { lastDing = 0; ding(); } render(); return; }
       if (a === 'newgroup') { S.view = 'group'; S.query = ''; S.peopleFor = null; S.pick = new Set(); S.gname = ''; S.err = ''; render(); findPeople(); return; }
       if (a === 'gcreate') { createGroup(); return; }
       if (a === 'ginfo') { S.view = 'ginfo'; S.gname = S.thread.with.name || ''; S.ginfoAdd = false; S.pick = new Set(); S.err = ''; render(); return; }
@@ -696,8 +854,12 @@
     if (un) { if (S.editing === un.dataset.unsend) stopEdit(true); unsend(un.dataset.unsend); return; }
     const dt = e.target.closest('[data-delthread]');
     if (dt) { clearThread(dt.dataset.delthread); return; }
+    if (e.target.closest('[data-act="attach"]')) { if (!S.editing) panel.querySelector('.ims-file')?.click(); return; }
+    if (e.target.closest('[data-act="unattach"]')) { dropAttach(S.thread); return; }
+    const mo = e.target.closest('[data-media-open]');
+    if (mo) { viewMedia(mo.dataset.mediaOpen); return; }
     const rt = e.target.closest('[data-retry]');
-    if (rt && S.thread) { const m = S.thread.messages.get(rt.dataset.retry); if (m) { S.thread.messages.delete(m.id); send(m.body); } }
+    if (rt && S.thread) { const m = S.thread.messages.get(rt.dataset.retry); if (m) { S.thread.messages.delete(m.id); send(m.body, null, m.att); } }
   });
   function toggleEmoji(force) {
     const box = panel.querySelector('.ims-emoji'), btn = panel.querySelector('.ims-emoji-btn');
@@ -713,9 +875,10 @@
       if (S.view === 'inbox') { render(); if (S.query.trim()) findPeople(); }
       else { if (S.view === 'group' || S.view === 'ginfo') render(); findPeople(); }
     }
-    if (e.target.matches('.ims-input')) { grow(e.target); panel.querySelector('.ims-send').disabled = !e.target.value.trim(); }
+    if (e.target.matches('.ims-input')) { grow(e.target); panel.querySelector('.ims-send').disabled = !canSend(S.thread, e.target); }
   });
   panel.addEventListener('change', e => {
+    if (e.target.matches('.ims-file')) { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f && S.thread) pickMedia(S.thread, f); return; }
     const c = e.target.closest('[data-pick]');
     if (!c) return;
     if (c.checked) S.pick.add(c.dataset.pick); else S.pick.delete(c.dataset.pick);
@@ -731,12 +894,15 @@
   panel.addEventListener('submit', e => {
     if (!e.target.matches('.ims-compose')) return;
     e.preventDefault();
-    const ta = panel.querySelector('.ims-input'), body = ta.value.trim();
-    if (!body || (S.thread && S.thread.with.gone)) return;
-    ta.value = ''; grow(ta); panel.querySelector('.ims-send').disabled = true; ta.focus();
-    toggleEmoji(false);
-    if (S.editing) { const id = S.editing; stopEdit(false); editMsg(id, body); return; }
-    send(body);
+    const ta = panel.querySelector('.ims-input'), body = ta.value.trim(), t = S.thread;
+    if (!t || t.with.gone) return;
+    if (S.editing) { if (!body) return; ta.value = ''; grow(ta); panel.querySelector('.ims-send').disabled = true; toggleEmoji(false); const id = S.editing; stopEdit(false); editMsg(id, body); return; }
+    const att = t.attach && t.attach.ready ? t.attach : null;
+    if (!body && !att) return;
+    ta.value = ''; grow(ta); ta.focus(); toggleEmoji(false);
+    t.attach = null; trayRender(t);
+    panel.querySelector('.ims-send').disabled = true;
+    send(body, null, att);
   });
 
   // The old Members Chat button now opens Messages (anything on the site that still clicks it lands here).

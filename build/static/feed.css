@@ -321,3 +321,11 @@ img.iphf-rcsm{width:16px;height:16px;vertical-align:-3px;margin-right:2px}
 .iphf-avwrap { position: relative; display: inline-block; }
 .iphf-avwrap .iphp-cam { width: 28px; height: 28px; right: -4px; bottom: 0; }
 .iphf-avwrap .iphp-cam svg { width: 15px; height: 15px; }
+
+/* Phones held upright: the five post buttons become one row of icons (the name stays as the button's label). */
+@media (max-width: 760px) and (orientation: portrait) {
+  .iphf-compose-opts { grid-template-columns: repeat(5, 1fr); gap: 2px; }
+  .iphf-compose-opts button { height: 44px; gap: 0; padding: 0; }
+  .iphf-compose-opts .fi { width: 23px; height: 23px; }
+  .iphf-opt-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

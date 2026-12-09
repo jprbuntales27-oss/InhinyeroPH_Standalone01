@@ -248,3 +248,35 @@ html body .ims-rx button.on { border-color: var(--m-blue, #0a66c2) !important; b
 .ims-rowdel:hover { color: #c4001d; }
 @media (hover: none) { .ims-rowdel { opacity: 1; box-shadow: none; background: transparent; } }
 @media (hover: none) { .ims-rowwrap .ims-row { padding-right: 46px !important; } }
+
+/* Photos and videos in messages */
+.ims-stack { display: flex; flex-direction: column; gap: 4px; max-width: 76%; min-width: 0; }
+.ims-msg.mine .ims-stack { align-items: flex-end; }
+.ims-msg.theirs .ims-stack { align-items: flex-start; }
+.ims-stack .ims-bubble { max-width: 100%; }
+.ims-media { position: relative; display: block; max-width: 100%; max-height: 300px; border-radius: 16px; overflow: hidden; background: var(--m-soft); border: 1px solid var(--m-line); padding: 0; cursor: zoom-in; flex: none; }
+.ims-media img, .ims-media video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.ims-media img { background: var(--m-soft); }
+span.ims-media { cursor: default; }
+.ims-msg.pending .ims-media { opacity: .75; }
+.ims-up { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.55); overflow: hidden; }
+.ims-up span { display: block; height: 100%; width: 0; background: var(--m-blue); transition: width .2s; }
+.ims-attach-btn .ims-i { width: 22px; height: 22px; }
+.ims-tray { display: flex; align-items: center; gap: 12px; margin: 0 12px; padding: 8px; border: 1px solid var(--m-line); border-radius: 14px; background: var(--m-soft); flex: none; }
+.ims-tray[hidden] { display: none; }
+.ims-tray-thumb { position: relative; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: #dcdce2; flex: none; display: grid; place-items: center; }
+.ims-tray-thumb img, .ims-tray-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ims-tray-thumb button { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; border: 0; padding: 0; background: rgba(0,0,0,.65); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.ims-tray-thumb button .ims-i { width: 13px; height: 13px; }
+.ims-tray-play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; pointer-events: none; }
+.ims-tray-play .ims-i { width: 26px; height: 26px; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
+.ims-tray-note { font-size: 12.5px; color: var(--m-muted); line-height: 1.35; }
+.ims-tray-wait { display: flex; gap: 4px; }
+.ims-tray-wait span { width: 6px; height: 6px; border-radius: 50%; background: var(--m-muted); animation: imsDot 1s infinite; }
+.ims-tray-wait span:nth-child(2) { animation-delay: .15s; } .ims-tray-wait span:nth-child(3) { animation-delay: .3s; }
+@keyframes imsDot { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+dialog.ims-lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; }
+dialog.ims-lightbox::backdrop { background: rgba(0,0,0,.86); }
+dialog.ims-lightbox img { display: block; max-width: 96vw; max-height: 92vh; border-radius: 10px; }
+dialog.ims-lightbox button { position: fixed; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; display: grid; place-items: center; cursor: pointer; }
+dialog.ims-lightbox button .ims-i { width: 20px; height: 20px; }

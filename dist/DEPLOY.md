@@ -251,3 +251,17 @@ No database change.
 - Emoticon shortcuts in every text box and message field (in dialog.js, so frames get them too): :) 🙂, :( 🙁, :D 😃, ;) 😉, :P 😛, :O 😮, <3 ❤️, :'( 😢, XD 😆 and more, when typed on their own. Links, passwords, e-mail and username fields are left alone; Backspace right after a change undoes it.
 - Feed: "Write article" is now "Write".
 - Chat icon (Messages, Connect): a rounded speech bubble.
+
+## New-message sound
+No database change.
+- `build/static/messenger.js`: a soft two-note chime (made with the browser's Web Audio, no sound file) when a new message arrives: the unread count rises, or a message from the other person appears in the open conversation. At most one chime per 1.5 s. Browsers allow sound only after the visitor has clicked or typed on the page. The speaker button at the top of Connect turns it off or on (kept in this browser, `iph_msg_sound`).
+- The Google, Terms and Privacy pages show the InhinyeroPH logo in their header.
+- Feed post box on phones held upright (760 px wide or less, portrait): Photo, Video, Ask, Write and Share calculation show as one row of icons; each keeps its name for screen readers and as a tooltip. Landscape phones, tablets and desktop keep the named buttons.
+
+## Photos and videos in messages
+Database change: run `0015_message_media.sql` remotely before deploying (`wrangler d1 migrations apply inhinyeroph-db --remote`).
+- New table `dm_media`; `dm_messages` gains `media_id`, `media_kind`, `media_w`, `media_h`. Files are stored in the MEDIA R2 bucket under `dm/<id>`.
+- `POST /api/dm/media?kind=photo|video&w=&h=&d=` uploads the raw file (photos are shrunk to JPEG in the browser; videos MP4, WebM or MOV up to 50 MB; 40 an hour, 150 a day). Files attached but never sent are removed after a day.
+- `POST /api/dm/messages` accepts `media` (the upload id); the text is then optional. Notifications say "Sent a photo" / "Sent a video".
+- `GET /api/dm/media/:id` serves the file only to members of that conversation, with byte ranges for video, and only while the message is not removed. "Delete for everyone" also deletes the file.
+- `build/static/messenger.js` / `messenger.css`: photo button in the message box, preview before sending with remove, upload progress on the message, photos open full size, videos play in the chat (and keep playing when new messages arrive). Inbox shows "📷 Photo" / "🎥 Video" for a message with no text. Photo/video messages can be deleted but not edited.

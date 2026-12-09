@@ -1067,6 +1067,7 @@ function dmPerson(row) {
 const dmMessage = (r, me, rx) => ({
   id: r.id, threadId: r.thread_id, mine: r.sender_id === me.id, sender: r.sender_id, body: r.deleted ? '' : r.body,
   deleted: !!r.deleted, edited: !r.deleted && !!r.edited_at, created: r.created_at, updated: r.updated_at, reactions: r.deleted ? [] : (rx && rx[r.id]) || [],
+  media: r.deleted || !r.media_id ? null : { id: r.media_id, kind: r.media_kind, w: r.media_w || 0, h: r.media_h || 0 },
 });
 // When the member last deleted this conversation for themselves (0 = never): older messages stay hidden from them.
 async function dmClearedAt(env, threadId, userId) {
@@ -1175,6 +1176,17 @@ async function dmRoute(req, env, url, path, method) {
     return json({ unread: r.n });
   }
 
+  // Attach a photo or video: the raw bytes (photos are shrunk to JPEG in the browser; videos MP4, WebM or MOV, up to 50 MB).
+  if (path === '/api/dm/media' && method === 'POST') return dmMediaUpload(req, env, url, user);
+  // A sent photo or video: only for members of that conversation, and only while the message is not removed.
+  if ((m = path.match(/^\/api\/dm\/media\/([\w-]{4,40})$/)) && (method === 'GET' || method === 'HEAD')) {
+    const row = await env.DB.prepare(`SELECT f.*, x.thread_id FROM dm_media f JOIN dm_messages x ON x.id = f.message_id
+      WHERE f.id = ? AND x.deleted = 0 AND x.media_id = f.id`).bind(m[1]).first();
+    if (!row) fail(404, 'That photo or video is no longer available.');
+    await dmThreadFor(env, user, row.thread_id);
+    return serveR2(req, env, `dm/${row.id}`, row.mime, row.bytes, 'private, max-age=86400');
+  }
+
   if (path === '/api/dm/threads' && method === 'GET') {
     const now = Date.now(); // taken before the query, so nothing written meanwhile is skipped by the next poll
     return json({ threads: await dmInbox(env, user, Number(q.get('since')) || 0), now });
@@ -1248,7 +1260,9 @@ async function dmRoute(req, env, url, path, method) {
   if (path === '/api/dm/messages' && method === 'POST') {
     needName(user);
     const b = await readJson(req);
-    const body = text(b.body, 1, 2000, 'The message');
+    const media = b.media ? await env.DB.prepare('SELECT * FROM dm_media WHERE id = ? AND owner_id = ? AND message_id IS NULL').bind(String(b.media), user.id).first() : null;
+    if (b.media && !media) fail(400, 'That photo or video is no longer available. Attach it again.');
+    const body = text(b.body, media ? 0 : 1, 2000, 'The message');
     let thread;
     if (b.threadId) thread = await dmThreadFor(env, user, String(b.threadId));
     else {
@@ -1273,13 +1287,17 @@ async function dmRoute(req, env, url, path, method) {
     await note(env, `dm-min:${user.id}`);
     await note(env, `dm-day:${user.id}`);
     const id = newId('n'), now = Date.now();
-    await env.DB.batch([
-      env.DB.prepare('INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)').bind(id, thread.id, user.id, body, now, now),
+    const stmts = [
+      env.DB.prepare('INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_id, media_kind, media_w, media_h) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, thread.id, user.id, body, now, now, media ? media.id : null, media ? media.kind : null, media ? media.width : null, media ? media.height : null),
       env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, thread.id),
-    ]);
+    ];
+    if (media) stmts.push(env.DB.prepare('UPDATE dm_media SET message_id = ? WHERE id = ?').bind(id, media.id));
+    await env.DB.batch(stmts);
     await dmMarkRead(env, thread.id, user.id, now);
-    if (thread.is_group) await notifyGroup(env, thread, user.id, body);
-    else await notifyMessage(env, otherId, user.id, body);
+    const preview = body || (media ? (media.kind === 'video' ? 'Sent a video' : 'Sent a photo') : '');
+    if (thread.is_group) await notifyGroup(env, thread, user.id, preview);
+    else await notifyMessage(env, otherId, user.id, preview);
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id).first();
     return json({ threadId: thread.id, message: dmMessage(row, user) });
   }
@@ -1406,7 +1424,9 @@ async function dmRoute(req, env, url, path, method) {
     await env.DB.batch([
       env.DB.prepare('UPDATE dm_messages SET deleted = 1, updated_at = ? WHERE id = ?').bind(now, msg.id),
       env.DB.prepare('UPDATE dm_threads SET last_message_at = MAX(last_message_at, ?) WHERE id = ?').bind(now, msg.thread_id),
+      ...(msg.media_id ? [env.DB.prepare('DELETE FROM dm_media WHERE id = ?').bind(msg.media_id)] : []),
     ]);
+    if (msg.media_id && env.MEDIA) await env.MEDIA.delete(`dm/${msg.media_id}`).catch(() => {});
     return json({ ok: true });
   }
   fail(404, 'Not found.');
@@ -1779,6 +1799,61 @@ async function feedVideoUpload(req, env, url) {
   await env.DB.prepare('INSERT INTO feed_videos (id, owner_id, post_id, mime, width, height, duration, bytes, created_at) VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?)')
     .bind(id, user.id, mime, w, h, duration, bytes.length, now).run();
   return json({ id, w, h });
+}
+
+async function dmMediaUpload(req, env, url, user) {
+  needName(user);
+  if (!env.MEDIA) fail(503, 'Photo and video sending is not available right now.');
+  const kind = url.searchParams.get('kind') === 'video' ? 'video' : 'photo';
+  const mime = String(req.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+  const types = kind === 'video' ? FEED_VIDEO_TYPES : FEED_PHOTO_TYPES, max = kind === 'video' ? FEED_VIDEO_MAX : FEED_PHOTO_MAX;
+  if (!Object.hasOwn(types, mime)) fail(415, kind === 'video' ? 'Videos must be MP4, WebM or MOV.' : 'Photos must be JPG, PNG or WebP.');
+  if (Number(req.headers.get('Content-Length') || 0) > max) fail(413, kind === 'video' ? 'That video is larger than 50 MB.' : 'That photo is too large.');
+  const limited = 'You have sent a lot of photos and videos recently. Please wait a while before sending another.';
+  await throttle(env, [[`dm-media:${user.id}`, 40, 3600000, limited], [`dm-media-day:${user.id}`, 150, DAY, limited]]);
+  const bytes = new Uint8Array(await req.arrayBuffer());
+  if (bytes.length < 16) fail(400, 'The file is empty.');
+  if (bytes.length > max) fail(413, kind === 'video' ? 'That video is larger than 50 MB.' : 'That photo is too large.');
+  if (!types[mime](bytes)) fail(415, kind === 'video' ? 'That file is not an MP4, WebM or MOV video.' : 'That file is not a JPG, PNG or WebP photo.');
+  await note(env, `dm-media:${user.id}`);
+  await note(env, `dm-media-day:${user.id}`);
+  const q = url.searchParams, dim = v => Math.min(10000, Math.max(1, Math.round(Number(v) || 0)));
+  const w = dim(q.get('w')), h = dim(q.get('h')), duration = kind === 'video' ? Math.max(0, Math.min(36000, Number(q.get('d')) || 0)) : 0;
+  const id = newId('a'), now = Date.now();
+  await env.MEDIA.put(`dm/${id}`, bytes, { httpMetadata: { contentType: mime } });
+  // Files attached but never sent are removed after a day (file and row).
+  const stale = await env.DB.prepare('SELECT id FROM dm_media WHERE owner_id = ? AND message_id IS NULL AND created_at < ?').bind(user.id, now - DAY).all();
+  if (stale.results.length) {
+    await env.MEDIA.delete(stale.results.map(r => `dm/${r.id}`)).catch(() => {});
+    await env.DB.prepare(`DELETE FROM dm_media WHERE id IN (${stale.results.map(() => '?').join(',')})`).bind(...stale.results.map(r => r.id)).run();
+  }
+  await env.DB.prepare('INSERT INTO dm_media (id, owner_id, message_id, kind, mime, width, height, duration, bytes, created_at) VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, user.id, kind, mime, w, h, duration, bytes.length, now).run();
+  return json({ id, kind, w, h });
+}
+
+// Streams a file from R2, with byte ranges so video players can seek.
+async function serveR2(req, env, key, mime, total, cache) {
+  const notFound = () => new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+  if (!env.MEDIA) return notFound();
+  const headers = {
+    'Content-Type': mime, 'Accept-Ranges': 'bytes', 'X-Content-Type-Options': 'nosniff',
+    'Content-Security-Policy': "default-src 'none'; sandbox", 'Cache-Control': cache,
+  };
+  let start = 0, end = total - 1, partial = false;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('Range') || '');
+  if (m && (m[1] || m[2])) {
+    if (m[1]) { start = Number(m[1]); if (m[2]) end = Math.min(total - 1, Number(m[2])); }
+    else { start = Math.max(0, total - Number(m[2])); }
+    if (start > end || start >= total) return new Response(null, { status: 416, headers: { ...headers, 'Content-Range': `bytes */${total}` } });
+    partial = true;
+  }
+  const length = end - start + 1;
+  const range = partial ? { 'Content-Range': `bytes ${start}-${end}/${total}` } : {};
+  if (req.method === 'HEAD') return new Response(null, { status: partial ? 206 : 200, headers: { ...headers, 'Content-Length': String(length), ...range } });
+  const obj = await env.MEDIA.get(key, partial ? { range: { offset: start, length } } : undefined);
+  if (!obj) return notFound();
+  return new Response(obj.body, { status: partial ? 206 : 200, headers: { ...headers, 'Content-Length': String(length), ...range } });
 }
 
 // Streams a posted video from R2, with byte ranges so players can seek.

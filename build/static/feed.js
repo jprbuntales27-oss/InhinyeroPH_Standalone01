@@ -187,11 +187,8 @@
     const u = me();
     $('#iphfComposer').innerHTML = `<div class="iphf-compose-top">${avatar(u ? meCard() : null)}
       <button class="iphf-trigger" type="button" data-compose="post">${u ? 'Share your engineering knowledge…' : 'Sign in to share your engineering knowledge…'}</button></div>
-      <div class="iphf-compose-opts"><button type="button" data-compose="photo">${ico('photo')}Photo</button>
-      <button type="button" data-compose="video">${ico('video')}Video</button>
-      <button type="button" data-compose="question">${ico('ask')}Ask</button>
-      <button type="button" data-compose="article">${ico('article')}Write</button>
-      <button type="button" data-compose="calculation">${ico('calc')}Share calculation</button></div>`;
+      <div class="iphf-compose-opts">${[['photo', 'photo', 'Photo'], ['video', 'video', 'Video'], ['question', 'ask', 'Ask'], ['article', 'article', 'Write'], ['calculation', 'calc', 'Share calculation']]
+        .map(([kind, icon, label]) => `<button type="button" data-compose="${kind}" aria-label="${label}" title="${label}">${ico(icon)}<span class="iphf-opt-label">${label}</span></button>`).join('')}</div>`;
   }
 
   function renderFilters() {
