@@ -15,7 +15,7 @@ const fail = (status, message) => { throw new HttpError(status, message); };
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    if (!url.pathname.startsWith('/api/')) return servePage(request, env, url);
     try {
       return await route(request, env, ctx, url);
     } catch (e) {
@@ -25,6 +25,22 @@ export default {
     }
   },
 };
+
+// Files come straight from the assets; the Worker only sees addresses that are not a file. A page address such
+// as /jobs or /post-abc (clean addresses, build/static/route.js) gets the site's index.html; anything else that is
+// missing (an old /assets/... file during a deploy, say) stays a 404, which the page loader relies on.
+const PAGE_PATH = /^\/[\w.~-]+$/;
+async function servePage(request, env, url) {
+  const res = await env.ASSETS.fetch(request);
+  if (res.status !== 404 || !['GET', 'HEAD'].includes(request.method) || !PAGE_PATH.test(url.pathname)
+    || /\.[a-z0-9]{1,5}$/i.test(url.pathname)) return res;
+  // A plain request: the browser's cache headers (If-None-Match) belong to /jobs, and a 304 here would serve an empty page.
+  const page = await env.ASSETS.fetch(new Request(new URL('/', url), { method: request.method }));
+  const headers = new Headers(page.headers);
+  headers.delete('ETag');
+  headers.set('Cache-Control', 'no-cache');
+  return new Response(page.body, { status: 200, headers });
+}
 
 // ---------------------------------------------------------------- routing
 
@@ -1050,8 +1066,12 @@ function dmPerson(row) {
 }
 const dmMessage = (r, me, rx) => ({
   id: r.id, threadId: r.thread_id, mine: r.sender_id === me.id, sender: r.sender_id, body: r.deleted ? '' : r.body,
-  deleted: !!r.deleted, created: r.created_at, updated: r.updated_at, reactions: r.deleted ? [] : (rx && rx[r.id]) || [],
+  deleted: !!r.deleted, edited: !r.deleted && !!r.edited_at, created: r.created_at, updated: r.updated_at, reactions: r.deleted ? [] : (rx && rx[r.id]) || [],
 });
+// When the member last deleted this conversation for themselves (0 = never): older messages stay hidden from them.
+async function dmClearedAt(env, threadId, userId) {
+  return (await env.DB.prepare('SELECT cleared_at FROM dm_cleared WHERE thread_id = ? AND user_id = ?').bind(threadId, userId).first('cleared_at')) || 0;
+}
 // Reactions on the listed messages of one thread: { messageId: [{ e, n, mine, who: [ids] }] }.
 async function dmReactionsFor(env, threadId, list, me) {
   if (!list.length) return {};
@@ -1120,6 +1140,9 @@ async function dmInbox(env, user, since) {
          AND m.created_at > COALESCE((SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1), 0)) AS unread
     FROM dm_threads t
     WHERE ${DM_MINE} AND t.last_message_at >= ?2
+      AND (NOT EXISTS (SELECT 1 FROM dm_cleared c WHERE c.thread_id = t.id AND c.user_id = ?1)
+        OR EXISTS (SELECT 1 FROM dm_messages mm WHERE mm.thread_id = t.id
+          AND mm.created_at > (SELECT cleared_at FROM dm_cleared c WHERE c.thread_id = t.id AND c.user_id = ?1)))
     ORDER BY t.last_message_at DESC LIMIT 100`).bind(user.id, since).all();
   const list = rows.results;
   if (!list.length) return [];
@@ -1184,11 +1207,11 @@ async function dmRoute(req, env, url, path, method) {
   if ((m = path.match(/^\/api\/dm\/threads\/([\w-]{4,40})$/)) && method === 'GET') {
     const t = await dmThreadFor(env, user, m[1]);
     const since = Number(q.get('since')) || 0, before = Number(q.get('before')) || 0;
-    const now = Date.now();
+    const now = Date.now(), cleared = await dmClearedAt(env, t.id, user.id);
     const rows = since
-      ? await env.DB.prepare('SELECT * FROM dm_messages WHERE thread_id = ? AND updated_at >= ? ORDER BY created_at LIMIT 200').bind(t.id, since).all()
-      : await env.DB.prepare(`SELECT * FROM (SELECT * FROM dm_messages WHERE thread_id = ? ${before ? 'AND created_at < ?' : ''}
-          ORDER BY created_at DESC LIMIT ${DM_PAGE + 1}) ORDER BY created_at`).bind(...(before ? [t.id, before] : [t.id])).all();
+      ? await env.DB.prepare('SELECT * FROM dm_messages WHERE thread_id = ? AND updated_at >= ? AND created_at > ? ORDER BY created_at LIMIT 200').bind(t.id, since, cleared).all()
+      : await env.DB.prepare(`SELECT * FROM (SELECT * FROM dm_messages WHERE thread_id = ? AND created_at > ? ${before ? 'AND created_at < ?' : ''}
+          ORDER BY created_at DESC LIMIT ${DM_PAGE + 1}) ORDER BY created_at`).bind(...(before ? [t.id, cleared, before] : [t.id, cleared])).all();
     let list = rows.results, more = false;
     if (!since && list.length > DM_PAGE) { list = list.slice(1); more = true; }
     if (t.is_group) {
@@ -1327,6 +1350,43 @@ async function dmRoute(req, env, url, path, method) {
     ]);
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(msg.id).first();
     return json({ message: dmMessage(row, user, await dmReactionsFor(env, msg.thread_id, [row], user)) });
+  }
+
+  // Edit: only your own message. The edit is sent again: the message moves to the end of the conversation,
+  // marked "Edited", counts as unread for the others and notifies them like a new message.
+  if ((m = path.match(/^\/api\/dm\/messages\/([\w-]{4,40})$/)) && method === 'PUT') {
+    needName(user);
+    const body = text((await readJson(req)).body, 1, 2000, 'The message');
+    const msg = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(m[1]).first();
+    if (!msg || msg.deleted) fail(404, 'That message was removed.');
+    if (msg.sender_id !== user.id) fail(403, 'You can only edit your own messages.');
+    const thread = await dmThreadFor(env, user, msg.thread_id);
+    const otherId = thread.is_group ? null : thread.user_a === user.id ? thread.user_b : thread.user_a;
+    if (!thread.is_group && !(await areConnected(env, user.id, otherId))) fail(403, 'You can message members once you are connected. Send a connection request first.');
+    await throttle(env, [[`dm-min:${user.id}`, 30, 60000, 'You are sending messages too fast. Please wait a moment.']]);
+    await note(env, `dm-min:${user.id}`);
+    const now = Date.now();
+    await env.DB.batch([
+      env.DB.prepare('UPDATE dm_messages SET body = ?, edited_at = ?, created_at = ?, updated_at = ? WHERE id = ?').bind(body, now, now, now, msg.id),
+      env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, thread.id),
+    ]);
+    await dmMarkRead(env, thread.id, user.id, now);
+    if (thread.is_group) await notifyGroup(env, thread, user.id, body);
+    else await notifyMessage(env, otherId, user.id, body);
+    const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(msg.id).first();
+    return json({ message: dmMessage(row, user, await dmReactionsFor(env, thread.id, [row], user)) });
+  }
+
+  // Delete conversation (for you only): it leaves your list and its messages so far are hidden from you.
+  if ((m = path.match(/^\/api\/dm\/threads\/([\w-]{4,40})\/clear$/)) && method === 'POST') {
+    const t = await dmThreadFor(env, user, m[1]);
+    const now = Date.now();
+    await env.DB.prepare(`INSERT INTO dm_cleared (thread_id, user_id, cleared_at) VALUES (?, ?, ?)
+      ON CONFLICT (thread_id, user_id) DO UPDATE SET cleared_at = excluded.cleared_at`).bind(t.id, user.id, now).run();
+    await dmMarkRead(env, t.id, user.id, now);
+    await env.DB.prepare("UPDATE notifications SET read_at = COALESCE(read_at, ?), seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND read_at IS NULL AND ((type = 'group_message' AND target = ?) OR (type = 'message' AND actor_id = ?))")
+      .bind(now, now, user.id, t.id, t.is_group ? '' : (t.user_a === user.id ? t.user_b : t.user_a)).run();
+    return json({ ok: true });
   }
 
   // Unsend: only your own message. It shows as "Message removed" to both people.

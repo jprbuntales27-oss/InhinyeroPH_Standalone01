@@ -231,3 +231,20 @@ html body .ims-rx button.on { border-color: var(--m-blue, #0a66c2) !important; b
 .ims-seen-more { font-size: 10px; color: var(--m-muted); margin-left: 2px; }
 .ims-row-seen { flex: none; margin-left: auto; display: inline-flex; font-size: 11px; color: var(--m-muted); }
 .ims-row-seen .ims-av { width: 16px !important; height: 16px !important; font-size: 8px !important; }
+
+/* Edit and delete */
+.ims-editbtn + .ims-unsend { margin-left: 0; }
+.ims-edited { font-size: 10.5px; color: var(--m-muted); margin: 1px 6px 0; }
+.ims-edited.mine { align-self: flex-end; }
+.ims-edited.theirs { align-self: flex-start; margin-left: 40px; }
+.ims-editbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; font-size: 12px; color: #4c58b5; background: #eef0fb; border-top: 1px solid #e3e1f0; }
+.ims-editbar span { display: inline-flex; align-items: center; gap: 6px; }
+.ims-editbar svg { width: 14px; height: 14px; }
+.ims-editbar button { font-size: 12px; font-weight: 600; color: #4c58b5; text-decoration: underline; }
+.ims-rowwrap { position: relative; }
+.ims-rowdel { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--m-muted); box-shadow: 0 1px 4px rgba(0,0,0,.12); opacity: 0; transition: opacity .12s; }
+.ims-rowdel svg { width: 16px; height: 16px; }
+.ims-rowwrap:hover .ims-rowdel, .ims-rowdel:focus-visible { opacity: 1; }
+.ims-rowdel:hover { color: #c4001d; }
+@media (hover: none) { .ims-rowdel { opacity: 1; box-shadow: none; background: transparent; } }
+@media (hover: none) { .ims-rowwrap .ims-row { padding-right: 46px !important; } }

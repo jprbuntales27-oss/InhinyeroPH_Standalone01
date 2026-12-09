@@ -21,6 +21,7 @@
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
     group: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 13.6c3 .2 5.5 2.1 5.5 5"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    trash: '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>',
     smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.1" fill="currentColor" stroke="none"/>',
   };
   // Emoji picker for the message box, in a few everyday groups.
@@ -141,10 +142,10 @@
     const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : (last.mine ? 'You: ' : who ? who + ': ' : '') + last.body.replace(/\s+/g, ' ');
     const unread = t.unread > 0;
     const seenRow = last && last.mine && !last.deleted && t.theirRead >= last.created;
-    return `<button type="button" class="ims-row${unread ? ' unread' : ''}${S.thread && S.thread.id === t.id ? ' on' : ''}" data-thread="${esc(t.id)}">
+    return `<div class="ims-rowwrap"><button type="button" class="ims-row${unread ? ' unread' : ''}${S.thread && S.thread.id === t.id ? ' on' : ''}" data-thread="${esc(t.id)}">
       ${faceOf(t.with, 48)}<span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(t.with))}</span>
       <span class="ims-row-last"><span class="ims-snip">${esc(snippet)}</span><span class="ims-dotsep">·</span><span class="ims-when">${ago(t.updated)}</span></span></span>
-      ${unread ? `<span class="ims-unread" aria-label="${t.unread} unread"></span>` : seenRow ? `<span class="ims-row-seen" title="Seen" aria-label="Seen">${t.with.group ? 'Seen' : avatar(t.with, 16)}</span>` : ''}</button>`;
+      ${unread ? `<span class="ims-unread" aria-label="${t.unread} unread"></span>` : seenRow ? `<span class="ims-row-seen" title="Seen" aria-label="Seen">${t.with.group ? 'Seen' : avatar(t.with, 16)}</span>` : ''}</button><button type="button" class="ims-rowdel" data-delthread="${esc(t.id)}" aria-label="${esc('Delete conversation with ' + nameOf(t.with))}" title="Delete conversation">${ico('trash')}</button></div>`;
   }
   const personRow = p => `<button type="button" class="ims-row" data-person="${esc(p.username)}">${avatar(p, 40)}
     <span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(p))}</span><span class="ims-row-last"><span class="ims-snip">${esc([p.discipline, p.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span></button>`;
@@ -277,10 +278,11 @@
       panel.innerHTML = `<div class="ims-thread"><header class="ims-head ims-thead">
         <button type="button" class="ims-icon" data-act="back" aria-label="Back to chats">${ico('back')}</button>
         ${faceOf(t.with, 36)}<div class="ims-who"><strong>${esc(nameOf(t.with))}</strong><span>${esc(subtitle)}</span></div>
-        <div class="ims-head-actions">${t.with.group ? `<button type="button" class="ims-icon" data-act="ginfo" aria-label="Group details" title="Group details">${ico('info')}</button>` : ''}<button type="button" class="ims-icon" data-act="close" aria-label="Close messages">${ico('close')}</button></div></header>
+        <div class="ims-head-actions">${t.with.group ? `<button type="button" class="ims-icon" data-act="ginfo" aria-label="Group details" title="Group details">${ico('info')}</button>` : ''}${t.id ? `<button type="button" class="ims-icon" data-act="delthread" aria-label="Delete conversation" title="Delete conversation">${ico('trash')}</button>` : ''}<button type="button" class="ims-icon" data-act="close" aria-label="Close messages">${ico('close')}</button></div></header>
         <div class="ims-msgs" role="log" aria-live="polite" aria-label="Conversation with ${esc(nameOf(t.with))}"></div>
         <p class="ims-err" hidden></p>
         <div class="ims-emoji" hidden role="dialog" aria-label="Choose an emoji">${EMOJI.map(([g, list]) => `<p>${g}</p><div>${list.split(' ').map(x => `<button type="button" data-emoji="${x}" aria-label="${x}">${x}</button>`).join('')}</div>`).join('')}</div>
+        <div class="ims-editbar" hidden><span>${ico('edit')} Editing message. Saving sends it again.</span><button type="button" data-act="editcancel">Cancel</button></div>
         <form class="ims-compose"><button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
         <button type="submit" class="ims-send" aria-label="Send" disabled>${ico('send')}</button></form></div>`;
       const ta = panel.querySelector('.ims-input'); ta.value = draftText; grow(ta); panel.querySelector('.ims-send').disabled = !ta.value.trim() || t.with.gone;
@@ -365,7 +367,8 @@
       const cls = ['ims-msg', m.mine ? 'mine' : 'theirs', joinPrev ? 'jp' : '', joinNext ? 'jn' : '', m.deleted ? 'removed' : '', m.pending ? 'pending' : '', m.failed ? 'failed' : ''].filter(Boolean).join(' ');
       const bubble = m.deleted ? `<span class="ims-bubble">${m.mine ? 'You removed a message' : 'Message removed'}</span>`
         : `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${linkify(m.body)}</span>`;
-      const tools = m.mine && !m.deleted && !m.pending && !m.failed ? `<button type="button" class="ims-unsend" data-unsend="${esc(m.id)}" aria-label="Remove message" title="Remove">${ico('more')}</button>` : '';
+      const tools = m.mine && !m.deleted && !m.pending && !m.failed && !String(m.id).startsWith('tmp')
+        ? `<button type="button" class="ims-unsend ims-editbtn" data-edit="${esc(m.id)}" aria-label="Edit message" title="Edit">${ico('edit')}</button><button type="button" class="ims-unsend" data-unsend="${esc(m.id)}" aria-label="Remove message" title="Remove">${ico('trash')}</button>` : '';
       const av = !m.mine ? (joinNext ? '<span class="ims-av-gap"></span>' : avatar(from, 28)) : '';
       const canReact = !m.deleted && !m.pending && !m.failed && !String(m.id).startsWith('tmp');
       const rbtn = canReact ? `<button type="button" class="ims-reactbtn" data-reactbtn="${esc(m.id)}" aria-label="React to message" title="React" aria-expanded="${S.reactFor === m.id}">${ico('smile')}</button>` : '';
@@ -374,6 +377,7 @@
       if (!m.deleted && (m.reactions || []).length) {
         html += `<div class="ims-rx ${m.mine ? 'mine' : 'theirs'}">${m.reactions.map(r => `<button type="button" class="${r.mine ? 'on' : ''}" data-rx="${esc(m.id)}" data-e="${esc(r.e)}" title="${esc(reactWho(t, r))}" aria-label="${esc(r.e + ' ' + r.n + (r.mine ? ', including you. Select to remove yours' : ''))}">${esc(r.e)}${r.n > 1 ? `<span>${r.n}</span>` : ''}</button>`).join('')}</div>`;
       }
+      if (m.edited) html += `<div class="ims-edited ${m.mine ? 'mine' : 'theirs'}">Edited</div>`;
       if (m.failed) html += `<div class="ims-status fail">Not sent. <button type="button" data-retry="${esc(m.id)}">Try again</button></div>`;
       const seen = seenOn.get(m.id);
       if (seen) {
@@ -424,6 +428,7 @@
   }
 
   function openThread(t) {
+    S.editing = null;
     S.thread = { id: t.id, with: t.with, messages: new Map(), more: false, theirRead: t.theirRead || 0, since: 0, loading: !!t.id, stick: true, connected: t.connected };
     S.view = 'thread'; S.err = ''; render();
     if (t.id) loadThread(true);
@@ -516,6 +521,49 @@
     } catch (e) { S.err = e.message; render(); }
   }
 
+  // Edit: the composer holds the message; saving sends it again (it moves to the end, marked "Edited").
+  function startEdit(id) {
+    const t = S.thread, m = t && t.messages.get(id), ta = panel.querySelector('.ims-input');
+    if (!m || !ta) return;
+    S.editing = id; ta.value = m.body; grow(ta);
+    panel.querySelector('.ims-send').disabled = false;
+    panel.querySelector('.ims-editbar').hidden = false;
+    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  }
+  function stopEdit(clear) {
+    if (!S.editing) return;
+    S.editing = null;
+    const bar = panel.querySelector('.ims-editbar'); if (bar) bar.hidden = true;
+    const ta = panel.querySelector('.ims-input');
+    if (ta && clear) { ta.value = ''; grow(ta); panel.querySelector('.ims-send').disabled = true; }
+  }
+  async function editMsg(id, body) {
+    const t = S.thread; if (!t) return;
+    const m = t.messages.get(id); if (!m || m.body === body) return;
+    const old = { ...m };
+    t.messages.set(id, { ...m, body, edited: true, created: Date.now(), pending: true }); t.stick = true; S.err = ''; render();
+    try {
+      const d = await api('PUT', '/api/dm/messages/' + encodeURIComponent(id), { body });
+      if (S.thread !== t) return;
+      t.messages.set(id, d.message); t.stick = true; render();
+      S.inboxSince = 0; loadInbox();
+    } catch (e) { t.messages.set(id, old); S.err = e.message; render(); }
+  }
+  // Delete conversation: only for you (the server hides its messages so far from you).
+  async function clearThread(id) {
+    const t = S.threads.find(x => x.id === id) || (S.thread && S.thread.id === id ? S.thread : null);
+    const who = t ? nameOf(t.with) : 'this person';
+    const others = t && t.with.group ? 'the other members still have it' : `${who} still has it`;
+    if (!confirm(`Delete your conversation with ${who}? It is removed only for you; ${others}.`)) return;
+    try {
+      await api('POST', '/api/dm/threads/' + encodeURIComponent(id) + '/clear');
+      S.threads = S.threads.filter(x => x.id !== id);
+      setUnread(S.threads.reduce((n, x) => n + x.unread, 0));
+      if (S.thread && S.thread.id === id) { S.thread = null; S.view = 'inbox'; delete panel.dataset.thread; }
+      render(); poll();
+    } catch (e) { if (S.view === 'thread') S.err = e.message; else S.inboxErr = e.message; render(); }
+  }
+
   async function unsend(id) {
     const t = S.thread; if (!t) return;
     if (!confirm('Remove this message for both of you?')) return;
@@ -582,7 +630,9 @@
       const a = act.dataset.act;
       if (a === 'close') { close(); return; }
       if (a === 'back' && S.view === 'ginfo' && S.thread) { S.view = 'thread'; S.err = ''; delete panel.dataset.thread; render(); return; }
-      if (a === 'back') { S.view = 'inbox'; S.thread = null; S.query = ''; S.err = ''; delete panel.dataset.thread; render(); loadInbox(); poll(); return; }
+      if (a === 'editcancel') { stopEdit(true); panel.querySelector('.ims-input')?.focus(); return; }
+      if (a === 'delthread') { if (S.thread && S.thread.id) clearThread(S.thread.id); return; }
+      if (a === 'back') { stopEdit(false); S.view = 'inbox'; S.thread = null; S.query = ''; S.err = ''; delete panel.dataset.thread; render(); loadInbox(); poll(); return; }
       if (a === 'new') { S.view = 'new'; S.query = ''; S.peopleFor = null; render(); findPeople(); return; }
       if (a === 'newgroup') { S.view = 'group'; S.query = ''; S.peopleFor = null; S.pick = new Set(); S.gname = ''; S.err = ''; render(); findPeople(); return; }
       if (a === 'gcreate') { createGroup(); return; }
@@ -622,8 +672,12 @@
     if (tr) { const t = S.threads.find(x => x.id === tr.dataset.thread); if (t) { S.query = ''; openThread(t); } return; }
     const pr = e.target.closest('.ims-row[data-person]');
     if (pr) { const name = pr.dataset.person; S.query = ''; const known = S.threads.find(t => t.with.username === name); if (known) openThread(known); else openWith(name); return; }
+    const ed = e.target.closest('[data-edit]');
+    if (ed) { startEdit(ed.dataset.edit); return; }
     const un = e.target.closest('[data-unsend]');
-    if (un) { unsend(un.dataset.unsend); return; }
+    if (un) { if (S.editing === un.dataset.unsend) stopEdit(true); unsend(un.dataset.unsend); return; }
+    const dt = e.target.closest('[data-delthread]');
+    if (dt) { clearThread(dt.dataset.delthread); return; }
     const rt = e.target.closest('[data-retry]');
     if (rt && S.thread) { const m = S.thread.messages.get(rt.dataset.retry); if (m) { S.thread.messages.delete(m.id); send(m.body); } }
   });
@@ -650,6 +704,7 @@
     render();
   });
   panel.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && S.editing) { e.stopPropagation(); stopEdit(true); return; }
     if (e.key === 'Escape' && S.reactFor) { e.stopPropagation(); S.reactFor = null; S.reactPick = false; toggleEmoji(false); render(); return; }
     if (e.key === 'Escape' && panel.querySelector('.ims-emoji:not([hidden])')) { e.stopPropagation(); toggleEmoji(false); panel.querySelector('.ims-input')?.focus(); return; }
     if (e.key === 'Escape') { e.stopPropagation(); if (S.view !== 'inbox' && me()) panel.querySelector('[data-act="back"]')?.click(); else close(); return; }
@@ -662,6 +717,7 @@
     if (!body || (S.thread && S.thread.with.gone)) return;
     ta.value = ''; grow(ta); panel.querySelector('.ims-send').disabled = true; ta.focus();
     toggleEmoji(false);
+    if (S.editing) { const id = S.editing; stopEdit(false); editMsg(id, body); return; }
     send(body);
   });
 

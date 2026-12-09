@@ -227,3 +227,12 @@ it is reserved for the founder's profile.
 - The camera button on the feed sidebar photo is gone. The photo is still changed from the Me menu or your profile page.
 - Arcana badges show as the emblem alone, 50 x 50 px; the badge name is in the tooltip and read by screen readers.
 - The engineering discipline comes before the job role: in the registration and Edit profile forms, on profile headlines, in the feed, in messages, on the connections list and in the admin edit form.
+
+## Round E: clean addresses, Career Hub tools, member cards, message edit/delete (migration 0013)
+Run `migrations/0013_message_edits_cleared.sql` on the remote database before deploying (`d1 migrations apply inhinyeroph-db --remote`).
+- Clean addresses: the address bar shows `/jobs`, `/members`, `/post-<id>` instead of `/#jobs`. `build/static/route.js` loads first in `<head>` and keeps the site's "#name" routing inside; `build/split.py` points the code's `location.hash` (and framed pages' `parent.location.hash`) at `IPH_ROUTE.hash`. Old `/#name` links still work: they are rewritten on load. The Worker (`servePage` in `src/worker.js`) answers page addresses that are not files with index.html; missing files under /assets and /pages still get a 404 (the page loader reloads once on that).
+- Career Hub is a menu (Job Openings, CV / Resume Builder, Cover Letter Builder), and the Career Hub page links to both builders.
+- "Engineering Feed" is now "Feed" in the header.
+- Connect, Accept, Withdraw and Remove change the button at once; the server's answer then confirms it (or puts it back).
+- Member directory: cards in 4 columns on desktop (3, 2, 1 on smaller screens). "Suggested for you" is the default order: "Members you may know" (same school, discipline, company, region, country or industry, with the reason shown; not people you are already connected with) first, then everyone else in a random order that stays the same for the visit. The other sort options are unchanged.
+- Messages: your own messages can be edited (pencil); saving sends the message again, marked "Edited", unread and notified for the others. "Delete conversation" (trash in the conversation header and on each row of the list) removes it for you only; it comes back with the next new message, showing only the messages from then on.

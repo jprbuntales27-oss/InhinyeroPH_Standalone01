@@ -2246,7 +2246,7 @@ PATCHES += [
   const goPost=id=>{try{parent.location.hash='#post-'+id}catch(_){location.hash='#post-'+id}};
   if(actBox&&mid)fetch('/api/feed?authors='+encodeURIComponent(mid),{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
     const posts=(j.posts||[]).slice(0,5);
-    actBox.innerHTML=posts.length?posts.map(p=>`<button class="iph-pp-post" type="button" data-pp-post="${safe(p.id)}"><small class="iph-pp-muted">${safe(fmtDate(p.created))}${p.helpful?` · ${p.helpful} reaction${p.helpful>1?'s':''}`:''}${p.comments?` · ${p.comments} comment${p.comments>1?'s':''}`:''}</small><strong>${safe(p.title||(p.kind==='question'?'Question':'Post'))}</strong>${p.body?`<p>${safe(p.body)}</p>`:''}</button>`).join(''):`<p class="iph-pp-muted">${own?'You have not posted yet. Share something in the Engineering Feed.':'No posts yet.'}</p>`;
+    actBox.innerHTML=posts.length?posts.map(p=>`<button class="iph-pp-post" type="button" data-pp-post="${safe(p.id)}"><small class="iph-pp-muted">${safe(fmtDate(p.created))}${p.helpful?` · ${p.helpful} reaction${p.helpful>1?'s':''}`:''}${p.comments?` · ${p.comments} comment${p.comments>1?'s':''}`:''}</small><strong>${safe(p.title||(p.kind==='question'?'Question':'Post'))}</strong>${p.body?`<p>${safe(p.body)}</p>`:''}</button>`).join(''):`<p class="iph-pp-muted">${own?'You have not posted yet. Share something in the Feed.':'No posts yet.'}</p>`;
     actBox.querySelectorAll('[data-pp-post]').forEach(b=>b.addEventListener('click',()=>goPost(b.dataset.ppPost)));
   }).catch(()=>{actBox.innerHTML='<p class="iph-pp-muted">Posts could not be loaded.</p>'});
   else if(actBox)actBox.innerHTML='<p class="iph-pp-muted">No posts yet.</p>';
@@ -2310,4 +2310,120 @@ PAGE_PATCHES += [
      "html body .badge-link.iph-emblem:hover{transform:translateY(-1px)}"
      "html body .badge-link.iph-emblem:focus-visible{outline:2px solid #5d6bc9;outline-offset:2px;border-radius:50%!important}"
      ".iph-pp-badges>div{display:contents}</style></head>"),
+]
+
+# ---------------------------------------------------------------- Round E: Career Hub tools (CV / Resume and Cover Letter builders)
+MAIN_PATCHES += [
+    ('<p>Browse engineering openings added to this browser.</p>',
+     '<p>Browse engineering openings, and build your CV and cover letter.</p>'
+     '<nav class="iph-career-tools" aria-label="Career tools">'
+     '<a href="#cv-builder"><span class="iph-ct-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>'
+     '<span><b>CV / Resume Builder</b><small>Philippine and overseas formats, quality score, PDF download</small></span></a>'
+     '<a href="#cv-cover-letter-builder"><span class="iph-ct-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>'
+     '<span><b>Cover Letter Builder</b><small>Match a job ad and download a ready letter</small></span></a>'
+     '</nav>'
+     '<style>.iph-career-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 6px;max-width:820px}'
+     '.iph-career-tools a{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #e8e2f5;border-radius:14px;background:#fff;color:#2d2a3e;text-decoration:none;transition:border-color .15s,box-shadow .15s}'
+     '.iph-career-tools a:hover,.iph-career-tools a:focus-visible{border-color:#5d6bc9;box-shadow:0 4px 14px rgba(93,107,201,.12)}'
+     '.iph-career-tools b{display:block;font-size:15px}.iph-career-tools small{display:block;margin-top:2px;font-size:12.5px;color:#6b6880;line-height:1.4}'
+     '.iph-ct-ico{flex:none;width:38px;height:38px;border-radius:10px;background:#eef0fb;display:grid;place-items:center}'
+     '.iph-ct-ico svg{width:20px;height:20px;fill:none;stroke:#5d6bc9;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
+     '@media(max-width:760px){.iph-career-tools{grid-template-columns:1fr}}</style>'),
+]
+
+# ---------------------------------------------------------------- Round E: member directory, 4 cards a row, "Members you may know" first, the rest in random order
+_MEMBER_CARD = r"""function memberCard(member,stats,why){
+  const badges=badgesOf(member,stats);
+  const strip=badges.slice(0,3).map(b=>badgeLink(b,'span')).join('')+(badges.length>3?`<button class="iph-mc-more" type="button" data-profile="${safe(member.username)}" aria-label="${badges.length-3} more badges">+${badges.length-3}</button>`:'');
+  const role=vis(member,'title')&&member.title?member.title:(member.jobRole||'');
+  const headline=[member.discipline,role].filter(Boolean).join(' · ')||'InhinyeroPH member';
+  const place=[member.region&&vis(member,'region')?member.region:'',member.country?cName(member.country):''].filter(Boolean).join(', ');
+  const u=safe(member.username);
+  return `<article class="mcard iph-mc ${member.you?'you':''}">
+    <div class="iph-mc-cover" aria-hidden="true"></div>
+    <button class="iph-mc-av" type="button" data-profile="${u}" tabindex="-1" aria-hidden="true">${avatar(member)}${member.online&&!member.you?'<span class="iph-mc-on"></span>':''}</button>
+    <div class="iph-mc-body">
+      <button class="member-name-button iph-mc-name" type="button" data-profile="${u}">${safe(member.name)}</button>${member.you?' <span class="tag you">YOU</span>':''}
+      <p class="iph-mc-head">${safe(headline)}</p>
+      ${place?`<p class="iph-mc-place">${safe(place)}</p>`:''}
+      ${why?`<p class="iph-mc-why">${safe(why)}</p>`:''}
+      <p class="iph-mc-stats">${stats.rep} ${stats.rep===1?'point':'points'}${member.joined?` · Joined ${fmtDate(member.joined)}`:''}</p>
+      ${strip?`<div class="card-arcana iph-mc-badges">${strip}</div>`:''}
+    </div>
+    <div class="iph-mc-actions">${member.you?'':`<span class="iph-conn" data-conn-user="${u}"></span>`}<button class="btn btn-outline btn-sm" type="button" data-profile="${u}">View profile</button></div>
+  </article>`;
+}
+"""
+_DIR_HELPERS = r"""// Suggestions: members who share your school, discipline, company, country, region or industry come first
+// ("Members you may know"); everyone else follows in a random order that stays the same for this visit.
+function iphDirSeed(){try{let s=sessionStorage.getItem('iph_dir_seed');if(!s){s=String(Math.random()).slice(2,10);sessionStorage.setItem('iph_dir_seed',s)}return s}catch(_){return '1'}}
+function iphRand(key){let h=2166136261;for(const c of iphDirSeed()+':'+key){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h}
+// Connections arrive after the first draw: draw again when the set of people you are connected with changes.
+(()=>{let sig='';const hook=()=>{try{const c=parent.IPH_CONNECT;if(!c){setTimeout(hook,500);return}c.onChange(()=>{const now=c.connections.map(p=>p.username).sort().join(',');if(now!==sig){sig=now;if(document.getElementById('memberGrid'))renderDirectory()}})}catch(_){}};hook()})();
+function iphMeFull(){const you=allMembers().find(x=>x.you);if(!you)return null;const p=(IPH_ACC&&IPH_ACC.profile)||{};return Object.assign({},you,p,{country:p.country||you.country})}
+function iphSimilar(me,m){
+  if(!me||m.you||m.username===me.username)return {score:0,why:''};
+  try{const c=parent.IPH_CONNECT;if(c&&c.status(m.username)==='connected')return {score:0,why:''}}catch(_){}
+  const same=(a,b)=>!!a&&!!b&&String(a).trim().toLowerCase()===String(b).trim().toLowerCase();
+  const r=[];
+  if(same(me.school,m.school))r.push([3,Math.abs((+me.gradYear||0)-(+m.gradYear||0))<=1&&+me.gradYear?'Batchmate at '+m.school:'Studied at '+m.school]);
+  if(same(me.discipline,m.discipline))r.push([3,'Also in '+m.discipline]);
+  if(same(me.company,m.company))r.push([2,'Works at '+m.company]);
+  if(same(me.region,m.region)&&vis(m,'region'))r.push([1,'From '+m.region]);
+  if(me.country&&m.country&&same(cName(me.country),cName(m.country)))r.push([1,'Also in '+cName(m.country)]);
+  if(same(me.industry,m.industry))r.push([1,'Same industry']);
+  r.sort((a,b)=>b[0]-a[0]);
+  return {score:r.reduce((n,x)=>n+x[0],0),why:r.slice(0,2).map(x=>x[1]).join(' · ')};
+}
+function renderDirectory(){"""
+PATCHES += [
+    ('33', ('regex', r"function memberCard\(member,stats\)\{.*?\n\}\n(?=\nfunction renderDirectory)"), _MEMBER_CARD),
+    ('33', "function renderDirectory(){", _DIR_HELPERS),
+    ('33', "  list.sort(compare[sort]);",
+     "  if(compare[sort])list.sort(compare[sort]);\n"
+     "  else{const me=iphMeFull();list.forEach(x=>{const r=iphSimilar(me,x.m);x.score=r.score;x.why=r.why});list.sort((a,b)=>iphRand(a.m.username)-iphRand(b.m.username))}"),
+    ('33', "  if(list.length)grid.innerHTML=list.map(({m,s})=>memberCard(m,s)).join('');",
+     "  if(list.length){const sugg=!compare[sort]&&!chips.length?[...list].filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8):[];const rest=list.filter(x=>!sugg.includes(x));"
+     "grid.innerHTML=(sugg.length?'<h3 class=\"iph-dir-h\">Members you may know</h3>'+sugg.map(x=>memberCard(x.m,x.s,x.why)).join('')+'<h3 class=\"iph-dir-h\">More members</h3>':'')+rest.map(x=>memberCard(x.m,x.s)).join('')}"),
+]
+PAGE_PATCHES += [
+    ("pages/members.html", '<select id="fSort"><option value="active">Most active</option>',
+     '<select id="fSort"><option value="suggested" selected>Suggested for you</option><option value="active">Most active</option>'),
+    ("pages/members.html", "</head>", """<style id="iph-mcards">
+/* Inside the page's first cascade layer: its !important rules (e.g. a 3-column grid) outrank unlayered ones. */
+@layer iph-apple74 {
+html body #memberGrid.member-grid:not(.list){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+@media(max-width:1100px){html body #memberGrid.member-grid:not(.list){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:820px){html body #memberGrid.member-grid:not(.list){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){html body #memberGrid.member-grid:not(.list){grid-template-columns:1fr!important}}
+html body #memberGrid .iph-dir-h{grid-column:1/-1;margin:6px 2px -2px!important;font-size:15px!important;font-weight:700;color:#2d2a3e}
+html body #memberGrid .iph-dir-h:first-child{margin-top:0!important}
+html body #memberGrid .mcard.iph-mc{position:relative;display:flex!important;flex-direction:column!important;align-items:center;text-align:center;gap:0!important;padding:0 0 14px!important;border-radius:14px!important;overflow:hidden;border:1px solid #e8e2f5!important;background:#fff!important;min-height:0!important}
+html body #memberGrid .mcard.iph-mc.you{border-color:#c9c3ef!important}
+html body #memberGrid .iph-mc-cover{align-self:stretch;height:54px;background:linear-gradient(135deg,#eef0fb,#e4e0f7)}
+html body #memberGrid .iph-mc-av{position:relative;margin-top:-34px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+html body #memberGrid .iph-mc-av .avatar{width:68px!important;height:68px!important;font-size:22px!important;border:3px solid #fff;box-shadow:0 1px 3px rgba(45,42,62,.12)}
+html body #memberGrid .iph-mc-on{position:absolute;right:4px;bottom:4px;width:13px;height:13px;border-radius:50%;background:#1fa463;border:2px solid #fff}
+html body #memberGrid .iph-mc-body{padding:8px 14px 0;width:100%;flex:1;display:flex;flex-direction:column;align-items:center}
+html body #memberGrid .iph-mc-name{font-size:15px!important;font-weight:700!important;line-height:1.3;color:#2d2a3e;text-decoration:none}
+html body #memberGrid .iph-mc-name:hover{text-decoration:underline}
+html body #memberGrid .iph-mc .tag.you{margin-top:3px}
+html body #memberGrid .iph-mc-head{margin:4px 0 0!important;font-size:12.5px!important;color:#4a4760;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body #memberGrid .iph-mc-place{margin:2px 0 0!important;font-size:12px!important;color:#7a7790}
+html body #memberGrid .iph-mc-why{margin:8px 0 0!important;font-size:11.5px!important;color:#4c58b5;background:#eef0fb;border-radius:999px;padding:3px 10px;line-height:1.35}
+html body #memberGrid .iph-mc-stats{margin:8px 0 0!important;font-size:11.5px!important;color:#7a7790}
+html body #memberGrid .iph-mc-badges{display:flex!important;justify-content:center;align-items:center;gap:6px!important;margin-top:8px!important;padding:0!important;border:0!important}
+html body #memberGrid .iph-mc-more{font-size:12px;font-weight:700;color:#5d6bc9;background:#eef0fb;border:0;border-radius:999px;padding:4px 8px;cursor:pointer}
+html body #memberGrid .iph-mc-actions{width:100%;padding:12px 14px 0;display:flex;flex-direction:column;gap:6px;margin-top:auto}
+html body #memberGrid .iph-mc-actions .iph-conn{margin:0!important;display:flex;flex-direction:column;gap:6px}
+html body #memberGrid .iph-mc-actions .btn{width:100%;justify-content:center;border-radius:999px!important}
+html body #memberGrid.list .mcard.iph-mc{flex-direction:row!important;text-align:left;align-items:center;padding:12px 14px!important;gap:14px!important}
+html body #memberGrid.list .iph-mc-cover{display:none}
+html body #memberGrid.list .iph-mc-av{margin-top:0}
+html body #memberGrid.list .iph-mc-body{align-items:flex-start;padding:0}
+html body #memberGrid.list .iph-mc-badges{justify-content:flex-start}
+html body #memberGrid.list .iph-mc-actions{width:auto;min-width:170px;padding:0}
+@media(max-width:640px){html body #memberGrid.list .mcard.iph-mc{flex-wrap:wrap}html body #memberGrid.list .iph-mc-actions{width:100%}}
+}
+</style></head>"""),
 ]

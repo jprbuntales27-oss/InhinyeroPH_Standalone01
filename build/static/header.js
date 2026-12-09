@@ -54,6 +54,8 @@
       ['Quantity Takeoff', '#quantity-takeoff', 'ruler'], ['Simulations', '#simulations', 'cpu'], ['Design Software', '#skills-training', 'spark']] },
     learn: { title: 'Engineering Academy', items: [
       ['Learning Paths', '#learning-paths', 'learn'], ['Resources', '#learning-resources', 'folder'], ['Skills Training', '#skills-training', 'spark'], ['Tutorials', '#blog', 'book']] },
+    jobs: { title: 'Career Hub', items: [
+      ['Job Openings', '#jobs', 'jobs'], ['CV / Resume Builder', '#cv-builder', 'file'], ['Cover Letter Builder', '#cv-cover-letter-builder', 'file']] },
     prc: { title: 'PRC licensure', items: [['Board Exam', '#exams', 'cal'], ['Exam Trends', '#prc-statistics', 'chart']] },
     more: { title: 'More from InhinyeroPH', grid: true, items: [
       ['Forum', '#forums', 'forum'], ['Engineer Connect', 'action:chat', 'chat'], ['Learning Paths', '#learning-paths', 'learn'], ['Tutorials', '#blog', 'book'],
@@ -64,11 +66,11 @@
   };
   // Top-level buttons. extra: hidden on narrow screens, where More carries the same links.
   const NAV = [
-    { id: 'home', label: 'Engineering Feed', icon: 'home', href: '#top' },
+    { id: 'home', label: 'Feed', icon: 'home', href: '#top' },
     { id: 'network', label: 'My Community', icon: 'users', href: '#members' },
     { id: 'tools', label: 'Tools', icon: 'calc', menu: 'tools' },
     { id: 'learn', label: 'Engineering Academy', icon: 'learn', menu: 'learn', extra: true },
-    { id: 'jobs', label: 'Career Hub', icon: 'jobs', href: '#jobs' },
+    { id: 'jobs', label: 'Career Hub', icon: 'jobs', menu: 'jobs' },
     { id: 'chat', label: 'Engineer Connect', icon: 'chat', action: 'chat', extra: true },
     { id: 'prc', label: 'PRC', icon: 'chart', menu: 'prc', extra: true },
     { id: 'notif', label: 'Notifications', icon: 'bell', action: 'notifications', extra: true },
@@ -214,7 +216,7 @@
   // Typing shows matching pages; Enter (or the first row) runs the site's full search with the same words.
   const search = $('#iphhSearch'), searchMenu = $('#iphhSearchMenu');
   const PAGES = [...new Map([
-    ['Engineering Feed', '#top', 'home'], ['My Community', '#members', 'users'], ['Career Hub', '#jobs', 'jobs'], ["What's New", '#whats-new', 'bell'],
+    ['Feed', '#top', 'home'], ['My Community', '#members', 'users'], ['Career Hub', '#jobs', 'jobs'], ["What's New", '#whats-new', 'bell'],
     ...Object.values(MENUS).flatMap(m => m.items), ['My profile', '#members-profile', 'user'], ['Register', '#members-register', 'plus'],
   ].map(i => [i[0], i])).values()];
   function updateSearch() {

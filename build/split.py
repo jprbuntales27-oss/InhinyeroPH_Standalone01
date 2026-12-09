@@ -93,6 +93,28 @@ def replace_once(text, old, new, where):
     return text.replace(old, new)
 
 
+# Clean addresses (static/route.js): code in the main page reads and writes the route through IPH_ROUTE.hash
+# instead of location.hash; framed pages reach it as parent.IPH_ROUTE / top.IPH_ROUTE. A framed page's own
+# location.hash (its own address) is left alone.
+_ROUTE_FRAME = re.compile(r"\b((?:window\.)?(?:parent|top))\.location\.hash\b")
+_ROUTE_MAIN = re.compile(r"(?<![\w.$])((?:window\.)?)location\.hash\b")
+MAIN_ASSETS = {"31"}  # assets that run in the main page (the site router); the others run in frames
+
+
+def route_frame(text):
+    return _ROUTE_FRAME.sub(lambda m: f"({m.group(1)}.IPH_ROUTE||{m.group(1)}.location).hash", text)
+
+
+def route_main(text):
+    return _ROUTE_MAIN.sub(lambda m: f"(window.IPH_ROUTE||{m.group(1)}location).hash", route_frame(text))
+
+
+def route_main_scripts(html):
+    """index.html: inline <script> blocks are main-page code; tool pages held in srcdoc attributes are frames."""
+    html = route_frame(html)
+    return re.sub(r"(<script(?![^>]*\bsrc=)[^>]*>)(.*?)(</script>)", lambda m: m.group(1) + route_main(m.group(2)) + m.group(3), html, flags=re.S)
+
+
 def vendorize(text):
     for cdn, (_, served) in VENDOR.items():
         text = text.replace(cdn, "/" + served)
@@ -156,6 +178,8 @@ def main(src, out):
             data = base64.b64decode(body)
         else:
             body = MARKER.sub(lambda mm: write_asset(mm.group(1), stack + (aid,)), body)
+            if ext == "js":
+                body = route_main(body) if aid in MAIN_ASSETS else route_frame(body)
             data = recolor(vendorize(body)).encode("utf-8")
         name = f"assets/{h(data)}.{ext}"
         (out / name).write_bytes(data)
@@ -170,7 +194,7 @@ def main(src, out):
         pages[path] = replace_once(pages[path], old, new, path)
     page_url = {}
     for path, body in pages.items():
-        body = recolor(vendorize(MARKER.sub(lambda mm: asset_url[mm.group(1)], body)))
+        body = recolor(vendorize(route_frame(MARKER.sub(lambda mm: asset_url[mm.group(1)], body))))
         data = body.encode("utf-8")
         name = f"pages/{h(data)}.html"
         (out / name).write_bytes(data)
@@ -187,7 +211,10 @@ def main(src, out):
         if f.is_dir():  # e.g. static/badges -> /badges/
             shutil.copytree(f, out / f.name)
         elif f.suffix in TEXT_EXT:
-            (out / f.name).write_text(recolor(f.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+            text = f.read_text(encoding="utf-8")
+            if f.suffix == ".js" and f.name != "route.js":
+                text = route_main(text)
+            (out / f.name).write_text(recolor(text), encoding="utf-8", newline="\n")
         else:
             shutil.copyfile(f, out / f.name)
 
@@ -230,6 +257,9 @@ def main(src, out):
     for old, new in MAIN_PATCHES:  # edits to the main document (e.g. Members Chat)
         html = replace_once(html, old, new, "index.html")
     html = vendorize(html)
+    html = route_main_scripts(html)
+    # The clean-address router runs before anything else reads the address.
+    html = replace_once(html, "<head>", '<head><script src="/route.js"></script>', "index.html")
 
     # Large inline images in markup/CSS become cacheable files. Images held in JavaScript string
     # constants stay inline, since code may draw them onto a canvas or into a PDF.

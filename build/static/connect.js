@@ -47,11 +47,26 @@
     if (key === u.id || key === u.username) return 'self';
     return C.byUser.get(key) || C.byId.get(key) || 'none';
   }
+  // The buttons change at once (Connect -> Pending · Withdraw, and so on); the server's answer then replaces the
+  // guess, or a failed request puts the lists back as they were.
+  function guess(kind, username) {
+    const all = [...C.connections, ...C.incoming, ...C.outgoing];
+    const person = all.find(p => p.username === username) || { username, name: '' };
+    const drop = l => l.filter(p => p.username !== username);
+    const d = { connections: drop(C.connections), incoming: drop(C.incoming), outgoing: drop(C.outgoing) };
+    if (kind === 'accept' || (kind === 'request' && C.incoming.some(p => p.username === username))) d.connections.push(person);
+    else if (kind === 'request') d.outgoing.push(person);
+    setLists(d);
+  }
   async function act(kind, username) {
     if (!me()) { signIn(); throw new Error('Please sign in first.'); }
-    const d = await api('POST', '/api/connections/' + kind, { username });
-    setLists(d);
-    return d;
+    const before = { connections: C.connections, incoming: C.incoming, outgoing: C.outgoing };
+    guess(kind, username);
+    try {
+      const d = await api('POST', '/api/connections/' + kind, { username });
+      setLists(d);
+      return d;
+    } catch (e) { setLists(before); throw e; }
   }
   const CONNECT = {
     get loaded() { return C.loaded; },

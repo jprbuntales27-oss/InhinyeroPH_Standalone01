@@ -10,6 +10,8 @@
     "directory": "./public",
     "binding": "ASSETS",
     // Only API calls run the Worker; every other file is served directly.
+    // Addresses that are not a file also reach the Worker: page addresses such as /jobs get index.html there
+    // (clean addresses, see servePage in src/worker.js and build/static/route.js).
     "run_worker_first": ["/api/*"]
   },
   // Keep the inhinyeroph.thryvoprints.workers.dev address on: wrangler disables it when routes are set unless this is true.

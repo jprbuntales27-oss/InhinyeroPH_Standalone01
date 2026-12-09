@@ -428,7 +428,7 @@
     }
   }
 
-  // Deep links: /#post-<id> opens that post at the top of the feed.
+  // Deep links: /post-<id> (or the older /#post-<id>) opens that post at the top of the feed.
   async function openShared() {
     const m = /^#post-([\w-]{4,40})$/.exec(location.hash);
     if (!m) return;
@@ -796,7 +796,7 @@
   }
 
   async function share(p) {
-    const url = location.origin + '/#post-' + p.id;
+    const url = window.IPH_ROUTE ? window.IPH_ROUTE.url('#post-' + p.id) : location.origin + '/#post-' + p.id;
     try { await navigator.clipboard.writeText(url); toast('Link copied. Paste it anywhere to share this post.'); }
     catch (_) {
       const d = dialog('Share post', `<label class="iphf-field">Copy this link<input readonly value="${esc(url)}"></label><div class="iphf-dactions"><button type="button" class="cancel" data-close>Done</button></div>`);
