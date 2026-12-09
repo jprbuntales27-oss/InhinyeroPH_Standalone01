@@ -265,3 +265,13 @@ Database change: run `0015_message_media.sql` remotely before deploying (`wrangl
 - `POST /api/dm/messages` accepts `media` (the upload id); the text is then optional. Notifications say "Sent a photo" / "Sent a video".
 - `GET /api/dm/media/:id` serves the file only to members of that conversation, with byte ranges for video, and only while the message is not removed. "Delete for everyone" also deletes the file.
 - `build/static/messenger.js` / `messenger.css`: photo button in the message box, preview before sending with remove, upload progress on the message, photos open full size, videos play in the chat (and keep playing when new messages arrive). Inbox shows "📷 Photo" / "🎥 Video" for a message with no text. Photo/video messages can be deleted but not edited.
+
+## Voice messages
+Database change: run `0016_message_voice.sql` remotely before deploying (adds `dm_messages.media_d`, the recording length).
+- `POST /api/dm/media?kind=voice&d=` accepts browser recordings: WebM/Opus (Chrome, Edge, Firefox), MP4/AAC (Safari) or Ogg, up to 10 MB. Stored and protected like message photos and videos (`dm_media`, R2 `dm/<id>`).
+- `build/static/messenger.js` / `messenger.css`: microphone button in the message box. Recording shows a red dot, timer, cancel and send; it stops and sends at 5 minutes, is discarded when leaving the conversation, and needs at least 1 second. Messages show a play/pause player with a seekable bar and the length; one plays at a time. Inbox shows "🎤 Voice message"; notifications say "Sent a voice message".
+
+## Message sound and alerts in background tabs
+No database change.
+- `build/static/connect.js`: the live check keeps running while the tab is hidden (every 20 s for the first 30 minutes hidden, then every minute), so the message sound still plays when another tab or app is in front. Optional computer alerts (`Notification`): when the tab is hidden, new notifications show as a system alert (one per notification even with several tabs open); clicking it opens the site at that item. Switched on with the bell button at the top of Connect (`iph_desktop_alerts`); the browser asks permission once.
+- `build/static/messenger.js`: with several tabs open, only the first tab to see a new unread total chimes (`iph_msg_dinged`).

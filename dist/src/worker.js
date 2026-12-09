@@ -1067,7 +1067,7 @@ function dmPerson(row) {
 const dmMessage = (r, me, rx) => ({
   id: r.id, threadId: r.thread_id, mine: r.sender_id === me.id, sender: r.sender_id, body: r.deleted ? '' : r.body,
   deleted: !!r.deleted, edited: !r.deleted && !!r.edited_at, created: r.created_at, updated: r.updated_at, reactions: r.deleted ? [] : (rx && rx[r.id]) || [],
-  media: r.deleted || !r.media_id ? null : { id: r.media_id, kind: r.media_kind, w: r.media_w || 0, h: r.media_h || 0 },
+  media: r.deleted || !r.media_id ? null : { id: r.media_id, kind: r.media_kind, w: r.media_w || 0, h: r.media_h || 0, d: r.media_d || 0 },
 });
 // When the member last deleted this conversation for themselves (0 = never): older messages stay hidden from them.
 async function dmClearedAt(env, threadId, userId) {
@@ -1288,14 +1288,14 @@ async function dmRoute(req, env, url, path, method) {
     await note(env, `dm-day:${user.id}`);
     const id = newId('n'), now = Date.now();
     const stmts = [
-      env.DB.prepare('INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_id, media_kind, media_w, media_h) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(id, thread.id, user.id, body, now, now, media ? media.id : null, media ? media.kind : null, media ? media.width : null, media ? media.height : null),
+      env.DB.prepare('INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_id, media_kind, media_w, media_h, media_d) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, thread.id, user.id, body, now, now, media ? media.id : null, media ? media.kind : null, media ? media.width : null, media ? media.height : null, media ? media.duration : null),
       env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, thread.id),
     ];
     if (media) stmts.push(env.DB.prepare('UPDATE dm_media SET message_id = ? WHERE id = ?').bind(id, media.id));
     await env.DB.batch(stmts);
     await dmMarkRead(env, thread.id, user.id, now);
-    const preview = body || (media ? (media.kind === 'video' ? 'Sent a video' : 'Sent a photo') : '');
+    const preview = body || (media ? (media.kind === 'video' ? 'Sent a video' : media.kind === 'voice' ? 'Sent a voice message' : 'Sent a photo') : '');
     if (thread.is_group) await notifyGroup(env, thread, user.id, preview);
     else await notifyMessage(env, otherId, user.id, preview);
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id).first();
@@ -1801,24 +1801,34 @@ async function feedVideoUpload(req, env, url) {
   return json({ id, w, h });
 }
 
+// Voice messages recorded in the browser: WebM/Opus (Chrome, Edge, Firefox), MP4/AAC (Safari) or Ogg. Up to 5 minutes.
+const DM_VOICE_MAX = 10 * 1024 * 1024;
+const DM_VOICE_TYPES = {
+  'audio/webm': b => b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3,
+  'audio/mp4': b => b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70,
+  'audio/ogg': b => b[0] === 0x4f && b[1] === 0x67 && b[2] === 0x67 && b[3] === 0x53,
+};
 async function dmMediaUpload(req, env, url, user) {
   needName(user);
   if (!env.MEDIA) fail(503, 'Photo and video sending is not available right now.');
-  const kind = url.searchParams.get('kind') === 'video' ? 'video' : 'photo';
+  const k = url.searchParams.get('kind'), kind = k === 'video' || k === 'voice' ? k : 'photo';
   const mime = String(req.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
-  const types = kind === 'video' ? FEED_VIDEO_TYPES : FEED_PHOTO_TYPES, max = kind === 'video' ? FEED_VIDEO_MAX : FEED_PHOTO_MAX;
-  if (!Object.hasOwn(types, mime)) fail(415, kind === 'video' ? 'Videos must be MP4, WebM or MOV.' : 'Photos must be JPG, PNG or WebP.');
-  if (Number(req.headers.get('Content-Length') || 0) > max) fail(413, kind === 'video' ? 'That video is larger than 50 MB.' : 'That photo is too large.');
+  const types = kind === 'video' ? FEED_VIDEO_TYPES : kind === 'voice' ? DM_VOICE_TYPES : FEED_PHOTO_TYPES;
+  const max = kind === 'video' ? FEED_VIDEO_MAX : kind === 'voice' ? DM_VOICE_MAX : FEED_PHOTO_MAX;
+  const tooBig = kind === 'video' ? 'That video is larger than 50 MB.' : kind === 'voice' ? 'That voice message is too long.' : 'That photo is too large.';
+  const wrongType = kind === 'video' ? 'Videos must be MP4, WebM or MOV.' : kind === 'voice' ? 'That recording format is not supported.' : 'Photos must be JPG, PNG or WebP.';
+  if (!Object.hasOwn(types, mime)) fail(415, wrongType);
+  if (Number(req.headers.get('Content-Length') || 0) > max) fail(413, tooBig);
   const limited = 'You have sent a lot of photos and videos recently. Please wait a while before sending another.';
   await throttle(env, [[`dm-media:${user.id}`, 40, 3600000, limited], [`dm-media-day:${user.id}`, 150, DAY, limited]]);
   const bytes = new Uint8Array(await req.arrayBuffer());
   if (bytes.length < 16) fail(400, 'The file is empty.');
-  if (bytes.length > max) fail(413, kind === 'video' ? 'That video is larger than 50 MB.' : 'That photo is too large.');
-  if (!types[mime](bytes)) fail(415, kind === 'video' ? 'That file is not an MP4, WebM or MOV video.' : 'That file is not a JPG, PNG or WebP photo.');
+  if (bytes.length > max) fail(413, tooBig);
+  if (!types[mime](bytes)) fail(415, kind === 'video' ? 'That file is not an MP4, WebM or MOV video.' : kind === 'voice' ? 'That file is not a voice recording.' : 'That file is not a JPG, PNG or WebP photo.');
   await note(env, `dm-media:${user.id}`);
   await note(env, `dm-media-day:${user.id}`);
   const q = url.searchParams, dim = v => Math.min(10000, Math.max(1, Math.round(Number(v) || 0)));
-  const w = dim(q.get('w')), h = dim(q.get('h')), duration = kind === 'video' ? Math.max(0, Math.min(36000, Number(q.get('d')) || 0)) : 0;
+  const w = dim(q.get('w')), h = dim(q.get('h')), duration = kind === 'photo' ? 0 : Math.max(0, Math.min(36000, Number(q.get('d')) || 0));
   const id = newId('a'), now = Date.now();
   await env.MEDIA.put(`dm/${id}`, bytes, { httpMetadata: { contentType: mime } });
   // Files attached but never sent are removed after a day (file and row).

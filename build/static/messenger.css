@@ -280,3 +280,24 @@ dialog.ims-lightbox::backdrop { background: rgba(0,0,0,.86); }
 dialog.ims-lightbox img { display: block; max-width: 96vw; max-height: 92vh; border-radius: 10px; }
 dialog.ims-lightbox button { position: fixed; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; display: grid; place-items: center; cursor: pointer; }
 dialog.ims-lightbox button .ims-i { width: 20px; height: 20px; }
+
+/* Voice messages */
+.ims-mic-btn .ims-i { width: 21px; height: 21px; }
+.ims-compose { position: relative; }
+.ims-compose.recording > :not(.ims-rec) { visibility: hidden; }
+.ims-rec { position: absolute; inset: 6px 10px 10px 8px; display: flex; align-items: center; gap: 10px; background: #fff; }
+.ims-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #e5293e; animation: imsRec 1.2s infinite; flex: none; }
+@keyframes imsRec { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.ims-rec-time { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 14px; color: var(--m-ink); }
+.ims-rec-note { flex: 1; font-size: 13px; color: var(--m-muted); }
+.ims-rec-send { margin-left: auto; }
+.ims-voice { position: relative; display: flex; align-items: center; gap: 10px; width: 220px; max-width: 100%; padding: 8px 12px 8px 8px; border-radius: 20px; background: #f0f0f3; color: var(--m-ink); }
+.ims-msg.mine .ims-voice { background: linear-gradient(180deg, var(--m-blue-2), var(--m-blue)); color: #fff; }
+.ims-voice audio { display: none; }
+.ims-voice-play { width: 32px; height: 32px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; flex: none; background: #fff; color: var(--m-blue); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.ims-voice-play .ims-i { width: 18px; height: 18px; }
+.ims-voice-track { flex: 1; height: 24px; display: flex; align-items: center; cursor: pointer; position: relative; }
+.ims-voice-track::before { content: ''; position: absolute; left: 0; right: 0; height: 4px; border-radius: 4px; background: currentColor; opacity: .25; }
+.ims-voice-fill { position: relative; height: 4px; border-radius: 4px; background: currentColor; width: 0; }
+.ims-voice-time { font-size: 12px; font-variant-numeric: tabular-nums; min-width: 32px; text-align: right; opacity: .9; }
+.ims-voice .ims-up { left: 50px; right: 12px; bottom: 4px; height: 3px; }

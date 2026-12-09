@@ -326,13 +326,15 @@
 
   // ---------------------------------------------------------------- live updates
   // One small request (/api/live: new notifications + unread messages) every 5 s while the page is visible, every
-  // 30 s after 5 minutes without any mouse or keyboard use, and none while the tab is hidden (it checks again as
-  // soon as the tab is shown). When the notification count goes up, the list is loaded and the newest one pops up as
+  // 30 s after 5 minutes without any mouse or keyboard use. While the tab is hidden (another tab or app in front) it
+  // still checks, every 20 s for the first 30 minutes and then every minute, so the message sound and the optional
+  // computer alert still come; it checks at once when the tab is shown again. When the notification count goes up, the list is loaded and the newest one pops up as
   // an alert; the unread-message count goes to Messages (messenger.js) as the 'iph:dm-count' event.
   const L = { timer: null, input: Date.now(), dm: -1, first: true, newest: 0 };
   const markInput = () => { const idle = Date.now() - L.input > 300000; L.input = Date.now(); if (idle) live(); };
   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(t => window.addEventListener(t, markInput, { passive: true, capture: true }));
-  const nextIn = () => (Date.now() - L.input > 300000 ? 30000 : 5000);
+  const nextIn = () => document.hidden ? (Date.now() - (L.hiddenAt || Date.now()) > 1800000 ? 60000 : 20000)
+    : (Date.now() - L.input > 300000 ? 30000 : 5000);
 
   function setTitle() {
     const n = N.unseen + Math.max(0, L.dm);
@@ -343,7 +345,7 @@
   async function live(now) {
     clearTimeout(L.timer);
     if (!me()) { setUnseen(0); L.dm = -1; setTitle(); return; }
-    if (now === true || !document.hidden) {
+    {
       try {
         const d = await api('GET', '/api/live');
         if (d.user) {
@@ -359,10 +361,15 @@
         }
       } catch (_) {}
     }
-    if (!document.hidden) L.timer = setTimeout(live, nextIn());
+    clearTimeout(L.timer);
+    L.timer = setTimeout(live, nextIn());
   }
   const poll = live;
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && me()) live(true); else clearTimeout(L.timer); });
+  document.addEventListener('visibilitychange', () => {
+    if (!me()) return;
+    if (!document.hidden) { L.hiddenAt = 0; live(true); }
+    else { L.hiddenAt = Date.now(); clearTimeout(L.timer); L.timer = setTimeout(live, nextIn()); }
+  });
   window.addEventListener('focus', () => { if (me()) live(true); });
 
   // Remember the newest notification already there when the page opened, so only later ones pop up.
@@ -382,7 +389,44 @@
     const showing = window.IPH_MESSENGER && window.IPH_MESSENGER.activeWith;
     const n = fresh.find(x => !(x.type === 'message' && x.actor && x.actor.username === showing));
     if (n && !N.open) alertCard(n, fresh.length);
+    if (document.hidden) fresh.slice(0, 3).forEach(systemAlert);
   }
+
+  // ---------------------------------------------------------------- computer alerts (optional)
+  // When the tab is hidden, a new notification also shows as a system alert (bottom corner on Windows, top right on
+  // Mac). Members switch this on with the bell button at the top of Connect; the browser asks for permission once.
+  const ALERT_KEY = 'iph_desktop_alerts';
+  const alertsOn = () => { try { return 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem(ALERT_KEY) === 'on'; } catch (_) { return false; } };
+  function systemAlert(n) {
+    if (!alertsOn()) return;
+    try {
+      const div = document.createElement('div'); div.innerHTML = textOf(n);
+      const title = n.type === 'announcement' ? 'InhinyeroPH announcement' : nameOf(n);
+      const body = div.textContent.replace(nameOf(n), '').replace(/^\s+/, '').replace(/^./, c => c.toUpperCase());
+      // The tag keeps one alert per notification even when several InhinyeroPH tabs are open.
+      const a = new Notification(title, { body: body || div.textContent, tag: 'iph-' + n.id, icon: (n.actor && n.actor.photo) || '/login-logo.png', silent: true });
+      a.onclick = () => {
+        window.focus(); a.close();
+        const item = N.items.find(x => x.id === n.id); if (item) item.read = true;
+        api('POST', '/api/notifications/read', { id: n.id }).catch(() => {});
+        follow(n);
+      };
+    } catch (_) {}
+  }
+  window.IPH_ALERTS = {
+    supported: () => 'Notification' in window,
+    on: alertsOn,
+    // Switch on (asking the browser's permission the first time) or off. Resolves to the new state, or 'denied'.
+    async toggle() {
+      if (!('Notification' in window)) return false;
+      if (alertsOn()) { localStorage.setItem(ALERT_KEY, 'off'); return false; }
+      let perm = Notification.permission;
+      if (perm === 'default') perm = await Notification.requestPermission();
+      if (perm !== 'granted') return 'denied';
+      localStorage.setItem(ALERT_KEY, 'on');
+      return true;
+    },
+  };
 
   // ---------------------------------------------------------------- pop-up alert
   const card = document.createElement('div');

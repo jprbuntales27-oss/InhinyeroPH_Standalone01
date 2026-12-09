@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   // The site's modal (dialog.js); the browser's own boxes if it is missing.
-  const dlg = () => window.IPH_DIALOG || { confirm: m => Promise.resolve(window.confirm(m)), choose: s => Promise.resolve(window.confirm(s.title) ? s.choices[0].value : null) };
+  const dlg = () => window.IPH_DIALOG || { alert: m => Promise.resolve(window.alert(m)), confirm: m => Promise.resolve(window.confirm(m)), choose: s => Promise.resolve(window.confirm(s.title) ? s.choices[0].value : null) };
   if (window.IPH_MESSENGER) return;
   const A = window.IPH_ACCOUNT || null;
   const me = () => (A && A.user) || null;
@@ -24,7 +24,11 @@
     group: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 13.6c3 .2 5.5 2.1 5.5 5"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     attach: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/>',
+    mic: '<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/>',
+    pause: '<path d="M8 6.5v11M16 6.5v11" stroke-width="3.2"/>',
     play: '<path d="M9 7.5v9l7.5-4.5z" fill="currentColor" stroke="none"/>',
+    bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
+    belloff: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0M4 4l16 16"/>',
     sound: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
     mute: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>',
     trash: '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>',
@@ -126,10 +130,19 @@
     } catch (_) {}
   }
   ['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, unlockAudio, { capture: true, passive: true }));
-  function ding() {
+  // count: the unread total that caused the chime. With several InhinyeroPH tabs open, the first tab to see a new
+  // total chimes and the others stay quiet (shared through localStorage).
+  function ding(count) {
     if (!soundOn() || !audio || audio.state !== 'running') return;
     const now = Date.now();
     if (now - lastDing < 1500) return; // one chime for a burst of messages
+    if (count != null) {
+      try {
+        const prev = JSON.parse(localStorage.getItem('iph_msg_dinged') || 'null');
+        if (prev && prev.n >= count && now - prev.at < 60000) return;
+        localStorage.setItem('iph_msg_dinged', JSON.stringify({ n: count, at: now }));
+      } catch (_) {}
+    }
     lastDing = now;
     const t0 = audio.currentTime + 0.01;
     [[784, 0], [1175, 0.12]].forEach(([f, d]) => {
@@ -143,13 +156,14 @@
     });
   }
   function soundBtn() {
-    const on = soundOn();
-    return `<button type="button" class="ims-icon" data-act="sound" aria-pressed="${on}" aria-label="${on ? 'Message sound on' : 'Message sound off'}" title="${on ? 'Message sound on (click to mute)' : 'Message sound off (click to turn on)'}">${ico(on ? 'sound' : 'mute')}</button>`;
+    const on = soundOn(), A = window.IPH_ALERTS;
+    const alertsBtn = A && A.supported() ? (() => { const a = A.on(); return `<button type="button" class="ims-icon" data-act="alerts" aria-pressed="${a}" aria-label="${a ? 'Computer alerts on' : 'Computer alerts off'}" title="${a ? 'Alerts on when this tab is in the background (click to turn off)' : 'Get an alert when this tab is in the background'}">${ico(a ? 'bell' : 'belloff')}</button>`; })() : '';
+    return alertsBtn + `<button type="button" class="ims-icon" data-act="sound" aria-pressed="${on}" aria-label="${on ? 'Message sound on' : 'Message sound off'}" title="${on ? 'Message sound on (click to mute)' : 'Message sound off (click to turn on)'}">${ico(on ? 'sound' : 'mute')}</button>`;
   }
 
   function setUnread(n) {
     // More unread than before (not the first count after loading the page): a new message arrived.
-    if (S.unreadKnown && n > S.unread) ding();
+    if (S.unreadKnown && n > S.unread) ding(n);
     S.unreadKnown = true;
     S.unread = n;
     const b = launcher.querySelector('.ims-badge');
@@ -165,6 +179,8 @@
   }
 
   function render() {
+    // Leaving the conversation (or closing Messages) while recording discards the recording.
+    if (rec && (!S.open || S.view !== 'thread' || S.thread !== rec.t)) stopRecording(false);
     if (!S.open) return;
     if (!me()) { renderGuest(); return; }
     if (S.view === 'thread' && S.thread) renderThread();
@@ -183,7 +199,7 @@
   function threadRow(t) {
     const last = t.last;
     const who = last && !last.mine && t.with.group ? firstName((t.with.members || []).find(m => m.id === last.sender)) : '';
-    const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : (last.mine ? 'You: ' : who ? who + ': ' : '') + (last.body ? last.body.replace(/\s+/g, ' ') : last.media ? (last.media.kind === 'video' ? '🎥 Video' : '📷 Photo') : '');
+    const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : (last.mine ? 'You: ' : who ? who + ': ' : '') + (last.body ? last.body.replace(/\s+/g, ' ') : last.media ? (last.media.kind === 'video' ? '🎥 Video' : last.media.kind === 'voice' ? '🎤 Voice message' : '📷 Photo') : '');
     const unread = t.unread > 0;
     const seenRow = last && last.mine && !last.deleted && t.theirRead >= last.created;
     return `<div class="ims-rowwrap"><button type="button" class="ims-row${unread ? ' unread' : ''}${S.thread && S.thread.id === t.id ? ' on' : ''}" data-thread="${esc(t.id)}">
@@ -328,7 +344,7 @@
         <div class="ims-emoji" hidden role="dialog" aria-label="Choose an emoji">${EMOJI.map(([g, list]) => `<p>${g}</p><div>${list.split(' ').map(x => `<button type="button" data-emoji="${x}" aria-label="${x}">${x}</button>`).join('')}</div>`).join('')}</div>
         <div class="ims-editbar" hidden><span>${ico('edit')} Editing message. Saving sends it again.</span><button type="button" data-act="editcancel">Cancel</button></div>
         <div class="ims-tray" hidden></div>
-        <form class="ims-compose"><button type="button" class="ims-icon ims-attach-btn" data-act="attach" aria-label="Send a photo or video" title="Photo or video">${ico('attach')}</button><input type="file" class="ims-file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/webm,video/quicktime" hidden><button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
+        <form class="ims-compose"><button type="button" class="ims-icon ims-attach-btn" data-act="attach" aria-label="Send a photo or video" title="Photo or video">${ico('attach')}</button><input type="file" class="ims-file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/webm,video/quicktime" hidden><button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><button type="button" class="ims-icon ims-mic-btn" data-act="record" aria-label="Record a voice message" title="Voice message">${ico('mic')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
         <button type="submit" class="ims-send" aria-label="Send" disabled>${ico('send')}</button></form></div>`;
       const ta = panel.querySelector('.ims-input'); ta.value = draftText; grow(ta); panel.querySelector('.ims-send').disabled = !canSend(t, ta);
       if (t.with.gone) { ta.disabled = true; ta.placeholder = 'This member is no longer on InhinyeroPH'; }
@@ -336,9 +352,11 @@
     } else if (hadFocus) { /* keep focus and caret where they are */ }
     const box = panel.querySelector('.ims-msgs');
     // Keep the photos and videos already on screen, so a video that is playing does not restart when the list redraws.
-    const keep = new Map([...box.querySelectorAll('.ims-media video, .ims-media img')].map(el => [el.getAttribute('src'), el]));
+    const KEEP = '.ims-media video, .ims-media img, .ims-voice';
+    const keyOf = el => el.dataset.src || el.getAttribute('src');
+    const keep = new Map([...box.querySelectorAll(KEEP)].map(el => [keyOf(el), el]));
     box.innerHTML = messagesHtml(t);
-    if (keep.size) box.querySelectorAll('.ims-media video, .ims-media img').forEach(el => { const old = keep.get(el.getAttribute('src')); if (old) el.replaceWith(old); });
+    if (keep.size) box.querySelectorAll(KEEP).forEach(el => { const old = keep.get(keyOf(el)); if (old && old.className === el.className) el.replaceWith(old); });
     if (t.loadingOlder === 'done') { box.scrollTop = box.scrollHeight - prevHeight + prevTop; t.loadingOlder = false; }
     else if (atBottom || t.stick) { box.scrollTop = box.scrollHeight; t.stick = false; }
     else box.scrollTop = prevTop;
@@ -445,6 +463,7 @@
   // ---------------------------------------------------------------- photos and videos
   const VIDEO_MAX = 50 * 1024 * 1024;
   const mediaUrl = m => m.local || '/api/dm/media/' + encodeURIComponent(m.id);
+  const clock = sec => { sec = Math.max(0, Math.round(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
   const canSend = (t, ta) => !!t && !t.with.gone && (!!ta.value.trim() || !!(t.attach && t.attach.ready && !S.editing));
   function mediaBox(md) {
     // Shown at most 240 x 300 px, keeping the shape of the photo or video.
@@ -453,6 +472,7 @@
   }
   function mediaHtml(m) {
     const md = m.media, up = m.pending && md.local ? `<span class="ims-up"><span data-up="${esc(m.id)}" style="width:${Math.round((md.progress || 0) * 100)}%"></span></span>` : '';
+    if (md.kind === 'voice') return voiceHtml(m);
     if (md.kind === 'video') return `<span class="ims-media" style="${mediaBox(md)}"><video src="${esc(mediaUrl(md))}" controls playsinline preload="metadata" aria-label="Video"></video>${up}</span>`;
     return `<button type="button" class="ims-media" style="${mediaBox(md)}" ${md.local ? '' : `data-media-open="${esc(md.id)}"`} aria-label="Open photo" title="${esc(fullTime(m.created))}"><img src="${esc(mediaUrl(md))}" alt="Photo" loading="lazy">${up}</button>`;
   }
@@ -520,11 +540,108 @@
       : a.kind === 'video' ? `<video src="${esc(a.url)}" muted playsinline preload="metadata"></video><span class="ims-tray-play">${ico('play')}</span>` : `<img src="${esc(a.url)}" alt="">`;
     tray.innerHTML = `<span class="ims-tray-thumb">${thumb}<button type="button" data-act="unattach" aria-label="Remove ${a.kind}" title="Remove">${ico('close')}</button></span><span class="ims-tray-note">${a.ready ? (a.kind === 'video' ? 'Video ready to send' : 'Photo ready to send') + '. Add a message or press Send.' : 'Preparing…'}</span>`;
   }
+  // ---------------------------------------------------------------- voice messages
+  const VOICE_SECONDS = 5 * 60;
+  function voiceHtml(m) {
+    const md = m.media, src = mediaUrl(md);
+    const up = m.pending && md.local ? `<span class="ims-up"><span data-up="${esc(m.id)}" style="width:${Math.round((md.progress || 0) * 100)}%"></span></span>` : '';
+    return `<span class="ims-voice" data-src="${esc(src)}" data-d="${md.d || 0}" title="${esc(fullTime(m.created))}">
+      <button type="button" class="ims-voice-play" aria-label="Play voice message">${ico('play')}</button>
+      <span class="ims-voice-track" role="slider" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ims-voice-fill"></span></span>
+      <span class="ims-voice-time">${clock(md.d)}</span>${up}<audio src="${esc(src)}" preload="metadata"></audio></span>`;
+  }
+  const voiceLen = (box, a) => (isFinite(a.duration) && a.duration > 0 ? a.duration : Number(box.dataset.d) || 0);
+  function voiceUpdate(box) {
+    const a = box.querySelector('audio'), len = voiceLen(box, a), pct = len ? Math.min(100, a.currentTime / len * 100) : 0;
+    box.querySelector('.ims-voice-fill').style.width = pct + '%';
+    box.querySelector('.ims-voice-track').setAttribute('aria-valuenow', String(Math.round(pct)));
+    box.querySelector('.ims-voice-time').textContent = clock(a.paused && !a.currentTime ? len : a.paused ? a.currentTime : len - a.currentTime);
+    const btn = box.querySelector('.ims-voice-play');
+    btn.innerHTML = ico(a.paused ? 'play' : 'pause');
+    btn.setAttribute('aria-label', a.paused ? 'Play voice message' : 'Pause voice message');
+    box.classList.toggle('playing', !a.paused);
+  }
+  function toggleVoice(box) {
+    const a = box.querySelector('audio');
+    if (a.paused) {
+      document.querySelectorAll('.ims-voice audio').forEach(x => { if (x !== a && !x.paused) x.pause(); }); // one at a time
+      a.play().catch(() => { S.err = 'This voice message could not be played.'; render(); });
+    } else a.pause();
+  }
+  function seekVoice(box, e) {
+    const a = box.querySelector('audio'), len = voiceLen(box, a), r = e.target.closest('.ims-voice-track').getBoundingClientRect();
+    if (!len) return;
+    a.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * len;
+    voiceUpdate(box);
+  }
+  // Audio events do not bubble, so listen in the capture phase for every player in the panel.
+  ['play', 'pause', 'timeupdate', 'ended', 'loadedmetadata'].forEach(type => panel.addEventListener(type, e => {
+    const box = e.target.closest && e.target.closest('.ims-voice');
+    if (!box) return;
+    if (type === 'ended') e.target.currentTime = 0;
+    voiceUpdate(box);
+  }, true));
+
+  // Recording: the message box turns into a recording bar (red dot, timer, cancel, send).
+  var rec = null; // var: render() may run before this line during start-up
+  function recMime() {
+    for (const m of ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/webm']) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
+    return '';
+  }
+  async function startRecording() {
+    const t = S.thread;
+    if (!t || rec || S.editing || t.with.gone || t.connected === false) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { S.err = 'Voice messages are not supported in this browser.'; render(); return; }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch (e) { S.err = e && e.name === 'NotAllowedError' ? 'Allow microphone access in your browser to record a voice message.' : 'No microphone was found.'; render(); return; }
+    if (S.thread !== t) { stream.getTracks().forEach(x => x.stop()); return; }
+    const mime = recMime(), mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined), parts = [];
+    rec = { t, mr, stream, parts, start: Date.now(), send: false };
+    mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+    mr.onstop = () => finishRecording(rec);
+    mr.start(250);
+    S.err = ''; render();
+    const form = panel.querySelector('.ims-compose');
+    form.classList.add('recording');
+    const bar = document.createElement('div');
+    bar.className = 'ims-rec';
+    bar.innerHTML = `<button type="button" class="ims-icon" data-act="rec-cancel" aria-label="Cancel recording" title="Cancel">${ico('trash')}</button>
+      <span class="ims-rec-dot" aria-hidden="true"></span><span class="ims-rec-time" role="timer" aria-live="off">0:00</span><span class="ims-rec-note">Recording…</span>
+      <button type="button" class="ims-send ims-rec-send" data-act="rec-send" aria-label="Send voice message">${ico('send')}</button>`;
+    form.appendChild(bar);
+    rec.timer = setInterval(() => {
+      const sec = (Date.now() - rec.start) / 1000, el = panel.querySelector('.ims-rec-time');
+      if (el) el.textContent = clock(sec);
+      if (sec >= VOICE_SECONDS) stopRecording(true); // 5-minute limit: send what was recorded
+    }, 250);
+  }
+  function stopRecording(send) {
+    if (!rec) return;
+    rec.send = send;
+    clearInterval(rec.timer);
+    if (rec.mr.state !== 'inactive') rec.mr.stop(); else finishRecording(rec);
+  }
+  function finishRecording(r) {
+    if (!r || r !== rec) return;
+    rec = null;
+    r.stream.getTracks().forEach(x => x.stop());
+    const form = panel.querySelector('.ims-compose');
+    if (form) { form.classList.remove('recording'); form.querySelector('.ims-rec')?.remove(); }
+    const d = (Date.now() - r.start) / 1000;
+    if (!r.send) return;
+    if (d < 1 || !r.parts.length) { S.err = 'That recording was too short.'; render(); return; }
+    const type = (r.mr.mimeType || r.parts[0].type || 'audio/webm').split(';')[0];
+    const blob = new Blob(r.parts, { type });
+    if (S.thread !== r.t) return;
+    send('', null, { kind: 'voice', body: blob, type, d: Math.min(d, VOICE_SECONDS), w: 1, h: 1, url: URL.createObjectURL(blob), ready: true });
+  }
+
   // Upload with progress (fetch cannot report upload progress).
   function uploadMedia(att, onProgress) {
     return new Promise((ok, no) => {
       const x = new XMLHttpRequest();
-      x.open('POST', `/api/dm/media?kind=${att.kind}&w=${att.w}&h=${att.h}${att.kind === 'video' ? '&d=' + (att.d || 0).toFixed(1) : ''}`);
+      x.open('POST', `/api/dm/media?kind=${att.kind}&w=${att.w || 1}&h=${att.h || 1}${att.kind !== 'photo' ? '&d=' + (att.d || 0).toFixed(1) : ''}`);
       x.withCredentials = true;
       x.setRequestHeader('Content-Type', att.type);
       x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
@@ -635,7 +752,7 @@
     const t = S.thread; if (!t || (!body && !att)) return;
     const tempId = retryId || 'tmp' + Math.random().toString(36).slice(2);
     const temp = { id: tempId, mine: true, body, created: Date.now(), updated: 0, pending: true, att,
-      media: att ? { kind: att.kind, w: att.w, h: att.h, local: att.url, progress: 0 } : null };
+      media: att ? { kind: att.kind, w: att.w, h: att.h, d: att.d || 0, local: att.url, progress: 0 } : null };
     t.messages.set(tempId, temp);
     t.stick = true; S.err = ''; render();
     try {
@@ -792,6 +909,7 @@
   }
   function close() {
     if (S.thread) { const ta = panel.querySelector('.ims-input'); if (ta) S.thread.draft = ta.value; }
+    if (rec) stopRecording(false);
     S.open = false; panel.hidden = true; launcher.setAttribute('aria-expanded', 'false');
     document.documentElement.classList.remove('ims-open');
     poll(); launcher.focus();
@@ -809,6 +927,13 @@
       if (a === 'delthread') { if (S.thread && S.thread.id) clearThread(S.thread.id); return; }
       if (a === 'back') { stopEdit(false); S.view = 'inbox'; S.thread = null; S.query = ''; S.err = ''; delete panel.dataset.thread; render(); loadInbox(); poll(); return; }
       if (a === 'new') { S.view = 'new'; S.query = ''; S.peopleFor = null; render(); findPeople(); return; }
+      if (a === 'alerts') {
+        window.IPH_ALERTS.toggle().then(r => {
+          if (r === 'denied') dlg().alert('Your browser is blocking alerts from InhinyeroPH. Allow notifications for this site in the browser settings (the icon at the left of the address bar), then try again.', { title: 'Alerts are blocked' });
+          render();
+        });
+        return;
+      }
       if (a === 'sound') { try { localStorage.setItem(SOUND_KEY, soundOn() ? 'off' : 'on'); } catch (_) {} unlockAudio(); if (soundOn()) { lastDing = 0; ding(); } render(); return; }
       if (a === 'newgroup') { S.view = 'group'; S.query = ''; S.peopleFor = null; S.pick = new Set(); S.gname = ''; S.err = ''; render(); findPeople(); return; }
       if (a === 'gcreate') { createGroup(); return; }
@@ -854,6 +979,13 @@
     if (un) { if (S.editing === un.dataset.unsend) stopEdit(true); unsend(un.dataset.unsend); return; }
     const dt = e.target.closest('[data-delthread]');
     if (dt) { clearThread(dt.dataset.delthread); return; }
+    if (e.target.closest('[data-act="record"]')) { startRecording(); return; }
+    if (e.target.closest('[data-act="rec-cancel"]')) { stopRecording(false); return; }
+    if (e.target.closest('[data-act="rec-send"]')) { stopRecording(true); return; }
+    const vp = e.target.closest('.ims-voice-play');
+    if (vp) { toggleVoice(vp.closest('.ims-voice')); return; }
+    const vt = e.target.closest('.ims-voice-track');
+    if (vt) { seekVoice(vt.closest('.ims-voice'), e); return; }
     if (e.target.closest('[data-act="attach"]')) { if (!S.editing) panel.querySelector('.ims-file')?.click(); return; }
     if (e.target.closest('[data-act="unattach"]')) { dropAttach(S.thread); return; }
     const mo = e.target.closest('[data-media-open]');
