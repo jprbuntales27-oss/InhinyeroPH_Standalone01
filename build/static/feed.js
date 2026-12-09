@@ -190,7 +190,7 @@
       <div class="iphf-compose-opts"><button type="button" data-compose="photo">${ico('photo')}Photo</button>
       <button type="button" data-compose="video">${ico('video')}Video</button>
       <button type="button" data-compose="question">${ico('ask')}Ask</button>
-      <button type="button" data-compose="article">${ico('article')}Write article</button>
+      <button type="button" data-compose="article">${ico('article')}Write</button>
       <button type="button" data-compose="calculation">${ico('calc')}Share calculation</button></div>`;
   }
 

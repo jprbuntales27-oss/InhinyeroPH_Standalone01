@@ -17,7 +17,7 @@
     jobs: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18m-11 0v2h4v-2"/>',
     // Messaging: a hexagonal speech bubble, shaped like a hex nut, with two lines of text. Our own mark, unlike the
     // round bubbles other sites use.
-    chat: '<path d="M12 2.5 19.8 7v9L12 20.5l-3.1-1.8L4.5 21.5l.9-4.8L4.2 16V7Z"/><path d="M8.6 10h6.8M8.6 13.4h4.4"/>',
+    chat: '<path d="M20 11.5c0 4.1-3.6 7.5-8 7.5-1.2 0-2.3-.2-3.3-.6L4 20l1.3-3.6C4.5 15 4 13.3 4 11.5 4 7.4 7.6 4 12 4s8 3.4 8 7.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',
     chart: '<path d="M3 3v18h18M7 16l4-5 4 2 5-7"/><path d="M16 6h4v4"/>',
     bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',

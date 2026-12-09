@@ -244,3 +244,10 @@ Run `migrations/0014_message_hidden.sql` on the remote database before deploying
 - Header labels: Academy, Community, Connect.
 - Member cards: avatar beside name, discipline · role and location, a "1st" mark on connections ("You" on your own card), badges, points and joined date, then two buttons.
 - CV Builder and Cover Letter Builder no longer repeat the site logo, their title and the "Careers / Jobs" link under the site header.
+
+## Round G: login page for visitors, emoticon shortcuts, "Write", new chat icon
+No database change.
+- `build/static/gate.js` (in `<head>` after dialog.js): visitors who are not signed in see only the login page (design "Blueprint Split", samples in `design/login-samples/`). It is drawn inside a shadow root, so the site's styles cannot change it. Sign in uses the account service; "Continue with Google" opens `/google` (hidden when no Google client ID is set). Register checks name, email, username and password, then opens the full registration form (`#members-register`, the one page open to visitors) with them filled in; the password stays in memory only. Signing in keeps the page that was asked for; signing out shows the login page again. This hides the site in the browser only: the public API (for example the feed) is still readable without signing in.
+- Emoticon shortcuts in every text box and message field (in dialog.js, so frames get them too): :) 🙂, :( 🙁, :D 😃, ;) 😉, :P 😛, :O 😮, <3 ❤️, :'( 😢, XD 😆 and more, when typed on their own. Links, passwords, e-mail and username fields are left alone; Backspace right after a change undoes it.
+- Feed: "Write article" is now "Write".
+- Chat icon (Messages, Connect): a rounded speech bubble.

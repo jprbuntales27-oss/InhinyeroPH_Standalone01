@@ -259,8 +259,9 @@ def main(src, out):
     html = vendorize(html)
     html = route_main_scripts(html)
     # The clean-address router runs before anything else reads the address; dialog.js replaces the browser's
-    # alert/confirm/prompt boxes (here and in every frame) before any code can call them.
-    html = replace_once(html, "<head>", '<head><script src="/route.js"></script><script src="/dialog.js"></script>', "index.html")
+    # alert/confirm/prompt boxes (here and in every frame) before any code can call them; gate.js shows only the
+    # login page to visitors who are not signed in.
+    html = replace_once(html, "<head>", '<head><script src="/route.js"></script><script src="/dialog.js"></script><script src="/gate.js"></script>', "index.html")
 
     # Large inline images in markup/CSS become cacheable files. Images held in JavaScript string
     # constants stay inline, since code may draw them onto a canvas or into a PDF.

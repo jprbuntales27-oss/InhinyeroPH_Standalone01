@@ -1,4 +1,5 @@
 /* InhinyeroPH dialogs: the site's own modal in place of the browser's alert / confirm / prompt boxes.
+ * Also emoticon shortcuts (:) becomes 🙂) in every text box; see the end of this file.
  *
  * window.IPH_DIALOG.alert(message, opts)    -> Promise<void>
  * window.IPH_DIALOG.confirm(message, opts)  -> Promise<boolean>
@@ -201,6 +202,7 @@
       w.IPH_DIALOG = API;
       w.__iphDialogs = API;
       watch(d);
+      emoticons(d);
     } catch (_) {}
   }
 
@@ -216,6 +218,88 @@
     const scan = () => d.querySelectorAll('iframe,frame').forEach(f => { try { if (f.contentDocument && f.contentDocument.readyState !== 'loading') install(f.contentWindow); } catch (_) {} });
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', scan, { once: true }); else scan();
   }
+
+  // ---------------------------------------------------------------- emoticon shortcuts
+  // Typing :) then a space (or Enter, or leaving the box) turns it into 🙂, in every text box and message field.
+  // Only a shortcut standing on its own: "a:)" or a link such as http:// is left as typed. Passwords, e-mail,
+  // numbers and links are never touched. Left out on purpose: B) (lists like "A) … B) …") and (y), (n) (math). Backspace right after a change puts the typed text back.
+  const EMOTICONS = [
+    [":'-(", '😢'], [":'(", '😢'], [':-)', '🙂'], [':)', '🙂'], [':-(', '🙁'], [':(', '🙁'], [':-D', '😃'], [':D', '😃'],
+    [';-)', '😉'], [';)', '😉'], [':-P', '😛'], [':P', '😛'], [':p', '😛'], [':-O', '😮'], [':O', '😮'], [':o', '😮'],
+    [':-*', '😘'], [':*', '😘'], [':-|', '😐'], [':|', '😐'], ['XD', '😆'], ['xD', '😆'],
+    ['^_^', '😊'], ['<3', '❤️'], ['</3', '💔'], [':+1:', '👍'], ['8-)', '😎'], [':thumbsup:', '👍'],
+    ['>:(', '😠'], ['o:)', '😇'], ['O:)', '😇'], ['-_-', '😑'], ['T_T', '😭'],
+  ].sort((a, b) => b[0].length - a[0].length);
+  const TEXT_TYPES = /^(text|search|)$/;
+  function emoField(el) {
+    if (!el || el.readOnly || el.disabled) return false;
+    if (el.tagName === 'TEXTAREA') return true;
+    return el.tagName === 'INPUT' && TEXT_TYPES.test((el.getAttribute('type') || '').toLowerCase()) && !/user|mail|url|code|phone|tel|zip|password/i.test((el.name || '') + ' ' + (el.id || '') + ' ' + (el.autocomplete || ''));
+  }
+  let lastSwap = null; // { el, at, typed, emoji } for Backspace to undo
+  // Replace a shortcut that ends at position `end` of the box's text. Returns true if it changed something.
+  function swap(el, end) {
+    const v = el.value;
+    for (const [code, emoji] of EMOTICONS) {
+      const start = end - code.length;
+      if (start < 0 || v.slice(start, end) !== code) continue;
+      if (start > 0 && !/\s/.test(v[start - 1])) continue;
+      const caret = el.selectionStart, shift = emoji.length - code.length;
+      el.value = v.slice(0, start) + emoji + v.slice(end);
+      const pos = caret >= end ? caret + shift : start + emoji.length;
+      try { el.setSelectionRange(pos, pos); } catch (_) {}
+      lastSwap = { el, at: start, typed: code, emoji };
+      el.dispatchEvent(new el.ownerDocument.defaultView.Event('input', { bubbles: true }));
+      return true;
+    }
+    return false;
+  }
+  // Every shortcut in the box that stands alone (space or start before it, space or end after it): for pasted text,
+  // and when a message is sent or the box is left.
+  const EMO_MAP = new Map(EMOTICONS);
+  const EMO_RE = new RegExp('(^|\\s)(' + EMOTICONS.map(([c]) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=\\s|$)', 'g');
+  function swapAll(el) {
+    const v = el.value;
+    if (!v) return false;
+    const out = v.replace(EMO_RE, (m, pre, code) => pre + EMO_MAP.get(code));
+    if (out === v) return false;
+    const fromEnd = v.length - el.selectionEnd;
+    el.value = out;
+    const pos = Math.max(0, out.length - fromEnd);
+    try { el.setSelectionRange(pos, pos); } catch (_) {}
+    lastSwap = null;
+    el.dispatchEvent(new el.ownerDocument.defaultView.Event('input', { bubbles: true }));
+    return true;
+  }
+  function emoticons(d) {
+    if (d.__iphEmo) return;
+    d.__iphEmo = true;
+    d.addEventListener('input', e => {
+      const el = e.target;
+      if (!e.isTrusted || !emoField(el) || el.selectionStart !== el.selectionEnd) return;
+      if (e.inputType === 'insertText' && /^\s$/.test(e.data || '')) { lastSwap = null; swap(el, el.selectionStart - 1); return; }
+      if (e.inputType === 'insertLineBreak' || (e.inputType === 'insertText' && e.data == null)) { lastSwap = null; swap(el, el.selectionStart - 1); return; }
+      if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop' || (e.inputType === 'insertText' && (e.data || '').length > 1)) { swapAll(el); return; }
+      if (e.inputType !== 'deleteContentBackward') lastSwap = null;
+    }, true);
+    // Enter sends a message before any space is typed: change the shortcut first (this runs before the page's own handler).
+    d.addEventListener('keydown', e => {
+      const el = e.target;
+      if (!emoField(el)) return;
+      if (e.key === 'Enter' && !e.isComposing && el.selectionStart === el.selectionEnd) { swap(el, el.selectionStart); swapAll(el); }
+      else if (e.key === 'Backspace' && lastSwap && lastSwap.el === el && el.selectionStart === lastSwap.at + lastSwap.emoji.length && el.selectionEnd === el.selectionStart
+        && el.value.slice(lastSwap.at, lastSwap.at + lastSwap.emoji.length) === lastSwap.emoji) {
+        e.preventDefault();
+        const { at, typed, emoji } = lastSwap; lastSwap = null;
+        el.value = el.value.slice(0, at) + typed + el.value.slice(at + emoji.length);
+        el.setSelectionRange(at + typed.length, at + typed.length);
+        el.dispatchEvent(new el.ownerDocument.defaultView.Event('input', { bubbles: true }));
+      } else if (e.key !== 'Shift') lastSwap = null;
+    }, true);
+    d.addEventListener('blur', e => { if (emoField(e.target)) swapAll(e.target); }, true);
+    d.addEventListener('submit', e => { e.target.querySelectorAll && e.target.querySelectorAll('textarea,input').forEach(el => { if (emoField(el)) swapAll(el); }); }, true);
+  }
+  window.IPH_EMOTICONS = EMOTICONS;
 
   install(window);
   void NATIVE;

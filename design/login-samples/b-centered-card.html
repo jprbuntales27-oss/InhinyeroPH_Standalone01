@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · InhinyeroPH (Sample B: Centered Card)</title>
+<style>
+:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--blue:#2563eb;--indigo:#4f46e5;--sun:#f5b301;--red:#e03131}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;background:#f6f7fb;position:relative;overflow-x:hidden}
+/* Philippine flag colours as soft light, and contour lines like a site survey */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(700px 500px at 8% 12%,rgba(37,99,235,.16),transparent 60%),radial-gradient(600px 460px at 92% 18%,rgba(245,179,1,.18),transparent 60%),radial-gradient(700px 520px at 85% 100%,rgba(224,49,49,.10),transparent 60%)}
+.bg svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+header,main,footer{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 32px}
+header img{height:60px;margin:-8px 0}
+header nav a{margin-left:22px;color:#4b5563;text-decoration:none;font-size:14px;font-weight:500}
+header nav a:hover{color:var(--ink)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 16px 40px}
+.card{width:100%;max-width:440px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 1px 2px rgba(17,24,39,.04),0 20px 50px rgba(17,24,39,.10);padding:34px 34px 28px}
+.mark{display:flex;justify-content:center;margin-bottom:18px}
+.mark img{height:46px}
+.card h1{margin:0;text-align:center;font-size:24px;letter-spacing:-.02em}
+.sub{margin:6px 0 22px;text-align:center;color:var(--muted)}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin-bottom:22px}
+.seg button{border:0;background:none;padding:12px 0;font:600 14.5px/1 inherit;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.seg button[aria-selected=true]{color:var(--indigo);border-bottom-color:var(--indigo)}
+label{display:block;font-size:13px;font-weight:600;color:#374151;margin:0 0 6px}
+.field{margin-bottom:15px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select{width:100%;height:46px;padding:0 14px;border:1px solid #d1d5db;border-radius:12px;font:inherit;color:inherit;background:#fff;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 4px rgba(79,70,229,.15)}
+.pw{position:relative}.pw button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--indigo);font:600 12.5px/1 inherit;cursor:pointer}
+.primary{width:100%;height:48px;border:0;border-radius:12px;background:var(--indigo);color:#fff;font:700 15px/1 inherit;cursor:pointer;margin-top:4px;box-shadow:0 10px 24px rgba(79,70,229,.25)}
+.primary:hover{background:#4338ca}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0;color:#9ca3af;font-size:12.5px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;height:46px;border:1px solid #dadce0;border-radius:12px;background:#fff;font:600 14.5px/1 inherit;color:#3c4043;cursor:pointer}
+.google:hover{background:#f9fafb}
+.fine{margin:14px 0 0;font-size:12.5px;color:#9ca3af;text-align:center}
+.switch{margin:18px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.switch a{color:var(--indigo);font-weight:600;text-decoration:none}
+.trust{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:22px auto 0;max-width:640px;color:#4b5563;font-size:13px}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust svg{width:17px;height:17px;color:var(--indigo)}
+footer{text-align:center;padding:18px;font-size:12.5px;color:#9ca3af}
+footer a{color:inherit;margin:0 9px;text-decoration:none}
+[hidden]{display:none!important}
+@media(max-width:560px){header{padding:14px 18px}header nav{display:none}.card{padding:26px 20px 22px;border-radius:18px}.row2{grid-template-columns:1fr}.trust{gap:12px 18px}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#94a3b8" stroke-width="1">
+    <path d="M-50 720c180-60 300-20 460-70s260-170 470-150 320 120 600 70" opacity=".35"/>
+    <path d="M-50 770c200-50 320-10 480-60s280-160 480-140 330 120 590 80" opacity=".28"/>
+    <path d="M-50 820c210-40 340 0 500-50s290-150 490-130 340 110 560 80" opacity=".2"/>
+    <path d="M-60 160c220 40 330-30 520 10s300 140 520 110 280-120 520-80" opacity=".3"/>
+    <path d="M-60 110c230 40 340-30 530 10s310 140 530 110 290-120 500-80" opacity=".22"/>
+  </svg>
+</div>
+<header><img src="logo.png" alt="InhinyeroPH"><nav><a href="#">About</a><a href="#">Contact</a></nav></header>
+<main>
+  <div style="width:100%;max-width:640px">
+    <div class="card">
+      <h1 id="title">Welcome back</h1>
+      <p class="sub" id="sub">Sign in to continue to your engineering community.</p>
+      <div class="seg" role="tablist"><button role="tab" aria-selected="true" data-tab="in">Sign in</button><button role="tab" aria-selected="false" data-tab="up">Register</button></div>
+
+      <form data-form="in" onsubmit="return false">
+        <div class="field"><label for="b-id">Email or username</label><input id="b-id" autocomplete="username" placeholder="juan.delacruz@email.com"></div>
+        <div class="field"><label for="b-pw">Password</label><div class="pw"><input id="b-pw" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" data-show>Show</button></div></div>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+      <form data-form="up" onsubmit="return false" hidden>
+        <div class="row2"><div class="field"><label for="b-fn">First name</label><input id="b-fn" autocomplete="given-name"></div><div class="field"><label for="b-ln">Last name</label><input id="b-ln" autocomplete="family-name"></div></div>
+        <div class="field"><label for="b-em">Email</label><input id="b-em" type="email" autocomplete="email" placeholder="you@email.com"></div>
+        <div class="field"><label for="b-ds">Engineering discipline</label><select id="b-ds"><option>Choose your discipline</option><option>Electrical Engineering</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Chemical Engineering</option><option>Electronics Engineering</option><option>Other</option></select></div>
+        <div class="field"><label for="b-pw2">Password</label><div class="pw"><input id="b-pw2" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" data-show>Show</button></div></div>
+        <button class="primary" type="submit">Create account</button>
+        <p class="fine">By creating an account you agree to the community guidelines and privacy policy.</p>
+      </form>
+
+      <div class="or">or</div>
+      <button class="google" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span data-g>Continue with Google</span></button>
+      <p class="switch" data-switch>New to InhinyeroPH? <a href="#" data-go="up">Create an account</a></p>
+    </div>
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H8l-4 4z"/></svg>Engineering forum</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h6M9 16h3"/></svg>Design tools</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg>Career Hub</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg>PRC board exam</span>
+    </div>
+  </div>
+</main>
+<footer>© InhinyeroPH · Engineering Hub for Filipino Engineers<br><a href="#">About</a><a href="#">Contact</a><a href="#">Privacy</a></footer>
+<script src="samples.js"></script>
+</body>
+</html>

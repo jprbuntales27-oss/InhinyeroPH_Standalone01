@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · InhinyeroPH (Sample A: Blueprint Split)</title>
+<style>
+:root{--navy:#0b1f4d;--navy2:#13307a;--blue:#1d4ed8;--ink:#0f172a;--muted:#5b6478;--line:#e3e7ef;--soft:#f5f7fb;--sun:#f5b301;--red:#d62828}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+.wrap{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+/* left: blueprint panel */
+.hero{position:relative;overflow:hidden;color:#e8eeff;background:radial-gradient(1200px 600px at 10% 0%,#1c3f99 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,#0a1840 100%);padding:44px 56px;display:flex;flex-direction:column}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(147,177,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(147,177,255,.09) 1px,transparent 1px),linear-gradient(rgba(147,177,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(147,177,255,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;pointer-events:none}
+.hero>*{position:relative}
+.drawing{position:absolute;right:-60px;bottom:-40px;width:520px;opacity:.35;pointer-events:none}
+.brand{display:inline-flex;align-items:center;background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);align-self:flex-start}
+.brand img{height:56px;display:block;margin:-6px -4px}
+.eyebrow{margin:64px 0 14px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9fb7ff}
+.hero h1{margin:0;font-size:42px;line-height:1.12;letter-spacing:-.02em;color:#fff;max-width:560px}
+.hero h1 span{color:var(--sun)}
+.lead{margin:18px 0 0;font-size:16.5px;color:#c6d3f5;max-width:520px}
+.feats{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;max-width:560px}
+.feats li{display:flex;gap:12px;align-items:flex-start}
+.feats svg{flex:none;width:36px;height:36px;padding:8px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#cfe0ff}
+.feats b{display:block;color:#fff;font-size:14.5px}
+.feats small{color:#a9b9e2;font-size:13px}
+.disc{margin-top:auto;padding-top:40px;font-size:12.5px;color:#9fb0dc}
+.disc .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.disc .chips span{padding:5px 11px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:#dbe5ff;background:rgba(255,255,255,.04)}
+/* right: form */
+.side{display:flex;flex-direction:column;justify-content:center;padding:40px 64px;background:#fff}
+.card{width:100%;max-width:420px;margin:0 auto}
+.card h2{margin:0;font-size:28px;letter-spacing:-.02em}
+.card .sub{margin:6px 0 24px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:22px}
+.tabs button{border:0;background:none;padding:10px;border-radius:9px;font:600 14px/1 inherit;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;height:46px;border:1px solid #dadce0;border-radius:10px;background:#fff;font:600 14.5px/1 inherit;color:#3c4043;cursor:pointer}
+.google:hover{background:#f8f9fb}
+.or{display:flex;align-items:center;gap:12px;margin:20px 0;color:#8a93a6;font-size:12.5px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+.field{margin-bottom:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select{width:100%;height:46px;padding:0 14px;border:1px solid #cfd6e3;border-radius:10px;font:inherit;color:inherit;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.14)}
+.pw{position:relative}.pw button{position:absolute;right:8px;top:8px;height:30px;padding:0 10px;border:0;border-radius:7px;background:var(--soft);font:600 12px/1 inherit;color:var(--muted);cursor:pointer}
+.primary{width:100%;height:48px;border:0;border-radius:10px;background:linear-gradient(180deg,#2457e6,#1d4ed8);color:#fff;font:700 15px/1 inherit;cursor:pointer;box-shadow:0 8px 20px rgba(29,78,216,.28);margin-top:6px}
+.primary:hover{filter:brightness(1.05)}
+.fine{margin:18px 0 0;font-size:12.5px;color:#8a93a6;text-align:center}
+.fine a,.switch a{color:var(--blue);font-weight:600;text-decoration:none}
+.switch{margin:22px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.foot{margin-top:40px;text-align:center;font-size:12px;color:#9aa3b5}
+.foot a{color:inherit;margin:0 8px}
+[hidden]{display:none!important}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}.hero{padding:28px 24px 36px}.eyebrow{margin-top:28px}.hero h1{font-size:30px}.feats,.lead{display:none}.disc{display:none}.hero h1{font-size:26px}.drawing{display:none}.side{padding:32px 22px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero" aria-label="About InhinyeroPH">
+    <span class="brand"><img src="logo.png" alt="InhinyeroPH"></span>
+    <p class="eyebrow">For Filipino engineers worldwide</p>
+    <h1>Connecting Filipino Engineers. <span>Advancing Engineering Excellence.</span></h1>
+    <p class="lead">A professional community where licensed and aspiring engineers share knowledge, solve problems together and grow their careers, in the Philippines and abroad.</p>
+    <ul class="feats">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H8l-4 4z"/></svg><div><b>Engineering forum</b><small>Ask, answer and discuss by discipline</small></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"/></svg><div><b>Design tools</b><small>Calculators, estimating and tool kits</small></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg><div><b>Career Hub</b><small>Openings, CV and cover letter builders</small></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg><div><b>PRC board exam</b><small>Schedules, trends and review</small></div></li>
+    </ul>
+    <div class="disc">Engineering disciplines on InhinyeroPH
+      <div class="chips"><span>Electrical</span><span>Mechanical</span><span>Civil &amp; Structural</span><span>HVAC</span><span>Plumbing &amp; Fire Protection</span><span>Instrumentation</span><span>Piping &amp; Process</span><span>Construction</span></div>
+    </div>
+    <svg class="drawing" viewBox="0 0 400 300" fill="none" stroke="#9fc0ff" stroke-width="1.2" aria-hidden="true">
+      <circle cx="250" cy="150" r="90"/><circle cx="250" cy="150" r="58"/><circle cx="250" cy="150" r="14"/>
+      <path d="M250 40v-20M250 280v-20M140 150h-20M380 150h-20M172 72l-14-14M342 242l-14-14M328 72l14-14M158 242l14-14"/>
+      <path d="M60 260h140M60 254v12M200 254v12" /><text x="112" y="250" fill="#9fc0ff" stroke="none" font-size="11" font-family="monospace">Ø 180</text>
+      <path d="M40 40l80 0 0 60-80 0z M40 70h80 M80 40v60" stroke-dasharray="4 4"/>
+    </svg>
+  </section>
+
+  <main class="side">
+    <div class="card">
+      <h2 id="title">Welcome back</h2>
+      <p class="sub" id="sub">Sign in to continue to your engineering community.</p>
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="in">Sign in</button><button role="tab" aria-selected="false" data-tab="up">Register</button></div>
+      <button class="google" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span data-g>Continue with Google</span></button>
+      <div class="or">or use your InhinyeroPH account</div>
+
+      <form data-form="in" onsubmit="return false">
+        <div class="field"><label for="a-id">Email or username</label><input id="a-id" autocomplete="username" placeholder="juan.delacruz@email.com"></div>
+        <div class="field"><label for="a-pw">Password</label><div class="pw"><input id="a-pw" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" data-show>Show</button></div></div>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+
+      <form data-form="up" onsubmit="return false" hidden>
+        <div class="row2"><div class="field"><label for="a-fn">First name</label><input id="a-fn" autocomplete="given-name"></div><div class="field"><label for="a-ln">Last name</label><input id="a-ln" autocomplete="family-name"></div></div>
+        <div class="field"><label for="a-em">Email</label><input id="a-em" type="email" autocomplete="email" placeholder="you@email.com"></div>
+        <div class="field"><label for="a-ds">Engineering discipline</label><select id="a-ds"><option>Choose your discipline</option><option>Electrical Engineering</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Chemical Engineering</option><option>Electronics Engineering</option><option>Other</option></select></div>
+        <div class="field"><label for="a-pw2">Password</label><div class="pw"><input id="a-pw2" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" data-show>Show</button></div></div>
+        <button class="primary" type="submit">Create account</button>
+        <p class="fine">By creating an account you agree to the community guidelines and privacy policy.</p>
+      </form>
+
+      <p class="switch" data-switch>New to InhinyeroPH? <a href="#" data-go="up">Create an account</a></p>
+      <p class="foot"><a href="#">About</a>·<a href="#">Contact</a>·<a href="#">Privacy</a></p>
+    </div>
+  </main>
+</div>
+<script src="samples.js"></script>
+</body>
+</html>
