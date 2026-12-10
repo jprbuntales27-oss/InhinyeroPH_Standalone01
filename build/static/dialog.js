@@ -174,6 +174,17 @@
   }
   const REPLAYABLE = e => e && ((e.type === 'click') || (e.type === 'submit') || (e.type === 'keydown' && e.key === 'Enter'));
 
+  // The Messages button sits in the bottom-right corner of every page: short "saved" messages (toasts) at the
+  // bottom of a page or a framed page are lifted above it. Every fixed toast on the site is bottom-anchored.
+  const TOAST_CSS = 'html body :is(.toast,#toast,.iphf-toast){bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}';
+  function liftToasts(d) {
+    try {
+      if (!d || d.getElementById('iph-toast-lift')) return;
+      const s = d.createElement('style');
+      s.id = 'iph-toast-lift'; s.textContent = TOAST_CSS;
+      (d.head || d.documentElement).appendChild(s);
+    } catch (_) {}
+  }
   function install(w) {
     let d;
     try { d = w.document; if (w.__iphDialogs === API) return; } catch (_) { return; } // another origin: leave it
@@ -203,6 +214,7 @@
       w.__iphDialogs = API;
       watch(d);
       emoticons(d);
+      if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', () => liftToasts(d), { once: true }); else liftToasts(d);
     } catch (_) {}
   }
 

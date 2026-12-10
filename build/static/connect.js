@@ -113,6 +113,7 @@
     announcement: ['#e8710a', '<path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/>'],
     message: ['#0071e3', '<path d="M12 2.5 19.8 7v9L12 20.5l-3.1-1.8L4.5 21.5l.9-4.8L4.2 16V7Z"/>'],
     feed_comment: ['#0071e3', '<path d="M4 5h16v11H9l-5 4z"/>'],
+    comment_reply: ['#0071e3', '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/>'],
     forum_reply: ['#8e44ad', '<path d="M4 5h16v11H9l-5 4z"/>'],
     feed_reaction: ['#e0457b', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
     comment_reaction: ['#e0457b', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
@@ -133,6 +134,7 @@
       case 'message': return `${who} sent you a message${q ? ': ' + q : '.'}`;
       case 'group_message': { const [g, t] = splitReact(n.text); return `${who} sent a message in <b>${esc(g || 'a group chat')}</b>${t ? ': “' + esc(t) + '”' : '.'}`; }
       case 'feed_comment': return `${who} commented on your post${q ? ': ' + q : '.'}`;
+      case 'comment_reply': return `${who} replied to your comment${q ? ': ' + q : '.'}`;
       case 'forum_reply': return `${who} replied to your forum discussion${q ? ': ' + q : '.'}`;
       case 'forum_vote': return `${who} found your forum reply helpful${q ? ': ' + q : '.'}`;
       case 'feed_reaction': case 'comment_reaction': {
@@ -255,7 +257,7 @@
   function follow(n) {
     close();
     switch (n.type) {
-      case 'feed_post': case 'feed_comment': case 'feed_reaction': case 'comment_reaction': go('#post-' + n.target); break;
+      case 'feed_post': case 'feed_comment': case 'comment_reply': case 'feed_reaction': case 'comment_reaction': go('#post-' + n.target); break;
       case 'forum_reply': case 'forum_vote': openThread(n.target); break;
       case 'forum_post': openThread(n.target); break;
       case 'group_message': if (window.IPH_MESSENGER && window.IPH_MESSENGER.openThreadId) window.IPH_MESSENGER.openThreadId(n.target); break;

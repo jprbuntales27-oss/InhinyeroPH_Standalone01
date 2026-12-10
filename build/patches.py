@@ -111,7 +111,7 @@ PATCHES = [
     # Account menu: real logout, password change, admin link, account deletion.
     ("33",
      "<button data-act=\"edit\" type=\"button\">Edit profile and privacy</button>",
-     "<button data-act=\"edit\" type=\"button\">Edit profile and privacy</button><button data-act=\"password\" type=\"button\">Change password</button>${IPH_ACC&&IPH_ACC.user&&IPH_ACC.user.role==='admin'?'<button data-act=\"admin\" type=\"button\">Admin</button>':''}"),
+     "<button data-act=\"edit\" type=\"button\">Profile settings and privacy</button><button data-act=\"password\" type=\"button\">Change password</button>${IPH_ACC&&IPH_ACC.user&&IPH_ACC.user.role==='admin'?'<button data-act=\"admin\" type=\"button\">Admin</button>':''}"),
     ("33", "Delete my local profile</button>", "Delete my account</button>"),
     ("33",
      "  logout:()=>{session=false;store('iph_member_session',false);renderAuth();toast('Logged out. Your profile stays saved in this browser.')},",
@@ -374,7 +374,7 @@ ACCOUNT_MENU = r"""if(!A.user){location.hash='#members-login';return}iphAccountM
      m.style.cssText='position:fixed;z-index:2147483000;top:'+(r.bottom+8)+'px;right:'+Math.max(8,innerWidth-r.right)+'px;min-width:220px;background:#fff;color:#1d1d1f;border:1px solid #e5e5ea;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:6px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif';
      const item=(act,label,color)=>'<button type="button" role="menuitem" data-acc="'+act+'" style="display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font:inherit;cursor:pointer;color:'+(color||'inherit')+'">'+label+'</button>';
      m.innerHTML='<div style="padding:8px 12px 10px;border-bottom:1px solid #eee;margin-bottom:4px"><strong>'+esc(p.name||u.username)+'</strong>'+(u.role==='admin'||u.role==='moderator'?'<div style="color:#6e6e73;font-size:12px">'+(u.role==='admin'?'Admin':'Moderator')+'</div>':'')+'</div>'
-      +item('profile','View my profile')+item('edit','Edit profile')+(u.role==='admin'?item('admin','Admin panel'):'')+item('logout','Log out','#c0392b');
+      +item('profile','View my profile')+item('edit','Profile settings')+(u.role==='admin'?item('admin','Admin panel'):'')+item('logout','Log out','#c0392b');
      m.querySelectorAll('button').forEach(x=>{x.onmouseenter=x.onfocus=()=>x.style.background='#f2f2f7';x.onmouseleave=x.onblur=()=>x.style.background='none'});
      const close=()=>{m.remove();btn.setAttribute('aria-expanded','false');document.removeEventListener('click',out,true);removeEventListener('keydown',key);removeEventListener('resize',close);removeEventListener('hashchange',close)};
      const out=ev=>{if(!m.contains(ev.target)&&!btn.contains(ev.target))close()},key=ev=>{if(ev.key==='Escape'){close();btn.focus()}};
@@ -2254,7 +2254,7 @@ PATCHES += [
   <div class="iph-pp">
     <section class="iph-pp-card iph-pp-top"><div class="iph-pp-cover"></div>
       <div class="iph-pp-id"><div class="iph-pp-av">${avatar(member,'lg')}${member.online||member.you?'<span class="iph-pp-on" title="Online now"></span>':''}</div>
-        <div class="iph-pp-actions">${own?'<button class="btn btn-primary btn-sm" data-act="edit" type="button">Edit profile</button>':`<span class="iph-conn" data-conn-user="${safe(member.username)}" data-conn-full></span><button class="btn btn-outline btn-sm" data-report="profile of ${safe(member.name)}" type="button">Report</button>`}</div></div>
+        <div class="iph-pp-actions">${own?'':`<span class="iph-conn" data-conn-user="${safe(member.username)}" data-conn-full></span><button class="btn btn-outline btn-sm" data-report="profile of ${safe(member.name)}" type="button">Report</button>`}</div></div>
       <div class="iph-pp-main"><h2>${safe(member.name)} ${tagOf(member)}</h2>
         ${headline?`<p class="iph-pp-head">${safe(headline)}</p>`:''}
         <p class="iph-pp-muted">${[location,member.school].filter(Boolean).map(safe).join(' · ')}</p>

@@ -803,6 +803,7 @@ async function forumRoute(req, env, path, method) {
   if (path === '/api/forum' && method === 'GET') return json(await forumPayload(env, await currentUser(req, env)));
   if (path === '/api/forum/threads' && method === 'POST') return createThread(req, env);
   if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/replies$/)) && method === 'POST') return createReply(req, env, m[1]);
+  if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/replies$/)) && method === 'GET') return json(await threadReplies(env, m[1], await currentUser(req, env)));
   if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/accept$/)) && method === 'POST') return acceptReply(req, env, m[1]);
   if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/close$/)) && method === 'POST') return closeThread(req, env, m[1]);
   if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/view$/)) && method === 'POST') {
@@ -855,6 +856,23 @@ async function forumPayload(env, user) {
     replies: byThread,
     myVotes: mine.results.map(r => r.reply_id),
     role: user ? user.role : 'guest',
+  };
+}
+// One discussion's replies, for the forum cards in the feed.
+async function threadReplies(env, threadId, user) {
+  const db = env.DB, thread = await liveThread(env, threadId);
+  const [rows, counts, mine] = await db.batch([
+    db.prepare('SELECT id, author_id, text, created_at FROM forum_replies WHERE thread_id = ? AND deleted = 0 ORDER BY created_at LIMIT 300').bind(threadId),
+    db.prepare('SELECT v.reply_id, COUNT(*) AS n FROM forum_votes v JOIN forum_replies r ON r.id = v.reply_id WHERE r.thread_id = ? AND r.deleted = 0 GROUP BY v.reply_id').bind(threadId),
+    db.prepare('SELECT v.reply_id FROM forum_votes v JOIN forum_replies r ON r.id = v.reply_id WHERE r.thread_id = ? AND v.user_id = ?').bind(threadId, user ? user.id : ''),
+  ]);
+  await freshMentions(env, rows.results, ['text']);
+  const helpful = Object.fromEntries(counts.results.map(r => [r.reply_id, r.n])), voted = new Set(mine.results.map(r => r.reply_id));
+  return {
+    closed: !!thread.closed, accepted: thread.accepted_reply_id || null, canReply: !!user && (!thread.closed || isMod(user)),
+    replies: rows.results.map(r => ({ id: r.id, author: r.author_id, date: r.created_at, text: r.text,
+      helpful: helpful[r.id] || 0, voted: voted.has(r.id), own: !!user && r.author_id === user.id })),
+    authors: await feedAuthors(env, rows.results.map(r => r.author_id)),
   };
 }
 function safeJsonArray(text) { try { const v = JSON.parse(text); return Array.isArray(v) ? v : []; } catch { return []; } }
@@ -910,6 +928,8 @@ async function createReply(req, env, threadId) {
   ]);
   await notifyOwner(env, thread.author_id, 'forum_reply', user.id, threadId, body);
   await notifyMentions(env, mentioned, user.id, 'reply', 'thread:' + threadId, body, [thread.author_id]);
+  // The feed's forum cards ask for just this discussion's replies (?view=thread); the Forum page gets the whole forum.
+  if (new URL(req.url).searchParams.get('view') === 'thread') return json({ ...(await threadReplies(env, threadId, user)), created: id });
   return json({ ...(await forumPayload(env, user)), created: id });
 }
 
@@ -1513,6 +1533,7 @@ const FEED_REACTIONS = ['like', 'celebrate', 'support', 'love', 'insightful', 'e
 const FEED_SELECT = `SELECT p.*,
     (SELECT COUNT(*) FROM feed_reactions x WHERE x.post_id = p.id) AS helpful,
     (SELECT COUNT(*) FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0) AS ncomments,
+    (SELECT COUNT(*) FROM forum_replies fr WHERE p.thread_id IS NOT NULL AND fr.thread_id = p.thread_id AND fr.deleted = 0) AS nreplies,
     (SELECT x.kind FROM feed_reactions x WHERE x.post_id = p.id AND x.user_id = ?) AS my_kind,
     (SELECT json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(x.kind = '${k}')`).join(', ')}) FROM feed_reactions x WHERE x.post_id = p.id) AS rkinds
   FROM feed_posts p`;
@@ -1628,7 +1649,7 @@ function feedPostView(r, user) {
     own: !!user && r.author_id === user.id,
     photo: r.photo_id ? { id: r.photo_id, w: r.photo_w, h: r.photo_h } : null,
     video: r.video_id ? { id: r.video_id, w: r.video_w, h: r.video_h, poster: r.video_poster || null } : null,
-    thread: r.thread_id || null,
+    thread: r.thread_id || null, replies: r.thread_id ? (r.nreplies || 0) : 0,
   };
 }
 
@@ -2038,7 +2059,8 @@ async function feedReact(req, env, id, route) {
 async function feedComments(env, postId, user) {
   const post = (await env.DB.prepare('SELECT author_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(postId).first()) || fail(404, 'That post no longer exists.');
   const [rows, rx] = await env.DB.batch([
-    env.DB.prepare('SELECT id, author_id, body, created_at FROM feed_comments WHERE post_id = ? AND deleted = 0 ORDER BY created_at LIMIT 300').bind(postId),
+    env.DB.prepare(`SELECT c.id, c.author_id, c.body, c.created_at, c.parent_id FROM feed_comments c WHERE c.post_id = ? AND c.deleted = 0
+      AND (c.parent_id IS NULL OR EXISTS (SELECT 1 FROM feed_comments q WHERE q.id = c.parent_id AND q.deleted = 0)) ORDER BY c.created_at LIMIT 500`).bind(postId),
     env.DB.prepare(`SELECT comment_id, kind, COUNT(*) AS n, SUM(user_id = ?) AS mine FROM feed_comment_reactions
       WHERE comment_id IN (SELECT id FROM feed_comments WHERE post_id = ? AND deleted = 0) GROUP BY comment_id, kind`).bind(user ? user.id : '', postId),
   ]);
@@ -2046,7 +2068,7 @@ async function feedComments(env, postId, user) {
   for (const r of rx.results) { const o = react[r.comment_id] || (react[r.comment_id] = { reactions: {}, my: null }); o.reactions[r.kind] = r.n; if (r.mine) o.my = r.kind; }
   const comments = rows.results.map(r => {
     const own = !!user && r.author_id === user.id, x = react[r.id] || { reactions: {}, my: null };
-    return { id: r.id, author: r.author_id, body: r.body, created: r.created_at, own, canDelete: own || (!!user && (post.author_id === user.id || isMod(user))), reactions: x.reactions, my: x.my };
+    return { id: r.id, author: r.author_id, parent: r.parent_id || null, body: r.body, created: r.created_at, own, canDelete: own || (!!user && (post.author_id === user.id || isMod(user))), reactions: x.reactions, my: x.my };
   });
   await freshMentions(env, comments, ['body']);
   return { comments, authors: await feedAuthors(env, comments.map(c => c.author)) };
@@ -2071,16 +2093,33 @@ async function feedCommentReact(req, env, commentId) {
 async function feedComment(req, env, postId) {
   const user = await requireUser(req, env);
   needName(user);
-  const { text: body, ids: mentioned } = await saveMentions(env, text((await readJson(req)).body, 1, 2000, 'The comment'));
+  const b = await readJson(req);
+  const { text: body, ids: mentioned } = await saveMentions(env, text(b.body, 1, 2000, 'The comment'));
   const post = await env.DB.prepare('SELECT author_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(postId).first();
   if (!post) fail(404, 'That post no longer exists.');
+  // A reply goes under a top-level comment of the same post (a reply to a reply joins that comment's thread).
+  let parent = null;
+  if (b.parentId != null && b.parentId !== '') {
+    if (!FEED_ID.test(String(b.parentId))) fail(400, 'That comment no longer exists.');
+    const row = await env.DB.prepare('SELECT id, author_id, parent_id FROM feed_comments WHERE id = ? AND post_id = ? AND deleted = 0').bind(String(b.parentId), postId).first();
+    if (!row) fail(404, 'That comment no longer exists.');
+    parent = row.parent_id ? await env.DB.prepare('SELECT id, author_id FROM feed_comments WHERE id = ? AND deleted = 0').bind(row.parent_id).first() : row;
+    if (!parent) fail(404, 'That comment no longer exists.');
+    parent.replyTo = row.author_id;
+  }
   await throttle(env, [[`feed-comment:${user.id}`, 60, 3600000, 'You have commented a lot recently. Please wait a while before commenting again.']]);
   await note(env, `feed-comment:${user.id}`);
   const now = Date.now();
-  await env.DB.prepare('INSERT INTO feed_comments (id, post_id, author_id, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
-    .bind(newId('k'), postId, user.id, body, now, now).run();
+  await env.DB.prepare('INSERT INTO feed_comments (id, post_id, author_id, body, created_at, updated_at, parent_id) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(newId('k'), postId, user.id, body, now, now, parent ? parent.id : null).run();
+  const told = [post.author_id];
+  if (parent) {
+    for (const who of new Set([parent.author_id, parent.replyTo])) {
+      if (who && who !== post.author_id) { await notifyOwner(env, who, 'comment_reply', user.id, postId, body); told.push(who); }
+    }
+  }
   await notifyOwner(env, post.author_id, 'feed_comment', user.id, postId, body);
-  await notifyMentions(env, mentioned, user.id, 'comment', 'post:' + postId, body, [post.author_id]);
+  await notifyMentions(env, mentioned, user.id, 'comment', 'post:' + postId, body, told);
   return json(await feedComments(env, postId, user));
 }
 
@@ -2494,7 +2533,7 @@ async function mentionSearch(req, env, url) {
 
 const NOTIF_TYPES = ['connect_request', 'connect_accept', 'feed_post', 'forum_post', 'announcement', 'message',
   'feed_comment', 'feed_reaction', 'comment_reaction', 'forum_reply', 'forum_vote', 'group_message', 'mention',
-  'rec_request', 'rec_received', 'rec_approved'];
+  'rec_request', 'rec_received', 'rec_approved', 'comment_reply'];
 const REACT_LABEL = { like: 'Like', celebrate: 'Appreciate', support: 'Support', love: 'Love', insightful: 'Brilliant', eureka: 'Eureka!', funny: 'Smile' };
 const NOTIF_ID = "'o' || lower(hex(randomblob(10)))";
 const clip = (v, n) => mentionPlain(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -2721,6 +2760,7 @@ function pushPayload(n, type, target, actor) {
     case 'connect_request': body = 'Wants to connect with you.'; break;
     case 'connect_accept': body = 'Accepted your connection request. You can now message each other.'; break;
     case 'feed_comment': body = 'Commented on your post' + q(n.text); break;
+    case 'comment_reply': body = 'Replied to your comment' + q(n.text); break;
     case 'forum_reply': body = 'Replied to your forum discussion' + q(n.text); break;
     case 'forum_vote': body = 'Found your forum reply helpful' + q(n.text); break;
     case 'feed_reaction': case 'comment_reaction':

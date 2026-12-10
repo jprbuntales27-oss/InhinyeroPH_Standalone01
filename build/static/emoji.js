@@ -1,6 +1,6 @@
 /* InhinyeroPH emoji picker for text boxes (feed posts, forum topics and replies).
-   window.IPH_EMOJI.attach(textarea[, placeAfter]) adds a smiley button under the box; the picker opens
-   inline below it (no floating layer, so it works inside dialogs and scrolling panels) and puts the emoji at
+   window.IPH_EMOJI.attach(textarea[, placeAfter]) puts a smiley button inside the box (bottom-right corner); the
+   picker opens inline below the box (no floating layer, so it works inside dialogs and scrolling panels) and puts the emoji at
    the cursor. window.IPH_EMOJI.watch(selector) attaches to matching boxes now and whenever they appear.
    Plain spans with role="button" are used instead of <button>: the forum page styles every button. */
 (() => {
@@ -14,7 +14,10 @@
   ];
   const SMILE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>';
   const CSS = `
-.iphe-bar{display:flex;align-items:center;gap:6px;margin:6px 0 0}
+.iphe-wrap{position:relative;display:block;flex:1 1 auto;min-width:0}
+.iphe-wrap>textarea{display:block;width:100%;box-sizing:border-box}
+.iphe-wrap>.iphe-btn{position:absolute;right:14px;bottom:5px;z-index:1;justify-content:center;width:30px;height:30px!important;padding:0!important;gap:0;color:#8a86a0;background:rgba(255,255,255,.85)}
+.iphe-wrap>.iphe-btn:hover,.iphe-wrap>.iphe-btn[aria-expanded="true"]{color:#5d6bc9}
 .iphe-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:999px;color:#5d6bc9;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;user-select:none;background:transparent}
 .iphe-btn:hover,.iphe-btn[aria-expanded="true"]{background:#f0edf9}
 .iphe-btn:focus-visible,.iphe-cell:focus-visible{outline:2px solid #8190e0;outline-offset:1px}
@@ -44,13 +47,22 @@
     if (!ta || ta.dataset.iphEmoji) return;
     ta.dataset.iphEmoji = '1';
     style();
-    const bar = document.createElement('div'); bar.className = 'iphe-bar';
-    bar.innerHTML = `<span class="iphe-btn" role="button" tabindex="0" aria-label="Add an emoji" aria-expanded="false">${SMILE}<span>Emoji</span></span>`;
+    // The box goes into a wrapper so the button can sit inside its corner; the text keeps clear of the button.
+    const wrap = document.createElement('span'); wrap.className = 'iphe-wrap';
+    ta.before(wrap); wrap.append(ta);
+    const pad = parseFloat(getComputedStyle(ta).paddingRight) || 0;
+    ta.style.setProperty('padding-right', (pad + 38) + 'px', 'important');
+    const bar = document.createElement('span'); bar.className = 'iphe-btn'; bar.setAttribute('role', 'button'); bar.tabIndex = 0;
+    bar.setAttribute('aria-label', 'Add an emoji'); bar.title = 'Emoji'; bar.setAttribute('aria-expanded', 'false');
+    bar.innerHTML = SMILE;
+    wrap.append(bar);
     const pop = document.createElement('div'); pop.className = 'iphe-pop'; pop.hidden = true;
     pop.setAttribute('role', 'group'); pop.setAttribute('aria-label', 'Emoji');
     pop.innerHTML = GROUPS.map(([g, list]) => `<p>${g}</p><div class="iphe-grid">${list.split(' ').map(x => `<span class="iphe-cell" role="button" tabindex="0" aria-label="${x}" data-e="${x}">${x}</span>`).join('')}</div>`).join('');
-    (after || ta).after(bar, pop);
-    const btn = bar.firstElementChild;
+    // Below the box; in a one-line row (a comment box beside its Post button) below the whole row.
+    const row = wrap.parentElement, cs = row && getComputedStyle(row);
+    (after || (cs && cs.display.includes('flex') && !cs.flexDirection.startsWith('column') ? row : wrap)).after(pop);
+    const btn = bar;
     const toggle = show => { pop.hidden = !(show ?? pop.hidden); btn.setAttribute('aria-expanded', String(!pop.hidden)); };
     // Keep the text box's cursor while picking: do not let the picker take focus on mouse down.
     [bar, pop].forEach(el => el.addEventListener('mousedown', e => e.preventDefault()));

@@ -81,7 +81,7 @@
   const S = {
     tab: 'all', discipline: '', tag: '', q: '',
     posts: [], authors: {}, hasMore: false, loading: false, error: '', live: true,
-    sidebars: null, open: new Set(), comments: {}, expanded: new Set(), shared: null, newCount: 0, reqId: 0,
+    sidebars: null, open: new Set(), comments: {}, reply: null, freplies: {}, expanded: new Set(), shared: null, newCount: 0, reqId: 0,
     page: 0, seed: 1,
   };
   const readList = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; } catch (_) { return []; } };
@@ -178,7 +178,6 @@
       <a class="iphf-link" href="#members-profile">${ico('user')}<span>My profile</span></a>
       <a class="iphf-link" href="#members-connections">${ico('user')}<span>My Connections</span><span class="n">${CN() ? CN().connections.length : 0}</span></a>
       ${CN() && CN().incoming.length ? `<a class="iphf-link" href="#members">${ico('like')}<span>Invitations</span><span class="n">${CN().incoming.length}</span></a>` : ''}
-      <a class="iphf-link" href="#members-register">${ico('edit')}<span>Edit profile</span></a>
       <button class="iphf-link" type="button" data-signout>${ico('logout')}<span>Sign out</span></button></div>`;
   }
 
@@ -239,20 +238,20 @@
       <div class="iphf-post-body">${p.tag ? `<button class="iphf-tag" type="button" data-topic="${esc(p.tag)}">#${esc(p.tag)}</button>` : ''}
         ${p.title ? `<h3>${esc(p.title)}</h3>` : ''}
         ${p.body ? `<div class="iphf-text${clamp ? ' clamp' : ''}">${richText(p.body)}</div>${long ? `<button class="iphf-seemore" type="button" data-act="more">${clamp ? '…see more' : 'See less'}</button>` : ''}` : ''}
-        ${forum ? `<button class="iphf-attach" type="button" data-act="forum">${ico('forum')}<span><b>Join the discussion in the Forum</b><span>Read the replies and add your answer</span></span><span class="arrow">${ico('arrow')}</span></button>` : ''}
+        ${forum ? `<button class="iphf-attach" type="button" data-act="forum">${ico('forum')}<span><b>Open in the Forum</b><span>See the full discussion on the Forum page</span></span><span class="arrow">${ico('arrow')}</span></button>` : ''}
         ${p.kind === 'tool' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Engineering Tools</b><span>See the full list of tools</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
         ${p.kind === 'calculation' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Check it with Engineering Tools</b><span>Open the InhinyeroPH calculators</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
       </div>
       ${p.photo ? `<button class="iphf-photo" type="button" data-act="photo" aria-label="View photo full size"><img src="${photoUrl(p.photo)}" width="${+p.photo.w || 1}" height="${+p.photo.h || 1}" alt="Photo shared by ${esc(handle(a))}" loading="lazy" decoding="async"></button>` : ''}
       ${p.video ? `<div class="iphf-video"><video controls playsinline preload="metadata" width="${+p.video.w || 16}" height="${+p.video.h || 9}"${p.video.poster ? ` poster="${photoUrl({ id: p.video.poster })}"` : ''} src="${videoUrl(p.video)}" aria-label="Video shared by ${esc(handle(a))}"></video></div>` : ''}
-      <div class="iphf-counts">${reactSummary(p)}${forum ? '<button type="button" data-act="forum">Forum discussion</button>' : `<button type="button" data-act="comments">${p.comments} ${p.comments === 1 ? 'comment' : 'comments'}</button>`}</div>
+      <div class="iphf-counts">${reactSummary(p)}${forum ? `<button type="button" data-act="comments">${p.replies || 0} ${p.replies === 1 ? 'reply' : 'replies'}</button>` : `<button type="button" data-act="comments">${p.comments} ${p.comments === 1 ? 'comment' : 'comments'}</button>`}</div>
       <div class="iphf-actions">
         ${reactButton(p)}
-        ${forum ? `<button type="button" data-act="forum">${ico('forum')}Reply</button>` : `<button type="button" class="${isOpen ? 'on' : ''}" data-act="comments" aria-expanded="${isOpen}">${ico('comment')}Comment</button>`}
+        ${forum ? `<button type="button" class="${isOpen ? 'on' : ''}" data-act="comments" aria-expanded="${isOpen}">${ico('forum')}Reply</button>` : `<button type="button" class="${isOpen ? 'on' : ''}" data-act="comments" aria-expanded="${isOpen}">${ico('comment')}Comment</button>`}
         <button type="button" data-act="share">${ico('share')}Share</button>
         <button type="button" class="${isSaved ? 'on' : ''}" data-act="save" aria-pressed="${isSaved}">${ico('save')}${isSaved ? 'Saved' : 'Save'}</button>
       </div>
-      ${isOpen && !forum ? commentsHtml(p) : ''}
+      ${isOpen ? (forum ? forumRepliesHtml(p) : commentsHtml(p)) : ''}
     </article>`;
   }
 
@@ -308,6 +307,7 @@
     return `<div class="iphf-cact" data-comment="${esc(x.id)}"><span class="iphf-creact">
         <button type="button" class="iphf-creact-btn${cur ? ' on' : ''}" data-creact="${cur ? '' : 'like'}" aria-pressed="${!!cur}">${cur ? rIcon(cur, 'iphf-rcsm') + esc(cur.label) : 'Like'}</button>
         <span class="iphf-ctray" role="group" aria-label="React to this comment">${REACTIONS.map(r => `<button type="button" data-creact="${x.my === r.k ? '' : r.k}" class="${x.my === r.k ? 'on' : ''}" aria-label="${r.label}" title="${r.label}">${rIcon(r, 'iphf-rcpick')}</button>`).join('')}</span></span>
+      <button type="button" class="iphf-creply" data-reply="${esc(x.id)}">Reply</button>
       ${total ? `<span class="iphf-csum" title="${esc(title)}">${top.map(r => rIcon(r, 'iphf-rcsm')).join('')}${total}</span>` : ''}</div>`;
   }
   async function setCommentReaction(pid, cid, kind) {
@@ -325,20 +325,69 @@
     } catch (x) { Object.assign(c, before); redrawPost(pid); toast(x.message); }
   }
 
+  // One comment bubble (a reply is the same, smaller and indented under its comment).
+  function commentHtml(x) {
+    const a = author(x.author);
+    return `<div class="iphf-comment${x.parent ? ' iphf-reply' : ''}">${profLink(a, avatar(a, 'xs'), true)}<div class="iphf-cwrap"><div class="iphf-bubble"><div class="iphf-bubble-head"><strong>${profLink(a, esc(handle(a)))}</strong>${roleBadge(a)}<span class="iphf-sub" title="${esc(fullDate(x.created))}">${esc(ago(x.created))}</span>
+      ${x.canDelete ? `<button type="button" data-delcomment="${esc(x.id)}">Delete</button>` : me() && !x.own ? `<button type="button" data-repcomment="${esc(x.id)}">Report</button>` : ''}</div>
+      <div class="iphf-text">${richText(x.body)}</div></div>${commentReactHtml(x)}</div></div>`;
+  }
+  // The box under a comment's thread after "Reply" (like Facebook: replies stay one level deep).
+  function replyFormHtml(p, top) {
+    const r = S.reply;
+    if (!r || r.pid !== p.id || r.top !== top.id || !me()) return '';
+    const to = author((S.comments[p.id]?.list || []).find(x => x.id === r.cid)?.author || top.author);
+    return `<form class="iphf-cform iphf-rform" data-rform="${esc(p.id)}" data-parent="${esc(r.cid)}">${avatar(meCard(), 'xs')}
+      <div class="iphf-rbox"><div class="iphf-rto">Replying to <b>${esc(handle(to))}</b> · <button type="button" data-act="cancelreply">Cancel</button></div>
+      <textarea name="body" required maxlength="2000" rows="1" placeholder="Write a reply…" aria-label="Your reply to ${esc(handle(to))}"></textarea></div>
+      <button class="iphf-btn primary" type="submit">Reply</button></form>`;
+  }
   function commentsHtml(p) {
     const c = S.comments[p.id];
-    const list = !c ? '<div class="iphf-loading"><span class="iphf-spin"></span>Loading comments…</div>'
-      : c.error ? `<p class="iphf-err" style="margin-top:12px">${esc(c.error)}</p>`
-      : c.list.map(x => { const a = author(x.author);
-        return `<div class="iphf-comment">${profLink(a, avatar(a, 'xs'), true)}<div class="iphf-cwrap"><div class="iphf-bubble"><div class="iphf-bubble-head"><strong>${profLink(a, esc(handle(a)))}</strong>${roleBadge(a)}<span class="iphf-sub" title="${esc(fullDate(x.created))}">${esc(ago(x.created))}</span>
-          ${x.canDelete ? `<button type="button" data-delcomment="${esc(x.id)}">Delete</button>` : me() && !x.own ? `<button type="button" data-repcomment="${esc(x.id)}">Report</button>` : ''}</div>
-          <div class="iphf-text">${richText(x.body)}</div></div>${commentReactHtml(x)}</div></div>`; }).join('');
+    let list;
+    if (!c) list = '<div class="iphf-loading"><span class="iphf-spin"></span>Loading comments…</div>';
+    else if (c.error) list = `<p class="iphf-err" style="margin-top:12px">${esc(c.error)}</p>`;
+    else {
+      const tops = c.list.filter(x => !x.parent), kids = {};
+      for (const x of c.list) if (x.parent) (kids[x.parent] ||= []).push(x);
+      list = tops.map(t => {
+        const sub = (kids[t.id] || []).map(commentHtml).join('') + replyFormHtml(p, t);
+        return commentHtml(t) + (sub ? `<div class="iphf-replies">${sub}</div>` : '');
+      }).join('');
+    }
     const u = me();
     const form = u ? `<form class="iphf-cform" data-cform="${esc(p.id)}">${avatar(meCard(), 'xs')}
         <textarea name="body" required maxlength="2000" rows="1" placeholder="${p.kind === 'question' ? 'Write an answer…' : 'Add a comment…'}" aria-label="Your comment"></textarea>
         <button class="iphf-btn primary" type="submit">Post</button></form>`
       : `<p class="iphf-note" style="margin-top:12px"><button class="iphf-seemore" type="button" data-signin style="color:#0071e3">Sign in</button> to join the discussion.</p>`;
     return `<div class="iphf-comments">${form}${list}</div>`;
+  }
+
+  // Forum discussions in the feed: read and add replies here. They are the discussion's own replies, so the
+  // Forum page shows them too (and replies made there show here).
+  function forumRepliesHtml(p) {
+    const c = S.freplies[p.id];
+    let list;
+    if (!c) list = '<div class="iphf-loading"><span class="iphf-spin"></span>Loading replies…</div>';
+    else if (c.error) list = `<p class="iphf-err" style="margin-top:12px">${esc(c.error)}</p>`;
+    else list = c.replies.map(x => { const a = author(x.author), ok = c.accepted === x.id;
+      return `<div class="iphf-comment">${profLink(a, avatar(a, 'xs'), true)}<div class="iphf-cwrap"><div class="iphf-bubble${ok ? ' iphf-accepted' : ''}"><div class="iphf-bubble-head"><strong>${profLink(a, esc(handle(a)))}</strong>${roleBadge(a)}<span class="iphf-sub" title="${esc(fullDate(x.date))}">${esc(ago(x.date))}</span>${ok ? '<span class="iphf-okbadge">✓ Accepted solution</span>' : ''}</div>
+        <div class="iphf-text">${richText(x.text)}</div></div>${x.helpful ? `<div class="iphf-cact"><span class="iphf-csum">${x.helpful} found this helpful</span></div>` : ''}</div></div>`; }).join('')
+      || '<p class="iphf-sub" style="margin:12px 0 0">No replies yet. Be the first to answer.</p>';
+    const form = !me() ? `<p class="iphf-note" style="margin-top:12px"><button class="iphf-seemore" type="button" data-signin style="color:#0071e3">Sign in</button> to reply.</p>`
+      : c && !c.error && !c.canReply ? '<p class="iphf-note" style="margin-top:12px">This discussion is closed.</p>'
+      : `<form class="iphf-cform" data-fform="${esc(p.id)}">${avatar(meCard(), 'xs')}
+        <textarea name="body" required minlength="3" maxlength="8000" rows="1" placeholder="Write a reply…" aria-label="Your reply to this discussion"></textarea>
+        <button class="iphf-btn primary" type="submit">Reply</button></form>`;
+    return `<div class="iphf-comments">${list}${form}</div>`;
+  }
+  async function loadForumReplies(p) {
+    try {
+      const d = await api('GET', '/api/forum/threads/' + encodeURIComponent(p.thread) + '/replies');
+      Object.assign(S.authors, d.authors || {});
+      S.freplies[p.id] = d;
+      updatePost(p.id, x => { x.replies = d.replies.length; });
+    } catch (e) { S.freplies[p.id] = { error: e.message }; redrawPost(p.id); }
   }
 
   function emptyHtml() {
@@ -371,14 +420,16 @@
     const el = root.querySelector(`[data-post="${CSS.escape(id)}"]`), p = findPost(id);
     if (!el || !p) return renderFeed();
     // Keep a half-written comment, and its cursor, when the card is redrawn (comments loading, a Helpful count changing).
-    const ta = el.querySelector('.iphf-cform textarea'), typing = ta && document.activeElement === ta;
-    const draft = ta ? { v: ta.value, a: ta.selectionStart, b: ta.selectionEnd } : null;
+    const key = f => f.dataset.rform ? 'r:' + f.dataset.parent : f.dataset.fform ? 'f' : 'c';
+    const drafts = [...el.querySelectorAll('.iphf-cform textarea')].map(t => ({ k: key(t.form), v: t.value, a: t.selectionStart, b: t.selectionEnd, typing: document.activeElement === t }));
     const tmp = document.createElement('div');
     tmp.innerHTML = postHtml(p, { shared: S.shared && S.shared.id === id });
     const fresh = tmp.firstElementChild;
     el.replaceWith(fresh);
-    const nta = fresh.querySelector('.iphf-cform textarea');
-    if (nta && draft) { nta.value = draft.v; if (typing) { nta.focus(); nta.setSelectionRange(draft.a, draft.b); } }
+    for (const t of fresh.querySelectorAll('.iphf-cform textarea')) {
+      const d = drafts.find(x => x.k === key(t.form));
+      if (d) { t.value = d.v; if (d.typing) { t.focus(); t.setSelectionRange(d.a, d.b); } }
+    }
   }
   const findPost = id => S.posts.find(p => p.id === id) || (S.shared && S.shared.id === id ? S.shared : null);
   function updatePost(id, fn) {
@@ -846,9 +897,20 @@
       const cid = el.dataset.delcomment, pid = el.closest('[data-post]').dataset.post;
       confirmBox('Delete comment?', 'This removes the comment for everyone.', async () => {
         await api('DELETE', '/api/feed/comments/' + encodeURIComponent(cid));
-        const c = S.comments[pid]; if (c && c.list) c.list = c.list.filter(x => x.id !== cid);
-        updatePost(pid, p => { p.comments = Math.max(0, p.comments - 1); }); toast('Comment deleted.');
+        const c = S.comments[pid]; if (c && c.list) c.list = c.list.filter(x => x.id !== cid && x.parent !== cid);
+        if (S.reply && (S.reply.top === cid || S.reply.cid === cid)) S.reply = null;
+        updatePost(pid, p => { p.comments = c && c.list ? c.list.length : Math.max(0, p.comments - 1); }); toast('Comment deleted.');
       });
+      return;
+    }
+    if ((el = t.closest('[data-reply]'))) {
+      if (!needUser()) return;
+      const cid = el.dataset.reply, pid = el.closest('[data-post]').dataset.post;
+      const x = (S.comments[pid]?.list || []).find(y => y.id === cid);
+      if (!x) return;
+      S.reply = { pid, cid, top: x.parent || x.id };
+      redrawPost(pid);
+      root.querySelector(`[data-post="${CSS.escape(pid)}"] [data-rform] textarea`)?.focus();
       return;
     }
     if ((el = t.closest('[data-repcomment]'))) {
@@ -886,6 +948,7 @@
       renderProfile(); return;
     }
     if (act === 'forum') { if (p.thread && CN()) CN().openThread(p.thread); return; }
+    if (act === 'cancelreply') { S.reply = null; redrawPost(p.id); return; }
     if (act === 'connect' || act === 'accept') {
       if (!needUser() || !CN()) return;
       const who = author(p.author);
@@ -898,9 +961,10 @@
     }
     if (act === 'comments') {
       if (S.open.has(p.id)) S.open.delete(p.id);
+      else if (p.kind === 'forum') { S.open.add(p.id); if (p.thread && (!S.freplies[p.id] || S.freplies[p.id].error)) { delete S.freplies[p.id]; loadForumReplies(p); } }
       else { S.open.add(p.id); if (!S.comments[p.id] || S.comments[p.id].error) { delete S.comments[p.id]; loadComments(p.id); } }
       redrawPost(p.id);
-      if (S.open.has(p.id) && me()) root.querySelector(`[data-cform="${CSS.escape(p.id)}"] textarea`)?.focus();
+      if (S.open.has(p.id) && me()) root.querySelector(`[data-post="${CSS.escape(p.id)}"] :is([data-cform],[data-fform]) textarea`)?.focus();
       return;
     }
     if (act === 'react') {
@@ -914,6 +978,32 @@
     if (f.id === 'iphfSearch') {
       e.preventDefault();
       S.q = f.q.value.trim(); renderFilters(); load(); return;
+    }
+    if (f.dataset.rform || f.dataset.fform) {
+      e.preventDefault();
+      const id = f.dataset.rform || f.dataset.fform, body = f.body.value.trim(), btn = f.querySelector('button[type=submit]');
+      if (!body || !needUser()) return;
+      const p = findPost(id); if (!p) return;
+      if (f.dataset.fform && body.length < 3) { toast('The reply is too short (at least 3 characters).'); return; }
+      btn.disabled = true;
+      try {
+        const text = M() ? M().encode(body) : body;
+        if (f.dataset.rform) {
+          const d = await api('POST', '/api/feed/posts/' + encodeURIComponent(id) + '/comments', { body: text, parentId: f.dataset.parent });
+          f.body.value = '';
+          Object.assign(S.authors, d.authors || {});
+          S.comments[id] = { list: d.comments }; S.reply = null;
+          updatePost(id, x => { x.comments = d.comments.length; });
+        } else {
+          const d = await api('POST', '/api/forum/threads/' + encodeURIComponent(p.thread) + '/replies?view=thread', { text });
+          f.body.value = '';
+          Object.assign(S.authors, d.authors || {});
+          S.freplies[id] = d;
+          updatePost(id, x => { x.replies = d.replies.length; });
+          toast('Reply posted. It shows in the Forum too.');
+        }
+      } catch (x) { btn.disabled = false; toast(x.message); }
+      return;
     }
     if (f.dataset.cform) {
       e.preventDefault();
@@ -932,6 +1022,9 @@
   });
   // @mentions in comments (the list's own Enter picks a member instead of posting).
   if (M()) M().watch('#iphFeed .iphf-cform textarea');
+  // Emoji button inside every comment and reply box.
+  if (window.IPH_EMOJI) window.IPH_EMOJI.watch('#iphFeed .iphf-cform textarea');
+  else addEventListener('load', () => window.IPH_EMOJI && window.IPH_EMOJI.watch('#iphFeed .iphf-cform textarea'), { once: true });
   // Enter posts a comment; Shift+Enter adds a line.
   root.addEventListener('keydown', e => {
     if (e.key === 'Escape' && menuEl) { closeMenu(); return; }

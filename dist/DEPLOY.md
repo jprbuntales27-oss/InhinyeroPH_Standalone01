@@ -368,3 +368,11 @@ Migrations **0021_profile_sections.sql** and **0022_recommendations.sql** — ap
   `POST /api/recommendations/<id>` (show / hide / delete). Notifications `rec_request`, `rec_received`, `rec_approved`.
 - New members are offered the sections after sign-up. The CV / Resume Builder fills itself from the profile
   ("Create CV from profile", or More › Fill from my InhinyeroPH profile).
+
+## Replies to feed comments and forum replies in the feed
+
+Apply `migrations/0023_comment_replies.sql` (adds `feed_comments.parent_id`) before deploying the Worker.
+- `POST /api/feed/posts/:id/comments` takes an optional `parentId` (a reply to a reply joins that comment's thread).
+- `GET /api/forum/threads/:id/replies` returns one discussion's replies for the feed's forum cards;
+  `POST .../replies?view=thread` returns the same instead of the whole forum.
+- New notification type `comment_reply`.
