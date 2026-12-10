@@ -1070,6 +1070,7 @@ function dmPerson(row) {
 const dmMessage = (r, me, rx) => ({
   id: r.id, threadId: r.thread_id, mine: r.sender_id === me.id, sender: r.sender_id, body: r.deleted ? '' : r.body,
   deleted: !!r.deleted, edited: !r.deleted && !!r.edited_at, created: r.created_at, updated: r.updated_at, reactions: r.deleted ? [] : (rx && rx[r.id]) || [],
+  notice: r.media_kind === 'notice',
   media: r.deleted || !r.media_id ? null : { id: r.media_id, kind: r.media_kind, w: r.media_w || 0, h: r.media_h || 0, d: r.media_d || 0 },
 });
 // When the member last deleted this conversation for themselves (0 = never): older messages stay hidden from them.
@@ -1102,11 +1103,15 @@ async function dmThreadFor(env, user, id) {
   if (!t || (t.user_a !== user.id && t.user_b !== user.id)) fail(404, 'Conversation not found.');
   return t;
 }
+// The group's admin: its creator while they are a member, otherwise the longest-standing member (members are listed in
+// the order they joined). The admin decides whether everyone can add people.
+const dmGroupAdmin = (t, members) => (members.some(p => p.id === t.created_by) ? t.created_by : (members[0] || {}).id || '');
 // A group as the client sees it in place of the other person: its name and its members.
 function dmGroupWith(t, members) {
   const first = members.map(p => String(p.name || p.username).replace(/^Engr\.\s+/, '').split(' ')[0]);
   return { group: true, id: t.id, username: '', name: t.name || first.slice(0, 3).join(', ') + (first.length > 3 ? ` +${first.length - 3}` : ''),
-    title: `${members.length} members`, discipline: '', photo: '', members, createdBy: t.created_by || '' };
+    title: `${members.length} members`, discipline: '', photo: '', members, createdBy: t.created_by || '',
+    admin: dmGroupAdmin(t, members), membersCanAdd: !!t.members_can_add };
 }
 async function dmGroupMembers(env, ids) {
   if (!ids.length) return {};
@@ -1136,7 +1141,7 @@ async function dmMarkRead(env, threadId, userId, at) {
 // The inbox: every conversation with the other member, the last message, and how many are unread.
 async function dmInbox(env, user, since) {
   const rows = await env.DB.prepare(`
-    SELECT t.id, t.last_message_at, t.created_at, t.is_group, t.name, t.created_by,
+    SELECT t.id, t.last_message_at, t.created_at, t.is_group, t.name, t.created_by, t.members_can_add,
       CASE WHEN t.user_a = ?1 THEN t.user_b ELSE t.user_a END AS other_id,
       (SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1) AS my_read,
       (SELECT MAX(last_read_at) FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id <> ?1) AS their_read,
@@ -1327,18 +1332,40 @@ async function dmRoute(req, env, url, path, method) {
   if ((m = path.match(/^\/api\/dm\/groups\/([\w-]{4,40})$/)) && method === 'PUT') {
     const t = await dmThreadFor(env, user, m[1]);
     if (!t.is_group) fail(400, 'Only group chats have a name.');
-    const name = String((await readJson(req)).name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
-    await env.DB.prepare('UPDATE dm_threads SET name = ? WHERE id = ?').bind(name, t.id).run();
-    return json({ with: await dmGroupView(env, { ...t, name }) });
+    const b = await readJson(req), next = { ...t };
+    if (b.name !== undefined) {
+      next.name = String(b.name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      await env.DB.prepare('UPDATE dm_threads SET name = ? WHERE id = ?').bind(next.name, t.id).run();
+    }
+    if (b.membersCanAdd !== undefined) {
+      if ((await dmGroupView(env, t)).admin !== user.id) fail(403, 'Only the group admin can change who can add people.');
+      next.members_can_add = b.membersCanAdd ? 1 : 0;
+      await env.DB.prepare('UPDATE dm_threads SET members_can_add = ? WHERE id = ?').bind(next.members_can_add, t.id).run();
+    }
+    return json({ with: await dmGroupView(env, next) });
   }
   if ((m = path.match(/^\/api\/dm\/groups\/([\w-]{4,40})\/members$/)) && method === 'POST') {
+    needName(user);
     const t = await dmThreadFor(env, user, m[1]);
     if (!t.is_group) fail(400, 'That is not a group chat.');
-    const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM dm_members WHERE thread_id = ?').bind(t.id).first('n');
-    const people = await dmConnectionsByName(env, user, dmNames((await readJson(req)).members).slice(0, Math.max(0, DM_GROUP_MAX - count)));
-    if (!people.length) fail(400, 'Choose connections to add (a group holds up to 50 people).');
-    const now = Date.now();
-    await env.DB.batch(people.map(p => env.DB.prepare('INSERT OR IGNORE INTO dm_members (thread_id, user_id, joined_at) VALUES (?, ?, ?)').bind(t.id, p.id, now)));
+    const before = await dmGroupView(env, t);
+    if (before.admin !== user.id && !t.members_can_add) fail(403, 'Only the group admin can add people to this group.');
+    const inGroup = new Set(before.members.map(p => p.username));
+    const names = dmNames((await readJson(req)).members).filter(n => !inGroup.has(n)).slice(0, Math.max(0, DM_GROUP_MAX - before.members.length));
+    // Each member adds from their own connections.
+    const people = await dmConnectionsByName(env, user, names);
+    if (!people.length) fail(400, before.members.length >= DM_GROUP_MAX ? 'This group is full (50 people).' : 'Choose people from your connections to add.');
+    const now = Date.now(), id = newId('n');
+    const who = people.map(p => publicMember(p).name || '@' + p.username);
+    const body = clip('added ' + (who.length <= 3 ? who.join(', ').replace(/, ([^,]*)$/, ' and $1') : `${who.slice(0, 2).join(', ')} and ${who.length - 2} others`), 300);
+    await env.DB.batch([
+      ...people.map(p => env.DB.prepare('INSERT OR IGNORE INTO dm_members (thread_id, user_id, joined_at) VALUES (?, ?, ?)').bind(t.id, p.id, now)),
+      // A notice in the conversation ("Alma added Carla"), shown centred like a date line.
+      env.DB.prepare("INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_kind) VALUES (?, ?, ?, ?, ?, ?, 'notice')").bind(id, t.id, user.id, body, now, now),
+      env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, t.id),
+    ]);
+    await dmMarkRead(env, t.id, user.id, now);
+    await notifyGroup(env, t, user.id, body.replace(/^added/, 'Added') + ' to the group');
     return json({ with: await dmGroupView(env, t) });
   }
   if ((m = path.match(/^\/api\/dm\/groups\/([\w-]{4,40})\/leave$/)) && method === 'POST') {
@@ -1381,6 +1408,7 @@ async function dmRoute(req, env, url, path, method) {
     const msg = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(m[1]).first();
     if (!msg || msg.deleted) fail(404, 'That message was removed.');
     if (msg.sender_id !== user.id) fail(403, 'You can only edit your own messages.');
+    if (msg.media_id || msg.media_kind) fail(400, 'This message cannot be edited.');
     const thread = await dmThreadFor(env, user, msg.thread_id);
     const otherId = thread.is_group ? null : thread.user_a === user.id ? thread.user_b : thread.user_a;
     if (!thread.is_group && !(await areConnected(env, user.id, otherId))) fail(403, 'You can message members once you are connected. Send a connection request first.');

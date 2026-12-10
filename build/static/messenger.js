@@ -24,6 +24,7 @@
     group: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 13.6c3 .2 5.5 2.1 5.5 5"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     attach: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/>',
+    addperson: '<circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6 1.4 0 2.6.3 3.6.9M18 13.5v6M15 16.5h6"/>',
     mic: '<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/>',
     pause: '<path d="M8 6.5v11M16 6.5v11" stroke-width="3.2"/>',
     play: '<path d="M9 7.5v9l7.5-4.5z" fill="currentColor" stroke="none"/>',
@@ -192,6 +193,7 @@
     if (S.view === 'thread' && S.thread) renderThread();
     else if (S.view === 'ginfo' && S.thread) renderGroupInfo();
     else if (S.view === 'group') renderGroupNew();
+    else if (S.view === 'invite' && S.thread) renderInvite();
     else if (S.view === 'new') renderNew();
     else renderInbox();
   }
@@ -205,7 +207,7 @@
   function threadRow(t) {
     const last = t.last;
     const who = last && !last.mine && t.with.group ? firstName((t.with.members || []).find(m => m.id === last.sender)) : '';
-    const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : (last.mine ? 'You: ' : who ? who + ': ' : '') + (last.body ? last.body.replace(/\s+/g, ' ') : last.media ? (last.media.kind === 'video' ? '🎥 Video' : last.media.kind === 'voice' ? '🎤 Voice message' : '📷 Photo') : '');
+    const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : last.notice ? (last.mine ? 'You' : who || 'Someone') + ' ' + last.body : (last.mine ? 'You: ' : who ? who + ': ' : '') + (last.body ? last.body.replace(/\s+/g, ' ') : last.media ? (last.media.kind === 'video' ? '🎥 Video' : last.media.kind === 'voice' ? '🎤 Voice message' : '📷 Photo') : '');
     const unread = t.unread > 0;
     const seenRow = last && last.mine && !last.deleted && t.theirRead >= last.created;
     return `<div class="ims-rowwrap"><button type="button" class="ims-row${unread ? ' unread' : ''}${S.thread && S.thread.id === t.id ? ' on' : ''}" data-thread="${esc(t.id)}">
@@ -279,11 +281,44 @@
       <div class="ims-gfoot"><button type="button" class="ims-btn" data-act="gcreate"${S.pick.size >= 2 && !S.sending ? '' : ' disabled'}>${S.sending ? 'Creating…' : 'Create group'}</button></div>`;
     restoreInput('.ims-to input', kq); restoreInput('.ims-gname', kn);
   }
+  // Who can add people to a group: its admin (the creator, or the longest-standing member if the creator left), or every
+  // member when the admin allows it. Each person adds from their own connections.
+  const canAdd = g => !!(g && g.group && me() && (g.admin === me().id || g.membersCanAdd));
+  const canInvite = t => t.with.group ? canAdd(t.with) : !t.with.gone && t.connected !== false && !!t.id;
+  function addSetting(g) {
+    const admin = (g.members || []).find(m => m.id === g.admin);
+    if (me() && g.admin === me().id) return `<label class="ims-setting"><input type="checkbox" data-act="gallow"${g.membersCanAdd ? ' checked' : ''}><span><b>Let all members add people</b><small>Members can add people from their own connections. When this is off, only you can add people.</small></span></label>`;
+    return `<p class="ims-note ims-setting-note">${g.membersCanAdd ? 'All members can add people from their connections.' : `Only ${esc(admin ? nameOf(admin) : 'the group admin')} can add people to this group.`}</p>`;
+  }
+  // From a one-to-one chat: start a new group with that person and the people chosen (the one-to-one chat stays).
+  function renderInvite() {
+    const t = S.thread, kq = keepInput('.ims-to input'), kn = keepInput('.ims-gname');
+    const other = nameOf(t.with);
+    panel.innerHTML = head('Add people', { back: true }) +
+      `<div class="ims-gform"><p class="ims-note" style="margin:0 0 8px">This starts a new group chat with <b>${esc(other)}</b> and the people you choose. Your chat with ${esc(firstName(t.with))} stays as it is.</p>
+        <input class="ims-gname" maxlength="60" placeholder="Group name (optional)" aria-label="Group name" value="${esc(S.gname)}">
+        ${S.pick.size ? `<p class="ims-note" style="margin:6px 0 0"><b>${S.pick.size} selected</b></p>` : ''}</div>
+      <label class="ims-to"><span>Add:</span><input type="search" placeholder="Search your connections" aria-label="Search your connections" value="${esc(S.query)}" autocomplete="off"></label>
+      <div class="ims-list" role="list">${peopleList(new Set([t.with.username]))}</div>
+      <p class="ims-err"${S.err ? '' : ' hidden'}>${esc(S.err)}</p>
+      <div class="ims-gfoot"><button type="button" class="ims-btn" data-act="icreate"${S.pick.size >= 1 && !S.sending ? '' : ' disabled'}>${S.sending ? 'Creating…' : 'Create group'}</button></div>`;
+    restoreInput('.ims-to input', kq); restoreInput('.ims-gname', kn);
+  }
+  async function createFromChat() {
+    const t = S.thread; if (!t || !S.pick.size || S.sending) return;
+    S.sending = true; S.err = ''; render();
+    try {
+      const d = await api('POST', '/api/dm/groups', { name: S.gname.trim(), members: [t.with.username, ...S.pick] });
+      S.sending = false; S.pick = new Set(); S.gname = ''; S.query = '';
+      S.inboxSince = 0; loadInbox();
+      openThread({ id: d.threadId, with: d.with, connected: true });
+    } catch (e) { S.sending = false; S.err = e.message; render(); }
+  }
   function renderGroupInfo() {
     const t = S.thread, g = t.with, mine = me() ? me().username : '';
     const kq = keepInput('.ims-to input'), kn = keepInput('.ims-gname');
-    const members = (g.members || []).map(m => `<div class="ims-row ims-static">${avatar(m, 36)}<span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(m))}${m.username === mine ? ' <small>(you)</small>' : ''}${m.id === g.createdBy ? ' <small>· created the group</small>' : ''}</span>
-      <span class="ims-row-last"><span class="ims-snip">${esc([m.discipline, m.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span></div>`).join('');
+    const members = (g.members || []).map(m => `<div class="ims-row ims-static">${avatar(m, 36)}<span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(m))}${m.username === mine ? ' <small>(you)</small>' : ''}</span>
+      <span class="ims-row-last"><span class="ims-snip">${esc([m.discipline, m.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span>${m.id === g.admin ? '<span class="ims-badge-admin">Admin</span>' : ''}</div>`).join('');
     const inGroup = new Set((g.members || []).map(m => m.username));
     panel.innerHTML = head('Group details', { back: true }) +
       `<div class="ims-gform"><label class="ims-glabel">Group name<span class="ims-grow"><input class="ims-gname" maxlength="60" value="${esc(S.gname)}" placeholder="${esc(g.name)}"><button type="button" class="ims-btn ghost" data-act="grename">Save</button></span></label></div>
@@ -292,7 +327,8 @@
         <div class="ims-list ims-addlist" role="list">${peopleList(inGroup)}</div>
         <div class="ims-gfoot"><button type="button" class="ims-btn ghost" data-act="gaddcancel">Cancel</button><button type="button" class="ims-btn" data-act="gaddsave"${S.pick.size ? '' : ' disabled'}>Add ${S.pick.size || ''}</button></div>`
       : `<div class="ims-list" role="list"><h3 class="ims-sub">${(g.members || []).length} members</h3>${members}</div>
-        <div class="ims-gfoot"><button type="button" class="ims-btn ghost danger" data-act="gleave">Leave group</button><button type="button" class="ims-btn" data-act="gadd">Add people</button></div>`}`;
+        ${addSetting(g)}
+        <div class="ims-gfoot"><button type="button" class="ims-btn ghost danger" data-act="gleave">Leave group</button>${canAdd(g) ? '<button type="button" class="ims-btn" data-act="gadd">Add people</button>' : ''}</div>`}`;
     restoreInput('.ims-to input', kq); restoreInput('.ims-gname', kn);
   }
   async function createGroup() {
@@ -310,7 +346,12 @@
     S.err = '';
     try {
       if (kind === 'rename') { const d = await api('PUT', '/api/dm/groups/' + encodeURIComponent(t.id), { name: S.gname.trim() }); t.with = d.with; S.gname = d.with.name; }
-      if (kind === 'add') { const d = await api('POST', '/api/dm/groups/' + encodeURIComponent(t.id) + '/members', { members: [...S.pick] }); t.with = d.with; S.pick = new Set(); S.ginfoAdd = false; S.query = ''; }
+      if (kind === 'add') {
+        const d = await api('POST', '/api/dm/groups/' + encodeURIComponent(t.id) + '/members', { members: [...S.pick] });
+        t.with = d.with; S.pick = new Set(); S.ginfoAdd = false; S.query = '';
+        if (S.inviteBack) { S.inviteBack = false; S.view = 'thread'; delete panel.dataset.thread; loadThread(false); }
+      }
+      if (kind === 'allow') { const d = await api('PUT', '/api/dm/groups/' + encodeURIComponent(t.id), { membersCanAdd: !t.with.membersCanAdd }); t.with = d.with; }
       if (kind === 'leave') {
         if (!(await dlg().confirm('You will stop getting its messages.', { title: 'Leave this group chat?', ok: 'Leave', tone: 'danger' }))) return;
         await api('POST', '/api/dm/groups/' + encodeURIComponent(t.id) + '/leave');
@@ -337,14 +378,14 @@
     const prevHeight = old ? old.scrollHeight : 0, prevTop = old ? old.scrollTop : 0;
     const draft = panel.querySelector('.ims-input');
     const draftText = draft ? draft.value : (t.draft || ''), hadFocus = draft && document.activeElement === draft;
-    const sig = t.with.group ? `${t.with.name}|${(t.with.members || []).length}` : '';
+    const sig = (t.with.group ? `${t.with.name}|${(t.with.members || []).length}` : '') + '|' + canInvite(t);
     if (!panel.querySelector('.ims-thread') || panel.dataset.thread !== (t.id || 'new:' + t.with.username) || panel.dataset.sig !== sig) {
       panel.dataset.sig = sig;
       panel.dataset.thread = t.id || 'new:' + t.with.username;
       panel.innerHTML = `<div class="ims-thread"><header class="ims-head ims-thead">
         <button type="button" class="ims-icon" data-act="back" aria-label="Back to chats">${ico('back')}</button>
         ${faceOf(t.with, 36)}<div class="ims-who"><strong>${esc(nameOf(t.with))}</strong><span>${esc(subtitle)}</span></div>
-        <div class="ims-head-actions">${t.with.group ? `<button type="button" class="ims-icon" data-act="ginfo" aria-label="Group details" title="Group details">${ico('info')}</button>` : ''}${t.id ? `<button type="button" class="ims-icon" data-act="delthread" aria-label="Delete conversation" title="Delete conversation">${ico('trash')}</button>` : ''}<button type="button" class="ims-icon" data-act="close" aria-label="Close messages">${ico('close')}</button></div></header>
+        <div class="ims-head-actions">${canInvite(t) ? `<button type="button" class="ims-icon" data-act="invite" aria-label="Add people" title="${t.with.group ? 'Add people to this group' : 'Add people (starts a group chat)'}">${ico('addperson')}</button>` : ''}${t.with.group ? `<button type="button" class="ims-icon" data-act="ginfo" aria-label="Group details" title="Group details">${ico('info')}</button>` : ''}${t.id ? `<button type="button" class="ims-icon" data-act="delthread" aria-label="Delete conversation" title="Delete conversation">${ico('trash')}</button>` : ''}<button type="button" class="ims-icon" data-act="close" aria-label="Close messages">${ico('close')}</button></div></header>
         <div class="ims-msgs" role="log" aria-live="polite" aria-label="Conversation with ${esc(nameOf(t.with))}"></div>
         <p class="ims-err" hidden></p>
         <div class="ims-emoji" hidden role="dialog" aria-label="Choose an emoji">${EMOJI.map(([g, list]) => `<p>${g}</p><div>${list.split(' ').map(x => `<button type="button" data-emoji="${x}" aria-label="${x}">${x}</button>`).join('')}</div>`).join('')}</div>
@@ -406,6 +447,10 @@
     else if (S.open && S.view === 'thread') gate(t);
   });
 
+  function noticeText(t, m) {
+    const who = m.mine ? 'You' : nameOf((t.with.members || []).find(x => x.id === m.sender) || { username: 'A member' });
+    return who + ' ' + m.body;
+  }
   function messagesHtml(t) {
     const list = [...t.messages.values()].sort((a, b) => a.created - b.created);
     if (!list.length) {
@@ -414,14 +459,14 @@
         : `<div class="ims-intro">${avatar(t.with, 72)}<strong>${esc(nameOf(t.with))}</strong><span>${esc([t.with.discipline, t.with.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span><p>Say hello and start the conversation.</p></div>`;
     }
     let html = t.more ? `<button type="button" class="ims-older" data-act="older">${t.loadingOlder ? 'Loading…' : 'Load earlier messages'}</button>` : '';
-    const lastMine = [...list].reverse().find(m => m.mine && !m.pending && !m.failed);
+    const lastMine = [...list].reverse().find(m => m.mine && !m.notice && !m.pending && !m.failed);
     // Seen marks (like Messenger): each other person's small photo sits under the latest message they have read.
     // Nothing is shown for a message the reader sent themselves (they replied, so they have obviously seen it).
     const readers = t.with.group
       ? (t.reads || []).map(r => ({ p: (t.with.members || []).find(x => x.id === r.id), at: r.at })).filter(r => r.p)
       : (t.theirRead ? [{ p: t.with, at: t.theirRead }] : []);
     const seenOn = new Map();
-    const sent = list.filter(m => !m.pending && !m.failed && !String(m.id).startsWith('tmp'));
+    const sent = list.filter(m => !m.notice && !m.pending && !m.failed && !String(m.id).startsWith('tmp'));
     for (const r of readers) {
       let hit = null;
       for (const m of sent) if (m.created <= r.at) hit = m;
@@ -432,6 +477,7 @@
     for (let i = 0; i < list.length; i++) {
       const m = list[i], prev = list[i - 1], next = list[i + 1];
       if (!prev || m.created - prev.created > 60 * 60 * 1000) html += `<div class="ims-day">${esc(dayLabel(m.created))}</div>`;
+      if (m.notice) { html += `<div class="ims-notice" title="${esc(fullTime(m.created))}">${esc(noticeText(t, m))}</div>`; continue; }
       const same = (a, b) => a.mine === b.mine && (!t.with.group || a.sender === b.sender);
       const joinPrev = prev && same(prev, m) && m.created - prev.created < 5 * 60 * 1000 && !(m.created - prev.created > 3600000);
       const joinNext = next && same(next, m) && next.created - m.created < 5 * 60 * 1000;
@@ -694,7 +740,7 @@
         if (seq !== peopleSeq) return;
         S.people = d.people; S.peopleFor = q;
       } catch (e) { if (seq !== peopleSeq) return; S.people = []; S.peopleFor = q; }
-      if (S.view === 'new' || S.view === 'inbox' || S.view === 'group' || S.view === 'ginfo') render();
+      if (S.view === 'new' || S.view === 'inbox' || S.view === 'group' || S.view === 'ginfo' || S.view === 'invite') render();
     }, q ? 220 : 0);
   }
 
@@ -928,7 +974,16 @@
     if (act) {
       const a = act.dataset.act;
       if (a === 'close') { close(); return; }
-      if (a === 'back' && S.view === 'ginfo' && S.thread) { S.view = 'thread'; S.err = ''; delete panel.dataset.thread; render(); return; }
+      if (a === 'back' && S.view === 'invite' && S.thread) { S.view = 'thread'; S.err = ''; S.pick = new Set(); delete panel.dataset.thread; render(); return; }
+      if (a === 'invite' && S.thread) {
+        S.query = ''; S.peopleFor = null; S.pick = new Set(); S.err = ''; S.gname = '';
+        if (S.thread.with.group) { S.view = 'ginfo'; S.gname = S.thread.with.name || ''; S.ginfoAdd = true; S.inviteBack = true; }
+        else S.view = 'invite';
+        render(); findPeople(); return;
+      }
+      if (a === 'icreate') { createFromChat(); return; }
+      if (a === 'gallow') { e.preventDefault(); groupAct('allow'); return; }
+      if (a === 'back' && S.view === 'ginfo' && S.thread) { S.inviteBack = false; S.view = 'thread'; S.err = ''; delete panel.dataset.thread; render(); return; }
       if (a === 'editcancel') { stopEdit(true); panel.querySelector('.ims-input')?.focus(); return; }
       if (a === 'delthread') { if (S.thread && S.thread.id) clearThread(S.thread.id); return; }
       if (a === 'back') { stopEdit(false); S.view = 'inbox'; S.thread = null; S.query = ''; S.err = ''; delete panel.dataset.thread; render(); loadInbox(); poll(); return; }
@@ -947,7 +1002,7 @@
       if (a === 'ginfo') { S.view = 'ginfo'; S.gname = S.thread.with.name || ''; S.ginfoAdd = false; S.pick = new Set(); S.err = ''; render(); return; }
       if (a === 'grename') { groupAct('rename'); return; }
       if (a === 'gadd') { S.ginfoAdd = true; S.query = ''; S.peopleFor = null; S.pick = new Set(); render(); findPeople(); return; }
-      if (a === 'gaddcancel') { S.ginfoAdd = false; S.pick = new Set(); render(); return; }
+      if (a === 'gaddcancel') { S.ginfoAdd = false; S.pick = new Set(); if (S.inviteBack) { S.inviteBack = false; S.view = 'thread'; delete panel.dataset.thread; } render(); return; }
       if (a === 'gaddsave') { groupAct('add'); return; }
       if (a === 'gleave') { groupAct('leave'); return; }
       if (a === 'older') { loadOlder(); return; }
@@ -1012,7 +1067,7 @@
     if (e.target.matches('.ims-search input, .ims-to input')) {
       S.query = e.target.value;
       if (S.view === 'inbox') { render(); if (S.query.trim()) findPeople(); }
-      else { if (S.view === 'group' || S.view === 'ginfo') render(); findPeople(); }
+      else { if (S.view === 'group' || S.view === 'ginfo' || S.view === 'invite') render(); findPeople(); }
     }
     if (e.target.matches('.ims-input')) { grow(e.target); panel.querySelector('.ims-send').disabled = !canSend(S.thread, e.target); }
   });

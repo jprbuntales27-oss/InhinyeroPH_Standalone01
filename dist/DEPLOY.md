@@ -302,3 +302,14 @@ Members turn this on with the same bell button at the top of Connect. It then al
 3. Apply the migration before deploying the code: `npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote`, then build and deploy as usual.
 
 Never commit the keys. For local testing, put a separate test pair in `dist/.dev.vars` (ignored by git; same three names, one `NAME=value` per line); `wrangler dev` reads it.
+
+## Remove connection from the Community list
+No database change.
+- `build/patches.py` (members page): each Professional Connections row has a ⋯ menu with "View profile" and "Remove connection". Removing asks first in the site dialog ("Remove <name> from your connections?"); the other member is not notified, messaging needs a new connection, past messages stay. Toasts say "Removed from your connections." / "Request withdrawn." The full profile's Remove connection button uses the same dialog.
+
+## Add people to chats; who can add people to a group
+Database change: run `0018_group_invites.sql` remotely before deploying (adds `dm_threads.members_can_add`).
+- Group admin = the creator while they are a member, otherwise the longest-standing member (`dmGroupAdmin`). `with.admin` and `with.membersCanAdd` are sent with each group.
+- `POST /api/dm/groups/:id/members`: only the admin, or any member when `members_can_add` is on; each person adds only from their own connections. Adds a notice message (`media_kind = 'notice'`, e.g. "added Dante Testcase", shown centred) and a group notification. Notices can't be edited.
+- `PUT /api/dm/groups/:id` accepts `membersCanAdd` (admin only); renaming is unchanged.
+- `build/static/messenger.js` / `messenger.css`: "Add people" button in the chat header. In a one-to-one chat it starts a new group with that person and the people chosen (the one-to-one chat stays). In a group it opens the add list (shown only to people allowed to add). Group details shows an Admin badge and, for the admin, "Let all members add people"; others see who can add.

@@ -1766,7 +1766,16 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
 .iph-net-who{flex:1;min-width:0}.iph-net-who b,.iph-net-who button{display:block;font-size:14px;font-weight:600;color:#1d1d1f;text-align:left;background:none;border:0;padding:0;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .iph-net-who button:hover{color:#0071e3;text-decoration:underline}
 .iph-net-who small{display:block;color:#6e6e73;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.iph-net-acts{display:flex;gap:6px;flex:none}
+.iph-net-acts{display:flex;gap:6px;flex:none;align-items:center}
+.iph-net-more{position:relative;display:inline-flex}
+.iph-net-dots{width:32px;height:32px;border-radius:50%;border:0;background:none;color:#6e6e73;display:grid;place-items:center;cursor:pointer;padding:0}
+.iph-net-dots:hover,.iph-net-dots[aria-expanded="true"]{background:#f2f2f5;color:#1d1d1f}
+.iph-net-dots svg{width:18px;height:18px;fill:currentColor}
+.iph-net-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:20;min-width:190px;background:#fff;border:1px solid #e8e8ed;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:6px;display:flex;flex-direction:column}
+.iph-net-menu[hidden]{display:none!important}
+.iph-net-menu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 12px;font-size:14px;color:#1d1d1f;cursor:pointer;white-space:nowrap}
+.iph-net-menu button:hover,.iph-net-menu button:focus-visible{background:#f2f2f5;outline:none}
+.iph-net-menu button.danger{color:#c4122f}
 #sec-member-views.iph-editing #memberViewBody{background:#fff;border:1px solid #e8e8ed;border-radius:16px;padding:24px}
 .iph-editpage-eyebrow{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#6e6e73}
 </style>
@@ -1793,9 +1802,13 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
       if(el.dataset.html!==html){el.dataset.html=html;el.innerHTML=html}
     });
   }
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.iph-net-menu:not([hidden])')){const m=document.querySelector('.iph-net-menu:not([hidden])');closeMenus();m.previousElementSibling.focus()}});
   const av=p=>p.photo&&/^(data:image\/(jpeg|png|webp);base64,|\/api\/avatars\/)/.test(p.photo)?`<span class="iph-net-av"><img src="${h(p.photo)}" alt=""></span>`
     :`<span class="iph-net-av" aria-hidden="true">${h(String(p.name||p.username||'').replace(/^Engr\.\s+/,'').split(/\s+/).filter(Boolean).map(w=>[...w][0]).slice(0,2).join('').toUpperCase())}</span>`;
   const row=(p,acts)=>`<div class="iph-net-row">${av(p)}<div class="iph-net-who"><button type="button" data-net-profile="${h(p.username)}">${h(p.name||'@'+p.username)}</button><small>${h([p.discipline,p.title].filter(Boolean).join(' · ')||'InhinyeroPH member')}</small></div><div class="iph-net-acts">${acts}</div></div>`;
+  // The ⋯ menu on a connection: view the profile, or remove the connection.
+  const more=p=>`<span class="iph-net-more"><button type="button" class="iph-net-dots" data-net-more="${h(p.username)}" aria-haspopup="menu" aria-expanded="false" aria-label="More options for ${h(p.name||p.username)}" title="More options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><span class="iph-net-menu" role="menu" hidden><button type="button" role="menuitem" data-net-profile="${h(p.username)}">View profile</button><button type="button" role="menuitem" class="danger" data-conn="remove" data-confirm="1" data-user="${h(p.username)}" data-name="${h(p.name||'@'+p.username)}">Remove connection</button></span></span>`;
+  function closeMenus(except){document.querySelectorAll('.iph-net-menu:not([hidden])').forEach(m=>{if(m!==except){m.hidden=true;m.previousElementSibling.setAttribute('aria-expanded','false')}})}
   function network(){
     let sec=document.getElementById('sec-network');
     const dir=document.getElementById('sec-directory');
@@ -1807,23 +1820,34 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
     const inc=c.incoming,con=c.connections,out=c.outgoing;
     const groups=[];
     if(inc.length)groups.push(`<div class="iph-net-group"><h3>Invitations <span>${inc.length}</span></h3><div class="iph-net-list">${inc.map(p=>row(p,btn('btn-primary','accept','Accept',p.username)+btn('btn-outline','remove','Decline',p.username))).join('')}</div></div>`);
-    if(con.length)groups.push(`<div class="iph-net-group"><h3>Professional Connections <span>${con.length}</span></h3><div class="iph-net-list">${con.map(p=>row(p,btn('btn-outline','message','Direct Message',p.username))).join('')}</div></div>`);
+    if(con.length)groups.push(`<div class="iph-net-group"><h3>Professional Connections <span>${con.length}</span></h3><div class="iph-net-list">${con.map(p=>row(p,btn('btn-outline','message','Direct Message',p.username)+more(p))).join('')}</div></div>`);
     if(out.length)groups.push(`<div class="iph-net-group"><h3>Sent requests <span>${out.length}</span></h3><div class="iph-net-list">${out.map(p=>row(p,btn('btn-outline','remove','Withdraw',p.username))).join('')}</div></div>`);
     const html=`<div class="member-section-head"><h2 id="netTitle" tabindex="-1">Community</h2></div><div class="iph-net">${groups.join('')||'<p class="hint">Connect with engineers in the directory below. Once you are connected, you can message each other and see each other’s posts and forum discussions.</p>'}</div>`;
     if(sec.dataset.html!==html){sec.dataset.html=html;sec.innerHTML=html}
   }
   function refresh(){fill();network()}
   document.addEventListener('click',async e=>{
+    const dots=e.target.closest('[data-net-more]');
+    if(dots){e.preventDefault();const m=dots.nextElementSibling,show=m.hidden;closeMenus(m);m.hidden=!show;dots.setAttribute('aria-expanded',String(show));if(show)m.querySelector('button').focus();return}
+    if(!e.target.closest('.iph-net-menu'))closeMenus();
     const p=e.target.closest('[data-net-profile]');
-    if(p){const u=p.dataset.netProfile;if(typeof byUser==='function'&&byUser(u))openProfile(u);return}
+    if(p){closeMenus();const u=p.dataset.netProfile;if(typeof byUser==='function'&&byUser(u))openProfile(u);return}
     const b=e.target.closest('[data-conn]');if(!b)return;
     e.preventDefault();e.stopPropagation();
     const c=C(),user=b.dataset.user,act=b.dataset.conn;
     if(act==='message'){closeModal();M()&&M().openWith(user);return}
     if(!signedIn()||!c){if(typeof openLogin==='function')openLogin();return}
-    if(b.dataset.confirm&&!confirm('Remove this connection? You will no longer be able to message each other.'))return;
+    const wasConnected=c.status(user)==='connected';
+    if(b.dataset.confirm){
+      closeMenus();
+      const who=b.dataset.name||(typeof byUser==='function'&&byUser(user)&&byUser(user).name)||'@'+user;
+      const D=(()=>{try{return parent.IPH_DIALOG}catch(_){return null}})();
+      const text=`${who} won’t be notified. You won’t be able to message each other until you connect again. Your past messages stay, and either of you can send a new connection request at any time.`;
+      const ok=D?await D.confirm(text,{title:`Remove ${who} from your connections?`,ok:'Remove connection',tone:'danger'}):confirm(text);
+      if(!ok)return;
+    }
     b.disabled=true;
-    try{await c[act](user);if(typeof toast==='function')toast(act==='request'?(c.status(user)==='connected'?'You are now connected.':'Connection request sent.'):act==='accept'?'You are now connected.':act==='remove'?'Done.':'')}
+    try{await c[act](user);if(typeof toast==='function')toast(act==='request'?(c.status(user)==='connected'?'You are now connected.':'Connection request sent.'):act==='accept'?'You are now connected.':act==='remove'?(wasConnected?'Removed from your connections.':'Request withdrawn.'):'')}
     catch(x){b.disabled=false;if(typeof toast==='function')toast(x.message)}
     refresh();
   },true);
