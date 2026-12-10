@@ -2576,3 +2576,77 @@ PATCHES += [
     ("32", "forumMutate('POST','/api/forum/threads',v)",
      "forumMutate('POST','/api/forum/threads',window.IPH_MENTION?{...v,body:IPH_MENTION.encode(v.body)}:v)"),
 ]
+
+# ---------------- Profile sections (static/sections.js; API in dist/src/worker.js "profile sections", migration 0021).
+# The profile page gets Work Experience, Education, Projects, About, Skills, Licenses & Certifications, Training and
+# Seminars, Recommendations, Publications and Organizations, with "Add profile section" on your own profile. New
+# members are offered the sections right after sign-up, and the CV / Resume Builder can fill itself from them.
+PAGE_PATCHES += [
+    ("pages/members.html", "</body>", f'<script src="/sections.js?v={_feed_version("sections.js")}"></script></body>'),
+]
+PATCHES += [
+    ('33', "try{IPH_PH()&&IPH_PH().addCss(document)}catch(_){}",
+     "try{IPH_PH()&&IPH_PH().addCss(document)}catch(_){}"
+     "try{window.__iphPsArgs={member,own,role,company,headline,bio};window.IPH_SECTIONS&&IPH_SECTIONS.mount(window.__iphPsArgs)}catch(_){}"),
+    ('33', "function iphGoHome(){",
+     "function iphOfferSections(){const D=(()=>{try{return parent.IPH_DIALOG||window.IPH_DIALOG}catch(_){return window.IPH_DIALOG}})();if(!D)return;"
+     "D.confirm('Add your work experience, education, projects, licenses, training and more. Your profile sections also fill the CV / Resume Builder for you.',"
+     "{title:'Build your professional profile',ok:'Add profile sections',cancel:'Later',tone:'ask'}).then(y=>{if(!y)return;if(window.IPH_SECTIONS&&document.querySelector('#memberViewBody .iph-ps [data-ps-section]')&&document.querySelector('[data-ps-menu]')){IPH_SECTIONS.openMenu();return}window.__iphPsOpenMenu=1;"
+     "try{parent.location.hash='#members-profile'}catch(_){location.hash='#members-profile'}})}\nfunction iphGoHome(){"),
+    ('33', "if(!edit||window.__iphGNew){window.__iphGNew=0;iphGoHome()}",
+     "if(!edit||window.__iphGNew){window.__iphGNew=0;iphGoHome();setTimeout(iphOfferSections,700)}"),
+]
+_CV_FROM_PROFILE = r"""
+/* Fill the CV from the member's InhinyeroPH profile sections (GET /api/me/sections) and account (GET /api/me). */
+async function iphCvFromProfile(auto){
+  const get=u=>fetch(u,{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject(new Error(r.status===401?'Sign in to InhinyeroPH to use your profile.':'Your profile could not be loaded.')));
+  let me,sec;
+  try{[me,sec]=await Promise.all([get('/api/me'),get('/api/me/sections')])}catch(x){toast(x.message);return}
+  const u=me&&me.user;if(!u){toast('Sign in to InhinyeroPH to use your profile.');return}
+  const p=me.profile||{},s=sec.sections||{},has=k=>(s[k]||[]).length;
+  if(!Object.keys(s).some(has)&&!p.first){toast('Your profile has no sections yet. Add them on your profile page first.');return}
+  if(hasData()){const D=window.IPH_DIALOG||(parent&&parent.IPH_DIALOG);const q='The matching parts of this CV will be replaced with your InhinyeroPH profile. Contact and personal details you typed here stay.';const ok=D?await D.confirm(q,{title:'Fill this CV from your profile?',ok:'Fill from profile'}):window.confirm(q);if(!ok)return}
+  const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const ml=v=>{const m=/^(\d{4})-(\d{2})/.exec(v||'');return m?M[+m[2]-1].slice(0,3)+' '+m[1]:''};
+  const yr=v=>(/^(\d{4})/.exec(v||'')||[])[1]||'';
+  const by=(k,a,b)=>(s[k]||[]).slice().sort((x,y)=>(y[b]||(a&&y[a]?'9999':'')).localeCompare(x[b]||(a&&x[a]?'9999':''))||(y[a]||'').localeCompare(x[a]||''));
+  const name=[p.licensed?'Engr.':'',p.first,p.middle,p.last,p.suffix].filter(Boolean).join(' ').trim();
+  if(name)S.p.name=name;
+  const about=(s.about||[])[0];
+  if(about&&about.headline)S.p.title=about.headline;else if(!S.p.title&&(p.jobRole||p.title))S.p.title=p.title||p.jobRole;
+  if(u.email&&!S.p.email)S.p.email=u.email;
+  if(!S.p.address){const c=p.country||'',a=[p.city,p.region,/^ph$/i.test(c)?'Philippines':c.length>2?c:''].filter(Boolean).join(', ');if(a)S.p.address=a}
+  if(about&&about.description)S.summary=about.description;else if(!S.summary&&p.bio)S.summary=p.bio;
+  if(has('skills')){
+    const g=c=>(s.skills||[]).filter(x=>c.includes(x.category||'')).map(x=>x.name).join(', ');
+    S.skills.tech=g(['Technical engineering','Design & analysis','Codes & standards','Project management','Other','']);
+    S.skills.software=g(['Engineering software']);S.skills.soft=g(['Leadership']);
+    const lang=g(['Languages']);if(lang)S.skills.languages=lang;
+  }else if((p.expertise||[]).length&&!S.skills.tech)S.skills.tech=p.expertise.join(', ');
+  if(has('licenses')){
+    const isLic=x=>/prc|professional regulation|licen[cs]e|registered|board/i.test((x.name||'')+' '+(x.issuer||''));
+    const L=by('licenses','issued','expires');
+    const lic=L.filter(isLic).map(x=>({name:x.name+(x.issuer?' — '+x.issuer:''),number:x.number||'',validity:ml(x.expires)}));
+    S.lic=lic.length?lic:[LISTS.lic.blank()];
+    S.certs=L.filter(x=>!isLic(x)).map(x=>[x.name,x.issuer,yr(x.issued)].filter(Boolean).join(' — ')).join('\n');
+  }
+  if(has('experience'))S.exp=by('experience','start','end').map(x=>({title:x.title||'',company:x.company||'',location:x.location||'',start:ml(x.start),end:x.end?ml(x.end):(x.start?'Present':''),projects:'',bullets:x.description||''}));
+  if(has('projects')&&S.exp.length&&S.exp[0].title){
+    // Projects go under the job at the same company, or the most recent job.
+    for(const pr of s.projects){const job=S.exp.find(e=>pr.company&&e.company&&e.company.toLowerCase()===pr.company.toLowerCase())||S.exp[0];job.projects=[job.projects,pr.title].filter(Boolean).join('; ')}
+  }
+  if(has('education'))S.edu=by('education','start','end').map(x=>({degree:[x.degree,x.field&&!(x.degree||'').toLowerCase().includes(x.field.toLowerCase())?'in '+x.field:''].filter(Boolean).join(' '),school:x.school||'',location:x.location||'',year:yr(x.end),honors:x.honors||''}));
+  if(has('training'))S.trainings=by('training','start','end').map(x=>[x.title,x.provider,[ml(x.end||x.start),x.hours?x.hours+' hours':''].filter(Boolean).join(', ')].filter(Boolean).join(' — ')).join('\n');
+  if(has('organizations'))S.affiliations=by('organizations','start','end').map(x=>[x.name,x.role].filter(Boolean).join(' — ')).join('\n');
+  fillForm();update();toast('Filled from your InhinyeroPH profile. Review it, then download your CV.');
+}
+try{const t=Number(localStorage.getItem('iph_cv_fill')||0);if(t){localStorage.removeItem('iph_cv_fill');if(Date.now()-t<120000)setTimeout(()=>iphCvFromProfile(true),300)}}catch(_){}
+"""
+PAGE_PATCHES += [
+    ("pages/cv-builder.html", '<button type="button" data-act="sample">Load sample (Electrical Engineer)</button>',
+     '<button type="button" data-act="iphprofile">Fill from my InhinyeroPH profile</button>\n        <button type="button" data-act="sample">Load sample (Electrical Engineer)</button>'),
+    ("pages/cv-builder.html", "  else if (a === 'sample'){", "  else if (a === 'iphprofile'){ iphCvFromProfile(false); }\n  else if (a === 'sample'){"),
+    # Inside the builder's own (function(){...})() so it can use S, fillForm, update and toast.
+    ("pages/cv-builder.html", "function hasData(){ return !!(S.p.name || S.summary || S.exp.some(e => e.title)); }",
+     "function hasData(){ return !!(S.p.name || S.summary || S.exp.some(e => e.title)); }" + _CV_FROM_PROFILE),
+]

@@ -356,3 +356,15 @@ All emails come from `info@inhinyeroph.com` (vars `EMAIL_FROM_WELCOME` and `EMAI
 ### Local tests
 
 `.dev.vars` sends the emails to a local capture server instead of Resend (`EMAIL_API_URL=http://127.0.0.1:8799/emails`). Run `wrangler dev` with `--test-scheduled`, then open `http://localhost:8790/__scheduled?cron=*/5+*+*+*+*` to run the email job at once.
+
+## Profile sections and recommendations
+Migrations **0021_profile_sections.sql** and **0022_recommendations.sql** — apply with `--remote` before deploying.
+- `build/static/sections.js` (loaded by the Members page; `build/patches.py` "Profile sections"): About, Work Experience,
+  Education, Projects, Skills, Licenses & Certifications, Training and Seminars, Publications and Organizations on the
+  profile page, with "Add profile section", edit and delete. API: `GET/PUT /api/me/sections`,
+  `GET /api/members/<username>/sections` (signed-in members; credential IDs and certificate references are owner-only).
+- Recommendations are written by connections and shown only after the member approves them:
+  `GET/POST/DELETE /api/members/<username>/recommendations`, `POST /api/recommendations/request`,
+  `POST /api/recommendations/<id>` (show / hide / delete). Notifications `rec_request`, `rec_received`, `rec_approved`.
+- New members are offered the sections after sign-up. The CV / Resume Builder fills itself from the profile
+  ("Create CV from profile", or More › Fill from my InhinyeroPH profile).

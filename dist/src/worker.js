@@ -74,6 +74,12 @@ async function route(req, env, ctx, url) {
   if (path === '/api/me' && method === 'DELETE') return deleteMe(req, env);
   if (path === '/api/me/photo' && method === 'POST') return savePhoto(req, env);
   if (path === '/api/me/photo' && method === 'DELETE') return removePhoto(req, env);
+  if (path === '/api/me/sections' && method === 'GET') return mySections(req, env);
+  if (path === '/api/me/sections' && method === 'PUT') return saveSections(req, env);
+  if ((m0 = path.match(/^\/api\/members\/([a-z0-9_]{3,20})\/sections$/)) && method === 'GET') return memberSections(req, env, m0[1]);
+  if ((m0 = path.match(/^\/api\/members\/([a-z0-9_]{3,20})\/recommendations$/))) return recRoute(req, env, method, m0[1]);
+  if (path === '/api/recommendations/request' && method === 'POST') return recAsk(req, env);
+  if ((m0 = path.match(/^\/api\/recommendations\/(r[0-9a-f]{20})$/)) && method === 'POST') return recDecide(req, env, m0[1]);
   if ((m0 = path.match(AVATAR_PATH)) && method === 'GET') return serveAvatar(req, env, m0);
   if (path === '/api/members' && method === 'GET') return members(req, env);
   if (path === '/api/admin/users' && method === 'GET') return adminUsers(req, env);
@@ -2096,6 +2102,210 @@ async function forgetAvatars(env, id) {
   if (!env.MEDIA) return;
   try { const l = await env.MEDIA.list({ prefix: `avatars/${id}/` }); if (l.objects.length) await env.MEDIA.delete(l.objects.map(o => o.key)); } catch (_) {}
 }
+// ---------------------------------------------------------------- profile sections
+// The member's professional profile (build/static/sections.js): one JSON object, a list of entries per section.
+// Each field is [key, max length, kind]; kind 'm' = YYYY-MM, 'd' = YYYY-MM-DD, 'n' = number, 'u' = http(s) link,
+// 'p' = private (kept for the member's own CV, never shown to others).
+const SEC_TEXT = 4000;
+const SEC_FIELDS = {
+  experience: [['title', 120], ['company', 120], ['employment', 40], ['location', 120], ['start', 7, 'm'], ['end', 7, 'm'], ['discipline', 80], ['description', SEC_TEXT]],
+  education: [['school', 160], ['degree', 160], ['field', 120], ['location', 120], ['start', 7, 'm'], ['end', 7, 'm'], ['honors', 200], ['description', SEC_TEXT]],
+  projects: [['title', 160], ['role', 120], ['company', 120], ['sector', 60], ['location', 120], ['start', 7, 'm'], ['end', 7, 'm'], ['description', SEC_TEXT], ['url', 500, 'u']],
+  about: [['headline', 160], ['description', SEC_TEXT], ['specialization', 300]],
+  skills: [['name', 100], ['category', 60], ['level', 30], ['years', 4, 'n'], ['description', 1000]],
+  licenses: [['name', 160], ['issuer', 160], ['number', 60, 'p'], ['issued', 7, 'm'], ['expires', 7, 'm'], ['url', 500, 'u'], ['description', 1000]],
+  training: [['title', 200], ['provider', 160], ['type', 40], ['start', 10, 'd'], ['end', 10, 'd'], ['hours', 6, 'n'], ['cpd', 6, 'n'], ['mode', 20], ['certificate', 80, 'p'], ['url', 500, 'u'], ['description', 2000]],
+  publications: [['title', 250], ['publisher', 160], ['authors', 300], ['date', 10, 'd'], ['doi', 120], ['url', 500, 'u'], ['description', SEC_TEXT]],
+  organizations: [['name', 160], ['role', 120], ['chapter', 120], ['start', 7, 'm'], ['end', 7, 'm'], ['url', 500, 'u'], ['description', 2000]],
+};
+const SEC_REQUIRED = {
+  experience: ['title', 'company'], education: ['school', 'degree'], projects: ['title'], about: ['headline', 'description'],
+  skills: ['name'], licenses: ['name', 'issuer'], training: ['title', 'provider'],
+  publications: ['title'], organizations: ['name', 'role'],
+};
+const SEC_MAX = 40, SEC_BYTES = 110000;
+
+function cleanSections(input) {
+  const src = input && typeof input === 'object' && !Array.isArray(input) ? input : {}, out = {};
+  for (const [id, fields] of Object.entries(SEC_FIELDS)) {
+    const list = Array.isArray(src[id]) ? src[id] : [];
+    const rows = [];
+    for (const raw of list.slice(0, id === 'about' ? 1 : SEC_MAX)) {
+      if (!raw || typeof raw !== 'object') continue;
+      const e = {};
+      for (const [k, max, kind] of fields) {
+        let v = raw[k];
+        if (v === undefined || v === null) continue;
+        v = String(v).replace(/\r\n?/g, '\n').trim().slice(0, max);
+        if (!v) continue;
+        if (kind === 'm' && !/^\d{4}-(0[1-9]|1[0-2])$/.test(v)) continue;
+        if (kind === 'd' && !/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v)) continue;
+        if (kind === 'n') { const n = Number(v); if (!Number.isFinite(n) || n < 0 || n > 9999) continue; v = String(Math.round(n * 10) / 10); }
+        if (kind === 'u') { try { const u = new URL(v); if (u.protocol !== 'https:' && u.protocol !== 'http:') continue; v = u.href; } catch { continue; } }
+        e[k] = v;
+      }
+      if (SEC_REQUIRED[id].every(k => e[k])) rows.push(e);
+    }
+    out[id] = rows;
+  }
+  return out;
+}
+// What other members see: the private fields are left out.
+function publicSections(data) {
+  const out = {};
+  for (const [id, fields] of Object.entries(SEC_FIELDS)) {
+    const priv = fields.filter(f => f[2] === 'p').map(f => f[0]);
+    out[id] = (data[id] || []).map(e => { const c = { ...e }; for (const k of priv) delete c[k]; return c; });
+  }
+  return out;
+}
+async function loadSections(env, userId) {
+  const row = await env.DB.prepare('SELECT data, updated_at FROM profile_sections WHERE user_id = ?').bind(userId).first();
+  let data = {};
+  try { data = row ? JSON.parse(row.data) : {}; } catch { data = {}; }
+  return { sections: cleanSections(data), updated: row ? row.updated_at : 0 };
+}
+async function mySections(req, env) {
+  const user = await requireUser(req, env);
+  return json(await loadSections(env, user.id), 200, { 'Cache-Control': 'no-store' });
+}
+async function saveSections(req, env) {
+  const user = await requireUser(req, env);
+  const body = await readJson(req);
+  const sections = cleanSections(body.sections);
+  const text = JSON.stringify(sections);
+  if (text.length > SEC_BYTES) fail(413, 'Your profile sections are too long. Shorten some descriptions and try again.');
+  await throttle(env, [[`sections:${user.id}`, 300, DAY, 'You have saved your profile many times today. Please try again tomorrow.']]);
+  await note(env, `sections:${user.id}`);
+  const now = Date.now();
+  await env.DB.prepare('INSERT INTO profile_sections (user_id, data, updated_at) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at')
+    .bind(user.id, text, now).run();
+  return json({ sections, updated: now });
+}
+// Signed-in members can read another member's sections (the private fields are left out).
+async function memberSections(req, env, username) {
+  const viewer = await requireUser(req, env);
+  const row = await env.DB.prepare("SELECT id FROM users WHERE username = ? AND status = 'active'").bind(username).first();
+  if (!row) fail(404, 'Member not found.');
+  const { sections, updated } = await loadSections(env, row.id);
+  return json({ sections: row.id === viewer.id ? sections : publicSections(sections), updated }, 200, { 'Cache-Control': 'no-store' });
+}
+
+// ---------------------------------------------------------------- recommendations
+// Written by a connection; shown on the recommended member's profile after that member approves it (status 'shown').
+// The member can hide or delete it but never change its words; the writer can edit it (it goes back to pending) or
+// withdraw it. Removing the connection keeps approved recommendations; only connections can write new ones.
+const REC_RELATIONS = ['Manager', 'Colleague', 'Client', 'Mentor', 'Direct report', 'Classmate', 'Other'];
+const REC_MAX = 3000, REC_MIN = 20;
+const REC_ID = "'r' || lower(hex(randomblob(10)))";
+async function recSubject(env, username) {
+  const row = await env.DB.prepare("SELECT id, username, role, profile, created_at, google_sub FROM users WHERE username = ? AND status = 'active'").bind(username).first();
+  if (!row) fail(404, 'Member not found.');
+  return row;
+}
+const recView = (r, author) => ({ id: r.id, relationship: r.relationship, body: r.body, status: r.status, created: r.created_at, updated: r.updated_at, approved: r.approved_at || 0, author });
+async function recRoute(req, env, method, username) {
+  const user = await requireUser(req, env);
+  const subject = await recSubject(env, username);
+  const own = subject.id === user.id;
+  if (method === 'GET') {
+    const rows = (await env.DB.prepare(`SELECT r.*, u.id AS uid, u.username, u.role, u.profile, u.created_at AS ucreated, u.google_sub
+      FROM recommendations r JOIN users u ON u.id = r.author_id AND u.status = 'active'
+      WHERE r.subject_id = ? ${own ? '' : "AND (r.status = 'shown' OR r.author_id = ?)"} ORDER BY COALESCE(r.approved_at, r.updated_at) DESC LIMIT 200`)
+      .bind(...(own ? [subject.id] : [subject.id, user.id])).all()).results;
+    const person = r => dmPerson({ id: r.uid, username: r.username, role: r.role, profile: r.profile, created_at: r.ucreated, google_sub: r.google_sub });
+    const items = rows.map(r => recView(r, person(r)));
+    const out = { items: own ? items : items.filter(i => i.status === 'shown' && i.author.id !== user.id), own };
+    if (own) {
+      // Connections who asked you to write for them.
+      out.asked = (await env.DB.prepare(`SELECT q.note, q.created_at AS asked_at, u.id, u.username, u.role, u.profile, u.created_at, u.google_sub
+        FROM recommendation_requests q JOIN users u ON u.id = q.subject_id AND u.status = 'active' WHERE q.author_id = ? ORDER BY q.created_at DESC LIMIT 50`)
+        .bind(user.id).all()).results.map(r => ({ ...dmPerson(r), note: r.note, asked: r.asked_at }));
+      out.sent = (await env.DB.prepare('SELECT author_id FROM recommendation_requests WHERE subject_id = ?').bind(user.id).all()).results.map(r => r.author_id);
+    } else {
+      const mine = items.find(i => i.author.id === user.id) || null;
+      out.mine = mine;
+      out.canWrite = await areConnected(env, user.id, subject.id);
+      const q = await env.DB.prepare('SELECT note, created_at FROM recommendation_requests WHERE subject_id = ? AND author_id = ?').bind(subject.id, user.id).first();
+      out.asked = q ? { note: q.note, at: q.created_at } : null;
+    }
+    return json(out, 200, { 'Cache-Control': 'no-store' });
+  }
+  if (own) fail(400, 'You cannot write a recommendation for yourself.');
+  if (method === 'POST') {
+    if (!(await areConnected(env, user.id, subject.id))) fail(403, 'Only your connections can receive a recommendation from you. Connect first.');
+    const body = await readJson(req);
+    const text = String(body.body || '').replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    const relationship = REC_RELATIONS.includes(body.relationship) ? body.relationship : '';
+    if (!relationship) fail(400, 'Choose how you know this member.');
+    if (text.length < REC_MIN) fail(400, `Write at least ${REC_MIN} characters.`);
+    if (text.length > REC_MAX) fail(400, `Keep it under ${REC_MAX} characters.`);
+    await throttle(env, [[`rec-write:${user.id}`, 30, DAY, 'You have written many recommendations today. Please try again tomorrow.']]);
+    await note(env, `rec-write:${user.id}`);
+    const now = Date.now();
+    const old = await env.DB.prepare('SELECT id, body, relationship FROM recommendations WHERE subject_id = ? AND author_id = ?').bind(subject.id, user.id).first();
+    if (old && old.body === text && old.relationship === relationship) return recRoute(new Request(req.url, { headers: req.headers }), env, 'GET', username);
+    await env.DB.batch([
+      // A new or changed recommendation waits for the member's approval again.
+      env.DB.prepare(`INSERT INTO recommendations (id, subject_id, author_id, relationship, body, status, created_at, updated_at)
+        VALUES (${REC_ID}, ?, ?, ?, ?, 'pending', ?, ?)
+        ON CONFLICT(subject_id, author_id) DO UPDATE SET relationship = excluded.relationship, body = excluded.body, status = 'pending', updated_at = excluded.updated_at`)
+        .bind(subject.id, user.id, relationship, text, now, now),
+      env.DB.prepare('DELETE FROM recommendation_requests WHERE subject_id = ? AND author_id = ?').bind(subject.id, user.id),
+      env.DB.prepare("DELETE FROM notifications WHERE user_id = ? AND actor_id = ? AND type = 'rec_received' AND read_at IS NULL").bind(subject.id, user.id),
+      env.DB.prepare("UPDATE notifications SET read_at = COALESCE(read_at, ?), seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND actor_id = ? AND type = 'rec_request'").bind(now, now, user.id, subject.id),
+    ]);
+    await notify(env, subject.id, 'rec_received', user.id, subject.username, '');
+    return recRoute(new Request(req.url, { headers: req.headers }), env, 'GET', username);
+  }
+  if (method === 'DELETE') {
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM recommendations WHERE subject_id = ? AND author_id = ?').bind(subject.id, user.id),
+      env.DB.prepare("DELETE FROM notifications WHERE user_id = ? AND actor_id = ? AND type = 'rec_received' AND read_at IS NULL").bind(subject.id, user.id),
+    ]);
+    return recRoute(new Request(req.url, { headers: req.headers }), env, 'GET', username);
+  }
+  fail(405, 'Method not allowed.');
+}
+// The recommended member shows, hides or deletes a recommendation written for them.
+async function recDecide(req, env, id) {
+  const user = await requireUser(req, env);
+  const { action } = await readJson(req);
+  const r = await env.DB.prepare('SELECT * FROM recommendations WHERE id = ? AND subject_id = ?').bind(id, user.id).first();
+  if (!r) fail(404, 'That recommendation is no longer there.');
+  const now = Date.now();
+  if (action === 'show') {
+    await env.DB.prepare("UPDATE recommendations SET status = 'shown', approved_at = COALESCE(approved_at, ?) WHERE id = ?").bind(now, id).run();
+    await env.DB.prepare("UPDATE notifications SET read_at = COALESCE(read_at, ?), seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND actor_id = ? AND type = 'rec_received'").bind(now, now, user.id, r.author_id).run();
+    // The writer hears about the first approval only (not again after an edit is approved).
+    if (r.status === 'pending' && !r.approved_at) await notify(env, r.author_id, 'rec_approved', user.id, user.username, '');
+  } else if (action === 'hide') {
+    await env.DB.prepare("UPDATE recommendations SET status = 'hidden' WHERE id = ?").bind(id).run();
+  } else if (action === 'delete') {
+    await env.DB.prepare('DELETE FROM recommendations WHERE id = ?').bind(id).run();
+  } else fail(400, 'Unknown action.');
+  return recRoute(new Request(req.url, { headers: req.headers }), env, 'GET', user.username);
+}
+// "Ask for a recommendation" from one of your connections.
+async function recAsk(req, env) {
+  const user = await requireUser(req, env);
+  const body = await readJson(req);
+  const other = await recSubject(env, String(body.username || '').toLowerCase());
+  if (other.id === user.id) fail(400, 'Ask one of your connections.');
+  if (!(await areConnected(env, user.id, other.id))) fail(403, 'You can ask only your connections.');
+  const done = await env.DB.prepare('SELECT status FROM recommendations WHERE subject_id = ? AND author_id = ?').bind(user.id, other.id).first();
+  if (done) fail(409, 'This connection has already written you a recommendation.');
+  const noteText = String(body.note || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const prev = await env.DB.prepare('SELECT created_at FROM recommendation_requests WHERE subject_id = ? AND author_id = ?').bind(user.id, other.id).first();
+  if (prev && Date.now() - prev.created_at < 7 * DAY) fail(429, 'You asked this connection in the last 7 days. Give them some time.');
+  await throttle(env, [[`rec-ask:${user.id}`, 10, DAY, 'You have sent many requests today. Please try again tomorrow.']]);
+  await note(env, `rec-ask:${user.id}`);
+  await env.DB.prepare(`INSERT INTO recommendation_requests (subject_id, author_id, note, created_at) VALUES (?, ?, ?, ?)
+    ON CONFLICT(subject_id, author_id) DO UPDATE SET note = excluded.note, created_at = excluded.created_at`).bind(user.id, other.id, noteText, Date.now()).run();
+  await notify(env, other.id, 'rec_request', user.id, user.username, noteText);
+  return json({ ok: true });
+}
+
 const forgetUser = (env, id) => [
   env.DB.prepare('DELETE FROM connections WHERE user_a = ? OR user_b = ?').bind(id, id),
   env.DB.prepare('DELETE FROM notifications WHERE user_id = ? OR actor_id = ?').bind(id, id),
@@ -2103,6 +2313,9 @@ const forgetUser = (env, id) => [
   env.DB.prepare('DELETE FROM dm_members WHERE user_id = ?').bind(id),
   env.DB.prepare('DELETE FROM dm_reactions WHERE user_id = ?').bind(id),
   env.DB.prepare('DELETE FROM push_subscriptions WHERE user_id = ?').bind(id),
+  env.DB.prepare('DELETE FROM profile_sections WHERE user_id = ?').bind(id),
+  env.DB.prepare('DELETE FROM recommendations WHERE subject_id = ? OR author_id = ?').bind(id, id),
+  env.DB.prepare('DELETE FROM recommendation_requests WHERE subject_id = ? OR author_id = ?').bind(id, id),
 ];
 
 async function connRoute(req, env, url, path, method) {
@@ -2280,7 +2493,8 @@ async function mentionSearch(req, env, url) {
 // them seen (the red count clears); opening one marks it read.
 
 const NOTIF_TYPES = ['connect_request', 'connect_accept', 'feed_post', 'forum_post', 'announcement', 'message',
-  'feed_comment', 'feed_reaction', 'comment_reaction', 'forum_reply', 'forum_vote', 'group_message', 'mention'];
+  'feed_comment', 'feed_reaction', 'comment_reaction', 'forum_reply', 'forum_vote', 'group_message', 'mention',
+  'rec_request', 'rec_received', 'rec_approved'];
 const REACT_LABEL = { like: 'Like', celebrate: 'Appreciate', support: 'Support', love: 'Love', insightful: 'Brilliant', eureka: 'Eureka!', funny: 'Smile' };
 const NOTIF_ID = "'o' || lower(hex(randomblob(10)))";
 const clip = (v, n) => mentionPlain(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -2513,6 +2727,9 @@ function pushPayload(n, type, target, actor) {
       body = `Reacted ${cut(0) || ''} to your ${type === 'feed_reaction' ? 'post' : 'comment'}${q(cut(1))}`.replace(/\s+/g, ' '); break;
     case 'announcement': title = 'InhinyeroPH announcement'; body = n.text; break;
     case 'mention': body = `Mentioned ${mentionWho(cut(0))} in ${mentionWhere(cut(0))}${q(cut(1))}`; break;
+    case 'rec_request': body = 'Asked you for a recommendation' + q(n.text); break;
+    case 'rec_received': body = 'Wrote you a recommendation. Review it to show it on your profile.'; break;
+    case 'rec_approved': body = 'Added your recommendation to their profile.'; break;
     default: body = n.text || 'You have a new notification.';
   }
   const photo = actor && /^\/api\/avatars\//.test(actor.photo || '') ? actor.photo : '';

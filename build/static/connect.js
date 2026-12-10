@@ -103,6 +103,9 @@
     return `<span class="ntf-av" style="${st};background:hsl(${hue} 70% 92%);color:hsl(${hue} 55% 38%)" aria-hidden="true">${esc(ini)}</span>`;
   }
   const TYPE_ICON = {
+    rec_request: ['#8e44ad', '<path d="M20 11a8 8 0 0 1-8 8H5l2-4a8 8 0 1 1 13-4Z"/><path d="M12 8v4m0 3h.01"/>'],
+    rec_received: ['#8e44ad', '<path d="M20 11a8 8 0 0 1-8 8H5l2-4a8 8 0 1 1 13-4Z"/><path d="m9 11 2 2 4-4"/>'],
+    rec_approved: ['#1e8e3e', '<path d="M20 11a8 8 0 0 1-8 8H5l2-4a8 8 0 1 1 13-4Z"/><path d="m9 11 2 2 4-4"/>'],
     connect_request: ['#0071e3', '<path d="M15 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="8.5" cy="7" r="3.5"/><path d="M19 8v6m3-3h-6"/>'],
     connect_accept: ['#1e8e3e', '<path d="M15 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="8.5" cy="7" r="3.5"/><path d="m16 11 2 2 4-4"/>'],
     feed_post: ['#0071e3', '<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>'],
@@ -144,6 +147,9 @@
           : esc({ post: 'a post', comment: 'a comment', discussion: 'a forum discussion', reply: 'a forum reply' }[w] || 'a post');
         return `${who} mentioned ${w.startsWith('e:') ? 'everyone' : 'you'} in ${place}${t ? ': “' + esc(t) + '”' : '.'}`;
       }
+      case 'rec_request': return `${who} asked you for a recommendation${q ? ': ' + q : '.'}`;
+      case 'rec_received': return `${who} wrote you a recommendation. Review it to show it on your profile.`;
+      case 'rec_approved': return `${who} added your recommendation to their profile.`;
       case 'announcement': return `<b>Announcement</b>${n.actor ? ` from ${esc(nameOf(n))}` : ''}: ${esc(n.text)}`;
       default: return esc(n.text);
     }
@@ -255,6 +261,8 @@
       case 'group_message': if (window.IPH_MESSENGER && window.IPH_MESSENGER.openThreadId) window.IPH_MESSENGER.openThreadId(n.target); break;
       case 'message': if (window.IPH_MESSENGER && n.actor) window.IPH_MESSENGER.openWith(n.actor.username); break;
       case 'connect_request': case 'connect_accept': if (n.actor) openProfile(n.actor.username); break;
+      // target: the username of the member the recommendation is for.
+      case 'rec_request': case 'rec_received': case 'rec_approved': if (/^[a-z0-9_]{3,20}$/.test(n.target)) openProfile(n.target); break;
       case 'mention': {
         // target: post:<feed post id> | thread:<forum thread id> | dm:<message thread id>
         const i = String(n.target).indexOf(':'), k = String(n.target).slice(0, i), v = String(n.target).slice(i + 1);
