@@ -70,6 +70,9 @@
   const ico = (n, cls = 'fi') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const linkify = s => esc(s).replace(/\bhttps?:\/\/[^\s<]+[^\s<.,;:!?)\]]/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer nofollow ugc">${u}</a>`);
+  // Text with @mentions (static/mention.js): links as before, and each mention a link to the member's profile.
+  const M = () => window.IPH_MENTION;
+  const richText = s => M() ? M().html(s, linkify) : linkify(s);
   const $ = (sel, el = root) => el.querySelector(sel);
   const discIcon = d => (DISCIPLINES.find(x => x[0] === d) || [0, 'globe'])[1];
 
@@ -235,7 +238,7 @@
         <button class="iphf-menu-btn" type="button" data-act="menu" aria-label="More actions for this post" aria-haspopup="menu">${ico('dots')}</button></div>
       <div class="iphf-post-body">${p.tag ? `<button class="iphf-tag" type="button" data-topic="${esc(p.tag)}">#${esc(p.tag)}</button>` : ''}
         ${p.title ? `<h3>${esc(p.title)}</h3>` : ''}
-        ${p.body ? `<div class="iphf-text${clamp ? ' clamp' : ''}">${linkify(p.body)}</div>${long ? `<button class="iphf-seemore" type="button" data-act="more">${clamp ? '…see more' : 'See less'}</button>` : ''}` : ''}
+        ${p.body ? `<div class="iphf-text${clamp ? ' clamp' : ''}">${richText(p.body)}</div>${long ? `<button class="iphf-seemore" type="button" data-act="more">${clamp ? '…see more' : 'See less'}</button>` : ''}` : ''}
         ${forum ? `<button class="iphf-attach" type="button" data-act="forum">${ico('forum')}<span><b>Join the discussion in the Forum</b><span>Read the replies and add your answer</span></span><span class="arrow">${ico('arrow')}</span></button>` : ''}
         ${p.kind === 'tool' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Engineering Tools</b><span>See the full list of tools</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
         ${p.kind === 'calculation' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Check it with Engineering Tools</b><span>Open the InhinyeroPH calculators</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
@@ -329,7 +332,7 @@
       : c.list.map(x => { const a = author(x.author);
         return `<div class="iphf-comment">${profLink(a, avatar(a, 'xs'), true)}<div class="iphf-cwrap"><div class="iphf-bubble"><div class="iphf-bubble-head"><strong>${profLink(a, esc(handle(a)))}</strong>${roleBadge(a)}<span class="iphf-sub" title="${esc(fullDate(x.created))}">${esc(ago(x.created))}</span>
           ${x.canDelete ? `<button type="button" data-delcomment="${esc(x.id)}">Delete</button>` : me() && !x.own ? `<button type="button" data-repcomment="${esc(x.id)}">Report</button>` : ''}</div>
-          <div class="iphf-text">${linkify(x.body)}</div></div>${commentReactHtml(x)}</div></div>`; }).join('');
+          <div class="iphf-text">${richText(x.body)}</div></div>${commentReactHtml(x)}</div></div>`; }).join('');
     const u = me();
     const form = u ? `<form class="iphf-cform" data-cform="${esc(p.id)}">${avatar(meCard(), 'xs')}
         <textarea name="body" required maxlength="2000" rows="1" placeholder="${p.kind === 'question' ? 'Write an answer…' : 'Add a comment…'}" aria-label="Your comment"></textarea>
@@ -547,7 +550,7 @@
     d.className = 'iphf-lightbox';
     d.setAttribute('aria-label', 'Photo');
     d.innerHTML = `<button type="button" class="iphf-lb-x" aria-label="Close" data-close>×</button><img src="${photoUrl(p.photo)}" alt="Photo shared by ${esc(handle(author(p.author)))}">`
-      + (p.body || p.title ? `<p class="iphf-lb-cap">${esc((p.title ? p.title + ' — ' : '') + p.body).slice(0, 400)}</p>` : '');
+      + (p.body || p.title ? `<p class="iphf-lb-cap">${esc((p.title ? p.title + ' — ' : '') + (M() ? M().plain(p.body) : p.body)).slice(0, 400)}</p>` : '');
     document.body.appendChild(d);
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
     d.addEventListener('close', () => d.remove());
@@ -611,7 +614,7 @@
           <label class="iphf-field"><span>Topic <small>(optional)</small></span><input name="tag" maxlength="40" placeholder="e.g. Data Center Design" list="iphfTags" value="${esc(post ? post.tag : S.tag)}"></label></div>
         <datalist id="iphfTags">${SUGGESTED.map(([t]) => `<option value="${esc(t)}">`).join('')}${((S.sidebars && S.sidebars.trending) || []).map(t => `<option value="${esc(t.tag)}">`).join('')}</datalist>
         <label class="iphf-field" id="iphfTitleField"><span id="iphfTitleLabel">Title</span><input name="title" maxlength="150" value="${esc(post ? post.title : '')}"></label>
-        <label class="iphf-field"><span id="iphfBodyLabel">Content</span><textarea name="body" maxlength="20000">${esc(post ? post.body : '')}</textarea><span class="iphf-counter" id="iphfCount"></span></label>
+        <label class="iphf-field"><span id="iphfBodyLabel">Content</span><textarea name="body" maxlength="20000">${esc(post ? (M() ? M().edit(post.body) : post.body) : '')}</textarea><span class="iphf-counter" id="iphfCount"></span></label>
         ${editing ? (post.photo ? `<div class="iphf-photo-prev"><img src="${photoUrl(post.photo)}" alt=""></div><p class="iphf-note" style="margin-top:-6px">The photo stays as posted. To change it, delete this post and post again.</p>`
             : post.video ? `<div class="iphf-photo-prev"><video src="${videoUrl(post.video)}" controls playsinline preload="metadata"></video></div><p class="iphf-note" style="margin-top:-6px">The video stays as posted. To change it, delete this post and post again.</p>` : '')
           : `<div id="iphfPhotoBox"></div><input type="file" id="iphfPhotoFile" accept="image/jpeg,image/png,image/webp,image/gif,image/*" hidden><input type="file" id="iphfVideoFile" accept="video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm" hidden>`}
@@ -687,6 +690,7 @@
     setKind(k);
     (k === 'post' && !editing ? f.body : fTitle).focus();
     if (window.IPH_EMOJI) window.IPH_EMOJI.attach(f.body, f.body.closest('label'));
+    if (M()) M().attach(f.body);
     if (initialFile && !editing) takeFile(initialFile);
     if (pickNow === 'photo' && file) file.click();
     if (pickNow === 'video' && vfile) vfile.click();
@@ -717,6 +721,7 @@
           v.video = video.id; if (video.posterId) v.poster = video.posterId;
           btn.textContent = 'Posting…';
         }
+        if (M()) v.body = M().encode(v.body);
         const r = editing ? await api('PUT', '/api/feed/posts/' + encodeURIComponent(post.id), v) : await api('POST', '/api/feed/posts', v);
         Object.assign(S.authors, r.authors || {});
         d.close();
@@ -916,7 +921,7 @@
       if (!body || !needUser()) return;
       btn.disabled = true;
       try {
-        const d = await api('POST', '/api/feed/posts/' + encodeURIComponent(id) + '/comments', { body });
+        const d = await api('POST', '/api/feed/posts/' + encodeURIComponent(id) + '/comments', { body: M() ? M().encode(body) : body });
         f.body.value = ''; // before the redraw below, which keeps whatever is left in the box
         Object.assign(S.authors, d.authors || {});
         S.comments[id] = { list: d.comments };
@@ -925,6 +930,8 @@
       } catch (x) { btn.disabled = false; toast(x.message); }
     }
   });
+  // @mentions in comments (the list's own Enter picks a member instead of posting).
+  if (M()) M().watch('#iphFeed .iphf-cform textarea');
   // Enter posts a comment; Shift+Enter adds a line.
   root.addEventListener('keydown', e => {
     if (e.key === 'Escape' && menuEl) { closeMenu(); return; }

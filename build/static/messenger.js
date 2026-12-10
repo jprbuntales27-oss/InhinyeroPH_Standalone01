@@ -96,6 +96,19 @@
   }
   const fullTime = ts => new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ts));
   // Message text: escaped, links made clickable, line breaks kept.
+  // @mentions (static/mention.js), shown with the names the conversation knows now.
+  const M = () => window.IPH_MENTION;
+  const people = t => !t ? [] : t.with.group ? (t.with.members || []) : t.with.gone ? [] : [t.with];
+  const nameIn = t => u => { const p = people(t).find(x => x.username === u); return p && p.name; };
+  const richText = (s, t) => M() ? M().html(s, linkify, nameIn(t)) : linkify(s);
+  const plainText = (s, t) => M() ? M().plain(s, nameIn(t)) : s;
+  const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^engr\.\s+/, '');
+  // The mention list in a conversation offers its other members.
+  function mentionPeople(q) {
+    const mine = me() && me().username, fq = fold(q);
+    return people(S.thread).filter(p => p.username && p.username !== mine && (!fq || fold(p.name).split(/\s+/).some(w => w.startsWith(fq)) || fold(p.name).startsWith(fq) || p.username.startsWith(fq)))
+      .map(p => ({ username: p.username, name: p.name || p.username, photo: p.photo || '', discipline: p.discipline || '' }));
+  }
   const linkify = s => esc(s).replace(/\bhttps?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer nofollow">${u}</a>`);
 
   // ---------------------------------------------------------------- frame
@@ -107,6 +120,7 @@
   panel.id = 'imsPanel'; panel.className = 'ims-panel'; panel.hidden = true;
   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Messages');
   document.body.append(panel, launcher);
+  if (M()) M().watch('.ims-input', { people: mentionPeople });
 
   const S = {
     open: false, view: 'inbox', // inbox | new | group (create) | thread | ginfo (group details)
@@ -207,7 +221,7 @@
   function threadRow(t) {
     const last = t.last;
     const who = last && !last.mine && t.with.group ? firstName((t.with.members || []).find(m => m.id === last.sender)) : '';
-    const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : last.notice ? (last.mine ? 'You' : who || 'Someone') + ' ' + last.body : (last.mine ? 'You: ' : who ? who + ': ' : '') + (last.body ? last.body.replace(/\s+/g, ' ') : last.media ? (last.media.kind === 'video' ? '🎥 Video' : last.media.kind === 'voice' ? '🎤 Voice message' : '📷 Photo') : '');
+    const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : last.notice ? (last.mine ? 'You' : who || 'Someone') + ' ' + last.body : (last.mine ? 'You: ' : who ? who + ': ' : '') + (last.body ? plainText(last.body, t).replace(/\s+/g, ' ') : last.media ? (last.media.kind === 'video' ? '🎥 Video' : last.media.kind === 'voice' ? '🎤 Voice message' : '📷 Photo') : '');
     const unread = t.unread > 0;
     const seenRow = last && last.mine && !last.deleted && t.theirRead >= last.created;
     return `<div class="ims-rowwrap"><button type="button" class="ims-row${unread ? ' unread' : ''}${S.thread && S.thread.id === t.id ? ' on' : ''}" data-thread="${esc(t.id)}">
@@ -485,8 +499,8 @@
       if (t.with.group && !m.mine && !joinPrev) html += `<div class="ims-from">${esc(from.gone ? 'Former member' : nameOf(from))}</div>`;
       const cls = ['ims-msg', m.mine ? 'mine' : 'theirs', m.media && !m.deleted ? 'has-media' : '', joinPrev ? 'jp' : '', joinNext ? 'jn' : '', m.deleted ? 'removed' : '', m.pending ? 'pending' : '', m.failed ? 'failed' : ''].filter(Boolean).join(' ');
       const bubble = m.deleted ? `<span class="ims-bubble">${m.mine ? 'You removed a message' : 'Message removed'}</span>`
-        : m.media ? `<span class="ims-stack">${mediaHtml(m)}${m.body ? `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${linkify(m.body)}</span>` : ''}</span>`
-        : `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${linkify(m.body)}</span>`;
+        : m.media ? `<span class="ims-stack">${mediaHtml(m)}${m.body ? `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${richText(m.body, t)}</span>` : ''}</span>`
+        : `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${richText(m.body, t)}</span>`;
       const real = !m.pending && !m.failed && !String(m.id).startsWith('tmp');
       const tools = real
         ? (m.mine && !m.deleted && !m.media ? `<button type="button" class="ims-unsend ims-editbtn" data-edit="${esc(m.id)}" aria-label="Edit message" title="Edit">${ico('edit')}</button>` : '')
@@ -855,7 +869,7 @@
   function startEdit(id) {
     const t = S.thread, m = t && t.messages.get(id), ta = panel.querySelector('.ims-input');
     if (!m || !ta) return;
-    S.editing = id; ta.value = m.body; grow(ta);
+    S.editing = id; ta.value = M() ? M().edit(m.body) : m.body; grow(ta);
     panel.querySelector('.ims-send').disabled = false;
     panel.querySelector('.ims-editbar').hidden = false;
     ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
@@ -1088,7 +1102,7 @@
   panel.addEventListener('submit', e => {
     if (!e.target.matches('.ims-compose')) return;
     e.preventDefault();
-    const ta = panel.querySelector('.ims-input'), body = ta.value.trim(), t = S.thread;
+    const ta = panel.querySelector('.ims-input'), t = S.thread, body = M() ? M().encode(ta.value.trim()) : ta.value.trim();
     if (!t || t.with.gone) return;
     if (S.editing) { if (!body) return; ta.value = ''; grow(ta); panel.querySelector('.ims-send').disabled = true; toggleEmoji(false); const id = S.editing; stopEdit(false); editMsg(id, body); return; }
     const att = t.attach && t.attach.ready ? t.attach : null;
