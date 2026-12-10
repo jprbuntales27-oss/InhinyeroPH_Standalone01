@@ -100,14 +100,20 @@
   const M = () => window.IPH_MENTION;
   const people = t => !t ? [] : t.with.group ? (t.with.members || []) : t.with.gone ? [] : [t.with];
   const nameIn = t => u => { const p = people(t).find(x => x.username === u); return p && p.name; };
-  const richText = (s, t) => M() ? M().html(s, linkify, nameIn(t)) : linkify(s);
+  const richText = (s, t) => !M() ? linkify(s)
+    : M().html(s, t && t.with.group && M().everyone ? x => M().everyone(linkify(x)) : linkify, nameIn(t));
   const plainText = (s, t) => M() ? M().plain(s, nameIn(t)) : s;
   const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^engr\.\s+/, '');
-  // The mention list in a conversation offers its other members.
+  // The mention list in a conversation offers its other members, and @everyone in a group chat.
   function mentionPeople(q) {
-    const mine = me() && me().username, fq = fold(q);
-    return people(S.thread).filter(p => p.username && p.username !== mine && (!fq || fold(p.name).split(/\s+/).some(w => w.startsWith(fq)) || fold(p.name).startsWith(fq) || p.username.startsWith(fq)))
+    const mine = me() && me().username, fq = fold(q), t = S.thread;
+    const others = people(t).filter(p => p.username && p.username !== mine).length;
+    const all = t && t.with.group && others > 0 && (!fq || 'everyone'.startsWith(fq) || 'all'.startsWith(fq))
+      ? [{ insert: 'everyone', name: 'everyone', note: `Notify all ${others} other member${others === 1 ? '' : 's'}` }] : [];
+    const list = people(t).filter(p => p.username && p.username !== mine && (!fq || fold(p.name).split(/\s+/).some(w => w.startsWith(fq)) || fold(p.name).startsWith(fq) || p.username.startsWith(fq)))
       .map(p => ({ username: p.username, name: p.name || p.username, photo: p.photo || '', discipline: p.discipline || '' }));
+    // Typing "@ev…" puts @everyone first; with nothing typed yet it comes after the members.
+    return fq ? [...all, ...list] : [...list.slice(0, 7), ...all];
   }
   const linkify = s => esc(s).replace(/\bhttps?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer nofollow">${u}</a>`);
 

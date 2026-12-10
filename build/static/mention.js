@@ -5,7 +5,8 @@
    (dist/src/worker.js, "mentions") checks, notifies and gives back with the member's current name.
    window.IPH_MENTION:
      watch(selector[, opts]) / attach(textarea[, opts])  the picker on matching boxes, now and whenever they appear;
-                              opts.people(query) may return the members to offer instead of asking the server
+                              opts.people(query) may return the members to offer instead of asking the server;
+                              an entry { insert: 'everyone', name, note } puts "@everyone" in the box (group chats)
      encode(text)             picked "@Name" -> tokens, before sending
      edit(text)               a saved text for a box being edited: tokens -> "@Name", remembered for encode()
      html(text[, fmt[, nameFor]])  safe HTML: fmt (default: escape) for the text between mentions, profile links for
@@ -80,7 +81,9 @@
 .iphm-note{padding:8px 10px;color:#6e6e73;font-size:13px}
 a.iph-mention{color:#0a66c2;font-weight:600;text-decoration:none;border-radius:4px}
 a.iph-mention:hover{text-decoration:underline}
-a.iph-mention:focus-visible{outline:2px solid #0a66c2;outline-offset:1px}`;
+a.iph-mention:focus-visible{outline:2px solid #0a66c2;outline-offset:1px}
+.iph-everyone{color:#0a66c2;font-weight:600;background:#e8f0fe;border-radius:4px;padding:0 2px}
+.iphm-av.iphm-all{background:#0a66c2;color:#fff;font-size:15px}`;
   const style = doc => {
     if (doc.getElementById('iph-mention-css')) return;
     const s = doc.createElement('style'); s.id = 'iph-mention-css'; s.textContent = CSS; (doc.head || doc.documentElement).append(s);
@@ -101,6 +104,7 @@ a.iph-mention:focus-visible{outline:2px solid #0a66c2;outline-offset:1px}`;
   }
   const HUES = [211, 262, 330, 24, 145, 188, 45, 290];
   function face(p) {
+    if (p.insert) return '<span class="iphm-av iphm-all" aria-hidden="true">@</span>';
     if (p.photo && /^(data:image\/(jpeg|png|webp);base64,|\/api\/avatars\/)/.test(p.photo)) return `<span class="iphm-av"><img src="${esc(p.photo)}" alt=""></span>`;
     let h = 0; for (const c of p.username || '') h = (h * 31 + c.charCodeAt(0)) >>> 0;
     const hue = HUES[h % HUES.length], ini = clean(p.name).split(/\s+/).filter(Boolean).map(w => [...w][0]).slice(0, 2).join('').toUpperCase();
@@ -140,7 +144,7 @@ a.iph-mention:focus-visible{outline:2px solid #0a66c2;outline-offset:1px}`;
       } else {
         sel = Math.min(sel, items.length - 1);
         pop.innerHTML = items.map((p, i) => `<span class="iphm-opt" role="option" id="${id}-${i}" data-i="${i}" aria-selected="${i === sel}">${face(p)}
-          <span class="iphm-main"><b>${esc(p.name)}</b><small>${esc([p.connected ? 'Connection' : '', p.discipline].filter(Boolean).join(' · ') || '@' + p.username)}</small></span></span>`).join('');
+          <span class="iphm-main"><b>${esc(p.insert ? '@' + p.insert : p.name)}</b><small>${esc(p.note || [p.connected ? 'Connection' : '', p.discipline].filter(Boolean).join(' · ') || '@' + p.username)}</small></span></span>`).join('');
         ta.setAttribute('aria-activedescendant', `${id}-${sel}`);
       }
       ta.setAttribute('aria-controls', id);
@@ -167,8 +171,8 @@ a.iph-mention:focus-visible{outline:2px solid #0a66c2;outline-offset:1px}`;
     }
     function pick(i) {
       const p = items[i]; if (!p) return;
-      const name = clean(p.name) || p.username, text = '@' + name + ' ';
-      picked.set(name, p.username);
+      const name = clean(p.name) || p.username, text = '@' + (p.insert || name) + ' ';
+      if (!p.insert) picked.set(name, p.username);
       const end = ta.selectionStart;
       close();
       ta.focus();
@@ -208,5 +212,8 @@ a.iph-mention:focus-visible{outline:2px solid #0a66c2;outline-offset:1px}`;
       .observe(document.documentElement, { childList: true, subtree: true });
   }
 
-  window.IPH_MENTION = { attach, watch, encode, edit, html, plain, protect, openProfile };
+  // @everyone in already escaped HTML (group chats): highlighted, not a link. Not inside URLs or addresses.
+  const everyone = h => String(h).replace(/(^|[\s(>])@everyone(?![\w-])/gi, '$1<span class="iph-everyone">@everyone</span>');
+
+  window.IPH_MENTION = { attach, watch, encode, edit, html, plain, protect, openProfile, everyone };
 })();

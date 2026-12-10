@@ -1320,7 +1320,7 @@ async function dmRoute(req, env, url, path, method) {
     const preview = body || (media ? (media.kind === 'video' ? 'Sent a video' : media.kind === 'voice' ? 'Sent a voice message' : 'Sent a photo') : '');
     if (thread.is_group) await notifyGroup(env, thread, user.id, preview);
     else await notifyMessage(env, otherId, user.id, preview);
-    await notifyDmMentions(env, thread, mentioned, user.id, body);
+    await notifyDmMentions(env, thread, mentioned, user.id, body, hasEveryone(body));
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id).first();
     return json({ threadId: thread.id, message: dmMessage(row, user) });
   }
@@ -1437,7 +1437,7 @@ async function dmRoute(req, env, url, path, method) {
     await dmMarkRead(env, thread.id, user.id, now);
     if (thread.is_group) await notifyGroup(env, thread, user.id, body, false);
     else await notifyMessage(env, otherId, user.id, body, false);
-    await notifyDmMentions(env, thread, await newMentionIds(env, mentioned, msg.body), user.id, body);
+    await notifyDmMentions(env, thread, await newMentionIds(env, mentioned, msg.body), user.id, body, hasEveryone(body) && !hasEveryone(msg.body));
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(msg.id).first();
     return json({ message: dmMessage(row, user, await dmReactionsFor(env, thread.id, [row], user)) });
   }
@@ -2174,6 +2174,9 @@ async function connList(env, user) {
 // and the username when they turn a token into a profile link. Notification texts, pushes and emails show "@Name".
 const MENTION_RE = /@\[([^\[\]\n]{1,120})\]\(([a-z0-9_]{3,20})\)/g;
 const MENTION_MAX = 20;   // mentions that count per text; more stay plain text
+// @everyone in a group chat: plain text (it names no member), so it is matched as a word, not a token.
+const EVERYONE_RE = /(^|[^\w@\/.])@everyone(?![\w-])/i;
+const hasEveryone = text => EVERYONE_RE.test(String(text ?? ''));
 const mentionUsers = text => [...String(text ?? '').matchAll(MENTION_RE)].map(m => m[2]);
 // The name in a mention: the full name without "Engr.", or the username for an old account with no name yet.
 const mentionName = (p, username) => fullName(p) || username;
@@ -2316,10 +2319,13 @@ async function notifyGroup(env, thread, actorId, body, push = true) {
 }
 
 // Mentions in a group chat notify only members of that group; in a one-to-one chat the message notification is enough.
-async function notifyDmMentions(env, thread, ids, actorId, body) {
-  if (!thread.is_group || !ids.length) return;
-  const members = new Set((await env.DB.prepare('SELECT user_id FROM dm_members WHERE thread_id = ?').bind(thread.id).all()).results.map(r => r.user_id));
-  await notifyMentions(env, ids.filter(id => members.has(id)), actorId, 'g:' + (thread.name || 'Group chat'), 'dm:' + thread.id, body);
+// @everyone (everyone = true) notifies every other member once; people also mentioned by name get only that one.
+async function notifyDmMentions(env, thread, ids, actorId, body, everyone = false) {
+  if (!thread.is_group || (!ids.length && !everyone)) return;
+  const members = (await env.DB.prepare('SELECT user_id FROM dm_members WHERE thread_id = ?').bind(thread.id).all()).results.map(r => r.user_id);
+  const named = ids.filter(id => members.includes(id)), name = thread.name || 'Group chat';
+  await notifyMentions(env, named, actorId, 'g:' + name, 'dm:' + thread.id, body);
+  if (everyone) await notifyMentions(env, members.filter(id => !named.includes(id)), actorId, 'e:' + name, 'dm:' + thread.id, body);
 }
 
 // A new post or discussion: one notification for each of the author's connections.
@@ -2476,7 +2482,9 @@ async function sendNotices(env, userIds, type, actorId, target) {
 
 // "where" of a mention notification, in words: a post, a comment, a forum discussion, a forum reply, or the group's name.
 const mentionWhere = w => ({ post: 'a post', comment: 'a comment', discussion: 'a forum discussion', reply: 'a forum reply' })[w]
-  || (String(w).startsWith('g:') ? String(w).slice(2) || 'a group chat' : 'a post');
+  || (/^[ge]:/.test(String(w)) ? String(w).slice(2) || 'a group chat' : 'a post');
+// e:<group name> is an @everyone in that group.
+const mentionWho = w => String(w).startsWith('e:') ? 'everyone' : 'you';
 
 // What the service worker shows: title and body in plain text, plus what it needs to open the right place on click
 // (the same fields as an item of GET /api/notifications, for follow() in connect.js).
@@ -2496,7 +2504,7 @@ function pushPayload(n, type, target, actor) {
     case 'feed_reaction': case 'comment_reaction':
       body = `Reacted ${cut(0) || ''} to your ${type === 'feed_reaction' ? 'post' : 'comment'}${q(cut(1))}`.replace(/\s+/g, ' '); break;
     case 'announcement': title = 'InhinyeroPH announcement'; body = n.text; break;
-    case 'mention': body = `Mentioned you in ${mentionWhere(cut(0))}${q(cut(1))}`; break;
+    case 'mention': body = `Mentioned ${mentionWho(cut(0))} in ${mentionWhere(cut(0))}${q(cut(1))}`; break;
     default: body = n.text || 'You have a new notification.';
   }
   const photo = actor && /^\/api\/avatars\//.test(actor.photo || '') ? actor.photo : '';
@@ -2808,18 +2816,18 @@ async function mentionEmail(env, u, n, a) {
     : type === 'dm' ? await env.DB.prepare('SELECT 1 FROM dm_members WHERE thread_id = ? AND user_id = ?').bind(id, u.id).first() : null;
   if (!live) return null;
   const link = type === 'thread' ? `${site}/?thread=${encodeURIComponent(id)}` : type === 'post' ? `${site}/post-${encodeURIComponent(id)}` : `${site}/?chat=`;
-  const who = publicMember(a).name || a.username, place = mentionWhere(where);
+  const who = publicMember(a).name || a.username, place = mentionWhere(where), whom = mentionWho(where);
   const parts = await emPrefsParts(env, u, 'mentions');
   const quote = type === 'dm' ? clip(snippet, 140) + (String(snippet).length > 140 ? '…' : '') : snippet;
-  const body = `<p style="margin:0 0 14px">Hi ${escHtml(firstName(u))}, <b>${escHtml(who)}</b> mentioned you in ${escHtml(place)}:</p>
+  const body = `<p style="margin:0 0 14px">Hi ${escHtml(firstName(u))}, <b>${escHtml(who)}</b> mentioned ${whom} in ${escHtml(place)}:</p>
     ${emPerson(env, a)}
     ${emQuote(quote)}
     <p style="margin:0 0 24px">${emButton('View on InhinyeroPH', link)}</p>`;
   return {
     from: fromNotify(env), to: u.email, headers: parts.headers,
-    subject: `${who} mentioned you in ${place}`,
+    subject: `${who} mentioned ${whom} in ${place}`,
     html: emLayout(env, { preheader: clip(snippet, 120), body, footer: parts.footer }),
-    text: `Hi ${firstName(u)},\n\n${who} mentioned you in ${place}:\n\n"${quote}"\n\nView it on InhinyeroPH: ${link}${parts.text}`,
+    text: `Hi ${firstName(u)},\n\n${who} mentioned ${whom} in ${place}:\n\n"${quote}"\n\nView it on InhinyeroPH: ${link}${parts.text}`,
   };
 }
 
@@ -2913,7 +2921,7 @@ async function emailUnsubscribe(req, env, url) {
 function emailSettingsPage() {
   const opts = Object.entries(EMAIL_KINDS).map(([k, label]) => `<label class="opt"><input type="checkbox" data-k="${k}"><span><b>${escHtml(label)}</b><small>${{
     replies: 'When someone replies to your Forum topic or feed post.',
-    mentions: 'When someone @mentions you in a post, comment, Forum discussion or group chat.',
+    mentions: 'When someone @mentions you in a post, comment, Forum discussion or group chat, or uses @everyone in your group chat.',
     messages: "When a message waits unread for 15 minutes and you aren't on the site.",
     connections: 'When someone asks to connect with you.' }[k]}</small></span></label>`).join('');
   return emailPage('Email settings', `<h1>Email settings</h1><p id="who" class="muted">Loading…</p><div id="opts" hidden>${opts}

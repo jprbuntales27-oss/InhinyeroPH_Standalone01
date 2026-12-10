@@ -137,11 +137,12 @@
         return `${who} reacted${r ? ' <b>' + esc(r) + '</b>' : ''} to your ${n.type === 'feed_reaction' ? 'post' : 'comment'}${t ? ': “' + esc(t) + '”' : '.'}`;
       }
       case 'mention': {
-        // "where|snippet": where is post, comment, discussion, reply or g:<group name> (see notifyMentions in the Worker).
+        // "where|snippet": where is post, comment, discussion, reply, g:<group name> or e:<group name> for @everyone
+        // (see notifyMentions in the Worker).
         const [w, t] = splitReact(n.text);
-        const place = w.startsWith('g:') ? `<b>${esc(w.slice(2) || 'a group chat')}</b>`
+        const place = /^[ge]:/.test(w) ? `<b>${esc(w.slice(2) || 'a group chat')}</b>`
           : esc({ post: 'a post', comment: 'a comment', discussion: 'a forum discussion', reply: 'a forum reply' }[w] || 'a post');
-        return `${who} mentioned you in ${place}${t ? ': “' + esc(t) + '”' : '.'}`;
+        return `${who} mentioned ${w.startsWith('e:') ? 'everyone' : 'you'} in ${place}${t ? ': “' + esc(t) + '”' : '.'}`;
       }
       case 'announcement': return `<b>Announcement</b>${n.actor ? ` from ${esc(nameOf(n))}` : ''}: ${esc(n.text)}`;
       default: return esc(n.text);
