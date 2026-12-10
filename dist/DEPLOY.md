@@ -323,10 +323,10 @@ Four emails, from the approved drafts in `email-drafts/preview.html`:
 
 | Email | From | When |
 |---|---|---|
-| Welcome | `hello@inhinyeroph.com` | Right after registration (form or Google). |
-| Replies to your topic or post | `notifications@` | Forum replies and feed comments still unseen 15 minutes later, grouped per topic or post. |
-| Missed messages | `notifications@` | Private messages still unread 15 minutes later, when the member hasn't been on the site meanwhile. One email lists them all; one per conversation until it is opened. |
-| Connection requests | `notifications@` | Requests still pending 15 minutes later; one per person. |
+| Welcome | `info@inhinyeroph.com` | Right after registration (form or Google). |
+| Replies to your topic or post | `info@` | Forum replies and feed comments still unseen 15 minutes later, grouped per topic or post. |
+| Missed messages | `info@` | Private messages still unread 15 minutes later, when the member hasn't been on the site meanwhile. One email lists them all; one per conversation until it is opened. |
+| Connection requests | `info@` | Requests still pending 15 minutes later; one per person. |
 
 - Server (`src/worker.js`, section "email"): a cron trigger (`wrangler.jsonc`, every 5 minutes) reads recent unread notifications and emails them through Resend. `email_sent` keeps each notification from being emailed twice. Notifications more than 2 hours old are never emailed, so there's no backlog after a pause. At most 40 emails go out per run.
 - Members choose which emails they get on `/email-settings` (Me menu → Email notifications, or the link in each email). Every notification email has a one-click unsubscribe (`List-Unsubscribe` headers, as Gmail and Yahoo require). The links carry a random per-member token (`users.email_token`), so they work without logging in.
@@ -351,7 +351,7 @@ Four emails, from the approved drafts in `email-drafts/preview.html`:
    ```
 6. Check: register a test account with your own email address (the welcome email arrives within a minute). Resend's **Emails** page lists every email sent and whether it was delivered. Worker errors show with `npx.cmd wrangler tail`.
 
-To use other sender addresses, set the vars `EMAIL_FROM_WELCOME` / `EMAIL_FROM_NOTIFY` in `wrangler.jsonc` (for example `"InhinyeroPH <team@inhinyeroph.com>"`); they must be on the verified domain. The welcome email's footer tells people to write to `community@inhinyeroph.com` if an account was made with their address without them; change it with the var `SUPPORT_EMAIL`. Mail for `@inhinyeroph.com` is handled by Titan (`mx1.titan.email`): create addresses there, and don't turn on Cloudflare Email Routing, which would replace Titan's mail records. Resend only uses `send.inhinyeroph.com`, so it doesn't affect Titan.
+All emails come from `info@inhinyeroph.com` (vars `EMAIL_FROM_WELCOME` and `EMAIL_FROM_NOTIFY` in `wrangler.jsonc`), a real Titan mailbox, so replies reach it. To use other sender addresses, set the vars `EMAIL_FROM_WELCOME` / `EMAIL_FROM_NOTIFY` in `wrangler.jsonc` (for example `"InhinyeroPH <team@inhinyeroph.com>"`); they must be on the verified domain. The welcome email's footer tells people to write to `community@inhinyeroph.com` if an account was made with their address without them; change it with the var `SUPPORT_EMAIL`. Mail for `@inhinyeroph.com` is handled by Titan (`mx1.titan.email`): create addresses there, and don't turn on Cloudflare Email Routing, which would replace Titan's mail records. Resend only uses `send.inhinyeroph.com`, so it doesn't affect Titan.
 
 ### Local tests
 

@@ -75,7 +75,7 @@ async function route(req, env, ctx, url) {
   if (path === '/api/me/photo' && method === 'POST') return savePhoto(req, env);
   if (path === '/api/me/photo' && method === 'DELETE') return removePhoto(req, env);
   if ((m0 = path.match(AVATAR_PATH)) && method === 'GET') return serveAvatar(req, env, m0);
-  if (path === '/api/members' && method === 'GET') return members(env);
+  if (path === '/api/members' && method === 'GET') return members(req, env);
   if (path === '/api/admin/users' && method === 'GET') return adminUsers(req, env);
   if (path === '/api/admin/stats' && method === 'GET') return adminStats(req, env);
   if (path === '/api/admin/content' && method === 'GET') return adminContent(req, env, url);
@@ -319,18 +319,21 @@ async function deleteMe(req, env) {
   return json({ user: null }, 200, { 'Set-Cookie': clearCookie() });
 }
 
-async function members(env) {
-  const rows = await env.DB.prepare("SELECT id, username, role, profile, created_at, google_sub, last_seen_at, badges FROM users WHERE status = 'active' ORDER BY created_at").all();
+async function members(req, env) {
+  // Hidden members are left out for everyone but themselves (their own profile card still works).
+  const me = await currentUser(req, env);
+  const rows = await env.DB.prepare("SELECT id, username, role, profile, created_at, google_sub, last_seen_at, badges FROM users WHERE status = 'active' AND (hidden_at = 0 OR id = ?) ORDER BY created_at").bind(me ? me.id : '').all();
   const list = rows.results.map(publicMember).filter(m => m.discipline); // only completed profiles appear
   return json({ members: list }, 200, { 'Cache-Control': 'no-store' });
 }
 
 async function adminUsers(req, env) {
-  await requireAdmin(req, env);
-  const rows = await env.DB.prepare('SELECT id, username, email, role, status, must_change_password, google_sub, password_hash IS NOT NULL AS has_password, created_at, profile, last_seen_at, badges FROM users ORDER BY created_at DESC').all();
+  // Admins manage accounts; moderators see the list too, without emails, to hide or unhide members.
+  const staff = await requireStaff(req, env), admin = staff.role === 'admin';
+  const rows = await env.DB.prepare('SELECT id, username, email, role, status, must_change_password, google_sub, password_hash IS NOT NULL AS has_password, created_at, profile, last_seen_at, badges, hidden_at FROM users ORDER BY created_at DESC').all();
   return json({
     users: rows.results.map(r => ({
-      id: r.id, username: r.username, email: r.email, role: r.role, status: r.status,
+      id: r.id, username: r.username, email: admin ? r.email : '', role: r.role, status: r.status, hidden: !!r.hidden_at, hiddenAt: r.hidden_at || 0,
       name: shownName(parseProfile(r.profile), ''), licensed: !!parseProfile(r.profile).licensed, license: parseProfile(r.profile).license || '', engrRemoved: !!parseProfile(r.profile).engrRemovedAt,
       google: !!r.google_sub, hasPassword: !!r.has_password,
       mustChangePassword: !!r.must_change_password, created: r.created_at, lastSeen: r.last_seen_at || 0, badges: parseBadges(r.badges),
@@ -350,12 +353,15 @@ function parseBadges(text) {
 const ADMIN_FIELDS = ['first', 'last', 'suffix', 'userType', 'jobRole', 'discipline', 'industry', 'company', 'country', 'title', 'school', 'gradYear'];
 
 async function adminAction(req, env, targetId) {
-  const admin = await requireAdmin(req, env);
   const body = await readJson(req);
   const { action } = body;
+  // Hide and unhide are open to moderators too; every other action is admins only.
+  const hideAct = action === 'hide' || action === 'unhide';
+  const admin = hideAct ? await requireStaff(req, env) : await requireAdmin(req, env);
   const target = await userById(env, targetId);
   if (!target) fail(404, 'No such user.');
-  if (target.id === admin.id && ['disable', 'make-member', 'delete'].includes(action)) fail(400, 'You cannot do that to your own account.');
+  if (target.id === admin.id && ['disable', 'make-member', 'delete', 'hide'].includes(action)) fail(400, 'You cannot do that to your own account.');
+  if (hideAct && admin.role !== 'admin' && target.role !== 'member') fail(403, 'Only admins can hide or unhide admins and moderators.');
   const now = Date.now(), db = env.DB;
   const dropSessions = db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(target.id);
   switch (action) {
@@ -369,6 +375,8 @@ async function adminAction(req, env, targetId) {
     }
     case 'disable': await db.batch([db.prepare("UPDATE users SET status = 'disabled', updated_at = ? WHERE id = ?").bind(now, target.id), dropSessions]); break;
     case 'enable': await db.prepare("UPDATE users SET status = 'active', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
+    case 'hide': await db.prepare('UPDATE users SET hidden_at = ?, updated_at = ? WHERE id = ? AND hidden_at = 0').bind(now, now, target.id).run(); break;
+    case 'unhide': await db.prepare('UPDATE users SET hidden_at = 0, updated_at = ? WHERE id = ?').bind(now, target.id).run(); break;
     case 'make-admin': await db.prepare("UPDATE users SET role = 'admin', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
     case 'make-moderator': await db.prepare("UPDATE users SET role = 'moderator', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
     case 'make-member': await db.prepare("UPDATE users SET role = 'member', updated_at = ? WHERE id = ?").bind(now, target.id).run(); break;
@@ -1220,10 +1228,10 @@ async function dmRoute(req, env, url, path, method) {
     // Only connections can be messaged, so only they are offered.
     const mine = `id IN (SELECT CASE WHEN user_a = ?1 THEN user_b ELSE user_a END FROM connections WHERE (user_a = ?1 OR user_b = ?1) AND status = 'accepted')`;
     const rows = term
-      ? await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND ${mine}
+      ? await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND hidden_at = 0 AND ${mine}
           AND (username LIKE ?2 ESCAPE '!' OR lower(coalesce(json_extract(profile, '$.name'), '')) LIKE ?2 ESCAPE '!')
           ORDER BY lower(coalesce(json_extract(profile, '$.last'), username)) LIMIT 12`).bind(user.id, `%${term}%`).all()
-      : await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND ${mine} ORDER BY lower(coalesce(json_extract(profile, '$.last'), username)) LIMIT 30`).bind(user.id).all();
+      : await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND hidden_at = 0 AND ${mine} ORDER BY lower(coalesce(json_extract(profile, '$.last'), username)) LIMIT 30`).bind(user.id).all();
     return json({ people: rows.results.map(dmPerson) });
   }
 
@@ -2243,7 +2251,7 @@ async function mentionSearch(req, env, url) {
   const user = await requireUser(req, env);
   const q = String(url.searchParams.get('q') || '').normalize('NFC').toLowerCase().replace(/^@/, '').trim().slice(0, 40);
   const [rows, conn] = await env.DB.batch([
-    env.DB.prepare("SELECT id, username, role, profile, created_at, google_sub FROM users WHERE status = 'active' AND id <> ?").bind(user.id),
+    env.DB.prepare("SELECT id, username, role, profile, created_at, google_sub FROM users WHERE status = 'active' AND hidden_at = 0 AND id <> ?").bind(user.id),
     env.DB.prepare(CONNECTED_IDS).bind(user.id, user.id, user.id),
   ]);
   const mine = new Set(conn.results.map(r => r.id));

@@ -76,7 +76,7 @@ let me=null,stats=null,tab='overview',users=[];
 const C={items:[],hasMore:false,q:'',show:'live',loading:false};
 const TABS=[
   ['overview','Overview',()=>true],
-  ['members','Members',()=>me.role==='admin'],
+  ['members','Members',()=>true],
   ['feed_posts','Feed posts',()=>true,'feedPosts'],
   ['feed_comments','Feed comments',()=>true,'feedComments'],
   ['forum_threads','Forum discussions',()=>true,'forumThreads'],
@@ -100,18 +100,20 @@ function renderOverview(){
   const s=stats||{};
   $('#view').innerHTML=`<div class="stats">
     ${[['members','Active members'],['online','Online now'],['feedPosts','Feed posts'],['feedComments','Feed comments'],['forumThreads','Forum discussions'],['forumReplies','Forum replies'],['openReports','Open reports']].map(([k,l])=>`<div class="stat"><strong>${s[k]??'—'}</strong><span>${l}</span></div>`).join('')}</div>
-    <p class="empty">${me.role==='admin'?'As an admin you can manage member accounts and moderate the feed and the forum.':'As a moderator you can remove or restore feed posts, comments and forum content, close discussions and handle reports.'}</p>`;
+    <p class="empty">${me.role==='admin'?'As an admin you can manage member accounts and moderate the feed and the forum.':'As a moderator you can hide or unhide members, remove or restore feed posts, comments and forum content, close discussions and handle reports.'}</p>`;
 }
 
-// ---------------- members (admins)
+// ---------------- members (admins manage accounts; moderators hide or unhide members)
 function renderUsers(){
-  const q=($('#uq')?.value||'').trim().toLowerCase();
-  const list=users.filter(u=>!q||[u.name,u.username,u.email,u.profile.school,u.profile.discipline,u.profile.country].join(' ').toLowerCase().includes(q));
+  const q=($('#uq')?.value||'').trim().toLowerCase(),show=$('#ushow')?.value||'all';
+  const list=users.filter(u=>(show==='all'||(show==='hidden')===u.hidden)&&(!q||[u.name,u.username,u.email,u.profile.school,u.profile.discipline,u.profile.country].join(' ').toLowerCase().includes(q)));
   const online=u=>u.lastSeen&&Date.now()-u.lastSeen<300000;
+  const isAdmin=me.role==='admin';
   $('#rows').innerHTML=list.length?list.map(u=>{
-    const self=me&&u.id===me.id,acts=[['edit','Edit details'],['badges','Badges']];
-    if(u.hasPassword||!u.google)acts.push(['reset-password','Reset password']);
-    if(!self){
+    const self=me&&u.id===me.id,acts=isAdmin?[['edit','Edit details'],['badges','Badges']]:[];
+    if(!self&&(isAdmin||u.role==='member'))acts.push(u.hidden?['unhide','Unhide']:['hide','Hide']);
+    if(isAdmin&&(u.hasPassword||!u.google))acts.push(['reset-password','Reset password']);
+    if(isAdmin&&!self){
       acts.push(u.status==='active'?['disable','Disable']:['enable','Enable']);
       if(u.role==='admin')acts.push(['make-member','Remove admin']);
       else{acts.push(['make-admin','Make admin']);acts.push(u.role==='moderator'?['make-member','Remove moderator']:['make-moderator','Make moderator'])}
@@ -119,17 +121,17 @@ function renderUsers(){
       acts.push(['delete','Delete','danger']);
     }
     const p=u.profile;
-    return `<tr><td><strong>${esc(u.name||u.username)}</strong>${self?' <span class="tag">you</span>':''}<small>@${esc(u.username)} · ${esc(u.email)}</small><small>Joined ${new Date(u.created).toLocaleDateString()}${u.lastSeen?' · last seen '+esc(when(u.lastSeen)):''}</small></td>
+    return `<tr><td><strong>${esc(u.name||u.username)}</strong>${self?' <span class="tag">you</span>':''}<small>@${esc(u.username)}${u.email?' · '+esc(u.email):''}</small><small>Joined ${new Date(u.created).toLocaleDateString()}${u.lastSeen?' · last seen '+esc(when(u.lastSeen)):''}</small></td>
       <td class="hide-sm"><small>${esc([p.discipline,p.country].filter(Boolean).join(' · ')||'—')}</small><small>${esc(p.school||'')}${p.gradYear?' · '+esc(p.gradYear==='studying'?'studying':p.gradYear):''}</small></td>
-      <td>${(u.badges?.add||[]).map(id=>`<img class="bimg" src="/badges/${id}.png" alt="${esc(BADGE_NAME[id]||id)}" title="${esc((BADGE_NAME[id]||id)+' (assigned)')}">`).join('')}${u.role==='admin'?'<span class="tag admin">admin</span>':u.role==='moderator'?'<span class="tag admin">moderator</span>':'<span class="tag">member</span>'}${u.status!=='active'?'<span class="tag off">disabled</span>':''}${online(u)?'<span class="tag on">online</span>':''}${u.mustChangePassword?'<span class="tag">temp password</span>':''}</td>
-      <td>${acts.map(([a,label,cls])=>`<button type="button" class="${cls||''}" data-id="${u.id}" data-uact="${a}">${label}</button>`).join('')}</td></tr>`;
+      <td>${(u.badges?.add||[]).map(id=>`<img class="bimg" src="/badges/${id}.png" alt="${esc(BADGE_NAME[id]||id)}" title="${esc((BADGE_NAME[id]||id)+' (assigned)')}">`).join('')}${u.role==='admin'?'<span class="tag admin">admin</span>':u.role==='moderator'?'<span class="tag admin">moderator</span>':'<span class="tag">member</span>'}${u.status!=='active'?'<span class="tag off">disabled</span>':''}${u.hidden?`<span class="tag off" title="Hidden since ${esc(when(u.hiddenAt))}">hidden</span>`:''}${online(u)?'<span class="tag on">online</span>':''}${u.mustChangePassword?'<span class="tag">temp password</span>':''}</td>
+      <td>${acts.map(([a,label,cls])=>`<button type="button" class="${cls||''}" data-id="${u.id}" data-uact="${a}">${label}</button>`).join('')||'<small>—</small>'}</td></tr>`;
   }).join(''):'<tr><td colspan="4" class="empty">No accounts match.</td></tr>';
   $('#ucount').textContent=list.length+' of '+users.length+' accounts';
 }
 async function loadUsers(){
-  $('#view').innerHTML=`<div class="card"><div class="bar"><input type="search" id="uq" placeholder="Search name, username, email, school, discipline or country" aria-label="Search members"><span id="ucount"></span></div>
+  $('#view').innerHTML=`<div class="card"><div class="bar"><input type="search" id="uq" placeholder="Search name, username, ${me.role==='admin'?'email, ':''}school, discipline or country" aria-label="Search members"><select id="ushow" aria-label="Show"><option value="all">All</option><option value="shown">Shown</option><option value="hidden">Hidden</option></select><span id="ucount"></span></div>
     <table><thead><tr><th>Member</th><th class="hide-sm">Profile</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody></table></div>`;
-  $('#uq').addEventListener('input',renderUsers);
+  $('#uq').addEventListener('input',renderUsers);$('#ushow').addEventListener('change',renderUsers);
   try{users=(await api('GET','/api/admin/users')).users;renderUsers()}catch(e){$('#rows').innerHTML=`<tr><td colspan="4" class="empty">${esc(e.message)}</td></tr>`}
 }
 const FIELDS=[['first','First name'],['last','Last name'],['suffix','Suffix'],['userType','User type'],['discipline','Discipline'],['jobRole','Job role'],['title','Job title'],['industry','Industry'],['company','Company'],['country','Country'],['school','Institution (school)','full'],['gradYear','Year graduated']];
@@ -175,6 +177,8 @@ async function userAction(b){
   if(act==='badges'){openBadges(u);return}
   const confirmText={
     'reset-password':`Reset the password for @${u.username}? They will be signed out and must use the temporary password you give them.`,
+    hide:`Hide ${u.name||'@'+u.username}? They stay signed in and keep their posts, connections and conversations, but they disappear from the Members directory and cannot be found in member searches or the @mention list.`,
+    unhide:`Unhide ${u.name||'@'+u.username}? They appear in the Members directory and searches again.`,
     disable:`Disable @${u.username}? They will be signed out, cannot log in, and are hidden from the directory.`,
     'make-admin':`Make @${u.username} an admin? Admins can manage every account.`,
     'make-member':`Make @${u.username} a regular member again (removes admin or moderator rights)?`,
@@ -188,6 +192,7 @@ async function userAction(b){
   try{
     const r=await api('POST','/api/admin/users/'+u.id,{action:act});
     if(r.tempPassword)say(`Temporary password for <strong>@${esc(u.username)}</strong>: <code>${esc(r.tempPassword)}</code><br>Send it to them privately. They will be asked to choose a new password when they log in. This is shown only once.`);
+    if(act==='hide'||act==='unhide')say(`<strong>${esc(u.name||'@'+u.username)}</strong> is ${act==='hide'?'hidden':'shown again'}.`);
     users=(await api('GET','/api/admin/users')).users;renderUsers();
   }catch(err){say(esc(err.message));b.disabled=false}
 }
