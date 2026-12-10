@@ -351,7 +351,7 @@ Four emails, from the approved drafts in `email-drafts/preview.html`:
    ```
 6. Check: register a test account with your own email address (the welcome email arrives within a minute). Resend's **Emails** page lists every email sent and whether it was delivered. Worker errors show with `npx.cmd wrangler tail`.
 
-To use other sender addresses, set the vars `EMAIL_FROM_WELCOME` / `EMAIL_FROM_NOTIFY` in `wrangler.jsonc` (for example `"InhinyeroPH <team@inhinyeroph.com>"`); they must be on the verified domain. `support@inhinyeroph.com` is named in the welcome email's footer. Set up email forwarding for it in Cloudflare (**Email → Email Routing**) so those messages reach you.
+To use other sender addresses, set the vars `EMAIL_FROM_WELCOME` / `EMAIL_FROM_NOTIFY` in `wrangler.jsonc` (for example `"InhinyeroPH <team@inhinyeroph.com>"`); they must be on the verified domain. The welcome email's footer tells people to write to `community@inhinyeroph.com` if an account was made with their address without them; change it with the var `SUPPORT_EMAIL`. Mail for `@inhinyeroph.com` is handled by Titan (`mx1.titan.email`): create addresses there, and don't turn on Cloudflare Email Routing, which would replace Titan's mail records. Resend only uses `send.inhinyeroph.com`, so it doesn't affect Titan.
 
 ### Local tests
 

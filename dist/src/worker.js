@@ -2458,6 +2458,8 @@ const EMAIL_LOOKBACK = 2 * 3600000;     // older notifications are never emailed
 const EMAIL_MAX_PER_RUN = 40;           // well inside the Worker's subrequest limit
 const emailReady = env => !!env.RESEND_API_KEY;
 const siteUrl = env => String(env.SITE_URL || 'https://inhinyeroph.com').replace(/\/+$/, '');
+// Where people write if an account was made with their address without them (welcome email footer). Var SUPPORT_EMAIL.
+const supportEmail = env => String(env.SUPPORT_EMAIL || 'community@inhinyeroph.com').trim();
 const escHtml = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const emailPrefs = u => { try { return JSON.parse(u.email_prefs || '{}') || {}; } catch { return {}; } };
 const firstName = u => { const p = parseProfile(u.profile); return (validName(p.first) && p.first.trim()) || shownName(p, u.username); };
@@ -2541,12 +2543,12 @@ function welcomeEmail(env, u) {
     <p style="margin:0 0 24px">${emButton('Complete my profile', `${site}/members-profile`)}</p>
     <p style="margin:0;color:#515154;font-size:14.5px">Your username is <b>${escHtml(u.username)}</b>. You can log in with it or with your email address.</p>
     <p style="margin:18px 0 0">Mabuhay, and welcome aboard!<br>The InhinyeroPH team</p>`;
-  const footer = `You're getting this because an InhinyeroPH account was created with ${escHtml(u.email)}. If that wasn't you, <a href="mailto:support@inhinyeroph.com" style="color:#86868b">let us know</a>.`;
+  const footer = `You're getting this because an InhinyeroPH account was created with ${escHtml(u.email)}. If that wasn't you, <a href="mailto:${escHtml(supportEmail(env))}" style="color:#86868b">let us know at ${escHtml(supportEmail(env))}</a>.`;
   return {
     from: env.EMAIL_FROM_WELCOME || 'InhinyeroPH <hello@inhinyeroph.com>', to: u.email,
     subject: `Welcome to InhinyeroPH, ${name}`,
     html: emLayout(env, { preheader: 'Your account is ready. Three quick steps to get the most out of the community.', body, footer }),
-    text: `Welcome to InhinyeroPH, ${name}!\n\nYour account is ready. Three things to do first:\n1. Complete your profile: ${site}/members-profile\n2. Connect with engineers in your field, so you can message them directly.\n3. Ask or answer a question in the Forum.\n\nYour username is ${u.username}. You can log in with it or with your email address.\n\nMabuhay, and welcome aboard!\nThe InhinyeroPH team\n\nIf you didn't create this account, write to support@inhinyeroph.com.`,
+    text: `Welcome to InhinyeroPH, ${name}!\n\nYour account is ready. Three things to do first:\n1. Complete your profile: ${site}/members-profile\n2. Connect with engineers in your field, so you can message them directly.\n3. Ask or answer a question in the Forum.\n\nYour username is ${u.username}. You can log in with it or with your email address.\n\nMabuhay, and welcome aboard!\nThe InhinyeroPH team\n\nIf you didn't create this account, write to ${supportEmail(env)}.`,
   };
 }
 // Sent after the response; a failure is logged and never blocks registration.
