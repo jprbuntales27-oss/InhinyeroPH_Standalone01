@@ -1777,6 +1777,8 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
 .iph-net-menu button:hover,.iph-net-menu button:focus-visible{background:#f2f2f5;outline:none}
 .iph-net-menu button.danger{color:#c4122f}
 #sec-member-views.iph-editing #memberViewBody{background:#fff;border:1px solid #e8e8ed;border-radius:16px;padding:24px}
+/* Headings get focus when a view opens (for screen readers); no ring is drawn around them. */
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none!important;box-shadow:none!important}
 .iph-myconn{background:#fff;border:1px solid #e8e8ed;border-radius:16px;padding:20px}
 .iph-myconn-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
 .iph-myconn-bar input{flex:1;min-width:200px;height:40px;padding:0 12px;border:1px solid #dcd5ea;border-radius:10px;font-size:14px}
