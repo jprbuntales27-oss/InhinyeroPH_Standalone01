@@ -2574,12 +2574,18 @@ async function emailSweep(env) {
     for (const r of rows) people.set(r.id, r);
   }
   const done = [];   // [notif_id, user_id, kind]
-  let sent = 0;
+  let sent = 0, failed = false;
+  // A failed send is not recorded, so it is tried again next run (within EMAIL_LOOKBACK). The run stops at the first
+  // failure: it is usually account-wide (domain not verified yet, bad key, daily quota) and would fail for everyone.
+  const send = async (msg, what) => {
+    try { await sendEmail(env, msg); sent++; return true; }
+    catch (e) { console.error(what + ' email', e); failed = true; return false; }
+  };
   const byUser = new Map();
   for (const n of notes) (byUser.get(n.user_id) || byUser.set(n.user_id, []).get(n.user_id)).push(n);
 
   for (const [userId, list] of byUser) {
-    if (sent >= EMAIL_MAX_PER_RUN) break;
+    if (sent >= EMAIL_MAX_PER_RUN || failed) break;
     const u = people.get(userId);
     if (!u || u.status !== 'active' || !u.email) { list.forEach(n => done.push([n.id, userId, 'skipped'])); continue; }
     const prefs = emailPrefs(u);
@@ -2593,9 +2599,9 @@ async function emailSweep(env) {
       (groups.get(k) || groups.set(k, []).get(k)).push(n);
     }
     for (const g of groups.values()) {
-      if (sent >= EMAIL_MAX_PER_RUN || Math.max(...g.map(n => n.created_at)) > quiet) continue;
+      if (sent >= EMAIL_MAX_PER_RUN || failed || Math.max(...g.map(n => n.created_at)) > quiet) continue;
       const msg = await replyEmail(env, u, g, people);
-      if (msg) { await sendEmail(env, msg).then(() => sent++, e => console.error('reply email', e)); }
+      if (msg && !await send(msg, 'reply')) break;
       g.forEach(n => done.push([n.id, userId, msg ? 'replies' : 'skipped']));
     }
 
@@ -2603,22 +2609,22 @@ async function emailSweep(env) {
     const msgs = list.filter(n => n.type === 'message');
     if (msgs.length) {
       if (prefs.messages === false) msgs.forEach(n => done.push([n.id, userId, 'skipped']));
-      else if (sent < EMAIL_MAX_PER_RUN && msgs.every(n => n.created_at <= quiet) && (u.last_seen_at || 0) <= quiet) {
+      else if (sent < EMAIL_MAX_PER_RUN && !failed && msgs.every(n => n.created_at <= quiet) && (u.last_seen_at || 0) <= quiet) {
         const live = msgs.filter(actorOk);
-        if (live.length) await sendEmail(env, await messageEmail(env, u, live, people)).then(() => sent++, e => console.error('message email', e));
-        msgs.forEach(n => done.push([n.id, userId, live.length ? 'messages' : 'skipped']));
+        if (!live.length || await send(await messageEmail(env, u, live, people), 'message'))
+          msgs.forEach(n => done.push([n.id, userId, live.length ? 'messages' : 'skipped']));
       }
     }
 
     // Connection requests: only while still pending, and one email per person.
     for (const n of list.filter(n => n.type === 'connect_request')) {
-      if (sent >= EMAIL_MAX_PER_RUN || n.created_at > quiet) continue;
+      if (sent >= EMAIL_MAX_PER_RUN || failed || n.created_at > quiet) continue;
       const a = actorOk(n), kind = 'connect:' + n.actor_id;
       const pending = a && await db.prepare(`SELECT 1 FROM connections WHERE ((user_a = ?1 AND user_b = ?2) OR (user_a = ?2 AND user_b = ?1))
         AND status = 'pending' AND requester_id = ?2`).bind(userId, n.actor_id).first();
       const before = pending && await db.prepare('SELECT 1 FROM email_sent WHERE user_id = ? AND kind = ?').bind(userId, kind).first();
       const go = pending && !before && prefs.connections !== false;
-      if (go) await sendEmail(env, await requestEmail(env, u, a)).then(() => sent++, e => console.error('request email', e));
+      if (go && !await send(await requestEmail(env, u, a), 'request')) break;
       done.push([n.id, userId, go ? kind : 'skipped']);
     }
   }
