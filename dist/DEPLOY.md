@@ -313,3 +313,6 @@ Database change: run `0018_group_invites.sql` remotely before deploying (adds `d
 - `POST /api/dm/groups/:id/members`: only the admin, or any member when `members_can_add` is on; each person adds only from their own connections. Adds a notice message (`media_kind = 'notice'`, e.g. "added Dante Testcase", shown centred) and a group notification. Notices can't be edited.
 - `PUT /api/dm/groups/:id` accepts `membersCanAdd` (admin only); renaming is unchanged.
 - `build/static/messenger.js` / `messenger.css`: "Add people" button in the chat header. In a one-to-one chat it starts a new group with that person and the people chosen (the one-to-one chat stays). In a group it opens the add list (shown only to people allowed to add). Group details shows an Admin badge and, for the admin, "Let all members add people"; others see who can add.
+
+## Cost & Estimate overview polish
+No database change. `build/patches.py` (`_COST_POLISH`, escaped srcdoc patches): inner spacing for the white panel, one tinted icon-tile style on the four overview cards, a "Get started" heading beside "Create New Estimate" (full-width button on phones), and Quick Calculators shows six calculators (Concrete, Reinforcements, Formworks, Masonry/CHB, Painting, Tile works), three per row (two on phones).

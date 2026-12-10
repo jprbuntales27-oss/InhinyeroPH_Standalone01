@@ -2471,3 +2471,35 @@ for _page in ("pages/cv-builder.html", "pages/cv-cover-letter-builder.html"):
         (_page, "</head>", "<style id=\"iph-nobrand\">.topbar.iph-nobrand .brand,.topbar.iph-nobrand .career-back{display:none!important}"
                 ".topbar.iph-nobrand{justify-content:flex-end!important}.topbar.iph-nobrand .top-actions{margin-left:auto!important}</style></head>"),
     ]
+
+# ---------------- Cost & Estimate overview polish (escaped srcdoc frame inside the main document):
+# - the content sat flush against the edges of its white panel: give the panel inner spacing;
+# - two card icons had a tinted tile and two had none: one tinted tile style for all four;
+# - "Create New Estimate" stood alone in its own row: it now sits beside a "Get started" heading;
+# - Quick Calculators showed three of the ten calculators: show six, three per row (two on phones).
+_COST_POLISH = std_style(
+    "html body #iph-cost-app.iph-cost{padding:20px 24px 16px!important;box-sizing:border-box!important}"
+    "html body #iph-cost-app .ip36-estimate-actions{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:16px!important;margin:6px 0 14px!important}"
+    "html body #iph-cost-app .ip36-start h2{margin:0!important;font:700 21px/1.2 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;letter-spacing:-.02em!important;color:#2d2a3e!important}"
+    "html body #iph-cost-app .ip36-start p{margin:3px 0 0!important;font:13px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;color:#6c6880!important}"
+    "html body #iph-cost-app .ip36-estimate-actions .ip36-primary{flex:none!important}"
+    "html body #iph-cost-app .ip36-icon{border-radius:10px!important;border:0!important}"
+    "html body #iph-cost-app .ip36-icon.ip36-blue{background:rgba(0,113,227,.1)!important;color:#0071e3!important}"
+    "html body #iph-cost-app .ip36-icon.ip36-green{background:rgba(52,168,103,.12)!important;color:#23824d!important}"
+    "html body #iph-cost-app .ip36-icon.ip36-gold{background:rgba(214,158,46,.15)!important;color:#a8701a!important}"
+    "html body #iph-cost-app .ip36-icon.ip36-red{background:rgba(224,108,117,.13)!important;color:#c2414c!important}"
+    "html body #iph-cost-app #overview-tools{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}"
+    "@media (max-width:640px){html body #iph-cost-app.iph-cost{padding:14px 12px 12px!important}"
+    "html body #iph-cost-app .ip36-estimate-actions{flex-wrap:wrap!important;align-items:flex-start!important}"
+    "html body #iph-cost-app .ip36-estimate-actions .ip36-primary{width:100%!important;justify-content:center!important}"
+    "html body #iph-cost-app #overview-tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}}",
+    'iph-cost-polish')
+_esc = lambda s: s.replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+MAIN_PATCHES += [
+    ('&lt;style id=&quot;ref-cost&quot;&gt;', _esc(_COST_POLISH) + '&lt;style id=&quot;ref-cost&quot;&gt;'),
+    ('ip36-estimate-actions&quot;&gt;&lt;button class=&quot;ip36-primary&quot;',
+     'ip36-estimate-actions&quot;&gt;&lt;div class=&quot;ip36-start&quot;&gt;&lt;h2&gt;Get started&lt;/h2&gt;'
+     '&lt;p&gt;Pick a tool below, or start a new project estimate.&lt;/p&gt;&lt;/div&gt;&lt;button class=&quot;ip36-primary&quot;'),
+    ('[&#x27;concrete&#x27;,&#x27;masonry&#x27;,&#x27;tiles&#x27;]',
+     '[&#x27;concrete&#x27;,&#x27;rebar&#x27;,&#x27;formwork&#x27;,&#x27;masonry&#x27;,&#x27;painting&#x27;,&#x27;tiles&#x27;]'),
+]
