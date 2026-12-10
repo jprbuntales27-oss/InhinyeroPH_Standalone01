@@ -570,4 +570,30 @@
 
   window.IPH_LIVE = { check: () => live(true) };
   window.IPH_NOTIFY = { open, close, toggle, refresh: () => poll(true), get unseen() { return N.unseen; } };
+
+  // ---------------------------------------------------------------- links from notification emails
+  // ?thread=<id> opens a Forum discussion, ?profile=<username> a member's profile, ?chat=<username> (or empty, the inbox)
+  // the messenger. The address is tidied at once; the request waits in sessionStorage until the member is signed in,
+  // so it still opens after logging in from the visitor page.
+  (function emailLinks() {
+    const KEY = 'iph_email_open', q = new URLSearchParams(location.search);
+    let job = null;
+    for (const k of ['thread', 'profile', 'chat']) if (q.has(k)) { job = { k, v: q.get(k).slice(0, 80) }; q.delete(k); }
+    if (job) {
+      try { sessionStorage.setItem(KEY, JSON.stringify(job)); } catch (_) {}
+      const rest = q.toString();
+      // A full URL: route.js rewrites same-page addresses and would keep the old query.
+      history.replaceState(history.state, '', location.origin + location.pathname + (rest ? '?' + rest : '') + location.hash);
+    }
+    const run = () => {
+      let j; try { j = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (_) { return; }
+      if (!j || !(window.IPH_ACCOUNT && window.IPH_ACCOUNT.user)) return;
+      sessionStorage.removeItem(KEY);
+      if (j.k === 'thread') openThread(j.v);
+      else if (j.k === 'profile') openProfile(j.v);
+      else if (window.IPH_MESSENGER) { if (j.v) window.IPH_MESSENGER.openWith(j.v); else window.IPH_MESSENGER.open(); }
+    };
+    const A = window.IPH_ACCOUNT;
+    if (A) { A.onChange(() => setTimeout(run, 300)); if (A.ready) A.ready.then(() => setTimeout(run, 300)); }
+  })();
 })();

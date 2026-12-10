@@ -316,3 +316,43 @@ Database change: run `0018_group_invites.sql` remotely before deploying (adds `d
 
 ## Cost & Estimate overview polish
 No database change. `build/patches.py` (`_COST_POLISH`, escaped srcdoc patches): inner spacing for the white panel, one tinted icon-tile style on the four overview cards, a "Get started" heading beside "Create New Estimate" (full-width button on phones), and Quick Calculators shows six calculators (Concrete, Reinforcements, Formworks, Masonry/CHB, Painting, Tile works), three per row (two on phones).
+
+## Notification emails (migration 0019)
+
+Four emails, from the approved drafts in `email-drafts/preview.html`:
+
+| Email | From | When |
+|---|---|---|
+| Welcome | `hello@inhinyeroph.com` | Right after registration (form or Google). |
+| Replies to your topic or post | `notifications@` | Forum replies and feed comments still unseen 15 minutes later, grouped per topic or post. |
+| Missed messages | `notifications@` | Private messages still unread 15 minutes later, when the member hasn't been on the site meanwhile. One email lists them all; one per conversation until it is opened. |
+| Connection requests | `notifications@` | Requests still pending 15 minutes later; one per person. |
+
+- Server (`src/worker.js`, section "email"): a cron trigger (`wrangler.jsonc`, every 5 minutes) reads recent unread notifications and emails them through Resend. `email_sent` keeps each notification from being emailed twice. Notifications more than 2 hours old are never emailed, so there's no backlog after a pause. At most 40 emails go out per run.
+- Members choose which emails they get on `/email-settings` (Me menu → Email notifications, or the link in each email). Every notification email has a one-click unsubscribe (`List-Unsubscribe` headers, as Gmail and Yahoo require). The links carry a random per-member token (`users.email_token`), so they work without logging in.
+- Email buttons open the site: `/?thread=<id>`, `/post-<id>`, `/?chat=<username>`, `/?profile=<username>` (handled in `connect.js`; if the member isn't signed in, it opens after they log in).
+- `build/static/email-logo.png` is a 300 px copy of the logo (33 KB) for email.
+- Without the `RESEND_API_KEY` secret, no email is sent and nothing else changes.
+
+### Turning it on live (once)
+
+1. Create a free account at https://resend.com. The free plan sends 3,000 emails a month, at most 100 a day.
+2. In Resend: **Domains → Add domain → `inhinyeroph.com`**. Resend shows 3–4 DNS records (an MX and a TXT for `send.inhinyeroph.com`, and a DKIM TXT `resend._domainkey`). Add each one in **Cloudflare → inhinyeroph.com → DNS → Records** exactly as shown, with proxy off (grey cloud). Then click **Verify** in Resend; it usually takes a few minutes.
+3. Also recommended, in Cloudflare DNS: a TXT record named `_dmarc` with the value `v=DMARC1; p=none; rua=mailto:you@example.com` (put in any mailbox you read). Gmail and Yahoo expect a DMARC record from senders.
+4. In Resend: **API Keys → Create API key**, with permission "Sending access" for the domain `inhinyeroph.com`. Copy it, then in this `dist` folder:
+   ```
+   npx.cmd wrangler secret put RESEND_API_KEY
+   ```
+   and paste the key when asked.
+5. Apply the migration and deploy:
+   ```
+   npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote
+   npx.cmd wrangler deploy
+   ```
+6. Check: register a test account with your own email address (the welcome email arrives within a minute). Resend's **Emails** page lists every email sent and whether it was delivered. Worker errors show with `npx.cmd wrangler tail`.
+
+To use other sender addresses, set the vars `EMAIL_FROM_WELCOME` / `EMAIL_FROM_NOTIFY` in `wrangler.jsonc` (for example `"InhinyeroPH <team@inhinyeroph.com>"`); they must be on the verified domain. The welcome email's footer tells people to write to `community@inhinyeroph.com` if an account was made with their address without them; change it with the var `SUPPORT_EMAIL`. Mail for `@inhinyeroph.com` is handled by Titan (`mx1.titan.email`): create addresses there, and don't turn on Cloudflare Email Routing, which would replace Titan's mail records. Resend only uses `send.inhinyeroph.com`, so it doesn't affect Titan.
+
+### Local tests
+
+`.dev.vars` sends the emails to a local capture server instead of Resend (`EMAIL_API_URL=http://127.0.0.1:8799/emails`). Run `wrangler dev` with `--test-scheduled`, then open `http://localhost:8790/__scheduled?cron=*/5+*+*+*+*` to run the email job at once.

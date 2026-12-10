@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InhinyeroPH notification emails: drafts</title>
+<style>
+  body{margin:0;background:#e9e9ee;font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d1d1f}
+  .page{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+  .page>h1{font-size:26px;letter-spacing:-.4px;margin:0 0 6px}
+  .page>p{color:#515154;margin:0 0 8px}
+  .draft{margin-top:40px}
+  .draft h2{font-size:18px;margin:0 0 10px}
+  .meta{background:#fff;border:1px solid #d9d9de;border-radius:12px 12px 0 0;padding:12px 16px;font-size:13.5px}
+  .meta div{display:flex;gap:8px;padding:2px 0}
+  .meta b{min-width:86px;color:#6e6e73;font-weight:600}
+  .inbox{border:1px solid #d9d9de;border-top:0;border-radius:0 0 12px 12px;overflow:hidden}
+  .note{margin:10px 2px 0;font-size:13px;color:#515154}
+  .note li{margin:3px 0}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Notification emails: drafts</h1>
+  <p>Four emails for registered members. Text in <code>{{double braces}}</code> is filled in for each member. The sample names are made up.</p>
+  <p>Every email links back to the site rather than acting from the inbox, and every email except the welcome email carries a one-click unsubscribe for that email type.</p>
+  <div id="drafts"></div>
+</div>
+
+<script>
+// One shared layout so all four emails look like one family. Inline styles and tables only: that is what email apps render reliably.
+const LOGO = 'https://inhinyeroph.com/assets/c7fb5fa0c7af13a3.png';
+const BLUE = '#0071e3';
+
+const button = (label, href, primary = true) =>
+  `<a href="${href}" style="display:inline-block;padding:11px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;${primary
+    ? `background:${BLUE};color:#ffffff;border:1px solid ${BLUE}`
+    : 'background:#ffffff;color:#1d1d1f;border:1px solid #d2d2d7'}">${label}</a>`;
+
+const quote = text =>
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0"><tr><td style="border-left:3px solid ${BLUE};background:#f5f5f7;border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px;line-height:1.55;color:#1d1d1f">${text}</td></tr></table>`;
+
+const person = (initials, name, line1, line2, color) =>
+  `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:18px 0;border:1px solid #e8e8ed;border-radius:14px;width:100%"><tr>
+     <td width="64" style="padding:16px 0 16px 16px;vertical-align:middle"><div style="width:48px;height:48px;border-radius:50%;background:${color};color:#fff;font-weight:700;font-size:17px;line-height:48px;text-align:center">${initials}</div></td>
+     <td style="padding:16px;vertical-align:middle"><div style="font-weight:700;font-size:16px">${name}</div><div style="color:#515154;font-size:14px">${line1}</div><div style="color:#6e6e73;font-size:13px">${line2}</div></td>
+   </tr></table>`;
+
+function layout({ preheader, body, footer }) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1d1d1f">
+  <tr><td style="display:none;max-height:0;overflow:hidden;font-size:1px;color:#f5f5f7">${preheader}</td></tr>
+  <tr><td align="center" style="padding:28px 12px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
+      <tr><td style="padding:0 4px 18px"><img src="${LOGO}" width="150" alt="InhinyeroPH" style="display:block;border:0;width:150px;height:auto"></td></tr>
+      <tr><td style="background:#ffffff;border-radius:18px;padding:32px 30px;font-size:15.5px;line-height:1.6">${body}</td></tr>
+      <tr><td style="padding:18px 6px 0;font-size:12.5px;line-height:1.55;color:#86868b">${footer}
+        <br><br>InhinyeroPH · The community for Filipino engineers in the Philippines and worldwide · <a href="https://inhinyeroph.com" style="color:#86868b">inhinyeroph.com</a></td></tr>
+    </table>
+  </td></tr></table>`;
+}
+
+const prefsFooter = what =>
+  `You're getting this because ${what} is turned on for {{email}}. <a href="{{unsubscribe_url}}" style="color:#86868b">Unsubscribe from these emails</a> · <a href="https://inhinyeroph.com/email-settings" style="color:#86868b">Email settings</a>`;
+
+const DRAFTS = [
+  {
+    title: '1. Welcome: sent once, right after registration',
+    from: 'InhinyeroPH &lt;hello@inhinyeroph.com&gt;',
+    subject: 'Welcome to InhinyeroPH, {{first_name}}',
+    preheader: 'Your account is ready. Three quick steps to get the most out of the community.',
+    body: `<h1 style="margin:0 0 14px;font-size:24px;line-height:1.25;letter-spacing:-.3px">Welcome to InhinyeroPH, {{first_name}}!</h1>
+      <p style="margin:0 0 14px">Your account is ready. You've joined a community of Filipino engineers, in the Philippines and around the world, who share what they know and help each other grow.</p>
+      <p style="margin:0 0 6px;font-weight:600">Three things to do first:</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px">
+        <tr><td style="padding:6px 12px 6px 0;vertical-align:top;color:${BLUE};font-weight:700">1</td><td style="padding:6px 0"><b>Complete your profile.</b> Add your discipline, experience and a photo so others know who you are.</td></tr>
+        <tr><td style="padding:6px 12px 6px 0;vertical-align:top;color:${BLUE};font-weight:700">2</td><td style="padding:6px 0"><b>Connect with engineers</b> in your field, so you can message them directly.</td></tr>
+        <tr><td style="padding:6px 12px 6px 0;vertical-align:top;color:${BLUE};font-weight:700">3</td><td style="padding:6px 0"><b>Ask or answer a question</b> in the Forum. Every helpful answer earns points and badges.</td></tr>
+      </table>
+      <p style="margin:0 0 24px">${button('Complete my profile', 'https://inhinyeroph.com/members-profile')}</p>
+      <p style="margin:0;color:#515154;font-size:14.5px">Your username is <b>{{username}}</b>. You can log in with it or with your email address.</p>
+      <p style="margin:18px 0 0">Mabuhay, and welcome aboard!<br>The InhinyeroPH team</p>`,
+    footer: `You're getting this because an InhinyeroPH account was created with {{email}}. If that wasn't you, <a href="mailto:community@inhinyeroph.com" style="color:#86868b">let us know at community@inhinyeroph.com</a>.`,
+    notes: [
+      'Sent right after registration, including Google sign-up. It\'s an account email, so it has no unsubscribe link.',
+      'You can change the sign-off ("The InhinyeroPH team") to a person\'s name if you prefer.',
+    ],
+  },
+  {
+    title: '2. New reply to your topic or post',
+    from: 'InhinyeroPH &lt;notifications@inhinyeroph.com&gt;',
+    subject: '{{replier_name}} replied to "{{post_title}}"',
+    preheader: '{{reply_snippet}}',
+    body: `<p style="margin:0 0 4px;color:#6e6e73;font-size:14px">New reply on your {{post_kind}}</p>
+      <h1 style="margin:0 0 14px;font-size:21px;line-height:1.3;letter-spacing:-.2px">{{post_title}}</h1>
+      <p style="margin:0">Hi {{first_name}}, <b>Engr. Maria Santos</b> replied:</p>
+      ${quote('Use a minimum bending radius of 12× the outside diameter for armoured cables, per the manufacturer\'s data. For your 4-core 95 mm² run that works out to about 480 mm…')}
+      <p style="margin:0 0 24px">${button('View the reply', '{{post_url}}')}</p>
+      <p style="margin:0;color:#515154;font-size:14px">If the answer solved your problem, mark it as the accepted reply. It helps others with the same question and earns {{replier_first_name}} points.</p>`,
+    footer: prefsFooter('"Replies to my posts"'),
+    notes: [
+      'Covers Forum topics and home-feed posts. {{post_kind}} reads "topic" or "post", and {{post_url}} opens that thread or post at the reply.',
+      'Several replies within 15 minutes are grouped into one email: "3 new replies to …", with the latest reply quoted.',
+      'Not sent for your own replies, or if you have already seen the reply on the site.',
+    ],
+  },
+  {
+    title: '3. Unread message (you were away)',
+    from: 'InhinyeroPH &lt;notifications@inhinyeroph.com&gt;',
+    subject: 'New message from {{sender_name}}',
+    preheader: '{{message_snippet}}',
+    body: `<p style="margin:0 0 14px">Hi {{first_name}}, you have an unread message on InhinyeroPH.</p>
+      ${person('JD', 'Engr. Juan Dela Cruz', 'Civil Engineer · Structural design', 'Dubai, United Arab Emirates', '#c0504d')}
+      ${quote('Hi! Saw your post about the PRC renewal. Did you do the CPD units online? I need 15 more before March…')}
+      <p style="margin:0 0 24px">${button('Reply on InhinyeroPH', 'https://inhinyeroph.com/?chat={{sender_username}}')}</p>
+      <p style="margin:0;color:#515154;font-size:14px">To keep your conversations private, we only show the start of the message. Reply on the site, not to this email.</p>`,
+    footer: prefsFooter('"Messages I miss"'),
+    notes: [
+      'Only sent if the message is still unread after 15 minutes and you weren\'t on the site, so people chatting live get no email.',
+      'At most one email per conversation until you open it. If several people write, one email lists them: "You have 4 unread messages from 2 members".',
+      'Photos, videos and voice notes show as "Sent a photo", "Sent a video" or "Sent a voice message" instead of a snippet.',
+    ],
+  },
+  {
+    title: '4. Connection request',
+    from: 'InhinyeroPH &lt;notifications@inhinyeroph.com&gt;',
+    subject: '{{requester_name}} wants to connect with you',
+    preheader: '{{requester_title}} · {{requester_location}}',
+    body: `<p style="margin:0 0 4px">Hi {{first_name}},</p>
+      <p style="margin:0">You have a new connection request on InhinyeroPH:</p>
+      ${person('AR', 'Engr. Ana Reyes', 'Electrical Engineer · Power distribution', 'Makati City, Philippines · 12 mutual connections', '#3a7d5c')}
+      <p style="margin:0 0 24px">${button('Respond to request', 'https://inhinyeroph.com/members?requests')}&nbsp;&nbsp;${button('View profile', 'https://inhinyeroph.com/members?profile={{requester_username}}', false)}</p>
+      <p style="margin:0;color:#515154;font-size:14px">Once you're connected, you can message each other directly.</p>`,
+    footer: prefsFooter('"Connection requests"'),
+    notes: [
+      'The buttons open the site, where you accept or ignore. Nothing is accepted from the email itself, so a forwarded email can\'t act for you.',
+      'Not sent if the request is withdrawn before the email goes out, and at most one email per person.',
+      '"Mutual connections" only shows when there is at least one.',
+    ],
+  },
+];
+
+document.getElementById('drafts').innerHTML = DRAFTS.map(d => `
+  <section class="draft">
+    <h2>${d.title}</h2>
+    <div class="meta">
+      <div><b>From</b><span>${d.from}</span></div>
+      <div><b>Subject</b><span>${d.subject}</span></div>
+      <div><b>Preview</b><span>${d.preheader}</span></div>
+    </div>
+    <div class="inbox">${layout(d)}</div>
+    <ul class="note">${d.notes.map(n => `<li>${n}</li>`).join('')}</ul>
+  </section>`).join('');
+</script>
+</body>
+</html>

@@ -26,6 +26,10 @@ export default {
       return json({ error: 'Something went wrong on the server. Please try again.' }, 500);
     }
   },
+  // Cron (wrangler.jsonc "triggers"): notification emails for what is still unread (see "email" below).
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(emailSweep(env).catch(e => console.error('email sweep', e)));
+  },
 };
 
 // Files come straight from the assets; the Worker only sees addresses that are not a file. A page address such
@@ -33,6 +37,7 @@ export default {
 // missing (an old /assets/... file during a deploy, say) stays a 404, which the page loader relies on.
 const PAGE_PATH = /^\/[\w.~-]+$/;
 async function servePage(request, env, url) {
+  if (url.pathname === '/email-settings' && request.method === 'GET') return emailSettingsPage();
   const res = await env.ASSETS.fetch(request);
   if (res.status !== 404 || !['GET', 'HEAD'].includes(request.method) || !PAGE_PATH.test(url.pathname)
     || /\.[a-z0-9]{1,5}$/i.test(url.pathname)) return res;
@@ -49,7 +54,10 @@ async function servePage(request, env, url) {
 async function route(req, env, ctx, url) {
   const method = req.method, path = url.pathname;
   let m0;
+  // Opened from email apps (and one-click unsubscribe POSTs from mail servers): the link's token is the proof, not the Origin.
+  if (path === '/api/email/unsubscribe' && (method === 'GET' || method === 'POST')) return emailUnsubscribe(req, env, url);
   if (method !== 'GET' && method !== 'HEAD') checkOrigin(req, url);
+  if (path === '/api/email/prefs' && (method === 'GET' || method === 'POST')) return emailPrefsRoute(req, env, url);
 
   if (path === '/api/config' && method === 'GET') return json({ googleClientId: env.GOOGLE_CLIENT_ID || '' });
   if (path === '/api/me' && method === 'GET') {
@@ -124,6 +132,7 @@ async function register(req, env, ctx) {
   ctx.waitUntil(prune(env));
 
   const user = await userById(env, id);
+  queueWelcome(env, user);
   return withSession(env, user, accountView(user));
 }
 
@@ -187,6 +196,7 @@ async function googleSignIn(req, env) {
       ).bind(id, username, email, claims.sub, count === 0 ? 'admin' : 'member', JSON.stringify(profile), now, now).run();
       user = await userById(env, id);
       created = true;
+      queueWelcome(env, user);
     }
   }
   if (user.status !== 'active') fail(403, 'This account is disabled. Contact the site admin.');
@@ -2429,4 +2439,346 @@ async function vapidToken(env, aud) {
   const jwt = `${unsigned}.${b64url(sig)}`;
   vapidTokens.set(aud, { jwt, exp });
   return jwt;
+}
+
+// ---------------------------------------------------------------- email
+// Notification emails, sent through Resend (https://resend.com). Secret: RESEND_API_KEY. Without it no email is sent
+// and nothing else changes. Optional vars: SITE_URL, EMAIL_FROM_WELCOME, EMAIL_FROM_NOTIFY, EMAIL_API_URL (local tests).
+//   Welcome:             right after registration (form or Google), from register / googleSignIn.
+//   Replies, messages,   from the notification rows the site already writes. The cron job (wrangler.jsonc, every
+//   connection requests: 5 minutes) emails what is still unread 15 minutes later: replies grouped per topic or post,
+//                        all missed messages in one email (only if the member has not been on the site meanwhile),
+//                        requests only while still pending. Each notification is emailed at most once (email_sent).
+// Members turn each kind off on /email-settings or with the one-click unsubscribe in every notification email; both
+// links carry users.email_token, so they work without logging in.
+
+const EMAIL_KINDS = { replies: 'Replies to my posts', messages: 'Messages I miss', connections: 'Connection requests' };
+const EMAIL_WAIT = 15 * 60000;          // how long a notification stays unread before it is emailed
+const EMAIL_LOOKBACK = 2 * 3600000;     // older notifications are never emailed (no backlog after a pause)
+const EMAIL_MAX_PER_RUN = 40;           // well inside the Worker's subrequest limit
+const emailReady = env => !!env.RESEND_API_KEY;
+const siteUrl = env => String(env.SITE_URL || 'https://inhinyeroph.com').replace(/\/+$/, '');
+// Where people write if an account was made with their address without them (welcome email footer). Var SUPPORT_EMAIL.
+const supportEmail = env => String(env.SUPPORT_EMAIL || 'community@inhinyeroph.com').trim();
+const escHtml = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const emailPrefs = u => { try { return JSON.parse(u.email_prefs || '{}') || {}; } catch { return {}; } };
+const firstName = u => { const p = parseProfile(u.profile); return (validName(p.first) && p.first.trim()) || shownName(p, u.username); };
+
+async function emailToken(env, u) {
+  if (u.email_token) return u.email_token;
+  const t = [...crypto.getRandomValues(new Uint8Array(24))].map(b => b.toString(16).padStart(2, '0')).join('');
+  await env.DB.prepare('UPDATE users SET email_token = ? WHERE id = ? AND email_token IS NULL').bind(t, u.id).run();
+  const row = await env.DB.prepare('SELECT email_token FROM users WHERE id = ?').bind(u.id).first();
+  u.email_token = row.email_token;
+  return u.email_token;
+}
+
+async function sendEmail(env, msg) {
+  const res = await fetch(env.EMAIL_API_URL || 'https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...msg, to: [msg.to] }),
+  });
+  if (!res.ok) throw new Error(`email ${res.status}: ${(await res.text()).slice(0, 300)}`);
+}
+
+// ---- templates (the approved drafts: email-drafts/preview.html). Inline styles and tables: what email apps render.
+const EM_BLUE = '#0071e3';
+const emButton = (label, href, primary = true) =>
+  `<a href="${escHtml(href)}" style="display:inline-block;padding:11px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;${primary
+    ? `background:${EM_BLUE};color:#ffffff;border:1px solid ${EM_BLUE}` : 'background:#ffffff;color:#1d1d1f;border:1px solid #d2d2d7'}">${escHtml(label)}</a>`;
+const emQuote = t => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0"><tr><td style="border-left:3px solid ${EM_BLUE};background:#f5f5f7;border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px;line-height:1.55;color:#1d1d1f">${escHtml(t)}</td></tr></table>`;
+const EM_HUES = ['#0071e3', '#7d4ccf', '#c0504d', '#d9822b', '#3a7d5c', '#1d8a99', '#b8860b', '#a3489d'];
+function emPerson(env, a, line2 = '') {
+  const p = publicMember(a), name = p.name || a.username;
+  const ini = (hasName(parseProfile(a.profile)) ? [p.fullName.split(' ')[0], p.fullName.split(' ').slice(-1)[0]].map(s => [...s][0]).join('') : a.username.slice(0, 2)).toUpperCase();
+  let h = 0; for (const c of a.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const pic = /^\/api\/avatars\//.test(p.photo || '')
+    ? `<img src="${escHtml(siteUrl(env) + p.photo)}" width="48" height="48" alt="" style="display:block;width:48px;height:48px;border-radius:50%;border:0">`
+    : `<div style="width:48px;height:48px;border-radius:50%;background:${EM_HUES[h % EM_HUES.length]};color:#fff;font-weight:700;font-size:17px;line-height:48px;text-align:center">${escHtml(ini)}</div>`;
+  const line1 = [p.title || p.jobRole, p.discipline].filter(Boolean).join(' · ');
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:18px 0;border:1px solid #e8e8ed;border-radius:14px;width:100%"><tr>
+    <td width="64" style="padding:16px 0 16px 16px;vertical-align:middle">${pic}</td>
+    <td style="padding:16px;vertical-align:middle"><div style="font-weight:700;font-size:16px">${escHtml(name)}</div>${line1 ? `<div style="color:#515154;font-size:14px">${escHtml(line1)}</div>` : ''}${line2 ? `<div style="color:#6e6e73;font-size:13px">${escHtml(line2)}</div>` : ''}</td>
+  </tr></table>`;
+}
+function emLayout(env, { preheader, body, footer }) {
+  const site = siteUrl(env);
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
+<body style="margin:0;padding:0;background:#f5f5f7">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1d1d1f">
+<tr><td style="display:none;max-height:0;overflow:hidden;font-size:1px;color:#f5f5f7">${escHtml(preheader)}</td></tr>
+<tr><td align="center" style="padding:28px 12px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
+    <tr><td style="padding:0 4px 18px"><a href="${site}"><img src="${site}/email-logo.png" width="150" alt="InhinyeroPH" style="display:block;border:0;width:150px;height:auto"></a></td></tr>
+    <tr><td style="background:#ffffff;border-radius:18px;padding:32px 30px;font-size:15.5px;line-height:1.6">${body}</td></tr>
+    <tr><td style="padding:18px 6px 0;font-size:12.5px;line-height:1.55;color:#86868b">${footer}
+      <br><br>InhinyeroPH · The community for Filipino engineers in the Philippines and worldwide · <a href="${site}" style="color:#86868b">${site.replace(/^https?:\/\//, '')}</a></td></tr>
+  </table>
+</td></tr></table></body></html>`;
+}
+// Footer, unsubscribe headers and plain-text tail for the three notification kinds.
+async function emPrefsParts(env, u, kind) {
+  const site = siteUrl(env), t = await emailToken(env, u), q = `u=${encodeURIComponent(u.id)}&t=${t}`;
+  const unsub = `${site}/api/email/unsubscribe?${q}&k=${kind}`, settings = `${site}/email-settings?${q}`;
+  return {
+    footer: `You're getting this because "${escHtml(EMAIL_KINDS[kind])}" is turned on for ${escHtml(u.email)}. <a href="${escHtml(unsub)}" style="color:#86868b">Unsubscribe from these emails</a> · <a href="${escHtml(settings)}" style="color:#86868b">Email settings</a>`,
+    headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+    text: `\n\n--\nUnsubscribe from these emails: ${unsub}\nEmail settings: ${settings}\nInhinyeroPH · ${site}`,
+  };
+}
+const fromNotify = env => env.EMAIL_FROM_NOTIFY || 'InhinyeroPH <notifications@inhinyeroph.com>';
+
+function welcomeEmail(env, u) {
+  const site = siteUrl(env), name = firstName(u);
+  const step = (n, b, t) => `<tr><td style="padding:6px 12px 6px 0;vertical-align:top;color:${EM_BLUE};font-weight:700">${n}</td><td style="padding:6px 0"><b>${b}</b> ${t}</td></tr>`;
+  const body = `<h1 style="margin:0 0 14px;font-size:24px;line-height:1.25;letter-spacing:-.3px">Welcome to InhinyeroPH, ${escHtml(name)}!</h1>
+    <p style="margin:0 0 14px">Your account is ready. You've joined a community of Filipino engineers, in the Philippines and around the world, who share what they know and help each other grow.</p>
+    <p style="margin:0 0 6px;font-weight:600">Three things to do first:</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px">
+      ${step(1, 'Complete your profile.', 'Add your discipline, experience and a photo so others know who you are.')}
+      ${step(2, 'Connect with engineers', 'in your field, so you can message them directly.')}
+      ${step(3, 'Ask or answer a question', 'in the Forum. Every helpful answer earns points and badges.')}
+    </table>
+    <p style="margin:0 0 24px">${emButton('Complete my profile', `${site}/members-profile`)}</p>
+    <p style="margin:0;color:#515154;font-size:14.5px">Your username is <b>${escHtml(u.username)}</b>. You can log in with it or with your email address.</p>
+    <p style="margin:18px 0 0">Mabuhay, and welcome aboard!<br>The InhinyeroPH team</p>`;
+  const footer = `You're getting this because an InhinyeroPH account was created with ${escHtml(u.email)}. If that wasn't you, <a href="mailto:${escHtml(supportEmail(env))}" style="color:#86868b">let us know at ${escHtml(supportEmail(env))}</a>.`;
+  return {
+    from: env.EMAIL_FROM_WELCOME || 'InhinyeroPH <hello@inhinyeroph.com>', to: u.email,
+    subject: `Welcome to InhinyeroPH, ${name}`,
+    html: emLayout(env, { preheader: 'Your account is ready. Three quick steps to get the most out of the community.', body, footer }),
+    text: `Welcome to InhinyeroPH, ${name}!\n\nYour account is ready. Three things to do first:\n1. Complete your profile: ${site}/members-profile\n2. Connect with engineers in your field, so you can message them directly.\n3. Ask or answer a question in the Forum.\n\nYour username is ${u.username}. You can log in with it or with your email address.\n\nMabuhay, and welcome aboard!\nThe InhinyeroPH team\n\nIf you didn't create this account, write to ${supportEmail(env)}.`,
+  };
+}
+// Sent after the response; a failure is logged and never blocks registration.
+function queueWelcome(env, user) {
+  if (!emailReady(env) || !user || !user.email) return;
+  const job = sendEmail(env, welcomeEmail(env, user)).catch(e => console.error('welcome email', e));
+  if (env.waitUntil) env.waitUntil(job);
+}
+
+// ---- the cron job
+async function emailSweep(env) {
+  if (!emailReady(env)) return;
+  const db = env.DB, now = Date.now(), quiet = now - EMAIL_WAIT;
+  await db.prepare('DELETE FROM email_sent WHERE sent_at < ?').bind(now - 30 * DAY).run();
+  const notes = (await db.prepare(`SELECT n.id, n.user_id, n.type, n.actor_id, n.target, n.text, n.created_at, n.seen_at FROM notifications n
+    WHERE n.type IN ('forum_reply', 'feed_comment', 'message', 'connect_request') AND n.created_at > ? AND n.read_at IS NULL
+      AND NOT EXISTS (SELECT 1 FROM email_sent e WHERE e.notif_id = n.id) ORDER BY n.created_at LIMIT 500`).bind(now - EMAIL_LOOKBACK).all()).results;
+  if (!notes.length) return;
+  const people = new Map();
+  const ids = [...new Set(notes.flatMap(n => [n.user_id, n.actor_id]).filter(Boolean))];
+  for (let i = 0; i < ids.length; i += 90) {
+    const part = ids.slice(i, i + 90);
+    const rows = (await db.prepare(`SELECT id, username, email, role, status, profile, created_at, google_sub, last_seen_at, email_prefs, email_token
+      FROM users WHERE id IN (${part.map(() => '?').join(',')})`).bind(...part).all()).results;
+    for (const r of rows) people.set(r.id, r);
+  }
+  const done = [];   // [notif_id, user_id, kind]
+  let sent = 0, failed = false;
+  // A failed send is not recorded, so it is tried again next run (within EMAIL_LOOKBACK). The run stops at the first
+  // failure: it is usually account-wide (domain not verified yet, bad key, daily quota) and would fail for everyone.
+  const send = async (msg, what) => {
+    try { await sendEmail(env, msg); sent++; return true; }
+    catch (e) { console.error(what + ' email', e); failed = true; return false; }
+  };
+  const byUser = new Map();
+  for (const n of notes) (byUser.get(n.user_id) || byUser.set(n.user_id, []).get(n.user_id)).push(n);
+
+  for (const [userId, list] of byUser) {
+    if (sent >= EMAIL_MAX_PER_RUN || failed) break;
+    const u = people.get(userId);
+    if (!u || u.status !== 'active' || !u.email) { list.forEach(n => done.push([n.id, userId, 'skipped'])); continue; }
+    const prefs = emailPrefs(u);
+    const actorOk = n => { const a = people.get(n.actor_id); return a && a.status === 'active' ? a : null; };
+
+    // Replies: grouped per topic or post, sent once that thread has been quiet for 15 minutes. Already seen in the bell: no email.
+    const groups = new Map();
+    for (const n of list.filter(n => n.type === 'forum_reply' || n.type === 'feed_comment')) {
+      if (n.seen_at || !actorOk(n) || prefs.replies === false) { done.push([n.id, userId, 'skipped']); continue; }
+      const k = n.type + ':' + n.target;
+      (groups.get(k) || groups.set(k, []).get(k)).push(n);
+    }
+    for (const g of groups.values()) {
+      if (sent >= EMAIL_MAX_PER_RUN || failed || Math.max(...g.map(n => n.created_at)) > quiet) continue;
+      const msg = await replyEmail(env, u, g, people);
+      if (msg && !await send(msg, 'reply')) break;
+      g.forEach(n => done.push([n.id, userId, msg ? 'replies' : 'skipped']));
+    }
+
+    // Missed messages: all of them in one email, once 15 minutes have passed without the member on the site.
+    const msgs = list.filter(n => n.type === 'message');
+    if (msgs.length) {
+      if (prefs.messages === false) msgs.forEach(n => done.push([n.id, userId, 'skipped']));
+      else if (sent < EMAIL_MAX_PER_RUN && !failed && msgs.every(n => n.created_at <= quiet) && (u.last_seen_at || 0) <= quiet) {
+        const live = msgs.filter(actorOk);
+        if (!live.length || await send(await messageEmail(env, u, live, people), 'message'))
+          msgs.forEach(n => done.push([n.id, userId, live.length ? 'messages' : 'skipped']));
+      }
+    }
+
+    // Connection requests: only while still pending, and one email per person.
+    for (const n of list.filter(n => n.type === 'connect_request')) {
+      if (sent >= EMAIL_MAX_PER_RUN || failed || n.created_at > quiet) continue;
+      const a = actorOk(n), kind = 'connect:' + n.actor_id;
+      const pending = a && await db.prepare(`SELECT 1 FROM connections WHERE ((user_a = ?1 AND user_b = ?2) OR (user_a = ?2 AND user_b = ?1))
+        AND status = 'pending' AND requester_id = ?2`).bind(userId, n.actor_id).first();
+      const before = pending && await db.prepare('SELECT 1 FROM email_sent WHERE user_id = ? AND kind = ?').bind(userId, kind).first();
+      const go = pending && !before && prefs.connections !== false;
+      if (go && !await send(await requestEmail(env, u, a), 'request')) break;
+      done.push([n.id, userId, go ? kind : 'skipped']);
+    }
+  }
+  for (let i = 0; i < done.length; i += 30) {
+    await db.batch(done.slice(i, i + 30).map(([id, uid, kind]) =>
+      db.prepare('INSERT OR IGNORE INTO email_sent (notif_id, user_id, kind, sent_at) VALUES (?, ?, ?, ?)').bind(id, uid, kind, now)));
+  }
+}
+
+async function replyEmail(env, u, group, people) {
+  const site = siteUrl(env), last = group[group.length - 1], a = people.get(last.actor_id);
+  const forum = last.type === 'forum_reply';
+  const row = forum
+    ? await env.DB.prepare('SELECT title FROM forum_threads WHERE id = ? AND deleted = 0').bind(last.target).first()
+    : await env.DB.prepare('SELECT title, body FROM feed_posts WHERE id = ? AND deleted = 0').bind(last.target).first();
+  if (!row) return null;
+  const title = clip(row.title || row.body, 90) || 'your post', kind = forum ? 'topic' : 'post';
+  const link = forum ? `${site}/?thread=${encodeURIComponent(last.target)}` : `${site}/post-${encodeURIComponent(last.target)}`;
+  const who = publicMember(a).name || a.username, n = group.length;
+  const parts = await emPrefsParts(env, u, 'replies');
+  const intro = n > 1 ? `${n} new replies, the latest from <b>${escHtml(who)}</b>:` : `<b>${escHtml(who)}</b> replied:`;
+  const body = `<p style="margin:0 0 4px;color:#6e6e73;font-size:14px">${n > 1 ? 'New replies' : 'New reply'} on your ${kind}</p>
+    <h1 style="margin:0 0 14px;font-size:21px;line-height:1.3;letter-spacing:-.2px">${escHtml(title)}</h1>
+    <p style="margin:0">Hi ${escHtml(firstName(u))}, ${intro}</p>
+    ${emQuote(last.text)}
+    <p style="margin:0 0 24px">${emButton(n > 1 ? 'View the replies' : 'View the reply', link)}</p>
+    ${forum ? `<p style="margin:0;color:#515154;font-size:14px">If an answer solved your problem, mark it as the accepted reply. It helps others with the same question and earns its author points.</p>` : ''}`;
+  return {
+    from: fromNotify(env), to: u.email, headers: parts.headers,
+    subject: n > 1 ? `${n} new replies to "${title}"` : `${who} replied to "${title}"`,
+    html: emLayout(env, { preheader: clip(last.text, 120), body, footer: parts.footer }),
+    text: `Hi ${firstName(u)},\n\n${n > 1 ? `${n} new replies on your ${kind} "${title}". The latest, from ${who}:` : `${who} replied to your ${kind} "${title}":`}\n\n"${last.text}"\n\nView ${n > 1 ? 'the replies' : 'the reply'}: ${link}${parts.text}`,
+  };
+}
+
+async function messageEmail(env, u, msgs, people) {
+  const site = siteUrl(env), parts = await emPrefsParts(env, u, 'messages');
+  const senders = [...new Map(msgs.map(n => [n.actor_id, n])).values()].sort((x, y) => y.created_at - x.created_at);
+  const first = senders[0], a = people.get(first.actor_id), who = publicMember(a).name || a.username;
+  const link = `${site}/?chat=${encodeURIComponent(a.username)}`;
+  const many = senders.length > 1;
+  const body = many
+    ? `<p style="margin:0 0 6px">Hi ${escHtml(firstName(u))}, you have unread messages from ${senders.length} members on InhinyeroPH:</p>
+       ${senders.slice(0, 5).map(n => emPerson(env, people.get(n.actor_id), clip(n.text, 90))).join('')}
+       ${senders.length > 5 ? `<p style="margin:0 0 12px;color:#515154">…and ${senders.length - 5} more.</p>` : ''}
+       <p style="margin:6px 0 24px">${emButton('Open my messages', `${site}/?chat=`)}</p>`
+    : `<p style="margin:0 0 14px">Hi ${escHtml(firstName(u))}, you have an unread message on InhinyeroPH.</p>
+       ${emPerson(env, a)}
+       ${emQuote(clip(first.text, 140) + (String(first.text).length > 140 ? '…' : ''))}
+       <p style="margin:0 0 24px">${emButton('Reply on InhinyeroPH', link)}</p>`;
+  return {
+    from: fromNotify(env), to: u.email, headers: parts.headers,
+    subject: many ? `You have unread messages from ${senders.length} members` : `New message from ${who}`,
+    html: emLayout(env, {
+      preheader: many ? senders.map(n => publicMember(people.get(n.actor_id)).name).join(', ') : clip(first.text, 120),
+      body: body + `<p style="margin:0;color:#515154;font-size:14px">To keep your conversations private, we only show the start of each message. Reply on the site, not to this email.</p>`,
+      footer: parts.footer,
+    }),
+    text: `Hi ${firstName(u)},\n\n${senders.map(n => `${publicMember(people.get(n.actor_id)).name}: "${clip(n.text, 140)}"`).join('\n')}\n\nReply on InhinyeroPH: ${many ? `${site}/?chat=` : link}${parts.text}`,
+  };
+}
+
+async function requestEmail(env, u, a) {
+  const site = siteUrl(env), parts = await emPrefsParts(env, u, 'connections'), who = publicMember(a).name || a.username;
+  const mutual = await env.DB.prepare(`SELECT COUNT(*) AS n FROM
+      (SELECT CASE WHEN user_a = ?1 THEN user_b ELSE user_a END AS x FROM connections WHERE (user_a = ?1 OR user_b = ?1) AND status = 'accepted') p
+      JOIN (SELECT CASE WHEN user_a = ?2 THEN user_b ELSE user_a END AS x FROM connections WHERE (user_a = ?2 OR user_b = ?2) AND status = 'accepted') q ON p.x = q.x`)
+    .bind(u.id, a.id).first('n');
+  const line2 = mutual ? `${mutual} mutual connection${mutual === 1 ? '' : 's'}` : '';
+  const profile = `${site}/?profile=${encodeURIComponent(a.username)}`;
+  const body = `<p style="margin:0 0 4px">Hi ${escHtml(firstName(u))},</p>
+    <p style="margin:0">You have a new connection request on InhinyeroPH:</p>
+    ${emPerson(env, a, line2)}
+    <p style="margin:0 0 24px">${emButton('Respond to request', profile)}&nbsp;&nbsp;${emButton('View profile', profile, false)}</p>
+    <p style="margin:0;color:#515154;font-size:14px">Once you're connected, you can message each other directly.</p>`;
+  const p = publicMember(a);
+  return {
+    from: fromNotify(env), to: u.email, headers: parts.headers,
+    subject: `${who} wants to connect with you`,
+    html: emLayout(env, { preheader: [p.title || p.jobRole, p.discipline].filter(Boolean).join(' · ') || 'New connection request', body, footer: parts.footer }),
+    text: `Hi ${firstName(u)},\n\n${who} wants to connect with you on InhinyeroPH.${line2 ? ` (${line2})` : ''}\n\nRespond to the request: ${profile}${parts.text}`,
+  };
+}
+
+// ---- unsubscribe (one click from the email app, or the link in the footer) and the settings page
+async function emailLinkUser(env, url, form) {
+  const id = String((form && form.get('u')) || url.searchParams.get('u') || ''), t = String((form && form.get('t')) || url.searchParams.get('t') || '');
+  if (!/^[0-9a-f-]{36}$/.test(id) || !/^[0-9a-f]{48}$/.test(t)) return null;
+  const u = await env.DB.prepare("SELECT id, email, email_prefs, email_token FROM users WHERE id = ? AND status = 'active'").bind(id).first();
+  return u && u.email_token === t ? u : null;
+}
+function emailPage(title, inner, status = 200) {
+  return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>${escHtml(title)} · InhinyeroPH</title><link rel="icon" href="/icon-192.png"><style>
+body{margin:0;background:#f5f5f7;font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d1d1f}
+main{max-width:520px;margin:48px auto;padding:0 16px}.card{background:#fff;border:1px solid #e8e8ed;border-radius:18px;padding:30px}
+h1{font-size:23px;letter-spacing:-.3px;margin:0 0 10px}p{margin:0 0 14px;color:#3a3a3c}.muted{color:#6e6e73;font-size:14px}
+.btn{display:inline-block;border:0;border-radius:999px;background:#0071e3;color:#fff;font:600 15px/1 inherit;padding:12px 22px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:#1d1d1f;border:1px solid #d2d2d7}label.opt{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid #f0f0f3;cursor:pointer}
+label.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:#0071e3;flex:none}label.opt small{display:block;color:#6e6e73;font-size:13.5px}
+#msg{min-height:22px;margin:14px 0 0;font-size:14px;color:#1d7d3a}.logo{display:block;width:150px;margin:0 0 22px}
+</style></head><body><main><a href="/"><img class="logo" src="/email-logo.png" alt="InhinyeroPH"></a><div class="card">${inner}</div></main></body></html>`,
+  { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
+}
+// Reached from email links, so no Origin check: the token is the proof. GET only asks (link scanners must not unsubscribe).
+async function emailUnsubscribe(req, env, url) {
+  const form = req.method === 'POST' ? await req.formData().catch(() => null) : null;
+  const u = await emailLinkUser(env, url, form);
+  const k = String(url.searchParams.get('k') || '');
+  const kinds = k === 'all' ? Object.keys(EMAIL_KINDS) : EMAIL_KINDS[k] ? [k] : [];
+  if (!u || !kinds.length) return emailPage('Link not valid', `<h1>This link isn't valid</h1><p>It may be old or incomplete. Log in to InhinyeroPH to change your email settings.</p><a class="btn" href="/email-settings">Email settings</a>`, 400);
+  const settings = `/email-settings?u=${encodeURIComponent(u.id)}&t=${u.email_token}`;
+  const label = k === 'all' ? 'all notification emails' : `"${EMAIL_KINDS[k]}" emails`;
+  if (req.method !== 'POST') return emailPage('Unsubscribe', `<h1>Unsubscribe?</h1><p>Stop sending ${escHtml(label)} to <b>${escHtml(u.email)}</b>.</p>
+    <form method="post"><button class="btn" type="submit">Unsubscribe</button>&nbsp; <a class="btn ghost" href="${escHtml(settings)}">Email settings</a></form>`);
+  const prefs = emailPrefs(u);
+  for (const x of kinds) prefs[x] = false;
+  await env.DB.prepare('UPDATE users SET email_prefs = ? WHERE id = ?').bind(JSON.stringify(prefs), u.id).run();
+  return emailPage('Unsubscribed', `<h1>You're unsubscribed</h1><p>We won't send ${escHtml(label)} to <b>${escHtml(u.email)}</b> any more. Account emails, such as password help, still arrive.</p>
+    <a class="btn ghost" href="${escHtml(settings)}">Change email settings</a>`);
+}
+// /email-settings: from an email link (u, t) or for whoever is logged in.
+function emailSettingsPage() {
+  const opts = Object.entries(EMAIL_KINDS).map(([k, label]) => `<label class="opt"><input type="checkbox" data-k="${k}"><span><b>${escHtml(label)}</b><small>${{
+    replies: 'When someone replies to your Forum topic or feed post.',
+    messages: "When a message waits unread for 15 minutes and you aren't on the site.",
+    connections: 'When someone asks to connect with you.' }[k]}</small></span></label>`).join('');
+  return emailPage('Email settings', `<h1>Email settings</h1><p id="who" class="muted">Loading…</p><div id="opts" hidden>${opts}
+    <button class="btn" id="save" type="button" style="margin-top:16px">Save</button><div id="msg" role="status"></div></div>
+<script>(()=>{const q=new URLSearchParams(location.search),auth={u:q.get('u')||'',t:q.get('t')||''},who=document.getElementById('who'),box=document.getElementById('opts'),msg=document.getElementById('msg');
+const qs=auth.u?'?u='+encodeURIComponent(auth.u)+'&t='+encodeURIComponent(auth.t):'';
+fetch('/api/email/prefs'+qs,{credentials:'same-origin'}).then(r=>r.json().then(d=>({ok:r.ok,d}))).then(({ok,d})=>{
+ if(!ok){who.innerHTML='Log in to InhinyeroPH to change your email settings. <a href="/members-login">Log in</a>';return}
+ who.textContent='Emails go to '+d.email+'. Choose which ones you get:';box.hidden=false;
+ box.querySelectorAll('input').forEach(i=>i.checked=d.prefs[i.dataset.k]!==false);
+}).catch(()=>{who.textContent='Could not load your settings. Please try again.'});
+document.getElementById('save').onclick=()=>{const prefs={};box.querySelectorAll('input').forEach(i=>prefs[i.dataset.k]=i.checked);msg.textContent='Saving…';
+ fetch('/api/email/prefs',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...auth,prefs})})
+ .then(r=>{msg.textContent=r.ok?'Saved.':'Could not save. Please try again.'}).catch(()=>{msg.textContent='Could not save. Please try again.'})};})();</script>`);
+}
+async function emailPrefsRoute(req, env, url) {
+  const b = req.method === 'POST' ? await readJson(req) : null;
+  let u = null;
+  const lu = b ? b.u : url.searchParams.get('u');
+  if (lu) {
+    const p = new URLSearchParams({ u: String(lu), t: String((b ? b.t : url.searchParams.get('t')) || '') });
+    u = await emailLinkUser(env, new URL('http://x/?' + p), null);
+  } else u = await currentUser(req, env);
+  if (!u) fail(401, 'Log in to change your email settings.');
+  if (req.method === 'GET') return json({ email: u.email, prefs: { replies: true, messages: true, connections: true, ...emailPrefs(u) } });
+  const prefs = {};
+  for (const k of Object.keys(EMAIL_KINDS)) prefs[k] = !(b.prefs && b.prefs[k] === false);
+  await env.DB.prepare('UPDATE users SET email_prefs = ? WHERE id = ?').bind(JSON.stringify(prefs), u.id).run();
+  return json({ ok: true, prefs });
 }

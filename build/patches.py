@@ -1777,6 +1777,14 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
 .iph-net-menu button:hover,.iph-net-menu button:focus-visible{background:#f2f2f5;outline:none}
 .iph-net-menu button.danger{color:#c4122f}
 #sec-member-views.iph-editing #memberViewBody{background:#fff;border:1px solid #e8e8ed;border-radius:16px;padding:24px}
+.iph-myconn{background:#fff;border:1px solid #e8e8ed;border-radius:16px;padding:20px}
+.iph-myconn-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.iph-myconn-bar input{flex:1;min-width:200px;height:40px;padding:0 12px;border:1px solid #dcd5ea;border-radius:10px;font-size:14px}
+.iph-myconn-bar input:focus{outline:2px solid #0071e3;outline-offset:1px}
+.iph-myconn-bar span{color:#6e6e73;font-size:13px}
+.iph-myconn-note{margin:0 0 16px;font-size:14px;color:#1d1d1f}.iph-myconn-note a{color:#0071e3;font-weight:600}
+.iph-myconn .hint{margin:0;color:#6e6e73;font-size:14px}
+.iph-myconn .iph-net-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .iph-editpage-eyebrow{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#6e6e73}
 </style>
 <script>
@@ -1816,7 +1824,7 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
     if(!sec){sec=document.createElement('section');sec.id='sec-network';sec.setAttribute('aria-labelledby','netTitle');dir.before(sec)}
     const c=C();
     if(!signedIn()||!c){sec.innerHTML='';sec.hidden=true;return}
-    if(document.querySelector('#memberViewBody .iph-editpage'))sec.hidden=true;else sec.hidden=false;
+    if(document.querySelector('#memberViewBody .iph-editpage')||(!document.getElementById('sec-member-views').hidden&&document.querySelector('#memberViewBody .iph-myconn')))sec.hidden=true;else sec.hidden=false;
     const inc=c.incoming,con=c.connections,out=c.outgoing;
     const groups=[];
     if(inc.length)groups.push(`<div class="iph-net-group"><h3>Invitations <span>${inc.length}</span></h3><div class="iph-net-list">${inc.map(p=>row(p,btn('btn-primary','accept','Accept',p.username)+btn('btn-outline','remove','Decline',p.username))).join('')}</div></div>`);
@@ -1825,7 +1833,35 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
     const html=`<div class="member-section-head"><h2 id="netTitle" tabindex="-1">Community</h2></div><div class="iph-net">${groups.join('')||'<p class="hint">Connect with engineers in the directory below. Once you are connected, you can message each other and see each other’s posts and forum discussions.</p>'}</div>`;
     if(sec.dataset.html!==html){sec.dataset.html=html;sec.innerHTML=html}
   }
-  function refresh(){fill();network()}
+  // My Connections (/members-connections): everyone you are connected with, with a search box.
+  function myConnList(){
+    const box=document.querySelector('#memberViewBody .iph-myconn');if(!box)return;
+    const c=C(),list=box.querySelector('.iph-myconn-list'),count=box.querySelector('.iph-myconn-bar span'),note=box.querySelector('.iph-myconn-note');
+    if(!signedIn()||!c){box.querySelector('.iph-myconn-bar').hidden=true;note.hidden=true;list.innerHTML='<p class="hint">Log in to see your connections. <a href="#members-login" data-top="#members-login">Log in</a></p>';return}
+    box.querySelector('.iph-myconn-bar').hidden=false;
+    const con=c.connections,q=(box.querySelector('input').value||'').trim().toLowerCase();
+    const shown=con.filter(p=>!q||[p.name,p.username,p.discipline,p.title,p.company,p.school,p.country].join(' ').toLowerCase().includes(q));
+    count.textContent=q?`${shown.length} of ${con.length}`:`${con.length} connection${con.length===1?'':'s'}`;
+    const inc=c.incoming.length;
+    note.hidden=!inc;note.innerHTML=inc?`You have ${inc} connection invitation${inc===1?'':'s'}. <a href="#members" data-top="#members">Review on Members</a>`:'';
+    const html=!con.length?'<p class="hint">You have no connections yet. Find engineers in the <a href="#members" data-top="#members">Members directory</a> and select Connect. Once connected, you can message each other and see each other’s posts.</p>'
+      :shown.length?`<div class="iph-net-list">${shown.map(p=>row(p,btn('btn-outline','message','Direct Message',p.username)+more(p))).join('')}</div>`
+      :'<p class="hint">No connections match your search.</p>';
+    if(list.dataset.html!==html){list.dataset.html=html;list.innerHTML=html}
+  }
+  window.iphMyConnections=function(){
+    setDirectoryVisible(false);
+    setCurrentMemberLink(link=>link.getAttribute('data-top')==='members#connections');
+    $('#memberViewTitle').textContent='My Connections';
+    $('#memberViewBody').innerHTML='<div class="iph-myconn"><div class="iph-myconn-bar"><input type="search" placeholder="Search your connections by name, discipline, company or school" aria-label="Search your connections"><span role="status"></span></div><p class="iph-myconn-note" hidden></p><div class="iph-myconn-list"></div></div>';
+    $('#memberViewBody .iph-myconn input').addEventListener('input',myConnList);
+    const c=C();if(c)c.refresh();
+    myConnList();network();
+    focusMemberSection('#sec-member-views','#memberViewTitle');
+  };
+  function refresh(){fill();network();myConnList()}
+  // Leaving My Connections for the directory brings the Community section back.
+  if(typeof setDirectoryVisible==='function'){const sdv=setDirectoryVisible;setDirectoryVisible=function(v){sdv(v);if(v&&!document.querySelector('#memberViewBody .iph-editpage'))network()}}
   document.addEventListener('click',async e=>{
     const dots=e.target.closest('[data-net-more]');
     if(dots){e.preventDefault();const m=dots.nextElementSibling,show=m.hidden;closeMenus(m);m.hidden=!show;dots.setAttribute('aria-expanded',String(show));if(show)m.querySelector('button').focus();return}
@@ -1864,6 +1900,8 @@ _MEMBERS_CONNECT = r"""<style id="iph-connect">
   },500);
   const c=C();if(c)c.refresh();
   refresh();
+  // Opened straight at /members-connections: the page picked its view before this script ran.
+  if((window.IPH_START||new URLSearchParams(location.search).get('view'))==='connections')window.iphMyConnections();
 })();
 </script>"""
 
@@ -2502,4 +2540,12 @@ MAIN_PATCHES += [
      '&lt;p&gt;Pick a tool below, or start a new project estimate.&lt;/p&gt;&lt;/div&gt;&lt;button class=&quot;ip36-primary&quot;'),
     ('[&#x27;concrete&#x27;,&#x27;masonry&#x27;,&#x27;tiles&#x27;]',
      '[&#x27;concrete&#x27;,&#x27;rebar&#x27;,&#x27;formwork&#x27;,&#x27;masonry&#x27;,&#x27;painting&#x27;,&#x27;tiles&#x27;]'),
+]
+
+# My Connections: /members-connections opens a view of the Members page listing your connections
+# (the profile card's "My Connections" link goes there).
+PATCHES += [
+    ("31", "['register','login','profile','badges','visitors',", "['register','login','profile','badges','visitors','connections',"),
+    ("33", "if(Object.hasOwn(MEMBER_VIEWS,start)){openMemberView(start);return}",
+     "if(Object.hasOwn(MEMBER_VIEWS,start)){openMemberView(start);return}if(start==='connections'&&window.iphMyConnections){window.iphMyConnections();return}"),
 ]

@@ -173,7 +173,7 @@
       <p class="iphf-sub">${esc([p.discipline, p.title].filter(Boolean).join(' · ') || 'Complete your profile to introduce yourself')}</p>
       <div class="iphf-stats"><div><b>${st.posts}</b><span>Posts</span></div></div>
       <a class="iphf-link" href="#members-profile">${ico('user')}<span>My profile</span></a>
-      <button class="iphf-link${S.tab === 'connections' ? ' on' : ''}" type="button" data-tab="connections">${ico('user')}<span>Professional Connections</span><span class="n">${CN() ? CN().connections.length : 0}</span></button>
+      <a class="iphf-link" href="#members-connections">${ico('user')}<span>My Connections</span><span class="n">${CN() ? CN().connections.length : 0}</span></a>
       ${CN() && CN().incoming.length ? `<a class="iphf-link" href="#members">${ico('like')}<span>Invitations</span><span class="n">${CN().incoming.length}</span></a>` : ''}
       <a class="iphf-link" href="#members-register">${ico('edit')}<span>Edit profile</span></a>
       <button class="iphf-link" type="button" data-signout>${ico('logout')}<span>Sign out</span></button></div>`;
