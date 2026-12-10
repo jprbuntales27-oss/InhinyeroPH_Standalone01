@@ -2549,3 +2549,28 @@ PATCHES += [
     ("33", "if(Object.hasOwn(MEMBER_VIEWS,start)){openMemberView(start);return}",
      "if(Object.hasOwn(MEMBER_VIEWS,start)){openMemberView(start);return}if(start==='connections'&&window.iphMyConnections){window.iphMyConnections();return}"),
 ]
+
+
+# ---------------- @mentions (static/mention.js; API in dist/src/worker.js "mentions" and GET /api/mentions).
+# The script loads before the deferred feed, Messages and connections scripts that use window.IPH_MENTION. In the
+# Forum, the topic and reply boxes get the picker, md() shows the saved tokens as profile links, and the topic and
+# reply texts are encoded before they are sent.
+MAIN_PATCHES += [
+    ('</head>', f'<script src="/mention.js?v={_feed_version("mention.js")}" defer></script></head>'),
+]
+PAGE_PATCHES += [
+    ("pages/forums.html", "</body>",
+     f'<script src="/mention.js?v={_feed_version("mention.js")}"></script>'
+     "<script>window.IPH_MENTION&&IPH_MENTION.watch('#aBody, #replyText')</script></body>"),
+]
+PATCHES += [
+    ("32", "function md(src){ // safe rendering: escape first, then a small formatting subset\n",
+     "function md(src){ // safe rendering: escape first, then a small formatting subset\n"
+     "  const iphMx=window.IPH_MENTION?IPH_MENTION.protect(src):{text:src,restore:h=>h};src=iphMx.text;\n"),
+    ("32", r"flush();return out.join('').replace(/\u0000(\d+)\u0000/g,(m,i)=>'<pre>'+blocks[+i]+'</pre>')}",
+     r"flush();return iphMx.restore(out.join('').replace(/\u0000(\d+)\u0000/g,(m,i)=>'<pre>'+blocks[+i]+'</pre>'))}"),
+    ("32", "function addReply(tid,text){if(!need())return;",
+     "function addReply(tid,text){if(!need())return;if(window.IPH_MENTION)text=IPH_MENTION.encode(text);"),
+    ("32", "forumMutate('POST','/api/forum/threads',v)",
+     "forumMutate('POST','/api/forum/threads',window.IPH_MENTION?{...v,body:IPH_MENTION.encode(v.body)}:v)"),
+]

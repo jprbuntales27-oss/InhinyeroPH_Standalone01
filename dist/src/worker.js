@@ -88,6 +88,7 @@ async function route(req, env, ctx, url) {
   if (path.startsWith('/api/feed')) return feedRoute(req, env, url, path, method);
   if (path.startsWith('/api/connections')) return connRoute(req, env, url, path, method);
   if (path.startsWith('/api/notifications')) return notifRoute(req, env, url, path, method);
+  if (path === '/api/mentions' && method === 'GET') return mentionSearch(req, env, url);
   if (path === '/api/live' && method === 'GET') return liveCounts(req, env);
   if (path.startsWith('/api/push/')) return pushRoute(req, env, path, method);
   fail(404, 'Not found.');
@@ -470,7 +471,7 @@ async function adminContent(req, env, url) {
   const rows = await db.prepare(`${def.sql} ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY created_at DESC LIMIT 51`).bind(...binds).all();
   const list = rows.results.slice(0, 50);
   const names = await adminNames(env, list.map(r => r.author_id));
-  return json({ items: list.map(r => ({ id: r.id, kind: r.kind, discipline: r.discipline, title: r.title, body: String(r.body || '').slice(0, 600), parent: r.parent,
+  return json({ items: list.map(r => ({ id: r.id, kind: r.kind, discipline: r.discipline, title: r.title, body: mentionPlain(r.body).slice(0, 600), parent: r.parent,
     closed: !!r.closed, deleted: !!r.deleted, created: r.created_at, author: names[r.author_id] || { username: '', name: 'Former member' } })), hasMore: rows.results.length > 50 });
 }
 
@@ -825,6 +826,7 @@ async function forumPayload(env, user) {
     db.prepare('SELECT v.reply_id, COUNT(*) AS n FROM forum_votes v JOIN forum_replies r ON r.id = v.reply_id WHERE r.deleted = 0 GROUP BY v.reply_id'),
     db.prepare('SELECT v.reply_id FROM forum_votes v JOIN forum_replies r ON r.id = v.reply_id JOIN forum_threads t ON t.id = r.thread_id WHERE v.user_id = ? AND r.deleted = 0 AND t.deleted = 0').bind(user ? user.id : ''),
   ]);
+  await freshMentions(env, [...threads.results, ...replies.results], ['body', 'text']);
   const helpful = Object.fromEntries(counts.results.map(r => [r.reply_id, r.n]));
   const byThread = {};
   for (const r of replies.results) {
@@ -855,7 +857,7 @@ async function createThread(req, env) {
   needName(user);
   const b = await readJson(req);
   const title = text(b.title, 12, 150, 'The title');
-  const body = text(b.body, 30, 8000, 'The description');
+  const { text: body, ids: mentioned } = await saveMentions(env, text(b.body, 30, 8000, 'The description'));
   const standard = text(b.standard, 0, 160, 'The code or standard'); // optional
   const forum = String(b.forum || '');
   if (!FORUM_IDS.has(forum)) fail(400, 'Choose an engineering discipline.');
@@ -871,6 +873,7 @@ async function createThread(req, env) {
   await env.DB.prepare(`INSERT INTO feed_posts (id, author_id, kind, discipline, title, body, tag, thread_id, created_at, updated_at)
     VALUES (?, ?, 'forum', ?, ?, ?, '', ?, ?, ?)`).bind('f' + id, user.id, FORUM_FEED_DISCIPLINE[forum] || 'General Engineering', title, body.slice(0, 3000), id, now, now).run();
   await notifyConnections(env, user.id, 'forum_post', id, title);
+  await notifyMentions(env, mentioned, user.id, 'discussion', 'thread:' + id, title);
   return json({ ...(await forumPayload(env, user)), created: id });
 }
 
@@ -883,7 +886,7 @@ async function createReply(req, env, threadId) {
   needName(user);
   const thread = await liveThread(env, threadId);
   if (thread.closed && !isMod(user)) fail(403, 'This discussion is closed.');
-  const body = text((await readJson(req)).text, 3, 8000, 'The response');
+  const { text: body, ids: mentioned } = await saveMentions(env, text((await readJson(req)).text, 3, 8000, 'The response'));
   await throttle(env, [[`reply:${user.id}`, 30, 3600000]]);
   await note(env, `reply:${user.id}`);
   const id = newId('r'), now = Date.now();
@@ -892,6 +895,7 @@ async function createReply(req, env, threadId) {
     env.DB.prepare('UPDATE forum_threads SET updated_at = ? WHERE id = ?').bind(now, threadId),
   ]);
   await notifyOwner(env, thread.author_id, 'forum_reply', user.id, threadId, body);
+  await notifyMentions(env, mentioned, user.id, 'reply', 'thread:' + threadId, body, [thread.author_id]);
   return json({ ...(await forumPayload(env, user)), created: id });
 }
 
@@ -1280,7 +1284,7 @@ async function dmRoute(req, env, url, path, method) {
     const b = await readJson(req);
     const media = b.media ? await env.DB.prepare('SELECT * FROM dm_media WHERE id = ? AND owner_id = ? AND message_id IS NULL').bind(String(b.media), user.id).first() : null;
     if (b.media && !media) fail(400, 'That photo or video is no longer available. Attach it again.');
-    const body = text(b.body, media ? 0 : 1, 2000, 'The message');
+    const { text: body, ids: mentioned } = await saveMentions(env, text(b.body, media ? 0 : 1, 2000, 'The message'));
     let thread;
     if (b.threadId) thread = await dmThreadFor(env, user, String(b.threadId));
     else {
@@ -1316,6 +1320,7 @@ async function dmRoute(req, env, url, path, method) {
     const preview = body || (media ? (media.kind === 'video' ? 'Sent a video' : media.kind === 'voice' ? 'Sent a voice message' : 'Sent a photo') : '');
     if (thread.is_group) await notifyGroup(env, thread, user.id, preview);
     else await notifyMessage(env, otherId, user.id, preview);
+    await notifyDmMentions(env, thread, mentioned, user.id, body, hasEveryone(body));
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id).first();
     return json({ threadId: thread.id, message: dmMessage(row, user) });
   }
@@ -1414,7 +1419,7 @@ async function dmRoute(req, env, url, path, method) {
   // marked "Edited", counts as unread for the others and notifies them like a new message.
   if ((m = path.match(/^\/api\/dm\/messages\/([\w-]{4,40})$/)) && method === 'PUT') {
     needName(user);
-    const body = text((await readJson(req)).body, 1, 2000, 'The message');
+    const { text: body, ids: mentioned } = await saveMentions(env, text((await readJson(req)).body, 1, 2000, 'The message'));
     const msg = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(m[1]).first();
     if (!msg || msg.deleted) fail(404, 'That message was removed.');
     if (msg.sender_id !== user.id) fail(403, 'You can only edit your own messages.');
@@ -1432,6 +1437,7 @@ async function dmRoute(req, env, url, path, method) {
     await dmMarkRead(env, thread.id, user.id, now);
     if (thread.is_group) await notifyGroup(env, thread, user.id, body, false);
     else await notifyMessage(env, otherId, user.id, body, false);
+    await notifyDmMentions(env, thread, await newMentionIds(env, mentioned, msg.body), user.id, body, hasEveryone(body) && !hasEveryone(msg.body));
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(msg.id).first();
     return json({ message: dmMessage(row, user, await dmReactionsFor(env, thread.id, [row], user)) });
   }
@@ -1658,6 +1664,7 @@ async function feedList(req, env, url) {
     posts = rows.results.slice(0, FEED_PAGE).map(r => feedPostView(r, user));
     hasMore = rows.results.length > FEED_PAGE;
   }
+  await freshMentions(env, posts, ['body']);
   const out = { posts, hasMore, role: user ? user.role : 'guest' };
   let authorIds = posts.map(p => p.author);
 
@@ -1716,6 +1723,7 @@ async function feedOne(env, id, user) {
   const r = await env.DB.prepare(`${FEED_SELECT} WHERE p.id = ? AND p.deleted = 0`).bind(user ? user.id : '', id).first();
   if (!r) fail(404, 'That post no longer exists.');
   const post = feedPostView(r, user);
+  await freshMentions(env, [post], ['body']);
   return { post, authors: await feedAuthors(env, [post.author]) };
 }
 
@@ -1753,6 +1761,8 @@ async function feedCreate(req, env) {
     }
   }
   const f = feedFields(b, kind, !!(photo || video));
+  const { text: fbody, ids: mentioned } = await saveMentions(env, f.body);
+  f.body = fbody;
   const limited = 'You have posted a lot recently. Please wait a while before posting again.';
   await throttle(env, [[`feed-post:${user.id}`, 10, 3600000, limited], [`feed-post-day:${user.id}`, 40, DAY, limited]]);
   await note(env, `feed-post:${user.id}`);
@@ -1769,6 +1779,7 @@ async function feedCreate(req, env) {
   if (poster) stmts.push(env.DB.prepare('UPDATE feed_photos SET post_id = ? WHERE id = ?').bind(id, poster.id));
   await env.DB.batch(stmts);
   await notifyConnections(env, user.id, 'feed_post', id, f.title || f.body);
+  await notifyMentions(env, mentioned, user.id, 'post', 'post:' + id, f.title || f.body);
   return json(await feedOne(env, id, user));
 }
 
@@ -1953,13 +1964,16 @@ async function feedPhotoGet(env, id) {
 
 async function feedEdit(req, env, id) {
   const user = await requireUser(req, env);
-  const row = (await env.DB.prepare('SELECT author_id, kind, photo_id, video_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
+  const row = (await env.DB.prepare('SELECT author_id, kind, body, photo_id, video_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
   if (row.author_id !== user.id) fail(403, 'You can only edit your own posts.');
   if (row.kind === 'forum') fail(400, 'This post is a forum discussion. Open it in the Forum to change it.');
   const f = feedFields(await readJson(req), row.kind, !!(row.photo_id || row.video_id));
+  const { text: fbody, ids: mentioned } = await saveMentions(env, f.body);
+  f.body = fbody;
   const now = Date.now();
   await env.DB.prepare('UPDATE feed_posts SET discipline = ?, title = ?, body = ?, tag = ?, edited_at = ?, updated_at = ? WHERE id = ?')
     .bind(f.discipline, f.title, f.body, f.tag, now, now, id).run();
+  await notifyMentions(env, await newMentionIds(env, mentioned, row.body), user.id, 'post', 'post:' + id, f.title || f.body);
   return json(await feedOne(env, id, user));
 }
 
@@ -2020,6 +2034,7 @@ async function feedComments(env, postId, user) {
     const own = !!user && r.author_id === user.id, x = react[r.id] || { reactions: {}, my: null };
     return { id: r.id, author: r.author_id, body: r.body, created: r.created_at, own, canDelete: own || (!!user && (post.author_id === user.id || isMod(user))), reactions: x.reactions, my: x.my };
   });
+  await freshMentions(env, comments, ['body']);
   return { comments, authors: await feedAuthors(env, comments.map(c => c.author)) };
 }
 
@@ -2042,7 +2057,7 @@ async function feedCommentReact(req, env, commentId) {
 async function feedComment(req, env, postId) {
   const user = await requireUser(req, env);
   needName(user);
-  const body = text((await readJson(req)).body, 1, 2000, 'The comment');
+  const { text: body, ids: mentioned } = await saveMentions(env, text((await readJson(req)).body, 1, 2000, 'The comment'));
   const post = await env.DB.prepare('SELECT author_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(postId).first();
   if (!post) fail(404, 'That post no longer exists.');
   await throttle(env, [[`feed-comment:${user.id}`, 60, 3600000, 'You have commented a lot recently. Please wait a while before commenting again.']]);
@@ -2051,6 +2066,7 @@ async function feedComment(req, env, postId) {
   await env.DB.prepare('INSERT INTO feed_comments (id, post_id, author_id, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(newId('k'), postId, user.id, body, now, now).run();
   await notifyOwner(env, post.author_id, 'feed_comment', user.id, postId, body);
+  await notifyMentions(env, mentioned, user.id, 'comment', 'post:' + postId, body, [post.author_id]);
   return json(await feedComments(env, postId, user));
 }
 
@@ -2150,15 +2166,116 @@ async function connList(env, user) {
   return out;
 }
 
+// ---------------------------------------------------------------- mentions
+// "@Name" picked from the mention list in Messenger, the Forum and the Feed (build/static/mention.js) is saved in the
+// text as the token @[Name](username). The username is what counts: on saving, the name in each token is replaced by
+// the member's current name (or the token becomes plain "@Name" when no active member has that username), and texts
+// sent back to the page get current names again, so a renamed member shows their new name. Pages escape the name
+// and the username when they turn a token into a profile link. Notification texts, pushes and emails show "@Name".
+const MENTION_RE = /@\[([^\[\]\n]{1,120})\]\(([a-z0-9_]{3,20})\)/g;
+const MENTION_MAX = 20;   // mentions that count per text; more stay plain text
+// @everyone in a group chat: plain text (it names no member), so it is matched as a word, not a token.
+const EVERYONE_RE = /(^|[^\w@\/.])@everyone(?![\w-])/i;
+const hasEveryone = text => EVERYONE_RE.test(String(text ?? ''));
+const mentionUsers = text => [...String(text ?? '').matchAll(MENTION_RE)].map(m => m[2]);
+// The name in a mention: the full name without "Engr.", or the username for an old account with no name yet.
+const mentionName = (p, username) => fullName(p) || username;
+const mentionPlain = text => String(text ?? '').replace(MENTION_RE, (m, name) => '@' + name);
+
+// username -> { id, name } for the active members named in the texts.
+async function mentionNames(env, texts) {
+  const names = [...new Set(texts.flatMap(mentionUsers))].slice(0, 450), map = new Map();
+  for (let i = 0; i < names.length; i += 90) {
+    const part = names.slice(i, i + 90);
+    const rows = (await env.DB.prepare(`SELECT id, username, profile FROM users WHERE status = 'active' AND username IN (${part.map(() => '?').join(',')})`)
+      .bind(...part).all()).results;
+    for (const r of rows) map.set(r.username, { id: r.id, name: mentionName(parseProfile(r.profile), r.username) });
+  }
+  return map;
+}
+const withMentionNames = (text, map) => String(text ?? '').replace(MENTION_RE, (m, name, u) => {
+  const p = map.get(u);
+  return p ? `@[${p.name}](${u})` : '@' + name;
+});
+// Before saving: tokens get current names, unknown ones become plain text. Returns the text and the mentioned ids.
+async function saveMentions(env, text) {
+  if (!String(text ?? '').includes('@[')) return { text, ids: [] };
+  const map = await mentionNames(env, [text]), ids = new Set();
+  let n = 0;
+  const out = String(text).replace(MENTION_RE, (m, name, u) => {
+    const p = map.get(u);
+    if (!p || n >= MENTION_MAX) return '@' + name;
+    n++; ids.add(p.id);
+    return `@[${p.name}](${u})`;
+  });
+  return { text: out, ids: [...ids] };
+}
+// Before sending texts to the page: current names in the given fields of each item (changed in place).
+async function freshMentions(env, items, fields) {
+  const has = v => typeof v === 'string' && v.includes('@[');
+  const texts = items.flatMap(o => fields.map(f => o && o[f]).filter(has));
+  if (!texts.length) return;
+  const map = await mentionNames(env, texts);
+  for (const o of items) for (const f of fields) if (o && has(o[f])) o[f] = withMentionNames(o[f], map);
+}
+// Ids mentioned in the new text but not in the old one (an edit notifies only people it adds).
+async function newMentionIds(env, ids, oldText) {
+  if (!ids.length) return ids;
+  const before = await mentionNames(env, [oldText || '']);
+  const old = new Set([...before.values()].map(p => p.id));
+  return ids.filter(id => !old.has(id));
+}
+
+// The mention notification. where: post | comment | discussion | reply | g:<group name>.
+// target: post:<feed post id> | thread:<forum thread id> | dm:<message thread id>, for follow() in connect.js.
+async function notifyMentions(env, ids, actorId, where, target, body, skip = []) {
+  const to = ids.filter(id => id && id !== actorId && !skip.includes(id));
+  if (!to.length) return;
+  const now = Date.now(), text = clip(`${where.replace(/\|/g, '/')}|${body}`, 160);
+  await env.DB.batch(to.map(id => env.DB.prepare(
+    `INSERT INTO notifications (id, user_id, type, actor_id, target, text, created_at) VALUES (${NOTIF_ID}, ?, 'mention', ?, ?, ?, ?)`
+  ).bind(id, actorId, target, text, now)));
+  queuePush(env, to, 'mention', actorId, target);
+}
+
+// The mention list: members whose name or username matches what follows the "@", connections first.
+async function mentionSearch(req, env, url) {
+  const user = await requireUser(req, env);
+  const q = String(url.searchParams.get('q') || '').normalize('NFC').toLowerCase().replace(/^@/, '').trim().slice(0, 40);
+  const [rows, conn] = await env.DB.batch([
+    env.DB.prepare("SELECT id, username, role, profile, created_at, google_sub FROM users WHERE status = 'active' AND id <> ?").bind(user.id),
+    env.DB.prepare(CONNECTED_IDS).bind(user.id, user.id, user.id),
+  ]);
+  const mine = new Set(conn.results.map(r => r.id));
+  const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const fq = fold(q);
+  const list = [];
+  for (const r of rows.results) {
+    const p = parseProfile(r.profile);
+    if (!hasName(p)) continue;   // members appear under their real name only
+    const name = mentionName(p, r.username), plain = fold(name);
+    const at = !fq ? 0 : plain.startsWith(fq) ? 0 : plain.split(/[\s'’-]+/).some(w => w.startsWith(fq)) ? 1
+      : r.username.startsWith(fq) ? 2 : plain.includes(fq) ? 3 : -1;
+    if (at < 0 || (!fq && !mine.has(r.id))) continue;
+    list.push({ r, p, name, at, conn: mine.has(r.id) });
+  }
+  list.sort((a, b) => (b.conn - a.conn) || (a.at - b.at) || a.name.localeCompare(b.name));
+  const people = list.slice(0, 8).map(({ r, p, name, conn }) => ({
+    username: r.username, name, connected: conn, discipline: p.discipline || '',
+    photo: typeof p.photo === 'string' && /^(data:image\/(jpeg|png|webp);base64,|\/api\/avatars\/)/.test(p.photo) ? p.photo : '',
+  }));
+  return json({ people }, 200, { 'Cache-Control': 'no-store' });
+}
+
 // ---------------------------------------------------------------- notifications
 // The bell in the header. Clients poll GET /api/notifications/count; opening the bell lists the latest 40 and marks
 // them seen (the red count clears); opening one marks it read.
 
 const NOTIF_TYPES = ['connect_request', 'connect_accept', 'feed_post', 'forum_post', 'announcement', 'message',
-  'feed_comment', 'feed_reaction', 'comment_reaction', 'forum_reply', 'forum_vote', 'group_message'];
+  'feed_comment', 'feed_reaction', 'comment_reaction', 'forum_reply', 'forum_vote', 'group_message', 'mention'];
 const REACT_LABEL = { like: 'Like', celebrate: 'Appreciate', support: 'Support', love: 'Love', insightful: 'Brilliant', eureka: 'Eureka!', funny: 'Smile' };
 const NOTIF_ID = "'o' || lower(hex(randomblob(10)))";
-const clip = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
+const clip = (v, n) => mentionPlain(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
 
 const addNotice = (env, userId, type, actorId, target, text) => env.DB.prepare(
   `INSERT INTO notifications (id, user_id, type, actor_id, target, text, created_at) VALUES (${NOTIF_ID}, ?, ?, ?, ?, ?, ?)`
@@ -2199,6 +2316,16 @@ async function notifyGroup(env, thread, actorId, body, push = true) {
   if (!push) return;
   const ids = (await env.DB.prepare('SELECT user_id FROM dm_members WHERE thread_id = ? AND user_id <> ?').bind(thread.id, actorId).all()).results.map(r => r.user_id);
   queuePush(env, ids, 'group_message', actorId, thread.id);
+}
+
+// Mentions in a group chat notify only members of that group; in a one-to-one chat the message notification is enough.
+// @everyone (everyone = true) notifies every other member once; people also mentioned by name get only that one.
+async function notifyDmMentions(env, thread, ids, actorId, body, everyone = false) {
+  if (!thread.is_group || (!ids.length && !everyone)) return;
+  const members = (await env.DB.prepare('SELECT user_id FROM dm_members WHERE thread_id = ?').bind(thread.id).all()).results.map(r => r.user_id);
+  const named = ids.filter(id => members.includes(id)), name = thread.name || 'Group chat';
+  await notifyMentions(env, named, actorId, 'g:' + name, 'dm:' + thread.id, body);
+  if (everyone) await notifyMentions(env, members.filter(id => !named.includes(id)), actorId, 'e:' + name, 'dm:' + thread.id, body);
 }
 
 // A new post or discussion: one notification for each of the author's connections.
@@ -2353,6 +2480,12 @@ async function sendNotices(env, userIds, type, actorId, target) {
   }));
 }
 
+// "where" of a mention notification, in words: a post, a comment, a forum discussion, a forum reply, or the group's name.
+const mentionWhere = w => ({ post: 'a post', comment: 'a comment', discussion: 'a forum discussion', reply: 'a forum reply' })[w]
+  || (/^[ge]:/.test(String(w)) ? String(w).slice(2) || 'a group chat' : 'a post');
+// e:<group name> is an @everyone in that group.
+const mentionWho = w => String(w).startsWith('e:') ? 'everyone' : 'you';
+
 // What the service worker shows: title and body in plain text, plus what it needs to open the right place on click
 // (the same fields as an item of GET /api/notifications, for follow() in connect.js).
 function pushPayload(n, type, target, actor) {
@@ -2371,6 +2504,7 @@ function pushPayload(n, type, target, actor) {
     case 'feed_reaction': case 'comment_reaction':
       body = `Reacted ${cut(0) || ''} to your ${type === 'feed_reaction' ? 'post' : 'comment'}${q(cut(1))}`.replace(/\s+/g, ' '); break;
     case 'announcement': title = 'InhinyeroPH announcement'; body = n.text; break;
+    case 'mention': body = `Mentioned ${mentionWho(cut(0))} in ${mentionWhere(cut(0))}${q(cut(1))}`; break;
     default: body = n.text || 'You have a new notification.';
   }
   const photo = actor && /^\/api\/avatars\//.test(actor.photo || '') ? actor.photo : '';
@@ -2452,7 +2586,7 @@ async function vapidToken(env, aud) {
 // Members turn each kind off on /email-settings or with the one-click unsubscribe in every notification email; both
 // links carry users.email_token, so they work without logging in.
 
-const EMAIL_KINDS = { replies: 'Replies to my posts', messages: 'Messages I miss', connections: 'Connection requests' };
+const EMAIL_KINDS = { replies: 'Replies to my posts', mentions: 'Mentions of me', messages: 'Messages I miss', connections: 'Connection requests' };
 const EMAIL_WAIT = 15 * 60000;          // how long a notification stays unread before it is emailed
 const EMAIL_LOOKBACK = 2 * 3600000;     // older notifications are never emailed (no backlog after a pause)
 const EMAIL_MAX_PER_RUN = 40;           // well inside the Worker's subrequest limit
@@ -2564,7 +2698,7 @@ async function emailSweep(env) {
   const db = env.DB, now = Date.now(), quiet = now - EMAIL_WAIT;
   await db.prepare('DELETE FROM email_sent WHERE sent_at < ?').bind(now - 30 * DAY).run();
   const notes = (await db.prepare(`SELECT n.id, n.user_id, n.type, n.actor_id, n.target, n.text, n.created_at, n.seen_at FROM notifications n
-    WHERE n.type IN ('forum_reply', 'feed_comment', 'message', 'connect_request') AND n.created_at > ? AND n.read_at IS NULL
+    WHERE n.type IN ('forum_reply', 'feed_comment', 'mention', 'message', 'connect_request') AND n.created_at > ? AND n.read_at IS NULL
       AND NOT EXISTS (SELECT 1 FROM email_sent e WHERE e.notif_id = n.id) ORDER BY n.created_at LIMIT 500`).bind(now - EMAIL_LOOKBACK).all()).results;
   if (!notes.length) return;
   const people = new Map();
@@ -2605,6 +2739,16 @@ async function emailSweep(env) {
       const msg = await replyEmail(env, u, g, people);
       if (msg && !await send(msg, 'reply')) break;
       g.forEach(n => done.push([n.id, userId, msg ? 'replies' : 'skipped']));
+    }
+
+    // Mentions: one email each, 15 minutes later, unless already seen in the bell.
+    for (const n of list.filter(n => n.type === 'mention')) {
+      if (sent >= EMAIL_MAX_PER_RUN || failed || n.created_at > quiet) continue;
+      const a = actorOk(n);
+      if (n.seen_at || !a || prefs.mentions === false) { done.push([n.id, userId, 'skipped']); continue; }
+      const msg = await mentionEmail(env, u, n, a);
+      if (msg && !await send(msg, 'mention')) break;
+      done.push([n.id, userId, msg ? 'mentions' : 'skipped']);
     }
 
     // Missed messages: all of them in one email, once 15 minutes have passed without the member on the site.
@@ -2659,6 +2803,31 @@ async function replyEmail(env, u, group, people) {
     subject: n > 1 ? `${n} new replies to "${title}"` : `${who} replied to "${title}"`,
     html: emLayout(env, { preheader: clip(last.text, 120), body, footer: parts.footer }),
     text: `Hi ${firstName(u)},\n\n${n > 1 ? `${n} new replies on your ${kind} "${title}". The latest, from ${who}:` : `${who} replied to your ${kind} "${title}":`}\n\n"${last.text}"\n\nView ${n > 1 ? 'the replies' : 'the reply'}: ${link}${parts.text}`,
+  };
+}
+
+async function mentionEmail(env, u, n, a) {
+  const site = siteUrl(env), k = String(n.text || '').indexOf('|');
+  const where = k < 0 ? 'post' : n.text.slice(0, k), snippet = k < 0 ? n.text : n.text.slice(k + 1);
+  const [type, id] = [String(n.target).split(':')[0], String(n.target).slice(String(n.target).indexOf(':') + 1)];
+  // Still there? (Deleted posts and discussions, and groups the member left, send nothing.)
+  const live = type === 'thread' ? await env.DB.prepare('SELECT 1 FROM forum_threads WHERE id = ? AND deleted = 0').bind(id).first()
+    : type === 'post' ? await env.DB.prepare('SELECT 1 FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()
+    : type === 'dm' ? await env.DB.prepare('SELECT 1 FROM dm_members WHERE thread_id = ? AND user_id = ?').bind(id, u.id).first() : null;
+  if (!live) return null;
+  const link = type === 'thread' ? `${site}/?thread=${encodeURIComponent(id)}` : type === 'post' ? `${site}/post-${encodeURIComponent(id)}` : `${site}/?chat=`;
+  const who = publicMember(a).name || a.username, place = mentionWhere(where), whom = mentionWho(where);
+  const parts = await emPrefsParts(env, u, 'mentions');
+  const quote = type === 'dm' ? clip(snippet, 140) + (String(snippet).length > 140 ? '…' : '') : snippet;
+  const body = `<p style="margin:0 0 14px">Hi ${escHtml(firstName(u))}, <b>${escHtml(who)}</b> mentioned ${whom} in ${escHtml(place)}:</p>
+    ${emPerson(env, a)}
+    ${emQuote(quote)}
+    <p style="margin:0 0 24px">${emButton('View on InhinyeroPH', link)}</p>`;
+  return {
+    from: fromNotify(env), to: u.email, headers: parts.headers,
+    subject: `${who} mentioned ${whom} in ${place}`,
+    html: emLayout(env, { preheader: clip(snippet, 120), body, footer: parts.footer }),
+    text: `Hi ${firstName(u)},\n\n${who} mentioned ${whom} in ${place}:\n\n"${quote}"\n\nView it on InhinyeroPH: ${link}${parts.text}`,
   };
 }
 
@@ -2752,6 +2921,7 @@ async function emailUnsubscribe(req, env, url) {
 function emailSettingsPage() {
   const opts = Object.entries(EMAIL_KINDS).map(([k, label]) => `<label class="opt"><input type="checkbox" data-k="${k}"><span><b>${escHtml(label)}</b><small>${{
     replies: 'When someone replies to your Forum topic or feed post.',
+    mentions: 'When someone @mentions you in a post, comment, Forum discussion or group chat, or uses @everyone in your group chat.',
     messages: "When a message waits unread for 15 minutes and you aren't on the site.",
     connections: 'When someone asks to connect with you.' }[k]}</small></span></label>`).join('');
   return emailPage('Email settings', `<h1>Email settings</h1><p id="who" class="muted">Loading…</p><div id="opts" hidden>${opts}

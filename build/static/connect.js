@@ -114,6 +114,7 @@
     feed_reaction: ['#e0457b', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
     comment_reaction: ['#e0457b', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
     group_message: ['#0071e3', '<path d="M12 2.5 19.8 7v9L12 20.5l-3.1-1.8L4.5 21.5l.9-4.8L4.2 16V7Z"/>'],
+    mention: ['#0a66c2', '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>'],
     forum_vote: ['#1e8e3e', '<path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2l-2 6a2 2 0 0 1-2 2H7"/>'],
   };
   // Reaction notifications carry "Reaction|snippet" in their text.
@@ -134,6 +135,14 @@
       case 'feed_reaction': case 'comment_reaction': {
         const [r, t] = splitReact(n.text);
         return `${who} reacted${r ? ' <b>' + esc(r) + '</b>' : ''} to your ${n.type === 'feed_reaction' ? 'post' : 'comment'}${t ? ': “' + esc(t) + '”' : '.'}`;
+      }
+      case 'mention': {
+        // "where|snippet": where is post, comment, discussion, reply, g:<group name> or e:<group name> for @everyone
+        // (see notifyMentions in the Worker).
+        const [w, t] = splitReact(n.text);
+        const place = /^[ge]:/.test(w) ? `<b>${esc(w.slice(2) || 'a group chat')}</b>`
+          : esc({ post: 'a post', comment: 'a comment', discussion: 'a forum discussion', reply: 'a forum reply' }[w] || 'a post');
+        return `${who} mentioned ${w.startsWith('e:') ? 'everyone' : 'you'} in ${place}${t ? ': “' + esc(t) + '”' : '.'}`;
       }
       case 'announcement': return `<b>Announcement</b>${n.actor ? ` from ${esc(nameOf(n))}` : ''}: ${esc(n.text)}`;
       default: return esc(n.text);
@@ -246,6 +255,14 @@
       case 'group_message': if (window.IPH_MESSENGER && window.IPH_MESSENGER.openThreadId) window.IPH_MESSENGER.openThreadId(n.target); break;
       case 'message': if (window.IPH_MESSENGER && n.actor) window.IPH_MESSENGER.openWith(n.actor.username); break;
       case 'connect_request': case 'connect_accept': if (n.actor) openProfile(n.actor.username); break;
+      case 'mention': {
+        // target: post:<feed post id> | thread:<forum thread id> | dm:<message thread id>
+        const i = String(n.target).indexOf(':'), k = String(n.target).slice(0, i), v = String(n.target).slice(i + 1);
+        if (k === 'post') go('#post-' + v);
+        else if (k === 'thread') openThread(v);
+        else if (k === 'dm' && window.IPH_MESSENGER && window.IPH_MESSENGER.openThreadId) window.IPH_MESSENGER.openThreadId(v);
+        break;
+      }
       case 'announcement':
         if (/^#[\w-]+$/.test(n.target)) go(n.target);
         else if (/^\/[\w./#?=&-]*$/.test(n.target)) location.href = n.target;
@@ -470,7 +487,7 @@
       api('POST', '/api/notifications/read', { id: n.id }).catch(() => {});
     }
     // Messages open in the Connect panel, which may still be loading on a freshly opened tab.
-    const needsMessenger = n.type === 'message' || n.type === 'group_message';
+    const needsMessenger = n.type === 'message' || n.type === 'group_message' || (n.type === 'mention' && /^dm:/.test(n.target));
     let tries = 0;
     (function go2() {
       if (needsMessenger && !window.IPH_MESSENGER && tries++ < 60) { setTimeout(go2, 250); return; }
