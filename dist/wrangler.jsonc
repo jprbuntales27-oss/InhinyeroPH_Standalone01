@@ -34,6 +34,9 @@
   "r2_buckets": [
     { "binding": "MEDIA", "bucket_name": "inhinyeroph-media" }
   ],
+  // Notification emails: every 5 minutes, email what is still unread (emailSweep in src/worker.js). Needs the
+  // RESEND_API_KEY secret; without it the job does nothing.
+  "triggers": { "crons": ["*/5 * * * *"] },
   "vars": {
     // Paste the Google OAuth "Web client" ID here to turn on "Continue with Google".
     "GOOGLE_CLIENT_ID": "1098279555928-9go6ibc4lttiag5jtfcjr291s3kpvb42.apps.googleusercontent.com"

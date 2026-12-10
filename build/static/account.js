@@ -85,6 +85,8 @@
     list.forEach(el => {
       if (user) {
         if (el.hasAttribute('data-iph-reg')) return;
+        // Some members' own links share the address (Profile settings opens #members-register): only sign-up wording goes.
+        if (!/regist|join|sign\s*up|create (an )?account/i.test(el.textContent)) return;
         el.setAttribute('data-iph-reg', el.style.getPropertyValue('display') + '|' + el.style.getPropertyPriority('display'));
         el.style.setProperty('display', 'none', 'important');
       } else if (el.hasAttribute('data-iph-reg')) {
