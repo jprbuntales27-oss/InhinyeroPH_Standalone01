@@ -290,8 +290,8 @@ def main(src, out):
 
 
 def write_tools_manifest(out):
-    """tools-manifest.json: the Engineering Tools list (sizeCalcTools) for the Worker, which announces new
-    tools in the feed. Status is "upcoming" while the tools are switched off (see the Upcoming patch)."""
+    """tools-manifest.json: the Engineering Tools list (sizeCalcTools) for the Worker. Admins enable tools from it
+    in /admin → Engineering Tools; a tool not enabled there (any new tool too) is Upcoming."""
     for f in sorted((out / "assets").glob("*.js")):
         s = f.read_text(encoding="utf-8")
         i = s.find("sizeCalcTools=[")
@@ -299,7 +299,7 @@ def write_tools_manifest(out):
             continue
         tools, _ = json.JSONDecoder().raw_decode(s[i + len("sizeCalcTools="):])
         keep = ("id", "name", "desc", "discipline", "disciplineName", "category", "categoryName")
-        data = {"status": "upcoming", "tools": [{k: t.get(k, "") for k in keep} for t in tools if t.get("id")]}
+        data = {"tools": [{k: t.get(k, "") for k in keep} for t in tools if t.get("id")]}
         (out / "tools-manifest.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"tools-manifest.json: {len(data['tools'])} tools")
         return

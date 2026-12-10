@@ -376,3 +376,12 @@ Apply `migrations/0023_comment_replies.sql` (adds `feed_comments.parent_id`) bef
 - `GET /api/forum/threads/:id/replies` returns one discussion's replies for the feed's forum cards;
   `POST .../replies?view=thread` returns the same instead of the whole forum.
 - New notification type `comment_reply`.
+
+## Engineering Tools: Upcoming until enabled in /admin
+
+Apply `migrations/0024_tool_status.sql` (table `tool_status`, column `feed_posts.tool_ref`) before deploying.
+- Every tool is Upcoming unless `tool_status.live = 1`; tools added in a new build have no row, so they start Upcoming.
+- Admins enable or disable tools in /admin → Engineering Tools (`GET/POST /api/admin/tools`); enabling can post one
+  feed post for the tools enabled together. `GET /api/tools/live` tells the Engineering Tools page which tools are open
+  (admins may also open Upcoming tools to try them).
+- New tools are no longer announced automatically when a build adds them (`feed_tool_announcements` is no longer used).

@@ -2011,25 +2011,37 @@ PAGE_PATCHES += [
     ("pages/members.html", "</body>", std_style(_MEMBERS_FLOW_CSS, 'iph-members-flow') + _MEMBERS_FLOW_JS + "</body>"),
 ]
 
-# Engineering Tools: every discipline keeps its list of tools, but the tools are not open yet. Each one is
-# marked "Upcoming", its links are removed, and a tool link reached any other way returns to the directory.
-# To open the tools again, delete this block.
+# Engineering Tools: every discipline keeps its list of tools, and a tool is "Upcoming" (no links, and a tool link
+# reached any other way returns to the directory) until an admin enables it in /admin → Engineering Tools.
+# The page asks /api/tools/live which tools are open (window.IPH_TOOLS_LIVE); until the answer comes, every tool
+# shows as Upcoming. A tool added in a new build has no status yet, so it starts as Upcoming. Admins can open
+# Upcoming tools to try them (IPH_TOOLS_PREVIEW).
 PATCHES += [
     ("31", """'<div class="sc35-tool" data-iph-tool-tone="'+tone+'">'+""",
-     """'<div class="sc35-tool is-upcoming" aria-disabled="true" data-iph-tool-tone="'+tone+'">'+"""),
+     """'<div class="sc35-tool'+(iphLive?'':' is-upcoming')+'"'+(iphLive?'':' aria-disabled="true"')+' data-iph-tool-tone="'+tone+'">'+"""),
+    ("31", "const fav=sc35Favorites.has(t.id),tone=sc35Tone(t.discipline);",
+     "const fav=sc35Favorites.has(t.id),tone=sc35Tone(t.discipline),iphLive=!!(window.IPH_TOOLS_LIVE&&IPH_TOOLS_LIVE.has(t.id));"),
     ("31", """'<div class="sc35-tool-copy"><a class="sc35-tool-title" data-sizecalc-route href="#sizecalc-tool-'+safe(t.id)+'">'+safe(t.name)+'</a>'+""",
-     """'<div class="sc35-tool-copy"><span class="sc35-tool-title">'+safe(t.name)+'</span>'+"""),
+     """'<div class="sc35-tool-copy">'+(iphLive?'<a class="sc35-tool-title" data-sizecalc-route href="#sizecalc-tool-'+safe(t.id)+'">'+safe(t.name)+'</a>':'<span class="sc35-tool-title">'+safe(t.name)+'</span>')+"""),
     ("31", """'<a class="sc35-open" href="#sizecalc-tool-'+safe(t.id)+'" data-sizecalc-route title="Open '+safe(t.name)+'" aria-label="Open '+safe(t.name)+'">'+sc35Icon('open')+'</a></div></div>';""",
-     """'<span class="sc35-upcoming" title="This tool is not available yet">Upcoming</span></div></div>';"""),
+     """(iphLive?'<a class="sc35-open" href="#sizecalc-tool-'+safe(t.id)+'" data-sizecalc-route title="Open '+safe(t.name)+'" aria-label="Open '+safe(t.name)+'">'+sc35Icon('open')+'</a>':'<span class="sc35-upcoming" title="This tool is not available yet">Upcoming</span>')+'</div></div>';"""),
+    # A tool opens only when it is live (or for an admin trying it). A link that arrives before the list has
+    # loaded (a feed post's "Open the tool") waits for it.
     ("31", "function showStandaloneSizeCalc(tool){",
-     "function showStandaloneSizeCalc(tool){returnStandaloneToDirectory();return;"),
+     "function showStandaloneSizeCalc(tool){if(!window.IPH_TOOLS_LIVE){window.__iphToolPending=tool;return}"
+     "if(!IPH_TOOLS_LIVE.has(tool.id)&&!window.IPH_TOOLS_PREVIEW){returnStandaloneToDirectory();return}"),
+    ("31", "      if(tool)navigateStandaloneSizeCalc('#sizecalc-tool-'+tool.id);\n    }\n    initSizeCalcTools();",
+     "      if(tool)navigateStandaloneSizeCalc('#sizecalc-tool-'+tool.id);\n    }\n    initSizeCalcTools();\n"
+     "    window.addEventListener('iph-tools-live',()=>{try{sc35Render()}catch(_){}const t=window.__iphToolPending;window.__iphToolPending=null;if(t)showStandaloneSizeCalc(t);});"),
 ]
 MAIN_PATCHES += [
     ('</head>', '<style id="iph-tools-upcoming">'
      '#calculators .sc35-tool.is-upcoming .sc35-tool-title{cursor:default!important;text-decoration:none!important}'
      '#calculators .sc35-upcoming{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;'
      'background:#fff4e0;color:#9a5b00;font-size:11px;font-weight:650;letter-spacing:.02em;white-space:nowrap}'
-     '</style></head>'),
+     '</style><script>(()=>{const done=(ids,pv)=>{window.IPH_TOOLS_LIVE=new Set(ids);window.IPH_TOOLS_PREVIEW=!!pv;'
+     'dispatchEvent(new Event("iph-tools-live"))};'
+     'fetch("/api/tools/live",{credentials:"same-origin"}).then(r=>r.ok?r.json():{live:[]}).then(d=>done(d.live||[],d.preview),()=>done([],false))})()</script></head>'),
 ]
 
 # Badges are separate transparent PNGs without labels (build/badges.py writes build/static/badges/),

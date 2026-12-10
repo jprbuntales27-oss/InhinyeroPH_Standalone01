@@ -86,6 +86,9 @@ async function route(req, env, ctx, url) {
   if (path === '/api/admin/stats' && method === 'GET') return adminStats(req, env);
   if (path === '/api/admin/content' && method === 'GET') return adminContent(req, env, url);
   if (path === '/api/admin/content' && method === 'POST') return adminContentAction(req, env);
+  if (path === '/api/tools/live' && method === 'GET') return toolsLive(req, env);
+  if (path === '/api/admin/tools' && method === 'GET') return adminTools(req, env);
+  if (path === '/api/admin/tools' && method === 'POST') return adminToolsAction(req, env);
   const m = path.match(/^\/api\/admin\/users\/([0-9a-f-]{36})$/);
   if (m && method === 'POST') return adminAction(req, env, m[1]);
   if (path.startsWith('/api/forum')) return forumRoute(req, env, path, method);
@@ -1538,12 +1541,11 @@ const FEED_SELECT = `SELECT p.*,
     (SELECT json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(x.kind = '${k}')`).join(', ')}) FROM feed_reactions x WHERE x.post_id = p.id) AS rkinds
   FROM feed_posts p`;
 
-// ---- New engineering tools announced in the feed.
-// The build writes /tools-manifest.json from the Engineering Tools list. At most every 10 minutes per Worker instance,
-// the feed compares it with feed_tool_announcements and posts each new tool as "InhinyeroPH" (author 'system').
-// The first check only records the current list, so the existing tools are not announced all at once.
+// ---- Engineering Tools: Upcoming until an admin enables them.
+// The build writes /tools-manifest.json from the Engineering Tools list. tool_status holds the tools an admin has
+// enabled (/admin → Engineering Tools); every other tool, including one added in a new build, is Upcoming.
+// Enabling can post to the feed as "InhinyeroPH" (author 'system'), one post for the tools enabled together.
 const FEED_SYSTEM = 'system';
-let toolsCheckedAt = 0;
 function toolDiscipline(t) {
   const v = `${t.discipline || ''} ${t.disciplineName || ''}`.toLowerCase();
   const rules = [[/hvac|refriger/, 'HVAC'], [/instrument|control/, 'Instrumentation & Controls'], [/plumb|fire/, 'Plumbing & Fire Protection'],
@@ -1552,54 +1554,80 @@ function toolDiscipline(t) {
   const hit = rules.find(([re]) => re.test(v));
   return hit ? hit[1] : 'General Engineering';
 }
-async function feedAnnounceTools(req, env) {
-  const now = Date.now();
-  if (now - toolsCheckedAt < 10 * 60 * 1000) return;
-  toolsCheckedAt = now;
-  try {
-    const res = await env.ASSETS.fetch(new Request(new URL('/tools-manifest.json', req.url)));
-    if (!res.ok) return;
-    const man = await res.json();
-    const tools = (man.tools || []).filter(t => t && typeof t.id === 'string' && t.id && t.name).slice(0, 2000);
-    if (!tools.length) return;
-    const db = env.DB;
-    const known = new Set((await db.prepare('SELECT tool_id FROM feed_tool_announcements').all()).results.map(r => r.tool_id));
-    const fresh = tools.filter(t => !known.has(t.id));
-    if (!fresh.length) return;
-    const record = (t, postId) => db.prepare('INSERT OR IGNORE INTO feed_tool_announcements (tool_id, name, post_id, created_at) VALUES (?, ?, ?, ?)')
-      .bind(t.id, String(t.name).slice(0, 150), postId, now);
-    if (!known.size) { // first run: baseline only
-      for (let i = 0; i < fresh.length; i += 90) await db.batch(fresh.slice(i, i + 90).map(t => record(t, null)));
-      return;
+async function toolsManifest(req, env) {
+  const res = await env.ASSETS.fetch(new Request(new URL('/tools-manifest.json', req.url)));
+  if (!res.ok) fail(503, 'The Engineering Tools list is not available.');
+  const man = await res.json();
+  return (man.tools || []).filter(t => t && typeof t.id === 'string' && t.id && t.name);
+}
+// Which tools are open, for the Engineering Tools page. Admins may also open Upcoming tools to try them.
+async function toolsLive(req, env) {
+  const user = await currentUser(req, env);
+  const rows = await env.DB.prepare('SELECT tool_id FROM tool_status WHERE live = 1').all();
+  return json({ live: rows.results.map(r => r.tool_id), preview: !!user && user.role === 'admin' });
+}
+async function adminTools(req, env) {
+  await requireAdmin(req, env);
+  const tools = await toolsManifest(req, env);
+  const rows = (await env.DB.prepare(`SELECT s.*, u.username AS by_username, p.deleted AS post_deleted FROM tool_status s
+    LEFT JOIN users u ON u.id = s.changed_by LEFT JOIN feed_posts p ON p.id = s.post_id`).all()).results;
+  const st = Object.fromEntries(rows.map(r => [r.tool_id, r]));
+  return json({
+    tools: tools.map(t => {
+      const r = st[t.id];
+      return { id: t.id, name: t.name, desc: t.desc || '', discipline: t.discipline || '', disciplineName: t.disciplineName || '',
+        category: t.categoryName || '', feedDiscipline: toolDiscipline(t), live: !!(r && r.live), enabledAt: r ? r.enabled_at : null,
+        changedAt: r ? r.changed_at : null, by: r ? r.by_username || '' : '', post: r && r.post_id && r.post_deleted === 0 ? r.post_id : null };
+    }),
+  });
+}
+async function adminToolsAction(req, env) {
+  const user = await requireAdmin(req, env);
+  const b = await readJson(req);
+  const tools = await toolsManifest(req, env), byId = new Map(tools.map(t => [t.id, t]));
+  const ids = [...new Set((Array.isArray(b.ids) ? b.ids : []).map(String))].filter(id => byId.has(id)).slice(0, 400);
+  if (!ids.length) fail(400, 'Choose at least one tool.');
+  const db = env.DB, now = Date.now(), marks = ids.map(() => '?').join(',');
+  const before = Object.fromEntries((await db.prepare(`SELECT * FROM tool_status WHERE tool_id IN (${marks})`).bind(...ids).all()).results.map(r => [r.tool_id, r]));
+  const stmts = [];
+  let postId = null;
+  if (b.action === 'enable') {
+    const fresh = ids.filter(id => !(before[id] && before[id].live));
+    if (!fresh.length) fail(400, 'Those tools are already live.');
+    if (b.post) {
+      const list = fresh.map(id => byId.get(id)), one = list.length === 1 ? list[0] : null;
+      const discs = [...new Set(list.map(toolDiscipline))];
+      const title = text(b.title || (one ? `New engineering tool: ${one.name}` : `${list.length} new engineering tools`), 3, 150, 'The title');
+      const body = text(b.body || (one ? [one.desc, [one.disciplineName, one.categoryName].filter(Boolean).join(' · '), 'Open it now in Engineering Tools.'].filter(Boolean).join('\n\n')
+        : list.map(t => `• ${t.name}${t.disciplineName ? ` (${t.disciplineName})` : ''}`).join('\n') + '\n\nOpen them now in Engineering Tools.'), 3, 3000, 'The post');
+      postId = newId('p');
+      stmts.push(db.prepare(`INSERT INTO feed_posts (id, author_id, kind, discipline, title, body, tag, tool_ref, created_at, updated_at)
+        VALUES (?, ?, 'tool', ?, ?, ?, 'Engineering Tools', ?, ?, ?)`).bind(postId, FEED_SYSTEM, discs.length === 1 ? discs[0] : 'General Engineering',
+        title, body, one ? one.id : '*', now, now));
     }
-    const upcoming = man.status === 'upcoming';
-    const status = upcoming ? 'Status: Upcoming. It opens soon in Engineering Tools.' : 'Open it now in Engineering Tools.';
-    const post = (id, disc, title, body, tag) => db.prepare(`INSERT INTO feed_posts (id, author_id, kind, discipline, title, body, tag, created_at, updated_at)
-      VALUES (?, ?, 'tool', ?, ?, ?, ?, ?, ?)`).bind(id, FEED_SYSTEM, disc, title.slice(0, 150), body.slice(0, 3000), tag, now, now);
-    const stmts = [];
-    if (fresh.length <= 3) {
-      for (const t of fresh) {
-        const id = newId('p');
-        const where = [t.disciplineName, t.categoryName].filter(Boolean).join(' · ');
-        stmts.push(post(id, toolDiscipline(t), `New engineering tool: ${t.name}`,
-          [t.desc || '', where, status].filter(Boolean).join('\n\n'), 'Engineering Tools'), record(t, id));
+    for (const id of fresh) stmts.push(db.prepare(`INSERT INTO tool_status (tool_id, live, enabled_at, changed_at, changed_by, post_id) VALUES (?, 1, ?, ?, ?, ?)
+      ON CONFLICT (tool_id) DO UPDATE SET live = 1, enabled_at = excluded.enabled_at, changed_at = excluded.changed_at, changed_by = excluded.changed_by,
+      post_id = COALESCE(excluded.post_id, tool_status.post_id)`).bind(id, now, now, user.id, postId));
+  } else if (b.action === 'disable') {
+    const live = ids.filter(id => before[id] && before[id].live);
+    if (!live.length) fail(400, 'Those tools are already Upcoming.');
+    for (const id of live) stmts.push(db.prepare('UPDATE tool_status SET live = 0, changed_at = ?, changed_by = ? WHERE tool_id = ?').bind(now, user.id, id));
+    if (b.removePost) {
+      // A post that announced several tools goes only when none of them is still live.
+      const posts = [...new Set(live.map(id => before[id].post_id).filter(Boolean))];
+      for (const pid of posts) {
+        const others = await db.prepare(`SELECT COUNT(*) AS n FROM tool_status WHERE post_id = ? AND live = 1 AND tool_id NOT IN (${live.map(() => '?').join(',')})`).bind(pid, ...live).first();
+        if (!others.n) stmts.push(db.prepare('UPDATE feed_posts SET deleted = 1, deleted_by = ?, updated_at = ? WHERE id = ? AND deleted = 0').bind(user.id, now, pid));
       }
-    } else {
-      const id = newId('p');
-      const discs = [...new Set(fresh.map(toolDiscipline))];
-      const list = fresh.slice(0, 40).map(t => `• ${t.name}${t.disciplineName ? ` (${t.disciplineName})` : ''}`).join('\n');
-      stmts.push(post(id, discs.length === 1 ? discs[0] : 'General Engineering', `${fresh.length} new engineering tools`,
-        list + (fresh.length > 40 ? `\n…and ${fresh.length - 40} more` : '') + '\n\n' + status, 'Engineering Tools'), ...fresh.map(t => record(t, id)));
     }
-    for (let i = 0; i < stmts.length; i += 90) await db.batch(stmts.slice(i, i + 90));
-  } catch (e) {
-    console.log('tool announcements', e && e.message);
-  }
+  } else fail(400, 'Unknown action.');
+  for (let i = 0; i < stmts.length; i += 90) await db.batch(stmts.slice(i, i + 90));
+  return json({ ok: true, post: postId });
 }
 
 async function feedRoute(req, env, url, path, method) {
   let m;
-  if (path === '/api/feed' && method === 'GET') { await feedAnnounceTools(req, env); return feedList(req, env, url); }
+  if (path === '/api/feed' && method === 'GET') return feedList(req, env, url);
   if (path === '/api/feed/posts' && method === 'POST') return feedCreate(req, env);
   if (path === '/api/feed/photos' && method === 'POST') return feedPhotoUpload(req, env, url);
   if ((m = path.match(/^\/api\/feed\/photos\/([\w-]{4,40})$/)) && method === 'GET') return feedPhotoGet(env, m[1]);
@@ -1649,7 +1677,7 @@ function feedPostView(r, user) {
     own: !!user && r.author_id === user.id,
     photo: r.photo_id ? { id: r.photo_id, w: r.photo_w, h: r.photo_h } : null,
     video: r.video_id ? { id: r.video_id, w: r.video_w, h: r.video_h, poster: r.video_poster || null } : null,
-    thread: r.thread_id || null, replies: r.thread_id ? (r.nreplies || 0) : 0,
+    tool: r.tool_ref || null, thread: r.thread_id || null, replies: r.thread_id ? (r.nreplies || 0) : 0,
   };
 }
 

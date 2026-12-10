@@ -239,7 +239,9 @@
         ${p.title ? `<h3>${esc(p.title)}</h3>` : ''}
         ${p.body ? `<div class="iphf-text${clamp ? ' clamp' : ''}">${richText(p.body)}</div>${long ? `<button class="iphf-seemore" type="button" data-act="more">${clamp ? '…see more' : 'See less'}</button>` : ''}` : ''}
         ${forum ? `<button class="iphf-attach" type="button" data-act="forum">${ico('forum')}<span><b>Open in the Forum</b><span>See the full discussion on the Forum page</span></span><span class="arrow">${ico('arrow')}</span></button>` : ''}
-        ${p.kind === 'tool' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Engineering Tools</b><span>See the full list of tools</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
+        ${p.kind === 'tool' ? (p.tool && p.tool !== '*'
+          ? `<a class="iphf-attach" href="#sizecalc-tool-${esc(p.tool)}">${ico('calc')}<span><b>Open the tool</b><span>Use it now in Engineering Tools</span></span><span class="arrow">${ico('arrow')}</span></a>`
+          : `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Engineering Tools</b><span>See the full list of tools</span></span><span class="arrow">${ico('arrow')}</span></a>`) : ''}
         ${p.kind === 'calculation' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Check it with Engineering Tools</b><span>Open the InhinyeroPH calculators</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
       </div>
       ${p.photo ? `<button class="iphf-photo" type="button" data-act="photo" aria-label="View photo full size"><img src="${photoUrl(p.photo)}" width="${+p.photo.w || 1}" height="${+p.photo.h || 1}" alt="Photo shared by ${esc(handle(a))}" loading="lazy" decoding="async"></button>` : ''}

@@ -55,6 +55,17 @@
   .grid label.full{grid-column:1/-1}
   .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
   .err{color:var(--red);font-size:14px}
+  .tgroup td{background:var(--bg);font-weight:600;font-size:13px}
+  .tgroup td small{display:inline;margin-left:6px;font-weight:400}
+  .tools-sel{position:sticky;bottom:12px;display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 14px;background:#fff;border:1px solid var(--blue);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .tools-sel[hidden]{display:none}
+  .tag.up{background:#fff4e0;color:#9a5b00}
+  textarea{padding:8px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;width:100%;resize:vertical}
+  .tlist{margin:0 0 12px;padding-left:18px;max-height:140px;overflow:auto;font-size:14px}
+  .check{display:flex;align-items:center;gap:8px;font-size:14px;margin:10px 0}
+  .postbox{display:grid;gap:8px}
+  .postbox[hidden]{display:none}
+  .postbox label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
   @media(max-width:760px){.hide-sm{display:none}.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -67,6 +78,7 @@
 </main>
 <dialog id="editDlg"><form method="dialog" id="editForm"></form></dialog>
 <dialog id="badgeDlg"><form method="dialog" id="badgeForm"></form></dialog>
+<dialog id="toolDlg"><form method="dialog" id="toolForm"></form></dialog>
 <script>
 (function(){'use strict';
 const $=s=>document.querySelector(s);
@@ -82,6 +94,7 @@ const TABS=[
   ['forum_threads','Forum discussions',()=>true,'forumThreads'],
   ['forum_replies','Forum replies',()=>true,'forumReplies'],
   ['reports','Reports',()=>true,'openReports'],
+  ['tools','Engineering Tools',()=>me&&me.role==='admin'],
 ];
 async function api(method,path,body){
   const r=await fetch(path,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
@@ -93,7 +106,7 @@ function say(html){const m=$('#msg');m.innerHTML=html;m.hidden=!html;if(html)win
 function renderTabs(){
   $('#tabs').innerHTML=TABS.filter(t=>t[2]()).map(([k,l,,s])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}${s&&stats&&stats[s]!=null?`<b>${stats[s]}</b>`:''}</button>`).join('');
 }
-function go(k){tab=k;say('');renderTabs();if(k==='overview')renderOverview();else if(k==='members')loadUsers();else{C.items=[];C.q='';C.show=k==='reports'?'open':'live';loadContent()}}
+function go(k){tab=k;say('');renderTabs();if(k==='overview')renderOverview();else if(k==='members')loadUsers();else if(k==='tools')loadTools();else{C.items=[];C.q='';C.show=k==='reports'?'open':'live';loadContent()}}
 
 // ---------------- overview
 function renderOverview(){
@@ -241,10 +254,94 @@ async function contentAction(b){
   try{await api('POST','/api/admin/content',{type,id,action:act});stats=await api('GET','/api/admin/stats');renderTabs();C.items=[];await loadContent()}catch(e){say(esc(e.message));b.disabled=false}
 }
 
+// ---------------- Engineering Tools (admins): every tool is Upcoming until enabled here. Enabling can post to the feed.
+const T={tools:[],sel:new Set(),q:'',disc:'',show:'all'};
+async function loadTools(){
+  $('#view').innerHTML=`<div class="card"><p class="hint">Every tool is <strong>Upcoming</strong> until you enable it here, including tools added in a new build. Enabling opens it for everyone at once and can post it to the feed.</p>
+    <div class="bar"><input type="search" id="tq" placeholder="Search tools" aria-label="Search tools"><select id="tdisc" aria-label="Discipline"><option value="">All disciplines</option></select>
+    <select id="tshow" aria-label="Show"><option value="all">All tools</option><option value="up">Upcoming</option><option value="live">Live</option></select><span id="tcount" class="hint" style="margin:0"></span></div>
+    <table><thead><tr><th style="width:28px"><input type="checkbox" id="tall" aria-label="Select all shown Upcoming tools"></th><th>Tool</th><th>Status</th><th>Actions</th></tr></thead><tbody id="trows"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody></table>
+    <div class="tools-sel" id="tsel" hidden><span id="tseln"></span><span style="flex:1"></span><button type="button" id="tclear">Clear</button><button type="button" class="primary" id="tenable">Enable selected</button></div></div>`;
+  $('#tq').addEventListener('input',e=>{T.q=e.target.value.trim().toLowerCase();renderTools()});
+  $('#tdisc').addEventListener('change',e=>{T.disc=e.target.value;renderTools()});
+  $('#tshow').addEventListener('change',e=>{T.show=e.target.value;renderTools()});
+  $('#tall').addEventListener('change',e=>{for(const t of shownTools())if(!t.live){e.target.checked?T.sel.add(t.id):T.sel.delete(t.id)}renderTools()});
+  $('#tclear').onclick=()=>{T.sel.clear();renderTools()};
+  $('#tenable').onclick=()=>openEnable([...T.sel]);
+  try{
+    T.tools=(await api('GET','/api/admin/tools')).tools;
+    const discs=[...new Set(T.tools.map(t=>t.disciplineName||'Other'))].sort();
+    $('#tdisc').insertAdjacentHTML('beforeend',discs.map(d=>`<option>${esc(d)}</option>`).join(''));
+    if(T.disc)$('#tdisc').value=T.disc;if(T.q)$('#tq').value=T.q;$('#tshow').value=T.show;
+    renderTools();
+  }catch(e){$('#trows').innerHTML=`<tr><td colspan="4" class="empty">${esc(e.message)}</td></tr>`}
+}
+function shownTools(){
+  return T.tools.filter(t=>(!T.disc||(t.disciplineName||'Other')===T.disc)&&(T.show==='all'||(T.show==='live')===t.live)&&(!T.q||[t.name,t.desc,t.disciplineName,t.category,t.id].join(' ').toLowerCase().includes(T.q)));
+}
+function renderTools(){
+  const list=shownTools(),live=T.tools.filter(t=>t.live).length;
+  $('#tcount').textContent=`${live} live of ${T.tools.length} tools`;
+  const groups=new Map();for(const t of list){const d=t.disciplineName||'Other';(groups.get(d)||groups.set(d,[]).get(d)).push(t)}
+  $('#trows').innerHTML=list.length?[...groups].map(([d,ts])=>`<tr class="tgroup"><td colspan="4">${esc(d)}<small>${ts.filter(t=>t.live).length} live of ${ts.length}</small></td></tr>`+ts.map(t=>`<tr>
+      <td>${t.live?'':`<input type="checkbox" data-tsel="${esc(t.id)}" aria-label="Select ${esc(t.name)}"${T.sel.has(t.id)?' checked':''}>`}</td>
+      <td><strong>${esc(t.name)}</strong><small>${esc(t.desc)}</small><small>${esc(t.category)}</small></td>
+      <td>${t.live?`<span class="tag on">live</span><small>since ${esc(when(t.enabledAt))}${t.by?' by @'+esc(t.by):''}</small>${t.post?`<small><a href="/#post-${esc(t.post)}" target="_blank" rel="noopener">feed post</a></small>`:''}`:`<span class="tag up">upcoming</span>${t.changedAt?`<small>switched off ${esc(when(t.changedAt))}${t.by?' by @'+esc(t.by):''}</small>`:''}`}</td>
+      <td>${t.live?`<button type="button" class="danger" data-tact="disable" data-id="${esc(t.id)}">Disable</button>`:`<button type="button" class="primary" data-tact="enable" data-id="${esc(t.id)}">Enable</button>`}<a href="/#sizecalc-tool-${esc(t.id)}" target="_blank" rel="noopener"><button type="button">${t.live?'Open':'Try it'}</button></a></td></tr>`).join('')).join('')
+    :'<tr><td colspan="4" class="empty">No tools match.</td></tr>';
+  const n=[...T.sel].filter(id=>T.tools.some(t=>t.id===id&&!t.live)).length;
+  $('#tsel').hidden=!n;$('#tseln').textContent=n+' selected';
+  const up=list.filter(t=>!t.live);$('#tall').checked=!!up.length&&up.every(t=>T.sel.has(t.id));
+}
+function defaultPost(list){
+  if(list.length===1){const t=list[0];return{title:'New engineering tool: '+t.name,body:[t.desc,[t.disciplineName,t.category].filter(Boolean).join(' · '),'Open it now in Engineering Tools.'].filter(Boolean).join('\n\n')}}
+  return{title:list.length+' new engineering tools',body:list.map(t=>'• '+t.name+(t.disciplineName?' ('+t.disciplineName+')':'')).join('\n')+'\n\nOpen them now in Engineering Tools.'};
+}
+function openEnable(ids){
+  const list=ids.map(id=>T.tools.find(t=>t.id===id)).filter(t=>t&&!t.live);
+  if(!list.length)return;
+  const d=defaultPost(list),f=$('#toolForm');
+  f.innerHTML=`<h2>Enable ${list.length===1?esc(list[0].name):list.length+' tools'}</h2>
+    ${list.length>1?`<ul class="tlist">${list.map(t=>`<li>${esc(t.name)} <small style="opacity:.6">${esc(t.disciplineName)}</small></li>`).join('')}</ul>`:''}
+    <p class="hint">${list.length===1?'It opens':'They open'} for everyone right away.</p>
+    <label class="check"><input type="checkbox" name="post" checked> Post to the feed as InhinyeroPH</label>
+    <div class="postbox" id="tpost"><label>Title<input type="text" name="title" maxlength="150" value="${esc(d.title)}"></label>
+      <label>Post<textarea name="body" rows="7" maxlength="3000">${esc(d.body)}</textarea></label>
+      <p class="hint">${list.length===1?'The post has an “Open the tool” button that goes straight to this tool.':'The post links to Engineering Tools.'}</p></div>
+    <p class="err" id="toolErr" hidden></p><div class="foot"><button type="button" id="toolCancel">Cancel</button><button class="primary" type="submit">Enable${list.length>1?' '+list.length+' tools':''}</button></div>`;
+  f.post.onchange=()=>{$('#tpost').hidden=!f.post.checked};
+  $('#toolCancel').onclick=()=>$('#toolDlg').close();
+  f.onsubmit=async e=>{
+    e.preventDefault();const btn=f.querySelector('[type=submit]');btn.disabled=true;
+    try{
+      const r=await api('POST','/api/admin/tools',{action:'enable',ids:list.map(t=>t.id),post:f.post.checked,title:f.title.value.trim(),body:f.body.value.trim()});
+      $('#toolDlg').close();list.forEach(t=>T.sel.delete(t.id));
+      say(`${list.length===1?'<strong>'+esc(list[0].name)+'</strong> is':list.length+' tools are'} live.${r.post?` <a href="/#post-${esc(r.post)}" target="_blank" rel="noopener">See the feed post</a>.`:''}`);
+      T.tools=(await api('GET','/api/admin/tools')).tools;renderTools();
+    }catch(x){const er=$('#toolErr');er.textContent=x.message;er.hidden=false;btn.disabled=false}
+  };
+  $('#toolDlg').showModal();
+}
+function openDisable(t){
+  const f=$('#toolForm');
+  f.innerHTML=`<h2>Disable ${esc(t.name)}?</h2><p class="hint">It goes back to Upcoming for everyone: members can no longer open it.</p>
+    ${t.post?'<label class="check"><input type="checkbox" name="removePost"> Also remove its feed post</label>':''}
+    <p class="err" id="toolErr" hidden></p><div class="foot"><button type="button" id="toolCancel">Cancel</button><button class="primary" type="submit" style="background:var(--red);border-color:var(--red)">Disable</button></div>`;
+  $('#toolCancel').onclick=()=>$('#toolDlg').close();
+  f.onsubmit=async e=>{
+    e.preventDefault();
+    try{await api('POST','/api/admin/tools',{action:'disable',ids:[t.id],removePost:!!(f.removePost&&f.removePost.checked)});$('#toolDlg').close();say('<strong>'+esc(t.name)+'</strong> is Upcoming again.');T.tools=(await api('GET','/api/admin/tools')).tools;renderTools()}
+    catch(x){const er=$('#toolErr');er.textContent=x.message;er.hidden=false}
+  };
+  $('#toolDlg').showModal();
+}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-tsel]');if(c){c.checked?T.sel.add(c.dataset.tsel):T.sel.delete(c.dataset.tsel);renderTools()}});
+
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab]');if(t){go(t.dataset.tab);return}
   const u=e.target.closest('[data-uact]');if(u){userAction(u);return}
-  const c=e.target.closest('[data-cact]');if(c){contentAction(c)}
+  const c=e.target.closest('[data-cact]');if(c){contentAction(c);return}
+  const ta=e.target.closest('[data-tact]');if(ta){const t=T.tools.find(x=>x.id===ta.dataset.id);if(t)ta.dataset.tact==='enable'?openEnable([t.id]):openDisable(t)}
 });
 async function start(){
   try{
