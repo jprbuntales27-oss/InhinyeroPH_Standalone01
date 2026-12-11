@@ -51,7 +51,8 @@
     register: data => api('POST', '/api/register', data).then(changed),
     login: (id, password) => api('POST', '/api/login', { id, password }).then(changed),
     google: credential => api('POST', '/api/auth/google', { credential }).then(changed),
-    logout: () => api('POST', '/api/logout').then(changed),
+    // lastLogout: when Sign out was pressed, so the sign-in screen (gate.js) can tell it from an expired session.
+    logout: () => { A.lastLogout = Date.now(); return api('POST', '/api/logout').then(changed); },
     saveProfile: (p, username) => api('PUT', '/api/me/profile', username ? { profile: p, username } : { profile: p }).then(changed),
     changePassword: (current, next) => api('POST', '/api/me/password', { current, next }).then(apply),
     deleteAccount: data => api('DELETE', '/api/me', data).then(changed),

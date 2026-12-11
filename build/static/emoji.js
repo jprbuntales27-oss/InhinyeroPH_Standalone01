@@ -79,5 +79,6 @@
     let q = 0;
     new MutationObserver(() => { if (!q) { q = 1; requestAnimationFrame(() => { q = 0; run(); }); } }).observe(document.documentElement, { childList: true, subtree: true });
   }
-  window.IPH_EMOJI = { attach, watch, insert };
+  // groups, icon and style() for editors that draw their own picker (static/editor.js).
+  window.IPH_EMOJI = { attach, watch, insert, groups: GROUPS, icon: SMILE, style };
 })();

@@ -3247,18 +3247,41 @@ async function emailLinkUser(env, url, form) {
   const u = await env.DB.prepare("SELECT id, email, email_prefs, email_token FROM users WHERE id = ? AND status = 'active'").bind(id).first();
   return u && u.email_token === t ? u : null;
 }
-function emailPage(title, inner, status = 200) {
+// Pages reached from emails (unsubscribe, email settings), in the site's page look: lavender page, Settings kicker and
+// large title, white cards and pill buttons. head = { kicker, title, sub } gives a wide site page (email settings, which
+// also opens inside the site as /email-notifications); without it the content sits in one centred card.
+function emailPage(title, inner, status = 200, head = null) {
+  const top = head ? `<div class="page-head"><div class="kicker">${escHtml(head.kicker || 'Settings')}</div><h1>${escHtml(head.title)}</h1>${head.sub ? `<p>${head.sub}</p>` : ''}</div>` : '';
   return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>${escHtml(title)} · InhinyeroPH</title><link rel="icon" href="/icon-192.png"><style>
-body{margin:0;background:#f5f5f7;font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d1d1f}
-main{max-width:520px;margin:48px auto;padding:0 16px}.card{background:#fff;border:1px solid #e8e8ed;border-radius:18px;padding:30px}
-h1{font-size:23px;letter-spacing:-.3px;margin:0 0 10px}p{margin:0 0 14px;color:#3a3a3c}.muted{color:#6e6e73;font-size:14px}
-.btn{display:inline-block;border:0;border-radius:999px;background:#0071e3;color:#fff;font:600 15px/1 inherit;padding:12px 22px;cursor:pointer;text-decoration:none}
-.btn.ghost{background:#fff;color:#1d1d1f;border:1px solid #d2d2d7}label.opt{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid #f0f0f3;cursor:pointer}
-label.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:#0071e3;flex:none}label.opt small{display:block;color:#6e6e73;font-size:13.5px}
-#msg{min-height:22px;margin:14px 0 0;font-size:14px;color:#1d7d3a}.logo{display:block;width:150px;margin:0 0 22px}
-</style></head><body><main><a href="/"><img class="logo" src="/email-logo.png" alt="InhinyeroPH"></a><div class="card">${inner}</div></main></body></html>`,
-  { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
+<title>${escHtml(title)} · InhinyeroPH</title><link rel="icon" href="/icon-192.png">
+<script>if(window.top!==window)document.documentElement.classList.add('framed')</script><style>
+:root{--ink:#2d2a3e;--muted:#7d7892;--line:#e6e8ef;--line2:#d9dcea;--blue:#5d6bc9;--blue2:#5563c0;--bg:#f3f0fb;--green:#1d7d3a;--shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.05)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg)}
+body{font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}a{color:var(--blue2)}
+.solo{display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line)}
+.solo .brand img{height:44px;width:auto;display:block}.solo .back{margin-left:auto;font-size:14px;font-weight:600;text-decoration:none}
+html.framed .solo{display:none}
+main{max-width:1280px;margin:0 auto;padding:16px 24px 48px}main.narrow{max-width:600px;padding-top:48px}
+.page-head{margin:0 0 18px}
+.kicker{font:550 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue2)}
+.page-head h1{font-size:36px;font-weight:680;letter-spacing:-.038em;line-height:1.08;margin:4px 0 6px}.page-head p{margin:0;font-size:13px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 28px;box-shadow:var(--shadow);max-width:820px}
+.card h1{font-size:24px;font-weight:680;letter-spacing:-.02em;margin:0 0 10px}.card h2{font-size:17px;font-weight:680;margin:0 0 4px}
+p{margin:0 0 14px}.muted{color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:600 14px/1 inherit;font-family:inherit;padding:0 20px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--blue2)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line2)}.btn.ghost:hover{background:#f4f2fb}
+label.opt{display:flex;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line);cursor:pointer}
+label.opt:first-of-type{border-top:0}label.opt>span{flex:1}label.opt b{font-weight:600}label.opt small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+label.opt input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;margin:0;border-radius:999px;background:#d9dcea;position:relative;cursor:pointer;transition:background .15s}
+label.opt input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s}
+label.opt input:checked{background:var(--blue)}label.opt input:checked::after{transform:translateX(18px)}
+label.opt input:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(93,107,201,.25)}
+.actions{display:flex;align-items:center;gap:14px;margin-top:8px;padding-top:16px;border-top:1px solid var(--line)}
+#msg{font-size:14px;color:var(--green)}
+@media(max-width:600px){main{padding:12px 12px 32px}main.narrow{padding-top:24px}.page-head h1{font-size:28px}.card{padding:18px 16px}}
+</style></head><body><header class="solo"><a class="brand" href="/" aria-label="InhinyeroPH home"><img src="/login-logo.png" alt="InhinyeroPH" width="1159" height="392"></a><a class="back" href="/">← Back to InhinyeroPH</a></header>
+<main${head ? '' : ' class="narrow"'}>${top}<div class="card">${inner}</div></main></body></html>`,
+    { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
 }
 // Reached from email links, so no Origin check: the token is the proof. GET only asks (link scanners must not unsubscribe).
 async function emailUnsubscribe(req, env, url) {
@@ -3284,18 +3307,22 @@ function emailSettingsPage() {
     mentions: 'When someone @mentions you in a post, comment, Forum discussion or group chat, or uses @everyone in your group chat.',
     messages: "When a message waits unread for 15 minutes and you aren't on the site.",
     connections: 'When someone asks to connect with you.' }[k]}</small></span></label>`).join('');
-  return emailPage('Email settings', `<h1>Email settings</h1><p id="who" class="muted">Loading…</p><div id="opts" hidden>${opts}
-    <button class="btn" id="save" type="button" style="margin-top:16px">Save</button><div id="msg" role="status"></div></div>
-<script>(()=>{const q=new URLSearchParams(location.search),auth={u:q.get('u')||'',t:q.get('t')||''},who=document.getElementById('who'),box=document.getElementById('opts'),msg=document.getElementById('msg');
+  return emailPage('Email settings', `<h2>Notification emails</h2><p id="who" class="muted">Loading…</p><div id="opts" hidden>${opts}
+    <div class="actions"><button class="btn" id="save" type="button">Save</button><span id="msg" role="status"></span></div></div>
+<script>(()=>{const q=new URLSearchParams(location.search);
+// Opened alone by a signed-in member (no email link): show it inside the site, under the site header.
+let hint=false;try{hint=localStorage.getItem('iph_member_session')==='true'}catch(_){}
+if(window.top===window&&hint&&!q.get('u')){location.replace('/email-notifications');return}
+const auth={u:q.get('u')||'',t:q.get('t')||''},who=document.getElementById('who'),box=document.getElementById('opts'),msg=document.getElementById('msg');
 const qs=auth.u?'?u='+encodeURIComponent(auth.u)+'&t='+encodeURIComponent(auth.t):'';
 fetch('/api/email/prefs'+qs,{credentials:'same-origin'}).then(r=>r.json().then(d=>({ok:r.ok,d}))).then(({ok,d})=>{
- if(!ok){who.innerHTML='Log in to InhinyeroPH to change your email settings. <a href="/members-login">Log in</a>';return}
- who.textContent='Emails go to '+d.email+'. Choose which ones you get:';box.hidden=false;
+ if(!ok){who.innerHTML='Log in to InhinyeroPH to change your email settings. <a href="/members-login" target="_top">Log in</a>';return}
+ who.textContent='Emails go to '+d.email+'. Choose which ones you get. Account emails, such as password help, always arrive.';box.hidden=false;
  box.querySelectorAll('input').forEach(i=>i.checked=d.prefs[i.dataset.k]!==false);
 }).catch(()=>{who.textContent='Could not load your settings. Please try again.'});
 document.getElementById('save').onclick=()=>{const prefs={};box.querySelectorAll('input').forEach(i=>prefs[i.dataset.k]=i.checked);msg.textContent='Saving…';
  fetch('/api/email/prefs',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...auth,prefs})})
- .then(r=>{msg.textContent=r.ok?'Saved.':'Could not save. Please try again.'}).catch(()=>{msg.textContent='Could not save. Please try again.'})};})();</script>`);
+ .then(r=>{msg.textContent=r.ok?'Saved.':'Could not save. Please try again.'}).catch(()=>{msg.textContent='Could not save. Please try again.'})};})();</script>`, 200, { kicker: 'Settings', title: 'Email notifications', sub: 'Choose which InhinyeroPH emails you get.' });
 }
 async function emailPrefsRoute(req, env, url) {
   const b = req.method === 'POST' ? await readJson(req) : null;

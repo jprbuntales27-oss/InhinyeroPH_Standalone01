@@ -289,7 +289,8 @@ input[aria-invalid=true]{border-color:#dc2626}
     if (!acc) { if (tries < 200) setTimeout(() => hook(tries + 1), 25); else { known = true; update(); } return; }
     // Signing out (from any Sign out button) goes back to the landing page, the site's home.
     acc.onChange(u => {
-      const out = signedIn && !u;
+      // Only a Sign out pressed just now goes home; a session that ended or a failed check leaves the page as it is.
+      const out = signedIn && !u && Date.now() - (acc.lastLogout || 0) < 15000;
       signedIn = !!u; known = true;
       if (out) { if (window.IPH_ROUTE) window.IPH_ROUTE.go('#top'); else location.hash = '#top'; scrollTo(0, 0); }
       update();

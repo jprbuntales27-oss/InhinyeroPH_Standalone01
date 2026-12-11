@@ -144,8 +144,7 @@
       ? `<div class="who"><span class="iphh-av">${avatarHtml(u, p)}</span><span><b>${esc(shownName(u, p))}</b><span>${esc([p.discipline, p.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></div>
          <a href="#members-profile">${ico('user')}<span>My profile</span></a>
          <button type="button" data-iph-photo>${ico('camera')}<span>${p.photo ? 'Change profile photo' : 'Add profile photo'}</span></button>
-         <a href="#members-register">${ico('gear')}<span>Profile settings</span></a>
-         <a href="/email-settings">${ico('bell')}<span>Email notifications</span></a>
+         <a href="#email-notifications">${ico('bell')}<span>Email notifications</span></a>
          <button type="button" data-hact="saved">${ico('save')}<span>Saved posts</span></button>
          ${u.role === 'admin' || u.role === 'moderator' ? `<a href="#moderation">${ico('wrench')}<span>${u.role === 'admin' ? 'Admin and moderation' : 'Moderation'}</span></a>` : ''}
          <div class="sep"></div><button type="button" data-hact="signout">${ico('out')}<span>Sign out</span></button>`

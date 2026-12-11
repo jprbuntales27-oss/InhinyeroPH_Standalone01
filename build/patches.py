@@ -2727,3 +2727,27 @@ PATCHES += [
     ("31", "if(name==='moderation')frame.src='/admin';else ",
      "if(name==='moderation')frame.src='/admin';else if(name==='privacy-policy')frame.src='/privacy'+(start?'#'+start:'');else if(name==='terms-of-use')frame.src='/terms'+(start?'#'+start:'');else "),
 ]
+
+# ---------------- Email notifications inside the site: /email-notifications is a page frame under the site header, like
+# the Privacy Policy. The frame shows /email-settings (src/worker.js emailSettingsPage), which moves there when a
+# signed-in member opens it alone; from an email link (u, t) it stays a stand-alone page.
+PATCHES += [
+    ("31", "'#terms-of-use':['terms-of-use'],", "'#terms-of-use':['terms-of-use'],'#email-notifications':['email-notifications'],"),
+    ("31", "name==='terms-of-use'?'Terms of Use':", "name==='terms-of-use'?'Terms of Use':name==='email-notifications'?'Email notifications':"),
+    ("31", "else if(name==='terms-of-use')frame.src='/terms'+(start?'#'+start:'');",
+     "else if(name==='terms-of-use')frame.src='/terms'+(start?'#'+start:'');else if(name==='email-notifications')frame.src='/email-settings';"),
+]
+
+# ---------------- Formatted editor for Forum topics and replies (static/editor.js): what you see is what is posted, an
+# icon toolbar, Write / Markdown tabs, shortcuts, @mentions, emoji and drafts. It writes the same Markdown into the
+# text box, so posting is unchanged. The editor brings its own emoji and @mention pickers (and attaches the usual ones
+# to the text box in the Markdown tab), so the page no longer attaches them to these boxes itself.
+PAGE_PATCHES += [
+    ("pages/forums.html", "<script>window.IPH_EMOJI&&IPH_EMOJI.watch('#aBody, #replyText')</script>", ""),
+    ("pages/forums.html", "<script>window.IPH_MENTION&&IPH_MENTION.watch('#aBody, #replyText')</script>", ""),
+    ("pages/forums.html", "</body>",
+     f'<script src="/editor.js?v={_feed_version("editor.js")}"></script>'
+     # The forum page runs in a frame without an address of its own: a reply's draft is kept per discussion (openId).
+     "<script>window.IPH_EDITOR&&IPH_EDITOR.watch('#aBody, #replyText',{hide:['#replyPreviewBtn','#replyPreview'],"
+     "draftKey:ta=>'iph_draft:forum:'+(ta.id==='replyText'?'reply:'+(typeof openId!=='undefined'&&openId||''):'new-topic')})</script></body>"),
+]

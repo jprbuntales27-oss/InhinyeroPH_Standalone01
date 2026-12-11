@@ -215,5 +215,8 @@ a.iph-mention:focus-visible{outline:2px solid #0a66c2;outline-offset:1px}
   // @everyone in already escaped HTML (group chats): highlighted, not a link. Not inside URLs or addresses.
   const everyone = h => String(h).replace(/(^|[\s(>])@everyone(?![\w-])/gi, '$1<span class="iph-everyone">@everyone</span>');
 
-  window.IPH_MENTION = { attach, watch, encode, edit, html, plain, protect, openProfile, everyone };
+  // For editors that are not text boxes (static/editor.js, the Forum's formatted editor): the same search, faces and
+  // remembered names, with the editor drawing its own list.
+  const remember = (name, username) => { if (name && username) picked.set(clean(name), username); };
+  window.IPH_MENTION = { attach, watch, encode, edit, html, plain, protect, openProfile, everyone, QUERY, people: serverPeople, face, clean, remember };
 })();
