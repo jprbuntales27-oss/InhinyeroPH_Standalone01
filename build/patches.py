@@ -417,9 +417,9 @@ PATCHES += [
 MAIN_PATCHES += [
     # Footer: Privacy Policy and Terms of Use.
     ('<a href="#aboutUs">About Us</a><a href="#contactUs">Contact Us</a></div>',
-     '<a href="#aboutUs">About Us</a><a href="#contactUs">Contact Us</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a></div>'),
+     '<a href="#aboutUs">About Us</a><a href="#contactUs">Contact Us</a><a href="#privacy-policy">Privacy Policy</a><a href="#terms-of-use">Terms of Use</a></div>'),
     ('<span>© <span id="currentYear">2026</span> InhinyeroPH · Created for Filipino Engineers Worldwide.</span>',
-     '<span>© <span id="currentYear">2026</span> InhinyeroPH · Created for Filipino Engineers Worldwide. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>'),
+     '<span>© <span id="currentYear">2026</span> InhinyeroPH · Created for Filipino Engineers Worldwide. · <a href="#privacy-policy">Privacy</a> · <a href="#terms-of-use">Terms</a></span>'),
 ]
 PATCHES += [
     # Username can be changed any time from Edit profile (the server checks format, uniqueness and 5 changes a day).
@@ -2716,4 +2716,14 @@ PATCHES += [
     ('33', "window.IPH_SECTIONS&&IPH_SECTIONS.mount(window.__iphPsArgs)}catch(_){}",
      "window.IPH_SECTIONS&&IPH_SECTIONS.mount(window.__iphPsArgs)}catch(_){}"
      "if(own){let f=0;try{f=sessionStorage.getItem('iph_offer_sections');sessionStorage.removeItem('iph_offer_sections')}catch(_){}if(f)setTimeout(iphOfferSections,900)}"),
+]
+
+# ---------------- Privacy Policy and Terms of Use inside the site: /privacy-policy and /terms-of-use are page frames
+# under the site header, like Members. The frames show /privacy and /terms (build/static), which move to these pages
+# when a signed-in member opens them alone; signed out they stay stand-alone pages with their own small header.
+PATCHES += [
+    ("31", "'#moderation':['moderation'],", "'#moderation':['moderation'],'#privacy-policy':['privacy-policy'],'#terms-of-use':['terms-of-use'],"),
+    ("31", "name==='moderation'?'Admin and moderation':", "name==='moderation'?'Admin and moderation':name==='privacy-policy'?'Privacy Policy':name==='terms-of-use'?'Terms of Use':"),
+    ("31", "if(name==='moderation')frame.src='/admin';else ",
+     "if(name==='moderation')frame.src='/admin';else if(name==='privacy-policy')frame.src='/privacy'+(start?'#'+start:'');else if(name==='terms-of-use')frame.src='/terms'+(start?'#'+start:'');else "),
 ]

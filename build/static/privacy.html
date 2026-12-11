@@ -4,25 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — InhinyeroPH</title>
+<script>
+  // Inside the site this page is a frame. Opened alone by a signed-in member, it moves to the site page.
+  (function(){var top=window.top===window,hint='';try{hint=localStorage.getItem('iph_member_session')||''}catch(_){}
+    if(top&&hint){location.replace('/privacy-policy'+location.hash);return}
+    if(!top){document.documentElement.classList.add('framed');
+      // Links to the other legal page switch pages in the site, without reloading it.
+      document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="/privacy-policy"],a[href="/terms-of-use"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+        try{var R=parent.IPH_ROUTE;if(R){e.preventDefault();R.go('#'+a.getAttribute('href').slice(1));parent.scrollTo(0,0)}}catch(_){}})}
+    // Alone (signed out): the links stay on these stand-alone pages, which need no sign-in.
+    else addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href="/privacy-policy"],a[href="/terms-of-use"]').forEach(function(a){a.href=a.getAttribute('href')==='/privacy-policy'?'/privacy':'/terms';a.removeAttribute('target')})})})();
+</script>
 <style>
-  body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1d1d1f;background:#f5f5f7}
-  header{background:#fff;border-bottom:1px solid #e5e5ea;padding:14px 24px;display:flex;align-items:center;gap:16px}
-  header a{color:#0071e3;text-decoration:none;margin-left:auto} header a.brand{margin-left:0;display:flex} header a.brand img{height:52px;width:auto;margin:-8px 0;display:block}
-  main{max-width:760px;margin:28px auto;padding:28px 32px;background:#fff;border:1px solid #e5e5ea;border-radius:14px}
-  h1{font-size:30px;margin:0 0 4px} h2{font-size:19px;margin:28px 0 6px} .muted{color:#6e6e73}
-  a{color:#0071e3} li{margin:4px 0}
-  footer{text-align:center;color:#6e6e73;font-size:14px;margin:0 0 32px}
-  @media(max-width:600px){main{margin:0;border-radius:0;padding:22px 18px}}
+  /* Opened inside the site as /privacy-policy and /terms-of-use (a page frame under the site header, like Members),
+     so it uses the site's page look. Opened alone (signed out, e.g. from the sign-in page) it adds a small header. */
+  :root{--ink:#2d2a3e;--muted:#7d7892;--line:#e6e8ef;--blue:#5d6bc9;--blue2:#5563c0;--bg:#f3f0fb;--shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.05)}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg)}
+  body{font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+  a{color:var(--blue2)}
+  .solo{display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line)}
+  .solo .brand img{height:44px;width:auto;display:block}
+  .solo .back{margin-left:auto;font-size:14px;font-weight:600;text-decoration:none}
+  html.framed .solo,html.framed .solo-foot{display:none}
+  main{max-width:1280px;margin:0 auto;padding:16px 24px 48px}
+  .page-head{margin:0 0 18px}
+  .kicker{font:550 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue2)}
+  .page-head h1{font-size:36px;font-weight:680;letter-spacing:-.038em;line-height:1.08;margin:4px 0 6px}
+  .page-head p{margin:0;font-size:13px;color:var(--muted)}
+  nav.tabs{display:flex;gap:4px;margin:0 0 16px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  nav.tabs a{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+  nav.tabs a:hover{background:#f4f2fb}
+  nav.tabs a[aria-current=page]{background:var(--blue);color:#fff}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 28px;box-shadow:var(--shadow)}
+  .doc{max-width:820px}
+  .doc>p:first-child{margin-top:0;font-size:16px}
+  .doc h2{font-size:18px;font-weight:680;letter-spacing:-.01em;margin:26px 0 6px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:16px}
+  .doc h2:first-of-type{border-top:0;padding-top:0;margin-top:18px}
+  .doc ul{padding-left:20px;margin:8px 0}
+  .doc li{margin:5px 0}
+  .doc li::marker{color:var(--blue)}
+  aside{position:sticky;top:16px}
+  aside h3{margin:0 0 8px;font:550 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+  aside ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  aside ol a{display:block;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:13.5px}
+  aside ol a:hover{background:#f4f2fb;color:var(--blue2)}
+  aside .note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .solo-foot{text-align:center;color:var(--muted);font-size:13px;margin:0 0 28px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:none}}
+  @media(max-width:600px){main{padding:12px 12px 32px}.page-head h1{font-size:28px}.card{padding:18px 16px}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="/" aria-label="InhinyeroPH home"><img src="/login-logo.png" alt="InhinyeroPH" width="1159" height="392"></a><a href="/">← Back to site</a></header>
+<header class="solo"><a class="brand" href="/" aria-label="InhinyeroPH home"><img src="/login-logo.png" alt="InhinyeroPH" width="1159" height="392"></a><a class="back" href="/">← Back to InhinyeroPH</a></header>
 <main>
-<h1>Privacy Policy</h1>
-<p class="muted">Last updated: 7 December 2026</p>
+<div class="page-head"><div class="kicker">Legal</div><h1>Privacy Policy</h1><p>Last updated: 7 December 2026</p></div>
+<nav class="tabs" aria-label="Legal pages"><a href="/privacy-policy" target="_top" aria-current="page">Privacy Policy</a><a href="/terms-of-use" target="_top">Terms of Use</a></nav>
+<div class="layout">
+<article class="card doc">
 <p>InhinyeroPH is a community website for Filipino engineers. This page explains what information the site keeps about you, why, and what you can do about it.</p>
 
-<h2>What we collect</h2>
+<h2 id="what-we-collect">What we collect</h2>
 <ul>
 <li><strong>Account details:</strong> your username, email address and, if you set one, your password. Passwords are never stored as written: only a salted, one-way hash is kept.</li>
 <li><strong>Google sign-in:</strong> if you choose "Continue with Google", Google tells us your name, email address and an account identifier. We do not receive your Google password, and we ask for no other Google data.</li>
@@ -31,7 +74,7 @@
 <li><strong>Security records:</strong> a sign-in cookie (see below) and, for at most 24 hours, records of sign-in and posting attempts linked to your account or network address. These are used only to block password guessing and spam.</li>
 </ul>
 
-<h2>Who can see it</h2>
+<h2 id="who-can-see-it">Who can see it</h2>
 <ul>
 <li>Your full name and email address are never shown to other members. On the site you appear by your username only.</li>
 <li>Your username, discipline and the profile details you choose to make public appear in the Members directory and next to your posts. You can hide title, region, bio, company and city in your profile settings.</li>
@@ -40,17 +83,17 @@
 <li>Site administrators can see account details (including email) to run the site, for example to reset a password.</li>
 </ul>
 
-<h2>Cookies</h2>
+<h2 id="cookies">Cookies</h2>
 <p>The site sets one cookie, which keeps you signed in for up to 30 days. It is required for your account to work. There are no advertising or analytics cookies. Some preferences, such as drafts, followed discussions and the colour theme, are kept in your own browser's storage and never leave your device.</p>
 
-<h2>Who processes your data</h2>
+<h2 id="who-processes-your-data">Who processes your data</h2>
 <ul>
 <li><strong>Cloudflare</strong> hosts the website and its database.</li>
 <li><strong>Google</strong> handles sign-in if you choose "Continue with Google", under <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.</li>
 </ul>
 <p>We do not sell your information, show ads, or share your information with anyone else unless the law requires it.</p>
 
-<h2>Keeping and deleting your data</h2>
+<h2 id="keeping-and-deleting-your-data">Keeping and deleting your data</h2>
 <ul>
 <li>You can edit your profile at any time from the Members page.</li>
 <li>You can delete your account from the account menu on the Members page. This removes your account, profile and sign-ins immediately.</li>
@@ -58,12 +101,15 @@
 <li>Posts that are deleted, by you or by a moderator, are hidden from the site but may be kept in the database for moderation records.</li>
 </ul>
 
-<h2>Your rights</h2>
+<h2 id="your-rights">Your rights</h2>
 <p>Under the Philippine Data Privacy Act of 2012 and similar laws, you can ask to see, correct or delete the information we hold about you. Questions or requests: sign in and message the site administrator, <strong>@dayunyor</strong>, in Members Chat.</p>
 
-<h2>Changes</h2>
+<h2 id="changes">Changes</h2>
 <p>If this policy changes, the new version will be posted on this page with a new date.</p>
+</article>
+<aside class="card"><h3>On this page</h3><ol><li><a href="#what-we-collect">What we collect</a></li><li><a href="#who-can-see-it">Who can see it</a></li><li><a href="#cookies">Cookies</a></li><li><a href="#who-processes-your-data">Who processes your data</a></li><li><a href="#keeping-and-deleting-your-data">Keeping and deleting your data</a></li><li><a href="#your-rights">Your rights</a></li><li><a href="#changes">Changes</a></li></ol><p class="note">Last updated: 7 December 2026</p></aside>
+</div>
 </main>
-<footer><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a></footer>
+<footer class="solo-foot"><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a></footer>
 </body>
 </html>

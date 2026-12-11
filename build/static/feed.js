@@ -164,7 +164,7 @@
         <section class="iphf-card iphf-pad"><h2 class="iphf-h">Trending topics <span style="color:#0071e3">${ico('trend')}</span></h2><div id="iphfTrending"></div></section>
         <section class="iphf-card iphf-pad"><h2 class="iphf-h">Top contributors</h2><p class="iphf-sub" style="margin:-4px 0 6px">Most active members in the last 30 days</p><div id="iphfTop"></div>
           <a class="iphf-more" href="#members">Discover members →</a></section>
-        <div class="iphf-foot"><a href="#aboutUs">About</a> · <a href="#contactUs">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a><br>InhinyeroPH © ${new Date().getFullYear()} · Engineering knowledge, shared.</div>
+        <div class="iphf-foot"><a href="#aboutUs">About</a> · <a href="#contactUs">Contact</a> · <a href="#privacy-policy">Privacy</a> · <a href="#terms-of-use">Terms</a><br>InhinyeroPH © ${new Date().getFullYear()} · Engineering knowledge, shared.</div>
       </aside>
     </div></div>`;
 
