@@ -80,6 +80,7 @@ async function route(req, env, ctx, url) {
   if ((m0 = path.match(/^\/api\/members\/([a-z0-9_]{3,20})\/recommendations$/))) return recRoute(req, env, method, m0[1]);
   if (path === '/api/recommendations/request' && method === 'POST') return recAsk(req, env);
   if (path === '/api/recommendations/request' && method === 'DELETE') return recCancel(req, env);
+  if (path === '/api/recommendations/request/decline' && method === 'POST') return recDecline(req, env);
   if ((m0 = path.match(/^\/api\/recommendations\/(r[0-9a-f]{20})$/)) && method === 'POST') return recDecide(req, env, m0[1]);
   if ((m0 = path.match(AVATAR_PATH)) && method === 'GET') return serveAvatar(req, env, m0);
   if (path === '/api/members' && method === 'GET') return members(req, env);
@@ -2353,18 +2354,18 @@ async function recRoute(req, env, method, username) {
     if (own) {
       // Connections who asked you to write for them.
       out.asked = (await env.DB.prepare(`SELECT q.note, q.created_at AS asked_at, u.id, u.username, u.role, u.profile, u.created_at, u.google_sub
-        FROM recommendation_requests q JOIN users u ON u.id = q.subject_id AND u.status = 'active' WHERE q.author_id = ? ORDER BY q.created_at DESC LIMIT 50`)
+        FROM recommendation_requests q JOIN users u ON u.id = q.subject_id AND u.status = 'active' WHERE q.author_id = ? AND q.declined_at = 0 ORDER BY q.created_at DESC LIMIT 50`)
         .bind(user.id).all()).results.map(r => ({ ...dmPerson(r), note: r.note, asked: r.asked_at }));
       // Your own requests still waiting for a reply (those who have written one are removed when they write it).
       out.waiting = (await env.DB.prepare(`SELECT q.note, q.created_at AS asked_at, u.id, u.username, u.role, u.profile, u.created_at, u.google_sub
-        FROM recommendation_requests q JOIN users u ON u.id = q.author_id AND u.status = 'active' WHERE q.subject_id = ? ORDER BY q.created_at DESC LIMIT 50`)
+        FROM recommendation_requests q JOIN users u ON u.id = q.author_id AND u.status = 'active' WHERE q.subject_id = ? AND q.declined_at = 0 ORDER BY q.created_at DESC LIMIT 50`)
         .bind(user.id).all()).results.map(r => ({ ...dmPerson(r), note: r.note, asked: r.asked_at }));
       out.sent = out.waiting.map(p => p.id);
     } else {
       const mine = items.find(i => i.author.id === user.id) || null;
       out.mine = mine;
       out.canWrite = await areConnected(env, user.id, subject.id);
-      const q = await env.DB.prepare('SELECT note, created_at FROM recommendation_requests WHERE subject_id = ? AND author_id = ?').bind(subject.id, user.id).first();
+      const q = await env.DB.prepare('SELECT note, created_at FROM recommendation_requests WHERE subject_id = ? AND author_id = ? AND declined_at = 0').bind(subject.id, user.id).first();
       out.asked = q ? { note: q.note, at: q.created_at } : null;
     }
     return json(out, 200, { 'Cache-Control': 'no-store' });
@@ -2434,12 +2435,13 @@ async function recAsk(req, env) {
   const done = await env.DB.prepare('SELECT status FROM recommendations WHERE subject_id = ? AND author_id = ?').bind(user.id, other.id).first();
   if (done) fail(409, 'This connection has already written you a recommendation.');
   const noteText = String(body.note || '').replace(/\s+/g, ' ').trim().slice(0, 300);
-  const prev = await env.DB.prepare('SELECT created_at FROM recommendation_requests WHERE subject_id = ? AND author_id = ?').bind(user.id, other.id).first();
-  if (prev && Date.now() - prev.created_at < 7 * DAY) fail(429, 'You asked this connection in the last 7 days. Give them some time.');
+  const prev = await env.DB.prepare('SELECT created_at, declined_at FROM recommendation_requests WHERE subject_id = ? AND author_id = ?').bind(user.id, other.id).first();
+  if (prev && prev.declined_at && Date.now() - prev.declined_at < 30 * DAY) fail(429, 'This connection declined your last request. You can ask them again 30 days after that.');
+  if (prev && !prev.declined_at && Date.now() - prev.created_at < 7 * DAY) fail(429, 'You asked this connection in the last 7 days. Give them some time.');
   await throttle(env, [[`rec-ask:${user.id}`, 10, DAY, 'You have sent many requests today. Please try again tomorrow.']]);
   await note(env, `rec-ask:${user.id}`);
   await env.DB.prepare(`INSERT INTO recommendation_requests (subject_id, author_id, note, created_at) VALUES (?, ?, ?, ?)
-    ON CONFLICT(subject_id, author_id) DO UPDATE SET note = excluded.note, created_at = excluded.created_at`).bind(user.id, other.id, noteText, Date.now()).run();
+    ON CONFLICT(subject_id, author_id) DO UPDATE SET note = excluded.note, created_at = excluded.created_at, declined_at = 0`).bind(user.id, other.id, noteText, Date.now()).run();
   await notify(env, other.id, 'rec_request', user.id, user.username, noteText);
   return json({ ok: true });
 }
@@ -2454,6 +2456,19 @@ async function recCancel(req, env) {
     env.DB.prepare("DELETE FROM notifications WHERE user_id = ? AND actor_id = ? AND type = 'rec_request' AND read_at IS NULL").bind(other.id, user.id),
   ]);
   return recRoute(new Request(req.url, { headers: req.headers }), env, 'GET', user.username);
+}
+
+// Decline a request someone sent you. They are not told; it leaves both lists, and they can ask again after 30 days.
+async function recDecline(req, env) {
+  const user = await requireUser(req, env);
+  const body = await readJson(req);
+  const other = await recSubject(env, String(body.username || '').toLowerCase());
+  const now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare('UPDATE recommendation_requests SET declined_at = ? WHERE subject_id = ? AND author_id = ? AND declined_at = 0').bind(now, other.id, user.id),
+    env.DB.prepare("UPDATE notifications SET read_at = COALESCE(read_at, ?), seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND actor_id = ? AND type = 'rec_request'").bind(now, now, user.id, other.id),
+  ]);
+  return recRoute(new Request(req.url, { headers: req.headers }), env, 'GET', String(body.view || user.username).toLowerCase());
 }
 
 const forgetUser = (env, id) => [
@@ -3156,7 +3171,7 @@ async function emailSweep(env) {
       if (sent >= EMAIL_MAX_PER_RUN || failed || n.created_at > quiet) continue;
       const a = actorOk(n), ask = n.type === 'rec_request';
       const open = a && (ask
-        ? await db.prepare('SELECT note FROM recommendation_requests WHERE subject_id = ? AND author_id = ?').bind(n.actor_id, userId).first()
+        ? await db.prepare('SELECT note FROM recommendation_requests WHERE subject_id = ? AND author_id = ? AND declined_at = 0').bind(n.actor_id, userId).first()
         : await db.prepare("SELECT body FROM recommendations WHERE subject_id = ? AND author_id = ? AND status = 'pending'").bind(userId, n.actor_id).first());
       const go = open && prefs.recommendations !== false;
       if (go && !await send(await recEmail(env, u, a, ask, ask ? open.note : open.body), 'recommendation')) break;

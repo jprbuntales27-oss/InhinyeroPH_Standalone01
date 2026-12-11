@@ -400,7 +400,7 @@
         : (pending.length ? '' : `<p class="iph-ps-empty">Recommendations are written by your connections and appear here after you approve them.</p>`);
       if (hidden.length) body += `<details class="iph-rec-hidden"><summary>Hidden from your profile · ${hidden.length}</summary>${hidden.map(r => recItem(r, tool('show', r.id, 'eye', 'Show on profile') + tool('delete', r.id, 'trash', 'Delete'))).join('')}</details>`;
       if ((R.waiting || []).length) body += `<div class="iph-rec-box iph-rec-waitbox"><p class="iph-rec-label">Waiting for a reply · ${R.waiting.length}</p>${R.waiting.map(p => `<div class="iph-ps-entry">${personHtml(p, `<p class="iph-rec-when">${icon('send')}Asked ${esc(recAgo(p.asked))}</p>${p.note ? `<p class="iph-ps-muted">“${esc(p.note)}”</p>` : ''}`)}<button type="button" class="btn btn-outline btn-sm" data-rec-cancel="${esc(p.username)}" data-name="${esc(p.name || '@' + p.username)}">Cancel</button></div>`).join('')}<p class="iph-ps-note">They were notified. Once they write it, it waits here for your approval.</p></div>`;
-      if ((R.asked || []).length) body += `<div class="iph-rec-box iph-rec-askbox"><p class="iph-rec-label">Asking you for a recommendation</p>${R.asked.map(p => `<div class="iph-ps-entry">${personHtml(p, p.note ? `<p class="iph-ps-muted">“${esc(p.note)}”</p>` : '')}<button type="button" class="btn btn-outline btn-sm" data-rec-goto="${esc(p.username)}">Write</button></div>`).join('')}</div>`;
+      if ((R.asked || []).length) body += `<div class="iph-rec-box iph-rec-askbox"><p class="iph-rec-label">Asking you for a recommendation</p>${R.asked.map(p => `<div class="iph-ps-entry">${personHtml(p, p.note ? `<p class="iph-ps-muted">“${esc(p.note)}”</p>` : '')}<div class="iph-rec-acts iph-rec-askacts"><button type="button" class="btn btn-primary btn-sm" data-rec-goto="${esc(p.username)}">Write</button><button type="button" class="btn btn-outline btn-sm" data-rec-decline="${esc(p.username)}" data-name="${esc(p.name || '@' + p.username)}">Decline</button></div></div>`).join('')}<p class="iph-ps-note">If you decline, they are not notified. The request leaves this list.</p></div>`;
       return `<section class="iph-pp-card iph-ps-card" data-ps-section="recommendations">${head(shown.length, `<button type="button" class="iph-ps-icon" data-rec-ask aria-label="Ask for a recommendation" title="Ask for a recommendation">${icon('plus')}</button>`)}${body}<button type="button" class="iph-ps-more" data-rec-ask>${icon('send')}Ask a connection for a recommendation</button></section>`;
     }
     const mine = R.mine;
@@ -410,7 +410,7 @@
       const label = { pending: `Waiting for ${who}’s approval`, shown: 'Shown on this profile', hidden: `Hidden by ${who}` }[mine.status] || '';
       body += `<div class="iph-rec-box"><p class="iph-rec-label">Your recommendation · ${esc(label)}</p><blockquote class="iph-ps-quote">${esc(mine.body)}</blockquote><p class="iph-ps-muted">${esc(recMeta(mine))}</p><div class="iph-rec-acts"><button type="button" class="btn btn-outline btn-sm" data-rec-write>Edit</button><button type="button" class="btn btn-outline btn-sm" data-rec-withdraw>Withdraw</button></div>${mine.status === 'shown' ? `<p class="iph-ps-note">If you edit it, ${esc(who)} approves it again before it shows.</p>` : ''}</div>`;
     } else if (R.canWrite) {
-      body += `<div class="iph-rec-box">${R.asked ? `<p class="iph-rec-label">${esc(who)} asked you for a recommendation</p>${R.asked.note ? `<p class="iph-ps-muted">“${esc(R.asked.note)}”</p>` : ''}` : ''}<button type="button" class="btn btn-${R.asked ? 'primary' : 'outline'} btn-sm iph-rec-writebtn" data-rec-write>${icon('edit')}Write a recommendation</button><p class="iph-ps-note">${esc(who)} reviews it before it appears on their profile.</p></div>`;
+      body += `<div class="iph-rec-box">${R.asked ? `<p class="iph-rec-label">${esc(who)} asked you for a recommendation</p>${R.asked.note ? `<p class="iph-ps-muted">“${esc(R.asked.note)}”</p>` : ''}` : ''}<div class="iph-rec-acts"><button type="button" class="btn btn-${R.asked ? 'primary' : 'outline'} btn-sm iph-rec-writebtn" data-rec-write>${icon('edit')}Write a recommendation</button>${R.asked ? `<button type="button" class="btn btn-outline btn-sm" data-rec-decline="${esc(st.member.username)}" data-name="${esc(st.member.name || '@' + st.member.username)}">Decline request</button>` : ''}</div><p class="iph-ps-note">${esc(who)} reviews it before it appears on their profile.</p></div>`;
     } else if (!shown.length) return '';
     return `<section class="iph-pp-card iph-ps-card" data-ps-section="recommendations">${head(shown.length, '')}${body}${!R.canWrite && !mine ? '<p class="iph-ps-note">Only connections can write recommendations.</p>' : ''}</section>`;
   }
@@ -566,12 +566,18 @@
     if (!yes) return;
     try { st.recs = await api('DELETE', '/api/recommendations/request', { username }); draw(); say('Request cancelled.'); } catch (x) { say(x.message); }
   }
+  async function declineAsk(username, name) {
+    const d = D();
+    const yes = d ? await d.confirm(`${name} won't be notified. The request leaves your list, and they can ask you again after 30 days.`, { title: 'Decline this request?', ok: 'Decline', cancel: 'Keep it', tone: 'danger' }) : true;
+    if (!yes) return;
+    try { st.recs = await api('POST', '/api/recommendations/request/decline', { username, view: st.member.username }); draw(); say('Request declined.'); } catch (x) { say(x.message); }
+  }
   function openPerson(username, write) {
     if (write) window.__iphRecWrite = username;
     if (typeof window.openProfile === 'function') window.openProfile(username);
   }
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-rec-ask],[data-rec-write],[data-rec-withdraw],[data-rec-act],[data-rec-person],[data-rec-goto],[data-rec-cancel],[data-rec-close]');
+    const b = e.target.closest('[data-rec-ask],[data-rec-write],[data-rec-withdraw],[data-rec-act],[data-rec-person],[data-rec-goto],[data-rec-cancel],[data-rec-decline],[data-rec-close]');
     if (!b) return;
     if (b.dataset.recClose !== undefined) { const dl = b.closest('dialog'); if (dl) dl.close(); return; }
     if (!st.recs) return;
@@ -582,6 +588,7 @@
     else if (b.dataset.recPerson) openPerson(b.dataset.recPerson, false);
     else if (b.dataset.recGoto) openPerson(b.dataset.recGoto, true);
     else if (b.dataset.recCancel) cancelAsk(b.dataset.recCancel, b.dataset.name);
+    else if (b.dataset.recDecline) declineAsk(b.dataset.recDecline, b.dataset.name);
   });
 
   // ------------------------------------------------------------------ mount
@@ -720,6 +727,8 @@
 .iph-rec-name:hover{color:#1e5bd8;text-decoration:underline}
 .iph-rec-box{margin:8px 0 4px;padding:12px 14px;border-radius:12px;background:#f6f8fc;border:1px solid #e6ebf5}
 .iph-rec-waitbox{background:#f7f6fc;border-color:#e6e3f3}
+.iph-rec-askbox .iph-ps-entry{align-items:center}
+.iph-rec-askacts{margin:0;flex:none;flex-wrap:nowrap}
 .iph-rec-waitbox .iph-ps-entry{align-items:center}
 .iph-rec-when{display:flex;align-items:center;gap:5px;margin:2px 0 0;font-size:12.5px;color:#6c63a8}
 .iph-rec-when svg{width:13px;height:13px}
