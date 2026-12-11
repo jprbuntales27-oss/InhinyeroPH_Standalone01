@@ -17,7 +17,8 @@
     edit: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
     reply: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
     pin: '<path d="M9 4h6l-1 6 3 3H7l3-3-1-6Z"/><path d="M12 13v7"/>',
-    buzz: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>',
+    // "Psst!": a speech bubble with an exclamation mark.
+    buzz: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5Z"/><path class="ims-i-cut" d="M12 6.5v4.5M12 13.3v.2"/>',
     forward: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
@@ -189,27 +190,42 @@
       o.start(t0 + d); o.stop(t0 + d + 0.4);
     });
   }
-  // ---------------------------------------------------------------- BUZZ!
-  // Like Yahoo Messenger's BUZZ: the chat shakes, a doorbell "ding-dong" plays (made in the browser, no sound file) and a
-  // phone vibrates. The person who sends it gets a smaller shake. One buzz plays once, even with several tabs open.
-  const BUZZ_BODY = 'sent a BUZZ!';
-  const isBuzz = m => !!m && m.notice && !m.deleted && m.body === BUZZ_BODY;
-  // The BUZZ sound: a bright electronic doorbell "ding-dong" (A5 then F5, with a few overtones that fade quickly).
-  // The sender hears just a soft "ding".
+  // ---------------------------------------------------------------- Psst!
+  // A nudge to get someone's attention (like Yahoo Messenger's BUZZ): the chat shakes, a whispered "Psst!" plays (made in
+  // the browser, no sound file) and a phone vibrates. The sender gets a smaller shake. Each one plays once, even with
+  // several tabs open. Older ones were sent as "BUZZ!" and still count. (Inside the code it is still called buzz.)
+  const BUZZ_BODIES = ['sent a Psst!', 'sent a BUZZ!'];
+  const isBuzz = m => !!m && m.notice && !m.deleted && BUZZ_BODIES.includes(m.body);
+  // The "Psst!" sound, whispered: a soft "p" pop, a hissing "sss" and a crisp "t", all shaped from white noise (no
+  // sound file). Only the person it is sent to hears it; the sender just sees their chat give a small shake.
+  let noiseBuf = null;
   function buzzSound(mine) {
-    if (!soundOn() || !audio || audio.state !== 'running') return;
-    lastDing = Date.now();   // no message chime on top of the buzz
+    if (mine || !soundOn() || !audio || audio.state !== 'running') return;
+    lastDing = Date.now();   // no message chime on top of it
+    if (!noiseBuf) {
+      noiseBuf = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
     const t0 = audio.currentTime + 0.01, out = audio.createGain();
-    out.gain.value = mine ? 0.07 : 0.13; out.connect(audio.destination);
-    const notes = mine ? [[0, 880]] : [[0, 880], [0.35, 698.5]];
-    const partials = [[1, 1, 0.45], [3, 0.25, 0.2], [5, 0.08, 0.1]];   // [overtone, loudness, fade time in s]
-    notes.forEach(([d, f]) => partials.forEach(([r, g, fade]) => {
-      const o = audio.createOscillator(), a = audio.createGain(), at = t0 + d, end = at + fade * 9.2;   // e^-9.2 is silence
-      o.type = 'sine'; o.frequency.value = f * r;
-      a.gain.setValueAtTime(0, at); a.gain.linearRampToValueAtTime(g, at + 0.002); a.gain.exponentialRampToValueAtTime(0.0001, end);
-      o.connect(a); a.connect(out); o.start(at); o.stop(end + 0.02);
-    }));
+    out.gain.value = 0.24; out.connect(audio.destination);
+    const sss = 0.16;   // how long the hiss lasts
+    // [start, length, filter, frequency, Q, loudness, attack, release]
+    const parts = [
+      [0, 0.03, 'lowpass', 1200, 0.7, 0.9, 0.002, 0.025],             // p
+      [0.035, sss, 'bandpass', 6200, 1.4, 1, 0.05, 0.07],              // sss
+      [0.035, sss, 'highpass', 9000, 0.7, 0.35, 0.05, 0.07],           // the airy edge of the sss
+      [0.06 + sss, 0.025, 'highpass', 2500, 0.7, 0.8, 0.001, 0.02],   // t
+    ];
+    parts.forEach(([d, len, type, f, q, g, atk, rel]) => {
+      const src = audio.createBufferSource(), flt = audio.createBiquadFilter(), env = audio.createGain(), at = t0 + d;
+      src.buffer = noiseBuf; flt.type = type; flt.frequency.value = f; flt.Q.value = q;
+      env.gain.setValueAtTime(0, at); env.gain.linearRampToValueAtTime(g, at + atk);
+      env.gain.setValueAtTime(g, at + Math.max(atk, len - rel)); env.gain.linearRampToValueAtTime(0, at + len);
+      src.connect(flt); flt.connect(env); env.connect(out);
+      src.start(at, Math.random() * 0.5); src.stop(at + len + 0.01);
+    });
   }
+
 
 
   function buzzFx(id, mine) {
@@ -221,13 +237,13 @@
     els.forEach(el => { el.classList.remove('ims-shake', 'ims-shake-sm'); void el.offsetWidth; el.classList.add(mine ? 'ims-shake-sm' : 'ims-shake');
       setTimeout(() => el.classList.remove('ims-shake', 'ims-shake-sm'), 800); });
   }
-  // A BUZZ that just arrived in one of the chats (the chat list's latest messages; d.now is the server's clock).
+  // A Psst! that just arrived in one of the chats (the chat list's latest messages; d.now is the server's clock).
   function buzzFromInbox(threads, now) {
     for (const t of threads) if (isBuzz(t.last) && !t.last.mine && now - t.last.created < 60000 && !(S.thread && S.view === 'thread' && S.open && S.thread.id === t.id)) { buzzFx(t.last.id); break; }
   }
   async function sendBuzz() {
     const t = S.thread; if (!t || t.with.gone) return;
-    if (!t.id) { S.err = 'Send a message first, then you can BUZZ.'; render(); return; }
+    if (!t.id) { S.err = 'Send a message first, then you can send a Psst!'; render(); return; }
     const btn = panel.querySelector('.ims-buzz'); if (btn) btn.disabled = true;
     try {
       const d = await api('POST', '/api/dm/buzz', { threadId: t.id });
@@ -253,7 +269,7 @@
 
   function setUnread(n, fromInbox) {
     // More unread than before (not the first count after loading the page): a new message arrived. The chat list
-    // is fetched first, in case the new message is a BUZZ (which shakes and buzzes instead of the chime).
+    // is fetched first, in case the new message is a Psst! (which shakes and whispers instead of the chime).
     if (S.unreadKnown && n > S.unread) { if (!fromInbox) loadInbox().then(() => ding(n)); else ding(n); }
     S.unreadKnown = true;
     S.unread = n;
@@ -483,7 +499,7 @@
         <div class="ims-replybar" hidden></div>
         <div class="ims-tray" hidden></div>
         <form class="ims-compose"><button type="button" class="ims-icon ims-attach-btn" data-act="attach" aria-label="Send a photo or video" title="Photo or video">${ico('attach')}</button><input type="file" class="ims-file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/webm,video/quicktime" hidden><button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><button type="button" class="ims-icon ims-mic-btn" data-act="record" aria-label="Record a voice message" title="Voice message">${ico('mic')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
-        <button type="submit" class="ims-send" aria-label="Send" disabled>${ico('send')}</button><button type="button" class="ims-icon ims-buzz" data-act="buzz" aria-label="Send a BUZZ" title="BUZZ! Shake their chat to get their attention">${ico('buzz')}</button></form></div>`;
+        <button type="submit" class="ims-send" aria-label="Send" disabled>${ico('send')}</button><button type="button" class="ims-icon ims-buzz" data-act="buzz" aria-label="Send a Psst!" title="Psst! Get their attention">${ico('buzz')}</button></form></div>`;
       const ta = panel.querySelector('.ims-input'); ta.value = draftText; grow(ta); panel.querySelector('.ims-send').disabled = !canSend(t, ta);
       if (t.with.gone) { ta.disabled = true; ta.placeholder = 'This member is no longer on InhinyeroPH'; }
       setTimeout(() => ta.focus(), 0);

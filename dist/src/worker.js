@@ -1883,7 +1883,7 @@ async function dmRoute(req, env, url, path, method) {
     return json({ ok: true, ...(await dmPinsTyping(env, t, user)) });
   }
 
-  // BUZZ! (as in the old Yahoo Messenger): a "sent a BUZZ!" line in the conversation that makes the other person's chat
+  // Psst! (like the old Yahoo Messenger BUZZ): a "sent a Psst!" line in the conversation that makes the other person's chat
   // shake with a buzz sound. Same rules as a message (connections or group members), and limited so it can't be spammed:
   // one every 10 s in a conversation, 30 an hour.
   if (path === '/api/dm/buzz' && method === 'POST') {
@@ -1892,19 +1892,19 @@ async function dmRoute(req, env, url, path, method) {
     const t = await dmThreadFor(env, user, String(b.threadId || '').slice(0, 40));
     const otherId = t.is_group ? null : t.user_a === user.id ? t.user_b : t.user_a;
     if (!t.is_group && !(await areConnected(env, user.id, otherId))) fail(403, 'You can message members once you are connected. Send a connection request first.');
-    await throttle(env, [[`dm-buzz:${user.id}:${t.id}`, 1, 10000, 'You just sent a BUZZ. Wait a few seconds before sending another.'],
-      [`dm-buzz-hr:${user.id}`, 30, 3600000, 'You have sent a lot of BUZZes. Please try again later.']]);
+    await throttle(env, [[`dm-buzz:${user.id}:${t.id}`, 1, 10000, 'You just sent a Psst! Wait a few seconds before sending another.'],
+      [`dm-buzz-hr:${user.id}`, 30, 3600000, 'You have sent a lot of Psst!s. Please try again later.']]);
     await note(env, `dm-buzz:${user.id}:${t.id}`);
     await note(env, `dm-buzz-hr:${user.id}`);
     const id = newId('n'), now = Date.now();
     await env.DB.batch([
-      env.DB.prepare("INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_kind) VALUES (?, ?, ?, 'sent a BUZZ!', ?, ?, 'notice')").bind(id, t.id, user.id, now, now),
+      env.DB.prepare("INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_kind) VALUES (?, ?, ?, 'sent a Psst!', ?, ?, 'notice')").bind(id, t.id, user.id, now, now),
       env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, t.id),
       env.DB.prepare('DELETE FROM dm_typing WHERE thread_id = ? AND user_id = ?').bind(t.id, user.id),
     ]);
     await dmMarkRead(env, t.id, user.id, now);
-    if (t.is_group) await notifyGroup(env, t, user.id, 'BUZZ!');
-    else await notifyMessage(env, otherId, user.id, 'BUZZ!');
+    if (t.is_group) await notifyGroup(env, t, user.id, 'Psst!');
+    else await notifyMessage(env, otherId, user.id, 'Psst!');
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id).first();
     return json({ threadId: t.id, message: dmMessage(row, user) });
   }
