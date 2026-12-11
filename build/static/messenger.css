@@ -270,7 +270,15 @@ html body .ims-rq-q.gone { font-style: italic; cursor: default; }
 .ims-rowwrap:hover .ims-rowdel, .ims-rowdel:focus-visible { opacity: 1; }
 .ims-rowdel:hover { color: #c4001d; }
 @media (hover: none) { .ims-rowdel { opacity: 1; box-shadow: none; background: transparent; } }
-@media (hover: none) { .ims-rowwrap .ims-row { padding-right: 46px !important; } }
+@media (hover: none) { .ims-rowwrap .ims-row { padding-right: 84px !important; } }
+/* Pinned chats: a pin beside the name, and a Pin button left of Delete on each row */
+.ims-rowpinbtn { right: 46px; }
+.ims-rowpinbtn:hover { color: var(--m-blue); }
+.ims-rowpinbtn.on { color: var(--m-blue); }
+.ims-rowpinbtn.on svg, .ims-headpin.on svg, .ims-row-pin svg { fill: currentColor; }
+.ims-row-pin { display: inline-flex; vertical-align: -2px; margin-right: 4px; color: var(--m-blue); }
+.ims-row-pin svg { width: 13px; height: 13px; }
+.ims-headpin.on { color: var(--m-blue); }
 
 /* Photos and videos in messages */
 .ims-stack { display: flex; flex-direction: column; gap: 4px; max-width: 76%; min-width: 0; }
@@ -432,3 +440,13 @@ html body .ims-buzz .ims-i { width: 22px; height: 22px; fill: currentColor; stro
 .ims-shake { animation: ims-shake .65s cubic-bezier(.36, .07, .19, .97) both; }
 .ims-shake-sm { animation: ims-shake-sm .3s ease-in-out both; }
 @media (prefers-reduced-motion: reduce) { .ims-shake, .ims-shake-sm { animation: none; } }
+
+/* Files sent in Messages: a card with the type, name and size; selecting it downloads the file */
+.ims-filecard { position: relative; display: flex; align-items: center; gap: 10px; max-width: 260px; padding: 10px 12px; border-radius: 16px; background: var(--m-soft); border: 1px solid var(--m-line); color: var(--m-ink) !important; text-decoration: none !important; overflow: hidden; flex: none; }
+a.ims-filecard:hover { background: #ecebf3; }
+.ims-file-ico { flex: none; width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; background: var(--m-blue); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .02em; }
+.ims-file-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ims-file-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ims-file-size { font-size: 12px; color: var(--m-muted); }
+.ims-filecard .ims-up { left: 12px; right: 12px; bottom: 4px; height: 3px; background: rgba(0,0,0,.08); }
+.ims-tray-thumb .ims-file-ico { width: 64px; height: 64px; border-radius: 10px; font-size: 13px; }

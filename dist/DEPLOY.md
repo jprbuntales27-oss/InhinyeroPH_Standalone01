@@ -98,6 +98,8 @@ npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote
 - Updates by polling: an open conversation every 3 s, the inbox every 6 s; while the panel is closed, the unread count comes from the live check (see Notifications). Nothing while the tab is hidden.
 - Limits per member: 20 new conversations a day, 30 messages a minute, 1000 a day; up to 2000 characters a message.
 - Only connected members can message each other (the server refuses otherwise). "New message" lists only your connections. An old conversation with someone you are no longer connected with stays readable, with a Connect button in place of the message box.
+- **Pinned chats**: the pin button on a chat row (shown on hover) or in an open chat's header keeps that chat at the top of your own list, newest pin first; the other person's list is not affected. Up to 10 (`DM_PIN_MAX`). Deleting a conversation or leaving a group unpins it. Data: `migrations/0031_dm_thread_pins.sql`.
+- **Files**: the paperclip (or drag-and-drop, or paste) sends a photo, a video or a file: PDF, Word, Excel, PowerPoint, TXT, CSV, ZIP, DWG or DXF, up to 25 MB. The server takes the type from the file's extension and refuses it if the first bytes don't match (`DM_FILE_TYPES`). Files are stored in R2 like photos (`dm/<id>`), are served only to members of that conversation, and always download (never open in the site). They count toward the same 40-an-hour / 150-a-day media limit. Data: `migrations/0032_dm_files.sql`.
 - The Messages icon is InhinyeroPH's own: a hexagonal, hex-nut-shaped speech bubble with two lines of text (`chat` in `header.js` and `messenger.js`).
 
 ## Connections

@@ -1487,6 +1487,7 @@ const DM_PAGE = 40;
 // The member is in thread t: one of the pair, or a member of the group. Bind the member's id as ?1.
 const DM_MINE = '(t.user_a = ?1 OR t.user_b = ?1 OR t.id IN (SELECT thread_id FROM dm_members WHERE user_id = ?1))';
 const DM_GROUP_MAX = 50;
+const DM_PIN_MAX = 10; // pinned chats per member
 const DM_MEMBER = 'id, username, role, profile, created_at, google_sub';
 
 function dmPerson(row) {
@@ -1500,7 +1501,8 @@ const dmMessage = (r, me, rx, rp) => ({
   notice: r.media_kind === 'notice',
   pinned: !r.deleted && !!r.pinned_at,
   forwarded: !r.deleted && !!r.forwarded,
-  media: r.deleted || !r.media_id ? null : { id: r.media_id, kind: r.media_kind, w: r.media_w || 0, h: r.media_h || 0, d: r.media_d || 0 },
+  media: r.deleted || !r.media_id ? null : { id: r.media_id, kind: r.media_kind, w: r.media_w || 0, h: r.media_h || 0, d: r.media_d || 0,
+    ...(r.media_kind === 'file' ? { name: r.media_name || 'file', size: r.media_size || 0 } : {}) },
   reply: r.deleted || !r.reply_to ? null : (rp && rp[r.reply_to]) || { id: r.reply_to, gone: true },
 });
 // The messages that some of these rows reply to, as a short quote: who wrote it, the start of the text, or the kind of
@@ -1599,6 +1601,7 @@ async function dmInbox(env, user, since) {
       CASE WHEN t.user_a = ?1 THEN t.user_b ELSE t.user_a END AS other_id,
       (SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1) AS my_read,
       (SELECT MAX(last_read_at) FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id <> ?1) AS their_read,
+      (SELECT pinned_at FROM dm_thread_pins p WHERE p.thread_id = t.id AND p.user_id = ?1) AS pinned_at,
       (SELECT COUNT(*) FROM dm_messages m WHERE m.thread_id = t.id AND m.sender_id <> ?1 AND m.deleted = 0
          AND m.created_at > COALESCE((SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1), 0)) AS unread
     FROM dm_threads t
@@ -1606,7 +1609,7 @@ async function dmInbox(env, user, since) {
       AND (NOT EXISTS (SELECT 1 FROM dm_cleared c WHERE c.thread_id = t.id AND c.user_id = ?1)
         OR EXISTS (SELECT 1 FROM dm_messages mm WHERE mm.thread_id = t.id
           AND mm.created_at > (SELECT cleared_at FROM dm_cleared c WHERE c.thread_id = t.id AND c.user_id = ?1)))
-    ORDER BY t.last_message_at DESC LIMIT 100`).bind(user.id, since).all();
+    ORDER BY pinned_at IS NULL, t.last_message_at DESC LIMIT 100`).bind(user.id, since).all();
   const list = rows.results;
   if (!list.length) return [];
   const ids = list.map(r => r.id), others = [...new Set(list.filter(r => !r.is_group).map(r => r.other_id))];
@@ -1620,7 +1623,7 @@ async function dmInbox(env, user, since) {
   const last = Object.fromEntries(lasts.results.map(r => [r.thread_id, r]));
   return list.map(r => ({
     id: r.id, with: r.is_group ? dmGroupWith(r, groups[r.id] || []) : dmPerson(byId[r.other_id]), updated: r.last_message_at, unread: r.unread,
-    myRead: r.my_read || 0, theirRead: r.their_read || 0, last: last[r.id] ? dmMessage(last[r.id], user) : null,
+    myRead: r.my_read || 0, theirRead: r.their_read || 0, pinned: r.pinned_at || 0, last: last[r.id] ? dmMessage(last[r.id], user) : null,
   }));
 }
 
@@ -1646,7 +1649,8 @@ async function dmRoute(req, env, url, path, method) {
       WHERE f.id = ? AND x.deleted = 0 AND x.media_id = f.id`).bind(m[1]).first();
     if (!row) fail(404, 'That photo or video is no longer available.');
     await dmThreadFor(env, user, row.thread_id);
-    return serveR2(req, env, `dm/${row.id}`, row.mime, row.bytes, 'private, max-age=86400');
+    const dl = row.kind === 'file' ? { 'Content-Disposition': `attachment; filename="${String(row.name || 'file').replace(/[^\x20-\x7e]|["\\]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(row.name || 'file')}` } : {};
+    return serveR2(req, env, `dm/${row.id}`, row.mime, row.bytes, 'private, max-age=86400', dl);
   }
 
   if (path === '/api/dm/threads' && method === 'GET') {
@@ -1772,19 +1776,20 @@ async function dmRoute(req, env, url, path, method) {
       if (!obj) fail(400, 'That photo or video is no longer available.');
       att = { ...fwdMedia, id: newId('a') };
       await env.MEDIA.put(`dm/${att.id}`, obj.body, { httpMetadata: { contentType: fwdMedia.mime } });
-      await env.DB.prepare('INSERT INTO dm_media (id, owner_id, message_id, kind, mime, width, height, duration, bytes, created_at) VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(att.id, user.id, att.kind, att.mime, att.width, att.height, att.duration || 0, att.bytes, now).run();
+      await env.DB.prepare('INSERT INTO dm_media (id, owner_id, message_id, kind, mime, width, height, duration, bytes, created_at, name) VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(att.id, user.id, att.kind, att.mime, att.width, att.height, att.duration || 0, att.bytes, now, att.name || null).run();
     }
     const stmts = [
-      env.DB.prepare('INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_id, media_kind, media_w, media_h, media_d, reply_to, forwarded) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(id, thread.id, user.id, body, now, now, att ? att.id : null, att ? att.kind : null, att ? att.width : null, att ? att.height : null, att ? att.duration : null, replyTo ? replyTo.id : null, fwd ? 1 : 0),
+      env.DB.prepare('INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_id, media_kind, media_w, media_h, media_d, reply_to, forwarded, media_name, media_size) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, thread.id, user.id, body, now, now, att ? att.id : null, att ? att.kind : null, att ? att.width : null, att ? att.height : null, att ? att.duration : null, replyTo ? replyTo.id : null, fwd ? 1 : 0,
+          att && att.kind === 'file' ? att.name || 'file' : null, att && att.kind === 'file' ? att.bytes : null),
       env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, thread.id),
       env.DB.prepare('DELETE FROM dm_typing WHERE thread_id = ? AND user_id = ?').bind(thread.id, user.id),   // sent: no longer typing
     ];
     if (att) stmts.push(env.DB.prepare('UPDATE dm_media SET message_id = ? WHERE id = ?').bind(id, att.id));
     await env.DB.batch(stmts);
     await dmMarkRead(env, thread.id, user.id, now);
-    const preview = (fwd ? 'Forwarded: ' : '') + (body || (att ? (att.kind === 'video' ? 'Sent a video' : att.kind === 'voice' ? 'Sent a voice message' : 'Sent a photo') : ''));
+    const preview = (fwd ? 'Forwarded: ' : '') + (body || (att ? (att.kind === 'video' ? 'Sent a video' : att.kind === 'voice' ? 'Sent a voice message' : att.kind === 'file' ? 'Sent a file: ' + (att.name || 'file') : 'Sent a photo') : ''));
     if (thread.is_group) await notifyGroup(env, thread, user.id, preview);
     else await notifyMessage(env, otherId, user.id, preview);
     await notifyDmMentions(env, thread, mentioned, user.id, body, hasEveryone(body));
@@ -1856,6 +1861,7 @@ async function dmRoute(req, env, url, path, method) {
     await env.DB.batch([
       env.DB.prepare('DELETE FROM dm_members WHERE thread_id = ? AND user_id = ?').bind(t.id, user.id),
       env.DB.prepare('DELETE FROM dm_reads WHERE thread_id = ? AND user_id = ?').bind(t.id, user.id),
+      env.DB.prepare('DELETE FROM dm_thread_pins WHERE thread_id = ? AND user_id = ?').bind(t.id, user.id),
       env.DB.prepare("DELETE FROM notifications WHERE user_id = ? AND type = 'group_message' AND target = ?").bind(user.id, t.id),
     ]);
     return json({ ok: true });
@@ -1969,12 +1975,27 @@ async function dmRoute(req, env, url, path, method) {
     return json({ message: dmMessage(row, user, await dmReactionsFor(env, thread.id, [row], user), await dmRepliesFor(env, [row])) });
   }
 
+  // Pin a chat (for you only): it stays at the top of your chat list. { pin: true | false }. Up to DM_PIN_MAX at a time.
+  if ((m = path.match(/^\/api\/dm\/threads\/([\w-]{4,40})\/pin$/)) && method === 'POST') {
+    const t = await dmThreadFor(env, user, m[1]);
+    const body = await readJson(req);
+    if (body.pin) {
+      const n = (await env.DB.prepare('SELECT COUNT(*) AS n FROM dm_thread_pins WHERE user_id = ? AND thread_id <> ?').bind(user.id, t.id).first('n')) || 0;
+      if (n >= DM_PIN_MAX) fail(400, `You can pin up to ${DM_PIN_MAX} chats. Unpin one first.`);
+      const now = Date.now();
+      await env.DB.prepare('INSERT OR IGNORE INTO dm_thread_pins (thread_id, user_id, pinned_at) VALUES (?, ?, ?)').bind(t.id, user.id, now).run();
+    } else await env.DB.prepare('DELETE FROM dm_thread_pins WHERE thread_id = ? AND user_id = ?').bind(t.id, user.id).run();
+    const at = await env.DB.prepare('SELECT pinned_at FROM dm_thread_pins WHERE thread_id = ? AND user_id = ?').bind(t.id, user.id).first('pinned_at');
+    return json({ pinned: at || 0 });
+  }
+
   // Delete conversation (for you only): it leaves your list and its messages so far are hidden from you.
   if ((m = path.match(/^\/api\/dm\/threads\/([\w-]{4,40})\/clear$/)) && method === 'POST') {
     const t = await dmThreadFor(env, user, m[1]);
     const now = Date.now();
     await env.DB.prepare(`INSERT INTO dm_cleared (thread_id, user_id, cleared_at) VALUES (?, ?, ?)
       ON CONFLICT (thread_id, user_id) DO UPDATE SET cleared_at = excluded.cleared_at`).bind(t.id, user.id, now).run();
+    await env.DB.prepare('DELETE FROM dm_thread_pins WHERE thread_id = ? AND user_id = ?').bind(t.id, user.id).run();
     await dmMarkRead(env, t.id, user.id, now);
     await env.DB.prepare("UPDATE notifications SET read_at = COALESCE(read_at, ?), seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND read_at IS NULL AND ((type = 'group_message' AND target = ?) OR (type = 'message' AND actor_id = ?))")
       .bind(now, now, user.id, t.id, t.is_group ? '' : (t.user_a === user.id ? t.user_b : t.user_a)).run();
@@ -2487,7 +2508,8 @@ const DM_VOICE_TYPES = {
 async function dmMediaUpload(req, env, url, user) {
   needName(user);
   if (!env.MEDIA) fail(503, 'Photo and video sending is not available right now.');
-  const k = url.searchParams.get('kind'), kind = k === 'video' || k === 'voice' ? k : 'photo';
+  const k = url.searchParams.get('kind'), kind = k === 'video' || k === 'voice' || k === 'file' ? k : 'photo';
+  if (kind === 'file') return dmFileUpload(req, env, url, user);
   const mime = String(req.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
   const types = kind === 'video' ? FEED_VIDEO_TYPES : kind === 'voice' ? DM_VOICE_TYPES : FEED_PHOTO_TYPES;
   const max = kind === 'video' ? FEED_VIDEO_MAX : kind === 'voice' ? DM_VOICE_MAX : FEED_PHOTO_MAX;
@@ -2518,13 +2540,50 @@ async function dmMediaUpload(req, env, url, user) {
   return json({ id, kind, w, h });
 }
 
+// Files sent in Messages: documents and drawings engineers share. The type comes from the file's extension (never from
+// the browser), and the first bytes must match it. Files are always served as downloads, with no script allowed.
+const DM_FILE_MAX = 25 * 1024 * 1024;
+const isZip = b => b[0] === 0x50 && b[1] === 0x4b && (b[2] === 3 || b[2] === 5 || b[2] === 7);
+const isOle = b => b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0;
+const isPlain = b => !b.subarray(0, 8192).includes(0);
+const DM_FILE_TYPES = {
+  pdf: ['application/pdf', b => b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46],
+  doc: ['application/msword', isOle], xls: ['application/vnd.ms-excel', isOle], ppt: ['application/vnd.ms-powerpoint', isOle],
+  docx: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', isZip],
+  xlsx: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', isZip],
+  pptx: ['application/vnd.openxmlformats-officedocument.presentationml.presentation', isZip],
+  zip: ['application/zip', isZip],
+  txt: ['text/plain', isPlain], csv: ['text/csv', isPlain], dxf: ['application/dxf', isPlain],
+  dwg: ['application/acad', b => b[0] === 0x41 && b[1] === 0x43 && b[2] === 0x31],   // AC1xxx
+};
+async function dmFileUpload(req, env, url, user) {
+  const name = String(url.searchParams.get('name') || '').replace(/[\x00-\x1f\x7f\/\\]/g, '').trim().slice(-120);
+  const ext = (name.match(/\.([a-z0-9]{2,5})$/i) || [])[1];
+  const type = ext && DM_FILE_TYPES[ext.toLowerCase()];
+  if (!type) fail(415, 'You can send PDF, Word, Excel, PowerPoint, text, CSV, ZIP, DWG or DXF files.');
+  if (Number(req.headers.get('Content-Length') || 0) > DM_FILE_MAX) fail(413, 'That file is larger than 25 MB.');
+  const limited = 'You have sent a lot of files recently. Please wait a while before sending another.';
+  await throttle(env, [[`dm-media:${user.id}`, 40, 3600000, limited], [`dm-media-day:${user.id}`, 150, DAY, limited]]);
+  const bytes = new Uint8Array(await req.arrayBuffer());
+  if (!bytes.length) fail(400, 'The file is empty.');
+  if (bytes.length > DM_FILE_MAX) fail(413, 'That file is larger than 25 MB.');
+  if (!type[1](bytes)) fail(415, `That file is not a real .${ext.toLowerCase()} file.`);
+  await note(env, `dm-media:${user.id}`);
+  await note(env, `dm-media-day:${user.id}`);
+  const id = newId('a'), now = Date.now();
+  await env.MEDIA.put(`dm/${id}`, bytes, { httpMetadata: { contentType: type[0] } });
+  await env.DB.prepare("INSERT INTO dm_media (id, owner_id, message_id, kind, mime, width, height, duration, bytes, created_at, name) VALUES (?, ?, NULL, 'file', ?, 0, 0, 0, ?, ?, ?)")
+    .bind(id, user.id, type[0], bytes.length, now, name).run();
+  return json({ id, kind: 'file', name, size: bytes.length });
+}
+
 // Streams a file from R2, with byte ranges so video players can seek.
-async function serveR2(req, env, key, mime, total, cache) {
+async function serveR2(req, env, key, mime, total, cache, extra = {}) {
   const notFound = () => new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
   if (!env.MEDIA) return notFound();
   const headers = {
     'Content-Type': mime, 'Accept-Ranges': 'bytes', 'X-Content-Type-Options': 'nosniff',
-    'Content-Security-Policy': "default-src 'none'; sandbox", 'Cache-Control': cache,
+    'Content-Security-Policy': "default-src 'none'; sandbox", 'Cache-Control': cache, ...extra,
   };
   let start = 0, end = total - 1, partial = false;
   const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('Range') || '');
@@ -2969,6 +3028,7 @@ const forgetUser = (env, id) => [
   env.DB.prepare('DELETE FROM notifications WHERE user_id = ? OR actor_id = ?').bind(id, id),
   env.DB.prepare('DELETE FROM feed_comment_reactions WHERE user_id = ?').bind(id),
   env.DB.prepare('DELETE FROM dm_members WHERE user_id = ?').bind(id),
+  env.DB.prepare('DELETE FROM dm_thread_pins WHERE user_id = ?').bind(id),
   env.DB.prepare('DELETE FROM dm_reactions WHERE user_id = ?').bind(id),
   env.DB.prepare('DELETE FROM push_subscriptions WHERE user_id = ?').bind(id),
   env.DB.prepare('DELETE FROM profile_sections WHERE user_id = ?').bind(id),

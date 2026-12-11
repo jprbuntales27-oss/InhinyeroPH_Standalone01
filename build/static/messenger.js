@@ -27,7 +27,7 @@
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
     group: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 13.6c3 .2 5.5 2.1 5.5 5"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
-    attach: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/>',
+    attach: '<path d="M20.5 11.5 12.3 19.7a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/>',
     addperson: '<circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6 1.4 0 2.6.3 3.6.9M18 13.5v6M15 16.5h6"/>',
     mic: '<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/>',
     pause: '<path d="M8 6.5v11M16 6.5v11" stroke-width="3.2"/>',
@@ -311,13 +311,13 @@
   function threadRow(t) {
     const last = t.last;
     const who = last && !last.mine && t.with.group ? firstName((t.with.members || []).find(m => m.id === last.sender)) : '';
-    const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : last.notice ? (last.mine ? 'You' : who || 'Someone') + ' ' + last.body : (last.mine ? 'You: ' : who ? who + ': ' : '') + (last.body ? plainText(last.body, t).replace(/\s+/g, ' ') : last.media ? (last.media.kind === 'video' ? '🎥 Video' : last.media.kind === 'voice' ? '🎤 Voice message' : '📷 Photo') : '');
+    const snippet = !last ? (t.with.group ? 'Group created. Say hello!' : 'Start the conversation') : last.deleted ? (last.mine ? 'You removed a message' : 'Message removed') : last.notice ? (last.mine ? 'You' : who || 'Someone') + ' ' + last.body : (last.mine ? 'You: ' : who ? who + ': ' : '') + (last.body ? plainText(last.body, t).replace(/\s+/g, ' ') : last.media ? (last.media.kind === 'video' ? '🎥 Video' : last.media.kind === 'voice' ? '🎤 Voice message' : last.media.kind === 'file' ? '📎 ' + (last.media.name || 'File') : '📷 Photo') : '');
     const unread = t.unread > 0;
     const seenRow = last && last.mine && !last.deleted && t.theirRead >= last.created;
     return `<div class="ims-rowwrap"><button type="button" class="ims-row${unread ? ' unread' : ''}${S.thread && S.thread.id === t.id ? ' on' : ''}" data-thread="${esc(t.id)}">
-      ${faceOf(t.with, 48)}<span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(t.with))}</span>
+      ${faceOf(t.with, 48)}<span class="ims-row-main"><span class="ims-row-name">${t.pinned ? `<span class="ims-row-pin" title="Pinned" aria-label="Pinned">${ico('pin')}</span>` : ''}${esc(nameOf(t.with))}</span>
       <span class="ims-row-last">${typingLine(t, (S.typingIn || {})[t.id]) ? `<span class="ims-snip ims-typing-snip">${esc(typingLine(t, S.typingIn[t.id]))}</span>` : `<span class="ims-snip">${esc(snippet)}</span><span class="ims-dotsep">·</span><span class="ims-when">${ago(t.updated)}</span>`}</span></span>
-      ${unread ? `<span class="ims-unread" aria-label="${t.unread} unread"></span>` : seenRow ? `<span class="ims-row-seen" title="Seen" aria-label="Seen">${t.with.group ? 'Seen' : avatar(t.with, 16)}</span>` : ''}</button><button type="button" class="ims-rowdel" data-delthread="${esc(t.id)}" aria-label="${esc('Delete conversation with ' + nameOf(t.with))}" title="Delete conversation">${ico('trash')}</button></div>`;
+      ${unread ? `<span class="ims-unread" aria-label="${t.unread} unread"></span>` : seenRow ? `<span class="ims-row-seen" title="Seen" aria-label="Seen">${t.with.group ? 'Seen' : avatar(t.with, 16)}</span>` : ''}</button><button type="button" class="ims-rowdel ims-rowpinbtn${t.pinned ? ' on' : ''}" data-pinthread="${esc(t.id)}" data-on="${t.pinned ? '0' : '1'}" aria-pressed="${!!t.pinned}" aria-label="${esc((t.pinned ? 'Unpin ' : 'Pin ') + nameOf(t.with))}" title="${t.pinned ? 'Unpin chat' : 'Pin chat to the top'}">${ico('pin')}</button><button type="button" class="ims-rowdel" data-delthread="${esc(t.id)}" aria-label="${esc('Delete conversation with ' + nameOf(t.with))}" title="Delete conversation">${ico('trash')}</button></div>`;
   }
   const personRow = p => `<button type="button" class="ims-row" data-person="${esc(p.username)}">${avatar(p, 40)}
     <span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(p))}</span><span class="ims-row-last"><span class="ims-snip">${esc([p.discipline, p.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span></button>`;
@@ -482,14 +482,14 @@
     const prevHeight = old ? old.scrollHeight : 0, prevTop = old ? old.scrollTop : 0;
     const draft = panel.querySelector('.ims-input');
     const draftText = draft ? draft.value : (t.draft || ''), hadFocus = draft && document.activeElement === draft;
-    const sig = (t.with.group ? `${t.with.name}|${(t.with.members || []).length}` : '') + '|' + canInvite(t);
+    const sig = (t.with.group ? `${t.with.name}|${(t.with.members || []).length}` : '') + '|' + canInvite(t) + (isPinned(t) ? ':pin' : '');
     if (!panel.querySelector('.ims-thread') || panel.dataset.thread !== (t.id || 'new:' + t.with.username) || panel.dataset.sig !== sig) {
       panel.dataset.sig = sig;
       panel.dataset.thread = t.id || 'new:' + t.with.username;
       panel.innerHTML = `<div class="ims-thread"><header class="ims-head ims-thead">
         <button type="button" class="ims-icon" data-act="back" aria-label="Back to chats">${ico('back')}</button>
         ${faceOf(t.with, 36)}<div class="ims-who"><strong>${esc(nameOf(t.with))}</strong><span>${esc(subtitle)}</span></div>
-        <div class="ims-head-actions">${canInvite(t) ? `<button type="button" class="ims-icon" data-act="invite" aria-label="Add people" title="${t.with.group ? 'Add people to this group' : 'Add people (starts a group chat)'}">${ico('addperson')}</button>` : ''}${t.with.group ? `<button type="button" class="ims-icon" data-act="ginfo" aria-label="Group details" title="Group details">${ico('info')}</button>` : ''}${t.id ? `<button type="button" class="ims-icon" data-act="delthread" aria-label="Delete conversation" title="Delete conversation">${ico('trash')}</button>` : ''}<button type="button" class="ims-icon" data-act="close" aria-label="Close messages">${ico('close')}</button></div></header>
+        <div class="ims-head-actions">${canInvite(t) ? `<button type="button" class="ims-icon" data-act="invite" aria-label="Add people" title="${t.with.group ? 'Add people to this group' : 'Add people (starts a group chat)'}">${ico('addperson')}</button>` : ''}${t.with.group ? `<button type="button" class="ims-icon" data-act="ginfo" aria-label="Group details" title="Group details">${ico('info')}</button>` : ''}${t.id ? `<button type="button" class="ims-icon ims-headpin${isPinned(t) ? ' on' : ''}" data-pinthread="${esc(t.id)}" data-on="${isPinned(t) ? '0' : '1'}" aria-pressed="${isPinned(t)}" aria-label="${isPinned(t) ? 'Unpin chat' : 'Pin chat'}" title="${isPinned(t) ? 'Unpin chat' : 'Pin chat to the top of your list'}">${ico('pin')}</button>` : ''}${t.id ? `<button type="button" class="ims-icon" data-act="delthread" aria-label="Delete conversation" title="Delete conversation">${ico('trash')}</button>` : ''}<button type="button" class="ims-icon" data-act="close" aria-label="Close messages">${ico('close')}</button></div></header>
         <div class="ims-pinbar" hidden></div>
         <div class="ims-msgs" role="log" aria-live="polite" aria-label="Conversation with ${esc(nameOf(t.with))}"></div>
         <p class="ims-err" hidden></p>
@@ -497,7 +497,7 @@
         <div class="ims-editbar" hidden><span>${ico('edit')} Editing message. Saving sends it again.</span><button type="button" data-act="editcancel">Cancel</button></div>
         <div class="ims-replybar" hidden></div>
         <div class="ims-tray" hidden></div>
-        <form class="ims-compose"><button type="button" class="ims-icon ims-attach-btn" data-act="attach" aria-label="Send a photo or video" title="Photo or video">${ico('attach')}</button><input type="file" class="ims-file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/webm,video/quicktime" hidden><button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><button type="button" class="ims-icon ims-mic-btn" data-act="record" aria-label="Record a voice message" title="Voice message">${ico('mic')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
+        <form class="ims-compose"><button type="button" class="ims-icon ims-attach-btn" data-act="attach" aria-label="Send a photo, video or file" title="Photo, video or file">${ico('attach')}</button><input type="file" class="ims-file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/webm,video/quicktime,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.dwg,.dxf" hidden><button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><button type="button" class="ims-icon ims-mic-btn" data-act="record" aria-label="Record a voice message" title="Voice message">${ico('mic')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
         <button type="submit" class="ims-send" aria-label="Send" disabled>${ico('send')}</button><button type="button" class="ims-icon ims-buzz" data-act="buzz" aria-label="Send a Psst!" title="Psst! Get their attention">${ico('buzz')}</button></form></div>`;
       const ta = panel.querySelector('.ims-input'); ta.value = draftText; grow(ta); panel.querySelector('.ims-send').disabled = !canSend(t, ta);
       if (t.with.gone) { ta.disabled = true; ta.placeholder = 'This member is no longer on InhinyeroPH'; }
@@ -770,7 +770,24 @@
   // A reply shows "You replied to Berto" and a faded copy of the start of the original above it; selecting the copy
   // scrolls to the original. The composer shows "Replying to …" while a reply is being written.
   const quotePlain = v => String(v || '').replace(/@\[([^\]]+)\]\([^)]*\)/g, '@$1').replace(/\s+/g, ' ').trim();
-  const mediaWord = k => ({ photo: 'Photo', image: 'Photo', video: 'Video', voice: 'Voice message' })[k] || (k ? 'Attachment' : '');
+  const mediaWord = k => ({ photo: 'Photo', image: 'Photo', video: 'Video', voice: 'Voice message', file: 'File' })[k] || (k ? 'Attachment' : '');
+  // ---------------------------------------------------------------- files (documents and drawings)
+  const FILE_MAX = 25 * 1024 * 1024;
+  const FILE_EXT = /\.(pdf|docx?|xlsx?|pptx?|txt|csv|zip|dwg|dxf)$/i;
+  const fileSize = n => n >= 1048576 ? (n / 1048576).toFixed(n >= 10485760 ? 0 : 1) + ' MB' : n >= 1024 ? Math.round(n / 1024) + ' KB' : (n || 0) + ' bytes';
+  const fileExt = name => ((String(name || '').match(/\.([a-z0-9]{2,5})$/i) || [])[1] || 'file').toUpperCase();
+  function readFile(file) {
+    if (!FILE_EXT.test(file.name || '')) throw new Error('You can send photos, videos, and PDF, Word, Excel, PowerPoint, text, CSV, ZIP, DWG or DXF files.');
+    if (!file.size) throw new Error('That file is empty.');
+    if (file.size > FILE_MAX) throw new Error(`That file is ${(file.size / 1048576).toFixed(0)} MB. The limit is 25 MB.`);
+    return { kind: 'file', body: file, type: 'application/octet-stream', name: file.name, size: file.size, w: 1, h: 1, url: 'file:' + file.name + ':' + file.size + ':' + file.lastModified };
+  }
+  function fileHtml(m) {
+    const md = m.media, up = m.pending ? `<span class="ims-up"><span data-up="${esc(m.id)}" style="width:${Math.round((md.progress || 0) * 100)}%"></span></span>` : '';
+    const inner = `<span class="ims-file-ico">${esc(fileExt(md.name))}</span><span class="ims-file-main"><span class="ims-file-name">${esc(md.name || 'File')}</span><span class="ims-file-size">${esc(fileSize(md.size))}${m.pending ? ' · Sending…' : ' · Download'}</span></span>${up}`;
+    return m.pending || !md.id ? `<span class="ims-filecard" title="${esc(md.name || '')}">${inner}</span>`
+      : `<a class="ims-filecard" href="/api/dm/media/${encodeURIComponent(md.id)}" download="${esc(md.name || 'file')}" title="${esc('Download ' + (md.name || 'file') + ' · ' + fullTime(m.created))}">${inner}</a>`;
+  }
   function personById(t, id) {
     if (me() && id === me().id) return null;
     return t.with.group ? (t.with.members || []).find(x => x.id === id) || { username: '', gone: true } : t.with;
@@ -821,6 +838,7 @@
   function mediaHtml(m) {
     const md = m.media, up = m.pending && md.local ? `<span class="ims-up"><span data-up="${esc(m.id)}" style="width:${Math.round((md.progress || 0) * 100)}%"></span></span>` : '';
     if (md.kind === 'voice') return voiceHtml(m);
+    if (md.kind === 'file') return fileHtml(m);
     if (md.kind === 'video') return `<span class="ims-media" style="${mediaBox(md)}"><video src="${esc(mediaUrl(md))}" controls playsinline preload="metadata" aria-label="Video"></video>${up}</span>`;
     return `<button type="button" class="ims-media" style="${mediaBox(md)}" ${md.local ? '' : `data-media-open="${esc(md.id)}"`} aria-label="Open photo" title="${esc(fullTime(m.created))}"><img src="${esc(mediaUrl(md))}" alt="Photo" loading="lazy">${up}</button>`;
   }
@@ -865,10 +883,11 @@
   async function pickMedia(t, file) {
     dropAttach(t, true);
     const isVideo = (file.type || '').startsWith('video/') || /\.(mp4|mov|webm)$/i.test(file.name);
-    const att = t.attach = { kind: isVideo ? 'video' : 'photo', ready: false, name: file.name };
+    const isPhoto = !isVideo && ((file.type || '').startsWith('image/') || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name));
+    const att = t.attach = { kind: isVideo ? 'video' : isPhoto ? 'photo' : 'file', ready: false, name: file.name };
     S.err = ''; trayRender(t);
     try {
-      Object.assign(att, await (isVideo ? readVideo(file) : shrinkPhoto(file)), { ready: true });
+      Object.assign(att, await (isVideo ? readVideo(file) : isPhoto ? shrinkPhoto(file) : readFile(file)), { ready: true });
     } catch (e) { if (t.attach === att) t.attach = null; S.err = e.message; }
     if (S.thread === t) { render(); const ta = panel.querySelector('.ims-input'); if (ta) { panel.querySelector('.ims-send').disabled = !canSend(t, ta); ta.focus(); } }
   }
@@ -885,8 +904,9 @@
     if (tray.dataset.url === (a.url || 'wait')) return;
     tray.dataset.url = a.url || 'wait';
     const thumb = !a.ready ? '<span class="ims-tray-wait"><span></span><span></span><span></span></span>'
+      : a.kind === 'file' ? `<span class="ims-file-ico">${esc(fileExt(a.name))}</span>`
       : a.kind === 'video' ? `<video src="${esc(a.url)}" muted playsinline preload="metadata"></video><span class="ims-tray-play">${ico('play')}</span>` : `<img src="${esc(a.url)}" alt="">`;
-    tray.innerHTML = `<span class="ims-tray-thumb">${thumb}<button type="button" data-act="unattach" aria-label="Remove ${a.kind}" title="Remove">${ico('close')}</button></span><span class="ims-tray-note">${a.ready ? (a.kind === 'video' ? 'Video ready to send' : 'Photo ready to send') + '. Add a message or press Send.' : 'Preparing…'}</span>`;
+    tray.innerHTML = `<span class="ims-tray-thumb">${thumb}<button type="button" data-act="unattach" aria-label="Remove ${a.kind}" title="Remove">${ico('close')}</button></span><span class="ims-tray-note">${a.ready ? (a.kind === 'file' ? esc(a.name) + ' (' + fileSize(a.size) + ') ready to send' : a.kind === 'video' ? 'Video ready to send' : 'Photo ready to send') + '. Add a message or press Send.' : 'Preparing…'}</span>`;
   }
   // ---------------------------------------------------------------- voice messages
   const VOICE_SECONDS = 5 * 60;
@@ -989,7 +1009,8 @@
   function uploadMedia(att, onProgress) {
     return new Promise((ok, no) => {
       const x = new XMLHttpRequest();
-      x.open('POST', `/api/dm/media?kind=${att.kind}&w=${att.w || 1}&h=${att.h || 1}${att.kind !== 'photo' ? '&d=' + (att.d || 0).toFixed(1) : ''}`);
+      x.open('POST', att.kind === 'file' ? `/api/dm/media?kind=file&name=${encodeURIComponent(att.name)}`
+        : `/api/dm/media?kind=${att.kind}&w=${att.w || 1}&h=${att.h || 1}${att.kind !== 'photo' ? '&d=' + (att.d || 0).toFixed(1) : ''}`);
       x.withCredentials = true;
       x.setRequestHeader('Content-Type', att.type);
       x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
@@ -1012,7 +1033,7 @@
       const d = await api('GET', '/api/dm/threads' + (S.inboxSince ? '?since=' + S.inboxSince : ''));
       const byId = new Map(S.threads.map(t => [t.id, t]));
       for (const t of d.threads) byId.set(t.id, t);
-      S.threads = [...byId.values()].sort((a, b) => b.updated - a.updated);
+      S.threads = sortThreads([...byId.values()]);
       S.typingIn = d.typing || {};
       S.inboxSince = d.now; S.inboxLoaded = true; S.inboxErr = '';
       if (S.thread && S.thread.id) { const t = byId.get(S.thread.id); if (t) t.unread = 0; }
@@ -1020,6 +1041,22 @@
       setUnread(S.threads.reduce((n, t) => n + (S.thread && t.id === S.thread.id && S.view === 'thread' ? 0 : t.unread), 0), true);
       if (S.view === 'inbox') render();
     } catch (e) { S.inboxErr = e.status === 401 ? 'Please sign in again to see your messages.' : e.message; S.inboxLoaded = true; if (S.view === 'inbox') render(); }
+  }
+
+  // Pinned chats first (the most recently pinned on top), then the rest by their latest message.
+  function sortThreads(list) { return list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (a.pinned && b.pinned ? b.pinned - a.pinned : 0) || b.updated - a.updated); }
+  function isPinned(t) { const x = t && t.id && S.threads.find(y => y.id === t.id); return !!((x && x.pinned) || (t && t.pinned)); }
+  // Pin or unpin a chat (only in your own list).
+  async function pinThread(id, on) {
+    if (!id || S.pinning) return;
+    S.pinning = true;
+    try {
+      const d = await api('POST', '/api/dm/threads/' + encodeURIComponent(id) + '/pin', { pin: on });
+      for (const t of [S.threads.find(x => x.id === id), S.thread && S.thread.id === id ? S.thread : null]) if (t) t.pinned = d.pinned || 0;
+      S.threads = sortThreads(S.threads);
+      render();
+    } catch (e) { dlg().alert(e.message, { title: on ? 'Could not pin this chat' : 'Could not unpin this chat' }); }
+    finally { S.pinning = false; }
   }
 
   async function loadUnread() {
@@ -1109,7 +1146,7 @@
     const orig = replyId && t.messages.get(replyId);
     const reply = orig ? { id: orig.id, sender: orig.sender || (orig.mine ? (me() || {}).id : ''), body: orig.body, media: orig.media ? orig.media.kind : '', deleted: false } : null;
     const temp = { id: tempId, mine: true, body, created: Date.now(), updated: 0, pending: true, att, reply, replyId,
-      media: att ? { kind: att.kind, w: att.w, h: att.h, d: att.d || 0, local: att.url, progress: 0 } : null };
+      media: att ? { kind: att.kind, w: att.w, h: att.h, d: att.d || 0, local: att.kind === 'file' ? '' : att.url, progress: 0, name: att.name, size: att.size } : null };
     t.messages.set(tempId, temp);
     t.stick = true; S.err = ''; render();
     try {
@@ -1374,6 +1411,8 @@
     if (jmp) { jumpTo(jmp.dataset.jump); return; }
     const un = e.target.closest('[data-unsend]');
     if (un) { if (S.editing === un.dataset.unsend) stopEdit(true); unsend(un.dataset.unsend); return; }
+    const pt = e.target.closest('[data-pinthread]');
+    if (pt) { pinThread(pt.dataset.pinthread, pt.dataset.on === '1'); return; }
     const dt = e.target.closest('[data-delthread]');
     if (dt) { clearThread(dt.dataset.delthread); return; }
     if (e.target.closest('[data-act="record"]')) { startRecording(); return; }
@@ -1415,10 +1454,10 @@
     if (!ta || ta.disabled || ta.readOnly) return false;
     return S.open && S.view === 'thread' && !!S.thread && !S.thread.with.gone && !S.editing && !!btn && !btn.disabled && !btn.closest('[hidden]');
   };
-  const mediaFiles = list => [...(list || [])].filter(f => /^(image|video)\//.test(f.type || '') || /\.(jpe?g|png|webp|gif|heic|mp4|mov|webm)$/i.test(f.name || ''));
+  const mediaFiles = list => [...(list || [])].filter(f => /^(image|video)\//.test(f.type || '') || /\.(jpe?g|png|webp|gif|heic|mp4|mov|webm)$/i.test(f.name || '') || FILE_EXT.test(f.name || ''));
   function attachFrom(files) {
     const media = mediaFiles(files);
-    if (!media.length) { S.err = 'Only photos and videos can be sent here.'; render(); return; }
+    if (!media.length) { S.err = 'You can send photos, videos, and PDF, Word, Excel, PowerPoint, text, CSV, ZIP, DWG or DXF files.'; render(); return; }
     pickMedia(S.thread, media[0]).then(() => {
       if (media.length > 1) { S.err = 'One photo or video at a time: the first one was attached.'; render(); }
     });
