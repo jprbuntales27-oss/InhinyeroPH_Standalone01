@@ -1156,10 +1156,12 @@ function unb64(s) {
 
 // ---------------------------------------------------------------- forum
 
-const FORUM_IDS = new Set(['electrical', 'mechanical', 'plumbing', 'fire', 'piping', 'process', 'ic', 'bms', 'civil', 'cp',
-  'construction', 'tc', 'pm', 'codes', 'software', 'careers', 'others']);
+// Keep in step with the Forum categories in build/patches.py (_FORUM_CATEGORIES) and ASK_CATEGORIES in build/static/feed.js.
+const FORUM_IDS = new Set(['student', 'electrical', 'electronics', 'communications', 'mechanical', 'plumbing', 'fire', 'piping',
+  'process', 'ic', 'bms', 'civil', 'architectural', 'cp', 'construction', 'tc', 'pm', 'codes', 'software', 'careers', 'others']);
 // Forum discussions also show in the home feed; this maps each forum to a feed discipline (FEED_DISCIPLINES).
-const FORUM_FEED_DISCIPLINE = { electrical: 'Electrical', mechanical: 'Mechanical', civil: 'Civil & Structural',
+const FORUM_FEED_DISCIPLINE = { electrical: 'Electrical', electronics: 'Electrical', communications: 'Electrical',
+  mechanical: 'Mechanical', civil: 'Civil & Structural', architectural: 'Civil & Structural', student: 'Careers & Licensure',
   plumbing: 'Plumbing & Fire Protection', fire: 'Plumbing & Fire Protection', piping: 'Piping & Process', process: 'Piping & Process',
   ic: 'Instrumentation & Controls', bms: 'Instrumentation & Controls', construction: 'Construction & Project Management',
   tc: 'Construction & Project Management', pm: 'Construction & Project Management', careers: 'Careers & Licensure' };
@@ -1264,8 +1266,9 @@ async function createThread(req, env) {
   const user = await requireUser(req, env);
   needName(user);
   const b = await readJson(req);
-  const title = text(b.title, 12, 150, 'The title');
-  const { text: body, ids: mentioned } = await saveMentions(env, text(b.body, 30, 8000, 'The description'));
+  // Same limits as a question asked on the home feed: details are optional.
+  const title = text(b.title, 10, 150, 'The question');
+  const { text: body, ids: mentioned } = await saveMentions(env, text(b.body, 0, 8000, 'The details'));
   const standard = text(b.standard, 0, 160, 'The code or standard'); // optional
   const forum = String(b.forum || '');
   if (!FORUM_IDS.has(forum)) fail(400, 'Choose an engineering discipline.');

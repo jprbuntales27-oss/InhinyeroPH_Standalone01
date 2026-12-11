@@ -27,9 +27,31 @@
     article: { label: 'Article', verb: 'Write an article', meta: 'Article' },
     calculation: { label: 'Calculation', verb: 'Share a calculation', meta: 'Calculation' },
   };
+  // Categories for Ask, the same as the Forum page's (build/patches.py, _FORUM_CATEGORIES). Each entry is
+  // [category, feed discipline, sub-categories]; a question is filed under its sub-category, or its category when it has none.
+  // Student's sub-categories are the Forum's Student subforums (Ask a Question shows the same list).
+  const ASK_CATEGORIES = [
+    ['Student', 'Careers & Licensure', [
+      ['Engineering Subjects', 'Careers & Licensure'], ['Board Exam Preparation', 'Careers & Licensure'],
+      ['Thesis and Capstone Projects', 'Careers & Licensure'], ['Internships and OJT', 'Careers & Licensure'],
+      ['Scholarships and Schools', 'Careers & Licensure'], ['Others', 'Careers & Licensure']]],
+    ['Engineering Design', 'General Engineering', [
+      ['Electrical Engineering', 'Electrical'], ['Electronics Engineering', 'Electrical'], ['Communications Engineering', 'Electrical'],
+      ['Mechanical Engineering', 'Mechanical'], ['Plumbing Engineering', 'Plumbing & Fire Protection'],
+      ['Fire Protection Engineering', 'Plumbing & Fire Protection'], ['Piping Engineering', 'Piping & Process'],
+      ['Process Engineering', 'Piping & Process'], ['Instrumentation and Control', 'Instrumentation & Controls'],
+      ['BMS and ELV', 'Instrumentation & Controls'], ['Civil and Structural', 'Civil & Structural'], ['Architectural', 'Civil & Structural'],
+      ['Cathodic Protection', 'General Engineering']]],
+    ['Construction and Installation', 'Construction & Project Management'],
+    ['Testing and Commissioning', 'Construction & Project Management'],
+    ['Project and Design Management', 'Construction & Project Management'],
+    ['Engineering Codes and Standards', 'General Engineering'],
+    ['Engineering Software', 'General Engineering'],
+    ['Careers and Professional Development', 'Careers & Licensure'],
+    ['Others', 'General Engineering'],
+  ];
   const LIMITS = { post: [0, 3000], question: [10, 5000], article: [10, 20000], calculation: [10, 8000] };
   const MIN_BODY = { post: 1, question: 0, article: 100, calculation: 30 };
-  const SUGGESTED = [['Data Center Design', 'Infrastructure & critical power'], ['PRC Board Exams', 'Licensure & career preparation'], ['Power System Analysis', 'Electrical engineering']];
   const REPORT_REASONS = ['Incorrect or unsafe technical content', 'Confidential or proprietary information', 'Disrespectful behaviour', 'Spam or promotion', 'Not a real name or impersonation', 'Other'];
   const TABS = [['all', 'For you'], ['connections', 'Connections'], ['question', 'Questions'], ['unanswered', 'Unanswered'], ['saved', 'Saved']];
   const KEY_SAVED = 'iph_feed_saved';
@@ -197,7 +219,7 @@
     const u = me();
     $('#iphfComposer').innerHTML = `<div class="iphf-compose-top">${avatar(u ? meCard() : null)}
       <button class="iphf-trigger" type="button" data-compose="post">${u ? 'Share your engineering knowledge…' : 'Sign in to share your engineering knowledge…'}</button></div>
-      <div class="iphf-compose-opts">${[['photo', 'photo', 'Photo'], ['video', 'video', 'Video'], ['question', 'ask', 'Ask'], ['article', 'article', 'Write'], ['calculation', 'calc', 'Share calculation']]
+      <div class="iphf-compose-opts">${[['photo', 'photo', 'Photo'], ['video', 'video', 'Video'], ['question', 'ask', 'Ask']]
         .map(([kind, icon, label]) => `<button type="button" data-compose="${kind}" aria-label="${label}" title="${label}">${ico(icon)}<span class="iphf-opt-label">${label}</span></button>`).join('')}</div>`;
   }
 
@@ -723,14 +745,16 @@
     let photo = null, video = null;
     let k = editing ? post.kind : kind;
     const pd = myProfile().discipline;
-    const discDefault = post ? post.discipline : (DISCIPLINES.some(([n]) => n === pd) ? pd : discFromProfile(pd));
+    const discDefault = post ? post.discipline : (DISCIPLINES.some(([n]) => n === pd) ? pd : discFromProfile(pd)) || 'General Engineering';
+    // Ask picks a Forum category (and a sub-category under Engineering Design); a post, photo or video is just the
+    // text and media. Editing keeps the post's discipline and topic as they are.
+    const asking = !editing && k === 'question';
+    const showTitle = asking || (editing && (k !== 'post' || !!post.title));
     const d = dialog(editing ? 'Edit post' : KINDS[k].verb, `<form id="iphfCompose" novalidate>
       <div class="iphf-dbody" style="padding:0">
-        ${editing ? '' : `<div class="iphf-seg" role="radiogroup" aria-label="Type of post">${Object.entries(KINDS).map(([key, v]) => `<button type="button" role="radio" data-kind="${key}">${v.label}</button>`).join('')}</div>`}
-        <div class="iphf-row2"><label class="iphf-field">Discipline<select name="discipline" required><option value="">Choose…</option>${DISCIPLINES.map(([n]) => `<option${n === discDefault ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
-          <label class="iphf-field"><span>Topic <small>(optional)</small></span><input name="tag" maxlength="40" placeholder="e.g. Data Center Design" list="iphfTags" value="${esc(post ? post.tag : S.tag)}"></label></div>
-        <datalist id="iphfTags">${SUGGESTED.map(([t]) => `<option value="${esc(t)}">`).join('')}${((S.sidebars && S.sidebars.trending) || []).map(t => `<option value="${esc(t.tag)}">`).join('')}</datalist>
-        <label class="iphf-field" id="iphfTitleField"><span id="iphfTitleLabel">Title</span><input name="title" maxlength="150" value="${esc(post ? post.title : '')}"></label>
+        ${asking ? `<div class="iphf-row2"><label class="iphf-field">Categories<select name="category" required><option value="">Choose…</option>${ASK_CATEGORIES.map(([n], i) => `<option value="${i}">${String.fromCharCode(65 + i)}. ${esc(n)}</option>`).join('')}</select></label>
+          <label class="iphf-field" id="iphfSubField" hidden>Sub-Category<select name="subcategory"><option value="">Choose…</option></select></label></div>` : ''}
+        <label class="iphf-field" id="iphfTitleField"${showTitle ? '' : ' hidden'}><span id="iphfTitleLabel">Title</span><input name="title" maxlength="150" value="${esc(post ? post.title : '')}"></label>
         <label class="iphf-field"><span id="iphfBodyLabel">Content</span><textarea name="body" maxlength="20000">${esc(post ? (M() ? M().edit(post.body) : post.body) : '')}</textarea><span class="iphf-counter" id="iphfCount"></span></label>
         ${editing ? (post.photo ? `<div class="iphf-photo-prev"><img src="${photoUrl(post.photo)}" alt=""></div><p class="iphf-note" style="margin-top:-6px">The photo stays as posted. To change it, delete this post and post again.</p>`
             : post.video ? `<div class="iphf-photo-prev"><video src="${videoUrl(post.video)}" controls playsinline preload="metadata"></video></div><p class="iphf-note" style="margin-top:-6px">The video stays as posted. To change it, delete this post and post again.</p>` : '')
@@ -754,7 +778,13 @@
       count();
     };
     const count = () => { const n = f.body.value.length; d.querySelector('#iphfCount').textContent = `${n.toLocaleString()} / ${LIMITS[k][1].toLocaleString()}`; };
-    d.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind)));
+    const cat = f.elements.namedItem('category'), sub = f.elements.namedItem('subcategory');
+    if (cat) cat.addEventListener('change', () => {
+      const subs = (ASK_CATEGORIES[cat.value] || [])[2];
+      d.querySelector('#iphfSubField').hidden = !subs;
+      sub.required = !!subs;
+      sub.innerHTML = '<option value="">Choose…</option>' + (subs || []).map(([n], i) => `<option value="${i}">${esc(n)}</option>`).join('');
+    });
     f.body.addEventListener('input', count);
     const off = f.elements.namedItem('official');
     if (off) off.addEventListener('change', () => { const all = d.querySelector('.iphf-official-all'); all.hidden = !off.checked; if (!off.checked) f.elements.namedItem('notifyAll').checked = false; });
@@ -818,9 +848,11 @@
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const err = d.querySelector('#iphfErr'), btn = f.querySelector('.go');
-      const v = { kind: k, discipline: f.discipline.value, tag: f.tag.value.trim(), title: fTitle.value.trim(), body: f.body.value.trim() };
+      const v = { kind: k, discipline: discDefault, tag: editing ? post.tag : '', title: fTitle.value.trim(), body: f.body.value.trim() };
+      const c = cat ? ASK_CATEGORIES[cat.value] : null, sc = c && c[2] ? c[2][sub.value] : null;
+      if (c) { const [name, disc] = sc || c; v.discipline = disc; v.tag = name; }
       if (f.elements.namedItem('official')?.checked) { v.official = true; v.notifyAll = !!f.elements.namedItem('notifyAll')?.checked; }
-      const problem = !v.discipline ? 'Choose an engineering discipline.'
+      const problem = cat && !c ? 'Choose a category.' : c && c[2] && !sc ? 'Choose a sub-category.'
         : k !== 'post' && v.title.length < 10 ? (k === 'question' ? 'Write your question in at least 10 characters.' : 'Give it a title of at least 10 characters.')
         : v.body.length < (k === 'post' && (photo || video || (editing && (post.photo || post.video))) ? 0 : MIN_BODY[k]) ? (k === 'post' ? 'Write something, or add a photo or video, to post.' : k === 'article' ? 'An article needs at least 100 characters.' : 'Add the inputs, method and results (at least 30 characters).')
         : '';

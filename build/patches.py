@@ -1918,9 +1918,21 @@ PAGE_PATCHES += [
 # Forum: "Applicable code or standard" and "Engineering tags" become optional, "Others" is added to the
 # discipline list (its own forum) and to every subforum list, and a thread can be opened from the feed or a
 # notification (connect.js sets iph_open_thread, then opens #forums).
+# Categories: "Student" comes first, Engineering Design gains Electronics, Communications and Architectural,
+# "Civil, Architectural, and Structural" becomes "Civil and Structural", and the categories are lettered A, B, C...
+# Keep in step with ASK_CATEGORIES in build/static/feed.js and FORUM_IDS in dist/src/worker.js.
+_FORUM_CATEGORIES = (
+    "(()=>{const D=CATEGORIES.find(c=>c.id==='design'),at=(id,f)=>D.forums.splice(D.forums.findIndex(x=>x.id===id)+1,0,f);"
+    "D.forums.find(f=>f.id==='civil').name='Civil and Structural';"
+    "at('electrical',{id:'electronics',name:'Electronics Engineering',subs:['Electronic Circuits','Power Electronics','Embedded Systems and Microcontrollers','PCB Design','Electronic Testing and Repair']});"
+    "at('electronics',{id:'communications',name:'Communications Engineering',subs:['Telecommunication Systems','Fiber Optic Networks','Wireless and RF Systems','Radio and Microwave Links','Network Infrastructure']});"
+    "at('civil',{id:'architectural',name:'Architectural',subs:['Architectural Design','Building Codes and Permits','Space Planning','Interiors and Finishes','Architectural Coordination']});"
+    "CATEGORIES.unshift({id:'student',name:'Student',forums:[{id:'student',name:'Student',subs:['Engineering Subjects','Board Exam Preparation','Thesis and Capstone Projects','Internships and OJT','Scholarships and Schools']}]});"
+    "CATEGORIES.push({id:'others',name:'Others',forums:[{id:'others',name:'Others',subs:['General Discussion']}]});"
+    "CATEGORIES.forEach((c,i)=>{c.name=String.fromCharCode(65+i)+'. '+c.name.replace(/^[A-Z]\\. /,'')})})();")
 PATCHES += [
     ("32", "const FORUMS=CATEGORIES.flatMap(",
-     "CATEGORIES.push({id:'others',name:'H. Others',forums:[{id:'others',name:'Others',subs:['General Discussion']}]});"
+     _FORUM_CATEGORIES +
      "CATEGORIES.forEach(c=>c.forums.forEach(f=>{if(!f.subs.includes('Others'))f.subs.push('Others')}));\n"
      "const FORUMS=CATEGORIES.flatMap("),
     ("32", '<label for="aStd">Applicable code or standard *</label><input id="aStd" maxlength="160" placeholder="e.g., IEC 60364-5-52; client specification" required ',
@@ -2103,7 +2115,8 @@ _FORUM_FROM_PROFILE = ("function iphForumFor(v){v=String(v||'').toLowerCase();if
     "const r=[[/hvac|mechanic|air.?cond|refriger/,'mechanical'],[/fire/,'fire'],[/plumb|sanitary/,'plumbing'],"
     "[/pip/,'piping'],[/chemical|process|petro/,'process'],[/bms|building management/,'bms'],"
     "[/instrument|control|automation/,'ic'],[/cathodic/,'cp'],[/project|manage/,'pm'],[/construct/,'construction'],"
-    "[/civil|struct|architect|geotech/,'civil'],[/telecom|communication|electronic/,'tc'],[/electric/,'electrical'],"
+    "[/architect/,'architectural'],[/civil|struct|geotech/,'civil'],[/telecom|communication/,'communications'],"
+    "[/electronic/,'electronics'],[/electric/,'electrical'],[/student/,'student'],"
     "[/software|computer/,'software']];const h=r.find(x=>x[0].test(v));"
     "return h&&FORUMS.some(f=>f.id===h[1])?h[1]:(FORUMS.some(f=>f.id==='others')?'others':'')}")
 PATCHES += [
@@ -2812,4 +2825,40 @@ PAGE_PATCHES += [
 PATCHES += [
     ("33", "  if(start==='badges')requestAnimationFrame(()=>$('#sec-badges').scrollIntoView({block:'start'}));",
      "  if(start==='badges'){if(window.iphCommunityView)iphCommunityView('badges');else window.__iphCommunityStart='badges'}"),
+]
+
+# Forum "New Topic" (Ask a Question) asks the same as Ask on the home feed (build/static/feed.js): Categories A, B, C...,
+# a Sub-Category for Student (its subforums) and Engineering Design (its forums), the question, and optional details.
+# A question under any other category goes to that category's forum, subforum "Others".
+_FORUM_ASK = r"""function openAsk(){
+  if(!need('Log in or register to ask a question.'))return;
+  openModal('Ask an engineering question','ASK AN ENGINEER',`<form class="form" id="askForm" novalidate>
+   <div class="grid2"><div class="fld"><label for="aCat">Categories *</label><select id="aCat" required><option value="">Choose…</option>${CATEGORIES.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
+   <div class="fld" id="aSubFld" style="display:none"><label for="aSub">Sub-Category *</label><select id="aSub"></select></div></div>
+   <div class="fld"><label for="aTitle">Your question *</label><input id="aTitle" maxlength="150" placeholder="e.g. How do you size a transformer for motor loads?" required/></div>
+   <div class="fld"><label for="aBody">Details <span>(optional)</span></label>${editorBar('aBody')}<textarea id="aBody" maxlength="8000" placeholder="Give the context: loads, codes, constraints, what you have tried…"></textarea></div>
+   <div class="hint">Posts are public. Share your own work, check figures before you post, and don’t include confidential project details.</div>
+   <p class="err" hidden id="askErr" role="alert"></p>
+   <div class="form-actions"><button class="btn btn-primary" type="submit">Post</button><button class="btn btn-outline" id="askCancel" type="button">Cancel</button></div></form>`);
+  const cat=()=>CATEGORIES.find(c=>c.id===$('#aCat').value);
+  const subList=c=>!c?null:c.id==='design'?c.forums.map(f=>[f.id,f.name]):c.id==='student'?c.forums[0].subs.map(s=>[s,s]):null;
+  $('#aCat').addEventListener('change',()=>{const l=subList(cat());$('#aSubFld').style.display=l?'':'none';$('#aSub').required=!!l;
+    $('#aSub').innerHTML='<option value="">Choose…</option>'+(l||[]).map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('')});
+  $('#askCancel').addEventListener('click',closeModal);
+  $('#askForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,er=$('#askErr'),c=cat(),l=subList(c),s=$('#aSub').value,title=$('#aTitle').value.trim();
+    const problem=!c?'Choose a category.':l&&!s?'Choose a sub-category.':title.length<10?'Write your question in at least 10 characters.':'';
+    if(problem){er.textContent=problem;er.hidden=false;return}
+    const v={title,forum:c.id==='design'?s:c.forums[0].id,sub:c.id==='student'?s:'Others',body:$('#aBody').value.trim(),standard:'',tags:[],stage:'',jurisdiction:'',params:''};
+    const btn=f.querySelector('[type=submit]');btn.disabled=true;er.hidden=true;forumMutate('POST','/api/forum/threads',window.IPH_MENTION?{...v,body:IPH_MENTION.encode(v.body)}:v).then(d=>{const id=d.created;S.follow[id]=true;S.draft=null;save();closeModal();renderRight();renderMap();openThread(id);toast('Question published.')}).catch(x=>{btn.disabled=false;er.textContent=x.message;er.hidden=false})});
+}
+"""
+PATCHES += [
+    ("32", ("re", r"function openAsk\(\)\{\n.*?\n\}\n"), _FORUM_ASK),
+]
+
+# Forum sidebar: Student lists its sub-categories (its subforums), the way Engineering Design lists its disciplines.
+PATCHES += [
+    ("32", "<div class=\"snav\">${c.forums.map(f=>`<button aria-current=\"${F.forum===f.id}\" data-forum=\"${f.id}\" type=\"button\">${esc(f.name)}<span class=\"n\">${all.filter(t=>t.forum===f.id).length}</span></button>`).join('')}</div>",
+     "<div class=\"snav\">${c.id==='student'?c.forums[0].subs.map(s=>`<button aria-current=\"${F.forum==='student'&&F.sub===s}\" data-forum=\"student\" data-sub=\"${esc(s)}\" type=\"button\">${esc(s)}<span class=\"n\">${all.filter(t=>t.forum==='student'&&t.sub===s).length}</span></button>`).join('')"
+     ":c.forums.map(f=>`<button aria-current=\"${F.forum===f.id}\" data-forum=\"${f.id}\" type=\"button\">${esc(f.name)}<span class=\"n\">${all.filter(t=>t.forum===f.id).length}</span></button>`).join('')}</div>"),
 ]
