@@ -1824,6 +1824,8 @@ async function feedCreate(req, env) {
     }
   }
   const f = feedFields(b, kind, !!(photo || video));
+  // Admins can post as InhinyeroPH (the official account), e.g. a welcome or an announcement.
+  const official = !!b.official && user.role === 'admin', authorId = official ? FEED_SYSTEM : user.id;
   const { text: fbody, ids: mentioned } = await saveMentions(env, f.body);
   f.body = fbody;
   const limited = 'You have posted a lot recently. Please wait a while before posting again.';
@@ -1834,16 +1836,24 @@ async function feedCreate(req, env) {
   const insert = env.DB.prepare(`INSERT INTO feed_posts (id, author_id, kind, discipline, title, body, tag, photo_id, photo_w, photo_h,
       video_id, video_w, video_h, video_poster, created_at, updated_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .bind(id, user.id, kind, f.discipline, f.title, f.body, f.tag, photo ? photo.id : null, photo ? photo.width : null, photo ? photo.height : null,
+    .bind(id, authorId, kind, f.discipline, f.title, f.body, f.tag, photo ? photo.id : null, photo ? photo.width : null, photo ? photo.height : null,
       video ? video.id : null, video ? video.width : null, video ? video.height : null, poster ? poster.id : null, now, now);
   const stmts = [insert];
   if (photo) stmts.push(env.DB.prepare('UPDATE feed_photos SET post_id = ? WHERE id = ?').bind(id, photo.id));
   if (video) stmts.push(env.DB.prepare('UPDATE feed_videos SET post_id = ? WHERE id = ?').bind(id, video.id));
   if (poster) stmts.push(env.DB.prepare('UPDATE feed_photos SET post_id = ? WHERE id = ?').bind(id, poster.id));
   await env.DB.batch(stmts);
-  await notifyConnections(env, user.id, 'feed_post', id, f.title || f.body);
+  let notified = 0;
+  if (!official) await notifyConnections(env, user.id, 'feed_post', id, f.title || f.body);
+  else if (b.notifyAll) {
+    // The same as an admin announcement: every active member gets a notification that opens the post.
+    const say = String(f.title || f.body || 'New post from InhinyeroPH').replace(/\s+/g, ' ').trim().slice(0, 300);
+    await env.DB.prepare(`INSERT INTO notifications (id, user_id, type, actor_id, target, text, created_at)
+      SELECT ${NOTIF_ID}, id, 'announcement', ?, ?, ?, ? FROM users WHERE status = 'active'`).bind(user.id, '#post-' + id, say, now).run();
+    notified = await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE status = 'active'").first('n');
+  }
   await notifyMentions(env, mentioned, user.id, 'post', 'post:' + id, f.title || f.body);
-  return json(await feedOne(env, id, user));
+  return json({ ...(await feedOne(env, id, user)), notified });
 }
 
 // Photo upload: the raw image bytes, already shrunk by the browser. Returns an id to send with the new post.

@@ -672,6 +672,8 @@
             : post.video ? `<div class="iphf-photo-prev"><video src="${videoUrl(post.video)}" controls playsinline preload="metadata"></video></div><p class="iphf-note" style="margin-top:-6px">The video stays as posted. To change it, delete this post and post again.</p>` : '')
           : `<div id="iphfPhotoBox"></div><input type="file" id="iphfPhotoFile" accept="image/jpeg,image/png,image/webp,image/gif,image/*" hidden><input type="file" id="iphfVideoFile" accept="video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm" hidden>`}
         <p class="iphf-note">Posts are public. Share your own work, check figures before you post, and don’t include confidential project details.</p>
+        ${!editing && me() && me().role === 'admin' ? `<div class="iphf-official"><label><input type="checkbox" name="official"> <span><b>Post as InhinyeroPH</b> (official announcement, instead of from your own account)</span></label>
+          <label class="iphf-official-all" hidden><input type="checkbox" name="notifyAll"> <span>Also notify every member</span></label></div>` : ''}
         <p class="iphf-err" id="iphfErr" hidden></p>
         <div class="iphf-dactions"><button type="button" class="cancel" data-close>Cancel</button><button type="submit" class="go">${editing ? 'Save changes' : 'Post'}</button></div>
       </div></form>`);
@@ -690,6 +692,8 @@
     const count = () => { const n = f.body.value.length; d.querySelector('#iphfCount').textContent = `${n.toLocaleString()} / ${LIMITS[k][1].toLocaleString()}`; };
     d.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind)));
     f.body.addEventListener('input', count);
+    const off = f.elements.namedItem('official');
+    if (off) off.addEventListener('change', () => { const all = d.querySelector('.iphf-official-all'); all.hidden = !off.checked; if (!off.checked) f.elements.namedItem('notifyAll').checked = false; });
     const box = d.querySelector('#iphfPhotoBox'), file = d.querySelector('#iphfPhotoFile'), vfile = d.querySelector('#iphfVideoFile');
     const drawPhoto = (busy = '') => {
       if (!box) return;
@@ -751,6 +755,7 @@
       e.preventDefault();
       const err = d.querySelector('#iphfErr'), btn = f.querySelector('.go');
       const v = { kind: k, discipline: f.discipline.value, tag: f.tag.value.trim(), title: fTitle.value.trim(), body: f.body.value.trim() };
+      if (f.elements.namedItem('official')?.checked) { v.official = true; v.notifyAll = !!f.elements.namedItem('notifyAll')?.checked; }
       const problem = !v.discipline ? 'Choose an engineering discipline.'
         : k !== 'post' && v.title.length < 10 ? (k === 'question' ? 'Write your question in at least 10 characters.' : 'Give it a title of at least 10 characters.')
         : v.body.length < (k === 'post' && (photo || video || (editing && (post.photo || post.video))) ? 0 : MIN_BODY[k]) ? (k === 'post' ? 'Write something, or add a photo or video, to post.' : k === 'article' ? 'An article needs at least 100 characters.' : 'Add the inputs, method and results (at least 30 characters).')
@@ -782,7 +787,7 @@
         if (S.tab !== 'all' || S.discipline || S.tag || S.q) { Object.assign(S, { tab: 'all', discipline: '', tag: '', q: '' }); renderFilters(); renderDisciplines(); }
         await load();
         window.scrollTo({ top: root.offsetTop - 80, behavior: 'smooth' });
-        toast(k === 'question' ? 'Question posted.' : 'Posted to the feed.');
+        toast(v.official ? (r.notified ? `Posted as InhinyeroPH. ${r.notified} members were notified.` : 'Posted as InhinyeroPH.') : k === 'question' ? 'Question posted.' : 'Posted to the feed.');
       } catch (x) {
         btn.disabled = false; btn.textContent = editing ? 'Save changes' : 'Post';
         if (photo && /expired/i.test(x.message)) photo.id = null;
