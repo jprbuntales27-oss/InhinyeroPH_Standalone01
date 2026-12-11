@@ -381,6 +381,11 @@
     return `<div class="iph-ps-entry iph-rec"><div class="iph-ps-content"><blockquote class="iph-ps-quote">${esc(r.body)}</blockquote>${personHtml(r.author, `<p class="iph-ps-muted">${esc(recMeta(r))}</p>`)}</div>${tools ? `<div class="iph-ps-tools">${tools}</div>` : ''}</div>`;
   }
   const tool = (act, id, ico, label) => `<button type="button" class="iph-ps-icon" data-rec-act="${act}" data-id="${esc(id)}" aria-label="${esc(label)}" title="${esc(label)}">${icon(ico)}</button>`;
+  // "today", "yesterday", "3 days ago", or a date after a week.
+  function recAgo(t) {
+    const d = new Date(t), days = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5);
+    return days <= 0 ? 'today' : days === 1 ? 'yesterday' : days < 7 ? days + ' days ago' : 'on ' + d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear();
+  }
   function recCard() {
     const R = st.recs;
     const head = (n, btn) => `<div class="iph-ps-head"><h3>${icon('recommend')}<span>Recommendations</span>${n ? `<span class="iph-ps-count">${n}</span>` : ''}</h3>${btn}</div>`;
@@ -394,6 +399,7 @@
       body += shown.length ? `<div class="iph-ps-list">${shown.map(r => recItem(r, tool('hide', r.id, 'eyeoff', 'Hide from profile') + tool('delete', r.id, 'trash', 'Delete'))).join('')}</div>`
         : (pending.length ? '' : `<p class="iph-ps-empty">Recommendations are written by your connections and appear here after you approve them.</p>`);
       if (hidden.length) body += `<details class="iph-rec-hidden"><summary>Hidden from your profile · ${hidden.length}</summary>${hidden.map(r => recItem(r, tool('show', r.id, 'eye', 'Show on profile') + tool('delete', r.id, 'trash', 'Delete'))).join('')}</details>`;
+      if ((R.waiting || []).length) body += `<div class="iph-rec-box iph-rec-waitbox"><p class="iph-rec-label">Waiting for a reply · ${R.waiting.length}</p>${R.waiting.map(p => `<div class="iph-ps-entry">${personHtml(p, `<p class="iph-rec-when">${icon('send')}Asked ${esc(recAgo(p.asked))}</p>${p.note ? `<p class="iph-ps-muted">“${esc(p.note)}”</p>` : ''}`)}<button type="button" class="btn btn-outline btn-sm" data-rec-cancel="${esc(p.username)}" data-name="${esc(p.name || '@' + p.username)}">Cancel</button></div>`).join('')}<p class="iph-ps-note">They were notified. Once they write it, it waits here for your approval.</p></div>`;
       if ((R.asked || []).length) body += `<div class="iph-rec-box iph-rec-askbox"><p class="iph-rec-label">Asking you for a recommendation</p>${R.asked.map(p => `<div class="iph-ps-entry">${personHtml(p, p.note ? `<p class="iph-ps-muted">“${esc(p.note)}”</p>` : '')}<button type="button" class="btn btn-outline btn-sm" data-rec-goto="${esc(p.username)}">Write</button></div>`).join('')}</div>`;
       return `<section class="iph-pp-card iph-ps-card" data-ps-section="recommendations">${head(shown.length, `<button type="button" class="iph-ps-icon" data-rec-ask aria-label="Ask for a recommendation" title="Ask for a recommendation">${icon('plus')}</button>`)}${body}<button type="button" class="iph-ps-more" data-rec-ask>${icon('send')}Ask a connection for a recommendation</button></section>`;
     }
@@ -554,12 +560,18 @@
     if (!yes) return;
     try { st.recs = await api('DELETE', recUrl()); draw(); say('Recommendation withdrawn.'); } catch (x) { say(x.message); }
   }
+  async function cancelAsk(username, name) {
+    const d = D();
+    const yes = d ? await d.confirm(`${name} will no longer see your request. You can ask again later.`, { title: 'Cancel this request?', ok: 'Cancel request', cancel: 'Keep it', tone: 'danger' }) : true;
+    if (!yes) return;
+    try { st.recs = await api('DELETE', '/api/recommendations/request', { username }); draw(); say('Request cancelled.'); } catch (x) { say(x.message); }
+  }
   function openPerson(username, write) {
     if (write) window.__iphRecWrite = username;
     if (typeof window.openProfile === 'function') window.openProfile(username);
   }
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-rec-ask],[data-rec-write],[data-rec-withdraw],[data-rec-act],[data-rec-person],[data-rec-goto],[data-rec-close]');
+    const b = e.target.closest('[data-rec-ask],[data-rec-write],[data-rec-withdraw],[data-rec-act],[data-rec-person],[data-rec-goto],[data-rec-cancel],[data-rec-close]');
     if (!b) return;
     if (b.dataset.recClose !== undefined) { const dl = b.closest('dialog'); if (dl) dl.close(); return; }
     if (!st.recs) return;
@@ -569,6 +581,7 @@
     else if (b.dataset.recAct) recAct(b.dataset.recAct, b.dataset.id);
     else if (b.dataset.recPerson) openPerson(b.dataset.recPerson, false);
     else if (b.dataset.recGoto) openPerson(b.dataset.recGoto, true);
+    else if (b.dataset.recCancel) cancelAsk(b.dataset.recCancel, b.dataset.name);
   });
 
   // ------------------------------------------------------------------ mount
@@ -706,6 +719,10 @@
 .iph-rec-name{border:0;background:none;padding:0;font:inherit;font-weight:600;color:#1d1d1f;cursor:pointer;text-align:left}
 .iph-rec-name:hover{color:#1e5bd8;text-decoration:underline}
 .iph-rec-box{margin:8px 0 4px;padding:12px 14px;border-radius:12px;background:#f6f8fc;border:1px solid #e6ebf5}
+.iph-rec-waitbox{background:#f7f6fc;border-color:#e6e3f3}
+.iph-rec-waitbox .iph-ps-entry{align-items:center}
+.iph-rec-when{display:flex;align-items:center;gap:5px;margin:2px 0 0;font-size:12.5px;color:#6c63a8}
+.iph-rec-when svg{width:13px;height:13px}
 .iph-rec-box .iph-ps-entry{align-items:center}
 .iph-rec-label{margin:0 0 6px!important;font-size:12px;font-weight:700;letter-spacing:.02em;color:#1d3f8f}
 .iph-rec-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}

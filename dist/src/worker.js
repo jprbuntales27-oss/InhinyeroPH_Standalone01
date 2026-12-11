@@ -79,6 +79,7 @@ async function route(req, env, ctx, url) {
   if ((m0 = path.match(/^\/api\/members\/([a-z0-9_]{3,20})\/sections$/)) && method === 'GET') return memberSections(req, env, m0[1]);
   if ((m0 = path.match(/^\/api\/members\/([a-z0-9_]{3,20})\/recommendations$/))) return recRoute(req, env, method, m0[1]);
   if (path === '/api/recommendations/request' && method === 'POST') return recAsk(req, env);
+  if (path === '/api/recommendations/request' && method === 'DELETE') return recCancel(req, env);
   if ((m0 = path.match(/^\/api\/recommendations\/(r[0-9a-f]{20})$/)) && method === 'POST') return recDecide(req, env, m0[1]);
   if ((m0 = path.match(AVATAR_PATH)) && method === 'GET') return serveAvatar(req, env, m0);
   if (path === '/api/members' && method === 'GET') return members(req, env);
@@ -2354,7 +2355,11 @@ async function recRoute(req, env, method, username) {
       out.asked = (await env.DB.prepare(`SELECT q.note, q.created_at AS asked_at, u.id, u.username, u.role, u.profile, u.created_at, u.google_sub
         FROM recommendation_requests q JOIN users u ON u.id = q.subject_id AND u.status = 'active' WHERE q.author_id = ? ORDER BY q.created_at DESC LIMIT 50`)
         .bind(user.id).all()).results.map(r => ({ ...dmPerson(r), note: r.note, asked: r.asked_at }));
-      out.sent = (await env.DB.prepare('SELECT author_id FROM recommendation_requests WHERE subject_id = ?').bind(user.id).all()).results.map(r => r.author_id);
+      // Your own requests still waiting for a reply (those who have written one are removed when they write it).
+      out.waiting = (await env.DB.prepare(`SELECT q.note, q.created_at AS asked_at, u.id, u.username, u.role, u.profile, u.created_at, u.google_sub
+        FROM recommendation_requests q JOIN users u ON u.id = q.author_id AND u.status = 'active' WHERE q.subject_id = ? ORDER BY q.created_at DESC LIMIT 50`)
+        .bind(user.id).all()).results.map(r => ({ ...dmPerson(r), note: r.note, asked: r.asked_at }));
+      out.sent = out.waiting.map(p => p.id);
     } else {
       const mine = items.find(i => i.author.id === user.id) || null;
       out.mine = mine;
@@ -2437,6 +2442,18 @@ async function recAsk(req, env) {
     ON CONFLICT(subject_id, author_id) DO UPDATE SET note = excluded.note, created_at = excluded.created_at`).bind(user.id, other.id, noteText, Date.now()).run();
   await notify(env, other.id, 'rec_request', user.id, user.username, noteText);
   return json({ ok: true });
+}
+
+// Take back a request you sent: it leaves their list, and their notification goes if they have not opened it.
+async function recCancel(req, env) {
+  const user = await requireUser(req, env);
+  const body = await readJson(req);
+  const other = await recSubject(env, String(body.username || '').toLowerCase());
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM recommendation_requests WHERE subject_id = ? AND author_id = ?').bind(user.id, other.id),
+    env.DB.prepare("DELETE FROM notifications WHERE user_id = ? AND actor_id = ? AND type = 'rec_request' AND read_at IS NULL").bind(other.id, user.id),
+  ]);
+  return recRoute(new Request(req.url, { headers: req.headers }), env, 'GET', user.username);
 }
 
 const forgetUser = (env, id) => [
@@ -2946,7 +2963,7 @@ async function vapidToken(env, aud) {
 // Members turn each kind off on /email-settings or with the one-click unsubscribe in every notification email; both
 // links carry users.email_token, so they work without logging in.
 
-const EMAIL_KINDS = { replies: 'Replies to my posts', mentions: 'Mentions of me', messages: 'Messages I miss', connections: 'Connection requests' };
+const EMAIL_KINDS = { replies: 'Replies to my posts', mentions: 'Mentions of me', messages: 'Messages I miss', connections: 'Connection requests', recommendations: 'Recommendations' };
 const EMAIL_WAIT = 15 * 60000;          // how long a notification stays unread before it is emailed
 const EMAIL_LOOKBACK = 2 * 3600000;     // older notifications are never emailed (no backlog after a pause)
 const EMAIL_MAX_PER_RUN = 40;           // well inside the Worker's subrequest limit
@@ -3058,7 +3075,7 @@ async function emailSweep(env) {
   const db = env.DB, now = Date.now(), quiet = now - EMAIL_WAIT;
   await db.prepare('DELETE FROM email_sent WHERE sent_at < ?').bind(now - 30 * DAY).run();
   const notes = (await db.prepare(`SELECT n.id, n.user_id, n.type, n.actor_id, n.target, n.text, n.created_at, n.seen_at FROM notifications n
-    WHERE n.type IN ('forum_reply', 'feed_comment', 'mention', 'message', 'connect_request') AND n.created_at > ? AND n.read_at IS NULL
+    WHERE n.type IN ('forum_reply', 'feed_comment', 'mention', 'message', 'connect_request', 'rec_request', 'rec_received') AND n.created_at > ? AND n.read_at IS NULL
       AND NOT EXISTS (SELECT 1 FROM email_sent e WHERE e.notif_id = n.id) ORDER BY n.created_at LIMIT 500`).bind(now - EMAIL_LOOKBACK).all()).results;
   if (!notes.length) return;
   const people = new Map();
@@ -3132,6 +3149,18 @@ async function emailSweep(env) {
       const go = pending && !before && prefs.connections !== false;
       if (go && !await send(await requestEmail(env, u, a), 'request')) break;
       done.push([n.id, userId, go ? kind : 'skipped']);
+    }
+
+    // Recommendations: a request while it is still open, and one written for you while it still waits for your approval.
+    for (const n of list.filter(n => n.type === 'rec_request' || n.type === 'rec_received')) {
+      if (sent >= EMAIL_MAX_PER_RUN || failed || n.created_at > quiet) continue;
+      const a = actorOk(n), ask = n.type === 'rec_request';
+      const open = a && (ask
+        ? await db.prepare('SELECT note FROM recommendation_requests WHERE subject_id = ? AND author_id = ?').bind(n.actor_id, userId).first()
+        : await db.prepare("SELECT body FROM recommendations WHERE subject_id = ? AND author_id = ? AND status = 'pending'").bind(userId, n.actor_id).first());
+      const go = open && prefs.recommendations !== false;
+      if (go && !await send(await recEmail(env, u, a, ask, ask ? open.note : open.body), 'recommendation')) break;
+      done.push([n.id, userId, go ? 'recommendations' : 'skipped']);
     }
   }
   for (let i = 0; i < done.length; i += 30) {
@@ -3240,6 +3269,28 @@ async function requestEmail(env, u, a) {
   };
 }
 
+async function recEmail(env, u, a, ask, text) {
+  const site = siteUrl(env), parts = await emPrefsParts(env, u, 'recommendations'), who = publicMember(a).name || a.username;
+  const link = ask ? `${site}/?profile=${encodeURIComponent(a.username)}` : `${site}/members-profile`;
+  const body = ask
+    ? `<p style="margin:0 0 4px">Hi ${escHtml(firstName(u))},</p>
+    <p style="margin:0">Your connection asked you for a recommendation on InhinyeroPH:</p>
+    ${emPerson(env, a)}${text ? emQuote(text) : ''}
+    <p style="margin:0 0 24px">${emButton('Write a recommendation', link)}</p>
+    <p style="margin:0;color:#515154;font-size:14px">A few sentences about a project you worked on together is enough. ${escHtml(who)} reviews it before it appears on their profile.</p>`
+    : `<p style="margin:0 0 4px">Hi ${escHtml(firstName(u))},</p>
+    <p style="margin:0">Your connection wrote you a recommendation:</p>
+    ${emPerson(env, a)}${emQuote(clip(text, 300))}
+    <p style="margin:0 0 24px">${emButton('Review it', link)}</p>
+    <p style="margin:0;color:#515154;font-size:14px">It appears on your profile only after you approve it.</p>`;
+  return {
+    from: fromNotify(env), to: u.email, headers: parts.headers,
+    subject: ask ? `${who} asked you for a recommendation` : `${who} wrote you a recommendation`,
+    html: emLayout(env, { preheader: ask ? (text ? clip(text, 120) : 'A recommendation request from your connection') : 'Review it before it appears on your profile', body, footer: parts.footer }),
+    text: `Hi ${firstName(u)},\n\n${ask ? `${who} asked you for a recommendation on InhinyeroPH.${text ? `\n\n"${text}"` : ''}\n\nWrite one: ${link}` : `${who} wrote you a recommendation on InhinyeroPH. It appears on your profile only after you approve it.\n\nReview it: ${link}`}${parts.text}`,
+  };
+}
+
 // ---- unsubscribe (one click from the email app, or the link in the footer) and the settings page
 async function emailLinkUser(env, url, form) {
   const id = String((form && form.get('u')) || url.searchParams.get('u') || ''), t = String((form && form.get('t')) || url.searchParams.get('t') || '');
@@ -3306,7 +3357,8 @@ function emailSettingsPage() {
     replies: 'When someone replies to your Forum topic or feed post.',
     mentions: 'When someone @mentions you in a post, comment, Forum discussion or group chat, or uses @everyone in your group chat.',
     messages: "When a message waits unread for 15 minutes and you aren't on the site.",
-    connections: 'When someone asks to connect with you.' }[k]}</small></span></label>`).join('');
+    connections: 'When someone asks to connect with you.',
+    recommendations: 'When a connection asks you for a recommendation, or writes one for you to approve.' }[k]}</small></span></label>`).join('');
   return emailPage('Email settings', `<h2>Notification emails</h2><p id="who" class="muted">Loading…</p><div id="opts" hidden>${opts}
     <div class="actions"><button class="btn" id="save" type="button">Save</button><span id="msg" role="status"></span></div></div>
 <script>(()=>{const q=new URLSearchParams(location.search);
