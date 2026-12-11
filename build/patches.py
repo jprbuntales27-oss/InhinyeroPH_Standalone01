@@ -117,7 +117,7 @@ PATCHES = [
      "  logout:()=>{session=false;store('iph_member_session',false);renderAuth();toast('Logged out. Your profile stays saved in this browser.')},",
      "  logout:()=>{const done=()=>{loadMemberData();refreshAll();toast('Logged out.')};if(IPH_ACC)IPH_ACC.logout().then(done,e=>toast(e.message));else{session=false;store('iph_member_session',false);done()}},\n"
      "  password:()=>openPasswordChange(),\n"
-     "  admin:()=>{window.top.location.href='/admin'},"),
+     "  admin:()=>{(window.top.IPH_ROUTE||window.top.location).hash='#moderation'},"),
     ("33", ("re", r"  delete:\(\)=>\{if\(!confirm\('Delete your local profile.*?\n"), "  delete:()=>openDeleteAccount()\n"),
     # Directory: everyone with a completed profile, from the server, plus you.
     ("33",
@@ -379,7 +379,7 @@ ACCOUNT_MENU = r"""if(!A.user){location.hash='#members-login';return}iphAccountM
      const close=()=>{m.remove();btn.setAttribute('aria-expanded','false');document.removeEventListener('click',out,true);removeEventListener('keydown',key);removeEventListener('resize',close);removeEventListener('hashchange',close)};
      const out=ev=>{if(!m.contains(ev.target)&&!btn.contains(ev.target))close()},key=ev=>{if(ev.key==='Escape'){close();btn.focus()}};
      m.addEventListener('click',ev=>{const x=ev.target.closest('[data-acc]');if(!x)return;const a=x.dataset.acc;close();
-      if(a==='profile')location.hash='#members-profile';else if(a==='edit')location.hash='#members-register';else if(a==='admin')location.href='/admin';
+      if(a==='profile')location.hash='#members-profile';else if(a==='edit')location.hash='#members-register';else if(a==='admin')(window.IPH_ROUTE||location).hash='#moderation';
       else if(a==='logout')A.logout().then(()=>location.reload(),err=>alert(err.message))});
      document.body.append(m);btn.setAttribute('aria-expanded','true');
      setTimeout(()=>{document.addEventListener('click',out,true);addEventListener('keydown',key);addEventListener('resize',close);addEventListener('hashchange',close)});
@@ -2661,4 +2661,24 @@ PAGE_PATCHES += [
     # Inside the builder's own (function(){...})() so it can use S, fillForm, update and toast.
     ("pages/cv-builder.html", "function hasData(){ return !!(S.p.name || S.summary || S.exp.some(e => e.title)); }",
      "function hasData(){ return !!(S.p.name || S.summary || S.exp.some(e => e.title)); }" + _CV_FROM_PROFILE),
+]
+
+
+# ---------------- Admin and moderation inside the site: /moderation is a page frame under the site header, like
+# Members and Forum. The frame shows /admin (build/static/admin.html), which goes to /moderation when opened alone.
+PATCHES += [
+    ("31", "'#forums':['forums'],'#members':['members'],", "'#forums':['forums'],'#members':['members'],'#moderation':['moderation'],"),
+    ("31", "name==='forums'?'InhinyeroPH Engineering Forums':", "name==='forums'?'InhinyeroPH Engineering Forums':name==='moderation'?'Admin and moderation':"),
+    ("31", "window.IPH_BUNDLE.fill(frame,'pages/'+name+'.html',start);",
+     "if(name==='moderation')frame.src='/admin';else window.IPH_BUNDLE.fill(frame,'pages/'+name+'.html',start);"),
+]
+
+# ---------------- Member profile: the profile's own cards line up with the page edges like every other page, without
+# the extra white card, the "Member profile" heading and the "Community · Profile" label around them.
+PAGE_PATCHES += [
+    ("pages/members.html", "</body>", std_style(
+        "#sec-member-views:has(.iph-pp)>.member-section-head{display:none!important}"
+        "#memberViewBody:has(.iph-pp){padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}"
+        ".iph-editpage:has(.iph-pp)>.iph-editpage-eyebrow{display:none!important}"
+        ".iph-editpage:has(.iph-pp)>.iph-pp-back{margin:0 0 12px!important;padding:0!important}", 'iph-profile-align') + "</body>"),
 ]

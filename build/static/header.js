@@ -147,7 +147,7 @@
          <a href="#members-register">${ico('gear')}<span>Profile settings</span></a>
          <a href="/email-settings">${ico('bell')}<span>Email notifications</span></a>
          <button type="button" data-hact="saved">${ico('save')}<span>Saved posts</span></button>
-         ${u.role === 'admin' || u.role === 'moderator' ? `<a href="/admin">${ico('wrench')}<span>${u.role === 'admin' ? 'Admin and moderation' : 'Moderation'}</span></a>` : ''}
+         ${u.role === 'admin' || u.role === 'moderator' ? `<a href="#moderation">${ico('wrench')}<span>${u.role === 'admin' ? 'Admin and moderation' : 'Moderation'}</span></a>` : ''}
          <div class="sep"></div><button type="button" data-hact="signout">${ico('out')}<span>Sign out</span></button>`
       : `<h2>Your account</h2><button type="button" data-hact="signin">${ico('in')}<span>Sign in</span></button>
          <a href="#members-register">${ico('plus')}<span>Register</span></a>`;
