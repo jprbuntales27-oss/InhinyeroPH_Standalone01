@@ -109,6 +109,7 @@
     connect_request: ['#0071e3', '<path d="M15 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="8.5" cy="7" r="3.5"/><path d="M19 8v6m3-3h-6"/>'],
     connect_accept: ['#1e8e3e', '<path d="M15 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="8.5" cy="7" r="3.5"/><path d="m16 11 2 2 4-4"/>'],
     feed_post: ['#0071e3', '<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>'],
+    feed_share: ['#0b8f6a', '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>'],
     forum_post: ['#8e44ad', '<path d="M3 4h14v11H9l-6 4zM19 8h2v11h-3l-4 3v-4"/>'],
     announcement: ['#e8710a', '<path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/>'],
     message: ['#0071e3', '<path d="M12 2.5 19.8 7v9L12 20.5l-3.1-1.8L4.5 21.5l.9-4.8L4.2 16V7Z"/>'],
@@ -130,6 +131,7 @@
       case 'connect_request': return `${who} wants to connect with you.`;
       case 'connect_accept': return `${who} accepted your connection request. You can now message each other.`;
       case 'feed_post': return `${who} shared a new post${q ? ': ' + q : '.'}`;
+      case 'feed_share': return `${who} shared your post${q ? ': ' + q : '.'}`;
       case 'forum_post': return `${who} started a forum discussion${q ? ': ' + q : '.'}`;
       case 'message': return `${who} sent you a message${q ? ': ' + q : '.'}`;
       case 'group_message': { const [g, t] = splitReact(n.text); return `${who} sent a message in <b>${esc(g || 'a group chat')}</b>${t ? ': “' + esc(t) + '”' : '.'}`; }
@@ -257,7 +259,7 @@
   function follow(n) {
     close();
     switch (n.type) {
-      case 'feed_post': case 'feed_comment': case 'comment_reply': case 'feed_reaction': case 'comment_reaction': go('#post-' + n.target); break;
+      case 'feed_post': case 'feed_share': case 'feed_comment': case 'comment_reply': case 'feed_reaction': case 'comment_reaction': go('#post-' + n.target); break;
       case 'forum_reply': case 'forum_vote': openThread(n.target); break;
       case 'forum_post': openThread(n.target); break;
       case 'group_message': if (window.IPH_MESSENGER && window.IPH_MESSENGER.openThreadId) window.IPH_MESSENGER.openThreadId(n.target); break;

@@ -2682,3 +2682,22 @@ PAGE_PATCHES += [
         ".iph-editpage:has(.iph-pp)>.iph-editpage-eyebrow{display:none!important}"
         ".iph-editpage:has(.iph-pp)>.iph-pp-back{margin:0 0 12px!important;padding:0!important}", 'iph-profile-align') + "</body>"),
 ]
+
+# Forum list: trending discussions first. The server sends buzz (replies and Helpful votes from others in the
+# last 48 hours, worker forumPayload). With the default "Latest activity" order and no search, up to 3 threads
+# with buzz >= 5 move to the top, marked Trending, like the feed's "For you".
+PATCHES += [
+    ('32', "hot:(a,b)=>hot(b)-hot(a)}[sort]);\n  return l}",
+     "hot:(a,b)=>hot(b)-hot(a)}[sort]);\n"
+     "  l.forEach(t=>t.trending=false);"
+     "if(sort==='activity'&&!q){const tr=l.filter(t=>(t.buzz||0)>=5).sort((a,b)=>b.buzz-a.buzz||b.last-a.last).slice(0,3);"
+     "if(tr.length){tr.forEach(t=>t.trending=true);return [...tr,...l.filter(t=>!t.trending)]}}\n  return l}"),
+    ('32', 'stBadge(t.status)}${esc(t.title)}${t.sample',
+     'stBadge(t.status)}${t.trending?\'<span class="iph-trending">Trending</span>\':\'\'}${esc(t.title)}${t.sample'),
+]
+PAGE_PATCHES += [
+    ("pages/forums.html", "</head>",
+     "<style id=\"iph-forum-trending\">.iph-trending{display:inline-flex;align-items:center;gap:3px;margin-right:6px;padding:0 7px;border-radius:99px;"
+     "background:#fff1e6;color:#b4500a;font-size:10.5px;font-weight:650;line-height:17px;vertical-align:2px}"
+     ".iph-trending::before{content:\"\";width:6px;height:6px;border-radius:50%;background:#f07b16}</style></head>"),
+]

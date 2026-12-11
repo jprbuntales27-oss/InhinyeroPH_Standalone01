@@ -52,6 +52,8 @@
     save: '<path d="M6 3h12v18l-6-4-6 4z"/>',
     like: '<path d="M7 10v11H3V10zM7 10l4-7c2 0 3 1.5 2.5 4L13 10h6a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 21H7"/>',
     comment: '<path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.6A8 8 0 1 1 21 12z"/>',
+    send: '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',
+    repost: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
     share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
     ask: '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 1 1 4.1 2.8c-.8.4-1.2 1-1.2 1.9V14M12 17.5h0"/>',
     article: '<path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/>',
@@ -230,7 +232,7 @@
       ${opts.shared ? '<div class="iphf-shared-label">Shared post</div>' : ''}
       <div class="iphf-post-head">${profLink(a, avatar(a), true)}<div class="iphf-meta"><strong>${profLink(a, esc(handle(a)))}</strong>${roleBadge(a)}
         <div class="iphf-sub">${esc(headline(a))}</div>
-        <div class="iphf-sub" title="${esc(fullDate(p.created))}">${p.trending ? '<span class="iphf-trending">Trending</span> ' : ''}${esc(kind.meta)} · ${esc(p.discipline)} · ${esc(ago(p.created))}${p.edited ? ' · Edited' : ''}</div></div>
+        <div class="iphf-sub" title="${esc(fullDate(p.created))}">${p.trending ? '<span class="iphf-trending">Trending</span> ' : ''}${p.repost ? 'Shared a post' : esc(kind.meta)} · ${esc(p.discipline)} · ${esc(ago(p.created))}${p.edited ? ' · Edited' : ''}</div></div>
         ${st === 'none' ? '<button class="iphf-conn" type="button" data-act="connect">+ Connect</button>'
           : st === 'out' ? '<button class="iphf-conn pending" type="button" disabled>Pending</button>'
           : st === 'in' ? '<button class="iphf-conn accept" type="button" data-act="accept">Accept</button>' : ''}
@@ -242,19 +244,34 @@
         ${p.kind === 'tool' ? (p.tool && p.tool !== '*'
           ? `<a class="iphf-attach" href="#sizecalc-tool-${esc(p.tool)}">${ico('calc')}<span><b>Open the tool</b><span>Use it now in Engineering Tools</span></span><span class="arrow">${ico('arrow')}</span></a>`
           : `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Engineering Tools</b><span>See the full list of tools</span></span><span class="arrow">${ico('arrow')}</span></a>`) : ''}
+        ${p.repost ? repostHtml(p.repost) : ''}
         ${p.kind === 'calculation' ? `<a class="iphf-attach" href="#calculators">${ico('calc')}<span><b>Check it with Engineering Tools</b><span>Open the InhinyeroPH calculators</span></span><span class="arrow">${ico('arrow')}</span></a>` : ''}
       </div>
       ${p.photo ? `<button class="iphf-photo" type="button" data-act="photo" aria-label="View photo full size"><img src="${photoUrl(p.photo)}" width="${+p.photo.w || 1}" height="${+p.photo.h || 1}" alt="Photo shared by ${esc(handle(a))}" loading="lazy" decoding="async"></button>` : ''}
       ${p.video ? `<div class="iphf-video"><video controls playsinline preload="metadata" width="${+p.video.w || 16}" height="${+p.video.h || 9}"${p.video.poster ? ` poster="${photoUrl({ id: p.video.poster })}"` : ''} src="${videoUrl(p.video)}" aria-label="Video shared by ${esc(handle(a))}"></video></div>` : ''}
-      <div class="iphf-counts">${reactSummary(p)}${forum ? `<button type="button" data-act="comments">${p.replies || 0} ${p.replies === 1 ? 'reply' : 'replies'}</button>` : `<button type="button" data-act="comments">${p.comments} ${p.comments === 1 ? 'comment' : 'comments'}</button>`}</div>
+      <div class="iphf-counts">${reactSummary(p)}${forum ? `<button type="button" data-act="comments">${p.replies || 0} ${p.replies === 1 ? 'reply' : 'replies'}</button>` : `<button type="button" data-act="comments">${p.comments} ${p.comments === 1 ? 'comment' : 'comments'}</button>`}${p.shares ? `<span class="iphf-shares">${p.shares} ${p.shares === 1 ? 'share' : 'shares'}</span>` : ''}</div>
       <div class="iphf-actions">
         ${reactButton(p)}
         ${forum ? `<button type="button" class="${isOpen ? 'on' : ''}" data-act="comments" aria-expanded="${isOpen}">${ico('forum')}Reply</button>` : `<button type="button" class="${isOpen ? 'on' : ''}" data-act="comments" aria-expanded="${isOpen}">${ico('comment')}Comment</button>`}
-        <button type="button" data-act="share">${ico('share')}Share</button>
+        <button type="button" data-act="share" aria-haspopup="menu">${ico('share')}Share</button>
         <button type="button" class="${isSaved ? 'on' : ''}" data-act="save" aria-pressed="${isSaved}">${ico('save')}${isSaved ? 'Saved' : 'Save'}</button>
       </div>
       ${isOpen ? (forum ? forumRepliesHtml(p) : commentsHtml(p)) : ''}
     </article>`;
+  }
+
+  // A shared post inside a share: a compact copy of the original. Clicking it opens the original post.
+  function repostHtml(o) {
+    if (!o || o.gone) return '<div class="iphf-repost gone">This post is no longer available.</div>';
+    const a = author(o.author), long = o.body.length > 280;
+    return `<div class="iphf-repost" role="link" tabindex="0" data-orig="${esc(o.id)}" aria-label="Open the post shared from ${esc(handle(a))}">
+      <div class="iphf-repost-head">${avatar(a, 'sm')}<span><b>${esc(handle(a))}</b>${roleBadge(a)}<span class="iphf-sub">${esc(o.discipline)} · ${esc(ago(o.created))}</span></span></div>
+      ${o.title ? `<h4>${esc(o.title)}</h4>` : ''}
+      ${o.body ? `<div class="iphf-text clamp">${richText(long ? o.body.slice(0, 280) + '…' : o.body)}</div>` : ''}
+      ${o.photo ? `<img class="iphf-repost-media" src="${photoUrl(o.photo)}" width="${+o.photo.w || 1}" height="${+o.photo.h || 1}" alt="" loading="lazy" decoding="async">` : ''}
+      ${o.video ? `<video class="iphf-repost-media" controls playsinline preload="metadata" src="${videoUrl(o.video)}"${o.video.poster ? ` poster="${photoUrl({ id: o.video.poster })}"` : ''}></video>` : ''}
+      ${o.kind === 'forum' ? `<span class="iphf-sub">${ico('forum')} Forum discussion</span>` : ''}
+    </div>`;
   }
 
   // ---------------------------------------------------------------- reactions
@@ -864,6 +881,137 @@
     }
   }
 
+  // Share menu: Share now (repost as is), Share with a comment, Send in Messenger (one or more people or groups),
+  // Copy link. Sharing a share shares the original post.
+  const shareTarget = p => (p.repost && !p.repost.gone ? p.repost : p);
+  function openShareMenu(btn, p) {
+    closeMenu();
+    const o = shareTarget(p), gone = p.repost && p.repost.gone;
+    const items = gone ? [['link', 'Copy link', 'copy']] : [
+      ['repost', 'Share now', 'now', 'Post it to the feed right away'],
+      ['edit', 'Share with a comment', 'comment', 'Add your own insight on top'],
+      ['send', 'Send in Messenger', 'send', 'To one or more connections or groups'],
+      ['link', 'Copy link', 'copy', 'Paste it anywhere'],
+    ];
+    menuEl = document.createElement('div');
+    menuEl.className = 'iphf-menu iphf-share-menu'; menuEl.setAttribute('role', 'menu');
+    menuEl.innerHTML = items.map(([i, n, a, sub]) => `<button type="button" role="menuitem" data-smenu="${a}">${ico(i)}<span><b>${esc(n)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`).join('');
+    root.appendChild(menuEl);
+    const r = btn.getBoundingClientRect(), base = root.getBoundingClientRect();
+    root.style.position = 'relative';
+    const below = r.bottom - base.top + 4, h = menuEl.offsetHeight;
+    menuEl.style.top = (r.bottom + h + 8 > window.innerHeight ? r.top - base.top - h - 4 : below) + 'px';
+    menuEl.style.left = Math.max(8, Math.min(r.left - base.left, root.clientWidth - menuEl.offsetWidth - 8)) + 'px';
+    menuEl.querySelector('button').focus();
+    menuEl.addEventListener('click', e => {
+      const a = e.target.closest('[data-smenu]')?.dataset.smenu;
+      if (!a) return;
+      closeMenu();
+      if (a === 'copy') share(o);
+      if (a === 'now') shareNow(o);
+      if (a === 'comment') shareWithComment(o);
+      if (a === 'send') sendInMessenger(o);
+    });
+  }
+  async function postShare(o, body) {
+    const r = await api('POST', '/api/feed/posts', { kind: 'post', repost: o.id, discipline: o.discipline, body: M() ? M().encode(body) : body });
+    Object.assign(S.authors, r.authors || {});
+    updatePost(o.id, x => { x.shares = (x.shares || 0) + 1; });
+    if (S.tab === 'all' && !S.discipline && !S.tag && !S.q) { S.posts = [r.post, ...S.posts.filter(x => x.id !== r.post.id)]; renderFeed(); }
+    if (S.sidebars && S.sidebars.me) { S.sidebars.me.posts++; renderProfile(); }
+    return r.post;
+  }
+  async function shareNow(o) {
+    if (!needUser()) return;
+    try { await postShare(o, ''); toast('Shared to the feed.'); window.scrollTo({ top: root.offsetTop - 80, behavior: 'smooth' }); }
+    catch (x) { toast(x.status === 401 ? 'Your session has ended. Please sign in again.' : x.message); }
+  }
+  function shareWithComment(o) {
+    if (!needUser()) return;
+    const d = dialog('Share with a comment', `<form id="iphfShareC" novalidate>
+      <label class="iphf-field"><span>Your comment</span><textarea name="body" maxlength="3000" placeholder="What do you think? Add your insight, a tip or why it matters…"></textarea></label>
+      <div class="iphf-share-prev">${repostHtml(o)}</div>
+      <p class="iphf-err" hidden></p>
+      <div class="iphf-dactions"><button type="button" class="cancel" data-close>Cancel</button><button type="submit" class="go">Share</button></div></form>`);
+    const f = d.querySelector('form'), err = d.querySelector('.iphf-err'), btn = d.querySelector('.go');
+    if (window.IPH_EMOJI) window.IPH_EMOJI.attach(f.body);
+    if (M() && M().attach) M().attach(f.body);
+    f.body.focus();
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      btn.disabled = true; btn.textContent = 'Sharing…'; err.hidden = true;
+      try { await postShare(o, f.body.value.trim()); d.close(); toast('Shared to the feed.'); window.scrollTo({ top: root.offsetTop - 80, behavior: 'smooth' }); }
+      catch (x) { btn.disabled = false; btn.textContent = 'Share'; err.textContent = x.status === 401 ? 'Your session has ended. Please sign in again.' : x.message; err.hidden = false; }
+    });
+  }
+  async function sendInMessenger(o) {
+    if (!needUser()) return;
+    const url = window.IPH_ROUTE ? window.IPH_ROUTE.url('#post-' + o.id) : location.origin + '/#post-' + o.id;
+    const d = dialog('Send in Messenger', `<form id="iphfSend" novalidate>
+      <label class="iphf-send-q">${ico('search')}<input type="search" name="q" placeholder="Search your connections and groups" autocomplete="off" aria-label="Search your connections and groups"></label>
+      <div class="iphf-send-chosen" aria-live="polite"></div>
+      <div class="iphf-send-list" role="group" aria-label="Choose who to send it to"><div class="iphf-loading"><span class="iphf-spin"></span>Loading…</div></div>
+      <label class="iphf-field"><span>Message <small>(optional)</small></span><textarea name="note" maxlength="1500" rows="2" placeholder="Add a message…"></textarea></label>
+      <div class="iphf-share-prev">${repostHtml(o)}</div>
+      <p class="iphf-err" hidden></p>
+      <div class="iphf-dactions"><button type="button" class="cancel" data-close>Cancel</button><button type="submit" class="go" disabled>Send</button></div></form>`);
+    const f = d.querySelector('form'), list = d.querySelector('.iphf-send-list'), chosenEl = d.querySelector('.iphf-send-chosen');
+    const err = d.querySelector('.iphf-err'), btn = d.querySelector('.go');
+    const chosen = new Map(); // key -> { key, name, photo, threadId | to }
+    let convs = [], people = [], timer = 0;
+    const keyOf = x => x.threadId ? 't:' + x.threadId : 'u:' + x.to;
+    const row = x => `<label class="iphf-send-row"><input type="checkbox" value="${esc(x.key)}"${chosen.has(x.key) ? ' checked' : ''}>
+      ${x.group ? `<span class="iphf-av sm iphf-av-group" aria-hidden="true">${ico('user')}</span>` : avatar(x.person, 'sm')}
+      <span class="iphf-send-name"><b>${esc(x.name)}</b><small>${esc(x.sub || '')}</small></span></label>`;
+    const draw = () => {
+      const q = f.q.value.trim().toLowerCase();
+      const seen = new Set(), all = [];
+      for (const x of [...convs, ...people]) { if (seen.has(x.key) || (x.username && seen.has('u:' + x.username))) continue; seen.add(x.key); if (x.username) seen.add('u:' + x.username); all.push(x); }
+      const shown = q ? all.filter(x => x.name.toLowerCase().includes(q) || (x.username || '').includes(q)) : all;
+      list.innerHTML = shown.length ? shown.slice(0, 40).map(row).join('')
+        : `<p class="iphf-sub" style="padding:10px 4px">${all.length || q ? 'No one matches.' : 'You can send posts to your connections. Connect with members to message them.'}</p>`;
+      drawChosen();
+    };
+    const drawChosen = () => {
+      list.querySelectorAll('input[type=checkbox]').forEach(c => { c.checked = chosen.has(c.value); });
+      chosenEl.innerHTML = [...chosen.values()].map(x => `<span class="iphf-chip">${esc(x.name)}<button type="button" data-unchoose="${esc(x.key)}" aria-label="Remove ${esc(x.name)}">×</button></span>`).join('');
+      btn.disabled = !chosen.size; btn.textContent = chosen.size > 1 ? `Send to ${chosen.size}` : 'Send';
+    };
+    const byKey = k => [...convs, ...people].find(x => x.key === k);
+    list.addEventListener('change', e => { const c = e.target.closest('input[type=checkbox]'); if (!c) return; const x = byKey(c.value); if (c.checked && x) chosen.set(x.key, x); else chosen.delete(c.value); drawChosen(); });
+    chosenEl.addEventListener('click', e => { const b = e.target.closest('[data-unchoose]'); if (b) { chosen.delete(b.dataset.unchoose); drawChosen(); } });
+    const fromPeople = arr => arr.map(pp => ({ to: pp.username, key: 'u:' + pp.username, username: pp.username, name: pp.name || '@' + pp.username, sub: pp.title || pp.discipline || '', person: pp }));
+    f.q.addEventListener('input', () => {
+      clearTimeout(timer); draw();
+      const q = f.q.value.trim();
+      if (q.length >= 2) timer = setTimeout(async () => { try { const r = await api('GET', '/api/dm/people?q=' + encodeURIComponent(q)); people = [...people, ...fromPeople(r.people || [])]; draw(); } catch (_) {} }, 250);
+    });
+    f.q.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+    try {
+      const [t, pp] = await Promise.all([api('GET', '/api/dm/threads'), api('GET', '/api/dm/people')]);
+      convs = (t.threads || []).filter(x => x.with && !x.with.gone).map(x => x.with.group
+        ? { threadId: x.id, key: 't:' + x.id, group: true, name: x.with.name || 'Group chat', sub: x.with.title || 'Group' }
+        : { to: x.with.username, key: 'u:' + x.with.username, username: x.with.username, name: x.with.name || '@' + x.with.username, sub: x.with.title || x.with.discipline || '', person: x.with });
+      people = fromPeople(pp.people || []);
+      draw();
+    } catch (x) { list.innerHTML = `<p class="iphf-err">${esc(x.message)}</p>`; }
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!chosen.size) return;
+      const note = f.note.value.trim(), body = (note ? note + '\n' : '') + url;
+      btn.disabled = true; err.hidden = true;
+      const failed = [];
+      let sent = 0;
+      for (const x of chosen.values()) {
+        btn.textContent = `Sending… ${sent + 1}/${chosen.size}`;
+        try { await api('POST', '/api/dm/messages', x.threadId ? { threadId: x.threadId, body } : { to: x.to, body }); sent++; chosen.delete(x.key); }
+        catch (y) { failed.push(`${x.name}: ${y.message}`); }
+      }
+      if (!failed.length) { d.close(); toast(sent === 1 ? 'Sent in Messenger.' : `Sent to ${sent} conversations in Messenger.`); return; }
+      draw(); err.textContent = (sent ? `Sent to ${sent}. ` : '') + 'Not sent to ' + failed.join('; '); err.hidden = false;
+    });
+  }
+
   // ---------------------------------------------------------------- events
   // Touch: hold Like to pick a reaction. Mouse users get the picker on hover, keyboard users on Tab.
   let holdTimer = 0;
@@ -880,11 +1028,14 @@
   document.addEventListener('pointerdown', e => { if (!e.target.closest('.iphf-react')) closeTrays(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTrays(); });
 
+  root.addEventListener('keydown', e => { const o = e.key === 'Enter' && e.target.closest && e.target.closest('[data-orig]'); if (o && e.target === o) location.hash = '#post-' + o.dataset.orig; });
   root.addEventListener('click', async e => {
     const t = e.target;
     if (menuEl && !t.closest('.iphf-menu')) closeMenu();
     let el;
     if ((el = t.closest('[data-profile]'))) { if (window.IPH_CONNECT) window.IPH_CONNECT.openProfile(el.dataset.profile); return; }
+    // The shared post inside a share opens the original (not when using its video or a link in it).
+    if ((el = t.closest('[data-orig]')) && !t.closest('a, video, button')) { location.hash = '#post-' + el.dataset.orig; return; }
     if ((el = t.closest('[data-signin]'))) { signIn(); return; }
     if ((el = t.closest('[data-signout]'))) {
       el.disabled = true;
@@ -946,7 +1097,7 @@
     if (!p) return;
     if (act === 'menu') { openMenu(el, p); return; }
     if (act === 'more') { S.expanded.has(p.id) ? S.expanded.delete(p.id) : S.expanded.add(p.id); redrawPost(p.id); return; }
-    if (act === 'share') { share(p); return; }
+    if (act === 'share') { openShareMenu(el, p); return; }
     if (act === 'photo') { viewPhoto(p); return; }
     if (act === 'save') {
       saved = saved.includes(p.id) ? saved.filter(x => x !== p.id) : [...saved, p.id]; writeList(KEY_SAVED, saved);

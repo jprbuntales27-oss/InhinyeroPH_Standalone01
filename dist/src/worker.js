@@ -835,9 +835,14 @@ function authorView(row, prefix = 'a_') {
 // The whole forum in one response. Fine while the community is small; paginate once it grows.
 async function forumPayload(env, user) {
   const db = env.DB;
+  const since = Date.now() - 2 * DAY;
   const [threads, replies, counts, mine] = await db.batch([
-    db.prepare(`SELECT t.*, u.id AS a_id, u.username AS a_username, u.profile AS a_profile, u.role AS a_role
-      FROM forum_threads t LEFT JOIN users u ON u.id = t.author_id WHERE t.deleted = 0 ORDER BY t.created_at DESC`),
+    // buzz: replies and Helpful votes from others in the last 48 hours; the Forum page lists high-buzz threads first.
+    db.prepare(`SELECT t.*, u.id AS a_id, u.username AS a_username, u.profile AS a_profile, u.role AS a_role,
+        (SELECT COUNT(*) FROM forum_replies r WHERE r.thread_id = t.id AND r.deleted = 0 AND r.created_at > ?1 AND r.author_id != t.author_id)
+        + (SELECT COUNT(*) FROM forum_votes v JOIN forum_replies r ON r.id = v.reply_id
+            WHERE r.thread_id = t.id AND r.deleted = 0 AND v.created_at > ?1 AND v.user_id != r.author_id) AS buzz
+      FROM forum_threads t LEFT JOIN users u ON u.id = t.author_id WHERE t.deleted = 0 ORDER BY t.created_at DESC`).bind(since),
     db.prepare(`SELECT r.*, u.id AS a_id, u.username AS a_username, u.profile AS a_profile, u.role AS a_role
       FROM forum_replies r JOIN forum_threads t ON t.id = r.thread_id LEFT JOIN users u ON u.id = r.author_id
       WHERE r.deleted = 0 AND t.deleted = 0 ORDER BY r.created_at`),
@@ -854,7 +859,7 @@ async function forumPayload(env, user) {
     threads: threads.results.map(t => ({
       id: t.id, author: authorView({ ...t, a_id: t.author_id }), forum: t.forum, sub: t.sub, title: t.title, body: t.body,
       standard: t.standard, tags: safeJsonArray(t.tags), stage: t.stage, jurisdiction: t.jurisdiction, params: t.params,
-      closed: !!t.closed, accepted: t.accepted_reply_id || null, views: t.views, created: t.created_at,
+      closed: !!t.closed, accepted: t.accepted_reply_id || null, views: t.views, created: t.created_at, buzz: t.buzz || 0,
     })),
     replies: byThread,
     myVotes: mine.results.map(r => r.reply_id),
@@ -1537,6 +1542,7 @@ const FEED_SELECT = `SELECT p.*,
     (SELECT COUNT(*) FROM feed_reactions x WHERE x.post_id = p.id) AS helpful,
     (SELECT COUNT(*) FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0) AS ncomments,
     (SELECT COUNT(*) FROM forum_replies fr WHERE p.thread_id IS NOT NULL AND fr.thread_id = p.thread_id AND fr.deleted = 0) AS nreplies,
+    (SELECT COUNT(*) FROM feed_posts s WHERE s.repost_id = p.id AND s.deleted = 0) AS nshares,
     (SELECT x.kind FROM feed_reactions x WHERE x.post_id = p.id AND x.user_id = ?) AS my_kind,
     (SELECT json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(x.kind = '${k}')`).join(', ')}) FROM feed_reactions x WHERE x.post_id = p.id) AS rkinds
   FROM feed_posts p`;
@@ -1678,7 +1684,19 @@ function feedPostView(r, user) {
     photo: r.photo_id ? { id: r.photo_id, w: r.photo_w, h: r.photo_h } : null,
     video: r.video_id ? { id: r.video_id, w: r.video_w, h: r.video_h, poster: r.video_poster || null } : null,
     tool: r.tool_ref || null, thread: r.thread_id || null, replies: r.thread_id ? (r.nreplies || 0) : 0,
+    shares: r.nshares || 0, repost: r.repost_id || null,
   };
+}
+
+// Shares: put the shared post (or { id, gone: true } once it is deleted) in each share's `repost`. Returns its authors.
+async function withReposts(env, posts, user) {
+  const ids = [...new Set(posts.map(p => p.repost).filter(Boolean))];
+  if (!ids.length) return [];
+  const rows = await env.DB.prepare(`${FEED_SELECT} WHERE p.id IN (${ids.map(() => '?').join(',')}) AND p.deleted = 0`).bind(user ? user.id : '', ...ids).all();
+  const map = Object.fromEntries(rows.results.map(r => [r.id, feedPostView(r, user)]));
+  await freshMentions(env, Object.values(map), ['body']);
+  for (const p of posts) if (p.repost) p.repost = map[p.repost] || { id: p.repost, gone: true };
+  return Object.values(map).map(o => o.author);
 }
 
 async function feedList(req, env, url) {
@@ -1729,7 +1747,7 @@ async function feedList(req, env, url) {
   }
   await freshMentions(env, posts, ['body']);
   const out = { posts, hasMore, role: user ? user.role : 'guest' };
-  let authorIds = posts.map(p => p.author);
+  let authorIds = posts.map(p => p.author).concat(await withReposts(env, posts, user));
 
   if (q.get('sidebars') === '1') {
     const monthAgo = Date.now() - 30 * DAY;
@@ -1773,6 +1791,7 @@ async function feedMix(env, user, seed, page) {
       (SELECT COUNT(*) FROM feed_reactions x WHERE x.post_id = p.id) AS helpful,
       (SELECT COUNT(*) FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0) AS ncomments,
       (SELECT COUNT(*) FROM forum_replies fr WHERE p.thread_id IS NOT NULL AND fr.thread_id = p.thread_id AND fr.deleted = 0) AS nreplies,
+      (SELECT COUNT(*) FROM feed_posts s WHERE s.repost_id = p.id AND s.deleted = 0) AS nshares,
       (SELECT x.kind FROM feed_reactions x WHERE x.post_id = p.id AND x.user_id = ?1) AS my_kind,
       (SELECT json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(x.kind = '${k}')`).join(', ')}) FROM feed_reactions x WHERE x.post_id = p.id) AS rkinds,
       max(p.created_at, COALESCE(p.edited_at, 0),
@@ -1812,7 +1831,8 @@ async function feedOne(env, id, user) {
   if (!r) fail(404, 'That post no longer exists.');
   const post = feedPostView(r, user);
   await freshMentions(env, [post], ['body']);
-  return { post, authors: await feedAuthors(env, [post.author]) };
+  const more = await withReposts(env, [post], user);
+  return { post, authors: await feedAuthors(env, [post.author, ...more]) };
 }
 
 function feedFields(b, kind, hasPhoto = false) {
@@ -1830,7 +1850,7 @@ function feedFields(b, kind, hasPhoto = false) {
 async function feedCreate(req, env) {
   const user = await requireUser(req, env);
   needName(user);
-  const b = await readJson(req);
+  let b = await readJson(req);
   const kind = Object.hasOwn(FEED_KINDS, b.kind) ? b.kind : 'post';
   let photo = null;
   if (b.photo != null && b.photo !== '') {
@@ -1848,7 +1868,17 @@ async function feedCreate(req, env) {
       poster = await env.DB.prepare('SELECT id FROM feed_photos WHERE id = ? AND owner_id = ? AND post_id IS NULL').bind(b.poster, user.id).first();
     }
   }
-  const f = feedFields(b, kind, !!(photo || video));
+  // Sharing a post: Share now (no text) or Share with a comment. A share of a share shares the original.
+  let repost = null;
+  if (b.repost != null && b.repost !== '') {
+    if (photo || video || kind !== 'post') fail(400, 'A shared post cannot have its own photo or video.');
+    if (typeof b.repost !== 'string' || !FEED_ID.test(b.repost)) fail(400, 'That post is not valid.');
+    repost = await env.DB.prepare('SELECT id, author_id, discipline, tag, title, body, repost_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(b.repost).first();
+    if (repost && repost.repost_id) repost = await env.DB.prepare('SELECT id, author_id, discipline, tag, title, body, repost_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(repost.repost_id).first();
+    if (!repost) fail(404, 'That post no longer exists.');
+    b = { ...b, title: '', discipline: FEED_DISCIPLINES.includes(b.discipline) ? b.discipline : repost.discipline, tag: b.tag || repost.tag };
+  }
+  const f = feedFields(b, kind, !!(photo || video || repost));
   // Admins can post as InhinyeroPH (the official account), e.g. a welcome or an announcement.
   const official = !!b.official && user.role === 'admin', authorId = official ? FEED_SYSTEM : user.id;
   const { text: fbody, ids: mentioned } = await saveMentions(env, f.body);
@@ -1859,17 +1889,18 @@ async function feedCreate(req, env) {
   await note(env, `feed-post-day:${user.id}`);
   const id = newId('f'), now = Date.now();
   const insert = env.DB.prepare(`INSERT INTO feed_posts (id, author_id, kind, discipline, title, body, tag, photo_id, photo_w, photo_h,
-      video_id, video_w, video_h, video_poster, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      video_id, video_w, video_h, video_poster, created_at, updated_at, repost_id)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(id, authorId, kind, f.discipline, f.title, f.body, f.tag, photo ? photo.id : null, photo ? photo.width : null, photo ? photo.height : null,
-      video ? video.id : null, video ? video.width : null, video ? video.height : null, poster ? poster.id : null, now, now);
+      video ? video.id : null, video ? video.width : null, video ? video.height : null, poster ? poster.id : null, now, now, repost ? repost.id : null);
   const stmts = [insert];
   if (photo) stmts.push(env.DB.prepare('UPDATE feed_photos SET post_id = ? WHERE id = ?').bind(id, photo.id));
   if (video) stmts.push(env.DB.prepare('UPDATE feed_videos SET post_id = ? WHERE id = ?').bind(id, video.id));
   if (poster) stmts.push(env.DB.prepare('UPDATE feed_photos SET post_id = ? WHERE id = ?').bind(id, poster.id));
   await env.DB.batch(stmts);
   let notified = 0;
-  if (!official) await notifyConnections(env, user.id, 'feed_post', id, f.title || f.body);
+  if (repost) await notifyOwner(env, repost.author_id, 'feed_share', official ? FEED_SYSTEM : user.id, id, repost.title || repost.body);
+  if (!official) await notifyConnections(env, user.id, 'feed_post', id, f.title || f.body || (repost && (repost.title || repost.body)));
   else if (b.notifyAll) {
     // The same as an admin announcement: every active member gets a notification that opens the post.
     const say = String(f.title || f.body || 'New post from InhinyeroPH').replace(/\s+/g, ' ').trim().slice(0, 300);
@@ -2062,10 +2093,10 @@ async function feedPhotoGet(env, id) {
 
 async function feedEdit(req, env, id) {
   const user = await requireUser(req, env);
-  const row = (await env.DB.prepare('SELECT author_id, kind, body, photo_id, video_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
+  const row = (await env.DB.prepare('SELECT author_id, kind, body, photo_id, video_id, repost_id FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first()) || fail(404, 'That post no longer exists.');
   if (row.author_id !== user.id) fail(403, 'You can only edit your own posts.');
   if (row.kind === 'forum') fail(400, 'This post is a forum discussion. Open it in the Forum to change it.');
-  const f = feedFields(await readJson(req), row.kind, !!(row.photo_id || row.video_id));
+  const f = feedFields(await readJson(req), row.kind, !!(row.photo_id || row.video_id || row.repost_id));
   const { text: fbody, ids: mentioned } = await saveMentions(env, f.body);
   f.body = fbody;
   const now = Date.now();
@@ -2596,7 +2627,7 @@ async function mentionSearch(req, env, url) {
 
 const NOTIF_TYPES = ['connect_request', 'connect_accept', 'feed_post', 'forum_post', 'announcement', 'message',
   'feed_comment', 'feed_reaction', 'comment_reaction', 'forum_reply', 'forum_vote', 'group_message', 'mention',
-  'rec_request', 'rec_received', 'rec_approved', 'comment_reply'];
+  'rec_request', 'rec_received', 'rec_approved', 'comment_reply', 'feed_share'];
 const REACT_LABEL = { like: 'Like', celebrate: 'Appreciate', support: 'Support', love: 'Love', insightful: 'Brilliant', eureka: 'Eureka!', funny: 'Smile' };
 const NOTIF_ID = "'o' || lower(hex(randomblob(10)))";
 const clip = (v, n) => mentionPlain(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -2824,6 +2855,7 @@ function pushPayload(n, type, target, actor) {
     case 'connect_accept': body = 'Accepted your connection request. You can now message each other.'; break;
     case 'feed_comment': body = 'Commented on your post' + q(n.text); break;
     case 'comment_reply': body = 'Replied to your comment' + q(n.text); break;
+    case 'feed_share': body = 'Shared your post' + q(n.text); break;
     case 'forum_reply': body = 'Replied to your forum discussion' + q(n.text); break;
     case 'forum_vote': body = 'Found your forum reply helpful' + q(n.text); break;
     case 'feed_reaction': case 'comment_reaction':
