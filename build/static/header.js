@@ -236,7 +236,7 @@
   function drawSearch(q, res, loading) {
     const ql = q.toLowerCase();
     const pages = q ? PAGES.filter(i => i[0].toLowerCase().includes(ql)).slice(0, 4) : PAGES.slice(0, 6);
-    if (!q) { searchMenu.innerHTML = `<h2>Quick access</h2>` + pages.map(link).join(''); return; }
+    if (!q) { searchMenu.innerHTML = ''; return; }
     let html = '';
     if (res && res.people.length) html += `<h2>Members</h2>` + res.people.map(personRow).join('');
     if (res && res.threads.length) html += `<h2>Forum</h2>` + res.threads.map(threadRow).join('');
@@ -247,23 +247,29 @@
     if (q.length >= 2) html += `<div class="sep"></div><button type="button" data-hact="search" data-q="${esc(q)}">${ico('search')}<span>See all posts matching <span class="q">“${esc(q)}”</span></span></button>`;
     searchMenu.innerHTML = html;
   }
+  // The menu opens only once something is typed (no "quick access" list on an empty box).
+  let pending = null;
+  async function fetchSearch(q, seq) {
+    let res;
+    try {
+      const r = await fetch('/api/search?q=' + encodeURIComponent(q), { credentials: 'same-origin' });
+      const j = await r.json();
+      res = r.ok ? { q, people: j.people || [], threads: j.threads || [], posts: j.posts || [] } : { q, people: [], threads: [], posts: [] };
+    } catch (_) { res = { q, people: [], threads: [], posts: [] }; }
+    if (seq === searchSeq) { lastRes = res; if (search.value.trim() === q) { searchMenu.hidden = false; search.setAttribute('aria-expanded', 'true'); drawSearch(q, res, false); } }
+    return res;
+  }
   function updateSearch() {
     closeMenus(search);
     const q = search.value.trim();
+    clearTimeout(searchTimer); pending = null;
+    if (!q) { lastRes = null; searchMenu.hidden = true; search.setAttribute('aria-expanded', 'false'); drawSearch('', null, false); return; }
     searchMenu.hidden = false; search.setAttribute('aria-expanded', 'true');
-    clearTimeout(searchTimer);
     if (q.length < 2) { lastRes = null; drawSearch(q, null, false); return; }
-    drawSearch(q, lastRes && lastRes.q === q ? lastRes : null, true);
+    if (lastRes && lastRes.q === q) { drawSearch(q, lastRes, false); return; }
+    drawSearch(q, null, true);
     const seq = ++searchSeq;
-    searchTimer = setTimeout(async () => {
-      try {
-        const r = await fetch('/api/search?q=' + encodeURIComponent(q), { credentials: 'same-origin' });
-        const j = await r.json();
-        if (seq !== searchSeq) return;
-        lastRes = r.ok ? { q, people: j.people || [], threads: j.threads || [], posts: j.posts || [] } : { q, people: [], threads: [], posts: [] };
-        drawSearch(q, lastRes, false);
-      } catch (_) { if (seq === searchSeq) drawSearch(q, { people: [], threads: [], posts: [] }, false); }
-    }, 220);
+    searchTimer = setTimeout(() => { pending = fetchSearch(q, seq); }, 220);
   }
   function allPosts(q) {
     searchMenu.hidden = true; search.setAttribute('aria-expanded', 'false');
@@ -286,10 +292,14 @@
   });
   search.addEventListener('focus', updateSearch);
   search.addEventListener('input', updateSearch);
-  $('#iphhSearchForm').addEventListener('submit', e => {
-    e.preventDefault(); const q = search.value.trim(); if (!q) return;
-    const first = lastRes && lastRes.q === q && searchMenu.querySelector('.iphh-sr');
-    if (first) first.click(); else allPosts(q);
+  // Enter opens the first result. If the results are still on their way, it waits for them; with no results it
+  // leaves the "No results" message showing rather than jumping somewhere else.
+  $('#iphhSearchForm').addEventListener('submit', async e => {
+    e.preventDefault(); const q = search.value.trim(); if (q.length < 2) return;
+    if (!(lastRes && lastRes.q === q)) { clearTimeout(searchTimer); const seq = ++searchSeq; await (pending || fetchSearch(q, seq)); pending = null; }
+    if (search.value.trim() !== q) return;
+    const first = searchMenu.querySelector('.iphh-sr, a[href]');
+    if (first) first.click();
   });
 
   // Unread direct messages (messenger.js) as a red count on the Messaging icon.

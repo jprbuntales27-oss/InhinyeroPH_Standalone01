@@ -88,7 +88,11 @@
   }
   // The framed Forum and Members pages pick these up when they show (patches.py).
   function openThread(id) { try { sessionStorage.setItem('iph_open_thread', id); } catch (_) {} go('#forums'); }
-  function openProfile(username) { try { sessionStorage.setItem('iph_open_profile', username); } catch (_) {} go('#members'); }
+  // Visitors cannot open Community, so they get the member's public page (/username) instead of the sign-in screen.
+  function openProfile(username) {
+    if (!(window.IPH_ACCOUNT && window.IPH_ACCOUNT.user) && /^[A-Za-z0-9_]{3,20}$/.test(username || '')) { location.href = '/' + username.toLowerCase(); return; }
+    try { sessionStorage.setItem('iph_open_profile', username); } catch (_) {} go('#members');
+  }
   CONNECT.openThread = openThread; CONNECT.openProfile = openProfile;
 
   // ---------------------------------------------------------------- notifications

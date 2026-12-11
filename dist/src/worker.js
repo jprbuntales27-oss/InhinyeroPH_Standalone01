@@ -83,7 +83,10 @@ async function publicProfile(req, env, url, name) {
   if (!row) return null;                                   // no such member: the site, as for any unknown address
   if (name !== username) return Response.redirect(`${url.origin}/${username}${url.search}`, 301);
   const viewer = await currentUser(req, env);
-  const p = parseProfile(row.profile), own = !!viewer && viewer.id === row.id;
+  // Signed-in members see the profile inside the site (Community, with the site header, connect and message buttons):
+  // connect.js opens ?profile= once the app has loaded. The page below is for visitors and search engines.
+  if (viewer) return new Response(null, { status: 302, headers: { Location: `/?profile=${encodeURIComponent(username)}`, 'Cache-Control': 'private, no-store', Vary: 'Cookie' } });
+  const p = parseProfile(row.profile), own = false;
   if (!profileShown(row, p) && !own) return profileMissing(env);
   let state = viewer ? 'none' : 'guest';
   if (own) state = 'own';
@@ -550,29 +553,33 @@ async function deleteMe(req, env) {
 // The header search (build/static/header.js): members, Forum discussions and feed posts matching the words, a few of
 // each. Open to visitors, like the member list, the Forum and the feed. Members match on what others can see of them
 // (name, username, job title, discipline), never on private profile fields.
+// The words are looked up in the search index (migration 0028: people_fts, thread_fts, post_fts, kept up to date by
+// triggers), so a search reads only the rows that match, however large the site grows. Every word must match the start of
+// a word in the result ("libu" finds Libunao); accents are ignored; "Engr." and punctuation are dropped.
+const foldText = v => String(v || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 async function siteSearch(req, env, url) {
   const term = String(url.searchParams.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
-  if (term.length < 2) return json({ people: [], threads: [], posts: [] });
+  const words = foldText(term).split(/[^\p{L}\p{N}]+/u).filter(w => w && w !== 'engr').slice(0, 6);
+  if (term.length < 2 || !words.length) return json({ people: [], threads: [], posts: [] });
   const ip = req.headers.get('CF-Connecting-IP') || 'local';
   await throttle(env, [[`search:${ip}`, 120, 60000, 'Too many searches. Please wait a moment.']]);
   await note(env, `search:${ip}`);
-  const like = '%' + term.toLowerCase().replace(/[\\%_]/g, c => '\\' + c) + '%';
-  const J = k => `lower(COALESCE(json_extract(u.profile, '$.${k}'), ''))`;
+  const match = words.map(w => `"${w}"*`).join(' ');
   const [people, threads, posts] = await env.DB.batch([
-    env.DB.prepare(`SELECT u.id, u.username, u.role, u.profile, u.created_at, u.google_sub FROM users u
-      WHERE u.status = 'active' AND u.hidden_at = 0 AND (lower(u.username) LIKE ?1 ESCAPE '\\' OR ${J('first')} LIKE ?1 ESCAPE '\\' OR ${J('last')} LIKE ?1 ESCAPE '\\'
-        OR (${J('first')} || ' ' || ${J('last')}) LIKE ?1 ESCAPE '\\' OR ${J('discipline')} LIKE ?1 ESCAPE '\\' OR ${J('jobRole')} LIKE ?1 ESCAPE '\\' OR ${J('title')} LIKE ?1 ESCAPE '\\')
-      ORDER BY u.last_seen_at DESC LIMIT 40`).bind(like),
+    env.DB.prepare(`SELECT u.id, u.username, u.role, u.profile, u.created_at, u.google_sub
+      FROM people_fts f JOIN search_keys k ON k.id = f.rowid AND k.kind = 'u' JOIN users u ON u.id = k.ref
+      WHERE people_fts MATCH ? AND u.status = 'active' AND u.hidden_at = 0 ORDER BY bm25(people_fts, 10.0, 2.0) LIMIT 40`).bind(match),
     env.DB.prepare(`SELECT t.id, t.title, t.forum, t.sub, t.created_at, (SELECT COUNT(*) FROM forum_replies r WHERE r.thread_id = t.id AND r.deleted = 0) AS replies
-      FROM forum_threads t WHERE t.deleted = 0 AND (lower(t.title) LIKE ?1 ESCAPE '\\' OR lower(t.body) LIKE ?1 ESCAPE '\\' OR lower(t.tags) LIKE ?1 ESCAPE '\\')
-      ORDER BY (lower(t.title) LIKE ?1 ESCAPE '\\') DESC, t.created_at DESC LIMIT 5`).bind(like),
-    env.DB.prepare(`SELECT p.id, p.kind, p.title, p.body, p.discipline, p.created_at, p.author_id FROM feed_posts p
-      WHERE p.deleted = 0 AND p.kind <> 'forum' AND p.repost_id IS NULL AND (lower(p.title) LIKE ?1 ESCAPE '\\' OR lower(p.body) LIKE ?1 ESCAPE '\\' OR lower(p.tag) LIKE ?1 ESCAPE '\\')
-      ORDER BY (lower(p.title) LIKE ?1 ESCAPE '\\') DESC, p.created_at DESC LIMIT 5`).bind(like),
+      FROM thread_fts f JOIN search_keys k ON k.id = f.rowid AND k.kind = 't' JOIN forum_threads t ON t.id = k.ref
+      WHERE thread_fts MATCH ? AND t.deleted = 0 ORDER BY bm25(thread_fts, 5.0, 1.0) LIMIT 5`).bind(match),
+    env.DB.prepare(`SELECT p.id, p.kind, p.title, p.body, p.discipline, p.created_at, p.author_id
+      FROM post_fts f JOIN search_keys k ON k.id = f.rowid AND k.kind = 'p' JOIN feed_posts p ON p.id = k.ref
+      WHERE post_fts MATCH ? AND p.deleted = 0 ORDER BY bm25(post_fts, 5.0, 1.0) LIMIT 5`).bind(match),
   ]);
-  const t = term.toLowerCase();
-  const found = people.results.map(r => ({ r, p: parseProfile(r.profile) })).filter(({ r, p }) => profileShown({ hidden_at: 0 }, p)).map(({ r }) => publicMember(r))
-    .filter(m => [m.name, m.username, m.title, m.jobRole, m.discipline].some(v => String(v || '').toLowerCase().includes(t)))
+  // Members appear only as others would see them: completed, shown profiles, and only when every word is in what is
+  // shown (a job title someone keeps private never matches).
+  const found = people.results.map(r => ({ r, p: parseProfile(r.profile) })).filter(({ p }) => profileShown({ hidden_at: 0 }, p)).map(({ r }) => publicMember(r))
+    .filter(m => { const h = foldText([m.name, m.username, m.title, m.jobRole, m.discipline].join(' ')).split(/[^\p{L}\p{N}]+/u); return words.every(w => h.some(x => x.startsWith(w))); })
     .slice(0, 6).map(m => ({ username: m.username, name: m.name, title: m.title || m.jobRole || '', discipline: m.discipline, photo: /^\/api\/avatars\//.test(m.photo || '') ? m.photo : '' }));
   const names = await feedAuthors(env, posts.results.map(r => r.author_id));
   return json({
