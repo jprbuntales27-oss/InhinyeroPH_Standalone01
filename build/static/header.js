@@ -90,7 +90,7 @@
   const menuHtml = (id, m) => `<div class="iphh-menu${m.grid ? ' iphh-wide' : ''}" id="iphh-menu-${id}" role="menu" hidden><h2>${esc(m.title)}</h2><div class="${m.grid ? 'iphh-grid' : ''}">${m.items.map(link).join('')}</div></div>`;
 
   // Top-level menu icons: colour PNGs in /badges/nav-<name>.png (cut out by build/header_icons.py).
-  const NAV_ICON = { home: 'home', network: 'network', tools: 'tools', learn: 'learn', jobs: 'jobs', chat: 'chat', prc: 'prc', notif: 'bell', 'notif-m': 'bell', me: 'me', more: 'more' };
+  const NAV_ICON = { home: 'home', network: 'network', tools: 'tools', learn: 'learn', jobs: 'jobs', chat: 'chat', prc: 'prc', notif: 'bell', 'notif-m': 'bell', me: 'me', more: 'menu' };   // "Menu": three lines (nav-menu.png)
   const navIcon = id => `<img class="hi-img" src="/badges/nav-${NAV_ICON[id]}.png" alt="" width="26" height="26" decoding="async">`;
   function itemHtml(d, cls = '') {
     const visual = d.id === 'me' ? '<span class="iphh-av iphh-av-nav" data-me-av>' + navIcon('me') + '</span>' : NAV_ICON[d.id] ? navIcon(d.id) : ico(d.icon);
