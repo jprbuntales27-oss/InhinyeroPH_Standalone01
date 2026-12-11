@@ -380,7 +380,7 @@ ACCOUNT_MENU = r"""if(!A.user){location.hash='#members-login';return}iphAccountM
      const out=ev=>{if(!m.contains(ev.target)&&!btn.contains(ev.target))close()},key=ev=>{if(ev.key==='Escape'){close();btn.focus()}};
      m.addEventListener('click',ev=>{const x=ev.target.closest('[data-acc]');if(!x)return;const a=x.dataset.acc;close();
       if(a==='profile')location.hash='#members-profile';else if(a==='edit')location.hash='#members-register';else if(a==='admin')(window.IPH_ROUTE||location).hash='#moderation';
-      else if(a==='logout')A.logout().then(()=>location.reload(),err=>alert(err.message))});
+      else if(a==='logout')A.logout().then(()=>location.replace('/'),err=>alert(err.message))});
      document.body.append(m);btn.setAttribute('aria-expanded','true');
      setTimeout(()=>{document.addEventListener('click',out,true);addEventListener('keydown',key);addEventListener('resize',close);addEventListener('hashchange',close)});
      m.querySelector('button').focus()}"""
@@ -2700,4 +2700,20 @@ PAGE_PATCHES += [
      "<style id=\"iph-forum-trending\">.iph-trending{display:inline-flex;align-items:center;gap:3px;margin-right:6px;padding:0 7px;border-radius:99px;"
      "background:#fff1e6;color:#b4500a;font-size:10.5px;font-weight:650;line-height:17px;vertical-align:2px}"
      ".iph-trending::before{content:\"\";width:6px;height:6px;border-radius:50%;background:#f07b16}</style></head>"),
+]
+
+# ---------------- After sign-up: the new profile page, not the old "Edit your profile" form.
+# A new account (email registration, or Google in this page or on /google) opens the member's own profile
+# (#members-profile); the "Build your professional profile" offer follows once it is on screen.
+PATCHES += [
+    ('33', "function iphGoHome(){",
+     "function iphGoProfile(){try{sessionStorage.setItem('iph_offer_sections','1')}catch(_){}"
+     "try{parent.location.hash='#members-profile'}catch(_){location.hash='#members-profile'}}\nfunction iphGoHome(){"),
+    ('33', "if(!edit||window.__iphGNew){window.__iphGNew=0;iphGoHome();setTimeout(iphOfferSections,700)}",
+     "if(!edit||window.__iphGNew){window.__iphGNew=0;iphGoProfile()}"),
+    ('33', "if(r.created){window.__iphGNew=1;openRegister(true);toast('Signed in with Google. Complete your profile to appear in the directory.')}",
+     "if(r.created){toast('Welcome to InhinyeroPH! This is your profile.');iphGoProfile()}"),
+    ('33', "window.IPH_SECTIONS&&IPH_SECTIONS.mount(window.__iphPsArgs)}catch(_){}",
+     "window.IPH_SECTIONS&&IPH_SECTIONS.mount(window.__iphPsArgs)}catch(_){}"
+     "if(own){let f=0;try{f=sessionStorage.getItem('iph_offer_sections');sessionStorage.removeItem('iph_offer_sections')}catch(_){}if(f)setTimeout(iphOfferSections,900)}"),
 ]

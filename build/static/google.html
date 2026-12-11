@@ -42,7 +42,7 @@ async function api(method,path,body){
 function onCredential(resp){
   say('Signing you in…');
   api('POST','/api/auth/google',{credential:resp.credential}).then(r=>{
-    if(r.created){say('Account created. Next, complete your profile…','ok');setTimeout(()=>location.replace('/#members-register'),700)}
+    if(r.created){say('Account created. Opening your profile…','ok');try{sessionStorage.setItem('iph_offer_sections','1')}catch(_){}setTimeout(()=>location.replace('/#members-profile'),700)}
     else{say((r.linked?'Your account is now linked to Google. ':'')+'Signed in as @'+r.user.username+'. Returning to the site…','ok');setTimeout(()=>location.replace('/#top'),r.linked?2200:700)}
   }).catch(e=>say(e.message,'err'));
 }

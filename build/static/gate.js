@@ -287,7 +287,13 @@ input[aria-invalid=true]{border-color:#dc2626}
   (function hook(tries) {
     const acc = A();
     if (!acc) { if (tries < 200) setTimeout(() => hook(tries + 1), 25); else { known = true; update(); } return; }
-    acc.onChange(u => { signedIn = !!u; known = true; update(); });
+    // Signing out (from any Sign out button) goes back to the landing page, the site's home.
+    acc.onChange(u => {
+      const out = signedIn && !u;
+      signedIn = !!u; known = true;
+      if (out) { if (window.IPH_ROUTE) window.IPH_ROUTE.go('#top'); else location.hash = '#top'; scrollTo(0, 0); }
+      update();
+    });
     Promise.resolve(acc.ready).then(() => {
       known = true;
       // Without the account service (a static preview) nobody could sign in: leave the site open.
