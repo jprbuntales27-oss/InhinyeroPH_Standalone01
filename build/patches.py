@@ -122,8 +122,11 @@ PATCHES = [
     # Directory: everyone with a completed profile, from the server, plus you.
     ("33",
      "const allMembers=()=>me?[meMember()]:[];",
-     "let directoryMembers=[];\n"
-     "function loadDirectory(force){if(!IPH_ACC)return;const R=document.documentElement;R.classList.add('iph-loading');IPH_ACC.members(force).finally(()=>R.classList.remove('iph-loading')).then(list=>{directoryMembers=list.map(m=>({...m,certs:(m.certs||[]).map(name=>({name,verified:false})),expertise:m.expertise||[]}));refreshAll()}).catch(e=>console.warn('Directory unavailable:',e.message))}\n"
+     # Members loaded so far (directory pages, the summary, single profiles): build/members_paging.js fills it.
+     "let directoryMembers=[];const memberCache=new Map();\n"
+     "function cacheMembers(list){for(const m of list||[]){if(!m||!m.username)continue;memberCache.set(m.username,{...m,certs:(m.certs||[]).map(c=>typeof c==='string'?{name:c,verified:false}:c),expertise:m.expertise||[]})}directoryMembers=[...memberCache.values()]}\n"
+     "function loadDirectory(force){if(!IPH_ACC)return;const R=document.documentElement;R.classList.add('iph-loading');if(force)dirState.key='';"
+     "Promise.all([loadSummary(),me?iphEnsureMember(me.username,true):null]).finally(()=>R.classList.remove('iph-loading')).then(()=>refreshAll()).catch(e=>{console.warn('Directory unavailable:',e.message);refreshAll()})}\n"
      "const allMembers=()=>{const others=directoryMembers.filter(m=>!me||m.username!==me.username);return me?[meMember(),...others]:others};"),
     ("33",
      "refreshAll();\nrouteMember(window.IPH_START",
@@ -1869,7 +1872,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
     if(dots){e.preventDefault();const m=dots.nextElementSibling,show=m.hidden;closeMenus(m);m.hidden=!show;dots.setAttribute('aria-expanded',String(show));if(show)m.querySelector('button').focus();return}
     if(!e.target.closest('.iph-net-menu'))closeMenus();
     const p=e.target.closest('[data-net-profile]');
-    if(p){closeMenus();const u=p.dataset.netProfile;if(typeof byUser==='function'&&byUser(u))openProfile(u);return}
+    if(p){closeMenus();const u=p.dataset.netProfile;if(typeof byUser==='function'){if(byUser(u))openProfile(u);else if(window.iphEnsureMember)iphEnsureMember(u).then(m=>{if(m)openProfile(u)})}return}
     const b=e.target.closest('[data-conn]');if(!b)return;
     e.preventDefault();e.stopPropagation();
     const c=C(),user=b.dataset.user,act=b.dataset.conn;
@@ -1897,7 +1900,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
     let u;try{u=sessionStorage.getItem('iph_open_profile')}catch(_){return}
     if(!u||typeof byUser!=='function')return;
     if(byUser(u)){sessionStorage.removeItem('iph_open_profile');openProfile(u)}
-    else if(!window.__iphProfileWait){window.__iphProfileWait=Date.now()}
+    else if(!window.__iphProfileWait){window.__iphProfileWait=Date.now();window.iphEnsureMember&&iphEnsureMember(u)}
     else if(Date.now()-window.__iphProfileWait>8000){sessionStorage.removeItem('iph_open_profile');window.__iphProfileWait=0;document.getElementById('sec-network')?.scrollIntoView({block:'start'})}
   },500);
   const c=C();if(c)c.refresh();
@@ -2750,4 +2753,63 @@ PAGE_PATCHES += [
      # The forum page runs in a frame without an address of its own: a reply's draft is kept per discussion (openId).
      "<script>window.IPH_EDITOR&&IPH_EDITOR.watch('#aBody, #replyText',{hide:['#replyPreviewBtn','#replyPreview'],"
      "draftKey:ta=>'iph_draft:forum:'+(ta.id==='replyText'?'reply:'+(typeof openId!=='undefined'&&openId||''):'new-topic')})</script></body>"),
+]
+
+# ---------------------------------------------------------------- Members page in pages (worker membersPage / membersSummary)
+# Inserted just before refreshAll, after the page's own directory functions, so its declarations replace them.
+import os as _os
+with open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'members_paging.js'), encoding='utf-8') as _f:
+    _MEMBERS_PAGING = _f.read()
+PATCHES += [
+    ('33', "function refreshAll(){renderAuth();", _MEMBERS_PAGING + "\nfunction refreshAll(){renderAuth();"),
+]
+
+# ---------------------------------------------------------------- Members page: community sections on pages of their own
+# Arcana badges, Community at a glance, the world map and recent activity (and the "Wherever you work" banner) no longer
+# sit under the directory. Each opens as its own page from the tab bar (a new "At a glance" tab joins it) and from the
+# header's Arcana Badges link; Directory and Top contributors bring the directory back.
+_COMMUNITY_PAGES_CSS = """
+html:not(.iph-cview) .members-content>details.ref-community-extra,html:not(.iph-cview) #sec-join{display:none!important}
+html.iph-cview #sec-directory,html.iph-cview #sec-leaders,html.iph-cview #sec-member-views,html.iph-cview #sec-network,html.iph-cview .site-local-toolbar{display:none!important}
+html.iph-cview .members-content>details.ref-community-extra:not(.iph-cv-on){display:none!important}
+html.iph-cview .members-content>details.ref-community-extra.iph-cv-on{margin:0!important}
+html.iph-cview .members-content>details.iph-cv-on>summary{display:none!important}
+html.iph-cview .members-content>details.iph-cv-on>section{padding:26px 28px!important}
+html.iph-cview .members-content>details.iph-cv-on .sec-head h2,html.iph-cview .members-content>details.iph-cv-on .member-section-head h2{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;white-space:normal!important;margin:0 0 6px!important;font-size:24px!important;font-weight:700!important;color:#2d2a3e!important}
+html.iph-cview #sec-join{margin-top:22px!important}
+"""
+_COMMUNITY_PAGES_JS = """<script>(()=>{
+const MAP={badges:'#sec-badges',glance:'.community-summary',map:'#sec-map',activity:'#sec-activity'};
+const KEY={'#sec-badges':'badges','#sec-glance':'glance','#sec-map':'map','#sec-activity':'activity'};
+const html=document.documentElement,tabs=document.querySelector('.iph-community-tabstrip');
+if(tabs&&!tabs.querySelector('[href="#sec-glance"]')){const a=document.createElement('a');a.href='#sec-glance';a.innerHTML='<svg aria-hidden="true"><use href="#i-grid"/></svg>At a glance';const b=tabs.querySelector('[href="#sec-badges"]');if(b)b.after(a);else tabs.append(a)}
+const box=k=>{const s=document.querySelector(MAP[k]);return s&&s.closest('details')};
+let cur='';
+function mark(k){if(tabs)tabs.querySelectorAll('a').forEach(a=>{if(KEY[a.getAttribute('href')]===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+function view(k){
+  if(!MAP[k])return;cur=k;html.classList.add('iph-cview');
+  document.querySelectorAll('details.ref-community-extra').forEach(d=>d.classList.remove('iph-cv-on'));
+  const d=box(k);if(d){d.classList.add('iph-cv-on');d.open=true}
+  mark(k);
+  if(k==='map'){try{document.getElementById('worldMap').dataset.n='';renderMap()}catch(_){}}
+  window.scrollTo({top:0,behavior:'instant'});try{parent.scrollTo({top:0,behavior:'instant'})}catch(_){}
+}
+function leave(){if(!cur)return;cur='';html.classList.remove('iph-cview');document.querySelectorAll('details.iph-cv-on').forEach(d=>d.classList.remove('iph-cv-on'))}
+window.iphCommunityView=view;window.iphCommunityLeave=leave;
+if(typeof setDirectoryVisible==='function'){const sdv=setDirectoryVisible;setDirectoryVisible=function(){leave();return sdv.apply(this,arguments)}}
+if(typeof focusMemberSection==='function'){const fms=focusMemberSection;focusMemberSection=function(section){const k=KEY[section]||(section==='.community-summary'?'glance':'');if(k){view(k);return}leave();return fms.apply(this,arguments)}}
+window.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="#sec-"]');if(!a)return;
+  const href=a.getAttribute('href'),k=KEY[href];
+  if(k){e.preventDefault();e.stopImmediatePropagation();view(k);return}
+  if(cur&&(href==='#sec-directory'||href==='#sec-leaders')){leave();if(tabs)tabs.querySelectorAll('a').forEach(x=>{if(x===a)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')})}
+},true);
+if(window.__iphCommunityStart){view(window.__iphCommunityStart);window.__iphCommunityStart=''}
+})();</script>"""
+PAGE_PATCHES += [
+    ("pages/members.html", "</body>", std_style(_COMMUNITY_PAGES_CSS, 'iph-community-pages') + _COMMUNITY_PAGES_JS + "</body>"),
+]
+PATCHES += [
+    ("33", "  if(start==='badges')requestAnimationFrame(()=>$('#sec-badges').scrollIntoView({block:'start'}));",
+     "  if(start==='badges'){if(window.iphCommunityView)iphCommunityView('badges');else window.__iphCommunityStart='badges'}"),
 ]

@@ -16,6 +16,8 @@
     chat: '<path d="M20 11.5c0 4.1-3.6 7.5-8 7.5-1.2 0-2.3-.2-3.3-.6L4 20l1.3-3.6C4.5 15 4 13.3 4 11.5 4 7.4 7.6 4 12 4s8 3.4 8 7.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
     reply: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+    pin: '<path d="M9 4h6l-1 6 3 3H7l3-3-1-6Z"/><path d="M12 13v7"/>',
+    forward: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
     send: '<path d="M4 12 20 4l-4 16-4-7-8-1Z" fill="currentColor" stroke="none"/>',
@@ -86,16 +88,19 @@
     return new Intl.DateTimeFormat('en-PH', { month: 'short', day: 'numeric' }).format(new Date(ts));
   }
   const timeOf = ts => new Intl.DateTimeFormat('en-PH', { hour: 'numeric', minute: '2-digit' }).format(new Date(ts));
+  // Time lines between messages, like Messenger: "11:15 AM" today, "Yesterday 3:02 PM", "Mon 3:02 PM" this week,
+  // "Dec 3, 9:00 AM" this year, "Dec 3, 2025, 9:00 AM" before that.
   function dayLabel(ts) {
     const d = new Date(ts), now = new Date();
     const start = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
     const diff = Math.round((start(now) - start(d)) / 86400000);
-    if (diff === 0) return 'Today ' + timeOf(ts);
+    if (diff === 0) return timeOf(ts);
     if (diff === 1) return 'Yesterday ' + timeOf(ts);
-    if (diff < 7) return new Intl.DateTimeFormat('en-PH', { weekday: 'long' }).format(d) + ' ' + timeOf(ts);
-    return new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeStyle: 'short' }).format(d);
+    if (diff > 1 && diff < 7) return new Intl.DateTimeFormat('en-PH', { weekday: 'short' }).format(d) + ' ' + timeOf(ts);
+    return new Intl.DateTimeFormat('en-PH', { month: 'short', day: 'numeric', ...(d.getFullYear() !== now.getFullYear() ? { year: 'numeric' } : {}) }).format(d) + ', ' + timeOf(ts);
   }
-  const fullTime = ts => new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ts));
+  const fullTime = ts => new Intl.DateTimeFormat('en-PH', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(ts)) + ' at ' + timeOf(ts);
+  const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
   // Message text: escaped, links made clickable, line breaks kept.
   // @mentions (static/mention.js), shown with the names the conversation knows now.
   const M = () => window.IPH_MENTION;
@@ -413,6 +418,7 @@
         <button type="button" class="ims-icon" data-act="back" aria-label="Back to chats">${ico('back')}</button>
         ${faceOf(t.with, 36)}<div class="ims-who"><strong>${esc(nameOf(t.with))}</strong><span>${esc(subtitle)}</span></div>
         <div class="ims-head-actions">${canInvite(t) ? `<button type="button" class="ims-icon" data-act="invite" aria-label="Add people" title="${t.with.group ? 'Add people to this group' : 'Add people (starts a group chat)'}">${ico('addperson')}</button>` : ''}${t.with.group ? `<button type="button" class="ims-icon" data-act="ginfo" aria-label="Group details" title="Group details">${ico('info')}</button>` : ''}${t.id ? `<button type="button" class="ims-icon" data-act="delthread" aria-label="Delete conversation" title="Delete conversation">${ico('trash')}</button>` : ''}<button type="button" class="ims-icon" data-act="close" aria-label="Close messages">${ico('close')}</button></div></header>
+        <div class="ims-pinbar" hidden></div>
         <div class="ims-msgs" role="log" aria-live="polite" aria-label="Conversation with ${esc(nameOf(t.with))}"></div>
         <p class="ims-err" hidden></p>
         <div class="ims-emoji" hidden role="dialog" aria-label="Choose an emoji">${EMOJI.map(([g, list]) => `<p>${g}</p><div>${list.split(' ').map(x => `<button type="button" data-emoji="${x}" aria-label="${x}">${x}</button>`).join('')}</div>`).join('')}</div>
@@ -436,6 +442,8 @@
     else if (atBottom || t.stick) { box.scrollTop = box.scrollHeight; t.stick = false; }
     else box.scrollTop = prevTop;
     const err = panel.querySelector('.ims-err'); err.hidden = !S.err; err.textContent = S.err;
+    const pb = panel.querySelector('.ims-pinbar'); if (pb) { const h = pinbarHtml(t); pb.hidden = !h; pb.innerHTML = h; }
+    if (F && !fwdEl.isConnected) panel.appendChild(fwdEl);
     trayRender(t);
     gate(t);
   }
@@ -476,7 +484,7 @@
   });
 
   function noticeText(t, m) {
-    const who = m.mine ? 'You' : nameOf((t.with.members || []).find(x => x.id === m.sender) || { username: 'A member' });
+    const who = m.mine ? 'You' : t.with.group ? nameOf((t.with.members || []).find(x => x.id === m.sender) || { username: 'A member' }) : nameOf(t.with);
     return who + ' ' + m.body;
   }
   function messagesHtml(t) {
@@ -504,7 +512,7 @@
     }
     for (let i = 0; i < list.length; i++) {
       const m = list[i], prev = list[i - 1], next = list[i + 1];
-      if (!prev || m.created - prev.created > 60 * 60 * 1000) html += `<div class="ims-day">${esc(dayLabel(m.created))}</div>`;
+      if (!prev || m.created - prev.created > 15 * 60 * 1000 || !sameDay(m.created, prev.created)) html += `<div class="ims-day">${esc(dayLabel(m.created))}</div>`;
       if (m.notice) { html += `<div class="ims-notice" title="${esc(fullTime(m.created))}">${esc(noticeText(t, m))}</div>`; continue; }
       const same = (a, b) => a.mine === b.mine && (!t.with.group || a.sender === b.sender);
       const joinPrev = prev && same(prev, m) && m.created - prev.created < 5 * 60 * 1000 && !(m.created - prev.created > 3600000);
@@ -513,19 +521,27 @@
       if (t.with.group && !m.mine && !joinPrev) html += `<div class="ims-from">${esc(from.gone ? 'Former member' : nameOf(from))}</div>`;
       const cls = ['ims-msg', m.mine ? 'mine' : 'theirs', m.media && !m.deleted ? 'has-media' : '', joinPrev ? 'jp' : '', joinNext ? 'jn' : '', m.deleted ? 'removed' : '', m.pending ? 'pending' : '', m.failed ? 'failed' : ''].filter(Boolean).join(' ');
       const bubble = m.deleted ? `<span class="ims-bubble">${m.mine ? 'You removed a message' : 'Message removed'}</span>`
-        : m.media ? `<span class="ims-stack">${mediaHtml(m)}${m.body ? `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${richText(m.body, t)}</span>` : ''}</span>`
-        : `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${richText(m.body, t)}</span>`;
+        : m.media ? `<span class="ims-stack">${mediaHtml(m)}${m.body ? `<span class="ims-bubble">${richText(m.body, t)}</span>` : ''}</span>`
+        : `<span class="ims-bubble">${richText(m.body, t)}</span>`;
       const real = !m.pending && !m.failed && !String(m.id).startsWith('tmp');
       if (m.reply && !m.deleted) html += replyQuote(t, m, from);
+      if (m.forwarded && !m.deleted) html += `<div class="ims-fwdlabel ${m.mine ? 'mine' : 'theirs'}">${ico('forward')}${esc(m.mine ? 'You' : firstName(from))} forwarded a message</div>`;
+      // React stays in view; everything else is in the "More" menu: Reply, Forward, Pin, Edit, Delete.
+      const menu = real && S.menuFor === m.id ? `<div class="ims-mmenu" role="menu">`
+          + (!m.deleted && !t.with.gone ? `<button type="button" role="menuitem" data-reply="${esc(m.id)}">${ico('reply')}<span>Reply</span></button>` : '')
+          + (!m.deleted ? `<button type="button" role="menuitem" data-forward="${esc(m.id)}">${ico('forward')}<span>Forward</span></button>` : '')
+          + (!m.deleted && !t.with.gone ? `<button type="button" role="menuitem" data-pin="${esc(m.id)}" data-on="${m.pinned ? '0' : '1'}">${ico('pin')}<span>${m.pinned ? 'Unpin' : 'Pin'}</span></button>` : '')
+          + (m.mine && !m.deleted && !m.media ? `<button type="button" role="menuitem" data-edit="${esc(m.id)}">${ico('edit')}<span>Edit</span></button>` : '')
+          + `<button type="button" role="menuitem" data-unsend="${esc(m.id)}">${ico('trash')}<span>Delete</span></button></div>` : '';
       const tools = real
-        ? (!m.deleted && !t.with.gone ? `<button type="button" class="ims-unsend ims-replybtn" data-reply="${esc(m.id)}" aria-label="Reply" title="Reply">${ico('reply')}</button>` : '')
-          + (m.mine && !m.deleted && !m.media ? `<button type="button" class="ims-unsend ims-editbtn" data-edit="${esc(m.id)}" aria-label="Edit message" title="Edit">${ico('edit')}</button>` : '')
-          + `<button type="button" class="ims-unsend" data-unsend="${esc(m.id)}" aria-label="Delete message" title="Delete">${ico('trash')}</button>` : '';
+        ? `<span class="ims-morewrap"><button type="button" class="ims-unsend ims-morebtn" data-mmore="${esc(m.id)}" aria-label="More" title="More" aria-haspopup="menu" aria-expanded="${S.menuFor === m.id}">${ico('more')}</button>${menu}</span>` : '';
       const av = !m.mine ? (joinNext ? '<span class="ims-av-gap"></span>' : avatar(from, 28)) : '';
       const canReact = !m.deleted && !m.pending && !m.failed && !String(m.id).startsWith('tmp');
       const rbtn = canReact ? `<button type="button" class="ims-reactbtn" data-reactbtn="${esc(m.id)}" aria-label="React to message" title="React" aria-expanded="${S.reactFor === m.id}">${ico('smile')}</button>` : '';
       const rbar = canReact && S.reactFor === m.id ? `<div class="ims-rbar" role="dialog" aria-label="Choose a reaction">${QUICK_REACT.map(x => `<button type="button" data-rx-pick="${x}" aria-label="React with ${x}"${(m.reactions || []).some(r => r.mine && r.e === x) ? ' class="on"' : ''}>${x}</button>`).join('')}<button type="button" class="ims-rmore" data-act="reactmore" aria-label="More emoji" title="More emoji">+</button></div>` : '';
-      html += `<div class="${cls}" data-mid="${esc(m.id)}">${av}${m.mine ? rbtn + tools + bubble : bubble + rbtn + tools}${rbar}</div>`;
+      html += `<div class="${cls}${S.menuFor === m.id ? ' menu-open' : ''}" data-mid="${esc(m.id)}" data-when="${esc(fullTime(m.created))}">${av}${m.mine ? rbtn + tools + bubble : bubble + rbtn + tools}${rbar}</div>`;
+      if (S.timeFor === m.id) html += `<div class="ims-edited ims-when ${m.mine ? 'mine' : 'theirs'}">${esc(fullTime(m.created))}</div>`;
+      if (m.pinned) html += `<div class="ims-edited ims-pinned ${m.mine ? 'mine' : 'theirs'}">${ico('pin')}Pinned</div>`;
       if (!m.deleted && (m.reactions || []).length) {
         html += `<div class="ims-rx ${m.mine ? 'mine' : 'theirs'}">${m.reactions.map(r => `<button type="button" class="${r.mine ? 'on' : ''}" data-rx="${esc(m.id)}" data-e="${esc(r.e)}" title="${esc(reactWho(t, r))}" aria-label="${esc(r.e + ' ' + r.n + (r.mine ? ', including you. Select to remove yours' : ''))}">${esc(r.e)}${r.n > 1 ? `<span>${r.n}</span>` : ''}</button>`).join('')}</div>`;
       }
@@ -539,8 +555,141 @@
         html += `<div class="ims-status">Sent</div>`;
       }
     }
+    // "Typing…": three moving dots in a bubble from whoever is typing (their photo beside it, their name in a group).
+    const typing = (t.typing || []).map(id => t.with.group ? (t.with.members || []).find(x => x.id === id) : t.with).filter(p => p && !p.gone);
+    if (typing.length) {
+      const names = typing.map(firstName);
+      html += `<div class="ims-typing-row">${t.with.group ? `<div class="ims-from">${esc(names.length > 2 ? names.length + ' people are typing' : names.join(' and ') + (names.length > 1 ? ' are' : ' is') + ' typing')}</div>` : ''}
+        <div class="ims-msg theirs ims-typing" aria-label="${esc(names.join(', ') + ' typing')}">${avatar(typing[0], 28)}<span class="ims-bubble ims-dots"><i></i><i></i><i></i></span></div></div>`;
+    }
     return html;
   }
+
+  // ---------------------------------------------------------------- pinned messages
+  // A bar under the conversation's header shows the latest pin; selecting it shows that message. With more than one,
+  // "N pinned" lists them all, each with Unpin.
+  function pinbarHtml(t) {
+    const pins = t.pins || [];
+    if (!pins.length) return '';
+    const p = pins[0], who = personById(t, p.sender), name = who ? nameOf(who) : 'You';
+    const list = S.pinsOpen ? `<div class="ims-pinlist" role="list">${pins.map(x => { const w = personById(t, x.sender);
+      return `<div class="ims-pinrow" role="listitem"><button type="button" class="ims-pinjump" data-jump="${esc(x.id)}"><b>${esc(w ? nameOf(w) : 'You')}</b><span>${esc(quoteText({ body: x.body, media: x.media }).slice(0, 120))}</span></button>
+        <button type="button" class="ims-icon" data-pin="${esc(x.id)}" data-on="0" aria-label="Unpin" title="Unpin">${ico('close')}</button></div>`; }).join('')}</div>` : '';
+    return `<div class="ims-pinmain">${ico('pin')}<button type="button" class="ims-pinjump" data-jump="${esc(p.id)}"><b>Pinned · ${esc(name)}</b><span>${esc(quoteText({ body: p.body, media: p.media }).slice(0, 120))}</span></button>
+      ${pins.length > 1 ? `<button type="button" class="ims-pincount" data-act="pins" aria-expanded="${!!S.pinsOpen}">${pins.length} pinned</button>` : `<button type="button" class="ims-icon" data-pin="${esc(p.id)}" data-on="0" aria-label="Unpin" title="Unpin">${ico('close')}</button>`}</div>${list}`;
+  }
+  async function pinMessage(id, on) {
+    const t = S.thread; if (!t) return;
+    S.menuFor = null;
+    try {
+      const d = await api('POST', `/api/dm/messages/${encodeURIComponent(id)}/pin`, { pin: on });
+      if (S.thread !== t) return;
+      t.pins = d.pins || []; const m = t.messages.get(id); if (m) m.pinned = on;
+      if (!t.pins.length) S.pinsOpen = false;
+      render(); loadThread(false);
+    } catch (e) { S.err = e.message; render(); }
+  }
+
+  // ---------------------------------------------------------------- forward (like Messenger)
+  // A dialog over the conversation lists your chats and connections, with a search; each has its own Send button that
+  // turns to "Sent". The copy is marked "Forwarded" (worker: POST /api/dm/messages with forward).
+  let F = null;
+  const fwdEl = document.createElement('div'); fwdEl.className = 'ims-fwd'; fwdEl.setAttribute('role', 'dialog'); fwdEl.setAttribute('aria-label', 'Forward message');
+  function openForward(id) {
+    const t = S.thread, m = t && t.messages.get(id); if (!m || m.deleted) return;
+    F = { id, q: '', people: [], sent: new Map(), seq: 0 };
+    const what = quoteText({ body: m.body, media: m.media && m.media.kind });
+    fwdEl.innerHTML = `<div class="ims-fwd-box"><header><h3>Forward</h3><button type="button" class="ims-icon" data-fwd-close aria-label="Close">${ico('close')}</button></header>
+      <p class="ims-fwd-what">${ico('forward')}<span>${esc(what.slice(0, 120))}</span></p>
+      <label class="ims-fwd-search">${ico('search')}<input class="ims-fwd-q" type="text" placeholder="Find a person or group" aria-label="Find a person or group" autocomplete="off"></label>
+      <div class="ims-fwd-list" role="list"></div></div>`;
+    panel.appendChild(fwdEl);
+    if (!S.inboxLoaded) loadInbox().then(fwdRender);
+    fwdFind(); fwdRender();
+    setTimeout(() => fwdEl.querySelector('.ims-fwd-q').focus(), 0);
+  }
+  function closeForward() { F = null; fwdEl.remove(); const ta = panel.querySelector('.ims-input'); if (ta) ta.focus(); }
+  async function fwdFind() {
+    if (!F) return;
+    const seq = ++F.seq, q = F.q.trim();
+    try { const d = await api('GET', '/api/dm/people' + (q ? '?q=' + encodeURIComponent(q) : '')); if (F && seq === F.seq) { F.people = d.people || []; fwdRender(); } } catch (_) {}
+  }
+  function fwdRender() {
+    if (!F) return;
+    const q = F.q.trim().toLowerCase(), match = w => !q || nameOf(w).toLowerCase().includes(q) || String(w.username || '').includes(q);
+    const chats = S.threads.filter(t => t.with && !t.with.gone && match(t.with)).slice(0, 12);
+    const inChats = new Set(chats.filter(t => !t.with.group).map(t => t.with.username));
+    const people = F.people.filter(p => !inChats.has(p.username) && !S.threads.some(t => !t.with.group && t.with.username === p.username && !match(t.with)));
+    const row = (key, w, sub) => { const st = F.sent.get(key);
+      return `<div class="ims-fwd-row" role="listitem">${faceOf(w, 36)}<span class="ims-fwd-name"><b>${esc(nameOf(w))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>
+        <button type="button" class="ims-btn${st === 'sent' ? ' ghost' : ''}" data-fwd-send="${esc(key)}"${st ? ' disabled' : ''}>${st === 'sent' ? 'Sent' : st === 'sending' ? 'Sending…' : 'Send'}</button></div>`
+        + (st && st !== 'sent' && st !== 'sending' ? `<p class="ims-fwd-err">${esc(st)}</p>` : ''); };
+    const html = (chats.length ? '<p class="ims-fwd-h">Chats</p>' + chats.map(t => row('t:' + t.id, t.with, t.with.group ? (t.with.members || []).length + ' members' : '')).join('') : '')
+      + (people.length ? '<p class="ims-fwd-h">Connections</p>' + people.map(p => row('u:' + p.username, p, p.discipline || '')).join('') : '');
+    fwdEl.querySelector('.ims-fwd-list').innerHTML = html || `<p class="ims-fwd-empty">${q ? 'No chats or connections match.' : 'No chats or connections yet.'}</p>`;
+  }
+  async function fwdSend(key) {
+    if (!F || F.sent.get(key)) return;
+    const f = F; f.sent.set(key, 'sending'); fwdRender();
+    const target = key.startsWith('t:') ? { threadId: key.slice(2) } : { to: key.slice(2) };
+    try {
+      const d = await api('POST', '/api/dm/messages', { ...target, forward: f.id });
+      f.sent.set(key, 'sent');
+      if (S.thread && S.thread.id && d.threadId === S.thread.id) loadThread(false);
+      loadInbox();
+    } catch (e) { f.sent.set(key, e.message || 'Could not send.'); setTimeout(() => { if (f.sent.get(key) !== 'sent') { f.sent.delete(key); if (F === f) fwdRender(); } }, 4000); }
+    if (F === f) fwdRender();
+  }
+  fwdEl.addEventListener('click', e => {
+    e.stopPropagation();
+    if (e.target === fwdEl || e.target.closest('[data-fwd-close]')) { closeForward(); return; }
+    const b = e.target.closest('[data-fwd-send]'); if (b) fwdSend(b.dataset.fwdSend);
+  });
+  let fwdTimer = 0;
+  fwdEl.addEventListener('input', e => { e.stopPropagation(); if (!F || !e.target.matches('.ims-fwd-q')) return; F.q = e.target.value; fwdRender(); clearTimeout(fwdTimer); fwdTimer = setTimeout(fwdFind, 250); });
+  fwdEl.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closeForward(); });
+
+  // ---------------------------------------------------------------- typing
+  // While the member types, the server hears about it at most every 3 s; clearing the box or sending stops it.
+  let typingAt = 0, typingThread = '';
+  function typingPing(ta) {
+    const t = S.thread; if (!t || !t.id || t.with.gone) return;
+    const has = !!ta.value.trim(), now = Date.now();
+    if (has && (now - typingAt > 3000 || typingThread !== t.id)) { typingAt = now; typingThread = t.id; api('POST', '/api/dm/typing', { threadId: t.id }).catch(() => {}); }
+    else if (!has && typingAt) typingStop();
+  }
+  function typingStop(sent) {
+    if (!typingAt || !typingThread) return;
+    const id = typingThread; typingAt = 0; typingThread = '';
+    if (!sent) api('POST', '/api/dm/typing', { threadId: id, stop: true }).catch(() => {});
+  }
+
+  // ---------------------------------------------------------------- message time
+  // Pointing at a message shows its full date and time beside it (like Messenger); tapping it shows the time under it.
+  const tip = document.createElement('div'); tip.className = 'ims-tip'; tip.hidden = true; panel.appendChild(tip);
+  let tipTimer = 0;
+  panel.addEventListener('mouseover', e => {
+    const b = e.target.closest && e.target.closest('.ims-msg[data-when] .ims-bubble, .ims-msg[data-when] .ims-media');
+    if (!b) return;
+    const row = b.closest('.ims-msg');
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => {
+      if (!row.isConnected) return;
+      if (!tip.isConnected) panel.appendChild(tip);   // the panel redraws its contents; put the tooltip back
+      tip.textContent = row.dataset.when; tip.hidden = false;
+      const r = b.getBoundingClientRect(), pr = panel.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      let x = row.classList.contains('mine') ? r.left - pr.left - w - 8 : r.right - pr.left + 8;
+      if (x < 6 || x + w > pr.width - 6) x = Math.min(Math.max(6, r.left - pr.left + (r.width - w) / 2), pr.width - w - 6);
+      const y = (x === r.left - pr.left - w - 8 || x === r.right - pr.left + 8) ? r.top - pr.top + (r.height - h) / 2 : r.top - pr.top - h - 6;
+      tip.style.left = x + 'px'; tip.style.top = Math.max(4, y) + 'px';
+    }, 350);
+  });
+  panel.addEventListener('mouseout', e => {
+    const b = e.target.closest && e.target.closest('.ims-bubble, .ims-media');
+    if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+    clearTimeout(tipTimer); tip.hidden = true;
+  });
+  panel.addEventListener('scroll', () => { clearTimeout(tipTimer); tip.hidden = true; }, true);
 
   // ---------------------------------------------------------------- replies (like Messenger)
   // A reply shows "You replied to Berto" and a faded copy of the start of the original above it; selecting the copy
@@ -817,6 +966,7 @@
   }
 
   function openThread(t) {
+    typingStop(); S.menuFor = null; S.timeFor = null; S.pinsOpen = false; if (F) { F = null; fwdEl.remove(); }
     S.editing = null; S.replyTo = null;
     S.thread = { id: t.id, with: t.with, messages: new Map(), more: false, theirRead: t.theirRead || 0, since: 0, loading: !!t.id, stick: true, connected: t.connected };
     S.view = 'thread'; S.err = ''; render();
@@ -853,6 +1003,9 @@
       const reads = JSON.stringify(d.reads || []);
       if (reads !== JSON.stringify(t.reads || [])) { t.reads = d.reads || []; changed = true; }
       if (d.connected !== t.connected) { t.connected = d.connected; changed = true; }
+      const pins = JSON.stringify(d.pins || []), typing = JSON.stringify(d.typing || []);
+      if (pins !== JSON.stringify(t.pins || [])) { t.pins = d.pins || []; for (const m of t.messages.values()) m.pinned = t.pins.some(p => p.id === m.id); changed = true; }
+      if (typing !== JSON.stringify(t.typing || [])) { t.typing = d.typing || []; changed = true; }
       t.with = d.with; t.since = d.now; t.loading = false;
       if (changed) render();
       // A new message from the other person in the open conversation (it is read at once, so the count does not rise).
@@ -1009,7 +1162,7 @@
       poll();
     };
     if (!S.open && LIVE()) return;
-    S.timer = setTimeout(tick, S.open ? (S.view === 'thread' ? 3000 : 6000) : 30000);
+    S.timer = setTimeout(tick, S.open ? (S.view === 'thread' ? (S.thread && (S.thread.typing || []).length ? 1500 : 3000) : 6000) : 30000);
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && me()) { if (S.open) (S.view === 'thread' ? loadThread(false) : loadInbox()); else if (!LIVE()) loadUnread(); } });
   // A new message arrived (live check): update the badges, or the open inbox / conversation right away.
@@ -1035,6 +1188,7 @@
     if (S.view === 'inbox') setTimeout(() => panel.querySelector('.ims-search input, .ims-btn')?.focus(), 0);
   }
   function close() {
+    typingStop(); S.menuFor = null; if (F) { F = null; fwdEl.remove(); }
     if (S.thread) { const ta = panel.querySelector('.ims-input'); if (ta) S.thread.draft = ta.value; }
     if (rec) stopRecording(false);
     S.open = false; panel.hidden = true; launcher.setAttribute('aria-expanded', 'false');
@@ -1064,7 +1218,8 @@
       if (a === 'editcancel') { stopEdit(true); panel.querySelector('.ims-input')?.focus(); return; }
       if (a === 'replycancel') { stopReply(); panel.querySelector('.ims-input')?.focus(); return; }
       if (a === 'delthread') { if (S.thread && S.thread.id) clearThread(S.thread.id); return; }
-      if (a === 'back') { stopEdit(false); stopReply(); S.view = 'inbox'; S.thread = null; S.query = ''; S.err = ''; delete panel.dataset.thread; render(); loadInbox(); poll(); return; }
+      if (a === 'pins') { S.pinsOpen = !S.pinsOpen; render(); return; }
+      if (a === 'back') { if (F) { F = null; fwdEl.remove(); } typingStop(); stopEdit(false); stopReply(); S.view = 'inbox'; S.thread = null; S.query = ''; S.err = ''; delete panel.dataset.thread; render(); loadInbox(); poll(); return; }
       if (a === 'new') { S.view = 'new'; S.query = ''; S.peopleFor = null; render(); findPeople(); return; }
       if (a === 'alerts') {
         window.IPH_ALERTS.toggle().then(r => {
@@ -1109,12 +1264,29 @@
     }
     if (!e.target.closest('.ims-emoji')) { toggleEmoji(false); S.reactPick = false; }
     if (S.reactFor && !e.target.closest('.ims-rbar')) { S.reactFor = null; render(); }
+    if (S.menuFor && !e.target.closest('.ims-mmenu, [data-mmore]')) { S.menuFor = null; render(); }
+    // Tapping a message shows its date and time under it (tap again to hide).
+    const tb = e.target.closest('.ims-msg[data-when] .ims-bubble');
+    if (tb && !e.target.closest('a, button') && !(window.getSelection && String(window.getSelection()))) { const id = tb.closest('.ims-msg').dataset.mid; S.timeFor = S.timeFor === id ? null : id; render(); }
     const tr = e.target.closest('.ims-row[data-thread]');
     if (tr) { const t = S.threads.find(x => x.id === tr.dataset.thread); if (t) { S.query = ''; openThread(t); } return; }
     const pr = e.target.closest('.ims-row[data-person]');
     if (pr) { const name = pr.dataset.person; S.query = ''; const known = S.threads.find(t => t.with.username === name); if (known) openThread(known); else openWith(name); return; }
+    if (e.target.closest('.ims-mmenu')) { S.menuFor = null; render(); }   // choosing from a message's menu closes it
     const ed = e.target.closest('[data-edit]');
     if (ed) { startEdit(ed.dataset.edit); return; }
+    const mm = e.target.closest('[data-mmore]');
+    if (mm) {
+      S.menuFor = S.menuFor === mm.dataset.mmore ? null : mm.dataset.mmore; render();
+      // Near the top of the conversation the menu opens downward, so it is never cut off.
+      const menu = S.menuFor && panel.querySelector('.ims-mmenu'), box = panel.querySelector('.ims-msgs');
+      if (menu && box && menu.getBoundingClientRect().top < box.getBoundingClientRect().top + 4) menu.classList.add('down');
+      return;
+    }
+    const fw = e.target.closest('[data-forward]');
+    if (fw) { openForward(fw.dataset.forward); return; }
+    const pn = e.target.closest('[data-pin]');
+    if (pn) { pinMessage(pn.dataset.pin, pn.dataset.on === '1'); return; }
     const rpl = e.target.closest('[data-reply]');
     if (rpl) { startReply(rpl.dataset.reply); return; }
     const jmp = e.target.closest('[data-jump]');
@@ -1151,7 +1323,7 @@
       if (S.view === 'inbox') { render(); if (S.query.trim()) findPeople(); }
       else { if (S.view === 'group' || S.view === 'ginfo' || S.view === 'invite') render(); findPeople(); }
     }
-    if (e.target.matches('.ims-input')) { grow(e.target); panel.querySelector('.ims-send').disabled = !canSend(S.thread, e.target); }
+    if (e.target.matches('.ims-input')) { grow(e.target); panel.querySelector('.ims-send').disabled = !canSend(S.thread, e.target); if (!S.editing) typingPing(e.target); }
   });
   // ---------------------------------------------------------------- pasting and dropping photos and videos
   // A picture pasted into the message box (a screenshot, a copied image) or a photo or video dropped on the open
@@ -1216,7 +1388,7 @@
     ta.value = ''; grow(ta); ta.focus(); toggleEmoji(false);
     t.attach = null; trayRender(t);
     panel.querySelector('.ims-send').disabled = true;
-    const replyId = S.replyTo; stopReply();
+    const replyId = S.replyTo; stopReply(); typingStop(true);
     send(body, null, att, replyId);
   });
 

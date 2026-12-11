@@ -300,7 +300,9 @@ async function route(req, env, ctx, url) {
   if (path === '/api/recommendations/request/decline' && method === 'POST') return recDecline(req, env);
   if ((m0 = path.match(/^\/api\/recommendations\/(r[0-9a-f]{20})$/)) && method === 'POST') return recDecide(req, env, m0[1]);
   if ((m0 = path.match(AVATAR_PATH)) && method === 'GET') return serveAvatar(req, env, m0);
-  if (path === '/api/members' && method === 'GET') return members(req, env);
+  if (path === '/api/members' && method === 'GET') return url.searchParams.has('page') ? membersPage(req, env, url) : members(req, env);
+  if (path === '/api/members/summary' && method === 'GET') return membersSummary(req, env);
+  if (path.startsWith('/api/members/') && method === 'GET') return memberOne(req, env, decodeURIComponent(path.slice(13)));
   if (path === '/api/search' && method === 'GET') return siteSearch(req, env, url);
   if (path === '/api/admin/users' && method === 'GET') return adminUsers(req, env);
   if (path === '/api/admin/stats' && method === 'GET') return adminStats(req, env);
@@ -579,7 +581,7 @@ async function siteSearch(req, env, url) {
   // Members appear only as others would see them: completed, shown profiles, and only when every word is in what is
   // shown (a job title someone keeps private never matches).
   const found = people.results.map(r => ({ r, p: parseProfile(r.profile) })).filter(({ p }) => profileShown({ hidden_at: 0 }, p)).map(({ r }) => publicMember(r))
-    .filter(m => { const h = foldText([m.name, m.username, m.title, m.jobRole, m.discipline].join(' ')).split(/[^\p{L}\p{N}]+/u); return words.every(w => h.some(x => x.startsWith(w))); })
+    .filter(m => { const h = foldText([m.name, m.username, m.title, m.jobRole, m.discipline, m.industry, (m.expertise || []).join(' ')].join(' ')).split(/[^\p{L}\p{N}]+/u); return words.every(w => h.some(x => x.startsWith(w))); })
     .slice(0, 6).map(m => ({ username: m.username, name: m.name, title: m.title || m.jobRole || '', discipline: m.discipline, photo: /^\/api\/avatars\//.test(m.photo || '') ? m.photo : '' }));
   const names = await feedAuthors(env, posts.results.map(r => r.author_id));
   return json({
@@ -587,6 +589,110 @@ async function siteSearch(req, env, url) {
     threads: threads.results.map(r => ({ id: r.id, title: r.title, forum: r.forum, sub: r.sub, replies: r.replies, created: r.created_at })),
     posts: posts.results.map(r => ({ id: r.id, kind: r.kind, title: clip(r.title || r.body, 110), discipline: r.discipline, created: r.created_at, author: (names[r.author_id] || {}).name || '' })),
   }, 200, { 'Cache-Control': 'no-store' });
+}
+
+// ---------------------------------------------------------------- Members page, in pages
+// The directory asks for one page of members at a time (filters, search and sort done here), the side panels and the
+// world map for a small summary, and a profile opened from elsewhere for that one member. Nothing sends the whole
+// member list any more, so the page stays quick however many members there are.
+const MEMBERS_PAGE = 48;
+const PJ = k => `(CASE WHEN json_valid(u.profile) THEN json_extract(u.profile, '$.${k}') END)`;
+const DIR_BASE = `u.status = 'active' AND COALESCE(${PJ('discipline')}, '') <> ''`;
+const dirRows = `SELECT u.id, u.username, u.role, u.profile, u.created_at, u.google_sub, u.last_seen_at, u.badges FROM users u`;
+const seedOf = v => { let h = 2166136261; for (const c of String(v)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h % 1000003; };
+
+async function membersPage(req, env, url) {
+  const me = await currentUser(req, env), sp = url.searchParams;
+  const str = (k, n = 80) => String(sp.get(k) || '').trim().slice(0, n);
+  const q = str('q', 60), disc = str('disc'), country = str('country'), region = str('region'), sort = str('sort', 20) || 'suggested';
+  const offset = Math.max(0, Math.min(5000, parseInt(sp.get('offset'), 10) || 0)), limit = MEMBERS_PAGE;
+  const where = [DIR_BASE, me ? '(u.hidden_at = 0 OR u.id = ?)' : 'u.hidden_at = 0'], args = me ? [me.id] : [];
+  if (disc) { where.push(`${PJ('discipline')} = ?`); args.push(disc); }
+  if (country) { where.push(`${PJ('country')} = ?`); args.push(country); }
+  if (region) { where.push(`${PJ('region')} = ? AND COALESCE(${PJ('privacy.region')}, 1) <> 0`); args.push(region); }
+  const words = foldText(q).split(/[^\p{L}\p{N}]+/u).filter(w => w && w !== 'engr').slice(0, 6);
+  if (words.length) {
+    where.push(`u.id IN (SELECT k.ref FROM people_fts f JOIN search_keys k ON k.id = f.rowid AND k.kind = 'u' WHERE people_fts MATCH ?)`);
+    args.push(words.map(w => `"${w}"*`).join(' '));
+  }
+  const day = Math.floor(Date.now() / DAY), seed = seedOf((me ? me.id : req.headers.get('CF-Connecting-IP') || '') + ':' + day);
+  const order = sort === 'name' ? `lower(COALESCE(${PJ('first')}, '') || ' ' || COALESCE(${PJ('last')}, '')), u.username`
+    : sort === 'newest' ? 'u.created_at DESC'
+    : sort === 'active' ? 'COALESCE(u.last_seen_at, 0) DESC'
+    : `((u.rowid * 7919 + ${seed}) % 1000003), u.id`;
+  const W = where.join(' AND ');
+  const [count, rows] = await env.DB.batch([
+    env.DB.prepare(`SELECT COUNT(*) AS n FROM users u WHERE ${W}`).bind(...args),
+    env.DB.prepare(`${dirRows} WHERE ${W} ORDER BY ${order} LIMIT ? OFFSET ?`).bind(...args, limit, offset),
+  ]);
+  const total = count.results[0].n;
+  // A word that only matched a field this member keeps private (job title) does not count.
+  const visible = m => !words.length || (h => words.every(w => h.some(x => x.startsWith(w))))(foldText([m.name, m.username, m.title, m.jobRole, m.discipline, m.industry, (m.expertise || []).join(' ')].join(' ')).split(/[^\p{L}\p{N}]+/u));
+  const list = rows.results.map(publicMember).filter(visible);
+  const next = offset + rows.results.length;
+  const out = { members: list, total, offset, next, more: rows.results.length === limit && next < total };
+  if (me && !offset && sort === 'suggested' && !q && !disc && !country && !region) out.suggest = await memberSuggestions(env, me);
+  return json(out, 200, { 'Cache-Control': 'no-store' });
+}
+
+// "Members you may know": same school, discipline, company, region, country or industry, not yet connected. Scored on
+// what each member shows publicly (a private company or region never counts).
+async function memberSuggestions(env, me) {
+  const p = parseProfile(me.profile);
+  const keys = [['school', p.school], ['discipline', p.discipline], ['company', p.company], ['industry', p.industry], ['region', p.region]].filter(([, v]) => v);
+  if (!keys.length) return [];
+  const [cand, conns] = await env.DB.batch([
+    env.DB.prepare(`${dirRows} WHERE ${DIR_BASE} AND u.hidden_at = 0 AND u.id <> ? AND (${keys.map(([k]) => `lower(${PJ(k)}) = ?`).join(' OR ')})
+      ORDER BY COALESCE(u.last_seen_at, 0) DESC LIMIT 300`).bind(me.id, ...keys.map(([, v]) => String(v).trim().toLowerCase())),
+    env.DB.prepare("SELECT user_a, user_b FROM connections WHERE (user_a = ?1 OR user_b = ?1) AND status = 'accepted'").bind(me.id),
+  ]);
+  const linked = new Set(conns.results.map(c => c.user_a === me.id ? c.user_b : c.user_a));
+  const same = (a, b) => !!a && !!b && String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+  return cand.results.filter(r => !linked.has(r.id)).map(publicMember).map(m => {
+    const r = [];
+    if (same(p.school, m.school)) r.push([3, Math.abs((+p.gradYear || 0) - (+m.gradYear || 0)) <= 1 && +p.gradYear ? 'Batchmate at ' + m.school : 'Studied at ' + m.school]);
+    if (same(p.discipline, m.discipline)) r.push([3, 'Also in ' + m.discipline]);
+    if (same(p.company, m.company)) r.push([2, 'Works at ' + m.company]);
+    if (same(p.region, m.region)) r.push([1, 'From ' + m.region]);
+    if (same(p.country, m.country)) r.push([1, 'Also in ' + countryName(m.country)]);
+    if (same(p.industry, m.industry)) r.push([1, 'Same industry']);
+    r.sort((a, b) => b[0] - a[0]);
+    return { ...m, score: r.reduce((n, x) => n + x[0], 0), why: r.slice(0, 2).map(x => x[1]).join(' · ') };
+  }).filter(m => m.score > 0).sort((a, b) => b.score - a.score || (b.online - a.online)).slice(0, 8);
+}
+
+// Totals for the side panels, the country filter and the world map. The same for everyone, so it is kept for a minute.
+async function membersSummary(req, env) {
+  const key = new Request('https://members-summary.internal/v1');
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const hit = cache && await cache.match(key);
+  if (hit) return new Response(hit.body, { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+  const B = `${DIR_BASE} AND u.hidden_at = 0`;
+  const [tot, disc, ctry, newest, online] = await env.DB.batch([
+    env.DB.prepare(`SELECT COUNT(*) AS n FROM users u WHERE ${B}`),
+    env.DB.prepare(`SELECT ${PJ('discipline')} AS d, COUNT(*) AS n FROM users u WHERE ${B} GROUP BY d`),
+    env.DB.prepare(`SELECT ${PJ('country')} AS c, COUNT(*) AS n FROM users u WHERE ${B} AND COALESCE(${PJ('country')}, '') <> '' GROUP BY c`),
+    env.DB.prepare(`${dirRows} WHERE ${B} ORDER BY u.created_at DESC LIMIT 5`),
+    env.DB.prepare(`${dirRows} WHERE ${B} AND u.last_seen_at > ? ORDER BY u.last_seen_at DESC LIMIT 300`).bind(Date.now() - ONLINE_MS),
+  ]);
+  const body = JSON.stringify({
+    total: tot.results[0].n,
+    disciplines: Object.fromEntries(disc.results.map(r => [r.d, r.n])),
+    countries: Object.fromEntries(ctry.results.map(r => [r.c, r.n])),
+    newest: newest.results.map(publicMember),
+    online: online.results.map(publicMember),
+  });
+  if (cache) await cache.put(key, new Response(body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' } }));
+  return new Response(body, { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+}
+
+// One member, for a profile opened from a notification, a mention, a connection list or the search.
+async function memberOne(req, env, name) {
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(name)) fail(404, 'Member not found.');
+  const me = await currentUser(req, env);
+  const row = await env.DB.prepare(`${dirRows} WHERE u.username = ? AND ${DIR_BASE} AND (u.hidden_at = 0 OR u.id = ?)`).bind(name.toLowerCase(), me ? me.id : '').first();
+  if (!row) fail(404, 'Member not found.');
+  return json({ member: publicMember(row) }, 200, { 'Cache-Control': 'no-store' });
 }
 
 async function members(req, env) {
@@ -1389,6 +1495,8 @@ const dmMessage = (r, me, rx, rp) => ({
   id: r.id, threadId: r.thread_id, mine: r.sender_id === me.id, sender: r.sender_id, body: r.deleted ? '' : r.body,
   deleted: !!r.deleted, edited: !r.deleted && !!r.edited_at, created: r.created_at, updated: r.updated_at, reactions: r.deleted ? [] : (rx && rx[r.id]) || [],
   notice: r.media_kind === 'notice',
+  pinned: !r.deleted && !!r.pinned_at,
+  forwarded: !r.deleted && !!r.forwarded,
   media: r.deleted || !r.media_id ? null : { id: r.media_id, kind: r.media_kind, w: r.media_w || 0, h: r.media_h || 0, d: r.media_d || 0 },
   reply: r.deleted || !r.reply_to ? null : (rp && rp[r.reply_to]) || { id: r.reply_to, gone: true },
 });
@@ -1422,6 +1530,20 @@ async function dmReactionsFor(env, threadId, list, me) {
   return out;
 }
 const dmPair = (x, y) => (x < y ? [x, y] : [y, x]);
+
+// Pinned messages of a conversation (newest pin first) and who else is typing in it right now.
+const DM_PINS_MAX = 20, DM_TYPING_MS = 6000;
+async function dmPinsTyping(env, t, user) {
+  const [pins, typing] = await env.DB.batch([
+    env.DB.prepare(`SELECT id, sender_id, body, media_kind, pinned_at, pinned_by FROM dm_messages
+      WHERE thread_id = ? AND pinned_at > 0 AND deleted = 0 ORDER BY pinned_at DESC LIMIT ${DM_PINS_MAX}`).bind(t.id),
+    env.DB.prepare('SELECT user_id FROM dm_typing WHERE thread_id = ? AND user_id <> ? AND at > ?').bind(t.id, user.id, Date.now() - DM_TYPING_MS),
+  ]);
+  return {
+    pins: pins.results.map(r => ({ id: r.id, sender: r.sender_id, body: clip(r.body, 160), media: r.media_kind || '', at: r.pinned_at, by: r.pinned_by })),
+    typing: typing.results.map(r => r.user_id),
+  };
+}
 
 async function dmThreadFor(env, user, id) {
   const t = await env.DB.prepare('SELECT * FROM dm_threads WHERE id = ?').bind(id).first();
@@ -1575,8 +1697,8 @@ async function dmRoute(req, env, url, path, method) {
       ]);
       // Seen marks: how far each other member has read (shown as their small photo under that message).
       const reads = readRows.results.map(r => ({ id: r.user_id, at: r.last_read_at }));
-      const rpg = await dmRepliesFor(env, list);
-      return json({ id: t.id, with: await dmGroupView(env, t), messages: list.map(r => dmMessage(r, user, rxg, rpg)), more, theirRead: 0, reads, connected: true, now });
+      const [rpg, pt] = await Promise.all([dmRepliesFor(env, list), dmPinsTyping(env, t, user)]);
+      return json({ id: t.id, with: await dmGroupView(env, t), messages: list.map(r => dmMessage(r, user, rxg, rpg)), more, theirRead: 0, reads, connected: true, now, ...pt });
     }
     const otherId = t.user_a === user.id ? t.user_b : t.user_a;
     if (!before) {
@@ -1590,17 +1712,25 @@ async function dmRoute(req, env, url, path, method) {
       env.DB.prepare('SELECT last_read_at FROM dm_reads WHERE thread_id = ? AND user_id = ?').bind(t.id, otherId).first(),
       areConnected(env, user.id, otherId),
     ]);
-    const [rx, rp] = await Promise.all([dmReactionsFor(env, t.id, list, user), dmRepliesFor(env, list)]);
-    return json({ id: t.id, with: dmPerson(other), messages: list.map(r => dmMessage(r, user, rx, rp)), more, theirRead: read ? read.last_read_at : 0, connected, now });
+    const [rx, rp, pt] = await Promise.all([dmReactionsFor(env, t.id, list, user), dmRepliesFor(env, list), dmPinsTyping(env, t, user)]);
+    return json({ id: t.id, with: dmPerson(other), messages: list.map(r => dmMessage(r, user, rx, rp)), more, theirRead: read ? read.last_read_at : 0, connected, now, ...pt });
   }
 
   // Send: to an existing thread, or to a member by username (starts the thread).
   if (path === '/api/dm/messages' && method === 'POST') {
     needName(user);
     const b = await readJson(req);
-    const media = b.media ? await env.DB.prepare('SELECT * FROM dm_media WHERE id = ? AND owner_id = ? AND message_id IS NULL').bind(String(b.media), user.id).first() : null;
-    if (b.media && !media) fail(400, 'That photo or video is no longer available. Attach it again.');
-    const { text: body, ids: mentioned } = await saveMentions(env, text(b.body, media ? 0 : 1, 2000, 'The message'));
+    // Forward: a copy of a message from a conversation this member is in (text, photo, video or voice message), marked
+    // "Forwarded". Mentions become plain names; a photo or video gets its own copy, so removing either message leaves
+    // the other intact.
+    const fwd = b.forward ? await env.DB.prepare("SELECT * FROM dm_messages WHERE id = ? AND deleted = 0 AND COALESCE(media_kind, '') <> 'notice'").bind(String(b.forward).slice(0, 40)).first() : null;
+    if (b.forward) { if (!fwd) fail(404, 'That message was removed.'); await dmThreadFor(env, user, fwd.thread_id); }
+    const fwdMedia = fwd && fwd.media_id ? await env.DB.prepare('SELECT * FROM dm_media WHERE id = ?').bind(fwd.media_id).first() : null;
+    if (fwd && fwd.media_id && (!fwdMedia || !env.MEDIA)) fail(400, 'That photo or video is no longer available.');
+    const media = !fwd && b.media ? await env.DB.prepare('SELECT * FROM dm_media WHERE id = ? AND owner_id = ? AND message_id IS NULL').bind(String(b.media), user.id).first() : null;
+    if (!fwd && b.media && !media) fail(400, 'That photo or video is no longer available. Attach it again.');
+    const { text: body, ids: mentioned } = fwd ? { text: String(fwd.body || '').replace(MENTION_RE, (x, name) => '@' + name), ids: [] }
+      : await saveMentions(env, text(b.body, media ? 0 : 1, 2000, 'The message'));
     let thread;
     if (b.threadId) thread = await dmThreadFor(env, user, String(b.threadId));
     else {
@@ -1625,18 +1755,28 @@ async function dmRoute(req, env, url, path, method) {
     await note(env, `dm-min:${user.id}`);
     await note(env, `dm-day:${user.id}`);
     // A reply: to a message of this conversation that is still there (not a "joined the group" notice).
-    const replyTo = b.replyTo ? await env.DB.prepare("SELECT id FROM dm_messages WHERE id = ? AND thread_id = ? AND deleted = 0 AND COALESCE(media_kind, '') <> 'notice'").bind(String(b.replyTo).slice(0, 40), thread.id).first() : null;
+    const replyTo = b.replyTo && !fwd ? await env.DB.prepare("SELECT id FROM dm_messages WHERE id = ? AND thread_id = ? AND deleted = 0 AND COALESCE(media_kind, '') <> 'notice'").bind(String(b.replyTo).slice(0, 40), thread.id).first() : null;
     if (b.replyTo && !replyTo) fail(400, 'The message you are replying to was removed.');
     const id = newId('n'), now = Date.now();
+    let att = media;
+    if (fwdMedia) {
+      const obj = await env.MEDIA.get(`dm/${fwdMedia.id}`);
+      if (!obj) fail(400, 'That photo or video is no longer available.');
+      att = { ...fwdMedia, id: newId('a') };
+      await env.MEDIA.put(`dm/${att.id}`, obj.body, { httpMetadata: { contentType: fwdMedia.mime } });
+      await env.DB.prepare('INSERT INTO dm_media (id, owner_id, message_id, kind, mime, width, height, duration, bytes, created_at) VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(att.id, user.id, att.kind, att.mime, att.width, att.height, att.duration || 0, att.bytes, now).run();
+    }
     const stmts = [
-      env.DB.prepare('INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_id, media_kind, media_w, media_h, media_d, reply_to) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(id, thread.id, user.id, body, now, now, media ? media.id : null, media ? media.kind : null, media ? media.width : null, media ? media.height : null, media ? media.duration : null, replyTo ? replyTo.id : null),
+      env.DB.prepare('INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_id, media_kind, media_w, media_h, media_d, reply_to, forwarded) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, thread.id, user.id, body, now, now, att ? att.id : null, att ? att.kind : null, att ? att.width : null, att ? att.height : null, att ? att.duration : null, replyTo ? replyTo.id : null, fwd ? 1 : 0),
       env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, thread.id),
+      env.DB.prepare('DELETE FROM dm_typing WHERE thread_id = ? AND user_id = ?').bind(thread.id, user.id),   // sent: no longer typing
     ];
-    if (media) stmts.push(env.DB.prepare('UPDATE dm_media SET message_id = ? WHERE id = ?').bind(id, media.id));
+    if (att) stmts.push(env.DB.prepare('UPDATE dm_media SET message_id = ? WHERE id = ?').bind(id, att.id));
     await env.DB.batch(stmts);
     await dmMarkRead(env, thread.id, user.id, now);
-    const preview = body || (media ? (media.kind === 'video' ? 'Sent a video' : media.kind === 'voice' ? 'Sent a voice message' : 'Sent a photo') : '');
+    const preview = (fwd ? 'Forwarded: ' : '') + (body || (att ? (att.kind === 'video' ? 'Sent a video' : att.kind === 'voice' ? 'Sent a voice message' : 'Sent a photo') : ''));
     if (thread.is_group) await notifyGroup(env, thread, user.id, preview);
     else await notifyMessage(env, otherId, user.id, preview);
     await notifyDmMentions(env, thread, mentioned, user.id, body, hasEveryone(body));
@@ -1714,6 +1854,40 @@ async function dmRoute(req, env, url, path, method) {
   }
 
   // React to a message (one emoji per person; the same emoji again, or none, removes it).
+  // Pin or unpin a message for everyone in the conversation. Pinning adds a notice ("Alma pinned a message").
+  if ((m = path.match(/^\/api\/dm\/messages\/([\w-]{4,40})\/pin$/)) && method === 'POST') {
+    const msg = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ? AND deleted = 0').bind(m[1]).first();
+    if (!msg || msg.media_kind === 'notice') fail(404, 'That message was removed.');
+    const t = await dmThreadFor(env, user, msg.thread_id);
+    const pin = (await readJson(req)).pin !== false;
+    await throttle(env, [[`dm-pin:${user.id}`, 30, 60000, 'You are pinning too fast. Please wait a moment.']]);
+    await note(env, `dm-pin:${user.id}`);
+    const now = Date.now();
+    if (pin && !msg.pinned_at) {
+      const n = (await env.DB.prepare('SELECT COUNT(*) AS n FROM dm_messages WHERE thread_id = ? AND pinned_at > 0 AND deleted = 0').bind(t.id).first()).n;
+      if (n >= DM_PINS_MAX) fail(400, `A conversation can have up to ${DM_PINS_MAX} pinned messages. Unpin one first.`);
+      await env.DB.batch([
+        env.DB.prepare('UPDATE dm_messages SET pinned_at = ?, pinned_by = ?, updated_at = ? WHERE id = ?').bind(now, user.id, now, msg.id),
+        env.DB.prepare("INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_kind) VALUES (?, ?, ?, 'pinned a message.', ?, ?, 'notice')").bind(newId('n'), t.id, user.id, now, now),
+        env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, t.id),
+      ]);
+      await dmMarkRead(env, t.id, user.id, now);
+    } else if (!pin && msg.pinned_at) {
+      await env.DB.prepare('UPDATE dm_messages SET pinned_at = 0, pinned_by = NULL, updated_at = ? WHERE id = ?').bind(now, msg.id).run();
+    }
+    return json({ ok: true, ...(await dmPinsTyping(env, t, user)) });
+  }
+
+  // "Typing…": the client calls this every few seconds while the member types, and with stop when they send or clear.
+  if (path === '/api/dm/typing' && method === 'POST') {
+    const b = await readJson(req);
+    const t = await dmThreadFor(env, user, String(b.threadId || '').slice(0, 40));
+    if (b.stop) await env.DB.prepare('DELETE FROM dm_typing WHERE thread_id = ? AND user_id = ?').bind(t.id, user.id).run();
+    else await env.DB.prepare('INSERT INTO dm_typing (thread_id, user_id, at) VALUES (?, ?, ?) ON CONFLICT (thread_id, user_id) DO UPDATE SET at = excluded.at')
+      .bind(t.id, user.id, Date.now()).run();
+    return json({ ok: true });
+  }
+
   if ((m = path.match(/^\/api\/dm\/messages\/([\w-]{4,40})\/react$/)) && method === 'POST') {
     const msg = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ? AND deleted = 0').bind(m[1]).first();
     if (!msg) fail(404, 'That message was removed.');

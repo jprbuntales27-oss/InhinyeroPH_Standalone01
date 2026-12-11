@@ -63,10 +63,10 @@
     if (!res.ok) throw new Error(data.error || 'The photo could not be removed.');
     await afterChange();
   }
-  // Every place that shows the member's own photo reads the account or the member list: refresh both.
+  // Every place that shows the member's own photo reads the account or the Members page's loaded members: refresh both.
   async function afterChange() {
     const a = A();
-    if (a) { try { await a.refresh(); } catch (_) {} try { a.members(true); } catch (_) {} }
+    if (a) { try { await a.refresh(); } catch (_) {} }
     for (const f of document.querySelectorAll('iframe')) {
       let w; try { w = f.contentWindow; if (!w || typeof w.loadMemberData !== 'function') continue; } catch (_) { continue; }
       try {
