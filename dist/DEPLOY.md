@@ -152,11 +152,37 @@ Every discipline still lists its tools, but each tool is marked "Upcoming" and d
 
 ## Badges and reaction icons
 
-The badge art (12 member badges, the Founder badge) and the six reaction icons are transparent PNGs without
-labels in `build/static/badges/`, served at `/badges/<name>.png`. They are cut out of their source pictures by
-`python -I build/badges.py <founder.jpg> <reactions.jpg>` (the member badges come from the badge sheet already
-in the site). The Founder badge is listed first on Members → Arcana badges and is not awarded by any rule yet;
-it is reserved for the founder's profile.
+**Community badges (32, in 4 groups).** The art is cut from `build/art/community-badges-32.jpg` by
+`python -I build/badges32.py` into transparent PNGs in `build/static/badges/<id>.png` (served at `/badges/<id>.png`,
+256 x 256; the sheet's emblems are only about 90 px tall, so they look soft at large sizes). The list is kept in
+step in three places: `BADGE_IDS` in `src/worker.js`, `BADGE_NAME` in `../build/static/admin.html` and the badge block
+at the end of `../build/patches.py` (names, rules, groups and labels shown on Members → Arcana badges).
+
+Who shows which badge is decided by the server (`memberBadges` in `src/worker.js`) and sent with each member as
+`earned`. A badge shows when an admin assigned it, or when it is automatic, meets its rule, and was not removed by
+an admin (`/admin` → Badges). Automatic badges (`BADGE_AUTO`), counted from forum and feed data that is not deleted:
+
+| Badge | Rule |
+|---|---|
+| Founding Member | Joined within 100 days of opening (`COMMUNITY_START`, Nov 21, 2026 PH time) |
+| First Contribution | 1 contribution (forum discussion or reply, feed post or comment) |
+| Active Contributor | 5 contributions in the last 90 days |
+| Solution Contributor / Problem Solver | 3 / 10 forum replies accepted by the asker (not on your own discussion) |
+| Technical Mentor | 10 forum replies and 5 Helpful votes on them from others |
+| Community Expert | 200 points (discussion 2, reply 3, accepted answer 10, Helpful vote 1) and 10 accepted answers |
+| Community Moderator | Role moderator or admin |
+| Great Questioner | 5 feed questions or forum discussions with 3+ reactions from others |
+| Consistent Contributor | A contribution in each of 6 calendar months in a row |
+| First-Year Veteran | Account 1 year old and 10 contributions |
+| Board Exam Mentor | 5 accepted replies in the Student or Careers & Licensure forums (`BOARD_FORUMS`) |
+
+Every other badge (Founder, Community Builder, Resource Contributor, Field Experience Contributor, Knowledge Sharing
+Champion, Verified Engineer, Newly Licensed, Safety Champion, Campus Ambassador, Toolbox Beta Tester, Template
+Architect, Formula Sleuth, and the 8 humorous ones) is awarded by an admin in `/admin` → Badges → Assigned.
+Automatic badges are worked out on every request, so a member loses one if the activity behind it is deleted.
+
+The six reaction icons (and the old 12-badge art) come from `python -I build/badges.py <founder.jpg> <reactions.jpg>`;
+don't run it again without `badges32.py` afterwards, or it overwrites the new badge art.
 
 ## Header icons, emoji, discipline defaults, drag and drop
 - Header menu icons are PNGs in `build/static/badges/nav-*.png`, cut from the icon sheet by `python -I build/header_icons.py <sheet.jpg>`.

@@ -183,13 +183,20 @@ function openEdit(u){
   };
   $('#editDlg').showModal();
 }
-const BADGE_NAME={founder:'Founder',founding:'Founding Member',first:'First Contribution',active:'Active Contributor',solution:'Solution Contributor',solver:'Problem Solver',resource:'Resource Contributor',field:'Field Experience Contributor',mentor:'Technical Mentor',champion:'Knowledge Sharing Champion',expert:'Community Expert',verified:'Verified Engineer',builder:'Community Builder'};
+// The 32 community badges (keep in step with BADGE_IDS in dist/src/worker.js). BADGE_AUTO: earned from activity;
+// BADGE_RESERVED: given by appointment; the rest are awarded here after review.
+const BADGE_NAME={founder:'Founder',founding:'Founding Member',builder:'Community Builder',first:'First Contribution',active:'Active Contributor',solution:'Solution Contributor',solver:'Problem Solver',resource:'Resource Contributor',
+  field:'Field Experience Contributor',mentor:'Technical Mentor',champion:'Knowledge Sharing Champion',expert:'Community Expert',verified:'Verified Engineer',moderator:'Community Moderator',licensed:'Newly Licensed',safety:'Safety Champion',
+  questioner:'Great Questioner',consistent:'Consistent Contributor',veteran:'First-Year Veteran',campus:'Campus Ambassador',boardmentor:'Board Exam Mentor',betatester:'Toolbox Beta Tester',templates:'Template Architect',sleuth:'Formula Sleuth',
+  rubberduck:'Rubber Duck Consultant',ducttape:'Duct Tape Specialist',overengineer:'Over-Engineer Extraordinaire',offon:'Off and On Again Expert',caffeine:'Caffeine-Driven Engine',worksonmine:'Works On My Machine',bugfeature:'Bug to Feature Alchemist',meeting:'Meeting Survivor'};
+const BADGE_AUTO=new Set(['founding','first','active','solution','solver','mentor','expert','moderator','questioner','consistent','veteran','boardmentor']);
+const BADGE_RESERVED=new Set(['founder','moderator']);
 function openBadges(u){
   const f=$('#badgeForm'),b=u.badges||{add:[],remove:[]};
   const state=id=>b.add.includes(id)?'add':b.remove.includes(id)?'remove':'auto';
   f.innerHTML=`<h2>Badges for ${esc(u.name||'@'+u.username)}</h2>
-    <p class="hint">Automatic: the badge shows when the member meets its rule. Assigned: always shown. Removed: never shown.</p>
-    <div class="blist">${Object.entries(BADGE_NAME).map(([id,name])=>`<label class="brow"><img src="/badges/${id}.png" alt=""><span>${esc(name)}${id==='founder'?' <small>(reserved)</small>':''}</span>
+    <p class="hint">Automatic: badges marked <em>auto</em> show when the member meets the rule; the others show only when assigned. Assigned: always shown. Removed: never shown.</p>
+    <div class="blist">${Object.entries(BADGE_NAME).map(([id,name])=>`<label class="brow"><img src="/badges/${id}.png" alt=""><span>${esc(name)} <small>(${BADGE_AUTO.has(id)?'auto':BADGE_RESERVED.has(id)?'reserved':'review'})</small></span>
       <select name="${id}" aria-label="${esc(name)}"><option value="auto"${state(id)==='auto'?' selected':''}>Automatic</option><option value="add"${state(id)==='add'?' selected':''}>Assigned</option><option value="remove"${state(id)==='remove'?' selected':''}>Removed</option></select></label>`).join('')}</div>
     <p class="err" id="badgeErr" hidden></p><div class="foot"><button type="button" id="badgeReset">Set all to automatic</button><span style="flex:1"></span><button type="button" id="badgeCancel">Cancel</button><button class="primary" type="submit">Save badges</button></div>`;
   $('#badgeCancel').onclick=()=>$('#badgeDlg').close();

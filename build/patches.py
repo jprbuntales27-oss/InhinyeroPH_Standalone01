@@ -2862,3 +2862,71 @@ PATCHES += [
      "<div class=\"snav\">${c.id==='student'?c.forums[0].subs.map(s=>`<button aria-current=\"${F.forum==='student'&&F.sub===s}\" data-forum=\"student\" data-sub=\"${esc(s)}\" type=\"button\">${esc(s)}<span class=\"n\">${all.filter(t=>t.forum==='student'&&t.sub===s).length}</span></button>`).join('')"
      ":c.forums.map(f=>`<button aria-current=\"${F.forum===f.id}\" data-forum=\"${f.id}\" type=\"button\">${esc(f.name)}<span class=\"n\">${all.filter(t=>t.forum===f.id).length}</span></button>`).join('')}</div>"),
 ]
+
+
+# ---------------------------------------------------------------- Community badges: 32 badges in 4 groups
+# The badge sheet build/art/community-badges-32.jpg, cut by build/badges32.py into build/static/badges/<id>.png.
+# The server decides who shows which badge (memberBadges in dist/src/worker.js: automatic rules from activity, plus
+# admin-assigned ones) and sends the list as member.earned; the page no longer works badges out from this browser.
+# The old list stays in the script under another name (unused), so the earlier patches above still apply.
+_BADGES_32 = [
+    # group, id, name, rule, label, kind (auto | review | reserved | fun)
+    ('Foundation & Activity Milestones', 'founder', 'Founder', 'Reserved for the founder of InhinyeroPH.', 'Reserved', 'reserved'),
+    ('Foundation & Activity Milestones', 'founding', 'Founding Member', 'Join during the first 100 days after the community opens (Nov 21, 2026 to Feb 28, 2027).', 'Activity milestone', 'auto'),
+    ('Foundation & Activity Milestones', 'builder', 'Community Builder', 'Complete 3 moderator-confirmed community activities, such as welcoming new members, organizing an event, or leading a resource drive.', 'Moderator review', 'review'),
+    ('Foundation & Activity Milestones', 'first', 'First Contribution', 'Post your first engineering question, reply, post or comment.', 'Activity milestone', 'auto'),
+    ('Foundation & Activity Milestones', 'active', 'Active Contributor', 'Make at least 5 contributions (forum discussions or replies, feed posts or comments) within 90 days.', 'Activity milestone', 'auto'),
+    ('Foundation & Activity Milestones', 'solution', 'Solution Contributor', 'Have 3 of your forum replies marked as the accepted answer by the person who asked.', 'Activity milestone', 'auto'),
+    ('Foundation & Activity Milestones', 'solver', 'Problem Solver', 'Have 10 of your forum replies marked as the accepted answer by the person who asked.', 'Activity milestone', 'auto'),
+    ('Foundation & Activity Milestones', 'resource', 'Resource Contributor', 'Submit 3 original engineering resources that pass moderator review.', 'Moderator review', 'review'),
+    ('Expertise & Professional Standards', 'field', 'Field Experience Contributor', 'Share 2 approved field notes with the context, the action taken, and the lesson learned. Remove identifying details.', 'Moderator review', 'review'),
+    ('Expertise & Professional Standards', 'mentor', 'Technical Mentor', 'Write at least 10 forum replies and receive 5 Helpful votes on them from other members.', 'Activity milestone', 'auto'),
+    ('Expertise & Professional Standards', 'champion', 'Knowledge Sharing Champion', 'Share 5 approved engineering resources and provide 5 accepted solutions.', 'Moderator review', 'review'),
+    ('Expertise & Professional Standards', 'expert', 'Community Expert', 'Earn 200 contribution points and provide 10 accepted solutions. Points: discussion 2, reply 3, accepted answer 10, each Helpful vote 1.', 'Activity milestone', 'auto'),
+    ('Expertise & Professional Standards', 'verified', 'Verified Engineer', 'Have a moderator verify your current engineering registration or equivalent credential with the issuing body.', 'Moderator review', 'review'),
+    ('Expertise & Professional Standards', 'moderator', 'Community Moderator', 'Reserved for appointed moderators who maintain the community guidelines.', 'Reserved', 'reserved'),
+    ('Expertise & Professional Standards', 'licensed', 'Newly Licensed', 'Have a moderator verify an engineering license you earned within the last 12 months.', 'Moderator review', 'review'),
+    ('Expertise & Professional Standards', 'safety', 'Safety Champion', 'Share 3 approved safety alerts or hazard analyses.', 'Moderator review', 'review'),
+    ('Community Culture, Tools & Education', 'questioner', 'Great Questioner', 'Ask 5 well-documented questions (feed questions or forum discussions) that each get 3 or more reactions from other members.', 'Activity milestone', 'auto'),
+    ('Community Culture, Tools & Education', 'consistent', 'Consistent Contributor', 'Make at least 1 contribution every month for 6 months in a row.', 'Activity milestone', 'auto'),
+    ('Community Culture, Tools & Education', 'veteran', 'First-Year Veteran', 'Keep an active account for 1 full year and make at least 10 contributions.', 'Activity milestone', 'auto'),
+    ('Community Culture, Tools & Education', 'campus', 'Campus Ambassador', 'Represent a university chapter and invite 5 student members.', 'Moderator review', 'review'),
+    ('Community Culture, Tools & Education', 'boardmentor', 'Board Exam Mentor', 'Have 5 of your replies accepted in the Student or Careers & Licensure forums.', 'Activity milestone', 'auto'),
+    ('Community Culture, Tools & Education', 'betatester', 'Toolbox Beta Tester', 'Report 3 verified bugs or suggest 3 improvements to the engineering tools.', 'Moderator review', 'review'),
+    ('Community Culture, Tools & Education', 'templates', 'Template Architect', 'Share 2 approved spreadsheet or CAD templates.', 'Moderator review', 'review'),
+    ('Community Culture, Tools & Education', 'sleuth', 'Formula Sleuth', 'Catch and document a technical or mathematical error in a post, resource or tool.', 'Moderator review', 'review'),
+    ('Humorous & Lighthearted Milestones', 'rubberduck', 'Rubber Duck Consultant', 'Explain a complex engineering problem to an inanimate object.', 'Unofficial milestone', 'fun'),
+    ('Humorous & Lighthearted Milestones', 'ducttape', 'Duct Tape Specialist', 'Apply a temporary quick-fix that outlasts the permanent design.', 'Field milestone', 'fun'),
+    ('Humorous & Lighthearted Milestones', 'overengineer', 'Over-Engineer Extraordinaire', 'Design an intricate system for a problem requiring a simple bracket.', 'Design milestone', 'fun'),
+    ('Humorous & Lighthearted Milestones', 'offon', 'Off and On Again Expert', 'Revive complex machinery via power cycling.', 'Diagnostic milestone', 'fun'),
+    ('Humorous & Lighthearted Milestones', 'caffeine', 'Caffeine-Driven Engine', 'Convert excessive volumes of coffee into calculations and replies.', 'Endurance milestone', 'fun'),
+    ('Humorous & Lighthearted Milestones', 'worksonmine', 'Works On My Machine', 'Confidently declare function on a single workstation.', 'Local achievement', 'fun'),
+    ('Humorous & Lighthearted Milestones', 'bugfeature', 'Bug to Feature Alchemist', 'Document an unexpected anomaly as an intended feature.', 'Creative milestone', 'fun'),
+    ('Humorous & Lighthearted Milestones', 'meeting', 'Meeting Survivor', 'Survive 10 meetings that could have been an email.', 'Endurance milestone', 'fun'),
+]
+import json as _json32
+_BADGES_32_JS = 'const BADGES=' + _json32.dumps([
+    {'id': i, 'name': n, 'group': g, 'rule': r, 'label': l, 'kind': k, **({'test': 1} if k == 'auto' else {}), **({'reserved': True} if k == 'reserved' else {})}
+    for g, i, n, r, l, k in _BADGES_32], ensure_ascii=False) + ';\nconst OLD_BADGES=['
+PATCHES += [
+    ("33", "const BADGES=[\n  {id:'founder',name:'Founder',rule:'Reserved for the founder of InhinyeroPH.',reserved:true},",
+     _BADGES_32_JS + "\n  {id:'founder',name:'Founder',rule:'Reserved for the founder of InhinyeroPH.',reserved:true},"),
+    # Who shows which badge comes from the server (member.earned); admin-assigned ones are already in that list.
+    ("33", "const badgesOf=(member,stats=statsFor(member.username))=>{const d=member.you?directoryMembers.find(x=>x.username===member.username)||member:member;return BADGES.filter(b=>(d.badgesAdd||[]).includes(b.id)||(!(d.badgesRemove||[]).includes(b.id)&&b.test?.(member,stats)))};",
+     "const badgesOf=(member)=>{const d=member.you?directoryMembers.find(x=>x.username===member.username)||member:member;const e=Array.isArray(d.earned)?d.earned:(d.badgesAdd||[]);return BADGES.filter(b=>e.includes(b.id))};"),
+    # The badge guide: a heading for each group, and each badge's own label (Activity milestone, Moderator review, ...).
+    ("33", "$('#badges').innerHTML=BADGES.map(badge=>`<article class=\"badge\">",
+     "$('#badges').innerHTML=BADGES.map((badge,i)=>(i&&BADGES[i-1].group===badge.group?'':`<h3 class=\"iph-badge-group\">${safe(badge.group)}</h3>`)+`<article class=\"badge\">"),
+    ("33", "${badge.reserved?'Reserved':badge.test?'Activity milestone':'Moderator review'}", "${safe(badge.label)}"),
+    ("33", "const note=badge.test?'The file can display this milestone using the profile and activity saved in this browser. Official awards need a connected site.':'A connected site with moderator review is required. Saved drafts and self-reported credentials do not award this badge.';",
+     "const note=badge.kind==='auto'?'Earned automatically: the site checks your forum and feed activity, and the badge appears on your profile once you meet the rule.':badge.kind==='reserved'?'Reserved: given by appointment, not on request.':badge.kind==='fun'?'Just for fun: a moderator awards it when a member\\'s story in the community earns it.':'Awarded by a moderator after review. Share your work in the community and ask a moderator to review it; self-reported credentials alone do not award this badge.';"),
+    # Your own profile can open before your directory entry (with its earned badges) has loaded: fetch it, then draw once more.
+    ("33", "function openProfile(username,tab='Overview'){\n  const member=byUser(username);\n  if(!member)return;",
+     "function openProfile(username,tab='Overview'){\n  const member=byUser(username);\n  if(!member)return;\n  if(member.you&&!openProfile.wait&&!Array.isArray((directoryMembers.find(x=>x.username===member.username)||{}).earned)){openProfile.wait=1;iphEnsureMember(member.username,true).then(m=>{openProfile.wait=0;if(m&&Array.isArray(m.earned))openProfile(username,tab)})}"),
+    ("33", "status=matched?'LOCAL MILESTONE':b.test?'NOT YET':'REVIEW REQUIRED';",
+     "status=matched?'EARNED':b.reserved?'RESERVED':b.test?'NOT YET':b.kind==='fun'?'JUST FOR FUN':'REVIEW REQUIRED';"),
+]
+PAGE_PATCHES += [
+    ("pages/members.html", "<p>13 badges for skills, service, and contributions.</p>", "<p>32 badges for skills, service, contributions, and a few laughs.</p>"),
+    ("pages/members.html", "</body>", "<style id=\"iph-badge-groups\">.members-content .arcana-guide .badges>.iph-badge-group{grid-column:1/-1;margin:12px 0 0;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5d6bc9}.members-content .arcana-guide .badges>.iph-badge-group:first-child{margin-top:0}</style></body>"),
+]

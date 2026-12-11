@@ -628,7 +628,7 @@ async function membersPage(req, env, url) {
   const total = count.results[0].n;
   // A word that only matched a field this member keeps private (job title) does not count.
   const visible = m => !words.length || (h => words.every(w => h.some(x => x.startsWith(w))))(foldText([m.name, m.username, m.title, m.jobRole, m.discipline, m.industry, (m.expertise || []).join(' ')].join(' ')).split(/[^\p{L}\p{N}]+/u));
-  const list = rows.results.map(publicMember).filter(visible);
+  const list = (await withBadges(env, rows.results)).filter(visible);
   const next = offset + rows.results.length;
   const out = { members: list, total, offset, next, more: rows.results.length === limit && next < total };
   if (me && !offset && sort === 'suggested' && !q && !disc && !country && !region) out.suggest = await memberSuggestions(env, me);
@@ -679,7 +679,7 @@ async function membersSummary(req, env) {
     total: tot.results[0].n,
     disciplines: Object.fromEntries(disc.results.map(r => [r.d, r.n])),
     countries: Object.fromEntries(ctry.results.map(r => [r.c, r.n])),
-    newest: newest.results.map(publicMember),
+    newest: await withBadges(env, newest.results),
     online: online.results.map(publicMember),
   });
   if (cache) await cache.put(key, new Response(body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' } }));
@@ -692,14 +692,14 @@ async function memberOne(req, env, name) {
   const me = await currentUser(req, env);
   const row = await env.DB.prepare(`${dirRows} WHERE u.username = ? AND ${DIR_BASE} AND (u.hidden_at = 0 OR u.id = ?)`).bind(name.toLowerCase(), me ? me.id : '').first();
   if (!row) fail(404, 'Member not found.');
-  return json({ member: publicMember(row) }, 200, { 'Cache-Control': 'no-store' });
+  return json({ member: (await withBadges(env, [row]))[0] }, 200, { 'Cache-Control': 'no-store' });
 }
 
 async function members(req, env) {
   // Hidden members are left out for everyone but themselves (their own profile card still works).
   const me = await currentUser(req, env);
   const rows = await env.DB.prepare("SELECT id, username, role, profile, created_at, google_sub, last_seen_at, badges FROM users WHERE status = 'active' AND (hidden_at = 0 OR id = ?) ORDER BY created_at").bind(me ? me.id : '').all();
-  const list = rows.results.map(publicMember).filter(m => m.discipline); // only completed profiles appear
+  const list = (await withBadges(env, rows.results)).filter(m => m.discipline); // only completed profiles appear
   return json({ members: list }, 200, { 'Cache-Control': 'no-store' });
 }
 
@@ -718,8 +718,83 @@ async function adminUsers(req, env) {
   });
 }
 
-// Arcana badge ids (keep in step with BADGES in the Members page). Admins can always show (add) or hide (remove) one.
-const BADGE_IDS = ['founder', 'founding', 'first', 'active', 'solution', 'solver', 'resource', 'field', 'mentor', 'champion', 'expert', 'verified', 'builder'];
+// Community badges (keep in step with BADGES in the Members page, BADGE_NAME in build/static/admin.html and the
+// pictures from build/badges32.py). Admins can always show (add) or hide (remove) one. The ones in BADGE_AUTO are earned
+// from activity (memberBadges); the rest are awarded by an admin after review, or are reserved.
+const BADGE_IDS = ['founder', 'founding', 'builder', 'first', 'active', 'solution', 'solver', 'resource',
+  'field', 'mentor', 'champion', 'expert', 'verified', 'moderator', 'licensed', 'safety',
+  'questioner', 'consistent', 'veteran', 'campus', 'boardmentor', 'betatester', 'templates', 'sleuth',
+  'rubberduck', 'ducttape', 'overengineer', 'offon', 'caffeine', 'worksonmine', 'bugfeature', 'meeting'];
+// Opening day of the community (Philippine time) for Founding Member: joined within the first 100 days.
+const COMMUNITY_START = Date.UTC(2026, 10, 20, 16);
+// Forums whose accepted answers count as licensure (board exam) review help.
+const BOARD_FORUMS = ['student', 'careers'];
+// The rule for each automatic badge, from the member's numbers (see memberBadges).
+const BADGE_AUTO = {
+  founding: (s, r) => r.created_at >= COMMUNITY_START && r.created_at < COMMUNITY_START + 100 * DAY,
+  first: s => s.total >= 1,
+  active: s => s.recent90 >= 5,
+  solution: s => s.accepted >= 3,
+  solver: s => s.accepted >= 10,
+  mentor: s => s.replies >= 10 && s.helpful >= 5,
+  expert: s => s.points >= 200 && s.accepted >= 10,
+  moderator: (s, r) => r.role === 'moderator' || r.role === 'admin',
+  questioner: s => s.goodQuestions >= 5,
+  consistent: s => s.monthStreak >= 6,
+  veteran: (s, r) => Date.now() - r.created_at >= 365 * DAY && s.total >= 10,
+  boardmentor: s => s.boardAccepted >= 5,
+};
+// The longest run of consecutive calendar months ("2026-11", ...) in a list.
+function monthStreak(months) {
+  const n = [...new Set(months)].map(m => { const [y, mo] = m.split('-').map(Number); return y * 12 + mo; }).filter(Number.isFinite).sort((a, b) => a - b);
+  let best = 0, run = 0;
+  n.forEach((v, i) => { run = i && v === n[i - 1] + 1 ? run + 1 : 1; best = Math.max(best, run); });
+  return best;
+}
+// Each member's numbers from the database, and the badges they show: { userId: [badge ids] }. Contributions are forum
+// discussions and replies, feed posts (not forum cards or plain shares) and feed comments that are not deleted. Accepted
+// answers on one's own discussion and reactions on one's own posts do not count. Points: discussion 2, reply 3,
+// accepted answer 10, each helpful vote 1 (as on the Members page).
+async function memberBadges(env, rows) {
+  rows = (rows || []).filter(r => r && r.id);
+  if (!rows.length) return {};
+  const ids = JSON.stringify([...new Set(rows.map(r => r.id))]), IN = 'IN (SELECT value FROM json_each(?1))', now = Date.now();
+  const [contrib, acc, rep, help, qs] = await env.DB.batch([
+    env.DB.prepare(`SELECT a, COUNT(*) AS n, SUM(t > ?2) AS r90, SUM(k = 'd') AS threads,
+        GROUP_CONCAT(DISTINCT strftime('%Y-%m', t / 1000 + 28800, 'unixepoch')) AS months FROM (
+      SELECT author_id AS a, created_at AS t, 'd' AS k FROM forum_threads WHERE deleted = 0 AND author_id ${IN}
+      UNION ALL SELECT author_id, created_at, 'r' FROM forum_replies WHERE deleted = 0 AND author_id ${IN}
+      UNION ALL SELECT author_id, created_at, 'p' FROM feed_posts WHERE deleted = 0 AND kind <> 'forum' AND (repost_id IS NULL OR body <> '') AND author_id ${IN}
+      UNION ALL SELECT author_id, created_at, 'c' FROM feed_comments WHERE deleted = 0 AND author_id ${IN}) GROUP BY a`).bind(ids, now - 90 * DAY),
+    env.DB.prepare(`SELECT r.author_id AS a, COUNT(*) AS n, SUM(t.forum IN (${BOARD_FORUMS.map(f => `'${f}'`).join(', ')})) AS board
+      FROM forum_threads t JOIN forum_replies r ON r.id = t.accepted_reply_id
+      WHERE t.deleted = 0 AND r.deleted = 0 AND r.author_id <> t.author_id AND r.author_id ${IN} GROUP BY r.author_id`).bind(ids),
+    env.DB.prepare(`SELECT author_id AS a, COUNT(*) AS n FROM forum_replies WHERE deleted = 0 AND author_id ${IN} GROUP BY author_id`).bind(ids),
+    env.DB.prepare(`SELECT r.author_id AS a, COUNT(*) AS n FROM forum_votes v JOIN forum_replies r ON r.id = v.reply_id
+      WHERE r.deleted = 0 AND v.user_id <> r.author_id AND r.author_id ${IN} GROUP BY r.author_id`).bind(ids),
+    env.DB.prepare(`SELECT p.author_id AS a, COUNT(*) AS n FROM feed_posts p WHERE p.deleted = 0 AND p.kind IN ('question', 'forum') AND p.author_id ${IN}
+      AND (SELECT COUNT(*) FROM feed_reactions x WHERE x.post_id = p.id AND x.user_id <> p.author_id) >= 3 GROUP BY p.author_id`).bind(ids),
+  ]);
+  const by = res => Object.fromEntries(res.results.map(r => [r.a, r]));
+  const C = by(contrib), A = by(acc), R = by(rep), H = by(help), Q = by(qs);
+  const out = {};
+  for (const row of rows) {
+    const c = C[row.id] || {}, accepted = (A[row.id] || {}).n || 0, replies = (R[row.id] || {}).n || 0, helpful = (H[row.id] || {}).n || 0;
+    const s = {
+      total: c.n || 0, recent90: c.r90 || 0, accepted, boardAccepted: (A[row.id] || {}).board || 0, replies, helpful,
+      points: (c.threads || 0) * 2 + Math.max(0, replies - accepted) * 3 + accepted * 10 + helpful,
+      goodQuestions: (Q[row.id] || {}).n || 0, monthStreak: monthStreak(String(c.months || '').split(',').filter(Boolean)),
+    };
+    const set = parseBadges(row.badges);
+    out[row.id] = BADGE_IDS.filter(id => set.add.includes(id) || (!set.remove.includes(id) && BADGE_AUTO[id] && BADGE_AUTO[id](s, row)));
+  }
+  return out;
+}
+// Members with the badges they show (earned and assigned), for the directory and profiles.
+async function withBadges(env, rows) {
+  const got = await memberBadges(env, rows);
+  return rows.map(r => ({ ...publicMember(r), earned: got[r.id] || [] }));
+}
 function parseBadges(text) {
   let b = {}; try { b = JSON.parse(text || '{}') || {}; } catch (_) {}
   const list = v => [...new Set((Array.isArray(v) ? v : []).filter(x => BADGE_IDS.includes(x)))];
