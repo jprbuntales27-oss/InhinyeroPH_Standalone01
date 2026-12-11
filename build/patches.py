@@ -2930,3 +2930,92 @@ PAGE_PATCHES += [
     ("pages/members.html", "<p>13 badges for skills, service, and contributions.</p>", "<p>32 badges for skills, service, contributions, and a few laughs.</p>"),
     ("pages/members.html", "</body>", "<style id=\"iph-badge-groups\">.members-content .arcana-guide .badges>.iph-badge-group{grid-column:1/-1;margin:12px 0 0;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5d6bc9}.members-content .arcana-guide .badges>.iph-badge-group:first-child{margin-top:0}</style></body>"),
 ]
+
+# ---------------------------------------------------------------- Forum categories (build/forum_categories.js)
+# Every discussion sits in a category (forum) and a sub-category (sub); the list is FORUM_TREE in src/worker.js, which
+# /api/forum sends and the page uses in place of its built-in copy. "Browse Categories" is an index with topic counts,
+# a category page has a sub-category bar, the side menu shows counts at every level, asking picks a category and a
+# sub-category, and moderators can move a discussion. Category pages have addresses: /forums-categories,
+# /forums-electrical, /forums-electrical-cable-and-cable-tray-sizing (the site's page map, asset 31, below).
+with open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'forum_categories.js'), encoding='utf-8') as _f:
+    _FORUM_CATS_JS = _f.read()
+PATCHES += [
+    ('32', "const forumOf=id=>FORUMS.find(f=>f.id===id);", "const forumOf=id=>FORUMS.find(f=>f.id===id);\n" + _FORUM_CATS_JS),
+    ('32', "function applyForum(d){", "function applyForum(d){\n  iphSyncCategories(d.categories);"),
+    ('32', ("re", r"\$\('#catNav'\)\.innerHTML=CATEGORIES\.map\(.*?\.join\(''\);\n\}"), "$('#catNav').innerHTML=iphCatNav(all);\n}"),
+    ('32', "function renderCenter(){openId?renderThread():renderList();renderLeft()}",
+     "function renderCenter(){openId?renderThread():F.cats?iphRenderIndex():renderList();renderLeft();iphSyncAddress()}"),
+    ('32', "function go(view){openId=null;if(view)F.view=view;", "function go(view){openId=null;F.cats=false;if(view)F.view=view;"),
+    ('32', '<h2 style="font-size:19px;margin:0">${esc(viewName)}</h2></div>',
+     '<h2 style="font-size:19px;margin:0">${iphListTitle(viewName)}</h2></div>'),
+    ('32', ("re", r"\$\{F\.cats\?`<div class=\"catgrid\">.*?</div>`:''\}"), "${iphSubBar()}"),
+    ('32', 'aria-label="Filter by engineering discipline" class="sel" id="fForum"><option value="">All disciplines</option>'
+           "${FORUMS.map(x=>`<option value=\"${x.id}\" ${x.id===F.forum?'selected':''}>${esc(x.name)}</option>`).join('')}</select>",
+     'aria-label="Filter by category" class="sel" id="fForum"><option value="">All categories</option>'
+     "${CATEGORIES.map(c=>c.forums.length===1?`<option value=\"${c.forums[0].id}\" ${c.forums[0].id===F.forum?'selected':''}>${esc(c.name)}</option>`"
+     ":`<optgroup label=\"${esc(c.name)}\">${c.forums.map(x=>`<option value=\"${x.id}\" ${x.id===F.forum?'selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('')}</select>"),
+    ('32', 'aria-label="Filter by subforum" class="sel" id="fSub"><option value="">All subforums</option>',
+     'aria-label="Filter by sub-category" class="sel" id="fSub"><option value="">All sub-categories</option>'),
+    ('32', "if($('#fSub'))$('#fSub').addEventListener('change',e=>{F.sub=e.target.value;F.shown=PAGE;renderList()});",
+     "if($('#fSub'))$('#fSub').addEventListener('change',e=>{F.sub=e.target.value;F.shown=PAGE;renderCenter()});"),
+    # Asking: a category and one of its sub-categories (the page's category is chosen already).
+    ('32', ("re", r'<div class="grid2"><div class="fld"><label for="aCat">Categories \*</label>.*?<select id="aSub"></select></div></div>'), "${iphPlaceFields(F.forum,F.sub)}"),
+    ('32', ("re", r"  const cat=\(\)=>CATEGORIES\.find\(.*?\$\('#aSub'\)\.innerHTML=[^\n]*\n"), "  iphPlaceWire(F.sub);\n"),
+    ('32', "const f=e.target,er=$('#askErr'),c=cat(),l=subList(c),s=$('#aSub').value,title=$('#aTitle').value.trim();",
+     "const f=e.target,er=$('#askErr'),title=$('#aTitle').value.trim();"),
+    ('32', "const problem=!c?'Choose a category.':l&&!s?'Choose a sub-category.':title.length<10?'Write your question in at least 10 characters.':'';",
+     "const problem=iphPlaceProblem()||(title.length<10?'Write your question in at least 10 characters.':'');"),
+    ('32', "forum:c.id==='design'?s:c.forums[0].id,sub:c.id==='student'?s:'Others',", "forum:$('#aCat').value,sub:$('#aSub').value,"),
+    # A discussion: where it sits, each part a link; moderators can move it.
+    ('32', '<div class="crumbs" style="padding:12px 0 0"><button class="link" data-forum="${fo.id}" type="button">${esc(fo.name)}</button> › ${esc(t.sub)}</div>',
+     '<div class="crumbs" style="padding:12px 0 0">${esc(fo.cat.name)} › <button class="link" data-forum="${fo.id}" data-sub="" type="button">${esc(fo.name)}</button>'
+     ' › <button class="link" data-forum="${fo.id}" data-sub="${esc(t.sub)}" type="button">${esc(t.sub)}</button></div>'),
+    ('32', '${canModerate()?`<button class="btn btn-outline btn-sm" data-closet="${t.id}" type="button">',
+     '${canModerate()&&forumLive?`<button class="btn btn-outline btn-sm" data-act="move" type="button">Move</button>`:\'\'}'
+     '${canModerate()?`<button class="btn btn-outline btn-sm" data-closet="${t.id}" type="button">'),
+    ('32', "browse:()=>{openId=null;F.cats=!F.cats;renderCenter();window.scrollTo({top:0})},",
+     "browse:()=>{openId=null;F.cats=!F.cats;renderCenter();window.scrollTo({top:0})},"
+     "cats:()=>{openId=null;F.cats=true;renderCenter();closeLeftMobile();window.scrollTo({top:0})},move:()=>iphOpenMove(openId),"),
+    ('32', "if(d.forum!==undefined&&!d.act){F.forum=d.forum;F.sub=d.sub||'';F.cats=false;go();",
+     "if(d.forum!==undefined&&!d.act){F.forum=d.forum;F.sub=d.sub||'';F.cats=false;F.group='';go();"),
+    # Opened at /forums-<category>: the site passes the rest of the address as IPH_START.
+    ('32', "const h=location.hash.match(/^#t=(.+)$/);if(h&&allThreads()",
+     "iphApplyStart(window.IPH_START||'');\nconst h=location.hash.match(/^#t=(.+)$/);if(h&&allThreads()"),
+    # The site's page map: #forums-<anything> opens the Forum page with that start; the menu marks Forum.
+    ('31', "const pageMap={", "const pageMap=new Proxy({"),
+    ('31', "]))\n    };\n    const pageFrames={};",
+     "]))\n    },{get:(o,k)=>o[k]||(typeof k==='string'&&/^#forums-[a-z]+(?:-[a-z0-9-]+)?$/.test(k)?['forums',k.slice(8)]:undefined)});\n    const pageFrames={};"),
+    ('31', "const hash='#'+name+(start?'-'+start:'');\n      window.setSiteNavigationActive(hash);",
+     "const hash='#'+name+(start?'-'+start:'');\n      window.setSiteNavigationActive(name==='forums'?'#forums':hash);"),
+]
+PAGE_PATCHES += [
+    ("pages/forums.html", "</head>", "<style id=\"iph-forum-cats\">"
+     ".cat>summary .iph-cn{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700}"
+     "#catNav .snav button.iph-sub::before{content:\"\";flex:none;width:2px;height:16px;margin-left:8px;border-radius:2px;background:var(--muted);opacity:.35}"
+     "#catNav .snav button.iph-sub[aria-current=\"true\"]::before{background:var(--blue);opacity:1}"
+     ".snav .iph-subnav{margin:0 0 4px}"
+     ".iph-catidx{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;border-radius:9px;padding:8px 9px;margin:0 0 4px;font-size:12.5px;font-weight:650;color:var(--ink);text-align:left;cursor:pointer}"
+     ".iph-catidx svg{width:15px;height:15px;color:var(--muted)}.iph-catidx:hover{background:var(--soft)}.iph-catidx[aria-current=\"true\"]{background:var(--blue-p);color:var(--blue)}"
+     ".iph-cathead{padding:2px 22px 10px}.iph-cathead h2{font-size:19px;margin:0}"
+     ".iph-cathint{margin:4px 0 0;font-size:12.5px;color:var(--muted)}"
+     ".iph-catpath{margin-top:4px;font-size:12px;color:var(--muted)}.iph-catpath .link{font-size:12px}"
+     ".iph-subbar{display:flex;flex-wrap:wrap;gap:6px;padding:4px 22px 12px}"
+     ".iph-subbar button,.iph-catsubs button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:560;cursor:pointer}"
+     ".iph-subbar button span,.iph-catsubs button span{font-size:10.5px;font-weight:700;color:var(--muted)}"
+     ".iph-subbar button:hover,.iph-catsubs button:hover{border-color:var(--blue);color:var(--blue)}"
+     ".iph-subbar button[aria-pressed=\"true\"]{background:var(--blue-p);border-color:var(--blue);color:var(--blue)}"
+     ".iph-catsubs button.zero{opacity:.72}"
+     ".iph-catindex{padding:0 22px 22px}"
+     ".iph-catsec{margin:0 0 20px}.iph-catsec h3{display:flex;align-items:baseline;gap:10px;font-size:14px;margin:0 0 10px}"
+     ".iph-catsec h3 span{font-size:11.5px;font-weight:600;color:var(--muted)}"
+     ".iph-catcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}"
+     ".iph-catcard{border:1px solid var(--line);border-radius:13px;padding:13px;background:var(--card);display:flex;flex-direction:column;gap:9px}"
+     ".iph-catcard-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}"
+     ".iph-catcard-title{border:0;background:none;padding:0;font-size:13.5px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}.iph-catcard-title:hover{color:var(--blue);text-decoration:underline}"
+     ".iph-catcount{flex:none;font-size:11px;font-weight:700;color:var(--muted)}"
+     ".iph-catsubs{display:flex;flex-wrap:wrap;gap:5px}"
+     ".iph-catlatest{border:0;border-top:1px solid var(--line);background:none;padding:8px 0 0;text-align:left;font-size:12px;color:var(--ink);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+     ".iph-catlatest small{color:var(--muted);font-size:11px}.iph-catlatest:hover{color:var(--blue)}"
+     "@media(max-width:820px){.iph-catindex,.iph-subbar,.iph-cathead{padding-left:16px;padding-right:16px}}"
+     "</style></head>"),
+]

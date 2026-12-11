@@ -413,3 +413,24 @@ Apply `migrations/0024_tool_status.sql` (table `tool_status`, column `feed_posts
   feed post for the tools enabled together. `GET /api/tools/live` tells the Engineering Tools page which tools are open
   (admins may also open Upcoming tools to try them).
 - New tools are no longer announced automatically when a build adds them (`feed_tool_announcements` is no longer used).
+
+## Forum categories (migration 0033)
+
+Apply `migrations/0033_forum_categories.sql` before deploying the Worker:
+`npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote`. It moves older discussions into a listed place
+(an unknown category goes to Others › General Discussion, an unknown sub-category to that category's "Others") and
+adds an index on `forum_threads(forum, sub, deleted)`.
+- Every discussion is in a category (`forum`) and a sub-category (`sub`). The list is `FORUM_TREE` in `src/worker.js`;
+  `/api/forum` sends it as `categories` and the Forum page uses it. The page's built-in copy (`_FORUM_CATEGORIES` in
+  `build/patches.py`) only shows until that answer arrives, so keep the two in step.
+- `POST /api/forum/threads` now refuses a category or sub-category that is not listed ("Choose a sub-category of …").
+- Moderators and admins can move a discussion: Move button on the discussion, `POST /api/forum/threads/:id/move`
+  with `{ forum, sub }`. Its home-feed card follows (feed discipline from `FORUM_FEED_DISCIPLINE`).
+- Forum page (`build/forum_categories.js`, patched into the page): "Browse all categories" index with topic counts for
+  every category and sub-category, a sub-category bar on each category page, counts in the side menu, and "Ask"
+  picks a category and a sub-category.
+- Addresses: `/forums-categories`, `/forums-<category>` (e.g. `/forums-electrical`) and
+  `/forums-<category>-<sub-category>` (e.g. `/forums-electrical-cable-and-cable-tray-sizing`). Back and Forward work;
+  the category pages are listed in `/sitemap.xml`.
+- Renaming a sub-category: change it in both lists, then move its discussions with an UPDATE of `forum_threads.sub`
+  (otherwise they show under "Others" until moved).

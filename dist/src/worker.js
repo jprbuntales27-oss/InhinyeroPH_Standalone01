@@ -256,6 +256,8 @@ async function sitemap(env, url) {
   const day = t => new Date(t || Date.now()).toISOString().slice(0, 10);
   const urls = [`<url><loc>${site}/</loc><changefreq>daily</changefreq></url>`]
     .concat(['forums', 'members', 'jobs', 'calculators'].map(x => `<url><loc>${site}/${x}</loc><changefreq>daily</changefreq></url>`))
+    // Forum category pages: /forums-electrical (see forumPath in build/patches.py).
+    .concat([...FORUM_IDS].map(x => `<url><loc>${site}/forums-${x}</loc><changefreq>daily</changefreq></url>`))
     .concat(rows.filter(r => !PROFILE_RESERVED.has(r.username) && profileShown({ hidden_at: 0 }, parseProfile(r.profile)))
       .map(r => `<url><loc>${site}/${r.username}</loc><lastmod>${day(r.updated_at || r.created_at)}</lastmod></url>`));
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
@@ -1231,9 +1233,69 @@ function unb64(s) {
 
 // ---------------------------------------------------------------- forum
 
-// Keep in step with the Forum categories in build/patches.py (_FORUM_CATEGORIES) and ASK_CATEGORIES in build/static/feed.js.
-const FORUM_IDS = new Set(['student', 'electrical', 'electronics', 'communications', 'mechanical', 'plumbing', 'fire', 'piping',
-  'process', 'ic', 'bms', 'civil', 'architectural', 'cp', 'construction', 'tc', 'pm', 'codes', 'software', 'careers', 'others']);
+// Forum categories: every discussion sits in one forum (its category, the `forum` column) and one of that forum's
+// sub-categories (the `sub` column). Forums are grouped under lettered headings (A. Student, B. Engineering Design...).
+// This list is the source of truth: /api/forum sends it to the Forum page, which redraws its own copy from it.
+// Every forum also has an "Others" sub-category (added below). Changing a name here moves nothing in the database:
+// rename a sub-category with an UPDATE of forum_threads.sub (see migrations/0033_forum_categories.sql).
+// Keep in step with the Forum page's built-in copy (build/patches.py, _FORUM_CATEGORIES), which is shown before
+// /api/forum answers, and with ASK_CATEGORIES in build/static/feed.js.
+const FORUM_TREE = [
+  { id: 'student', name: 'Student', forums: [
+    { id: 'student', name: 'Student', subs: ['Engineering Subjects', 'Board Exam Preparation', 'Thesis and Capstone Projects', 'Internships and OJT', 'Scholarships and Schools'] },
+  ] },
+  { id: 'design', name: 'Engineering Design', forums: [
+    { id: 'electrical', name: 'Electrical Engineering', subs: ['LV, MV, and HV Power Distribution', 'Electrical Load Lists', 'Transformers and Generators', 'UPS and Battery Systems', 'Cable and Cable Tray Sizing', 'Short Circuit Studies', 'Protection and Coordination', 'Earthing and Lightning Protection', 'Substations and Transmission Lines', 'Electrical Design Software'] },
+    { id: 'electronics', name: 'Electronics Engineering', subs: ['Electronic Circuits', 'Power Electronics', 'Embedded Systems and Microcontrollers', 'PCB Design', 'Electronic Testing and Repair'] },
+    { id: 'communications', name: 'Communications Engineering', subs: ['Telecommunication Systems', 'Fiber Optic Networks', 'Wireless and RF Systems', 'Radio and Microwave Links', 'Network Infrastructure'] },
+    { id: 'mechanical', name: 'Mechanical Engineering', subs: ['HVAC Systems', 'Rotating Equipment', 'Pumps and Compressors', 'Mechanical Equipment Sizing', 'Equipment Installation'] },
+    { id: 'plumbing', name: 'Plumbing Engineering', subs: ['Domestic Water Supply', 'Drainage and Sanitary Systems', 'Water Pumps', 'Plumbing Calculations'] },
+    { id: 'fire', name: 'Fire Protection Engineering', subs: ['Fire Fighting Systems', 'Sprinkler Systems', 'Fire Pumps', 'Fire Water Networks', 'Fire Suppression Systems', 'Fire Detection and Alarm'] },
+    { id: 'piping', name: 'Piping Engineering', subs: ['Piping Design', 'Pipe Stress Analysis', 'Pipe Supports', 'Pipeline Engineering', 'Piping Materials'] },
+    { id: 'process', name: 'Process Engineering', subs: ['Process Design', 'PFD and P&ID', 'Process Equipment', 'Hydraulic Calculations', 'Process Safety'] },
+    { id: 'ic', name: 'Instrumentation and Control', subs: ['Instrumentation', 'PLC and SCADA', 'Distributed Control Systems', 'Control Philosophy', 'Instrument Sizing'] },
+    { id: 'bms', name: 'BMS and ELV', subs: ['Building Management Systems', 'Communication Systems', 'Fire Alarm Systems', 'CCTV and Access Control', 'Structured Cabling'] },
+    { id: 'civil', name: 'Civil and Structural', subs: ['Site Development', 'Foundations', 'Reinforced Concrete', 'Steel Structures', 'Architectural Coordination', 'BIM and Clash Detection'] },
+    { id: 'architectural', name: 'Architectural', subs: ['Architectural Design', 'Building Codes and Permits', 'Space Planning', 'Interiors and Finishes', 'Architectural Coordination'] },
+    { id: 'cp', name: 'Cathodic Protection', subs: ['Corrosion Engineering', 'Impressed Current Systems', 'Sacrificial Anodes', 'Cathodic Protection Design'] },
+  ] },
+  { id: 'construction', name: 'Construction and Installation', forums: [
+    { id: 'construction', name: 'Construction and Installation', subs: ['Civil Works', 'Equipment Installation', 'Electrical Installation', 'Mechanical Installation', 'Piping Installation', 'Inspection', 'Quality Assurance', 'Field Engineering', 'Constructability'] },
+  ] },
+  { id: 'tc', name: 'Testing and Commissioning', forums: [
+    { id: 'tc', name: 'Testing and Commissioning', subs: ['FAT and SAT', 'Electrical Testing', 'Mechanical Testing', 'Pre-commissioning', 'Commissioning', 'System Energization', 'Troubleshooting', 'Performance Testing', 'Project Handover'] },
+  ] },
+  { id: 'pm', name: 'Project and Design Management', forums: [
+    { id: 'pm', name: 'Project and Design Management', subs: ['PMP and PMI Methodologies', 'Engineering Project Planning', 'Primavera P6', 'Microsoft Project', 'Engineering Deliverable Registers', 'Design Reviews', 'Design Change Management', 'Document Control', 'IFC and As-Built Documentation', 'Procurement and Vendor Coordination', 'Risk Management', 'Engineering Cost Estimation', 'Construction Management'] },
+  ] },
+  { id: 'codes', name: 'Engineering Codes and Standards', notice: 'Interpretations offered by community members must be verified against the officially published, applicable standards and the specific project requirements.', forums: [
+    { id: 'codes', name: 'Engineering Codes and Standards', subs: ['IEC', 'IEEE', 'NEC / NFPA', 'ASME', 'API', 'ASTM', 'ACI', 'AISC', 'Philippine Electrical Code', 'National Building Code of the Philippines', 'Saudi Aramco Engineering Standards', 'Saudi Electricity Company Requirements', 'Other International Standards'] },
+  ] },
+  { id: 'software', name: 'Engineering Software', forums: [
+    { id: 'software', name: 'Engineering Software', subs: ['ETAP', 'AutoCAD', 'Revit', 'EPLAN', 'ANSYS', 'MATLAB', 'STAAD.Pro', 'ETABS', 'Primavera P6', 'Other Engineering Applications'] },
+  ] },
+  { id: 'careers', name: 'Careers and Professional Development', forums: [
+    { id: 'careers', name: 'Engineering Careers and Professional Development', subs: ['Engineering Careers in the Philippines', 'Overseas Engineering Careers', 'Engineering Licensure', 'Professional Development', 'Technical Interview Preparation', 'Engineering Mentorship', 'Lessons Learned', 'Engineering Leadership'] },
+  ] },
+  { id: 'others', name: 'Others', forums: [
+    { id: 'others', name: 'Others', subs: ['General Discussion'] },
+  ] },
+];
+FORUM_TREE.forEach((c, i) => {
+  c.letter = String.fromCharCode(65 + i);
+  for (const f of c.forums) if (!f.subs.includes('Others')) f.subs.push('Others');
+});
+const FORUM_BY_ID = new Map(FORUM_TREE.flatMap(c => c.forums.map(f => [f.id, f])));
+const FORUM_IDS = new Set(FORUM_BY_ID.keys());
+// A forum and sub-category from a request; a sub-category is matched without regard to case.
+function forumPlace(forum, sub) {
+  const f = FORUM_BY_ID.get(String(forum || '')) || fail(400, 'Choose a category.');
+  const want = String(sub ?? '').trim().toLowerCase();
+  const s = f.subs.find(x => x.toLowerCase() === want) || fail(400, `Choose a sub-category of ${f.name}.`);
+  return { forum: f.id, sub: s };
+}
+// Older discussions may name a sub-category that is no longer listed: they show under "Others".
+const shownSub = (forum, sub) => { const f = FORUM_BY_ID.get(forum); return !f || f.subs.includes(sub) ? sub : 'Others'; };
 // Forum discussions also show in the home feed; this maps each forum to a feed discipline (FEED_DISCIPLINES).
 const FORUM_FEED_DISCIPLINE = { electrical: 'Electrical', electronics: 'Electrical', communications: 'Electrical',
   mechanical: 'Mechanical', civil: 'Civil & Structural', architectural: 'Civil & Structural', student: 'Careers & Licensure',
@@ -1254,6 +1316,7 @@ async function forumRoute(req, env, path, method) {
   if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/replies$/)) && method === 'GET') return json(await threadReplies(env, m[1], await currentUser(req, env)));
   if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/accept$/)) && method === 'POST') return acceptReply(req, env, m[1]);
   if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/close$/)) && method === 'POST') return closeThread(req, env, m[1]);
+  if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/move$/)) && method === 'POST') return moveThread(req, env, m[1]);
   if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/view$/)) && method === 'POST') {
     await env.DB.prepare('UPDATE forum_threads SET views = views + 1 WHERE id = ? AND deleted = 0').bind(m[1]).run();
     return json({ ok: true });
@@ -1302,13 +1365,14 @@ async function forumPayload(env, user) {
   }
   return {
     threads: threads.results.map(t => ({
-      id: t.id, author: authorView({ ...t, a_id: t.author_id }), forum: t.forum, sub: t.sub, title: t.title, body: t.body,
+      id: t.id, author: authorView({ ...t, a_id: t.author_id }), forum: t.forum, sub: shownSub(t.forum, t.sub), title: t.title, body: t.body,
       standard: t.standard, tags: safeJsonArray(t.tags), stage: t.stage, jurisdiction: t.jurisdiction, params: t.params,
       closed: !!t.closed, accepted: t.accepted_reply_id || null, views: t.views, created: t.created_at, buzz: t.buzz || 0,
     })),
     replies: byThread,
     myVotes: mine.results.map(r => r.reply_id),
     role: user ? user.role : 'guest',
+    categories: FORUM_TREE,
   };
 }
 // One discussion's replies, for the forum cards in the feed.
@@ -1345,9 +1409,7 @@ async function createThread(req, env) {
   const title = text(b.title, 10, 150, 'The question');
   const { text: body, ids: mentioned } = await saveMentions(env, text(b.body, 0, 8000, 'The details'));
   const standard = text(b.standard, 0, 160, 'The code or standard'); // optional
-  const forum = String(b.forum || '');
-  if (!FORUM_IDS.has(forum)) fail(400, 'Choose an engineering discipline.');
-  const sub = text(b.sub, 1, 100, 'The subforum');
+  const { forum, sub } = forumPlace(b.forum, b.sub);
   const tags = (Array.isArray(b.tags) ? b.tags : []).filter(t => typeof t === 'string').map(t => t.trim().toLowerCase().slice(0, 30)).filter(Boolean).slice(0, 5);
   await throttle(env, [[`thread:${user.id}`, 10, 3600000]]);
   await note(env, `thread:${user.id}`);
@@ -1419,6 +1481,23 @@ async function closeThread(req, env, threadId) {
   await liveThread(env, threadId);
   const { closed } = await readJson(req);
   await env.DB.prepare('UPDATE forum_threads SET closed = ?, updated_at = ? WHERE id = ?').bind(closed ? 1 : 0, Date.now(), threadId).run();
+  return json(await forumPayload(env, user));
+}
+
+// Moderators move a discussion to another category or sub-category. Its card in the home feed follows it
+// (the feed discipline comes from the forum, FORUM_FEED_DISCIPLINE).
+async function moveThread(req, env, threadId) {
+  const user = await requireUser(req, env);
+  if (!isMod(user)) fail(403, 'Only moderators can move a discussion.');
+  const thread = await liveThread(env, threadId);
+  const b = await readJson(req);
+  const { forum, sub } = forumPlace(b.forum, b.sub);
+  if (forum === thread.forum && sub === thread.sub) fail(400, 'The discussion is already there.');
+  const now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare('UPDATE forum_threads SET forum = ?, sub = ?, updated_at = ? WHERE id = ?').bind(forum, sub, now, threadId),
+    env.DB.prepare('UPDATE feed_posts SET discipline = ? WHERE thread_id = ?').bind(FORUM_FEED_DISCIPLINE[forum] || 'General Engineering', threadId),
+  ]);
   return json(await forumPayload(env, user));
 }
 
