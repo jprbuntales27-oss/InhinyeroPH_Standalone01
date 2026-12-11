@@ -1230,10 +1230,10 @@
     }
   });
   // @mentions in comments (the list's own Enter picks a member instead of posting).
-  if (M()) M().watch('#iphFeed .iphf-cform textarea');
+  if (M()) M().watch('#iphFeed .iphf-cform textarea, .iphf-postmodal .iphf-cform textarea');
   // Emoji button inside every comment and reply box.
-  if (window.IPH_EMOJI) window.IPH_EMOJI.watch('#iphFeed .iphf-cform textarea');
-  else addEventListener('load', () => window.IPH_EMOJI && window.IPH_EMOJI.watch('#iphFeed .iphf-cform textarea'), { once: true });
+  if (window.IPH_EMOJI) window.IPH_EMOJI.watch('#iphFeed .iphf-cform textarea, .iphf-postmodal .iphf-cform textarea');
+  else addEventListener('load', () => window.IPH_EMOJI && window.IPH_EMOJI.watch('#iphFeed .iphf-cform textarea, .iphf-postmodal .iphf-cform textarea'), { once: true });
   // Enter posts a comment; Shift+Enter adds a line.
   on('keydown', e => {
     if (e.key === 'Escape' && menuEl) { closeMenu(); return; }
