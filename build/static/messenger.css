@@ -409,3 +409,26 @@ html body .ims-fwd-row .ims-btn { flex: none; margin-top: 0; height: 30px; paddi
 html body .ims-fwd-row .ims-btn.ghost, html body .ims-fwd-row .ims-btn:disabled { background: #eceaf3 !important; color: #6e6e73 !important; }
 .ims-fwd-err { margin: -2px 8px 4px 54px; font-size: 11.5px; color: #c4001a; }
 .ims-fwd-empty { margin: 18px 8px; text-align: center; font-size: 13px; color: var(--m-muted); }
+/* "typing…" in the chat list and under the name in the conversation header. */
+html body .ims-typing-snip { color: var(--m-blue) !important; font-weight: 600; font-style: italic; }
+
+/* ---------------------------------------------------------------- BUZZ!
+   The compose box's last button: Send while there is something to send, otherwise BUZZ (a lightning bolt). */
+html body .ims-compose .ims-send:disabled { display: none !important; }
+html body .ims-compose .ims-send:not(:disabled) + .ims-buzz { display: none !important; }
+html body .ims-compose:has(.ims-input:disabled) .ims-buzz { display: none !important; }
+html body .ims-buzz { flex: none; color: #f5a400 !important; }
+html body .ims-buzz:hover:not(:disabled) { color: #e08e00 !important; background: #fff6df !important; }
+html body .ims-buzz:disabled { opacity: .45; }
+html body .ims-buzz .ims-i { width: 22px; height: 22px; fill: currentColor; stroke: currentColor; stroke-linejoin: round; }
+.ims-buzzline { display: flex; align-items: center; justify-content: center; gap: 5px; color: #b87800 !important; font-weight: 700; letter-spacing: .02em; }
+.ims-buzzline .ims-i { width: 14px; height: 14px; fill: #f5a400; stroke: #f5a400; }
+@keyframes ims-shake {
+  0%, 100% { transform: translate(0, 0); }
+  10%, 50%, 90% { transform: translate(-9px, 2px) rotate(-.6deg); }
+  30%, 70% { transform: translate(9px, -2px) rotate(.6deg); }
+}
+@keyframes ims-shake-sm { 0%, 100% { transform: translate(0, 0); } 25%, 75% { transform: translate(-3px, 0); } 50% { transform: translate(3px, 0); } }
+.ims-shake { animation: ims-shake .65s cubic-bezier(.36, .07, .19, .97) both; }
+.ims-shake-sm { animation: ims-shake-sm .3s ease-in-out both; }
+@media (prefers-reduced-motion: reduce) { .ims-shake, .ims-shake-sm { animation: none; } }

@@ -22,6 +22,7 @@
     bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
     camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',   // the "Menu" button: three lines
     grid: '<rect x="3" y="3" width="4" height="4" rx=".5"/><rect x="10" y="3" width="4" height="4" rx=".5"/><rect x="17" y="3" width="4" height="4" rx=".5"/><rect x="3" y="10" width="4" height="4" rx=".5"/><rect x="10" y="10" width="4" height="4" rx=".5"/><rect x="17" y="10" width="4" height="4" rx=".5"/><rect x="3" y="17" width="4" height="4" rx=".5"/><rect x="10" y="17" width="4" height="4" rx=".5"/><rect x="17" y="17" width="4" height="4" rx=".5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     chev: '<path d="m6 9 6 6 6-6"/>',
@@ -72,10 +73,10 @@
     { id: 'learn', label: 'Academy', icon: 'learn', menu: 'learn', extra: true },
     { id: 'jobs', label: 'Career Hub', icon: 'jobs', menu: 'jobs' },
     { id: 'chat', label: 'Connect', icon: 'chat', action: 'chat', extra: true },
-    { id: 'prc', label: 'PRC', icon: 'chart', menu: 'prc', extra: true },
-    { id: 'notif', label: 'Notifications', icon: 'bell', action: 'notifications', extra: true },
+    { id: 'prc', label: 'Exam', icon: 'chart', menu: 'prc', extra: true },
+    { id: 'notif', label: 'Alerts', icon: 'bell', action: 'notifications', extra: true },
     { id: 'me', label: 'Me', menu: 'me' },
-    { id: 'more', label: 'More', icon: 'grid', menu: 'more' },
+    { id: 'more', label: 'Menu', icon: 'menu', menu: 'more' },
   ];
   // Which top-level button lights up for a route.
   const OWNER = { '#top': 'home', '': 'home', '#members': 'network', '#jobs': 'jobs', '#cv-builder': 'jobs', '#cv-cover-letter-builder': 'jobs', '#whats-new': 'more' };
@@ -110,7 +111,7 @@
       <div class="iphh-search"><form class="iphh-field" role="search" id="iphhSearchForm">${ico('search')}
         <input id="iphhSearch" type="search" placeholder="Search engineers, forum, posts…" autocomplete="off" aria-label="Search InhinyeroPH" aria-controls="iphhSearchMenu" aria-expanded="false"></form>
         <div class="iphh-menu iphh-searchmenu" id="iphhSearchMenu" hidden></div></div>
-      ${itemHtml({ id: 'notif-m', label: 'Notifications', icon: 'bell', action: 'notifications' }, ' iphh-mobile')}
+      ${itemHtml({ id: 'notif-m', label: 'Alerts', icon: 'bell', action: 'notifications' }, ' iphh-mobile')}
     </div>
     <nav class="iphh-nav" aria-label="Main navigation">${NAV.map(d => itemHtml(d)).join('')}</nav>
   </div>`;

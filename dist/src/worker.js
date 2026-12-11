@@ -1648,7 +1648,12 @@ async function dmRoute(req, env, url, path, method) {
 
   if (path === '/api/dm/threads' && method === 'GET') {
     const now = Date.now(); // taken before the query, so nothing written meanwhile is skipped by the next poll
-    return json({ threads: await dmInbox(env, user, Number(q.get('since')) || 0), now });
+    // Who is typing in which of your chats right now, so the chat list can say "typing…" (it changes without new messages).
+    const ty = await env.DB.prepare(`SELECT y.thread_id, y.user_id FROM dm_typing y JOIN dm_threads t ON t.id = y.thread_id
+      WHERE ${DM_MINE} AND y.user_id <> ?1 AND y.at > ?2`).bind(user.id, now - DM_TYPING_MS).all();
+    const typing = {};
+    for (const r of ty.results) (typing[r.thread_id] ||= []).push(r.user_id);
+    return json({ threads: await dmInbox(env, user, Number(q.get('since')) || 0), now, typing });
   }
 
   // Members to start a conversation with.
@@ -1876,6 +1881,32 @@ async function dmRoute(req, env, url, path, method) {
       await env.DB.prepare('UPDATE dm_messages SET pinned_at = 0, pinned_by = NULL, updated_at = ? WHERE id = ?').bind(now, msg.id).run();
     }
     return json({ ok: true, ...(await dmPinsTyping(env, t, user)) });
+  }
+
+  // BUZZ! (as in the old Yahoo Messenger): a "sent a BUZZ!" line in the conversation that makes the other person's chat
+  // shake with a buzz sound. Same rules as a message (connections or group members), and limited so it can't be spammed:
+  // one every 10 s in a conversation, 30 an hour.
+  if (path === '/api/dm/buzz' && method === 'POST') {
+    needName(user);
+    const b = await readJson(req);
+    const t = await dmThreadFor(env, user, String(b.threadId || '').slice(0, 40));
+    const otherId = t.is_group ? null : t.user_a === user.id ? t.user_b : t.user_a;
+    if (!t.is_group && !(await areConnected(env, user.id, otherId))) fail(403, 'You can message members once you are connected. Send a connection request first.');
+    await throttle(env, [[`dm-buzz:${user.id}:${t.id}`, 1, 10000, 'You just sent a BUZZ. Wait a few seconds before sending another.'],
+      [`dm-buzz-hr:${user.id}`, 30, 3600000, 'You have sent a lot of BUZZes. Please try again later.']]);
+    await note(env, `dm-buzz:${user.id}:${t.id}`);
+    await note(env, `dm-buzz-hr:${user.id}`);
+    const id = newId('n'), now = Date.now();
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_kind) VALUES (?, ?, ?, 'sent a BUZZ!', ?, ?, 'notice')").bind(id, t.id, user.id, now, now),
+      env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, t.id),
+      env.DB.prepare('DELETE FROM dm_typing WHERE thread_id = ? AND user_id = ?').bind(t.id, user.id),
+    ]);
+    await dmMarkRead(env, t.id, user.id, now);
+    if (t.is_group) await notifyGroup(env, t, user.id, 'BUZZ!');
+    else await notifyMessage(env, otherId, user.id, 'BUZZ!');
+    const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id).first();
+    return json({ threadId: t.id, message: dmMessage(row, user) });
   }
 
   // "Typing…": the client calls this every few seconds while the member types, and with stop when they send or clear.

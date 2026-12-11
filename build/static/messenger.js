@@ -17,6 +17,7 @@
     edit: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
     reply: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
     pin: '<path d="M9 4h6l-1 6 3 3H7l3-3-1-6Z"/><path d="M12 13v7"/>',
+    buzz: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>',
     forward: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
@@ -188,6 +189,56 @@
       o.start(t0 + d); o.stop(t0 + d + 0.4);
     });
   }
+  // ---------------------------------------------------------------- BUZZ!
+  // Like Yahoo Messenger's BUZZ: the chat shakes, a doorbell "ding-dong" plays (made in the browser, no sound file) and a
+  // phone vibrates. The person who sends it gets a smaller shake. One buzz plays once, even with several tabs open.
+  const BUZZ_BODY = 'sent a BUZZ!';
+  const isBuzz = m => !!m && m.notice && !m.deleted && m.body === BUZZ_BODY;
+  // The BUZZ sound: a bright electronic doorbell "ding-dong" (A5 then F5, with a few overtones that fade quickly).
+  // The sender hears just a soft "ding".
+  function buzzSound(mine) {
+    if (!soundOn() || !audio || audio.state !== 'running') return;
+    lastDing = Date.now();   // no message chime on top of the buzz
+    const t0 = audio.currentTime + 0.01, out = audio.createGain();
+    out.gain.value = mine ? 0.07 : 0.13; out.connect(audio.destination);
+    const notes = mine ? [[0, 880]] : [[0, 880], [0.35, 698.5]];
+    const partials = [[1, 1, 0.45], [3, 0.25, 0.2], [5, 0.08, 0.1]];   // [overtone, loudness, fade time in s]
+    notes.forEach(([d, f]) => partials.forEach(([r, g, fade]) => {
+      const o = audio.createOscillator(), a = audio.createGain(), at = t0 + d, end = at + fade * 9.2;   // e^-9.2 is silence
+      o.type = 'sine'; o.frequency.value = f * r;
+      a.gain.setValueAtTime(0, at); a.gain.linearRampToValueAtTime(g, at + 0.002); a.gain.exponentialRampToValueAtTime(0.0001, end);
+      o.connect(a); a.connect(out); o.start(at); o.stop(end + 0.02);
+    }));
+  }
+
+
+  function buzzFx(id, mine) {
+    if (id) { try { if (localStorage.getItem('iph_buzzed') === id) return; localStorage.setItem('iph_buzzed', id); } catch (_) {} }
+    buzzSound(mine);
+    if (!mine && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) try { navigator.vibrate([140, 70, 140]); } catch (_) {}
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = S.open && !panel.hidden ? [panel] : [launcher, ...document.querySelectorAll('[data-top="chat"]')];
+    els.forEach(el => { el.classList.remove('ims-shake', 'ims-shake-sm'); void el.offsetWidth; el.classList.add(mine ? 'ims-shake-sm' : 'ims-shake');
+      setTimeout(() => el.classList.remove('ims-shake', 'ims-shake-sm'), 800); });
+  }
+  // A BUZZ that just arrived in one of the chats (the chat list's latest messages; d.now is the server's clock).
+  function buzzFromInbox(threads, now) {
+    for (const t of threads) if (isBuzz(t.last) && !t.last.mine && now - t.last.created < 60000 && !(S.thread && S.view === 'thread' && S.open && S.thread.id === t.id)) { buzzFx(t.last.id); break; }
+  }
+  async function sendBuzz() {
+    const t = S.thread; if (!t || t.with.gone) return;
+    if (!t.id) { S.err = 'Send a message first, then you can BUZZ.'; render(); return; }
+    const btn = panel.querySelector('.ims-buzz'); if (btn) btn.disabled = true;
+    try {
+      const d = await api('POST', '/api/dm/buzz', { threadId: t.id });
+      if (S.thread !== t) return;
+      t.messages.set(d.message.id, d.message); t.stick = true; S.err = '';
+      try { localStorage.setItem('iph_buzzed', d.message.id); } catch (_) {}
+      render(); buzzFx(null, true); loadInbox();
+    } catch (e) { S.err = e.message; render(); }
+    finally { setTimeout(() => { const b = panel.querySelector('.ims-buzz'); if (b) b.disabled = false; }, 1500); }
+  }
+
   function soundBtn() {
     const on = soundOn(), A = window.IPH_ALERTS;
     // With web push (A.pushSupported) alerts also arrive when InhinyeroPH is closed or the phone is locked.
@@ -200,9 +251,10 @@
     return alertsBtn + `<button type="button" class="ims-icon" data-act="sound" aria-pressed="${on}" aria-label="${on ? 'Message sound on' : 'Message sound off'}" title="${on ? 'Message sound on (click to mute)' : 'Message sound off (click to turn on)'}">${ico(on ? 'sound' : 'mute')}</button>`;
   }
 
-  function setUnread(n) {
-    // More unread than before (not the first count after loading the page): a new message arrived.
-    if (S.unreadKnown && n > S.unread) ding(n);
+  function setUnread(n, fromInbox) {
+    // More unread than before (not the first count after loading the page): a new message arrived. The chat list
+    // is fetched first, in case the new message is a BUZZ (which shakes and buzzes instead of the chime).
+    if (S.unreadKnown && n > S.unread) { if (!fromInbox) loadInbox().then(() => ding(n)); else ding(n); }
     S.unreadKnown = true;
     S.unread = n;
     const b = launcher.querySelector('.ims-badge');
@@ -236,6 +288,11 @@
       <button type="button" class="ims-btn" data-act="signin">Sign in</button><a class="ims-link" href="#members-register" data-act="register">Create a free account</a></div>`;
   }
 
+  // The people typing in a chat right now (ids from the server), and how to say it in a short line.
+  const typists = (t, ids) => (ids || []).map(id => t.with.group ? (t.with.members || []).find(x => x.id === id) : t.with).filter(p => p && !p.gone);
+  const typingLine = (t, ids) => { const p = typists(t, ids); if (!p.length) return '';
+    if (!t.with.group) return 'typing…';
+    const n = p.map(firstName); return n.length > 2 ? n.length + ' people are typing…' : n.join(' and ') + (n.length > 1 ? ' are' : ' is') + ' typing…'; };
   function threadRow(t) {
     const last = t.last;
     const who = last && !last.mine && t.with.group ? firstName((t.with.members || []).find(m => m.id === last.sender)) : '';
@@ -244,7 +301,7 @@
     const seenRow = last && last.mine && !last.deleted && t.theirRead >= last.created;
     return `<div class="ims-rowwrap"><button type="button" class="ims-row${unread ? ' unread' : ''}${S.thread && S.thread.id === t.id ? ' on' : ''}" data-thread="${esc(t.id)}">
       ${faceOf(t.with, 48)}<span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(t.with))}</span>
-      <span class="ims-row-last"><span class="ims-snip">${esc(snippet)}</span><span class="ims-dotsep">·</span><span class="ims-when">${ago(t.updated)}</span></span></span>
+      <span class="ims-row-last">${typingLine(t, (S.typingIn || {})[t.id]) ? `<span class="ims-snip ims-typing-snip">${esc(typingLine(t, S.typingIn[t.id]))}</span>` : `<span class="ims-snip">${esc(snippet)}</span><span class="ims-dotsep">·</span><span class="ims-when">${ago(t.updated)}</span>`}</span></span>
       ${unread ? `<span class="ims-unread" aria-label="${t.unread} unread"></span>` : seenRow ? `<span class="ims-row-seen" title="Seen" aria-label="Seen">${t.with.group ? 'Seen' : avatar(t.with, 16)}</span>` : ''}</button><button type="button" class="ims-rowdel" data-delthread="${esc(t.id)}" aria-label="${esc('Delete conversation with ' + nameOf(t.with))}" title="Delete conversation">${ico('trash')}</button></div>`;
   }
   const personRow = p => `<button type="button" class="ims-row" data-person="${esc(p.username)}">${avatar(p, 40)}
@@ -426,7 +483,7 @@
         <div class="ims-replybar" hidden></div>
         <div class="ims-tray" hidden></div>
         <form class="ims-compose"><button type="button" class="ims-icon ims-attach-btn" data-act="attach" aria-label="Send a photo or video" title="Photo or video">${ico('attach')}</button><input type="file" class="ims-file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/webm,video/quicktime" hidden><button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><button type="button" class="ims-icon ims-mic-btn" data-act="record" aria-label="Record a voice message" title="Voice message">${ico('mic')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
-        <button type="submit" class="ims-send" aria-label="Send" disabled>${ico('send')}</button></form></div>`;
+        <button type="submit" class="ims-send" aria-label="Send" disabled>${ico('send')}</button><button type="button" class="ims-icon ims-buzz" data-act="buzz" aria-label="Send a BUZZ" title="BUZZ! Shake their chat to get their attention">${ico('buzz')}</button></form></div>`;
       const ta = panel.querySelector('.ims-input'); ta.value = draftText; grow(ta); panel.querySelector('.ims-send').disabled = !canSend(t, ta);
       if (t.with.gone) { ta.disabled = true; ta.placeholder = 'This member is no longer on InhinyeroPH'; }
       setTimeout(() => ta.focus(), 0);
@@ -443,6 +500,8 @@
     else box.scrollTop = prevTop;
     const err = panel.querySelector('.ims-err'); err.hidden = !S.err; err.textContent = S.err;
     const pb = panel.querySelector('.ims-pinbar'); if (pb) { const h = pinbarHtml(t); pb.hidden = !h; pb.innerHTML = h; }
+    const sub = panel.querySelector('.ims-who span'), tl = typingLine(t, t.typing);
+    if (sub) { sub.textContent = tl || subtitle; sub.classList.toggle('ims-typing-snip', !!tl); }
     if (F && !fwdEl.isConnected) panel.appendChild(fwdEl);
     trayRender(t);
     gate(t);
@@ -513,7 +572,8 @@
     for (let i = 0; i < list.length; i++) {
       const m = list[i], prev = list[i - 1], next = list[i + 1];
       if (!prev || m.created - prev.created > 15 * 60 * 1000 || !sameDay(m.created, prev.created)) html += `<div class="ims-day">${esc(dayLabel(m.created))}</div>`;
-      if (m.notice) { html += `<div class="ims-notice" title="${esc(fullTime(m.created))}">${esc(noticeText(t, m))}</div>`; continue; }
+      if (m.notice) { html += isBuzz(m) ? `<div class="ims-notice ims-buzzline" title="${esc(fullTime(m.created))}">${ico('buzz')}<span>${esc(noticeText(t, m))}</span></div>`
+        : `<div class="ims-notice" title="${esc(fullTime(m.created))}">${esc(noticeText(t, m))}</div>`; continue; }
       const same = (a, b) => a.mine === b.mine && (!t.with.group || a.sender === b.sender);
       const joinPrev = prev && same(prev, m) && m.created - prev.created < 5 * 60 * 1000 && !(m.created - prev.created > 3600000);
       const joinNext = next && same(next, m) && next.created - m.created < 5 * 60 * 1000;
@@ -556,7 +616,7 @@
       }
     }
     // "Typing…": three moving dots in a bubble from whoever is typing (their photo beside it, their name in a group).
-    const typing = (t.typing || []).map(id => t.with.group ? (t.with.members || []).find(x => x.id === id) : t.with).filter(p => p && !p.gone);
+    const typing = typists(t, t.typing);
     if (typing.length) {
       const names = typing.map(firstName);
       html += `<div class="ims-typing-row">${t.with.group ? `<div class="ims-from">${esc(names.length > 2 ? names.length + ' people are typing' : names.join(' and ') + (names.length > 1 ? ' are' : ' is') + ' typing')}</div>` : ''}
@@ -650,12 +710,12 @@
   fwdEl.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closeForward(); });
 
   // ---------------------------------------------------------------- typing
-  // While the member types, the server hears about it at most every 3 s; clearing the box or sending stops it.
+  // While the member types, the server hears about it at most every 2 s; clearing the box or sending stops it.
   let typingAt = 0, typingThread = '';
   function typingPing(ta) {
     const t = S.thread; if (!t || !t.id || t.with.gone) return;
     const has = !!ta.value.trim(), now = Date.now();
-    if (has && (now - typingAt > 3000 || typingThread !== t.id)) { typingAt = now; typingThread = t.id; api('POST', '/api/dm/typing', { threadId: t.id }).catch(() => {}); }
+    if (has && (now - typingAt > 2000 || typingThread !== t.id)) { typingAt = now; typingThread = t.id; api('POST', '/api/dm/typing', { threadId: t.id }).catch(() => {}); }
     else if (!has && typingAt) typingStop();
   }
   function typingStop(sent) {
@@ -938,9 +998,11 @@
       const byId = new Map(S.threads.map(t => [t.id, t]));
       for (const t of d.threads) byId.set(t.id, t);
       S.threads = [...byId.values()].sort((a, b) => b.updated - a.updated);
+      S.typingIn = d.typing || {};
       S.inboxSince = d.now; S.inboxLoaded = true; S.inboxErr = '';
       if (S.thread && S.thread.id) { const t = byId.get(S.thread.id); if (t) t.unread = 0; }
-      setUnread(S.threads.reduce((n, t) => n + (S.thread && t.id === S.thread.id && S.view === 'thread' ? 0 : t.unread), 0));
+      buzzFromInbox(d.threads, d.now);
+      setUnread(S.threads.reduce((n, t) => n + (S.thread && t.id === S.thread.id && S.view === 'thread' ? 0 : t.unread), 0), true);
       if (S.view === 'inbox') render();
     } catch (e) { S.inboxErr = e.status === 401 ? 'Please sign in again to see your messages.' : e.message; S.inboxLoaded = true; if (S.view === 'inbox') render(); }
   }
@@ -992,10 +1054,11 @@
     try {
       const d = await api('GET', `/api/dm/threads/${encodeURIComponent(t.id)}${!first && t.since ? '?since=' + t.since : ''}`);
       if (S.thread !== t) return;
-      let changed = first, fresh = false;
+      let changed = first, fresh = false, buzz = null;
       for (const m of d.messages) {
         const cur = t.messages.get(m.id);
         if (!first && !cur && !m.mine && !m.deleted) fresh = true;
+        if (!first && !cur && !m.mine && isBuzz(m)) buzz = m;
         if (!cur || cur.updated !== m.updated) { t.messages.set(m.id, m); changed = true; }
       }
       if (first) t.more = d.more;
@@ -1009,7 +1072,7 @@
       t.with = d.with; t.since = d.now; t.loading = false;
       if (changed) render();
       // A new message from the other person in the open conversation (it is read at once, so the count does not rise).
-      if (fresh) ding();
+      if (buzz) buzzFx(buzz.id); else if (fresh) ding();
     } catch (e) { if (S.thread !== t) return; t.loading = false; S.err = e.message; render(); }
   }
 
@@ -1147,7 +1210,7 @@
   }
 
   // ---------------------------------------------------------------- polling
-  // While open: the conversation every 3 s, or the inbox every 6 s. While closed, the unread count comes from
+  // While open: the conversation every 2 s, or the inbox every 3 s (every 1 s while someone is typing). While closed, the unread count comes from
   // connect.js's live check (every 5 s, 'iph:dm-count'); without it, every 30 s here.
   const LIVE = () => !!window.IPH_LIVE;
   function poll() {
@@ -1162,7 +1225,9 @@
       poll();
     };
     if (!S.open && LIVE()) return;
-    S.timer = setTimeout(tick, S.open ? (S.view === 'thread' ? (S.thread && (S.thread.typing || []).length ? 1500 : 3000) : 6000) : 30000);
+    // Quicker while a chat is open, so "typing…" shows before a short message is sent; quicker still while someone types.
+    const someoneTyping = S.view === 'thread' ? S.thread && (S.thread.typing || []).length : Object.keys(S.typingIn || {}).length;
+    S.timer = setTimeout(tick, S.open ? (someoneTyping ? 1000 : S.view === 'thread' ? 2000 : 3000) : 30000);
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && me()) { if (S.open) (S.view === 'thread' ? loadThread(false) : loadInbox()); else if (!LIVE()) loadUnread(); } });
   // A new message arrived (live check): update the badges, or the open inbox / conversation right away.
@@ -1243,6 +1308,7 @@
       if (a === 'register') { close(); return; }
       if (a === 'conn-request') { connectAct('request'); return; }
       if (a === 'conn-accept') { connectAct('accept'); return; }
+      if (a === 'buzz') { sendBuzz(); return; }
       if (a === 'emoji') { const ta = panel.querySelector('.ims-input'); if (!ta || ta.disabled) return; S.reactPick = false; toggleEmoji(); return; }
       if (a === 'reactmore') { S.reactPick = true; toggleEmoji(true); panel.querySelector('.ims-emoji button')?.focus(); return; }
     }

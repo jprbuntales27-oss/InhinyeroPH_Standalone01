@@ -185,7 +185,7 @@
       let badge = b.querySelector('.iphh-count');
       if (!badge) { badge = document.createElement('b'); badge.className = 'iphh-count'; b.append(badge); }
       badge.hidden = !n; badge.textContent = n > 99 ? '99+' : String(n);
-      b.setAttribute('aria-label', n ? `Notifications, ${n} new` : 'Notifications');
+      b.setAttribute('aria-label', n ? `Alerts, ${n} new` : 'Alerts');
     });
   }
 
