@@ -17,8 +17,7 @@
     edit: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
     reply: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
     pin: '<path d="M9 4h6l-1 6 3 3H7l3-3-1-6Z"/><path d="M12 13v7"/>',
-    // "Psst!": a speech bubble with an exclamation mark.
-    buzz: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5Z"/><path class="ims-i-cut" d="M12 6.5v4.5M12 13.3v.2"/>',
+    buzz: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>',   // Psst!: a lightning bolt
     forward: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
@@ -197,10 +196,10 @@
   const BUZZ_BODIES = ['sent a Psst!', 'sent a BUZZ!'];
   const isBuzz = m => !!m && m.notice && !m.deleted && BUZZ_BODIES.includes(m.body);
   // The "Psst!" sound, whispered: a soft "p" pop, a hissing "sss" and a crisp "t", all shaped from white noise (no
-  // sound file). Only the person it is sent to hears it; the sender just sees their chat give a small shake.
+  // sound file). The sender hears the same "Psst!" when they click, and their chat gives a small shake.
   let noiseBuf = null;
   function buzzSound(mine) {
-    if (mine || !soundOn() || !audio || audio.state !== 'running') return;
+    if (!soundOn() || !audio || audio.state !== 'running') return;
     lastDing = Date.now();   // no message chime on top of it
     if (!noiseBuf) {
       noiseBuf = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
