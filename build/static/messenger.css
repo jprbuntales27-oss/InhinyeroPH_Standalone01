@@ -38,6 +38,12 @@ html.ims-open .ims-launcher { display: none !important; }
   animation: ims-in .18s ease-out;
 }
 .ims-panel[hidden] { display: none; }
+/* A photo or video dragged over the open conversation (messenger.js, "pasting and dropping"). */
+.ims-panel.ims-dragging::after {
+  content: "Drop to send this photo or video"; position: absolute; inset: 8px; z-index: 50; display: flex; align-items: center; justify-content: center;
+  border: 2px dashed #5d6bc9; border-radius: 12px; background: rgba(243, 240, 251, .92); color: #4f5cc0; font: 600 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  pointer-events: none;
+}
 @keyframes ims-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
 
 .ims-head { display: flex; align-items: center; gap: 8px; padding: 14px 12px 8px 16px; flex: none; }

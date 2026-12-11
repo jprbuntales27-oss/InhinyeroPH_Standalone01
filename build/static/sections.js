@@ -419,7 +419,9 @@
 <div class="iph-ps-foot"><button type="button" class="btn btn-outline btn-sm" data-rec-close>Cancel</button><button type="submit" class="btn btn-primary btn-sm" id="iphRecSend">Send recommendation</button></div></form></dialog>
 <dialog class="iph-ps-dlg" id="iphRecAsk" aria-labelledby="iphRecAskT"><form id="iphRecAskF" novalidate><div class="iph-ps-mhead"><h2 id="iphRecAskT">Ask for a recommendation</h2><button type="button" class="iph-ps-icon" data-rec-close aria-label="Close">${icon('close')}</button></div>
 <div class="iph-ps-mbody"><p class="iph-ps-lead">Choose one of your connections. They get a notification and can write you a recommendation, which you approve before it shows.</p><div class="iph-ps-fields">
-<div class="iph-ps-field full"><label for="iphRecWho">Connection <span class="iph-ps-req" aria-hidden="true">*</span></label><select id="iphRecWho" required><option value="">Loading your connections…</option></select></div>
+<div class="iph-ps-field full"><label id="iphRecWhoL" for="iphRecFind">Connection <span class="iph-ps-req" aria-hidden="true">*</span></label><input type="hidden" id="iphRecWho">
+<div class="iph-rp"><div class="iph-rp-search"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="iphRecFind" placeholder="Find a connection by name, job title or discipline" aria-label="Find a connection" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="iphRecList" aria-autocomplete="list"></div>
+<div class="iph-rp-list" id="iphRecList" role="listbox" aria-labelledby="iphRecWhoL"></div></div></div>
 <div class="iph-ps-field full"><label for="iphRecNote">Note (optional)</label><textarea id="iphRecNote" rows="3" maxlength="300" placeholder="Hi! Could you write a short recommendation about our work on the substation project?"></textarea></div>
 </div><p class="iph-ps-err" id="iphRecAskErr" role="alert" hidden></p></div>
 <div class="iph-ps-foot"><button type="button" class="btn btn-outline btn-sm" data-rec-close>Cancel</button><button type="submit" class="btn btn-primary btn-sm" id="iphRecAskSend">Send request</button></div></form></dialog>`);
@@ -459,22 +461,66 @@
       say(`Sent. ${firstName(st.member)} will review it before it shows on their profile.`);
     } catch (x) { show(x.message); } finally { btn.disabled = false; }
   }
+  // The connection picker: a search box over a list of your connections (photo, name, job title and discipline), one
+  // of which is picked; the username goes into the hidden #iphRecWho that sendAsk reads.
+  let pick = { list: [], active: -1 };
+  const recIni = p => String(p.name || p.username || '?').replace(/^Engr\.\s+/, '').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  const recPic = p => p.photo && /^(\/api\/avatars\/|data:image\/)/.test(p.photo) ? `<img src="${esc(p.photo)}" alt="">` : esc(recIni(p));
+  function drawPick() {
+    const box = document.getElementById('iphRecList'), q = document.getElementById('iphRecFind').value.trim().toLowerCase();
+    const chosen = document.getElementById('iphRecWho').value;
+    const shown = pick.list.filter(p => !q || [p.name, p.username, p.title, p.discipline].join(' ').toLowerCase().includes(q));
+    pick.shown = shown;
+    if (!pick.list.length) { box.innerHTML = `<div class="iph-rp-empty">${esc(pick.empty || 'You have no connections yet.')}</div>`; return; }
+    if (!shown.length) { box.innerHTML = `<div class="iph-rp-empty">No connection matches “${esc(q)}”.</div>`; return; }
+    pick.active = Math.min(Math.max(pick.active, 0), shown.length - 1);
+    box.innerHTML = shown.map((p, i) => {
+      const sub = [p.title, p.discipline].filter(Boolean).join(' · ') || '@' + p.username;
+      const tag = p.wrote ? '<span class="iph-rp-tag done">Recommended you</span>' : p.asked ? '<span class="iph-rp-tag">Asked</span>' : '';
+      return `<div class="iph-rp-opt${i === pick.active ? ' active' : ''}" role="option" id="iphRecOpt${i}" data-i="${i}" aria-selected="${p.username === chosen}"${p.wrote ? ' aria-disabled="true"' : ''}>
+        <span class="iph-rec-av" aria-hidden="true">${recPic(p)}</span><span class="iph-rp-main"><b>${esc(p.name || '@' + p.username)}</b><small>${esc(sub)}</small></span>${tag}
+        <span class="iph-rp-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></div>`;
+    }).join('');
+    document.getElementById('iphRecFind').setAttribute('aria-activedescendant', 'iphRecOpt' + pick.active);
+  }
+  function choosePick(i) {
+    const p = pick.shown && pick.shown[i]; if (!p || p.wrote) return;
+    document.getElementById('iphRecWho').value = p.username;
+    document.getElementById('iphRecAskErr').hidden = true;
+    pick.active = i; drawPick();
+  }
+  function pickSetup() {
+    const find = document.getElementById('iphRecFind'), box = document.getElementById('iphRecList');
+    if (find.dataset.ready) return; find.dataset.ready = '1';
+    find.addEventListener('input', () => { pick.active = 0; drawPick(); });
+    find.addEventListener('keydown', e => {
+      const n = (pick.shown || []).length; if (!n) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); pick.active = (pick.active + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; drawPick();
+        box.querySelector('.iph-rp-opt.active')?.scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') { e.preventDefault(); choosePick(pick.active); }
+    });
+    box.addEventListener('click', e => { const o = e.target.closest('[data-i]'); if (o) choosePick(+o.dataset.i); });
+  }
   async function openAsk() {
     if (!st.own || !st.recs) return;
-    recDialogs();
-    const sel = document.getElementById('iphRecWho');
+    recDialogs(); pickSetup();
+    const find = document.getElementById('iphRecFind');
     document.getElementById('iphRecAskErr').hidden = true;
     document.getElementById('iphRecNote').value = '';
-    sel.innerHTML = '<option value="">Loading your connections…</option>';
+    document.getElementById('iphRecWho').value = '';
+    find.value = ''; pick = { list: [], active: 0, empty: 'Loading your connections…' }; drawPick();
     document.getElementById('iphRecAsk').showModal();
     try {
       const j = await api('GET', '/api/connections');
       const wrote = new Set((st.recs.items || []).map(i => i.author.id)), sent = new Set(st.recs.sent || []);
-      const list = (j.connections || []).filter(p => !wrote.has(p.id)).sort((a, b) => String(a.name).localeCompare(String(b.name)));
-      sel.innerHTML = list.length ? '<option value="">Select a connection…</option>' + list.map(p => `<option value="${esc(p.username)}">${esc(p.name || '@' + p.username)}${p.title ? ' · ' + esc(p.title) : ''}${sent.has(p.id) ? ' (asked)' : ''}</option>`).join('')
-        : `<option value="">${(j.connections || []).length ? 'All your connections have already written you one' : 'You have no connections yet'}</option>`;
-      sel.focus();
-    } catch (x) { sel.innerHTML = '<option value="">Your connections could not be loaded</option>'; }
+      // Those who have not written one yet first, by name; those who already recommended you last, greyed out.
+      pick.list = (j.connections || []).map(p => ({ ...p, wrote: wrote.has(p.id), asked: sent.has(p.id) }))
+        .sort((a, b) => (a.wrote - b.wrote) || String(a.name || a.username).localeCompare(String(b.name || b.username)));
+      pick.empty = 'You have no connections yet. Connect with colleagues first, then ask them here.';
+      if (pick.list.length && pick.list.every(p => p.wrote)) document.getElementById('iphRecAskErr').hidden = false, document.getElementById('iphRecAskErr').textContent = 'All your connections have already written you a recommendation.';
+      drawPick(); find.focus();
+    } catch (x) { pick.empty = 'Your connections could not be loaded. Close this and try again.'; drawPick(); }
   }
   async function sendAsk(e) {
     e.preventDefault();
@@ -637,6 +683,26 @@
 .iph-rec-who{display:flex;gap:10px;align-items:flex-start;margin-top:4px}
 .iph-rec-av{flex:none;width:40px;height:40px;border-radius:50%;background:#e9eef8;color:#1d3f8f;display:grid;place-items:center;font-weight:700;font-size:14px;overflow:hidden}
 .iph-rec-av img{width:100%;height:100%;object-fit:cover}
+.iph-rp{border:1px solid #d2d2d7;border-radius:12px;background:#fff;overflow:hidden}
+.iph-rp:focus-within{border-color:#5d6bc9;box-shadow:0 0 0 3px rgba(93,107,201,.15)}
+.iph-rp-search{display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #ececf2;color:#8a86a0}
+/* A plain text box, not type=search and without the word "search": the site theme restyles search boxes. */
+#iphRecFind,#iphRecFind:focus,#iphRecFind:focus-visible{flex:1;min-height:42px;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;padding:0!important;background:transparent!important}
+.iph-rp-list{max-height:248px;overflow-y:auto;padding:4px}
+.iph-rp-opt{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.iph-rp-opt.active{background:#f4f2fb}
+.iph-rp-opt[aria-selected="true"]{background:#eef0fb;border-color:#c9cff2}
+.iph-rp-opt[aria-disabled="true"]{opacity:.55;cursor:default}
+.iph-rp-opt .iph-rec-av{width:38px;height:38px;font-size:13px;background:#eceefb;color:#4f5cc0}
+.iph-rp-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.iph-rp-main b{font-weight:600;font-size:14px;color:#2d2a3e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iph-rp-main small{font-size:12.5px;color:#7d7892;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iph-rp-tag{flex:none;font-size:11px;font-weight:600;color:#7d7892;background:#f1f0f5;border-radius:999px;padding:3px 9px}
+.iph-rp-tag.done{color:#1d7d3a;background:#e8f5ec}
+.iph-rp-check{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #d2d2d7;display:grid;place-items:center;color:transparent}
+.iph-rp-opt[aria-selected="true"] .iph-rp-check{background:#5d6bc9;border-color:#5d6bc9;color:#fff}
+.iph-rp-opt[aria-disabled="true"] .iph-rp-check{visibility:hidden}
+.iph-rp-empty{padding:18px 12px;text-align:center;color:#7d7892;font-size:13px}
 .iph-rec-name{border:0;background:none;padding:0;font:inherit;font-weight:600;color:#1d1d1f;cursor:pointer;text-align:left}
 .iph-rec-name:hover{color:#1e5bd8;text-decoration:underline}
 .iph-rec-box{margin:8px 0 4px;padding:12px 14px;border-radius:12px;background:#f6f8fc;border:1px solid #e6ebf5}

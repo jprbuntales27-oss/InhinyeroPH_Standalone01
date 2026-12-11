@@ -1099,6 +1099,43 @@
     }
     if (e.target.matches('.ims-input')) { grow(e.target); panel.querySelector('.ims-send').disabled = !canSend(S.thread, e.target); }
   });
+  // ---------------------------------------------------------------- pasting and dropping photos and videos
+  // A picture pasted into the message box (a screenshot, a copied image) or a photo or video dropped on the open
+  // conversation is attached the same way as one chosen with the Photo or video button.
+  const canAttach = () => {
+    const btn = panel.querySelector('.ims-attach-btn'), ta = panel.querySelector('.ims-input');
+    // Only while a message can be written here (not before you are connected, or in a conversation that is closed).
+    if (!ta || ta.disabled || ta.readOnly) return false;
+    return S.open && S.view === 'thread' && !!S.thread && !S.thread.with.gone && !S.editing && !!btn && !btn.disabled && !btn.closest('[hidden]');
+  };
+  const mediaFiles = list => [...(list || [])].filter(f => /^(image|video)\//.test(f.type || '') || /\.(jpe?g|png|webp|gif|heic|mp4|mov|webm)$/i.test(f.name || ''));
+  function attachFrom(files) {
+    const media = mediaFiles(files);
+    if (!media.length) { S.err = 'Only photos and videos can be sent here.'; render(); return; }
+    pickMedia(S.thread, media[0]).then(() => {
+      if (media.length > 1) { S.err = 'One photo or video at a time: the first one was attached.'; render(); }
+    });
+  }
+  panel.addEventListener('paste', e => {
+    if (!e.target.matches || !e.target.matches('.ims-input') || !canAttach()) return;
+    const files = [...(e.clipboardData && e.clipboardData.files || [])];
+    if (!mediaFiles(files).length) return;   // plain text pastes as usual
+    e.preventDefault();
+    attachFrom(files);
+  });
+  let dragDepth = 0;
+  const hasFiles = e => [...(e.dataTransfer && e.dataTransfer.types || [])].includes('Files');
+  const dragOff = () => { dragDepth = 0; panel.classList.remove('ims-dragging'); };
+  panel.addEventListener('dragenter', e => { if (!hasFiles(e) || !canAttach()) return; e.preventDefault(); dragDepth++; panel.classList.add('ims-dragging'); });
+  panel.addEventListener('dragover', e => { if (!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = canAttach() ? 'copy' : 'none'; });
+  panel.addEventListener('dragleave', e => { if (!hasFiles(e)) return; if (--dragDepth <= 0) dragOff(); });
+  panel.addEventListener('drop', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); dragOff();
+    if (canAttach()) attachFrom(e.dataTransfer.files);
+  });
+  addEventListener('dragend', dragOff); addEventListener('drop', dragOff);
+
   panel.addEventListener('change', e => {
     if (e.target.matches('.ims-file')) { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f && S.thread) pickMedia(S.thread, f); return; }
     const c = e.target.closest('[data-pick]');
