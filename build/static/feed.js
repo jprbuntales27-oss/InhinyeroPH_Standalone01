@@ -1305,6 +1305,8 @@
   });
   if (landingTarget(location.hash)) landing = true;
   syncHome();
+  // The site now shows the feed or the landing page: let route.js show the landing sections again.
+  if (window.IPH_ROUTE && IPH_ROUTE.ready) IPH_ROUTE.ready();
 
   // Connection buttons and counts follow the member's connections (connect.js).
   document.addEventListener('iph:connections', () => { renderProfile(); if (S.posts.length || S.shared) renderFeed(); });

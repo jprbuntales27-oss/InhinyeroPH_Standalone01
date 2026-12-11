@@ -97,4 +97,17 @@
     if (p[1] !== '#') replace(history.state, '', p + location.search);
   }
   last = current();
+
+  // Until the site has decided what to show for this address, the old landing sections stay invisible, so a link
+  // to /forums, /post-… or the home feed does not flash the landing page first. feed.js ends this once it has chosen
+  // between the feed and the landing page (body.iph-home); the page load, or 5 seconds, ends it in any case.
+  const root = document.documentElement;
+  root.classList.add('iph-boot');
+  const css = document.createElement('style');
+  css.textContent = 'html.iph-boot main#top>:not(#iphFeed),html.iph-boot #sectionDock{visibility:hidden!important}';
+  (document.head || root).appendChild(css);
+  const done = () => root.classList.remove('iph-boot');
+  window.IPH_ROUTE.ready = done;
+  window.addEventListener('load', () => setTimeout(done, 0), { once: true });
+  setTimeout(done, 5000);
 })();
