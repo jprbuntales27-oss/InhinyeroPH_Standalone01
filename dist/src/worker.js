@@ -1718,8 +1718,8 @@ async function feedList(req, env, url) {
   const before = Number(q.get('before')) || 0;
   if (before) { where.push('p.created_at < ?'); binds.push(before); }
   let posts, hasMore;
-  if (q.get('mix') === '1' && user && where.length === 1) {
-    // "For you" for a signed-in member with no filter: connections' posts in random order, mixed with the latest from others.
+  if (q.get('mix') === '1' && where.length === 1) {
+    // "For you" with no filter: trending, then new or active posts, then the rest in a fresh random order (feedMix).
     ({ posts, hasMore } = await feedMix(env, user, Number(q.get('seed')) >>> 0, Math.max(0, Math.min(40, Number(q.get('page')) || 0))));
   } else {
     const rows = await db.prepare(`${FEED_SELECT} WHERE ${where.join(' AND ')} ORDER BY p.created_at DESC LIMIT ?`)
@@ -1762,24 +1762,49 @@ async function feedList(req, env, url) {
 // The mixed "For you" order. The newest 300 posts are split into the member's connections' posts, shuffled, and
 // everyone else's, newest first; they are dealt out as one connection post, then one or two others, and so on.
 // The shuffle is seeded by the page load, so "Show more" continues the same order.
+// "For you" with no filter: the order is fresh each visit (seed), but never stale.
+//  1. Trending: up to 3 posts with many reactions, comments or forum replies from others in the last 48 hours.
+//  2. New or active: posts created, edited, commented on or replied to in the last 24 hours, newest activity first.
+//  3. Everything else in a random order, weighted towards popular posts and posts from your connections.
+const FEED_TRENDING_MIN = 5, FEED_TRENDING_MAX = 3, FEED_FRESH = DAY, FEED_POOL = 300;
 async function feedMix(env, user, seed, page) {
+  const since = Date.now() - 2 * DAY, uid = user ? user.id : '';
+  const sql = `SELECT * FROM (SELECT p.*,
+      (SELECT COUNT(*) FROM feed_reactions x WHERE x.post_id = p.id) AS helpful,
+      (SELECT COUNT(*) FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0) AS ncomments,
+      (SELECT COUNT(*) FROM forum_replies fr WHERE p.thread_id IS NOT NULL AND fr.thread_id = p.thread_id AND fr.deleted = 0) AS nreplies,
+      (SELECT x.kind FROM feed_reactions x WHERE x.post_id = p.id AND x.user_id = ?1) AS my_kind,
+      (SELECT json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(x.kind = '${k}')`).join(', ')}) FROM feed_reactions x WHERE x.post_id = p.id) AS rkinds,
+      max(p.created_at, COALESCE(p.edited_at, 0),
+        COALESCE((SELECT MAX(c.created_at) FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0), 0),
+        COALESCE((SELECT MAX(fr.created_at) FROM forum_replies fr WHERE p.thread_id IS NOT NULL AND fr.thread_id = p.thread_id AND fr.deleted = 0), 0)) AS act,
+      (SELECT COUNT(*) FROM feed_reactions x WHERE x.post_id = p.id AND x.created_at > ?2 AND x.user_id != p.author_id)
+        + (SELECT COUNT(*) FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0 AND c.created_at > ?2 AND c.author_id != p.author_id)
+        + (SELECT COUNT(*) FROM forum_replies fr WHERE p.thread_id IS NOT NULL AND fr.thread_id = p.thread_id AND fr.deleted = 0 AND fr.created_at > ?2 AND fr.author_id != p.author_id) AS buzz
+    FROM feed_posts p WHERE p.deleted = 0) ORDER BY act DESC LIMIT ${FEED_POOL}`;
   const [rows, conn] = await Promise.all([
-    env.DB.prepare(`${FEED_SELECT} WHERE p.deleted = 0 ORDER BY p.created_at DESC LIMIT 300`).bind(user.id).all(),
-    env.DB.prepare(CONNECTED_IDS).bind(user.id, user.id, user.id).all(),
+    env.DB.prepare(sql).bind(uid, since).all(),
+    user ? env.DB.prepare(CONNECTED_IDS).bind(user.id, user.id, user.id).all() : { results: [] },
   ]);
   const ids = new Set(conn.results.map(r => r.id));
   let a = (seed || 1) >>> 0;
   const rnd = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const mine = [], others = [];
-  for (const r of rows.results) (ids.has(r.author_id) ? mine : others).push(r);
-  for (let i = mine.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [mine[i], mine[j]] = [mine[j], mine[i]]; }
-  const seq = [];
-  for (let i = 0, j = 0; i < mine.length || j < others.length;) {
-    if (i < mine.length) seq.push(mine[i++]);
-    for (let k = rnd() < 0.5 ? 1 : 2; k > 0 && j < others.length; k--) seq.push(others[j++]);
-  }
+  const all = rows.results, now = Date.now();
+  const trending = all.filter(r => r.buzz >= FEED_TRENDING_MIN).sort((x, y) => y.buzz - x.buzz || y.act - x.act).slice(0, FEED_TRENDING_MAX);
+  const top = new Set(trending.map(r => r.id));
+  const fresh = all.filter(r => !top.has(r.id) && now - r.act < FEED_FRESH).sort((x, y) => y.act - x.act);
+  const used = new Set([...top, ...fresh.map(r => r.id)]);
+  // Weighted shuffle (Efraimidis–Spirakis): a higher weight is more likely to come early.
+  const rest = all.filter(r => !used.has(r.id)).map(r => {
+    const w = 1 + Math.min(10, (r.helpful + r.ncomments + r.nreplies) * 0.25) + (ids.has(r.author_id) ? 2 : 0);
+    return { r, k: Math.pow(rnd() || 1e-9, 1 / w) };
+  }).sort((x, y) => y.k - x.k).map(x => x.r);
+  const seq = [...trending, ...fresh, ...rest];
   const start = page * FEED_PAGE;
-  return { posts: seq.slice(start, start + FEED_PAGE).map(r => feedPostView(r, user)), hasMore: seq.length > start + FEED_PAGE };
+  return {
+    posts: seq.slice(start, start + FEED_PAGE).map(r => ({ ...feedPostView(r, user), trending: top.has(r.id) })),
+    hasMore: seq.length > start + FEED_PAGE,
+  };
 }
 
 async function feedOne(env, id, user) {

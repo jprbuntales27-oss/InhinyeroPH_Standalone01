@@ -1,8 +1,8 @@
 /* InhinyeroPH home news feed.
    A LinkedIn-style home page: members post, and other members mark posts Helpful, comment, share, save and report.
    Posts, comments and Helpful marks live on the server (/api/feed, src/worker.js); Save stays in this browser.
-   "+ Connect" on a post sends a connection request (connect.js). "For you" mixes posts from your connections, in random
-   order, with the latest posts from everyone else. New forum discussions appear here too, as forum cards.
+   "+ Connect" on a post sends a connection request (connect.js). "For you" shows trending posts first, then posts that are
+   new or have new comments or replies, then the rest in a random order that favours your connections and popular posts. New forum discussions appear here too, as forum cards.
    The feed fills #iphFeed, which build/patches.py adds at the top of <main>. While Home is showing, body has the class
    iph-home and feed.css hides the old landing sections; any link to one of them shows the landing page again. */
 (function () {
@@ -230,7 +230,7 @@
       ${opts.shared ? '<div class="iphf-shared-label">Shared post</div>' : ''}
       <div class="iphf-post-head">${profLink(a, avatar(a), true)}<div class="iphf-meta"><strong>${profLink(a, esc(handle(a)))}</strong>${roleBadge(a)}
         <div class="iphf-sub">${esc(headline(a))}</div>
-        <div class="iphf-sub" title="${esc(fullDate(p.created))}">${esc(kind.meta)} · ${esc(p.discipline)} · ${esc(ago(p.created))}${p.edited ? ' · Edited' : ''}</div></div>
+        <div class="iphf-sub" title="${esc(fullDate(p.created))}">${p.trending ? '<span class="iphf-trending">Trending</span> ' : ''}${esc(kind.meta)} · ${esc(p.discipline)} · ${esc(ago(p.created))}${p.edited ? ' · Edited' : ''}</div></div>
         ${st === 'none' ? '<button class="iphf-conn" type="button" data-act="connect">+ Connect</button>'
           : st === 'out' ? '<button class="iphf-conn pending" type="button" disabled>Pending</button>'
           : st === 'in' ? '<button class="iphf-conn accept" type="button" data-act="accept">Accept</button>' : ''}
@@ -453,8 +453,8 @@
     return q.toString();
   }
 
-  // "For you" with no filter, signed in: the server mixes connections' posts (shuffled with this seed) and the latest.
-  const mixed = () => S.tab === 'all' && !S.discipline && !S.tag && !S.q && !!me();
+  // "For you" with no filter: trending posts, then new or active ones, then the rest in a random order (this seed; worker feedMix).
+  const mixed = () => S.tab === 'all' && !S.discipline && !S.tag && !S.q;
   async function load(more = false) {
     if (more && (S.loading || !S.hasMore)) return;
     const id = ++S.reqId;
