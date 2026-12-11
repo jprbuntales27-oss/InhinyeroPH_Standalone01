@@ -15,6 +15,7 @@
     // Messages mark: a rounded speech bubble with two lines of text.
     chat: '<path d="M20 11.5c0 4.1-3.6 7.5-8 7.5-1.2 0-2.3-.2-3.3-.6L4 20l1.3-3.6C4.5 15 4 13.3 4 11.5 4 7.4 7.6 4 12 4s8 3.4 8 7.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
+    reply: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
     send: '<path d="M4 12 20 4l-4 16-4-7-8-1Z" fill="currentColor" stroke="none"/>',
@@ -416,6 +417,7 @@
         <p class="ims-err" hidden></p>
         <div class="ims-emoji" hidden role="dialog" aria-label="Choose an emoji">${EMOJI.map(([g, list]) => `<p>${g}</p><div>${list.split(' ').map(x => `<button type="button" data-emoji="${x}" aria-label="${x}">${x}</button>`).join('')}</div>`).join('')}</div>
         <div class="ims-editbar" hidden><span>${ico('edit')} Editing message. Saving sends it again.</span><button type="button" data-act="editcancel">Cancel</button></div>
+        <div class="ims-replybar" hidden></div>
         <div class="ims-tray" hidden></div>
         <form class="ims-compose"><button type="button" class="ims-icon ims-attach-btn" data-act="attach" aria-label="Send a photo or video" title="Photo or video">${ico('attach')}</button><input type="file" class="ims-file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/webm,video/quicktime" hidden><button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><button type="button" class="ims-icon ims-mic-btn" data-act="record" aria-label="Record a voice message" title="Voice message">${ico('mic')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
         <button type="submit" class="ims-send" aria-label="Send" disabled>${ico('send')}</button></form></div>`;
@@ -514,14 +516,16 @@
         : m.media ? `<span class="ims-stack">${mediaHtml(m)}${m.body ? `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${richText(m.body, t)}</span>` : ''}</span>`
         : `<span class="ims-bubble" title="${esc(fullTime(m.created))}">${richText(m.body, t)}</span>`;
       const real = !m.pending && !m.failed && !String(m.id).startsWith('tmp');
+      if (m.reply && !m.deleted) html += replyQuote(t, m, from);
       const tools = real
-        ? (m.mine && !m.deleted && !m.media ? `<button type="button" class="ims-unsend ims-editbtn" data-edit="${esc(m.id)}" aria-label="Edit message" title="Edit">${ico('edit')}</button>` : '')
+        ? (!m.deleted && !t.with.gone ? `<button type="button" class="ims-unsend ims-replybtn" data-reply="${esc(m.id)}" aria-label="Reply" title="Reply">${ico('reply')}</button>` : '')
+          + (m.mine && !m.deleted && !m.media ? `<button type="button" class="ims-unsend ims-editbtn" data-edit="${esc(m.id)}" aria-label="Edit message" title="Edit">${ico('edit')}</button>` : '')
           + `<button type="button" class="ims-unsend" data-unsend="${esc(m.id)}" aria-label="Delete message" title="Delete">${ico('trash')}</button>` : '';
       const av = !m.mine ? (joinNext ? '<span class="ims-av-gap"></span>' : avatar(from, 28)) : '';
       const canReact = !m.deleted && !m.pending && !m.failed && !String(m.id).startsWith('tmp');
       const rbtn = canReact ? `<button type="button" class="ims-reactbtn" data-reactbtn="${esc(m.id)}" aria-label="React to message" title="React" aria-expanded="${S.reactFor === m.id}">${ico('smile')}</button>` : '';
       const rbar = canReact && S.reactFor === m.id ? `<div class="ims-rbar" role="dialog" aria-label="Choose a reaction">${QUICK_REACT.map(x => `<button type="button" data-rx-pick="${x}" aria-label="React with ${x}"${(m.reactions || []).some(r => r.mine && r.e === x) ? ' class="on"' : ''}>${x}</button>`).join('')}<button type="button" class="ims-rmore" data-act="reactmore" aria-label="More emoji" title="More emoji">+</button></div>` : '';
-      html += `<div class="${cls}">${av}${m.mine ? rbtn + tools + bubble : bubble + rbtn + tools}${rbar}</div>`;
+      html += `<div class="${cls}" data-mid="${esc(m.id)}">${av}${m.mine ? rbtn + tools + bubble : bubble + rbtn + tools}${rbar}</div>`;
       if (!m.deleted && (m.reactions || []).length) {
         html += `<div class="ims-rx ${m.mine ? 'mine' : 'theirs'}">${m.reactions.map(r => `<button type="button" class="${r.mine ? 'on' : ''}" data-rx="${esc(m.id)}" data-e="${esc(r.e)}" title="${esc(reactWho(t, r))}" aria-label="${esc(r.e + ' ' + r.n + (r.mine ? ', including you. Select to remove yours' : ''))}">${esc(r.e)}${r.n > 1 ? `<span>${r.n}</span>` : ''}</button>`).join('')}</div>`;
       }
@@ -536,6 +540,48 @@
       }
     }
     return html;
+  }
+
+  // ---------------------------------------------------------------- replies (like Messenger)
+  // A reply shows "You replied to Berto" and a faded copy of the start of the original above it; selecting the copy
+  // scrolls to the original. The composer shows "Replying to …" while a reply is being written.
+  const quotePlain = v => String(v || '').replace(/@\[([^\]]+)\]\([^)]*\)/g, '@$1').replace(/\s+/g, ' ').trim();
+  const mediaWord = k => ({ photo: 'Photo', image: 'Photo', video: 'Video', voice: 'Voice message' })[k] || (k ? 'Attachment' : '');
+  function personById(t, id) {
+    if (me() && id === me().id) return null;
+    return t.with.group ? (t.with.members || []).find(x => x.id === id) || { username: '', gone: true } : t.with;
+  }
+  function quoteText(r) {
+    if (!r || r.gone) return 'Original message';
+    if (r.deleted) return 'Message removed';
+    return quotePlain(r.body) || mediaWord(r.media) || 'Message';
+  }
+  function replyQuote(t, m, from) {
+    const r = m.reply, who = m.mine ? 'You' : nameOf(from).replace(/^Engr\.\s+/, '').split(' ')[0];
+    const target = r.gone ? 'a message' : (() => { const p = personById(t, r.sender); if (!p) return m.mine ? 'yourself' : 'you'; if (!m.mine && p === from) return 'themself'; return nameOf(p).replace(/^Engr\.\s+/, '').split(' ')[0]; })();
+    return `<div class="ims-rq ${m.mine ? 'mine' : 'theirs'}"><span class="ims-rq-who">${ico('reply')}${esc(who)} replied to ${esc(target)}</span>
+      <button type="button" class="ims-rq-q${r.deleted || r.gone ? ' gone' : ''}" ${r.gone ? '' : `data-jump="${esc(r.id)}"`} title="${r.gone ? '' : 'Show the original message'}">${esc(quoteText(r).slice(0, 140))}</button></div>`;
+  }
+  function startReply(id) {
+    const t = S.thread, m = t && t.messages.get(id), bar = panel.querySelector('.ims-replybar'), ta = panel.querySelector('.ims-input');
+    if (!m || !bar || m.deleted) return;
+    if (S.editing) stopEdit(true);
+    S.replyTo = id;
+    const p = personById(t, m.sender);
+    bar.innerHTML = `<span class="ims-rb-text"><b>Replying to ${esc(m.mine || !p ? 'yourself' : nameOf(p))}</b><span>${esc(quoteText({ body: m.body, media: m.media && m.media.kind }).slice(0, 120))}</span></span>
+      <button type="button" class="ims-icon" data-act="replycancel" aria-label="Cancel reply" title="Cancel reply">${ico('close')}</button>`;
+    bar.hidden = false;
+    if (ta) ta.focus();
+  }
+  function stopReply() {
+    S.replyTo = null;
+    const bar = panel.querySelector('.ims-replybar'); if (bar) { bar.hidden = true; bar.innerHTML = ''; }
+  }
+  function jumpTo(id) {
+    const row = panel.querySelector(`.ims-msg[data-mid="${CSS.escape(id)}"]`);
+    if (!row) { S.err = 'The original message is further up. Select "Load earlier messages" to see it.'; render(); return; }
+    row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    row.classList.remove('ims-flash'); void row.offsetWidth; row.classList.add('ims-flash');
   }
 
   // ---------------------------------------------------------------- photos and videos
@@ -771,7 +817,7 @@
   }
 
   function openThread(t) {
-    S.editing = null;
+    S.editing = null; S.replyTo = null;
     S.thread = { id: t.id, with: t.with, messages: new Map(), more: false, theirRead: t.theirRead || 0, since: 0, loading: !!t.id, stick: true, connected: t.connected };
     S.view = 'thread'; S.err = ''; render();
     if (t.id) loadThread(true);
@@ -826,10 +872,12 @@
     } catch (e) { t.loadingOlder = false; S.err = e.message; render(); }
   }
 
-  async function send(body, retryId, att) {
+  async function send(body, retryId, att, replyId) {
     const t = S.thread; if (!t || (!body && !att)) return;
     const tempId = retryId || 'tmp' + Math.random().toString(36).slice(2);
-    const temp = { id: tempId, mine: true, body, created: Date.now(), updated: 0, pending: true, att,
+    const orig = replyId && t.messages.get(replyId);
+    const reply = orig ? { id: orig.id, sender: orig.sender || (orig.mine ? (me() || {}).id : ''), body: orig.body, media: orig.media ? orig.media.kind : '', deleted: false } : null;
+    const temp = { id: tempId, mine: true, body, created: Date.now(), updated: 0, pending: true, att, reply, replyId,
       media: att ? { kind: att.kind, w: att.w, h: att.h, d: att.d || 0, local: att.url, progress: 0 } : null };
     t.messages.set(tempId, temp);
     t.stick = true; S.err = ''; render();
@@ -841,7 +889,7 @@
           const bar = panel.querySelector(`[data-up="${tempId}"]`); if (bar) bar.style.width = Math.round(p * 100) + '%';
         }));
       }
-      const msg = { body, ...(mediaId ? { media: mediaId } : {}) };
+      const msg = { body, ...(mediaId ? { media: mediaId } : {}), ...(replyId ? { replyTo: replyId } : {}) };
       const d = await api('POST', '/api/dm/messages', t.id ? { threadId: t.id, ...msg } : { to: t.with.username, ...msg });
       if (S.thread !== t) return;
       t.messages.delete(tempId);
@@ -881,6 +929,7 @@
   function startEdit(id) {
     const t = S.thread, m = t && t.messages.get(id), ta = panel.querySelector('.ims-input');
     if (!m || !ta) return;
+    stopReply();
     S.editing = id; ta.value = M() ? M().edit(m.body) : m.body; grow(ta);
     panel.querySelector('.ims-send').disabled = false;
     panel.querySelector('.ims-editbar').hidden = false;
@@ -1013,8 +1062,9 @@
       if (a === 'gallow') { e.preventDefault(); groupAct('allow'); return; }
       if (a === 'back' && S.view === 'ginfo' && S.thread) { S.inviteBack = false; S.view = 'thread'; S.err = ''; delete panel.dataset.thread; render(); return; }
       if (a === 'editcancel') { stopEdit(true); panel.querySelector('.ims-input')?.focus(); return; }
+      if (a === 'replycancel') { stopReply(); panel.querySelector('.ims-input')?.focus(); return; }
       if (a === 'delthread') { if (S.thread && S.thread.id) clearThread(S.thread.id); return; }
-      if (a === 'back') { stopEdit(false); S.view = 'inbox'; S.thread = null; S.query = ''; S.err = ''; delete panel.dataset.thread; render(); loadInbox(); poll(); return; }
+      if (a === 'back') { stopEdit(false); stopReply(); S.view = 'inbox'; S.thread = null; S.query = ''; S.err = ''; delete panel.dataset.thread; render(); loadInbox(); poll(); return; }
       if (a === 'new') { S.view = 'new'; S.query = ''; S.peopleFor = null; render(); findPeople(); return; }
       if (a === 'alerts') {
         window.IPH_ALERTS.toggle().then(r => {
@@ -1065,6 +1115,10 @@
     if (pr) { const name = pr.dataset.person; S.query = ''; const known = S.threads.find(t => t.with.username === name); if (known) openThread(known); else openWith(name); return; }
     const ed = e.target.closest('[data-edit]');
     if (ed) { startEdit(ed.dataset.edit); return; }
+    const rpl = e.target.closest('[data-reply]');
+    if (rpl) { startReply(rpl.dataset.reply); return; }
+    const jmp = e.target.closest('[data-jump]');
+    if (jmp) { jumpTo(jmp.dataset.jump); return; }
     const un = e.target.closest('[data-unsend]');
     if (un) { if (S.editing === un.dataset.unsend) stopEdit(true); unsend(un.dataset.unsend); return; }
     const dt = e.target.closest('[data-delthread]');
@@ -1081,7 +1135,7 @@
     const mo = e.target.closest('[data-media-open]');
     if (mo) { viewMedia(mo.dataset.mediaOpen); return; }
     const rt = e.target.closest('[data-retry]');
-    if (rt && S.thread) { const m = S.thread.messages.get(rt.dataset.retry); if (m) { S.thread.messages.delete(m.id); send(m.body, null, m.att); } }
+    if (rt && S.thread) { const m = S.thread.messages.get(rt.dataset.retry); if (m) { S.thread.messages.delete(m.id); send(m.body, null, m.att, m.replyId); } }
   });
   function toggleEmoji(force) {
     const box = panel.querySelector('.ims-emoji'), btn = panel.querySelector('.ims-emoji-btn');
@@ -1145,6 +1199,7 @@
   });
   panel.addEventListener('keydown', e => {
     if (e.key === 'Escape' && S.editing) { e.stopPropagation(); stopEdit(true); return; }
+    if (e.key === 'Escape' && S.replyTo) { e.stopPropagation(); stopReply(); return; }
     if (e.key === 'Escape' && S.reactFor) { e.stopPropagation(); S.reactFor = null; S.reactPick = false; toggleEmoji(false); render(); return; }
     if (e.key === 'Escape' && panel.querySelector('.ims-emoji:not([hidden])')) { e.stopPropagation(); toggleEmoji(false); panel.querySelector('.ims-input')?.focus(); return; }
     if (e.key === 'Escape') { e.stopPropagation(); if (S.view !== 'inbox' && me()) panel.querySelector('[data-act="back"]')?.click(); else close(); return; }
@@ -1161,7 +1216,8 @@
     ta.value = ''; grow(ta); ta.focus(); toggleEmoji(false);
     t.attach = null; trayRender(t);
     panel.querySelector('.ims-send').disabled = true;
-    send(body, null, att);
+    const replyId = S.replyTo; stopReply();
+    send(body, null, att, replyId);
   });
 
   // The old Members Chat button now opens Messages (anything on the site that still clicks it lands here).

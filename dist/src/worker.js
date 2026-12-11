@@ -38,15 +38,229 @@ export default {
 const PAGE_PATH = /^\/[\w.~-]+$/;
 async function servePage(request, env, url) {
   if (url.pathname === '/email-settings' && request.method === 'GET') return emailSettingsPage();
+  if (url.pathname === '/sitemap.xml' && request.method === 'GET') return sitemap(env, url);
+  if (url.pathname === '/robots.txt' && request.method === 'GET') return robots(url);
   const res = await env.ASSETS.fetch(request);
   if (res.status !== 404 || !['GET', 'HEAD'].includes(request.method) || !PAGE_PATH.test(url.pathname)
     || /\.[a-z0-9]{1,5}$/i.test(url.pathname)) return res;
+  // inhinyeroph.com/<username>: the member's public profile page (site page names win, see PROFILE_RESERVED).
+  const pm = PROFILE_PATH.exec(url.pathname);
+  if (pm && !PROFILE_RESERVED.has(pm[1].toLowerCase())) {
+    try { const r = await publicProfile(request, env, url, pm[1]); if (r) return r; }
+    catch (e) { console.error('public profile', e); }
+  }
   // A plain request: the browser's cache headers (If-None-Match) belong to /jobs, and a 304 here would serve an empty page.
   const page = await env.ASSETS.fetch(new Request(new URL('/', url), { method: request.method }));
   const headers = new Headers(page.headers);
   headers.delete('ETag');
   headers.set('Cache-Control', 'no-cache');
   return new Response(page.body, { status: 200, headers });
+}
+
+
+// ---------------------------------------------------------------- public profile pages
+// inhinyeroph.com/<username> is a member's own page to share and to be found by search engines. It shows only what the
+// public member list (/api/members) already shows: name, photo, job title, discipline, location, About, expertise,
+// licences and school. Experience, projects and recommendations stay for signed-in members (the full profile in the
+// site). Signed-in visitors can connect from the page itself. Hidden members and unfinished profiles have no page.
+const PROFILE_PATH = /^\/([A-Za-z0-9_]{3,20})$/;
+// Site page names (build/static/route.js turns /jobs into the #jobs page) and common words: never a profile address,
+// and not available as usernames.
+const PROFILE_RESERVED = new Set(('about aboutus academy account accounts admin administrator api app archives assets badge badges blog '
+  + 'calculators calcs careers chat community connect connections contact contribution contributors cta cv downloads editor '
+  + 'email emoji engineeringkit exams explore feed forum forums google header help home inbox index inhinyeroph institutions '
+  + 'jobs learning login logout mail media me members messages messenger method moderation news notifications null pages photo '
+  + 'post posts prc privacy profile register route search settings sheet signin signup sitemap static support terms tools top '
+  + 'toast undefined user users vendor www').split(' '));
+const PROFILE_SELECT = "SELECT id, username, role, profile, created_at, google_sub, last_seen_at, hidden_at FROM users WHERE username = ? AND status = 'active'";
+const profileShown = (row, p) => row && !row.hidden_at && hasName(p) && !!p.discipline;
+const countryName = c => { try { return /^[A-Z]{2}$/.test(c || '') ? new Intl.DisplayNames(['en'], { type: 'region' }).of(c) : (c || ''); } catch { return c || ''; } };
+const certName = c => typeof c === 'string' ? c : (c && (c.name || c.title)) || '';
+
+async function publicProfile(req, env, url, name) {
+  const username = name.toLowerCase();
+  const row = await env.DB.prepare(PROFILE_SELECT).bind(username).first();
+  if (!row) return null;                                   // no such member: the site, as for any unknown address
+  if (name !== username) return Response.redirect(`${url.origin}/${username}${url.search}`, 301);
+  const viewer = await currentUser(req, env);
+  const p = parseProfile(row.profile), own = !!viewer && viewer.id === row.id;
+  if (!profileShown(row, p) && !own) return profileMissing(env);
+  let state = viewer ? 'none' : 'guest';
+  if (own) state = 'own';
+  else if (viewer) {
+    const [a, b] = dmPair(viewer.id, row.id);
+    const c = await env.DB.prepare('SELECT status, requester_id FROM connections WHERE user_a = ? AND user_b = ?').bind(a, b).first();
+    if (c) state = c.status === 'accepted' ? 'connected' : c.requester_id === viewer.id ? 'sent' : 'received';
+  }
+  const conns = (await env.DB.prepare("SELECT COUNT(*) AS n FROM connections WHERE (user_a = ?1 OR user_b = ?1) AND status = 'accepted'").bind(row.id).first('n')) || 0;
+  const html = profileHtml(env, publicMember(row), p, { state, own, shown: profileShown(row, p), conns, viewerHasName: !!viewer && hasName(parseProfile(viewer.profile)) });
+  return new Response(req.method === 'HEAD' ? null : html, { headers: {
+    'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-cache', 'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+  } });
+}
+
+function profileMissing(env) {
+  const site = siteUrl(env);
+  return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Profile not available — InhinyeroPH</title><style>${PROFILE_CSS}</style></head><body>
+${profileHeader(false)}<main class="pp-main"><section class="pp-card pp-empty"><h1>This profile isn't available</h1>
+<p>The member may have changed their username, or their profile isn't public yet.</p>
+<p><a class="pp-btn pp-primary" href="/members">Find engineers on InhinyeroPH</a></p></section></main>${profileFoot(site)}</body></html>`,
+    { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' } });
+}
+
+const profileHeader = (signedIn, back = '') => `<header class="pp-top"><a class="pp-brand" href="/" aria-label="InhinyeroPH home"><img src="/login-logo.png" alt="InhinyeroPH" width="1159" height="392"></a>
+<nav class="pp-nav">${signedIn ? '<a class="pp-link" href="/">← Back to InhinyeroPH</a>' : `<a class="pp-link" href="/members-login${back}">Sign in</a><a class="pp-btn pp-primary pp-sm" href="/members-register">Join now</a>`}</nav></header>`;
+const profileFoot = site => `<footer class="pp-foot">InhinyeroPH · The community for Filipino engineers in the Philippines and worldwide · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>`;
+
+function profileHtml(env, m, p, o) {
+  const site = siteUrl(env), link = `${site}/${m.username}`;
+  const ini = String(fullName(p) || m.username).split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  const photo = /^\/api\/avatars\//.test(m.photo || '') ? m.photo : '';
+  const headline = m.title || m.jobRole || p.userType || '';
+  const field = [m.discipline, m.industry].filter(Boolean).join(' · ');
+  const place = [m.city, m.region, countryName(m.country)].filter(Boolean).join(', ');
+  const certs = (m.certs || []).map(certName).filter(Boolean).slice(0, 20);
+  const skills = (Array.isArray(m.expertise) ? m.expertise : []).filter(s => typeof s === 'string' && s).slice(0, 30);
+  const since = new Date(m.joined).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'Asia/Manila' });
+  const desc = clip([headline, field, place].filter(Boolean).join(' · ') + (m.bio ? '. ' + m.bio : ''), 300) || `${m.name} on InhinyeroPH, the community for Filipino engineers.`;
+  const title = `${m.name}${headline ? ' – ' + headline : ''} | InhinyeroPH`;
+  const img = photo ? site + photo : `${site}/email-logo.png`;
+  const first = escHtml((validName(p.first) && p.first.trim()) || m.name);
+  const u = escHtml(m.username);
+  const btn = {
+    guest: `<a class="pp-btn pp-primary" href="/members-login?profile=${u}">${PP_ICON.plus}Connect</a><a class="pp-btn" href="/members-login?chat=${u}">${PP_ICON.chat}Message</a>`,
+    none: o.viewerHasName ? `<button class="pp-btn pp-primary" type="button" data-pp-connect="${u}">${PP_ICON.plus}Connect</button>` : `<a class="pp-btn pp-primary" href="/members-profile">${PP_ICON.plus}Add your name to connect</a>`,
+    sent: `<button class="pp-btn" type="button" disabled>${PP_ICON.clock}Request sent</button>`,
+    received: `<button class="pp-btn pp-primary" type="button" data-pp-accept="${u}">${PP_ICON.check}Accept request</button>`,
+    connected: `<a class="pp-btn pp-primary" href="/?chat=${u}">${PP_ICON.chat}Message</a><span class="pp-tag">${PP_ICON.check}Connected</span>`,
+    own: `<a class="pp-btn pp-primary" href="/members-profile">${PP_ICON.edit}Edit profile</a>`,
+  }[o.state];
+  const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: link, mainEntity: { '@type': 'Person', name: fullName(p) || m.name,
+    ...(headline ? { jobTitle: headline } : {}), ...(m.discipline ? { knowsAbout: [m.discipline, ...skills].slice(0, 10) } : {}),
+    ...(photo ? { image: img } : {}), ...(m.school ? { alumniOf: { '@type': 'EducationalOrganization', name: m.school } } : {}),
+    ...(place ? { homeLocation: { '@type': 'Place', name: place } } : {}), url: link } };
+  const card = (h, inner) => `<section class="pp-card"><h2>${h}</h2>${inner}</section>`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escHtml(title)}</title>
+<meta name="description" content="${escHtml(desc)}">
+<link rel="canonical" href="${escHtml(link)}">
+${o.shown ? '<meta name="robots" content="index,follow">' : '<meta name="robots" content="noindex">'}
+<meta property="og:type" content="profile"><meta property="og:site_name" content="InhinyeroPH">
+<meta property="og:title" content="${escHtml(m.name + (headline ? ' – ' + headline : ''))}"><meta property="og:description" content="${escHtml(desc)}">
+<meta property="og:url" content="${escHtml(link)}"><meta property="og:image" content="${escHtml(img)}">
+<meta property="profile:username" content="${u}"><meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+<style>${PROFILE_CSS}</style></head><body>
+${profileHeader(o.state !== 'guest', '?profile=' + u)}
+<main class="pp-main">
+${o.own && !o.shown ? `<p class="pp-note">Only you can see this page for now. Add your first and last name and your discipline to make it public.</p>` : ''}
+<section class="pp-card pp-hero"><div class="pp-cover"></div>
+  <div class="pp-id"><div class="pp-av">${photo ? `<img src="${escHtml(photo)}" alt="${escHtml(m.name)}">` : escHtml(ini)}</div>
+  <div class="pp-who"><h1>${escHtml(m.name)}${m.engr ? `<span class="pp-lic" title="Licensed engineer">${PP_ICON.badge}Licensed</span>` : ''}</h1>
+  ${headline ? `<p class="pp-head">${escHtml(headline)}${m.company ? ' · ' + escHtml(m.company) : ''}</p>` : ''}
+  ${field ? `<p class="pp-sub">${escHtml(field)}</p>` : ''}
+  <p class="pp-meta">${place ? `<span>${PP_ICON.pin}${escHtml(place)}</span>` : ''}<span>${PP_ICON.users}${o.conns} connection${o.conns === 1 ? '' : 's'}</span><span>Member since ${escHtml(since)}</span></p>
+  <p class="pp-url">${escHtml(link.replace(/^https?:\/\//, ''))}</p></div></div>
+  <div class="pp-acts">${btn}<button class="pp-btn" type="button" data-pp-share>${PP_ICON.share}Share profile</button></div>
+  <p class="pp-msg" role="status" hidden></p>
+</section>
+<div class="pp-grid"><div class="pp-col">
+${m.bio ? card('About', `<p class="pp-bio">${escHtml(m.bio)}</p>`) : ''}
+${skills.length ? card('Expertise', `<ul class="pp-chips">${skills.map(s => `<li>${escHtml(s)}</li>`).join('')}</ul>`) : ''}
+${certs.length ? card('Licenses and certifications', `<ul class="pp-list">${certs.map(c => `<li>${escHtml(c)}</li>`).join('')}</ul>`) : ''}
+${m.school ? card('Education', `<p class="pp-edu"><b>${escHtml(m.school)}</b>${m.gradYear ? `<span>Class of ${escHtml(m.gradYear)}</span>` : ''}</p>`) : ''}
+${o.state === 'guest' ? `<section class="pp-card pp-more"><h2>See ${first}'s full profile</h2><p>Experience, projects, training and recommendations are shown to InhinyeroPH members.</p><p><a class="pp-btn pp-primary" href="/members-login?profile=${u}">Sign in to view</a> <a class="pp-btn" href="/members-register">Join InhinyeroPH — it's free</a></p></section>`
+    : `<section class="pp-card pp-more"><h2>Full profile</h2><p>Experience, projects, training and recommendations.</p><p><a class="pp-btn" href="/?profile=${u}">View ${o.own ? 'your' : first + "'s"} full profile</a></p></section>`}
+</div><aside class="pp-side"><section class="pp-card"><h2>About InhinyeroPH</h2><p>The community for Filipino engineers in the Philippines and worldwide: forums, tools, jobs and a network of engineers across every discipline.</p>${o.state === 'guest' ? '<p><a class="pp-btn pp-primary pp-wide" href="/members-register">Join now</a></p>' : ''}</section></aside></div>
+</main>${profileFoot(site)}
+<script>${PROFILE_JS}</script></body></html>`;
+}
+
+const PP_SVG = d => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const PP_ICON = {
+  plus: PP_SVG('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>'),
+  chat: PP_SVG('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/>'),
+  check: PP_SVG('<path d="m5 12 5 5 9-10"/>'), clock: PP_SVG('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  edit: PP_SVG('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
+  share: PP_SVG('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'),
+  pin: PP_SVG('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>'),
+  users: PP_SVG('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'),
+  badge: PP_SVG('<path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5Z"/><path d="m9 12 2 2 4-4"/>'),
+};
+
+const PROFILE_CSS = `:root{--ink:#2d2a3e;--muted:#7d7892;--line:#e6e8ef;--blue:#5d6bc9;--blue2:#5563c0;--bg:#f3f0fb;--shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.05)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg)}body{font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}a{color:var(--blue2)}
+.pp-top{display:flex;align-items:center;gap:16px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line)}.pp-brand img{height:44px;width:auto;display:block}
+.pp-nav{margin-left:auto;display:flex;align-items:center;gap:14px}.pp-link{font-size:14px;font-weight:600;text-decoration:none}
+.pp-main{max-width:1080px;margin:0 auto;padding:18px 24px 40px}
+.pp-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;box-shadow:var(--shadow);margin:0 0 16px}
+.pp-card h2{margin:0 0 10px;font-size:17px;font-weight:680;letter-spacing:-.01em}.pp-card p{margin:0 0 10px}.pp-card p:last-child{margin-bottom:0}
+.pp-hero{padding:0;overflow:hidden}.pp-cover{height:150px;background:linear-gradient(120deg,#1e3a8a,#2563eb 60%,#5d6bc9);background-size:cover}
+.pp-id{display:flex;gap:22px;align-items:flex-end;padding:0 28px;margin-top:-62px}
+.pp-av{flex:none;width:136px;height:136px;border-radius:50%;border:4px solid #fff;background:#c9584f;color:#fff;display:grid;place-items:center;font-size:44px;font-weight:700;overflow:hidden;box-shadow:var(--shadow)}
+.pp-av img{width:100%;height:100%;object-fit:cover}
+.pp-who{padding-top:70px;min-width:0}.pp-who h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1.2;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pp-lic{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#1d7d3a;background:#e8f5ec;border-radius:999px;padding:3px 9px;letter-spacing:0}
+.pp-head{margin:4px 0 0!important;font-size:16px}.pp-sub{margin:2px 0 0!important;color:#4a4660}
+.pp-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0!important;font-size:13.5px;color:var(--muted)}.pp-meta span{display:inline-flex;align-items:center;gap:5px}
+.pp-url{margin:4px 0 0!important;font-size:13px;color:var(--blue2);font-weight:600}
+.pp-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 28px 22px}
+.pp-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 18px;border-radius:999px;border:1px solid #d6d3e4;background:#fff;color:var(--ink);font-family:inherit;font-weight:600;font-size:14px;line-height:1;text-decoration:none;cursor:pointer}
+.pp-btn:hover{background:#f6f4fc}.pp-btn:disabled{opacity:.65;cursor:default}
+.pp-primary{background:var(--blue);border-color:var(--blue);color:#fff}.pp-primary:hover{background:var(--blue2)}
+.pp-sm{height:34px;padding:0 14px}.pp-wide{width:100%}
+.pp-tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#1d7d3a}
+.pp-msg{margin:-8px 28px 18px!important;font-size:13.5px;color:#1d7d3a}.pp-copy{width:min(360px,100%);margin-left:6px;padding:6px 10px;border:1px solid #d6d3e4;border-radius:8px;font:inherit;color:var(--ink)}.pp-msg.err{color:#b42318}
+.pp-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.pp-bio{white-space:pre-line}
+.pp-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.pp-chips li{background:#f1effa;color:#4f4a7a;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:550}
+.pp-list{margin:0;padding-left:18px}.pp-list li{margin:4px 0}.pp-list li::marker{color:var(--blue)}
+.pp-edu b{display:block}.pp-edu span{color:var(--muted);font-size:14px}
+.pp-more{background:linear-gradient(180deg,#fff,#f8f7fd)}.pp-more p:last-child{display:flex;flex-wrap:wrap;gap:10px}
+.pp-side .pp-card p{font-size:14px;color:#4a4660}
+.pp-note{background:#fff7e6;border:1px solid #f5d9a8;color:#7a4a00;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 14px}
+.pp-empty{text-align:center;padding:48px 24px}.pp-empty h1{margin:0 0 8px;font-size:24px}
+.pp-foot{text-align:center;color:var(--muted);font-size:13px;margin:0 0 28px;padding:0 16px}.pp-foot a{color:var(--muted)}
+@media(max-width:860px){.pp-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.pp-main{padding:12px 12px 32px}.pp-top{padding:8px 12px}.pp-brand img{height:36px}.pp-id{flex-direction:column;align-items:flex-start;gap:8px;padding:0 18px;margin-top:-56px}
+.pp-av{width:112px;height:112px;font-size:36px}.pp-who{padding-top:0}.pp-who h1{font-size:23px}.pp-acts{padding:14px 18px 18px}.pp-msg{margin:-4px 18px 14px!important}.pp-card{padding:16px 18px}}`;
+
+// Share, and Connect / Accept for signed-in visitors (the same API the site uses).
+const PROFILE_JS = `(function(){
+var msg=document.querySelector('.pp-msg');
+function say(t,err){if(!msg)return;msg.textContent=t;msg.className='pp-msg'+(err?' err':'');msg.hidden=false}
+document.addEventListener('click',function(e){
+  var s=e.target.closest('[data-pp-share]');
+  if(s){var url=document.querySelector('link[rel=canonical]').href,t=document.title;
+    if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({title:t,url:url}).catch(function(){});return}
+    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){say('Profile link copied: '+url.replace(/^https?:\\/\\//,''))},function(){if(!msg)return;msg.className='pp-msg';msg.hidden=false;msg.innerHTML='Copy this link: <input class="pp-copy" readonly>';var i=msg.querySelector('input');i.value=url;i.focus();i.select()});return}
+  var c=e.target.closest('[data-pp-connect],[data-pp-accept]');
+  if(c){var acc=c.hasAttribute('data-pp-accept'),u=c.getAttribute(acc?'data-pp-accept':'data-pp-connect');c.disabled=true;
+    fetch('/api/connections/'+(acc?'accept':'request'),{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({username:u})})
+    .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong.');return j})})
+    .then(function(){if(acc){c.outerHTML='<span class="pp-tag">${PP_ICON.check.replace(/"/g, '\\"')}Connected</span>';say('You are now connected.')}
+      else{c.innerHTML='${PP_ICON.clock.replace(/"/g, '\\"')}Request sent';say('Connection request sent. You will be notified when they accept.')}})
+    .catch(function(x){c.disabled=false;say(x.message,true)});return}
+});
+})();`;
+
+async function sitemap(env, url) {
+  const site = siteUrl(env);
+  const rows = (await env.DB.prepare("SELECT username, profile, updated_at, created_at FROM users WHERE status = 'active' AND hidden_at = 0 ORDER BY created_at LIMIT 45000").all()).results;
+  const day = t => new Date(t || Date.now()).toISOString().slice(0, 10);
+  const urls = [`<url><loc>${site}/</loc><changefreq>daily</changefreq></url>`]
+    .concat(['forums', 'members', 'jobs', 'calculators'].map(x => `<url><loc>${site}/${x}</loc><changefreq>daily</changefreq></url>`))
+    .concat(rows.filter(r => !PROFILE_RESERVED.has(r.username) && profileShown({ hidden_at: 0 }, parseProfile(r.profile)))
+      .map(r => `<url><loc>${site}/${r.username}</loc><lastmod>${day(r.updated_at || r.created_at)}</lastmod></url>`));
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
+    { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
+}
+function robots(url) {
+  return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${url.origin}/sitemap.xml\n`,
+    { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } });
 }
 
 // ---------------------------------------------------------------- routing
@@ -84,6 +298,7 @@ async function route(req, env, ctx, url) {
   if ((m0 = path.match(/^\/api\/recommendations\/(r[0-9a-f]{20})$/)) && method === 'POST') return recDecide(req, env, m0[1]);
   if ((m0 = path.match(AVATAR_PATH)) && method === 'GET') return serveAvatar(req, env, m0);
   if (path === '/api/members' && method === 'GET') return members(req, env);
+  if (path === '/api/search' && method === 'GET') return siteSearch(req, env, url);
   if (path === '/api/admin/users' && method === 'GET') return adminUsers(req, env);
   if (path === '/api/admin/stats' && method === 'GET') return adminStats(req, env);
   if (path === '/api/admin/content' && method === 'GET') return adminContent(req, env, url);
@@ -121,6 +336,7 @@ async function register(req, env, ctx) {
   const email = normEmail(body.email);
   const password = String(body.password || '');
   if (!/^[a-z0-9_]{3,20}$/.test(username)) fail(400, 'Username must be 3–20 lowercase letters, numbers or underscores.');
+  if (PROFILE_RESERVED.has(username)) fail(400, 'That username is reserved. Please choose another.');
   if (!email) fail(400, 'Enter a valid email address.');
   checkPasswordRules(password);
   await note(env, `register-ip:${ip}`);
@@ -286,6 +502,7 @@ async function saveProfile(req, env) {
   if (body.username !== undefined && String(body.username).trim().toLowerCase() !== user.username) {
     username = String(body.username).trim().toLowerCase();
     if (!/^[a-z0-9_]{3,20}$/.test(username)) fail(400, 'Username must be 3–20 lowercase letters, numbers or underscores.');
+    if (PROFILE_RESERVED.has(username)) fail(400, 'That username is reserved. Please choose another.');
     const taken = await env.DB.prepare('SELECT id FROM users WHERE username = ? AND id != ?').bind(username, user.id).first();
     if (taken) fail(409, 'That username is already taken.');
     await throttle(env, [[`rename:${user.id}`, 5, DAY]]);
@@ -328,6 +545,41 @@ async function deleteMe(req, env) {
   ]);
   await forgetAvatars(env, user.id);
   return json({ user: null }, 200, { 'Set-Cookie': clearCookie() });
+}
+
+// The header search (build/static/header.js): members, Forum discussions and feed posts matching the words, a few of
+// each. Open to visitors, like the member list, the Forum and the feed. Members match on what others can see of them
+// (name, username, job title, discipline), never on private profile fields.
+async function siteSearch(req, env, url) {
+  const term = String(url.searchParams.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (term.length < 2) return json({ people: [], threads: [], posts: [] });
+  const ip = req.headers.get('CF-Connecting-IP') || 'local';
+  await throttle(env, [[`search:${ip}`, 120, 60000, 'Too many searches. Please wait a moment.']]);
+  await note(env, `search:${ip}`);
+  const like = '%' + term.toLowerCase().replace(/[\\%_]/g, c => '\\' + c) + '%';
+  const J = k => `lower(COALESCE(json_extract(u.profile, '$.${k}'), ''))`;
+  const [people, threads, posts] = await env.DB.batch([
+    env.DB.prepare(`SELECT u.id, u.username, u.role, u.profile, u.created_at, u.google_sub FROM users u
+      WHERE u.status = 'active' AND u.hidden_at = 0 AND (lower(u.username) LIKE ?1 ESCAPE '\\' OR ${J('first')} LIKE ?1 ESCAPE '\\' OR ${J('last')} LIKE ?1 ESCAPE '\\'
+        OR (${J('first')} || ' ' || ${J('last')}) LIKE ?1 ESCAPE '\\' OR ${J('discipline')} LIKE ?1 ESCAPE '\\' OR ${J('jobRole')} LIKE ?1 ESCAPE '\\' OR ${J('title')} LIKE ?1 ESCAPE '\\')
+      ORDER BY u.last_seen_at DESC LIMIT 40`).bind(like),
+    env.DB.prepare(`SELECT t.id, t.title, t.forum, t.sub, t.created_at, (SELECT COUNT(*) FROM forum_replies r WHERE r.thread_id = t.id AND r.deleted = 0) AS replies
+      FROM forum_threads t WHERE t.deleted = 0 AND (lower(t.title) LIKE ?1 ESCAPE '\\' OR lower(t.body) LIKE ?1 ESCAPE '\\' OR lower(t.tags) LIKE ?1 ESCAPE '\\')
+      ORDER BY (lower(t.title) LIKE ?1 ESCAPE '\\') DESC, t.created_at DESC LIMIT 5`).bind(like),
+    env.DB.prepare(`SELECT p.id, p.kind, p.title, p.body, p.discipline, p.created_at, p.author_id FROM feed_posts p
+      WHERE p.deleted = 0 AND p.kind <> 'forum' AND p.repost_id IS NULL AND (lower(p.title) LIKE ?1 ESCAPE '\\' OR lower(p.body) LIKE ?1 ESCAPE '\\' OR lower(p.tag) LIKE ?1 ESCAPE '\\')
+      ORDER BY (lower(p.title) LIKE ?1 ESCAPE '\\') DESC, p.created_at DESC LIMIT 5`).bind(like),
+  ]);
+  const t = term.toLowerCase();
+  const found = people.results.map(r => ({ r, p: parseProfile(r.profile) })).filter(({ r, p }) => profileShown({ hidden_at: 0 }, p)).map(({ r }) => publicMember(r))
+    .filter(m => [m.name, m.username, m.title, m.jobRole, m.discipline].some(v => String(v || '').toLowerCase().includes(t)))
+    .slice(0, 6).map(m => ({ username: m.username, name: m.name, title: m.title || m.jobRole || '', discipline: m.discipline, photo: /^\/api\/avatars\//.test(m.photo || '') ? m.photo : '' }));
+  const names = await feedAuthors(env, posts.results.map(r => r.author_id));
+  return json({
+    people: found,
+    threads: threads.results.map(r => ({ id: r.id, title: r.title, forum: r.forum, sub: r.sub, replies: r.replies, created: r.created_at })),
+    posts: posts.results.map(r => ({ id: r.id, kind: r.kind, title: clip(r.title || r.body, 110), discipline: r.discipline, created: r.created_at, author: (names[r.author_id] || {}).name || '' })),
+  }, 200, { 'Cache-Control': 'no-store' });
 }
 
 async function members(req, env) {
@@ -597,6 +849,7 @@ async function freeUsername(env, base) {
   if (name.length < 3) name = (name + '_ph').slice(0, 16);
   for (let i = 0; i < 50; i++) {
     const candidate = i ? `${name}${Math.floor(Math.random() * 9000) + 1000}` : name;
+    if (PROFILE_RESERVED.has(candidate)) continue;
     if (!(await env.DB.prepare('SELECT 1 FROM users WHERE username = ?').bind(candidate).first())) return candidate;
   }
   fail(500, 'Could not pick a username. Please try again.');
@@ -1125,12 +1378,23 @@ function dmPerson(row) {
   const p = publicMember(row);
   return { id: row.id, username: row.username, name: p.name, role: row.role, title: p.title || p.jobRole || '', discipline: p.discipline, photo: p.photo };
 }
-const dmMessage = (r, me, rx) => ({
+const dmMessage = (r, me, rx, rp) => ({
   id: r.id, threadId: r.thread_id, mine: r.sender_id === me.id, sender: r.sender_id, body: r.deleted ? '' : r.body,
   deleted: !!r.deleted, edited: !r.deleted && !!r.edited_at, created: r.created_at, updated: r.updated_at, reactions: r.deleted ? [] : (rx && rx[r.id]) || [],
   notice: r.media_kind === 'notice',
   media: r.deleted || !r.media_id ? null : { id: r.media_id, kind: r.media_kind, w: r.media_w || 0, h: r.media_h || 0, d: r.media_d || 0 },
+  reply: r.deleted || !r.reply_to ? null : (rp && rp[r.reply_to]) || { id: r.reply_to, gone: true },
 });
+// The messages that some of these rows reply to, as a short quote: who wrote it, the start of the text, or the kind of
+// attachment. A removed original shows as "Message removed".
+async function dmRepliesFor(env, rows) {
+  const ids = [...new Set(rows.filter(r => r.reply_to && !r.deleted).map(r => r.reply_to))].slice(0, 100);
+  if (!ids.length) return {};
+  const got = (await env.DB.prepare(`SELECT id, sender_id, body, deleted, media_kind FROM dm_messages WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all()).results;
+  const out = {};
+  for (const r of got) out[r.id] = { id: r.id, sender: r.sender_id, deleted: !!r.deleted, body: r.deleted ? '' : clip(r.body, 140), media: r.deleted ? '' : r.media_kind || '' };
+  return out;
+}
 // When the member last deleted this conversation for themselves (0 = never): older messages stay hidden from them.
 async function dmClearedAt(env, threadId, userId) {
   return (await env.DB.prepare('SELECT cleared_at FROM dm_cleared WHERE thread_id = ? AND user_id = ?').bind(threadId, userId).first('cleared_at')) || 0;
@@ -1304,7 +1568,8 @@ async function dmRoute(req, env, url, path, method) {
       ]);
       // Seen marks: how far each other member has read (shown as their small photo under that message).
       const reads = readRows.results.map(r => ({ id: r.user_id, at: r.last_read_at }));
-      return json({ id: t.id, with: await dmGroupView(env, t), messages: list.map(r => dmMessage(r, user, rxg)), more, theirRead: 0, reads, connected: true, now });
+      const rpg = await dmRepliesFor(env, list);
+      return json({ id: t.id, with: await dmGroupView(env, t), messages: list.map(r => dmMessage(r, user, rxg, rpg)), more, theirRead: 0, reads, connected: true, now });
     }
     const otherId = t.user_a === user.id ? t.user_b : t.user_a;
     if (!before) {
@@ -1318,8 +1583,8 @@ async function dmRoute(req, env, url, path, method) {
       env.DB.prepare('SELECT last_read_at FROM dm_reads WHERE thread_id = ? AND user_id = ?').bind(t.id, otherId).first(),
       areConnected(env, user.id, otherId),
     ]);
-    const rx = await dmReactionsFor(env, t.id, list, user);
-    return json({ id: t.id, with: dmPerson(other), messages: list.map(r => dmMessage(r, user, rx)), more, theirRead: read ? read.last_read_at : 0, connected, now });
+    const [rx, rp] = await Promise.all([dmReactionsFor(env, t.id, list, user), dmRepliesFor(env, list)]);
+    return json({ id: t.id, with: dmPerson(other), messages: list.map(r => dmMessage(r, user, rx, rp)), more, theirRead: read ? read.last_read_at : 0, connected, now });
   }
 
   // Send: to an existing thread, or to a member by username (starts the thread).
@@ -1352,10 +1617,13 @@ async function dmRoute(req, env, url, path, method) {
       [`dm-day:${user.id}`, 1000, 86400000, "You have reached today's message limit. Please try again tomorrow."]]);
     await note(env, `dm-min:${user.id}`);
     await note(env, `dm-day:${user.id}`);
+    // A reply: to a message of this conversation that is still there (not a "joined the group" notice).
+    const replyTo = b.replyTo ? await env.DB.prepare("SELECT id FROM dm_messages WHERE id = ? AND thread_id = ? AND deleted = 0 AND COALESCE(media_kind, '') <> 'notice'").bind(String(b.replyTo).slice(0, 40), thread.id).first() : null;
+    if (b.replyTo && !replyTo) fail(400, 'The message you are replying to was removed.');
     const id = newId('n'), now = Date.now();
     const stmts = [
-      env.DB.prepare('INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_id, media_kind, media_w, media_h, media_d) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(id, thread.id, user.id, body, now, now, media ? media.id : null, media ? media.kind : null, media ? media.width : null, media ? media.height : null, media ? media.duration : null),
+      env.DB.prepare('INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_id, media_kind, media_w, media_h, media_d, reply_to) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, thread.id, user.id, body, now, now, media ? media.id : null, media ? media.kind : null, media ? media.width : null, media ? media.height : null, media ? media.duration : null, replyTo ? replyTo.id : null),
       env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, thread.id),
     ];
     if (media) stmts.push(env.DB.prepare('UPDATE dm_media SET message_id = ? WHERE id = ?').bind(id, media.id));
@@ -1366,7 +1634,7 @@ async function dmRoute(req, env, url, path, method) {
     else await notifyMessage(env, otherId, user.id, preview);
     await notifyDmMentions(env, thread, mentioned, user.id, body, hasEveryone(body));
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id).first();
-    return json({ threadId: thread.id, message: dmMessage(row, user) });
+    return json({ threadId: thread.id, message: dmMessage(row, user, null, await dmRepliesFor(env, [row])) });
   }
 
   // Group chats: create with two or more connections, rename, add connections, leave.
@@ -1456,7 +1724,7 @@ async function dmRoute(req, env, url, path, method) {
       env.DB.prepare('UPDATE dm_messages SET updated_at = ? WHERE id = ?').bind(now, msg.id),
     ]);
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(msg.id).first();
-    return json({ message: dmMessage(row, user, await dmReactionsFor(env, msg.thread_id, [row], user)) });
+    return json({ message: dmMessage(row, user, await dmReactionsFor(env, msg.thread_id, [row], user), await dmRepliesFor(env, [row])) });
   }
 
   // Edit: only your own message. The edit is sent again: the message moves to the end of the conversation,
@@ -1483,7 +1751,7 @@ async function dmRoute(req, env, url, path, method) {
     else await notifyMessage(env, otherId, user.id, body, false);
     await notifyDmMentions(env, thread, await newMentionIds(env, mentioned, msg.body), user.id, body, hasEveryone(body) && !hasEveryone(msg.body));
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(msg.id).first();
-    return json({ message: dmMessage(row, user, await dmReactionsFor(env, thread.id, [row], user)) });
+    return json({ message: dmMessage(row, user, await dmReactionsFor(env, thread.id, [row], user), await dmRepliesFor(env, [row])) });
   }
 
   // Delete conversation (for you only): it leaves your list and its messages so far are hidden from you.
@@ -1763,12 +2031,21 @@ async function feedList(req, env, url) {
         ) GROUP BY author_id ORDER BY score DESC LIMIT 8`).bind(monthAgo),
       db.prepare(`SELECT MIN(tag) AS tag, COUNT(*) AS n FROM feed_posts WHERE deleted = 0 AND tag != '' AND created_at > ?
         GROUP BY lower(tag) ORDER BY n DESC, MAX(created_at) DESC LIMIT 5`).bind(monthAgo),
+      // Trending: feed posts and Forum discussions with the most activity from others in the last 7 days.
+      db.prepare(`SELECT * FROM (SELECT p.id, p.kind, p.title, p.body, p.thread_id, p.discipline,
+          (SELECT COUNT(*) FROM feed_reactions x WHERE x.post_id = p.id AND x.created_at > ?1 AND x.user_id != p.author_id) AS rx,
+          (SELECT COUNT(*) FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0 AND c.created_at > ?1 AND c.author_id != p.author_id)
+            + (SELECT COUNT(*) FROM forum_replies fr WHERE p.thread_id IS NOT NULL AND fr.thread_id = p.thread_id AND fr.deleted = 0 AND fr.created_at > ?1 AND fr.author_id != p.author_id) AS talk,
+          (SELECT COUNT(*) FROM feed_posts s WHERE s.repost_id = p.id AND s.deleted = 0 AND s.created_at > ?1) AS shares
+        FROM feed_posts p WHERE p.deleted = 0 AND p.repost_id IS NULL AND p.created_at > ?2)
+        WHERE rx + 2 * talk + 2 * shares >= ${FEED_HOT_MIN} ORDER BY rx + 2 * talk + 2 * shares DESC LIMIT 5`).bind(Date.now() - 7 * DAY, monthAgo),
     ];
     if (user) stmts.push(
       db.prepare('SELECT COUNT(*) AS n FROM feed_posts WHERE author_id = ? AND deleted = 0').bind(user.id),
       db.prepare('SELECT COUNT(*) AS n FROM feed_reactions r JOIN feed_posts p ON p.id = r.post_id WHERE p.author_id = ? AND p.deleted = 0').bind(user.id),
     );
-    const [top, trending, myPosts, myHelpful] = await db.batch(stmts);
+    const [top, trending, hot, myPosts, myHelpful] = await db.batch(stmts);
+    out.hot = hot.results.map(r => ({ id: r.id, kind: r.kind, threadId: r.thread_id || '', title: clip(r.title || r.body, 100), discipline: r.discipline, reactions: r.rx, comments: r.talk, shares: r.shares }));
     out.top = top.results.map(r => ({ author: r.author_id, score: r.score }));
     out.trending = trending.results.map(r => ({ tag: r.tag, n: r.n }));
     if (user) out.me = { posts: myPosts.results[0].n, helpful: myHelpful.results[0].n };
@@ -1787,6 +2064,7 @@ async function feedList(req, env, url) {
 //  2. New or active: posts created, edited, commented on or replied to in the last 24 hours, newest activity first.
 //  3. Everything else in a random order, weighted towards popular posts and posts from your connections.
 const FEED_TRENDING_MIN = 5, FEED_TRENDING_MAX = 3, FEED_FRESH = DAY, FEED_POOL = 300;
+const FEED_HOT_MIN = 3;   // the Trending card: reactions + 2 x comments/replies + 2 x shares from others in 7 days
 async function feedMix(env, user, seed, page) {
   const since = Date.now() - 2 * DAY, uid = user ? user.id : '';
   const sql = `SELECT * FROM (SELECT p.*,

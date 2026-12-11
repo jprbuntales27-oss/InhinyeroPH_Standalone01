@@ -28,6 +28,7 @@
     eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
     eyeoff: '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.9 8.3 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
     send: '<path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   };
   const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.circle}</svg>`;
@@ -577,6 +578,15 @@
     if (typeof window.openProfile === 'function') window.openProfile(username);
   }
   document.addEventListener('click', e => {
+    const sh = e.target.closest('[data-ps-share]');
+    if (sh && st.member && st.member.username) {
+      let origin = location.origin; try { origin = window.top.location.origin; } catch (_) {}
+      const url = origin.replace(/^http:\/\/(www\.)?inhinyeroph\.com/, 'https://inhinyeroph.com') + '/' + st.member.username;
+      const nav = (() => { try { return window.top.navigator; } catch (_) { return navigator; } })();
+      if (nav.share && /Mobi|Android|iPhone|iPad/i.test(nav.userAgent)) { nav.share({ title: (st.member.name || st.member.username) + ' on InhinyeroPH', url }).catch(() => {}); return; }
+      (nav.clipboard ? nav.clipboard.writeText(url) : Promise.reject()).then(() => say('Profile link copied: ' + url.replace(/^https?:\/\//, '')), () => { const d = D(); if (d && d.prompt) d.prompt('Copy this profile link:', url, { title: 'Share profile' }); else prompt('Copy this profile link:', url); });
+      return;
+    }
     const b = e.target.closest('[data-rec-ask],[data-rec-write],[data-rec-withdraw],[data-rec-act],[data-rec-person],[data-rec-goto],[data-rec-cancel],[data-rec-decline],[data-rec-close]');
     if (!b) return;
     if (b.dataset.recClose !== undefined) { const dl = b.closest('dialog'); if (dl) dl.close(); return; }
@@ -610,6 +620,9 @@
       const acts = root.querySelector('.iph-pp-actions');
       if (acts && !acts.querySelector('[data-ps-menu]')) acts.insertAdjacentHTML('afterbegin', `<button class="btn btn-outline btn-sm iph-ps-addbtn" data-ps-menu type="button">${icon('plus')}Add profile section</button>`);
     }
+    // Share: the member's own page, inhinyeroph.com/<username> (served by the Worker, see publicProfile).
+    const acts2 = root.querySelector('.iph-pp-actions');
+    if (acts2 && st.member.username && !acts2.querySelector('[data-ps-share]')) acts2.insertAdjacentHTML('beforeend', `<button class="btn btn-outline btn-sm iph-ps-sharebtn" data-ps-share type="button">${icon('share')}Share profile</button>`);
     const user = st.member.username;
     // Recommendations load beside the sections and redraw their card when they arrive.
     api('GET', '/api/members/' + encodeURIComponent(user) + '/recommendations').then(j => {
@@ -638,7 +651,7 @@
     css.id = 'iph-ps-css';
     css.textContent = `
 .iph-ps{display:grid;gap:16px}.iph-ps[hidden]{display:none}
-.iph-ps svg,.iph-ps-dlg svg,.iph-ps-side svg,.iph-ps-addbtn svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.iph-ps svg,.iph-ps-dlg svg,.iph-ps-side svg,.iph-ps-addbtn svg,.iph-ps-sharebtn svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .iph-ps-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .iph-ps-head h3{display:flex;align-items:center;gap:9px;margin:0;font-size:1.1rem}
 .iph-ps-head h3 svg{color:#1e5bd8;width:20px;height:20px}
@@ -670,8 +683,8 @@
 .iph-ps-chips{display:flex;flex-wrap:wrap;gap:8px}.iph-ps-chips span{padding:5px 12px;border-radius:999px;background:#eef3fd;color:#1d3f8f;font-size:.9rem}
 .iph-ps-more{display:flex;align-items:center;gap:8px;width:100%;margin-top:6px;padding:11px 0 0;border:0;border-top:1px solid rgba(29,29,31,.08);background:none;color:#1e5bd8;font:inherit;font-weight:600;cursor:pointer;text-align:left}
 .iph-ps-more:hover{color:#0b3fa8}
-.iph-ps-addbtn,.iph-ps-cvbtn{display:inline-flex;align-items:center;gap:6px}
-.iph-ps-addbtn svg,.iph-ps-cvbtn svg{width:16px;height:16px}
+.iph-ps-addbtn,.iph-ps-cvbtn,.iph-ps-sharebtn{display:inline-flex;align-items:center;gap:6px}
+.iph-ps-addbtn svg,.iph-ps-cvbtn svg,.iph-ps-sharebtn svg{width:16px;height:16px}
 .iph-ps-check{display:grid;gap:2px;margin:10px 0 12px}
 .iph-ps-check button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:5px 4px;border-radius:7px;font:inherit;font-size:13px;color:#1d1d1f;cursor:pointer;text-align:left}
 .iph-ps-check button:hover{background:#f5f7fb}

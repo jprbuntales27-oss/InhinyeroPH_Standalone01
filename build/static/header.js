@@ -108,7 +108,7 @@
     <div class="iphh-left">
       <a class="iphh-brand" href="#top" aria-label="InhinyeroPH home" title="InhinyeroPH">${logo ? `<img src="${esc(logo.getAttribute('src'))}" alt="InhinyeroPH">` : '<b>InhinyeroPH</b>'}</a>
       <div class="iphh-search"><form class="iphh-field" role="search" id="iphhSearchForm">${ico('search')}
-        <input id="iphhSearch" type="search" placeholder="Search" autocomplete="off" aria-label="Search InhinyeroPH" aria-controls="iphhSearchMenu" aria-expanded="false"></form>
+        <input id="iphhSearch" type="search" placeholder="Search engineers, forum, posts…" autocomplete="off" aria-label="Search InhinyeroPH" aria-controls="iphhSearchMenu" aria-expanded="false"></form>
         <div class="iphh-menu iphh-searchmenu" id="iphhSearchMenu" hidden></div></div>
       ${itemHtml({ id: 'notif-m', label: 'Notifications', icon: 'bell', action: 'notifications' }, ' iphh-mobile')}
     </div>
@@ -181,7 +181,10 @@
       if (location.hash && location.hash !== '#top') document.querySelector('.iphh-brand').click();
       document.dispatchEvent(new CustomEvent('iph:feed-tab', { detail: 'saved' }));
     },
-    search: q => openSiteSearch(q),
+    search: q => allPosts(q),
+    person: u => { const C = window.IPH_CONNECT || window.CONNECT; if (A && A.user && C && C.openProfile) C.openProfile(u); else location.href = '/' + encodeURIComponent(u); },
+    thread: id => { const C = window.IPH_CONNECT || window.CONNECT; if (C && C.openThread) C.openThread(id); else location.href = '/?thread=' + encodeURIComponent(id); },
+    post: id => { const F = window.IPH_FEED; if (F && F.openPost) F.openPost(id); else location.href = '/post-' + encodeURIComponent(id); },
     notifications: (q, el) => window.IPH_NOTIFY && window.IPH_NOTIFY.toggle(el),
   };
 
@@ -201,7 +204,7 @@
     const b = e.target.closest('[aria-haspopup]');
     if (b && box.contains(b)) { e.preventDefault(); toggleMenu(b); return; }
     const act = e.target.closest('[data-hact]');
-    if (act) { e.preventDefault(); closeMenus(); search.blur(); ACTIONS[act.dataset.hact]?.(act.dataset.q, act); return; }
+    if (act) { e.preventDefault(); closeMenus(); search.blur(); if (searchMenu.contains(act)) { searchMenu.hidden = true; search.setAttribute('aria-expanded', 'false'); search.value = ''; } ACTIONS[act.dataset.hact]?.(act.dataset.q, act); return; }
     if (e.target.closest('a[href]')) { closeMenus(); searchMenu.hidden = true; search.setAttribute('aria-expanded', 'false'); }
   });
   document.addEventListener('click', e => { if (!e.composedPath().includes(box)) { closeMenus(); searchMenu.hidden = true; search.setAttribute('aria-expanded', 'false'); } });
@@ -219,31 +222,75 @@
     ['Feed', '#top', 'home'], ['Community', '#members', 'users'], ['Career Hub', '#jobs', 'jobs'], ["What's New", '#whats-new', 'bell'],
     ...Object.values(MENUS).flatMap(m => m.items), ['My profile', '#members-profile', 'user'], ['Register', '#members-register', 'plus'],
   ].map(i => [i[0], i])).values()];
+  // Typing searches the whole site (worker /api/search): members, Forum discussions and feed posts, plus the site's
+  // pages by name. Enter opens the first result; "See all matching posts" filters the feed by the same words.
+  let searchSeq = 0, searchTimer = 0, lastRes = null;
+  const pickName = n => esc(n).replace(/^Engr\.\s+/, 'Engr. ');
+  function personRow(p) {
+    const ini = String(p.name || p.username).replace(/^Engr\.\s+/, '').split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    const pic = p.photo ? `<img src="${esc(p.photo)}" alt="">` : esc(ini);
+    return `<button type="button" class="iphh-sr" data-hact="person" data-q="${esc(p.username)}"><span class="iphh-sr-av">${pic}</span><span class="iphh-sr-t"><b>${pickName(p.name)}</b><small>${esc([p.title, p.discipline].filter(Boolean).join(' · ') || '@' + p.username)}</small></span></button>`;
+  }
+  const threadRow = t => `<button type="button" class="iphh-sr" data-hact="thread" data-q="${esc(t.id)}">${ico('forum')}<span class="iphh-sr-t"><b>${esc(t.title)}</b><small>Forum · ${esc(t.sub || t.forum || '')}${t.replies ? ' · ' + t.replies + (t.replies === 1 ? ' reply' : ' replies') : ''}</small></span></button>`;
+  const postRow = p => `<button type="button" class="iphh-sr" data-hact="post" data-q="${esc(p.id)}">${ico('file')}<span class="iphh-sr-t"><b>${esc(p.title)}</b><small>${esc([p.kind === 'question' ? 'Question' : p.kind === 'article' ? 'Article' : 'Post', p.author, p.discipline].filter(Boolean).join(' · '))}</small></span></button>`;
+  function drawSearch(q, res, loading) {
+    const ql = q.toLowerCase();
+    const pages = q ? PAGES.filter(i => i[0].toLowerCase().includes(ql)).slice(0, 4) : PAGES.slice(0, 6);
+    if (!q) { searchMenu.innerHTML = `<h2>Quick access</h2>` + pages.map(link).join(''); return; }
+    let html = '';
+    if (res && res.people.length) html += `<h2>Members</h2>` + res.people.map(personRow).join('');
+    if (res && res.threads.length) html += `<h2>Forum</h2>` + res.threads.map(threadRow).join('');
+    if (res && res.posts.length) html += `<h2>Posts</h2>` + res.posts.map(postRow).join('');
+    if (pages.length) html += `<h2>Pages</h2>` + pages.map(link).join('');
+    if (!html) html = `<p>${loading ? 'Searching…' : q.length < 2 ? 'Type at least 2 letters.' : `No results for <span class="q">“${esc(q)}”</span>.`}</p>`;
+    else if (loading) html = `<p>Searching…</p>` + html;
+    if (q.length >= 2) html += `<div class="sep"></div><button type="button" data-hact="search" data-q="${esc(q)}">${ico('search')}<span>See all posts matching <span class="q">“${esc(q)}”</span></span></button>`;
+    searchMenu.innerHTML = html;
+  }
   function updateSearch() {
     closeMenus(search);
-    const q = search.value.trim(), ql = q.toLowerCase();
-    const matches = q ? PAGES.filter(i => i[0].toLowerCase().includes(ql)).slice(0, 7) : PAGES.slice(0, 6);
-    searchMenu.innerHTML = (q ? `<button type="button" data-hact="search" data-q="${esc(q)}">${ico('search')}<span>Search InhinyeroPH for <span class="q">“${esc(q)}”</span></span></button><div class="sep"></div>` : '') +
-      `<h2>${q ? 'Pages' : 'Quick access'}</h2>` + (matches.length ? matches.map(link).join('') : '<p>No matching pages.</p>');
+    const q = search.value.trim();
     searchMenu.hidden = false; search.setAttribute('aria-expanded', 'true');
+    clearTimeout(searchTimer);
+    if (q.length < 2) { lastRes = null; drawSearch(q, null, false); return; }
+    drawSearch(q, lastRes && lastRes.q === q ? lastRes : null, true);
+    const seq = ++searchSeq;
+    searchTimer = setTimeout(async () => {
+      try {
+        const r = await fetch('/api/search?q=' + encodeURIComponent(q), { credentials: 'same-origin' });
+        const j = await r.json();
+        if (seq !== searchSeq) return;
+        lastRes = r.ok ? { q, people: j.people || [], threads: j.threads || [], posts: j.posts || [] } : { q, people: [], threads: [], posts: [] };
+        drawSearch(q, lastRes, false);
+      } catch (_) { if (seq === searchSeq) drawSearch(q, { people: [], threads: [], posts: [] }, false); }
+    }, 220);
   }
-  function openSiteSearch(q) {
+  function allPosts(q) {
     searchMenu.hidden = true; search.setAttribute('aria-expanded', 'false');
-    const b = document.getElementById('searchButton');
-    if (!b) return;
-    b.click();
-    requestAnimationFrame(() => {
-      const input = document.getElementById('searchQuery');
-      if (!input) return;
-      input.value = q || '';
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-      input.focus();
-    });
+    const run = () => window.IPH_FEED && window.IPH_FEED.search && window.IPH_FEED.search(q);
+    if (location.pathname !== '/' || (location.hash && location.hash !== '#top')) { document.querySelector('.iphh-brand').click(); setTimeout(run, 400); } else run();
     search.value = '';
   }
+  // Arrow keys move through the results; Enter opens the highlighted (or first) one.
+  search.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const rows = [...searchMenu.querySelectorAll('a, button')]; if (!rows.length) return;
+    e.preventDefault(); rows[e.key === 'ArrowDown' ? 0 : rows.length - 1].focus();
+  });
+  searchMenu.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const rows = [...searchMenu.querySelectorAll('a, button')], i = rows.indexOf(document.activeElement);
+    if (i < 0) return; e.preventDefault();
+    const n = i + (e.key === 'ArrowDown' ? 1 : -1);
+    if (n < 0) search.focus(); else rows[Math.min(n, rows.length - 1)].focus();
+  });
   search.addEventListener('focus', updateSearch);
   search.addEventListener('input', updateSearch);
-  $('#iphhSearchForm').addEventListener('submit', e => { e.preventDefault(); const q = search.value.trim(); if (q) openSiteSearch(q); });
+  $('#iphhSearchForm').addEventListener('submit', e => {
+    e.preventDefault(); const q = search.value.trim(); if (!q) return;
+    const first = lastRes && lastRes.q === q && searchMenu.querySelector('.iphh-sr');
+    if (first) first.click(); else allPosts(q);
+  });
 
   // Unread direct messages (messenger.js) as a red count on the Messaging icon.
   document.addEventListener('iph:dm-unread', e => {

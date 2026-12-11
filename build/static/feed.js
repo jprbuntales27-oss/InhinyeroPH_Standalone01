@@ -161,9 +161,10 @@
       </section>
       <aside class="iphf-col iphf-right iphf-side" aria-label="Tools and community">
         <!-- The Engineering tools card is gone: the header's Tools menu has the same links. -->
-        <section class="iphf-card iphf-pad"><h2 class="iphf-h">Trending topics <span style="color:#0071e3">${ico('trend')}</span></h2><div id="iphfTrending"></div></section>
         <section class="iphf-card iphf-pad"><h2 class="iphf-h">Top contributors</h2><p class="iphf-sub" style="margin:-4px 0 6px">Most active members in the last 30 days</p><div id="iphfTop"></div>
           <a class="iphf-more" href="#members">Discover members →</a></section>
+        <!-- Trending: shown only while some posts or Forum discussions are trending (worker: out.hot). -->
+        <section class="iphf-card iphf-pad" id="iphfTrendCard" hidden><h2 class="iphf-h">Trending now <span style="color:#0071e3">${ico('trend')}</span></h2><p class="iphf-sub" style="margin:-4px 0 4px">Most discussed in the last 7 days</p><div id="iphfTrending"></div></section>
         <div class="iphf-foot"><a href="#aboutUs">About</a> · <a href="#contactUs">Contact</a> · <a href="#privacy-policy">Privacy</a> · <a href="#terms-of-use">Terms</a><br>InhinyeroPH © ${new Date().getFullYear()} · Engineering knowledge, shared.</div>
       </aside>
     </div></div>`;
@@ -204,7 +205,6 @@
     const active = S.discipline || S.tag || S.q;
     $('#iphfFilters').innerHTML = `<div class="iphf-tabs" role="tablist" aria-label="Filter the feed">${TABS.map(([k, n]) =>
       `<button type="button" role="tab" aria-selected="${S.tab === k}" class="${S.tab === k ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}</div>
-      <form class="iphf-search" role="search" id="iphfSearch">${ico('search')}<input type="search" name="q" maxlength="80" placeholder="Search posts" aria-label="Search posts" value="${esc(S.q)}"></form>
       ${active ? `<div class="iphf-active" style="flex-basis:100%;padding:0 0 10px">Showing
         ${S.discipline ? `<span class="iphf-chip">${esc(S.discipline)}<button type="button" data-clear="discipline" aria-label="Clear discipline">×</button></span>` : ''}
         ${S.tag ? `<span class="iphf-chip">#${esc(S.tag)}<button type="button" data-clear="tag" aria-label="Clear topic">×</button></span>` : ''}
@@ -213,9 +213,14 @@
 
   function renderSidebars() {
     const sb = S.sidebars || {};
-    const trending = (sb.trending || []).length ? sb.trending.map(t => [t.tag, t.n + (t.n === 1 ? ' post' : ' posts') + ' this month']) : SUGGESTED;
-    $('#iphfTrending').innerHTML = (sb.trending && sb.trending.length ? '' : '<p class="iphf-sub" style="margin:-4px 0 4px">Suggested topics to start with</p>') +
-      trending.map(([t, d]) => `<button class="iphf-trend" type="button" data-topic="${esc(t)}"><b>#${esc(t)}</b><span>${esc(d)}</span></button>`).join('');
+    const hot = sb.hot || [], card = $('#iphfTrendCard');
+    if (card) card.hidden = !hot.length;
+    const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+    $('#iphfTrending').innerHTML = hot.map(h => {
+      const forum = h.kind === 'forum' && h.threadId;
+      const stats = [h.comments ? plural(h.comments, forum ? 'reply' : 'comment').replace('replys', 'replies') : '', h.reactions ? plural(h.reactions, 'reaction') : '', h.shares ? plural(h.shares, 'share') : ''].filter(Boolean).join(' · ');
+      return `<button class="iphf-trend" type="button" ${forum ? `data-hot-thread="${esc(h.threadId)}"` : `data-hot-post="${esc(h.id)}"`}><em>${forum ? 'Forum' : esc(h.discipline || 'Feed')}</em><b>${esc(h.title)}</b><span>${esc(stats)}</span></button>`;
+    }).join('');
     const top = sb.top || [];
     $('#iphfTop').innerHTML = top.length ? top.map((t, i) => { const a = author(t.author);
       return `<div class="iphf-rank">${avatar(a, 'sm')}<span style="min-width:0"><b>${esc(handle(a))}</b><span class="iphf-sub">${esc(a.discipline || 'Member')}</span></span><span class="n">#${i + 1}</span></div>`; }).join('')
@@ -495,7 +500,7 @@
       if (more && mix.mix) S.page++;
       S.posts = more ? S.posts.concat(d.posts.filter(x => !S.posts.some(y => y.id === x.id))) : d.posts;
       S.hasMore = !!d.hasMore;
-      if (!more) { S.sidebars = { top: d.top, trending: d.trending, me: d.me }; renderSidebars(); renderProfile(); }
+      if (!more) { S.sidebars = { top: d.top, trending: d.trending, hot: d.hot || [], me: d.me }; renderSidebars(); renderProfile(); }
     } catch (e) {
       if (id !== S.reqId) return;
       if (e.status === 404) S.live = false;
@@ -536,7 +541,9 @@
       body.innerHTML = `<div class="iphf-empty" style="padding:28px 8px;text-align:center"><h3>${e.status === 404 ? 'This post is no longer available' : 'The post could not load'}</h3><p class="iphf-sub">${esc(e.status === 404 ? 'It may have been deleted by its author or a moderator.' : e.message)}</p></div>`;
     }
   }
-  window.IPH_FEED = Object.assign(window.IPH_FEED || {}, { openPost: openPostModal });
+  // search(q): show feed posts matching the words (the header search's "See all matching posts").
+  window.IPH_FEED = Object.assign(window.IPH_FEED || {}, { openPost: openPostModal,
+    search: q => { Object.assign(S, { q: String(q || '').trim().slice(0, 80), tab: 'all', tag: '', discipline: '' }); renderFilters(); renderDisciplines(); load(); window.scrollTo({ top: root.offsetTop - 80, behavior: 'smooth' }); } });
 
   // Deep links: /post-<id> (or the older /#post-<id>) opens that post at the top of the feed.
   async function openShared() {
@@ -1100,6 +1107,8 @@
       renderFilters(); renderProfile(); load(); return;
     }
     if ((el = t.closest('[data-disc]'))) { S.discipline = S.discipline === el.dataset.disc ? '' : el.dataset.disc; renderDisciplines(); renderFilters(); load(); window.scrollTo({ top: root.offsetTop - 80, behavior: 'smooth' }); return; }
+    if ((el = t.closest('[data-hot-thread]'))) { if (CN()) CN().openThread(el.dataset.hotThread); return; }
+    if ((el = t.closest('[data-hot-post]'))) { openPostModal(el.dataset.hotPost); return; }
     if ((el = t.closest('[data-topic]'))) { S.tag = el.dataset.topic; S.tab = 'all'; renderFilters(); load(); window.scrollTo({ top: root.offsetTop - 80, behavior: 'smooth' }); return; }
     if ((el = t.closest('[data-clear]'))) { S[el.dataset.clear] = ''; renderFilters(); renderDisciplines(); load(); return; }
     if ((el = t.closest('[data-delcomment]'))) {

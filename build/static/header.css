@@ -106,6 +106,20 @@ html body header.site-header #iphHeader .iphh-field input { flex: 1; min-width: 
 #iphHeader .iphh-btn:not([aria-current]):not(.on) img.hi-img { opacity: .92; }
 @media (max-width: 760px) { #iphHeader img.hi-img, #iphHeader .iphh-av.iphh-av-nav { width: 22px; height: 22px; min-height: 22px; } }
 
-/* No search bar in the header (the site's own search stays available elsewhere). */
-#iphHeader .iphh-search { display: none !important; }
+/* Site-wide search (header.js, worker /api/search). */
+.iphh-searchmenu { width: 380px; max-height: min(70vh, 560px); overflow-y: auto; }
+.iphh-searchmenu .iphh-sr { align-items: center; white-space: normal; }
+.iphh-sr-av { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #eceefb; color: #4f5cc0; display: grid; place-items: center; font-size: 12px; font-weight: 700; overflow: hidden; }
+.iphh-sr-av img { width: 100%; height: 100%; object-fit: cover; }
+.iphh-sr-t { min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.iphh-sr-t b { font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.iphh-sr-t small { font-size: 11.5px; color: var(--h-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Between tablet and wide desktop the logo and the buttons give the search box some room. */
+@media (min-width: 1001px) and (max-width: 1279px) {
+  .iphh-brand img { width: 150px; }
+  .iphh-btn { min-width: 54px; }
+  .iphh-search { width: auto; flex: 1 1 200px; min-width: 150px; max-width: 260px; }
+  .iphh-left { gap: 10px; }
+}
+@media (max-width: 1000px) { .iphh-searchmenu { width: calc(100vw - 24px); position: fixed; left: 12px; top: 58px; } }
 @media (max-width: 1000px) { #iphHeader .iphh-left > .iphh-mobile { margin-left: auto; } }
