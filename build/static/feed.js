@@ -8,6 +8,11 @@
 (function () {
   'use strict';
   const root = document.getElementById('iphFeed');
+  // The feed's event handlers also run in the post modal (openPostModal), so a post works the same there.
+  const HANDLERS = [], on = (ev, fn, opt) => { HANDLERS.push([ev, fn, opt]); root.addEventListener(ev, fn, opt); };
+  let modalEl = null;
+  const modalOpen = () => !!(modalEl && modalEl.open);
+  const scope = () => (modalOpen() ? modalEl : root);
   if (!root) return;
 
   // Keep in step with FEED_DISCIPLINES in dist/src/worker.js.
@@ -436,13 +441,16 @@
 
   function renderAll() { renderProfile(); renderDisciplines(); renderComposer(); renderFilters(); renderSidebars(); renderFeed(); }
   function redrawPost(id) {
-    const el = root.querySelector(`[data-post="${CSS.escape(id)}"]`), p = findPost(id);
-    if (!el || !p) return renderFeed();
+    const p = findPost(id), els = [root, modalOpen() ? modalEl : null].filter(Boolean).map(x => x.querySelector(`[data-post="${CSS.escape(id)}"]`)).filter(Boolean);
+    if (!els.length || !p) return renderFeed();
+    els.forEach(el => redrawOne(el, p, id));
+  }
+  function redrawOne(el, p, id) {
     // Keep a half-written comment, and its cursor, when the card is redrawn (comments loading, a Helpful count changing).
     const key = f => f.dataset.rform ? 'r:' + f.dataset.parent : f.dataset.fform ? 'f' : 'c';
     const drafts = [...el.querySelectorAll('.iphf-cform textarea')].map(t => ({ k: key(t.form), v: t.value, a: t.selectionStart, b: t.selectionEnd, typing: document.activeElement === t }));
     const tmp = document.createElement('div');
-    tmp.innerHTML = postHtml(p, { shared: S.shared && S.shared.id === id });
+    tmp.innerHTML = postHtml(p, { shared: root.contains(el) && S.shared && S.shared.id === id });
     const fresh = tmp.firstElementChild;
     el.replaceWith(fresh);
     for (const t of fresh.querySelectorAll('.iphf-cform textarea')) {
@@ -450,9 +458,9 @@
       if (d) { t.value = d.v; if (d.typing) { t.focus(); t.setSelectionRange(d.a, d.b); } }
     }
   }
-  const findPost = id => S.posts.find(p => p.id === id) || (S.shared && S.shared.id === id ? S.shared : null);
+  const findPost = id => S.posts.find(p => p.id === id) || (S.shared && S.shared.id === id ? S.shared : null) || (S.modal && S.modal.id === id ? S.modal : null);
   function updatePost(id, fn) {
-    for (const p of [...S.posts, S.shared].filter(Boolean)) if (p.id === id) fn(p);
+    for (const p of [...new Set([...S.posts, S.shared, S.modal])].filter(Boolean)) if (p.id === id) fn(p);
     redrawPost(id);
   }
 
@@ -497,6 +505,38 @@
       if (id === S.reqId) { S.loading = false; renderFeed(); }
     }
   }
+
+  // A post in a modal on top of the current page: links to posts in Messenger open here (window.IPH_FEED.openPost).
+  // It is a full post card: reactions, comments, Share and the menu work as in the feed.
+  async function openPostModal(id) {
+    if (!modalEl) {
+      modalEl = document.createElement('dialog');
+      modalEl.className = 'iphf-dialog iphf-postmodal';
+      modalEl.setAttribute('aria-label', 'Post');
+      modalEl.innerHTML = '<div class="iphf-dhead"><h2>Post</h2><button type="button" aria-label="Close" data-pmclose>×</button></div><div class="iphf-pm-body"></div>';
+      document.body.appendChild(modalEl);
+      HANDLERS.forEach(([ev, fn, opt]) => modalEl.addEventListener(ev, fn, opt));
+      modalEl.addEventListener('click', e => { if (e.target === modalEl || e.target.closest('[data-pmclose]')) modalEl.close(); });
+      modalEl.addEventListener('close', () => { closeMenu(); S.modal = null; modalEl.querySelector('.iphf-pm-body').innerHTML = ''; });
+    }
+    const body = modalEl.querySelector('.iphf-pm-body');
+    body.innerHTML = '<div class="iphf-loading" role="status"><span class="iphf-spin"></span>Loading post…</div>';
+    if (!modalEl.open) modalEl.showModal();
+    try {
+      const d = await api('GET', '/api/feed/posts/' + encodeURIComponent(id));
+      Object.assign(S.authors, d.authors || {});
+      S.modal = S.posts.find(x => x.id === d.post.id) || (S.shared && S.shared.id === d.post.id ? S.shared : null) || d.post;
+      if (S.modal !== d.post) Object.assign(S.modal, d.post);
+      const p = S.modal;
+      if (p.kind === 'forum') { S.open.add(p.id); if (p.thread && !S.freplies[p.id]) loadForumReplies(p); }
+      else { S.open.add(p.id); loadComments(p.id); }
+      body.innerHTML = postHtml(p);
+      body.scrollTop = 0;
+    } catch (e) {
+      body.innerHTML = `<div class="iphf-empty" style="padding:28px 8px;text-align:center"><h3>${e.status === 404 ? 'This post is no longer available' : 'The post could not load'}</h3><p class="iphf-sub">${esc(e.status === 404 ? 'It may have been deleted by its author or a moderator.' : e.message)}</p></div>`;
+    }
+  }
+  window.IPH_FEED = Object.assign(window.IPH_FEED || {}, { openPost: openPostModal });
 
   // Deep links: /post-<id> (or the older /#post-<id>) opens that post at the top of the feed.
   async function openShared() {
@@ -628,7 +668,7 @@
   }
 
   function dialog(title, bodyHtml) {
-    document.querySelector('dialog.iphf-dialog')?.remove();
+    document.querySelector('dialog.iphf-dialog:not(.iphf-postmodal)')?.remove();
     const d = document.createElement('dialog');
     d.className = 'iphf-dialog';
     d.innerHTML = `<div class="iphf-dhead"><h2>${esc(title)}</h2><button type="button" aria-label="Close" data-close>×</button></div><div class="iphf-dbody">${bodyHtml}</div>`;
@@ -840,6 +880,13 @@
   }
 
   let menuEl = null;
+  // In the post modal a menu floats over the page (position: fixed), so the modal's edge does not cut it off.
+  function floatMenu(r, align) {
+    const w = menuEl.offsetWidth, h = menuEl.offsetHeight;
+    menuEl.style.position = 'fixed';
+    menuEl.style.top = (r.bottom + h + 8 > innerHeight ? Math.max(8, r.top - h - 4) : r.bottom + 4) + 'px';
+    menuEl.style.left = Math.max(8, Math.min(align === 'right' ? r.right - w : r.left, innerWidth - w - 8)) + 'px';
+  }
   function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null; } }
   function openMenu(btn, p) {
     closeMenu();
@@ -850,11 +897,12 @@
     menuEl = document.createElement('div');
     menuEl.className = 'iphf-menu'; menuEl.setAttribute('role', 'menu');
     menuEl.innerHTML = items.map(([i, n, a, c]) => `<button type="button" role="menuitem" data-menu="${a}" class="${c || ''}">${ico(i)}${esc(n)}</button>`).join('');
-    root.appendChild(menuEl);
-    const r = btn.getBoundingClientRect(), base = root.getBoundingClientRect();
+    scope().appendChild(menuEl);
+    const r = btn.getBoundingClientRect(), base = scope().getBoundingClientRect();
     menuEl.style.top = (r.bottom - base.top + 4) + 'px';
     menuEl.style.left = Math.max(8, r.right - base.left - menuEl.offsetWidth) + 'px';
-    root.style.position = 'relative';
+    if (!modalOpen()) root.style.position = 'relative';
+    else floatMenu(r, 'right');
     menuEl.querySelector('button').focus();
     menuEl.addEventListener('click', e => {
       const a = e.target.closest('[data-menu]')?.dataset.menu;
@@ -866,6 +914,7 @@
         await api('DELETE', '/api/feed/posts/' + encodeURIComponent(p.id));
         S.posts = S.posts.filter(x => x.id !== p.id);
         if (S.shared && S.shared.id === p.id) S.shared = null;
+        if (S.modal && S.modal.id === p.id && modalOpen()) modalEl.close();
         if (own && S.sidebars && S.sidebars.me) { S.sidebars.me.posts = Math.max(0, S.sidebars.me.posts - 1); renderProfile(); }
         renderFeed(); toast('Post deleted.');
       });
@@ -896,12 +945,13 @@
     menuEl = document.createElement('div');
     menuEl.className = 'iphf-menu iphf-share-menu'; menuEl.setAttribute('role', 'menu');
     menuEl.innerHTML = items.map(([i, n, a, sub]) => `<button type="button" role="menuitem" data-smenu="${a}">${ico(i)}<span><b>${esc(n)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`).join('');
-    root.appendChild(menuEl);
-    const r = btn.getBoundingClientRect(), base = root.getBoundingClientRect();
-    root.style.position = 'relative';
+    scope().appendChild(menuEl);
+    const r = btn.getBoundingClientRect(), base = scope().getBoundingClientRect();
+    if (!modalOpen()) root.style.position = 'relative';
     const below = r.bottom - base.top + 4, h = menuEl.offsetHeight;
     menuEl.style.top = (r.bottom + h + 8 > window.innerHeight ? r.top - base.top - h - 4 : below) + 'px';
-    menuEl.style.left = Math.max(8, Math.min(r.left - base.left, root.clientWidth - menuEl.offsetWidth - 8)) + 'px';
+    menuEl.style.left = Math.max(8, Math.min(r.left - base.left, scope().clientWidth - menuEl.offsetWidth - 8)) + 'px';
+    if (modalOpen()) floatMenu(r, 'left');
     menuEl.querySelector('button').focus();
     menuEl.addEventListener('click', e => {
       const a = e.target.closest('[data-smenu]')?.dataset.smenu;
@@ -1015,27 +1065,28 @@
   // ---------------------------------------------------------------- events
   // Touch: hold Like to pick a reaction. Mouse users get the picker on hover, keyboard users on Tab.
   let holdTimer = 0;
-  const closeTrays = () => root.querySelectorAll('.iphf-react.open').forEach(x => x.classList.remove('open'));
-  root.addEventListener('pointerdown', e => {
+  const closeTrays = () => document.querySelectorAll('.iphf-react.open').forEach(x => x.classList.remove('open'));
+  on('pointerdown', e => {
     const b = e.target.closest('.iphf-react-btn');
     if (!b || e.pointerType === 'mouse') return;
     clearTimeout(holdTimer);
     holdTimer = setTimeout(() => { b.dataset.held = '1'; closeTrays(); b.parentElement.classList.add('open'); }, 450);
   });
-  ['pointerup', 'pointercancel'].forEach(ev => root.addEventListener(ev, () => clearTimeout(holdTimer)));
-  root.addEventListener('contextmenu', e => { if (e.target.closest('.iphf-react-btn')) e.preventDefault(); });
-  root.addEventListener('mouseleave', e => { if (e.target.classList && e.target.classList.contains('iphf-react')) { e.target.classList.remove('quiet'); S.rquiet = null; } }, true);
+  ['pointerup', 'pointercancel'].forEach(ev => on(ev, () => clearTimeout(holdTimer)));
+  on('contextmenu', e => { if (e.target.closest('.iphf-react-btn')) e.preventDefault(); });
+  on('mouseleave', e => { if (e.target.classList && e.target.classList.contains('iphf-react')) { e.target.classList.remove('quiet'); S.rquiet = null; } }, true);
   document.addEventListener('pointerdown', e => { if (!e.target.closest('.iphf-react')) closeTrays(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTrays(); });
 
-  root.addEventListener('keydown', e => { const o = e.key === 'Enter' && e.target.closest && e.target.closest('[data-orig]'); if (o && e.target === o) location.hash = '#post-' + o.dataset.orig; });
-  root.addEventListener('click', async e => {
+  on('keydown', e => { const o = e.key === 'Enter' && e.target.closest && e.target.closest('[data-orig]'); if (o && e.target === o) location.hash = '#post-' + o.dataset.orig; });
+  on('click', async e => {
     const t = e.target;
     if (menuEl && !t.closest('.iphf-menu')) closeMenu();
     let el;
+    if (modalOpen() && t.closest('[data-profile], a[href^="#"]')) modalEl.close();
     if ((el = t.closest('[data-profile]'))) { if (window.IPH_CONNECT) window.IPH_CONNECT.openProfile(el.dataset.profile); return; }
     // The shared post inside a share opens the original (not when using its video or a link in it).
-    if ((el = t.closest('[data-orig]')) && !t.closest('a, video, button')) { location.hash = '#post-' + el.dataset.orig; return; }
+    if ((el = t.closest('[data-orig]')) && !t.closest('a, video, button')) { if (modalOpen()) openPostModal(el.dataset.orig); else location.hash = '#post-' + el.dataset.orig; return; }
     if ((el = t.closest('[data-signin]'))) { signIn(); return; }
     if ((el = t.closest('[data-signout]'))) {
       el.disabled = true;
@@ -1068,7 +1119,7 @@
       if (!x) return;
       S.reply = { pid, cid, top: x.parent || x.id };
       redrawPost(pid);
-      root.querySelector(`[data-post="${CSS.escape(pid)}"] [data-rform] textarea`)?.focus();
+      scope().querySelector(`[data-post="${CSS.escape(pid)}"] [data-rform] textarea`)?.focus();
       return;
     }
     if ((el = t.closest('[data-repcomment]'))) {
@@ -1122,7 +1173,7 @@
       else if (p.kind === 'forum') { S.open.add(p.id); if (p.thread && (!S.freplies[p.id] || S.freplies[p.id].error)) { delete S.freplies[p.id]; loadForumReplies(p); } }
       else { S.open.add(p.id); if (!S.comments[p.id] || S.comments[p.id].error) { delete S.comments[p.id]; loadComments(p.id); } }
       redrawPost(p.id);
-      if (S.open.has(p.id) && me()) root.querySelector(`[data-post="${CSS.escape(p.id)}"] :is([data-cform],[data-fform]) textarea`)?.focus();
+      if (S.open.has(p.id) && me()) scope().querySelector(`[data-post="${CSS.escape(p.id)}"] :is([data-cform],[data-fform]) textarea`)?.focus();
       return;
     }
     if (act === 'react') {
@@ -1131,7 +1182,7 @@
     }
   });
 
-  root.addEventListener('submit', async e => {
+  on('submit', async e => {
     const f = e.target;
     if (f.id === 'iphfSearch') {
       e.preventDefault();
@@ -1174,7 +1225,7 @@
         Object.assign(S.authors, d.authors || {});
         S.comments[id] = { list: d.comments };
         updatePost(id, p => { p.comments = d.comments.length; });
-        root.querySelector(`[data-cform="${CSS.escape(id)}"] textarea`)?.focus();
+        scope().querySelector(`[data-cform="${CSS.escape(id)}"] textarea`)?.focus();
       } catch (x) { btn.disabled = false; toast(x.message); }
     }
   });
@@ -1184,16 +1235,16 @@
   if (window.IPH_EMOJI) window.IPH_EMOJI.watch('#iphFeed .iphf-cform textarea');
   else addEventListener('load', () => window.IPH_EMOJI && window.IPH_EMOJI.watch('#iphFeed .iphf-cform textarea'), { once: true });
   // Enter posts a comment; Shift+Enter adds a line.
-  root.addEventListener('keydown', e => {
+  on('keydown', e => {
     if (e.key === 'Escape' && menuEl) { closeMenu(); return; }
     const ta = e.target.closest('.iphf-cform textarea');
     if (ta && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ta.form.requestSubmit(); }
   });
-  root.addEventListener('input', e => {
+  on('input', e => {
     const ta = e.target.closest('.iphf-cform textarea');
     if (ta) { ta.style.height = 'auto'; ta.style.height = Math.min(160, ta.scrollHeight + 2) + 'px'; }
   });
-  document.addEventListener('click', e => { if (menuEl && !root.contains(e.target)) closeMenu(); });
+  document.addEventListener('click', e => { if (menuEl && !root.contains(e.target) && !(modalEl && modalEl.contains(e.target))) closeMenu(); });
   // Drag a photo or video onto the home post box to start a post with it.
   {
     const hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');

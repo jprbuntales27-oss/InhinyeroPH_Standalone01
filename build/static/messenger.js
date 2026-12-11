@@ -115,7 +115,13 @@
     // Typing "@ev…" puts @everyone first; with nothing typed yet it comes after the members.
     return fq ? [...all, ...list] : [...list.slice(0, 7), ...all];
   }
-  const linkify = s => esc(s).replace(/\bhttps?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer nofollow">${u}</a>`);
+  // A link to a post on this site (/post-<id> or /#post-<id>) opens the post in a modal on this page (feed.js);
+  // other links open in a new tab.
+  const postIdOf = u => { try { const x = new URL(u); if (x.origin !== location.origin) return ''; const m = /^\/post-([\w-]{4,40})$/.exec(x.pathname) || /^#post-([\w-]{4,40})$/.exec(x.hash); return m ? m[1] : ''; } catch (_) { return ''; } };
+  const linkify = s => esc(s).replace(/\bhttps?:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g, u => {
+    const pid = postIdOf(u.replace(/&amp;/g, '&'));
+    return pid ? `<a href="${u}" data-iph-post="${pid}" class="ims-postlink">${u}</a>` : `<a href="${u}" target="_blank" rel="noopener noreferrer nofollow">${u}</a>`;
+  });
 
   // ---------------------------------------------------------------- frame
   const launcher = document.createElement('button');
@@ -990,6 +996,8 @@
 
   // ---------------------------------------------------------------- events
   panel.addEventListener('click', e => {
+    const pl = e.target.closest && e.target.closest('a[data-iph-post]');
+    if (pl && window.IPH_FEED && window.IPH_FEED.openPost && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); window.IPH_FEED.openPost(pl.dataset.iphPost); return; }
     const act = e.target.closest('[data-act]');
     if (act) {
       const a = act.dataset.act;
