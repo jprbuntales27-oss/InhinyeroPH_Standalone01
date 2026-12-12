@@ -6,9 +6,8 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "send_metrics": false,
-  // Run the Worker close to the database rather than close to each visitor: a signed-in request makes several database
-  // round trips one after another, and each is far cheaper next to the database (the visitor's one trip stays the same).
-  "placement": { "mode": "smart" },
+  // No Smart Placement: tried on 2026-12-12, it ran the Worker in London, far from both the members (Philippines) and the
+  // database (Asia-Pacific), and requests got slower. Database round trips are kept few instead (see dmRoute).
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
