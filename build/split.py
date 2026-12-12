@@ -25,6 +25,13 @@ from patches import MAIN_PATCHES, PAGE_PATCHES, PATCHES  # noqa: E402
 from palette import TEXT_EXT, recolor  # noqa: E402  (site-wide pastel theme, see palette.py)
 
 HERE = Path(__file__).resolve().parent
+
+# The first Engineering Tools (382 calculators, all still Upcoming) were retired on 2026-12-12 to make way for
+# the upgraded tools. The source file still holds them, so the build leaves them out: the tool list
+# (sizeCalcTools) is written empty and their pages (SizeCalc/tools/...) are not written. The Engineering Tools
+# page shows "New tools coming soon" instead (build/patches.py). Set to False to bring the old tools back.
+RETIRE_OLD_TOOLS = True
+OLD_TOOL_PAGES = "SizeCalc/tools/"
 VENDOR_SRC = HERE / "vendor-src" / "node_modules"
 
 # Frame documents for a page that is still downloading, or that failed to download. They use the site's standard
@@ -165,6 +172,16 @@ def main(src, out):
         else:
             assets[aid][1] = replace_once(text, old, new, f"asset {aid}")
 
+    if RETIRE_OLD_TOOLS:
+        a31 = assets["31"][1]
+        i = a31.index("sizeCalcTools=[") + len("sizeCalcTools=")
+        old, n = json.JSONDecoder().raw_decode(a31[i:])
+        assets["31"][1] = a31[:i] + "[]" + a31[i + n:]
+        dropped = [k for k in pages if k.startswith(OLD_TOOL_PAGES)]
+        if len(dropped) != len(old):
+            sys.exit(f"retire tools: {len(old)} tools but {len(dropped)} tool pages")
+        print(f"retired tools: {len(old)} tools and their pages left out")
+
     asset_url = {}
 
     def write_asset(aid, stack=()):
@@ -194,6 +211,8 @@ def main(src, out):
         pages[path] = replace_once(pages[path], old, new, path)
     page_url = {}
     for path, body in pages.items():
+        if RETIRE_OLD_TOOLS and path.startswith(OLD_TOOL_PAGES):
+            continue
         body = recolor(vendorize(route_frame(MARKER.sub(lambda mm: asset_url[mm.group(1)], body))))
         data = body.encode("utf-8")
         name = f"pages/{h(data)}.html"

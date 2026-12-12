@@ -3109,3 +3109,37 @@ PAGE_PATCHES += [
      "@media(max-width:560px){.iph-mlog li{grid-template-columns:1fr;gap:2px}.iph-mb-list li{flex-wrap:wrap}}"
      "</style></head>"),
 ]
+
+# Engineering Tools: the first tools are retired (split.py, RETIRE_OLD_TOOLS) while the upgraded tools are built.
+# The page keeps its heading and shows "New tools coming soon" in place of the directory, search and filters.
+MAIN_PATCHES += [
+    ('<span class="sc35-total" id="sc35Total" aria-live="polite">333 calculators</span>\n    </header>',
+     # The count stays in the page (hidden): the page script still writes to it.
+     '<span class="sc35-total" id="sc35Total" aria-live="polite" hidden></span>\n    </header>\n    <section class="iph-tools-soon" aria-labelledby="iphToolsSoonTitle">'
+     '<span class="iph-tools-soon-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+     '<rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M16 14.5v3.5M8 18h.01M12 18h.01"/></svg></span>'
+     '<h2 id="iphToolsSoonTitle">New tools coming soon</h2>'
+     '<p>We are rebuilding InhinyeroPH Engineering Tools from the ground up: upgraded calculators with clear step-by-step results, '
+     'the latest codes and standards, and reports you can save and print. They will open here discipline by discipline.</p>'
+     '<p class="iph-tools-soon-sub">New tools will be announced in the Feed.</p>'
+     '<div class="iph-tools-soon-acts"><a class="iph-tools-soon-btn primary" href="#engineeringkit">Open the Tool Kit</a>'
+     '<a class="iph-tools-soon-btn" href="#top">Go to the Feed</a></div></section>'),
+    ('</head>', '<style id="iph-tools-soon">'
+     # In the site's "iph-reference-priority" layer: its own !important rules there (the toolbar is display:grid)
+     # beat any rule outside the layer, whatever the selector.
+     '@layer iph-reference-priority{html body #calculators .sc35-shell>:not(.iph-std-back):not(.sc35-breadcrumb):not(.sc35-heading):not(.iph-tools-soon){display:none!important}}'
+     'html body #calculators .sc35-shell>:not(.iph-std-back):not(.sc35-breadcrumb):not(.sc35-heading):not(.iph-tools-soon){display:none!important}'
+     'html body #calculators .sc35-total{display:none!important}'
+     '#calculators .iph-tools-soon{grid-column:1/-1;justify-self:center;box-sizing:border-box;width:min(640px,100%);margin:8px auto 24px;padding:40px 28px 34px;background:#fff;border:1px solid #e8e8ed;border-radius:20px;text-align:center;'
+     'box-shadow:0 1px 2px rgba(29,29,31,.04)}'
+     '#calculators .iph-tools-soon-ico{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#eef4ff;color:#0071e3;margin-bottom:14px}'
+     '#calculators .iph-tools-soon-ico svg{width:28px;height:28px}'
+     '#calculators .iph-tools-soon h2{margin:0 0 8px;font-size:22px;font-weight:700;letter-spacing:-.01em;color:#1d1d1f}'
+     '#calculators .iph-tools-soon p{margin:0 auto;max-width:520px;font-size:14.5px;line-height:1.6;color:#515154}'
+     '#calculators .iph-tools-soon .iph-tools-soon-sub{margin-top:8px;font-size:13px;color:#6e6e73}'
+     '#calculators .iph-tools-soon-acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}'
+     'html body #calculators a.iph-tools-soon-btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(134,134,139,.45);'
+     'background:#fff;color:#1d1d1f;font:600 13px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-decoration:none}'
+     'html body #calculators a.iph-tools-soon-btn.primary{background:#0071e3;border-color:#0071e3;color:#fff}'
+     '</style></head>'),
+]

@@ -52,7 +52,8 @@
   const MENUS = {
     tools: { title: 'Engineering tools', grid: true, items: [
       ['Engineering Tools', '#calculators', 'calc'], ['Tool Kit', '#engineeringkit', 'wrench'], ['Cost & Estimate', '#cost-estimate', 'file'],
-      ['Quantity Takeoff', '#quantity-takeoff', 'ruler'], ['Simulations', '#simulations', 'cpu'], ['Design Software', '#skills-training', 'spark']] },
+      // Quantity Takeoff and Simulations searched the first Engineering Tools, retired for the upgraded tools.
+      ['Design Software', '#skills-training', 'spark']] },
     learn: { title: 'Academy', items: [
       ['Learning Paths', '#learning-paths', 'learn'], ['Resources', '#learning-resources', 'folder'], ['Skills Training', '#skills-training', 'spark'], ['Tutorials', '#blog', 'book']] },
     jobs: { title: 'Career Hub', items: [
