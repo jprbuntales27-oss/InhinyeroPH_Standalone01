@@ -12,7 +12,7 @@
   'use strict';
   if (window.IPH_ROUTE) return;
   // Names that are real files or folders on the server stay as "/#name".
-  const RESERVED = /^(api|assets|pages|vendor|badges|admin|google|privacy|terms|index|account|connect|editor|emoji|feed|header|messenger|photo|route|institutions|tools-manifest)(\.|$)/i;
+  const RESERVED = /^(api|assets|pages|vendor|badges|admin|google|privacy|pricing|terms|index|account|connect|editor|emoji|feed|header|messenger|photo|route|institutions|tools-manifest)(\.|$)/i;
   const PLAIN = /^[\w.~-]+$/;
   const push = history.pushState.bind(history), replace = history.replaceState.bind(history);
 

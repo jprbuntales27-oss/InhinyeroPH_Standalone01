@@ -48,6 +48,8 @@
     googleClientId: '',
     available: false,
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    // The Plans page (pricing.html) tells the site when the member's plan changed, so the Me menu shows it.
+    setPlan(plan) { if (user && plan) { user.plan = plan; listeners.forEach(fn => { try { fn(user, profile); } catch (e) { console.error(e); } }); } },
     register: data => api('POST', '/api/register', data).then(changed),
     login: (id, password) => api('POST', '/api/login', { id, password }).then(changed),
     google: credential => api('POST', '/api/auth/google', { credential }).then(changed),

@@ -3143,3 +3143,13 @@ MAIN_PATCHES += [
      'html body #calculators a.iph-tools-soon-btn.primary{background:#0071e3;border-color:#0071e3;color:#fff}'
      '</style></head>'),
 ]
+
+# ---------------- Plans (subscriptions, src/worker.js "subscriptions"): /plans is a page frame under the site header, like
+# the Privacy Policy. The frame shows /pricing (build/static/pricing.html), which moves there when a signed-in member
+# opens it alone; signed out it stays a stand-alone page. PayMongo's checkout comes back to /plans?paid=1.
+PATCHES += [
+    ("31", "'#email-notifications':['email-notifications'],", "'#email-notifications':['email-notifications'],'#plans':['plans'],"),
+    ("31", "name==='email-notifications'?'Email notifications':", "name==='email-notifications'?'Email notifications':name==='plans'?'Plans':"),
+    ("31", "else if(name==='email-notifications')frame.src='/email-settings';",
+     "else if(name==='email-notifications')frame.src='/email-settings';else if(name==='plans')frame.src='/pricing';"),
+]

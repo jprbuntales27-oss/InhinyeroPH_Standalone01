@@ -53,7 +53,7 @@
     tools: { title: 'Engineering tools', grid: true, items: [
       ['Engineering Tools', '#calculators', 'calc'], ['Tool Kit', '#engineeringkit', 'wrench'], ['Cost & Estimate', '#cost-estimate', 'file'],
       // Quantity Takeoff and Simulations searched the first Engineering Tools, retired for the upgraded tools.
-      ['Design Software', '#skills-training', 'spark']] },
+      ['Design Software', '#skills-training', 'spark'], ['Plans', '#plans', 'award']] },
     learn: { title: 'Academy', items: [
       ['Learning Paths', '#learning-paths', 'learn'], ['Resources', '#learning-resources', 'folder'], ['Skills Training', '#skills-training', 'spark'], ['Tutorials', '#blog', 'book']] },
     jobs: { title: 'Career Hub', items: [
@@ -146,6 +146,7 @@
       ? `<div class="who"><span class="iphh-av">${avatarHtml(u, p)}</span><span><b>${esc(shownName(u, p))}</b><span>${esc([p.discipline, p.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></div>
          <a href="#members-profile">${ico('user')}<span>My profile</span></a>
          <button type="button" data-iph-photo>${ico('camera')}<span>${p.photo ? 'Change profile photo' : 'Add profile photo'}</span></button>
+         <a href="#plans">${ico('award')}<span>My plan${u.plan && u.plan.key !== 'free' ? ' · ' + esc(u.plan.name) : ''}</span></a>
          <a href="#email-notifications">${ico('bell')}<span>Email notifications</span></a>
          <button type="button" data-hact="saved">${ico('save')}<span>Saved posts</span></button>
          ${u.role === 'admin' || u.role === 'moderator' ? `<a href="#moderation">${ico('wrench')}<span>${u.role === 'admin' ? 'Admin and moderation' : 'Moderation'}</span></a>` : ''}

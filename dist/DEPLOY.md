@@ -467,3 +467,34 @@ Apply `migrations/0034_forum_moderation.sql` before deploying the Worker:
   the Forum page cannot show a discussion whose category is missing.
 - New categories file their home-feed cards under "General Engineering". The home feed's own Ask categories
   (`ASK_CATEGORIES` in `build/static/feed.js`) are a fixed list and do not follow board changes.
+
+## Subscriptions with PayMongo (migration 0035)
+
+Prepaid plans (1 month or 1 year): Free, Professional, Professional Plus and Business. Members choose a plan on
+**/plans** (Tools menu → Plans, or Me → My plan), pay on PayMongo's own checkout page (GCash, Maya, QR Ph, card,
+GrabPay), and the plan turns on as soon as PayMongo confirms the payment. Nothing renews by itself. Paying again for
+the same plan adds time to the end; a different plan starts today and the time left is converted at its value.
+
+**Set it up (test mode first, no business documents needed):**
+1. Apply the database change: `npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote`
+2. Sign up at paymongo.com. In the dashboard, Developers → API keys, copy the **secret test key** (`sk_test_...`).
+3. In `dist`, run `npx.cmd wrangler secret put PAYMONGO_SECRET_KEY` and paste the key when asked. Never put it in a file.
+4. Deploy, then sign in as an admin: Me → Admin and moderation → **Plans** → **Set up the PayMongo webhook**.
+   The tab then shows "TEST mode" and "webhook set up".
+5. Try it: /plans → choose a plan → pay with PayMongo's test methods. No real money moves.
+
+**Go live** (after PayMongo activates your account): repeat step 3 with the **live** key (`sk_live_...`), then press
+**Set up the webhook again** on the Plans tab. Purchases made in test mode stay in the list, marked "test".
+
+**Change things later:**
+- Prices and plan names: `PLANS` in `src/worker.js` (centavos: `19900` = PHP 199.00). Deploy.
+- Which tools each plan opens: the plan columns in `design/engineering-tools.xlsx`, then `python build/tool_plans.py`
+  (writes `src/tool-plans.json`). Deploy. Business currently opens the same tools as Professional Plus.
+- Payment methods on the checkout page: the Worker variable `PAYMONGO_METHODS`, comma separated
+  (default `qrph,gcash,paymaya,card,grab_pay`).
+- Give or end a plan by hand (promos, refunds, partners): Plans tab → **Grant a plan**. Every grant is kept with its note.
+
+**For the new tools:** the Worker answers `GET /api/billing/access?tool=EE-001` (`allowed`, `need`), and
+`canUseTool(user, toolId)` in `src/worker.js` does the same check on the server. Admins can open every tool.
+
+Local test: `PAYMONGO_API_URL` in `.dev.vars` points the Worker at a stand-in for PayMongo's API.

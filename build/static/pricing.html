@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans — InhinyeroPH</title>
+<meta name="description" content="InhinyeroPH plans for Filipino engineers: Free, Professional, Professional Plus and Business. Pay with GCash, Maya, QR Ph or card.">
+<script>
+  // Inside the site this page is the /plans page frame. Opened alone by a signed-in member, it moves to the site page.
+  (function(){var top=window.top===window,hint='';try{hint=localStorage.getItem('iph_member_session')==='true'}catch(_){}
+    if(top&&hint){location.replace('/plans'+location.search);return}
+    if(!top)document.documentElement.classList.add('framed')})();
+</script>
+<style>
+  /* Plans and payment (src/worker.js, "subscriptions"). Shown inside the site as /plans (a page frame under the site
+     header, like the Privacy Policy); opened alone (signed out) it adds a small header. */
+  :root{--ink:#2d2a3e;--muted:#7d7892;--line:#e6e8ef;--line2:#d9dcea;--blue:#5d6bc9;--blue2:#5563c0;--bg:#f3f0fb;--soft:#eef0fb;--green:#1e7d3b;--red:#c0392b;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.05)}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg)}
+  body{font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+  a{color:var(--blue2)}
+  .solo{display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line)}
+  .solo img{height:44px;width:auto;display:block}
+  .solo a.back{margin-left:auto;font-size:14px;font-weight:600;text-decoration:none}
+  html.framed .solo{display:none}
+  main{max-width:1180px;margin:0 auto;padding:16px 24px 56px}
+  .page-head{margin:0 0 16px}
+  .kicker{font:550 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue2)}
+  h1{font-size:36px;font-weight:680;letter-spacing:-.038em;line-height:1.08;margin:4px 0 6px}
+  .page-head p{margin:0;color:var(--muted);font-size:14px}
+  .note{padding:12px 16px;border-radius:12px;margin:0 0 14px;font-size:14px}
+  .note.test{background:#fff8e1;border:1px solid #f0d77a}
+  .note.ok{background:#e6f4ea;border:1px solid #a8d5b5;color:#14532d}
+  .note.err{background:#fdecea;border:1px solid #f3b8b1;color:#8a1f15}
+  .note.info{background:#fff;border:1px solid var(--line)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  .mine{display:flex;align-items:center;gap:14px;padding:16px 20px;margin:0 0 16px;flex-wrap:wrap}
+  .mine b{font-size:17px}
+  .mine span{color:var(--muted);font-size:14px}
+  .switch{display:inline-flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);margin:0 0 16px}
+  .switch button{height:38px;padding:0 18px;border:0;border-radius:999px;background:none;font:600 14px/1 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+  .switch button[aria-pressed=true]{background:var(--blue);color:#fff}
+  .switch small{font-weight:600;font-size:11.5px;margin-left:6px;opacity:.85}
+  .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+  .plan{display:flex;flex-direction:column;padding:20px;gap:10px;position:relative}
+  .plan.current{border-color:var(--blue);box-shadow:0 0 0 2px rgba(93,107,201,.25),var(--shadow)}
+  .plan h2{margin:0;font-size:18px;font-weight:680;letter-spacing:-.01em}
+  .plan .badge{position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--blue2)}
+  .price{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .price small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+  .plan .per{color:var(--muted);font-size:13px;min-height:20px}
+  .plan ul{margin:4px 0 8px;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+  .plan li{display:flex;gap:8px;align-items:flex-start}
+  .plan li::before{content:"✓";color:var(--green);font-weight:700}
+  .plan .go{margin-top:auto}
+  button.btn{width:100%;height:42px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+  button.btn:hover{background:var(--blue2)}
+  button.btn.ghost{background:#fff;color:var(--blue2)}
+  button.btn:disabled{opacity:.55;cursor:default}
+  .fine{margin:16px 0 0;color:var(--muted);font-size:13px}
+  .fine li{margin:3px 0}
+  h3{font-size:16px;margin:28px 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+  tbody tr:last-child td{border-bottom:0}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+  .tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11.5px;font-weight:600;background:#f1f0f6;color:#5b5770}
+  .tag.paid,.tag.granted{background:#e6f4ea;color:var(--green)}.tag.pending{background:#fff4e0;color:#9a5b00}.tag.revoked{background:#fdecea;color:var(--red)}
+  .load{color:var(--muted);padding:30px 0}
+  @media(max-width:980px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){main{padding:12px 14px 40px}h1{font-size:28px}.plans{grid-template-columns:1fr}.hide-sm{display:none}th,td{padding:10px 8px}}
+</style>
+</head>
+<body>
+<header class="solo"><a href="/"><img src="/login-logo.png" alt="InhinyeroPH"></a><a class="back" href="/">Sign in to InhinyeroPH →</a></header>
+<main>
+  <div class="page-head"><div class="kicker">Plans</div><h1>Choose your plan</h1>
+    <p>Engineering tools for Filipino engineers. Pay once for a month or a year with GCash, Maya, QR Ph or card. No automatic renewals.</p></div>
+  <div id="notes"></div>
+  <div id="mine"></div>
+  <div class="switch" role="group" aria-label="Billing period"><button type="button" data-period="month" aria-pressed="true">Monthly</button><button type="button" data-period="year" aria-pressed="false">Yearly<small id="save"></small></button></div>
+  <div class="plans" id="plans"><p class="load">Loading plans…</p></div>
+  <ul class="fine">
+    <li>Plans are prepaid and do not renew by themselves. Your plan’s end date is shown here.</li>
+    <li>Paying again for the plan you have adds the time to the end of it. Choosing a higher plan starts it today, and the time left on your current plan is added to it at its value (for example, 30 days of a ₱399 plan become 12 days of a ₱999 plan).</li>
+    <li>Payments are handled by PayMongo on its own checkout page. InhinyeroPH never sees your card or e-wallet details.</li>
+  </ul>
+  <div id="history"></div>
+</main>
+<script>
+(function(){'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const peso=c=>'₱'+(c/100).toLocaleString('en-PH',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
+const day=t=>t?new Date(t).toLocaleDateString('en-PH',{dateStyle:'medium'}):'';
+const PERKS={
+  free:['The Free engineering tools','Feed, Forum, Messages and Members','Career Hub and board exam pages'],
+  professional:['Everything in Free','More engineering tools'],
+  professional_plus:['Everything in Professional','Every engineering tool'],
+  business:['Everything in Professional Plus'],
+};
+const METHOD={gcash:'GCash',paymaya:'Maya',card:'Card',qrph:'QR Ph',grab_pay:'GrabPay',admin:'Given by InhinyeroPH',dob:'Online banking',billease:'BillEase',shopee_pay:'ShopeePay'};
+let P=null,ME=null,period='month',busy=false,signedIn=false;
+const top=(()=>{try{return window.top.location}catch(_){return location}})();
+async function api(method,path,body){
+  const r=await fetch(path,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+  let d={};try{d=await r.json()}catch(_){}
+  if(!r.ok)throw Object.assign(new Error(d.error||('Request failed ('+r.status+')')),{status:r.status});
+  return d;
+}
+function note(kind,html){const n=document.createElement('div');n.className='note '+kind;n.innerHTML=html;$('#notes').appendChild(n);return n}
+function cur(){return (ME&&ME.plan)||(P&&P.plan)||{key:'free',name:'Free',expires:0}}
+function render(){
+  if(!P)return;
+  const c=cur(),rank=k=>(P.plans.find(p=>p.key===k)||{}).rank||0;
+  const paid=P.plans.filter(p=>p.rank>0);
+  const m=paid[0];$('#save').textContent=m&&m.month*12>m.year?`${Math.round((1-m.year/(m.month*12))*100)}% off`:'';
+  document.querySelectorAll('[data-period]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.period===period)));
+  $('#mine').innerHTML=signedIn?`<div class="card mine"><span>Your plan</span><b>${esc(c.name)}</b>${c.key!=='free'?`<span>until ${esc(day(c.expires))}</span>`:'<span>Choose a plan below to open more tools.</span>'}</div>`:'';
+  $('#plans').innerHTML=P.plans.map(p=>{
+    const mine=signedIn&&p.key===c.key,price=p[period];
+    let btn;
+    if(p.rank===0)btn=mine?'<button class="btn ghost" disabled>Your plan</button>':'<button class="btn ghost" disabled>Free for everyone</button>';
+    else if(!signedIn)btn=`<button class="btn" data-signin>Sign in to choose</button>`;
+    else if(!P.ready)btn='<button class="btn" disabled>Coming soon</button>';
+    else if(rank(c.key)>p.rank)btn='<button class="btn ghost" disabled>Included in your plan</button>';
+    else btn=`<button class="btn${mine?' ghost':''}" data-buy="${esc(p.key)}">${mine?'Add '+(period==='year'?'1 year':'1 month'):'Choose '+esc(p.name)}</button>`;
+    return `<section class="card plan${mine?' current':''}" aria-label="${esc(p.name)} plan">${mine?'<span class="badge">Your plan</span>':''}
+      <h2>${esc(p.name)}</h2>
+      <div class="price">${p.rank===0?'₱0':peso(price)}<small>${p.rank===0?'':period==='year'?' / year':' / month'}</small></div>
+      <div class="per">${p.rank>0&&period==='year'&&p.month*12>p.year?`${peso(Math.round(p.year/12))} a month · save ${peso(p.month*12-p.year)}`:p.rank>0?'Pay monthly, no renewals':'Always free'}</div>
+      <ul>${(PERKS[p.key]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}<li>${p.tools} of ${P.plans[P.plans.length-1].tools} planned tools, as they are released</li></ul>
+      <div class="go">${btn}</div></section>`;
+  }).join('');
+  renderHistory();
+}
+function renderHistory(){
+  const h=(ME&&ME.history)||[];
+  $('#history').innerHTML=h.length?`<h3>Your payments</h3><div class="card"><table><thead><tr><th>Date</th><th>Plan</th><th class="hide-sm">Paid with</th><th>Amount</th><th>Status</th></tr></thead><tbody>${h.map(x=>`<tr>
+    <td>${esc(day(x.paid||x.created))}</td>
+    <td>${esc(x.name)}<br><small style="color:var(--muted)">${x.status==='revoked'?'Ended':x.period==='days'?x.days+' days':x.period==='year'?'1 year':'1 month'}${x.ends&&x.status!=='revoked'?' · until '+esc(day(x.ends)):''}</small></td>
+    <td class="hide-sm">${esc(METHOD[x.method]||x.method||'—')}</td>
+    <td>${x.amount?esc(peso(x.amount)):'—'}</td>
+    <td><span class="tag ${esc(x.status)}">${x.status==='pending'?'Not completed':x.status==='paid'?'Paid':x.status==='granted'?'Given':x.status==='revoked'?'Ended':esc(x.status)}</span></td></tr>`).join('')}</tbody></table></div>`:'';
+}
+async function buy(key,btn){
+  if(busy)return;busy=true;const label=btn.textContent;btn.disabled=true;btn.textContent='Opening PayMongo…';
+  try{
+    const d=await api('POST','/api/billing/checkout',{plan:key,period});
+    top.href=d.url;   // PayMongo's checkout page; it comes back to /plans
+  }catch(e){note('err',esc(e.message));btn.disabled=false;btn.textContent=label;busy=false}
+}
+async function loadMe(){
+  ME=await api('GET','/api/billing/me');
+  if(ME.activated)note('ok',`<b>Thank you! Your ${esc(ME.activated.name)} plan is on</b> until ${esc(day(ME.plan.expires))}.`);
+  try{const A=window.top.IPH_ACCOUNT,o=A&&A.user&&A.user.plan;if(A&&A.setPlan&&(!o||o.key!==ME.plan.key||o.expires!==ME.plan.expires))A.setPlan(ME.plan)}catch(_){}
+  render();
+  return ME;
+}
+async function start(){
+  try{
+    P=await api('GET','/api/billing/plans');
+    signedIn=!!P.plan;
+    if(P.mode==='test')note('test','<b>Test mode.</b> Payments use PayMongo’s test environment: no real money is charged.');
+    if(!P.ready)note('info','Payments open soon. You can see the plans and prices now.');
+    render();
+    if(!signedIn)return;
+    await loadMe();
+    // Back from PayMongo (?paid=1). The webhook has usually turned the plan on already; otherwise the payment may take
+    // a few seconds to be confirmed.
+    if(/[?&]paid=1/.test(top.search)&&!ME.activated){
+      const recent=()=>ME.history.find(x=>x.status==='paid'&&Date.now()-x.paid<15*60e3);
+      if(!recent()&&ME.history.some(x=>x.status==='pending')){
+        const wait=note('info','Confirming your payment with PayMongo…');
+        for(let i=0;i<10&&!ME.activated&&!recent();i++){await new Promise(r=>setTimeout(r,3000));await loadMe()}
+        wait.remove();
+      }
+      const r=recent();
+      if(r&&!ME.activated)note('ok',`<b>Thank you! Your ${esc(r.name)} plan is on</b> until ${esc(day(ME.plan.expires))}.`);
+      else if(!ME.activated)note('info','We have not received the payment yet. If you paid, it will show here within a few minutes. If not, you can choose a plan again.');
+    }
+    try{if(/[?&]paid=1/.test(top.search)&&window.top.history)window.top.history.replaceState(window.top.history.state,'',top.origin+'/plans')   /* a full address: route.js leaves it as it is */}catch(_){}
+  }catch(e){$('#plans').innerHTML=`<p class="load">${esc(e.message)}</p>`}
+}
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-period]');if(p){period=p.dataset.period;render();return}
+  const b=e.target.closest('[data-buy]');if(b){buy(b.dataset.buy,b);return}
+  if(e.target.closest('[data-signin]'))top.href='/';   // the site's sign-in page
+});
+start();
+})();
+</script>
+</body>
+</html>

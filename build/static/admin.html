@@ -97,6 +97,7 @@ if(window.top===window){try{if(location.hash.length>1)sessionStorage.setItem('ip
 <dialog id="editDlg"><form method="dialog" id="editForm"></form></dialog>
 <dialog id="badgeDlg"><form method="dialog" id="badgeForm"></form></dialog>
 <dialog id="toolDlg"><form method="dialog" id="toolForm"></form></dialog>
+<dialog id="planDlg"><form method="dialog" id="planForm"></form></dialog>
 <script>
 (function(){'use strict';
 const $=s=>document.querySelector(s);
@@ -113,6 +114,7 @@ const TABS=[
   ['forum_replies','Forum replies',()=>true,'forumReplies'],
   ['reports','Reports',()=>true,'openReports'],
   ['tools','Engineering Tools',()=>me&&me.role==='admin'],
+  ['plans','Plans',()=>me&&me.role==='admin'],
 ];
 async function api(method,path,body){
   const r=await fetch(path,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
@@ -124,7 +126,7 @@ function say(html){const m=$('#msg');m.innerHTML=html;m.hidden=!html;if(html)win
 function renderTabs(){
   $('#tabs').innerHTML=TABS.filter(t=>t[2]()).map(([k,l,,s])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}${s&&stats&&stats[s]!=null?`<b>${stats[s]}</b>`:''}</button>`).join('');
 }
-function go(k){tab=k;say('');renderTabs();if(k==='overview')renderOverview();else if(k==='members')loadUsers();else if(k==='tools')loadTools();else{C.items=[];C.q='';C.show=k==='reports'?'open':'live';loadContent()}}
+function go(k){tab=k;say('');renderTabs();if(k==='overview')renderOverview();else if(k==='members')loadUsers();else if(k==='tools')loadTools();else if(k==='plans')loadPlans();else{C.items=[];C.q='';C.show=k==='reports'?'open':'live';loadContent()}}
 
 // ---------------- overview
 function renderOverview(){
@@ -360,6 +362,61 @@ function openDisable(t){
   };
   $('#toolDlg').showModal();
 }
+// ---------------- plans (subscriptions: src/worker.js "subscriptions")
+const peso=c=>'₱'+(c/100).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const day=t=>t?new Date(t).toLocaleDateString('en-PH',{dateStyle:'medium'}):'';
+let B=null;
+async function loadPlans(){
+  $('#view').innerHTML='<p class="empty">Loading…</p>';
+  try{B=await api('GET','/api/billing/admin');renderPlans()}catch(e){$('#view').innerHTML=`<p class="empty">${esc(e.message)}</p>`}
+}
+function renderPlans(){
+  const b=B,stat=(v,l)=>`<div class="stat"><strong>${v}</strong><span>${l}</span></div>`;
+  const setup=!b.ready?'<span class="tag off">not set up</span> Add the Worker secret <code>PAYMONGO_SECRET_KEY</code> (see DEPLOY.md, “Subscriptions”).'
+    :`<span class="tag ${b.mode==='live'?'on':'up'}">${b.mode==='live'?'LIVE: real payments':'TEST mode: no real money'}</span> `
+      +(b.webhook?`<span class="tag on">webhook set up</span> <small style="display:inline">${esc(day(b.webhookAt))}</small>`:'<span class="tag off">webhook not set up</span>')
+      +` <button type="button" data-pact="webhook">${b.webhook?'Set up the webhook again':'Set up the PayMongo webhook'}</button>`;
+  $('#view').innerHTML=`<div class="stats">${stat(b.subscribers.length,'Members with a plan')}${stat(b.totals.paid,'Paid purchases (shown)')}${stat(esc(peso(b.totals.amount)),'Paid (shown)')}</div>
+    <div class="card" style="margin-bottom:14px"><p class="hint" style="margin:0 0 6px">PayMongo</p><div>${setup}</div>
+      <p class="hint" style="margin:10px 0 0">Prices: ${b.plans.filter(p=>p.month).map(p=>`${esc(p.name)} ${esc(peso(p.month))}/month, ${esc(peso(p.year))}/year`).join(' · ')}. Payment methods: ${esc(b.methods)}.</p></div>
+    <div class="bar"><button type="button" class="primary" data-pact="grant">Grant a plan</button><span class="hint" style="margin:0">Give a member a plan for some days, or end a member’s plan.</span></div>
+    <div class="card" style="margin-bottom:14px"><table><thead><tr><th>Member</th><th>Plan</th><th>Until</th><th class="hide-sm">From</th><th></th></tr></thead><tbody>
+      ${b.subscribers.length?b.subscribers.map(s=>`<tr><td><strong>@${esc(s.username)}</strong><small>${esc(s.name)}</small></td><td>${esc(s.name2)}</td><td>${esc(day(s.expires))}</td>
+        <td class="hide-sm">${s.source==='admin'?'Given by an admin':'PayMongo'}</td><td><button type="button" data-pact="grant" data-user="${esc(s.username)}" data-plan="${esc(s.plan)}">Change</button></td></tr>`).join('')
+        :'<tr><td colspan="5" class="empty">No member has a plan yet.</td></tr>'}</tbody></table></div>
+    <div class="card"><table><thead><tr><th>Date</th><th>Member</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+      ${b.payments.length?b.payments.map(p=>`<tr><td>${esc(when(p.paid||p.created))}</td><td>@${esc(p.username)}</td>
+        <td>${esc((b.plans.find(x=>x.key===p.plan)||{}).name||p.plan)}<small>${p.period==='days'?(p.status==='revoked'?'ended':p.days+' days'):p.period==='year'?'1 year':'1 month'}${p.ends&&p.status!=='revoked'?' · until '+esc(day(p.ends)):''}</small>${p.note?`<small>${esc(p.note)}</small>`:''}</td>
+        <td>${p.amount?esc(peso(p.amount)):'—'}<small>${esc(p.method)}${p.amount&&!p.livemode?' · test':''}</small></td>
+        <td><span class="tag ${p.status==='paid'||p.status==='granted'?'on':p.status==='revoked'?'off':'up'}">${esc(p.status==='pending'?'not completed':p.status)}</span>${p.by?`<small>by @${esc(p.by)}</small>`:''}</td></tr>`).join('')
+        :'<tr><td colspan="5" class="empty">No payments yet.</td></tr>'}</tbody></table></div>`;
+}
+function openGrant(user,plan){
+  const f=$('#planForm');
+  f.innerHTML=`<h2>Grant a plan</h2><p class="hint">The member gets the plan right away. Granting the plan they already have adds the days to the end of it; another plan starts today and their time left is converted at its value. Choose “Free” to end their plan now.</p>
+    <div class="grid"><label>Username<input type="text" name="username" required maxlength="21" value="${esc(user||'')}" placeholder="username"></label>
+      <label>Plan<select name="plan">${B.plans.map(p=>`<option value="${esc(p.key)}"${p.key===(plan||'professional')?' selected':''}>${esc(p.key==='free'?'Free (end their plan)':p.name)}</option>`).join('')}</select></label>
+      <label>Days<input type="text" name="days" inputmode="numeric" value="30"></label>
+      <label class="full">Note (for the record)<input type="text" name="note" maxlength="200" placeholder="e.g. Launch promo, refund, partner"></label></div>
+    <p class="err" id="planErr" hidden></p><div class="foot"><button type="button" id="planCancel">Cancel</button><button class="primary" type="submit">Grant</button></div>`;
+  const sync=()=>{f.days.disabled=f.plan.value==='free'};f.plan.onchange=sync;sync();
+  $('#planCancel').onclick=()=>$('#planDlg').close();
+  f.onsubmit=async e=>{
+    e.preventDefault();const btn=f.querySelector('[type=submit]');btn.disabled=true;
+    try{
+      const r=await api('POST','/api/billing/admin/grant',{username:f.username.value,plan:f.plan.value,days:Number(f.days.value),note:f.note.value});
+      $('#planDlg').close();say(r.plan==='free'?`@${esc(r.username)} is on the Free plan now.`:`@${esc(r.username)} has the plan until ${esc(day(r.expires))}.`);loadPlans();
+    }catch(x){const er=$('#planErr');er.textContent=x.message;er.hidden=false;btn.disabled=false}
+  };
+  $('#planDlg').showModal();f.username.focus();
+}
+async function setupWebhook(btn){
+  btn.disabled=true;
+  try{const r=await api('POST','/api/billing/admin/webhook',{replace:!!B.webhook});say(`The PayMongo webhook is set up (${esc(r.mode)} mode): <code>${esc(r.url)}</code>`);loadPlans()}
+  catch(x){say(esc(x.message));btn.disabled=false}
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pact]');if(!a)return;if(a.dataset.pact==='grant')openGrant(a.dataset.user,a.dataset.plan);else if(a.dataset.pact==='webhook')setupWebhook(a)});
+
 document.addEventListener('change',e=>{const c=e.target.closest('[data-tsel]');if(c){c.checked?T.sel.add(c.dataset.tsel):T.sel.delete(c.dataset.tsel);renderTools()}});
 
 document.addEventListener('click',e=>{

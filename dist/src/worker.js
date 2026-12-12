@@ -1,6 +1,9 @@
 // InhinyeroPH account API (Cloudflare Worker + D1).
 // Everything outside /api/ is served from ./public as static files.
 
+// Tool ID -> the lowest plan that opens it, made from design/engineering-tools.xlsx by build/tool_plans.py.
+import TOOL_PLANS from './tool-plans.json';
+
 const SESSION_COOKIE = '__Host-iph_sess';
 const SESSION_DAYS = 30;
 const PBKDF2_ITERATIONS = 100000; // the Workers runtime maximum for PBKDF2
@@ -66,11 +69,11 @@ async function servePage(request, env, url) {
 const PROFILE_PATH = /^\/([A-Za-z0-9_]{3,20})$/;
 // Site page names (build/static/route.js turns /jobs into the #jobs page) and common words: never a profile address,
 // and not available as usernames.
-const PROFILE_RESERVED = new Set(('about aboutus academy account accounts admin administrator api app archives assets badge badges blog '
+const PROFILE_RESERVED = new Set(('about aboutus academy account accounts admin administrator api app archives assets badge badges billing blog '
   + 'calculators calcs careers chat community connect connections contact contribution contributors cta cv downloads editor '
   + 'email emoji engineeringkit exams explore feed forum forums google header help home inbox index inhinyeroph institutions '
-  + 'jobs learning login logout mail media me members messages messenger method moderation news notifications null pages photo '
-  + 'post posts prc privacy profile register route search settings sheet signin signup sitemap static support terms tools top '
+  + 'jobs learning login logout mail media me members messages messenger method moderation news notifications null pages payment payments photo '
+  + 'plan plans post posts prc pricing privacy profile register subscribe subscription route search settings sheet signin signup sitemap static support terms tools top '
   + 'toast undefined user users vendor www').split(' '));
 const PROFILE_SELECT = "SELECT id, username, role, profile, created_at, google_sub, last_seen_at, hidden_at FROM users WHERE username = ? AND status = 'active'";
 const profileShown = (row, p) => row && !row.hidden_at && hasName(p) && !!p.discipline;
@@ -275,6 +278,11 @@ async function route(req, env, ctx, url) {
   let m0;
   // Opened from email apps (and one-click unsubscribe POSTs from mail servers): the link's token is the proof, not the Origin.
   if (path === '/api/email/unsubscribe' && (method === 'GET' || method === 'POST')) return emailUnsubscribe(req, env, url);
+  // Subscriptions (PayMongo's webhook has no Origin; billingRoute checks its signature instead).
+  if (path.startsWith('/api/billing/')) {
+    if (path !== '/api/billing/webhook' && method !== 'GET' && method !== 'HEAD') checkOrigin(req, url);
+    return billingRoute(req, env, url, path, method);
+  }
   if (method !== 'GET' && method !== 'HEAD') checkOrigin(req, url);
   if (path === '/api/email/prefs' && (method === 'GET' || method === 'POST')) return emailPrefsRoute(req, env, url);
 
@@ -1046,7 +1054,9 @@ async function currentUser(req, env) {
   const token = readCookie(req, SESSION_COOKIE);
   if (!token) return null;
   return env.DB.prepare(
-    "SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ? AND u.status = 'active'"
+    // The member's plan comes along in the same query (planOf).
+    `SELECT u.*, sb.plan AS sub_plan, sb.expires_at AS sub_expires FROM sessions s JOIN users u ON u.id = s.user_id
+      LEFT JOIN subscriptions sb ON sb.user_id = u.id WHERE s.token_hash = ? AND s.expires_at > ? AND u.status = 'active'`
   ).bind(await sha256Hex(token), Date.now()).first();
 }
 async function requireUser(req, env) {
@@ -1062,7 +1072,8 @@ async function requireAdmin(req, env) {
   if (user.role !== 'admin') fail(403, 'Admins only.');
   return user;
 }
-const userById = (env, id) => env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(id).first();
+const userById = (env, id) => env.DB.prepare(`SELECT u.*, sb.plan AS sub_plan, sb.expires_at AS sub_expires FROM users u
+  LEFT JOIN subscriptions sb ON sb.user_id = u.id WHERE u.id = ?`).bind(id).first();
 
 async function withSession(env, user, payload) {
   const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
@@ -1081,6 +1092,8 @@ function accountView(user) {
     user: {
       id: user.id, username: user.username, email: user.email, role: user.role,
       google: !!user.google_sub, hasPassword: !!user.password_hash, mustChangePassword: !!user.must_change_password,
+      // Only when the plan was read with the member (currentUser, userById); the Plans page asks /api/billing/me anyway.
+      ...(user.sub_plan !== undefined ? { plan: planView(user) } : {}),
     },
     profile: { ...profile, memberId: user.id, username: user.username, email: user.email, joined: user.created_at, google: !!user.google_sub },
   };
@@ -4463,4 +4476,304 @@ async function emailPrefsRoute(req, env, url) {
   for (const k of Object.keys(EMAIL_KINDS)) prefs[k] = !(b.prefs && b.prefs[k] === false);
   await env.DB.prepare('UPDATE users SET email_prefs = ? WHERE id = ?').bind(JSON.stringify(prefs), u.id).run();
   return json({ ok: true, prefs });
+}
+
+// ---------------------------------------------------------------- subscriptions (PayMongo)
+// Prepaid plans: a member pays for 1 month or 1 year on PayMongo's own checkout page (GCash, Maya, QR Ph, card ...),
+// and the plan is turned on as soon as PayMongo confirms the payment: by its webhook (POST /api/billing/webhook), or,
+// whichever comes first, by the check the Plans page makes when the member comes back (GET /api/billing/me). Nothing
+// renews by itself; paying again for the same plan adds the time to the end of the current one. Admins can also grant
+// a plan for some days (Admin and moderation → Plans).
+//
+// Setup (DEPLOY.md, "Subscriptions"): the Worker secret PAYMONGO_SECRET_KEY (sk_test_... to test, sk_live_... for real
+// payments), then "Set up the PayMongo webhook" on the admin page once. Optional vars: PAYMONGO_METHODS (which payment
+// methods the checkout offers, comma separated) and PAYMONGO_API_URL (local tests only).
+//
+// To change a plan's name or price: PLANS below. To change which tools a plan opens: design/engineering-tools.xlsx,
+// then python build/tool_plans.py (writes src/tool-plans.json). Prices are in centavos: 19900 = PHP 199.00.
+const PLANS = {
+  free:              { name: 'Free',              rank: 0, month: 0,     year: 0 },
+  professional:      { name: 'Professional',      rank: 1, month: 19900, year: 199000 },
+  professional_plus: { name: 'Professional Plus', rank: 2, month: 39900, year: 399000 },
+  business:          { name: 'Business',          rank: 3, month: 99900, year: 999000 },
+};
+const PAID_PLANS = Object.keys(PLANS).filter(k => PLANS[k].rank > 0);
+const PAYMONGO_METHODS = 'qrph,gcash,paymaya,card,grab_pay';
+const PENDING_CHECK_MS = 2 * DAY;     // unpaid checkouts older than this are no longer checked with PayMongo
+
+// The member's plan now (currentUser brings sub_plan and sub_expires along with the session).
+function planOf(user) {
+  if (user && user.sub_plan && PLANS[user.sub_plan] && user.sub_expires > Date.now()) return { key: user.sub_plan, expires: user.sub_expires };
+  return { key: 'free', expires: 0 };
+}
+const planView = user => { const p = planOf(user); return { key: p.key, name: PLANS[p.key].name, expires: p.expires }; };
+// The lowest plan that opens a tool (from the sheet), or null for a Tool ID the sheet does not have.
+const toolNeed = id => (Object.prototype.hasOwnProperty.call(TOOL_PLANS, id) ? TOOL_PLANS[id] : null);
+// May this member open this tool? Admins may open every tool (to check them); signed-out visitors only Free tools.
+function canUseTool(user, toolId) {
+  const need = toolNeed(toolId);
+  if (!need) return false;
+  if (user && user.role === 'admin') return true;
+  return PLANS[planOf(user).key].rank >= PLANS[need].rank;
+}
+// Where a new plan period starts. The same plan: at the end of the current one. Another plan: today, plus the time left
+// on the current plan converted at its value (30 days of a PHP 399 plan become 12 days of a PHP 999 plan), so a member
+// who upgrades keeps what they paid for.
+function planStart(sub, plan, now) {
+  if (!sub || sub.expires_at <= now || !PLANS[sub.plan]) return now;
+  if (sub.plan === plan) return sub.expires_at;
+  const from = PLANS[sub.plan].month, to = PLANS[plan].month;
+  return from && to ? now + Math.round((sub.expires_at - now) * from / to) : now;
+}
+function addPeriod(start, period, days) {
+  const d = new Date(start);
+  if (period === 'year') d.setUTCFullYear(d.getUTCFullYear() + 1);
+  else if (period === 'month') d.setUTCMonth(d.getUTCMonth() + 1);
+  else return start + days * DAY;
+  return d.getTime();
+}
+const pesos = c => 'PHP ' + (c / 100).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pmMode = env => (!env.PAYMONGO_SECRET_KEY ? '' : String(env.PAYMONGO_SECRET_KEY).startsWith('sk_live_') ? 'live' : 'test');
+
+async function paymongo(env, method, path, body) {
+  if (!env.PAYMONGO_SECRET_KEY) fail(503, 'Payments are not set up yet. Please try again later.');
+  const res = await fetch(String(env.PAYMONGO_API_URL || 'https://api.paymongo.com').replace(/\/$/, '') + '/v1' + path, {
+    method,
+    headers: { Authorization: 'Basic ' + btoa(env.PAYMONGO_SECRET_KEY + ':'), 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const d = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const e = (d.errors && d.errors[0]) || {};
+    console.warn('paymongo', method, path, res.status, e.code || '', e.detail || '');
+    fail(502, 'PayMongo could not do that: ' + (e.detail || 'error ' + res.status) + '.');
+  }
+  return d;
+}
+
+// What a paid checkout session says about the payment: its PayMongo id and method (gcash, paymaya, card ...).
+function paidInfo(cs) {
+  const a = (cs && cs.attributes) || {};
+  const p = (a.payments || []).find(x => x && x.attributes && x.attributes.status === 'paid');
+  if (!p) return null;
+  return { paymentId: p.id || '', method: String((p.attributes.source && p.attributes.source.type) || a.payment_method_used || '').slice(0, 30), livemode: !!a.livemode };
+}
+
+// Turn on (or extend) the plan of a paid purchase, once: the payment row moves from pending to paid first, so the
+// webhook and the Plans page check never both count it.
+async function billingActivate(env, pay, info) {
+  const now = Date.now();
+  const sub = await env.DB.prepare('SELECT * FROM subscriptions WHERE user_id = ?').bind(pay.user_id).first();
+  const start = planStart(sub, pay.plan, now);
+  const end = addPeriod(start, pay.period, pay.days);
+  const r = await env.DB.prepare(`UPDATE payments SET status = 'paid', paid_at = ?, payment_id = ?, method = ?, livemode = ?, starts_at = ?, ends_at = ?
+    WHERE id = ? AND status = 'pending'`).bind(now, info.paymentId, info.method, info.livemode ? 1 : 0, start, end, pay.id).run();
+  if (!r.meta.changes) return false;
+  await env.DB.prepare(`INSERT INTO subscriptions (user_id, plan, expires_at, source, updated_at) VALUES (?, ?, ?, 'paymongo', ?)
+    ON CONFLICT (user_id) DO UPDATE SET plan = excluded.plan, expires_at = excluded.expires_at, source = excluded.source, updated_at = excluded.updated_at`)
+    .bind(pay.user_id, pay.plan, end, now).run();
+  return true;
+}
+
+async function billingRoute(req, env, url, path, method) {
+  // PayMongo's webhook: no session, the signature is the proof.
+  if (path === '/api/billing/webhook' && method === 'POST') return billingWebhook(req, env);
+  // The plans and prices (for everyone, signed in or not).
+  if (path === '/api/billing/plans' && method === 'GET') {
+    const user = await currentUser(req, env);
+    const counts = {};
+    for (const k of Object.keys(PLANS)) counts[k] = 0;
+    for (const v of Object.values(TOOL_PLANS)) for (const k of Object.keys(PLANS)) if (PLANS[k].rank >= PLANS[v].rank) counts[k]++;
+    return json({
+      plans: Object.entries(PLANS).map(([key, p]) => ({ key, name: p.name, rank: p.rank, month: p.month, year: p.year, tools: counts[key] })),
+      ready: !!env.PAYMONGO_SECRET_KEY, mode: pmMode(env), plan: user ? planView(user) : null,
+    });
+  }
+  // May I open this tool? (?tool=EE-001)
+  if (path === '/api/billing/access' && method === 'GET') {
+    const user = await currentUser(req, env), id = String(url.searchParams.get('tool') || '').trim().toUpperCase().slice(0, 20);
+    const need = toolNeed(id);
+    if (!need) fail(404, 'That tool was not found.');
+    return json({ tool: id, need, needName: PLANS[need].name, plan: planOf(user).key, allowed: canUseTool(user, id) });
+  }
+  const user = await currentUser(req, env);
+  if (!user) fail(401, 'Please sign in first.');
+  if (path === '/api/billing/me' && method === 'GET') return billingMe(env, user);
+  if (path === '/api/billing/checkout' && method === 'POST') return billingCheckout(req, env, url, user);
+  if (path.startsWith('/api/billing/admin')) {
+    if (user.role !== 'admin') fail(403, 'Admins only.');
+    if (path === '/api/billing/admin' && method === 'GET') return billingAdmin(env, url);
+    if (path === '/api/billing/admin/grant' && method === 'POST') return billingGrant(req, env, user);
+    if (path === '/api/billing/admin/webhook' && method === 'POST') return billingSetupWebhook(req, env, url);
+  }
+  fail(404, 'Not found.');
+}
+
+// Your plan and purchases. Unpaid checkouts from the last two days are checked with PayMongo first, so coming back
+// from the checkout page shows the new plan even before (or without) the webhook.
+async function billingMe(env, user) {
+  const pend = (await env.DB.prepare(`SELECT * FROM payments WHERE user_id = ? AND status = 'pending' AND checkout_id IS NOT NULL AND created_at > ?
+    ORDER BY created_at DESC LIMIT 3`).bind(user.id, Date.now() - PENDING_CHECK_MS).all()).results;
+  let activated = null;
+  if (pend.length && env.PAYMONGO_SECRET_KEY) {
+    for (const p of pend) {
+      try {
+        const info = paidInfo((await paymongo(env, 'GET', '/checkout_sessions/' + encodeURIComponent(p.checkout_id))).data);
+        if (info && await billingActivate(env, p, info)) activated = activated || { plan: p.plan, name: PLANS[p.plan].name, period: p.period };
+      } catch (e) { console.warn('billing check', p.id, e.message); }
+    }
+  }
+  const [sub, hist] = await env.DB.batch([
+    env.DB.prepare('SELECT plan, expires_at, source FROM subscriptions WHERE user_id = ?').bind(user.id),
+    env.DB.prepare(`SELECT id, plan, period, days, amount, status, method, created_at, paid_at, starts_at, ends_at, note FROM payments
+      WHERE user_id = ? AND (status <> 'pending' OR created_at > ?) ORDER BY created_at DESC LIMIT 30`).bind(user.id, Date.now() - PENDING_CHECK_MS),
+  ]);
+  const s = sub.results[0];
+  const plan = planView({ sub_plan: s && s.plan, sub_expires: s && s.expires_at });
+  return json({
+    plan, activated, ready: !!env.PAYMONGO_SECRET_KEY, mode: pmMode(env),
+    history: hist.results.map(h => ({ id: h.id, plan: h.plan, name: (PLANS[h.plan] || {}).name || h.plan, period: h.period, days: h.days, amount: h.amount,
+      status: h.status, method: h.method, created: h.created_at, paid: h.paid_at, starts: h.starts_at, ends: h.ends_at, note: h.note })),
+  });
+}
+
+async function billingCheckout(req, env, url, user) {
+  const b = await readJson(req), plan = String(b.plan || ''), period = String(b.period || '');
+  if (!PAID_PLANS.includes(plan)) fail(400, 'Choose a plan.');
+  if (period !== 'month' && period !== 'year') fail(400, 'Choose 1 month or 1 year.');
+  if (!env.PAYMONGO_SECRET_KEY) fail(503, 'Payments are not set up yet. Please try again later.');
+  const cur = planOf(user);
+  if (PLANS[cur.key].rank > PLANS[plan].rank)
+    fail(409, `You have the ${PLANS[cur.key].name} plan until ${new Date(cur.expires).toISOString().slice(0, 10)}. You can choose a lower plan after it ends.`);
+  await throttle(env, [[`checkout:${user.id}`, 20, DAY, 'You have started many payments today. Please try again tomorrow.']]);
+  await note(env, `checkout:${user.id}`);
+  const id = newId('pay'), now = Date.now(), amount = PLANS[plan][period];
+  const site = String(env.SITE_URL || url.origin).replace(/\/$/, '');
+  const label = `${PLANS[plan].name} plan, ${period === 'year' ? '1 year' : '1 month'}`;
+  const methods = String(env.PAYMONGO_METHODS || PAYMONGO_METHODS).split(',').map(s => s.trim()).filter(Boolean);
+  const profile = parseProfile(user.profile);
+  await env.DB.prepare(`INSERT INTO payments (id, user_id, plan, period, amount, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)`)
+    .bind(id, user.id, plan, period, amount, now).run();
+  const d = await paymongo(env, 'POST', '/checkout_sessions', { data: { attributes: {
+    line_items: [{ name: label, amount, currency: 'PHP', quantity: 1 }],
+    payment_method_types: methods,
+    description: 'InhinyeroPH ' + label,
+    reference_number: id,
+    success_url: `${site}/plans?paid=1`,
+    cancel_url: `${site}/plans`,
+    send_email_receipt: true, show_description: true, show_line_items: true,
+    metadata: { payment_id: id, user_id: user.id, plan, period },
+    ...(user.email ? { billing: { email: user.email, name: String(profile.name || user.username).slice(0, 100) } } : {}),
+  } } });
+  const cs = d.data || {};
+  if (!cs.id || !cs.attributes || !cs.attributes.checkout_url) fail(502, 'PayMongo did not return a checkout page. Please try again.');
+  await env.DB.prepare('UPDATE payments SET checkout_id = ?, livemode = ? WHERE id = ?').bind(cs.id, cs.attributes.livemode ? 1 : 0, id).run();
+  return json({ url: cs.attributes.checkout_url, id });
+}
+
+// PayMongo → POST /api/billing/webhook (event checkout_session.payment.paid). The Paymongo-Signature header is
+// "t=<time>,te=<test signature>,li=<live signature>": HMAC-SHA256 of "<t>.<raw body>" with the webhook's secret.
+async function billingWebhook(req, env) {
+  const raw = await req.text();
+  if (raw.length > 500000) fail(413, 'Too large.');
+  const secret = env.PAYMONGO_WEBHOOK_SECRET
+    || await env.DB.prepare("SELECT value FROM billing_settings WHERE key = 'webhook_secret'").first('value');
+  if (!secret) fail(503, 'The webhook is not set up.');
+  const parts = {};
+  for (const kv of String(req.headers.get('Paymongo-Signature') || '').split(',')) { const i = kv.indexOf('='); if (i > 0) parts[kv.slice(0, i).trim()] = kv.slice(i + 1).trim(); }
+  let evt;
+  try { evt = JSON.parse(raw); } catch { fail(400, 'Invalid JSON.'); }
+  const a = (evt && evt.data && evt.data.attributes) || {};
+  const given = String((a.livemode ? parts.li : parts.te) || '');
+  const mac = await hmac(utf8(secret), utf8(`${parts.t || ''}.${raw}`));
+  const hex = Array.from(mac, x => x.toString(16).padStart(2, '0')).join('');
+  // The docs show hex; base64 is accepted too in case PayMongo sends that.
+  const ok = !!parts.t && !!given && [hex, b64(mac)].some(want => want.length === given.length
+    && crypto.subtle.timingSafeEqual(utf8(want.toLowerCase() === want ? given.toLowerCase() : given), utf8(want)));
+  if (!ok) { console.warn('paymongo webhook: bad signature'); fail(401, 'Bad signature.'); }
+  if (a.type !== 'checkout_session.payment.paid') return json({ ok: true, ignored: a.type || '' });
+  const cs = a.data || {}, ca = cs.attributes || {};
+  const ref = String(ca.reference_number || (ca.metadata && ca.metadata.payment_id) || '');
+  const pay = ref ? await env.DB.prepare('SELECT * FROM payments WHERE id = ?').bind(ref).first() : null;
+  // Only a checkout this site started, for the same session.
+  if (!pay || pay.checkout_id !== cs.id) { console.warn('paymongo webhook: unknown checkout', ref, cs.id); return json({ ok: true, ignored: 'unknown' }); }
+  const info = paidInfo(cs);
+  if (!info) return json({ ok: true, ignored: 'not paid' });
+  const done = await billingActivate(env, pay, info);
+  return json({ ok: true, activated: done });
+}
+
+// Admin: plan status, members with a plan, recent purchases and grants, and whether payments are set up.
+async function billingAdmin(env, url) {
+  const now = Date.now();
+  const [subs, pays, hook] = await env.DB.batch([
+    env.DB.prepare(`SELECT s.user_id, s.plan, s.expires_at, s.source, u.username, u.profile FROM subscriptions s JOIN users u ON u.id = s.user_id
+      WHERE s.expires_at > ? ORDER BY s.expires_at LIMIT 500`).bind(now),
+    env.DB.prepare(`SELECT p.*, u.username, g.username AS granted_by_name FROM payments p JOIN users u ON u.id = p.user_id LEFT JOIN users g ON g.id = p.granted_by
+      WHERE p.status <> 'pending' OR p.created_at > ? ORDER BY p.created_at DESC LIMIT 100`).bind(now - PENDING_CHECK_MS),
+    env.DB.prepare("SELECT updated_at FROM billing_settings WHERE key = 'webhook_secret'"),
+  ]);
+  const paid = pays.results.filter(p => p.status === 'paid');
+  return json({
+    mode: pmMode(env), ready: !!env.PAYMONGO_SECRET_KEY, webhook: !!(env.PAYMONGO_WEBHOOK_SECRET || hook.results.length),
+    webhookAt: hook.results.length ? hook.results[0].updated_at : 0,
+    methods: String(env.PAYMONGO_METHODS || PAYMONGO_METHODS),
+    plans: Object.entries(PLANS).map(([key, p]) => ({ key, name: p.name, month: p.month, year: p.year })),
+    subscribers: subs.results.map(s => ({ username: s.username, name: parseProfile(s.profile).name || '', plan: s.plan, name2: PLANS[s.plan] ? PLANS[s.plan].name : s.plan, expires: s.expires_at, source: s.source })),
+    payments: pays.results.map(p => ({ id: p.id, username: p.username, plan: p.plan, period: p.period, days: p.days, amount: p.amount, status: p.status,
+      method: p.method, livemode: !!p.livemode, created: p.created_at, paid: p.paid_at, ends: p.ends_at, note: p.note, by: p.granted_by_name || '' })),
+    totals: { paid: paid.length, amount: paid.reduce((n, p) => n + p.amount, 0) },
+  });
+}
+
+// Admin: give a member a plan for some days (or end their plan with plan "free"), with a note for the record. Switching
+// a member to another plan converts their time left the same way as an upgrade (planStart).
+async function billingGrant(req, env, admin) {
+  const b = await readJson(req);
+  const username = String(b.username || '').trim().replace(/^@/, '').toLowerCase(), plan = String(b.plan || ''), days = Math.round(Number(b.days) || 0);
+  const noteText = String(b.note || '').trim().slice(0, 200);
+  if (!PLANS[plan]) fail(400, 'Choose a plan.');
+  if (plan !== 'free' && (days < 1 || days > 3660)) fail(400, 'Give 1 to 3660 days.');
+  const u = await env.DB.prepare("SELECT id, username FROM users WHERE username = ? AND status = 'active'").bind(username).first();
+  if (!u) fail(404, 'No active member has that username.');
+  const now = Date.now(), id = newId('pay');
+  const sub = await env.DB.prepare('SELECT * FROM subscriptions WHERE user_id = ?').bind(u.id).first();
+  if (plan === 'free') {
+    if (!sub || sub.expires_at <= now) fail(400, `@${u.username} is already on the Free plan.`);
+    await env.DB.batch([
+      env.DB.prepare('UPDATE subscriptions SET expires_at = ?, source = ?, updated_at = ? WHERE user_id = ?').bind(now, 'admin', now, u.id),
+      env.DB.prepare(`INSERT INTO payments (id, user_id, plan, period, days, amount, status, method, note, granted_by, created_at, starts_at, ends_at)
+        VALUES (?, ?, ?, 'days', 0, 0, 'revoked', 'admin', ?, ?, ?, ?, ?)`).bind(id, u.id, sub.plan, noteText, admin.id, now, now, now),
+    ]);
+    return json({ ok: true, username: u.username, plan: 'free', expires: 0 });
+  }
+  const start = planStart(sub, plan, now);
+  const end = addPeriod(start, 'days', days);
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO subscriptions (user_id, plan, expires_at, source, updated_at) VALUES (?, ?, ?, 'admin', ?)
+      ON CONFLICT (user_id) DO UPDATE SET plan = excluded.plan, expires_at = excluded.expires_at, source = excluded.source, updated_at = excluded.updated_at`)
+      .bind(u.id, plan, end, now),
+    env.DB.prepare(`INSERT INTO payments (id, user_id, plan, period, days, amount, status, method, note, granted_by, created_at, paid_at, starts_at, ends_at)
+      VALUES (?, ?, ?, 'days', ?, 0, 'granted', 'admin', ?, ?, ?, ?, ?, ?)`).bind(id, u.id, plan, days, noteText, admin.id, now, now, start, end),
+  ]);
+  return json({ ok: true, username: u.username, plan, expires: end });
+}
+
+// Admin: create the PayMongo webhook for this site and keep its secret (once per key: test, then again for live).
+async function billingSetupWebhook(req, env, url) {
+  const b = await readJson(req);
+  const site = String(env.SITE_URL || url.origin).replace(/\/$/, '');
+  if (!/^https:\/\//.test(site)) fail(400, 'PayMongo needs an https address for the webhook. Set it up on the live site.');
+  const have = await env.DB.prepare("SELECT value FROM billing_settings WHERE key = 'webhook_mode'").first('value');
+  if (have === pmMode(env) && !b.replace) fail(409, 'The webhook is already set up for this key.');
+  const d = await paymongo(env, 'POST', '/webhooks', { data: { attributes: { url: site + '/api/billing/webhook', events: ['checkout_session.payment.paid'] } } });
+  const secret = d.data && d.data.attributes && d.data.attributes.secret_key;
+  if (!secret) fail(502, 'PayMongo did not return the webhook secret.');
+  const now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO billing_settings (key, value, updated_at) VALUES ('webhook_secret', ?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").bind(secret, now),
+    env.DB.prepare("INSERT INTO billing_settings (key, value, updated_at) VALUES ('webhook_mode', ?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").bind(pmMode(env), now),
+    env.DB.prepare("INSERT INTO billing_settings (key, value, updated_at) VALUES ('webhook_id', ?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at").bind(String(d.data.id || ''), now),
+  ]);
+  return json({ ok: true, url: site + '/api/billing/webhook', mode: pmMode(env) });
 }
