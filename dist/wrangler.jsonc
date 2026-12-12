@@ -6,6 +6,9 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "send_metrics": false,
+  // Run the Worker close to the database rather than close to each visitor: a signed-in request makes several database
+  // round trips one after another, and each is far cheaper next to the database (the visitor's one trip stays the same).
+  "placement": { "mode": "smart" },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

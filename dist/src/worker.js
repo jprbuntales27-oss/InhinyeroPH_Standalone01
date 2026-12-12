@@ -1983,10 +1983,6 @@ async function dmRepliesFor(env, rows) {
   for (const r of got) out[r.id] = { id: r.id, sender: r.sender_id, deleted: !!r.deleted, body: r.deleted ? '' : clip(r.body, 140), media: r.deleted ? '' : r.media_kind || '' };
   return out;
 }
-// When the member last deleted this conversation for themselves (0 = never): older messages stay hidden from them.
-async function dmClearedAt(env, threadId, userId) {
-  return (await env.DB.prepare('SELECT cleared_at FROM dm_cleared WHERE thread_id = ? AND user_id = ?').bind(threadId, userId).first('cleared_at')) || 0;
-}
 // Reactions on the listed messages of one thread: { messageId: [{ e, n, mine, who: [ids] }] }.
 async function dmReactionsFor(env, threadId, list, me) {
   if (!list.length) return {};
@@ -2006,12 +2002,15 @@ const dmPair = (x, y) => (x < y ? [x, y] : [y, x]);
 
 // Pinned messages of a conversation (newest pin first) and who else is typing in it right now.
 const DM_PINS_MAX = 20, DM_TYPING_MS = 6000;
+const dmPinsTypingStmts = (env, t, user) => [
+  env.DB.prepare(`SELECT id, sender_id, body, media_kind, pinned_at, pinned_by FROM dm_messages
+    WHERE thread_id = ? AND pinned_at > 0 AND deleted = 0 ORDER BY pinned_at DESC LIMIT ${DM_PINS_MAX}`).bind(t.id),
+  env.DB.prepare('SELECT user_id FROM dm_typing WHERE thread_id = ? AND user_id <> ? AND at > ?').bind(t.id, user.id, Date.now() - DM_TYPING_MS),
+];
 async function dmPinsTyping(env, t, user) {
-  const [pins, typing] = await env.DB.batch([
-    env.DB.prepare(`SELECT id, sender_id, body, media_kind, pinned_at, pinned_by FROM dm_messages
-      WHERE thread_id = ? AND pinned_at > 0 AND deleted = 0 ORDER BY pinned_at DESC LIMIT ${DM_PINS_MAX}`).bind(t.id),
-    env.DB.prepare('SELECT user_id FROM dm_typing WHERE thread_id = ? AND user_id <> ? AND at > ?').bind(t.id, user.id, Date.now() - DM_TYPING_MS),
-  ]);
+  return dmPinsTypingView(...(await env.DB.batch(dmPinsTypingStmts(env, t, user))));
+}
+function dmPinsTypingView(pins, typing) {
   return {
     pins: pins.results.map(r => ({ id: r.id, sender: r.sender_id, body: clip(r.body, 160), media: r.media_kind || '', at: r.pinned_at, by: r.pinned_by })),
     typing: typing.results.map(r => r.user_id),
@@ -2037,13 +2036,16 @@ function dmGroupWith(t, members) {
     title: `${members.length} members`, discipline: '', photo: '', members, createdBy: t.created_by || '',
     admin: dmGroupAdmin(t, members), membersCanAdd: !!t.members_can_add };
 }
+const dmGroupMembersStmt = (env, ids) => env.DB.prepare(`SELECT m.thread_id, ${DM_MEMBER.split(', ').map(c => 'u.' + c).join(', ')} FROM dm_members m JOIN users u ON u.id = m.user_id
+    WHERE u.status = 'active' AND m.thread_id IN (${ids.map(() => '?').join(',')}) ORDER BY m.joined_at`).bind(...ids);
+function dmGroupMembersOf(rows) {
+  const out = {};
+  for (const r of rows) (out[r.thread_id] = out[r.thread_id] || []).push(dmPerson(r));
+  return out;
+}
 async function dmGroupMembers(env, ids) {
   if (!ids.length) return {};
-  const rows = await env.DB.prepare(`SELECT m.thread_id, ${DM_MEMBER.split(', ').map(c => 'u.' + c).join(', ')} FROM dm_members m JOIN users u ON u.id = m.user_id
-    WHERE u.status = 'active' AND m.thread_id IN (${ids.map(() => '?').join(',')}) ORDER BY m.joined_at`).bind(...ids).all();
-  const out = {};
-  for (const r of rows.results) (out[r.thread_id] = out[r.thread_id] || []).push(dmPerson(r));
-  return out;
+  return dmGroupMembersOf((await dmGroupMembersStmt(env, ids).all()).results);
 }
 async function dmGroupView(env, t) {
   return dmGroupWith(t, (await dmGroupMembers(env, [t.id]))[t.id] || []);
@@ -2124,11 +2126,14 @@ async function dmRoute(req, env, url, path, method) {
   if (path === '/api/dm/threads' && method === 'GET') {
     const now = Date.now(); // taken before the query, so nothing written meanwhile is skipped by the next poll
     // Who is typing in which of your chats right now, so the chat list can say "typing…" (it changes without new messages).
-    const ty = await env.DB.prepare(`SELECT y.thread_id, y.user_id FROM dm_typing y JOIN dm_threads t ON t.id = y.thread_id
-      WHERE ${DM_MINE} AND y.user_id <> ?1 AND y.at > ?2`).bind(user.id, now - DM_TYPING_MS).all();
+    const [ty, threads] = await Promise.all([
+      env.DB.prepare(`SELECT y.thread_id, y.user_id FROM dm_typing y JOIN dm_threads t ON t.id = y.thread_id
+        WHERE ${DM_MINE} AND y.user_id <> ?1 AND y.at > ?2`).bind(user.id, now - DM_TYPING_MS).all(),
+      dmInbox(env, user, Number(q.get('since')) || 0),
+    ]);
     const typing = {};
     for (const r of ty.results) (typing[r.thread_id] ||= []).push(r.user_id);
-    return json({ threads: await dmInbox(env, user, Number(q.get('since')) || 0), now, typing });
+    return json({ threads, now, typing });
   }
 
   // Members to start a conversation with.
@@ -2155,45 +2160,55 @@ async function dmRoute(req, env, url, path, method) {
   }
 
   // One conversation: the latest messages (or older ones with ?before=, or changes with ?since=). Reading marks it read.
+  // The open conversation asks every 2 seconds, so its database work is sent in as few round trips as possible: one for
+  // the conversation itself, one for everything else, and one more only when there are messages to add reactions and
+  // quoted replies to.
   if ((m = path.match(/^\/api\/dm\/threads\/([\w-]{4,40})$/)) && method === 'GET') {
-    const t = await dmThreadFor(env, user, m[1]);
-    const since = Number(q.get('since')) || 0, before = Number(q.get('before')) || 0;
-    const now = Date.now(), cleared = await dmClearedAt(env, t.id, user.id);
-    const rows = since
-      ? await env.DB.prepare('SELECT * FROM dm_messages WHERE thread_id = ? AND updated_at >= ? AND created_at > ? AND id NOT IN (SELECT message_id FROM dm_hidden WHERE user_id = ?) ORDER BY created_at LIMIT 200').bind(t.id, since, cleared, user.id).all()
-      : await env.DB.prepare(`SELECT * FROM (SELECT * FROM dm_messages WHERE thread_id = ? AND created_at > ? ${before ? 'AND created_at < ?' : ''} AND id NOT IN (SELECT message_id FROM dm_hidden WHERE user_id = ?)
-          ORDER BY created_at DESC LIMIT ${DM_PAGE + 1}) ORDER BY created_at`).bind(...(before ? [t.id, cleared, before, user.id] : [t.id, cleared, user.id])).all();
-    let list = rows.results, more = false;
-    if (!since && list.length > DM_PAGE) { list = list.slice(1); more = true; }
-    if (t.is_group) {
-      if (!before) {
-        await dmMarkRead(env, t.id, user.id, now);
-        await env.DB.prepare("UPDATE notifications SET read_at = ?, seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND type = 'group_message' AND target = ? AND read_at IS NULL")
-          .bind(now, now, user.id, t.id).run();
-      }
-      const [rxg, readRows] = await Promise.all([
-        dmReactionsFor(env, t.id, list, user),
-        env.DB.prepare('SELECT user_id, last_read_at FROM dm_reads WHERE thread_id = ? AND user_id <> ?').bind(t.id, user.id).all(),
-      ]);
-      // Seen marks: how far each other member has read (shown as their small photo under that message).
-      const reads = readRows.results.map(r => ({ id: r.user_id, at: r.last_read_at }));
-      const [rpg, pt] = await Promise.all([dmRepliesFor(env, list), dmPinsTyping(env, t, user)]);
-      return json({ id: t.id, with: await dmGroupView(env, t), messages: list.map(r => dmMessage(r, user, rxg, rpg)), more, theirRead: 0, reads, connected: true, now, ...pt });
-    }
-    const otherId = t.user_a === user.id ? t.user_b : t.user_a;
-    if (!before) {
-      await dmMarkRead(env, t.id, user.id, now);
-      // Reading the conversation also clears its message notification.
-      await env.DB.prepare("UPDATE notifications SET read_at = ?, seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND type = 'message' AND actor_id = ? AND read_at IS NULL")
-        .bind(now, now, user.id, otherId).run();
-    }
-    const [other, read, connected] = await Promise.all([
-      env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE id = ? AND status = 'active'`).bind(otherId).first(),
-      env.DB.prepare('SELECT last_read_at FROM dm_reads WHERE thread_id = ? AND user_id = ?').bind(t.id, otherId).first(),
-      areConnected(env, user.id, otherId),
+    const since = Number(q.get('since')) || 0, before = Number(q.get('before')) || 0, now = Date.now();
+    const [tr, memr, clr] = await env.DB.batch([
+      env.DB.prepare('SELECT * FROM dm_threads WHERE id = ?').bind(m[1]),
+      env.DB.prepare('SELECT 1 AS ok FROM dm_members WHERE thread_id = ? AND user_id = ?').bind(m[1], user.id),
+      env.DB.prepare('SELECT cleared_at FROM dm_cleared WHERE thread_id = ? AND user_id = ?').bind(m[1], user.id),
     ]);
-    const [rx, rp, pt] = await Promise.all([dmReactionsFor(env, t.id, list, user), dmRepliesFor(env, list), dmPinsTyping(env, t, user)]);
-    return json({ id: t.id, with: dmPerson(other), messages: list.map(r => dmMessage(r, user, rx, rp)), more, theirRead: read ? read.last_read_at : 0, connected, now, ...pt });
+    const t = tr.results[0];
+    if (!t || (t.is_group ? !memr.results.length : t.user_a !== user.id && t.user_b !== user.id)) fail(404, 'Conversation not found.');
+    const cleared = (clr.results[0] && clr.results[0].cleared_at) || 0;
+    const otherId = t.is_group ? '' : t.user_a === user.id ? t.user_b : t.user_a;
+    const st = [since
+      ? env.DB.prepare('SELECT * FROM dm_messages WHERE thread_id = ? AND updated_at >= ? AND created_at > ? AND id NOT IN (SELECT message_id FROM dm_hidden WHERE user_id = ?) ORDER BY created_at LIMIT 200').bind(t.id, since, cleared, user.id)
+      : env.DB.prepare(`SELECT * FROM (SELECT * FROM dm_messages WHERE thread_id = ? AND created_at > ? ${before ? 'AND created_at < ?' : ''} AND id NOT IN (SELECT message_id FROM dm_hidden WHERE user_id = ?)
+          ORDER BY created_at DESC LIMIT ${DM_PAGE + 1}) ORDER BY created_at`).bind(...(before ? [t.id, cleared, before, user.id] : [t.id, cleared, user.id]))];
+    if (!before) {
+      // Reading the conversation marks it read and clears its message notification.
+      st.push(env.DB.prepare(`INSERT INTO dm_reads (thread_id, user_id, last_read_at) VALUES (?, ?, ?)
+        ON CONFLICT (thread_id, user_id) DO UPDATE SET last_read_at = MAX(last_read_at, excluded.last_read_at)`).bind(t.id, user.id, now));
+      st.push(t.is_group
+        ? env.DB.prepare("UPDATE notifications SET read_at = ?, seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND type = 'group_message' AND target = ? AND read_at IS NULL").bind(now, now, user.id, t.id)
+        : env.DB.prepare("UPDATE notifications SET read_at = ?, seen_at = COALESCE(seen_at, ?) WHERE user_id = ? AND type = 'message' AND actor_id = ? AND read_at IS NULL").bind(now, now, user.id, otherId));
+    }
+    const k = st.length;
+    st.push(...dmPinsTypingStmts(env, t, user));
+    if (t.is_group) st.push(dmGroupMembersStmt(env, [t.id]), env.DB.prepare('SELECT user_id, last_read_at FROM dm_reads WHERE thread_id = ? AND user_id <> ?').bind(t.id, user.id));
+    else {
+      const [a, b] = dmPair(user.id, otherId);
+      st.push(env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE id = ? AND status = 'active'`).bind(otherId),
+        env.DB.prepare('SELECT last_read_at FROM dm_reads WHERE thread_id = ? AND user_id = ?').bind(t.id, otherId),
+        env.DB.prepare("SELECT 1 AS ok FROM connections WHERE user_a = ? AND user_b = ? AND status = 'accepted'").bind(a, b));
+    }
+    const res = await env.DB.batch(st);
+    let list = res[0].results, more = false;
+    if (!since && list.length > DM_PAGE) { list = list.slice(1); more = true; }
+    const pt = dmPinsTypingView(res[k], res[k + 1]);
+    // Reactions and quoted replies only when there are messages to send (most polls bring none).
+    const [rx, rp] = list.length ? await Promise.all([dmReactionsFor(env, t.id, list, user), dmRepliesFor(env, list)]) : [{}, {}];
+    const messages = list.map(r => dmMessage(r, user, rx, rp));
+    if (t.is_group) {
+      // Seen marks: how far each other member has read (shown as their small photo under that message).
+      const reads = res[k + 3].results.map(r => ({ id: r.user_id, at: r.last_read_at }));
+      return json({ id: t.id, with: dmGroupWith(t, dmGroupMembersOf(res[k + 2].results)[t.id] || []), messages, more, theirRead: 0, reads, connected: true, now, ...pt });
+    }
+    const read = res[k + 3].results[0];
+    return json({ id: t.id, with: dmPerson(res[k + 2].results[0]), messages, more, theirRead: read ? read.last_read_at : 0, connected: !!res[k + 4].results.length, now, ...pt });
   }
 
   // Send: to an existing thread, or to a member by username (starts the thread).
@@ -3831,12 +3846,13 @@ async function notifRoute(req, env, url, path, method) {
 async function liveCounts(req, env) {
   const user = await currentUser(req, env);
   if (!user) return json({ user: false });
-  await touchSeen(env, user);
+  const now = Date.now(), seen = !user.last_seen_at || now - user.last_seen_at >= 60000;   // as touchSeen, in the same round trip
   const [n, dm] = await env.DB.batch([
     env.DB.prepare('SELECT COUNT(*) AS n FROM notifications WHERE user_id = ? AND seen_at IS NULL').bind(user.id),
     env.DB.prepare(`SELECT COUNT(*) AS n FROM dm_messages m JOIN dm_threads t ON t.id = m.thread_id
       WHERE ${DM_MINE} AND m.sender_id <> ?1 AND m.deleted = 0
         AND m.created_at > COALESCE((SELECT last_read_at FROM dm_reads r WHERE r.thread_id = t.id AND r.user_id = ?1), 0)`).bind(user.id),
+    ...(seen ? [env.DB.prepare('UPDATE users SET last_seen_at = ? WHERE id = ?').bind(now, user.id)] : []),
   ]);
   return json({ user: true, unseen: n.results[0].n, dm: dm.results[0].n });
 }
