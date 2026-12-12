@@ -208,15 +208,28 @@ dialog.iapp-sheet::backdrop { background: rgba(29, 29, 31, .45); }
       if (canGoBack) { history.back(); return; }
       App.minimizeApp();
     });
-    // A tapped inhinyeroph.com link (email, Facebook, chat) opened the app: show that page.
-    App.addListener('appUrlOpen', ({ url }) => {
+    // A tapped inhinyeroph.com link (email, Facebook, chat) opened the app: show that page. The browser's hand-back
+    // after Continue with Google (com.inhinyeroph.app://google?code=…) goes to /google, which finishes the sign-in.
+    function opened(url) {
       try {
         const u = new URL(url);
+        if (u.protocol === 'com.inhinyeroph.app:') {
+          const code = new URLSearchParams(u.search).get('code');
+          if (code) location.href = '/google?code=' + encodeURIComponent(code);
+          return;
+        }
         if (!/^(www\.)?inhinyeroph\.com$/i.test(u.hostname)) return;
         const here = location.pathname + location.search + location.hash, there = u.pathname + u.search + u.hash;
         if (there !== here) location.href = there;
       } catch (_) {}
-    });
+    }
+    App.addListener('appUrlOpen', ({ url }) => opened(url));
+    // The app was closed: the link started it, and it opened on the home page.
+    if (App.getLaunchUrl) App.getLaunchUrl().then(r => {
+      if (!r || !r.url) return;
+      try { if (sessionStorage.getItem('iph_launch_url') === r.url) return; sessionStorage.setItem('iph_launch_url', r.url); } catch (_) { return; }
+      opened(r.url);
+    }).catch(() => {});
   })();
 
   window.IPH_APP = {

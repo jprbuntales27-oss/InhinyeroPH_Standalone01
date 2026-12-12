@@ -27,6 +27,14 @@
                 <data android:scheme="https" android:host="inhinyeroph.com" />
                 <data android:scheme="https" android:host="www.inhinyeroph.com" />
             </intent-filter>
+            <!-- Continue with Google: the phone's browser hands the one-time code back to the app
+                 (com.inhinyeroph.app://google?code=…, sent as an intent:// link aimed at this package; see google.html). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.inhinyeroph.app" android:host="google" />
+            </intent-filter>
         </activity>
 
         <provider

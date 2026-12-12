@@ -296,6 +296,7 @@ async function route(req, env, ctx, url) {
   if (path === '/api/login' && method === 'POST') return login(req, env, ctx);
   if (path === '/api/logout' && method === 'POST') return logout(req, env);
   if (path === '/api/auth/google' && method === 'POST') return googleSignIn(req, env);
+  if (path === '/api/auth/google/app' && method === 'POST') return googleAppExchange(req, env);
   if (path === '/api/me/profile' && method === 'PUT') return saveProfile(req, env);
   if (path === '/api/me/password' && method === 'POST') return changePassword(req, env);
   if (path === '/api/me' && method === 'DELETE') return deleteMe(req, env);
@@ -411,7 +412,10 @@ async function logout(req, env) {
 
 async function googleSignIn(req, env) {
   if (!env.GOOGLE_CLIENT_ID) fail(400, 'Google sign-in is not set up on this site yet.');
-  const { credential } = await readJson(req);
+  const { credential, app } = await readJson(req);
+  // Android app sign-in (see migrations/0036_app_login_codes.sql): app is the app's challenge, sha256(verifier).
+  const challenge = app === undefined || app === null || app === '' ? '' : String(app);
+  if (challenge && !APP_CHALLENGE.test(challenge)) fail(400, 'This sign-in link is not valid. Start again from the app.');
   const claims = await verifyGoogleToken(String(credential || ''), env.GOOGLE_CLIENT_ID);
   const email = normEmail(claims.email);
   if (!email || claims.email_verified !== true) fail(400, 'Your Google account email is not verified.');
@@ -444,7 +448,37 @@ async function googleSignIn(req, env) {
     }
   }
   if (user.status !== 'active') fail(403, 'This account is disabled. Contact the site admin.');
+  if (challenge) {
+    // No session in the browser: a one-time code for the app instead.
+    const code = b64url(crypto.getRandomValues(new Uint8Array(32))), now = Date.now();
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM app_login_codes WHERE expires_at < ?').bind(now),
+      env.DB.prepare('INSERT INTO app_login_codes (code_hash, challenge, user_id, created, expires_at) VALUES (?, ?, ?, ?, ?)')
+        .bind(await sha256Hex(code), challenge, user.id, created ? 1 : 0, now + APP_CODE_MS),
+    ]);
+    return json({ appCode: code, created, linked, username: user.username });
+  }
   return withSession(env, user, { ...accountView(user), created, linked });
+}
+
+// The Android app trades the one-time code from the browser for its own session (its WebView keeps the cookie).
+const APP_CHALLENGE = /^[A-Za-z0-9_-]{43}$/;   // base64url SHA-256
+const APP_CODE_MS = 3 * 60 * 1000;
+async function googleAppExchange(req, env) {
+  const ip = clientIp(req);
+  await throttle(env, [[`app-code-ip:${ip}`, 20, 900000]]);
+  const { code, verifier } = await readJson(req);
+  const c = String(code || ''), v = String(verifier || '');
+  const bad = 'This sign-in has expired or was already used. Tap Continue with Google again.';
+  if (!/^[A-Za-z0-9_-]{43}$/.test(c) || !/^[A-Za-z0-9_-]{43,128}$/.test(v)) { await note(env, `app-code-ip:${ip}`); fail(400, bad); }
+  const hash = await sha256Hex(c);
+  // Delete as it is read: a code works once, even if two requests race.
+  const row = await env.DB.prepare('DELETE FROM app_login_codes WHERE code_hash = ? RETURNING challenge, user_id, created, expires_at').bind(hash).first();
+  const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)));
+  if (!row || row.expires_at < Date.now() || row.challenge !== challenge) { await note(env, `app-code-ip:${ip}`); fail(400, bad); }
+  const user = await userById(env, row.user_id);
+  if (!user || user.status !== 'active') fail(403, 'This account is disabled. Contact the site admin.');
+  return withSession(env, user, { ...accountView(user), created: !!row.created });
 }
 
 // ---------------------------------------------------------------- profile photos
@@ -2172,10 +2206,11 @@ async function dmRoute(req, env, url, path, method) {
   if ((m = path.match(/^\/api\/dm\/with\/([a-z0-9_]{3,20})$/)) && method === 'GET') {
     const other = await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE username = ? AND status = 'active'`).bind(m[1]).first();
     if (!other) fail(404, 'That member was not found.');
-    if (other.id === user.id) fail(400, 'You cannot message yourself.');
+    // Yourself: a private notes chat (no connection needed; nobody else sees it, nothing notifies).
+    const self = other.id === user.id;
     const [a, b] = dmPair(user.id, other.id);
     const t = await env.DB.prepare('SELECT id FROM dm_threads WHERE user_a = ? AND user_b = ?').bind(a, b).first();
-    return json({ threadId: t ? t.id : null, with: dmPerson(other), connected: await areConnected(env, user.id, other.id) });
+    return json({ threadId: t ? t.id : null, with: dmPerson(other), connected: self || await areConnected(env, user.id, other.id) });
   }
 
   // One conversation: the latest messages (or older ones with ?before=, or changes with ?since=). Reading marks it read.
@@ -2226,8 +2261,9 @@ async function dmRoute(req, env, url, path, method) {
       const reads = res[k + 3].results.map(r => ({ id: r.user_id, at: r.last_read_at }));
       return json({ id: t.id, with: dmGroupWith(t, dmGroupMembersOf(res[k + 2].results)[t.id] || []), messages, more, theirRead: 0, reads, connected: true, now, ...pt });
     }
-    const read = res[k + 3].results[0];
-    return json({ id: t.id, with: dmPerson(res[k + 2].results[0]), messages, more, theirRead: read ? read.last_read_at : 0, connected: !!res[k + 4].results.length, now, ...pt });
+    const read = res[k + 3].results[0], self = otherId === user.id;
+    return json({ id: t.id, with: dmPerson(res[k + 2].results[0]), messages, more, theirRead: read && !self ? read.last_read_at : 0,
+      connected: self || !!res[k + 4].results.length, now, ...pt });
   }
 
   // Send: to an existing thread, or to a member by username (starts the thread).
@@ -2267,9 +2303,8 @@ async function dmRoute(req, env, url, path, method) {
     } else {
       const other = await env.DB.prepare("SELECT id FROM users WHERE username = ? AND status = 'active'").bind(String(b.to || '').toLowerCase()).first();
       if (!other) fail(404, 'That member was not found.');
-      if (other.id === user.id) fail(400, 'You cannot message yourself.');
       const [a, c] = dmPair(user.id, other.id);
-      if (!(await areConnected(env, user.id, other.id))) fail(403, 'You can message members once you are connected. Send a connection request first.');
+      if (other.id !== user.id && !(await areConnected(env, user.id, other.id))) fail(403, 'You can message members once you are connected. Send a connection request first.');
       thread = await env.DB.prepare('SELECT * FROM dm_threads WHERE user_a = ? AND user_b = ?').bind(a, c).first();
       if (!thread) {
         await throttle(env, [[`dm-new:${user.id}`, 20, 86400000, 'You have started many new conversations today. Please try again tomorrow.']]);
@@ -2280,7 +2315,8 @@ async function dmRoute(req, env, url, path, method) {
       }
     }
     const otherId = thread.is_group ? null : thread.user_a === user.id ? thread.user_b : thread.user_a;
-    if (!thread.is_group && tid && !thread.connected) fail(403, 'You can message members once you are connected. Send a connection request first.');
+    const toSelf = otherId === user.id;   // your own notes chat: no connection needed, nobody to notify
+    if (!thread.is_group && tid && !thread.connected && !toSelf) fail(403, 'You can message members once you are connected. Send a connection request first.');
     throttleCheck(dmLimits, counts);
     // A reply: to a message of this conversation that is still there (not a "joined the group" notice).
     const replyTo = b.replyTo && !fwd ? (tid ? replyFound : await replyQuery(thread.id)) : null;
@@ -2306,7 +2342,7 @@ async function dmRoute(req, env, url, path, method) {
       env.DB.prepare('DELETE FROM dm_typing WHERE thread_id = ? AND user_id = ?').bind(thread.id, user.id),   // sent: no longer typing
       ...(att ? [env.DB.prepare('UPDATE dm_media SET message_id = ? WHERE id = ?').bind(id, att.id)] : []),
       dmMarkReadStmt(env, thread.id, user.id, now),
-      ...(thread.is_group ? notifyGroupStmts(env, thread, user.id, preview) : notifyMessageStmts(env, otherId, user, preview)),
+      ...(thread.is_group ? notifyGroupStmts(env, thread, user.id, preview) : toSelf ? [] : notifyMessageStmts(env, otherId, user, preview)),
       ...dmLimits.map(([bucket]) => noteStmt(env, bucket)),
       env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id),
     ];
@@ -2315,8 +2351,8 @@ async function dmRoute(req, env, url, path, method) {
     // After the response: web pushes and notifications for @mentions.
     const later = (async () => {
       if (thread.is_group) await pushGroup(env, thread, user.id);
-      else queuePush(env, [otherId], 'message', user.id, user.username);
-      await notifyDmMentions(env, thread, mentioned, user.id, body, hasEveryone(body));
+      else if (!toSelf) queuePush(env, [otherId], 'message', user.id, user.username);
+      if (!toSelf) await notifyDmMentions(env, thread, mentioned, user.id, body, hasEveryone(body));
     })().catch(e => console.error('dm send: notifications', e));
     if (env.waitUntil) env.waitUntil(later); else await later;
     return json({ threadId: thread.id, message: dmMessage(row, user, null, replyTo ? { [replyTo.id]: dmReplyOf(replyTo) } : {}) });
@@ -2425,6 +2461,7 @@ async function dmRoute(req, env, url, path, method) {
     const b = await readJson(req);
     const t = await dmThreadFor(env, user, String(b.threadId || '').slice(0, 40));
     const otherId = t.is_group ? null : t.user_a === user.id ? t.user_b : t.user_a;
+    if (otherId === user.id) fail(400, 'Psst! is for getting someone else’s attention.');
     if (!t.is_group && !(await areConnected(env, user.id, otherId))) fail(403, 'You can message members once you are connected. Send a connection request first.');
     await throttle(env, [[`dm-buzz:${user.id}:${t.id}`, 1, 10000, 'You just sent a Psst! Wait a few seconds before sending another.'],
       [`dm-buzz-hr:${user.id}`, 30, 3600000, 'You have sent a lot of Psst!s. Please try again later.']]);
@@ -2484,7 +2521,8 @@ async function dmRoute(req, env, url, path, method) {
     if (msg.media_id || msg.media_kind) fail(400, 'This message cannot be edited.');
     const thread = await dmThreadFor(env, user, msg.thread_id);
     const otherId = thread.is_group ? null : thread.user_a === user.id ? thread.user_b : thread.user_a;
-    if (!thread.is_group && !(await areConnected(env, user.id, otherId))) fail(403, 'You can message members once you are connected. Send a connection request first.');
+    const toSelf = otherId === user.id;   // your own notes chat
+    if (!thread.is_group && !toSelf && !(await areConnected(env, user.id, otherId))) fail(403, 'You can message members once you are connected. Send a connection request first.');
     await throttle(env, [[`dm-min:${user.id}`, 30, 60000, 'You are sending messages too fast. Please wait a moment.']]);
     await note(env, `dm-min:${user.id}`);
     const now = Date.now();
@@ -2494,7 +2532,7 @@ async function dmRoute(req, env, url, path, method) {
     ]);
     await dmMarkRead(env, thread.id, user.id, now);
     if (thread.is_group) await notifyGroup(env, thread, user.id, body, false);
-    else await notifyMessage(env, otherId, user.id, body, false);
+    else if (!toSelf) await notifyMessage(env, otherId, user.id, body, false);
     await notifyDmMentions(env, thread, await newMentionIds(env, mentioned, msg.body), user.id, body, hasEveryone(body) && !hasEveryone(msg.body));
     const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(msg.id).first();
     return json({ message: dmMessage(row, user, await dmReactionsFor(env, thread.id, [row], user), await dmRepliesFor(env, [row])) });
@@ -3086,6 +3124,9 @@ const DM_FILE_TYPES = {
   xlsx: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', isZip],
   pptx: ['application/vnd.openxmlformats-officedocument.presentationml.presentation', isZip],
   zip: ['application/zip', isZip],
+  // Android apps (e.g. a test build of the InhinyeroPH app). Served as a download like every file; the chat card
+  // warns to install only apps from people you trust.
+  apk: ['application/vnd.android.package-archive', isZip],
   txt: ['text/plain', isPlain], csv: ['text/csv', isPlain], dxf: ['application/dxf', isPlain],
   dwg: ['application/acad', b => b[0] === 0x41 && b[1] === 0x43 && b[2] === 0x31],   // AC1xxx
 };
@@ -3093,7 +3134,7 @@ async function dmFileUpload(req, env, url, user) {
   const name = String(url.searchParams.get('name') || '').replace(/[\x00-\x1f\x7f\/\\]/g, '').trim().slice(-120);
   const ext = (name.match(/\.([a-z0-9]{2,5})$/i) || [])[1];
   const type = ext && DM_FILE_TYPES[ext.toLowerCase()];
-  if (!type) fail(415, 'You can send PDF, Word, Excel, PowerPoint, text, CSV, ZIP, DWG or DXF files.');
+  if (!type) fail(415, 'You can send PDF, Word, Excel, PowerPoint, text, CSV, ZIP, DWG, DXF or APK files.');
   if (Number(req.headers.get('Content-Length') || 0) > DM_FILE_MAX) fail(413, 'That file is larger than 25 MB.');
   const limited = 'You have sent a lot of files recently. Please wait a while before sending another.';
   await throttle(env, [[`dm-media:${user.id}`, 40, 3600000, limited], [`dm-media-day:${user.id}`, 150, DAY, limited]]);

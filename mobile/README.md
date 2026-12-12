@@ -11,6 +11,7 @@ inside it, so every site deploy updates the app at once; only changes in this fo
 - `assets/`: icon and splash sources; `npm.cmd run assets` makes every Android size from them.
 - `android/app/src/main/AndroidManifest.xml`: links to inhinyeroph.com open in the app; microphone permission for
   voice messages.
+- `android/app/src/main/java/com/inhinyeroph/app/MainActivity.java`: downloads (see below).
 - Site side, `build/static/app.js`: inside the app there are no install offers; the phone's Back button closes an open
   window, Messages, Alerts or a header menu first, then goes back a page, and on the first page puts the app in the
   background; a tapped inhinyeroph.com link opens that page.
@@ -48,7 +49,23 @@ and press Run. For a test file to install by hand: **Build → Build App Bundle(
 4. **Native push alerts** (Firebase Cloud Messaging): web push does not work inside an Android app, so alerts need
    a Firebase project (`google-services.json`, kept out of git) and a small addition to the Worker.
 
-## Known gap: Continue with Google
+## Continue with Google in the app
 
-Google does not allow its sign-in page inside apps (error "disallowed_useragent"). Until the app has native Google
-sign-in, members who registered with Google cannot log in inside the app; username and password log-in works.
+Google does not allow its sign-in page inside apps ("disallowed_useragent"), so the app signs in through the phone's
+browser (`build/static/google.html`, `googleSignIn` / `googleAppExchange` in `dist/src/worker.js`, migration 0036):
+
+1. In the app, `/google` keeps a secret verifier and opens `/google?app=<sha256 of it>` in a browser tab
+   (`@capacitor/browser`).
+2. There the member signs in with Google as usual. The server answers with a one-time code (3 minutes, single use)
+   instead of a browser session, and the page sends it back with an `intent://` link only this app can open
+   (`com.inhinyeroph.app://google?code=…`, intent filter in `AndroidManifest.xml`).
+3. Back in the app, `/google` trades the code and the verifier for the app's own session. Another app that catches
+   the link cannot use the code without the verifier.
+
+Nothing to set up in Google Cloud: the browser uses the site's existing web sign-in.
+
+## Downloads in the app
+
+`MainActivity.allowDownloads` hands files from Connect (PDF, Office, DWG, APK…) to Android's download manager with
+the member's session, since the WebView ignores downloads on its own. Android 10 and newer save to Downloads;
+Android 8 and 9 save to the app's own download folder. Both show a download notification to open the file.

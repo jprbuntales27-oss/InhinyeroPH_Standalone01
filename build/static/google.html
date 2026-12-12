@@ -39,15 +39,75 @@ async function api(method,path,body){
   if(!r.ok)throw Error(d.error||('Request failed ('+r.status+')'));
   return d;
 }
+// ---- Android app (mobile/). Google refuses its sign-in page inside apps ("disallowed_useragent"), so:
+// 1. In the app, this page keeps a secret verifier and opens /google?app=<sha256(verifier)> in the phone's browser.
+// 2. There, after Google sign-in, the server returns a one-time code (not a browser session) and the page hands it
+//    to the app through an intent:// link that only com.inhinyeroph.app can open.
+// 3. Back in the app, this page (or app.js, which sends it here) trades code + verifier for the app's own session.
+// See googleSignIn / googleAppExchange in dist/src/worker.js and migrations/0036_app_login_codes.sql.
+const qs=new URLSearchParams(location.search);
+const IN_APP=/InhinyeroPHApp\//.test(navigator.userAgent);
+const APP_CHALLENGE=/^[A-Za-z0-9_-]{43}$/.test(qs.get('app')||'')?qs.get('app'):'';
+const APP_KEY='iph_app_google';
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const gbtn=document.getElementById('gbtn');
+function appButton(label,onclick){
+  gbtn.innerHTML='';const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.style.cssText='font:600 15px/1 inherit;font-family:inherit;color:#fff;background:#0071e3;border:0;border-radius:999px;padding:12px 22px;cursor:pointer';
+  b.onclick=onclick;gbtn.append(b);
+}
+async function openInBrowser(){
+  const B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;
+  if(!B){say('Please update the InhinyeroPH app to use Continue with Google.','err');return}
+  const verifier=b64u(crypto.getRandomValues(new Uint8Array(32)));
+  const challenge=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
+  try{localStorage.setItem(APP_KEY,JSON.stringify({verifier,at:Date.now()}))}catch(_){}
+  say('Continue in your browser. You will come back here when you are signed in.');
+  appButton('Open Google sign-in again',openInBrowser);
+  await B.open({url:location.origin+'/google?app='+challenge,toolbarColor:'#ffffff'});
+}
+let exchanging=false;
+function exchange(code){
+  if(exchanging)return;exchanging=true;
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(APP_KEY)||'null')}catch(_){}
+  if(!saved||!saved.verifier){exchanging=false;say('This sign-in was started elsewhere. Tap Continue with Google to start again.','err');appButton('Continue with Google',openInBrowser);return}
+  say('Signing you in…');
+  api('POST','/api/auth/google/app',{code,verifier:saved.verifier}).then(r=>{
+    try{localStorage.removeItem(APP_KEY)}catch(_){}
+    if(r.created){say('Account created. Opening your profile…','ok');try{sessionStorage.setItem('iph_offer_sections','1')}catch(_){}setTimeout(()=>location.replace('/#members-profile'),700)}
+    else{say('Signed in as @'+r.user.username+'. Opening InhinyeroPH…','ok');setTimeout(()=>location.replace('/#top'),700)}
+  }).catch(e=>{exchanging=false;say(e.message,'err');appButton('Continue with Google',openInBrowser)});
+}
+function codeFrom(url){try{const u=new URL(url);return u.protocol==='com.inhinyeroph.app:'?new URLSearchParams(u.search).get('code'):''}catch(_){return ''}}
+function handToApp(code){
+  const link='intent://google?code='+encodeURIComponent(code)+'#Intent;scheme=com.inhinyeroph.app;package=com.inhinyeroph.app;end';
+  say('Signed in. Returning to the InhinyeroPH app…','ok');
+  gbtn.innerHTML='<a href="'+link+'" style="display:inline-block;font-weight:600;color:#fff;background:#0071e3;border-radius:999px;padding:12px 22px;text-decoration:none">Open the InhinyeroPH app</a>';
+  location.href=link;
+}
+
 function onCredential(resp){
   say('Signing you in…');
+  if(APP_CHALLENGE){
+    api('POST','/api/auth/google',{credential:resp.credential,app:APP_CHALLENGE}).then(r=>handToApp(r.appCode)).catch(e=>say(e.message,'err'));
+    return;
+  }
   api('POST','/api/auth/google',{credential:resp.credential}).then(r=>{
     if(r.created){say('Account created. Opening your profile…','ok');try{sessionStorage.setItem('iph_offer_sections','1')}catch(_){}setTimeout(()=>location.replace('/#members-profile'),700)}
     else{say((r.linked?'Your account is now linked to Google. ':'')+'Signed in as @'+r.user.username+'. Returning to the site…','ok');setTimeout(()=>location.replace('/#top'),r.linked?2200:700)}
   }).catch(e=>say(e.message,'err'));
 }
+if(IN_APP){
+  // Inside the app: finish a sign-in that came back from the browser, or start one.
+  const App=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;
+  if(App&&App.addListener)App.addListener('appUrlOpen',({url})=>{const c=codeFrom(url);if(c)exchange(c)});
+  const code=qs.get('code');
+  if(code){history.replaceState(null,'','/google');exchange(code)}
+  else{appButton('Continue with Google',openInBrowser);openInBrowser()}
+  return;
+}
 Promise.all([api('GET','/api/config'),api('GET','/api/me')]).then(([cfg,me])=>{
-  if(me.user){say('You are already signed in as @'+me.user.username+'.','ok');document.getElementById('gbtn').innerHTML='<a href="/#members-profile" style="color:#0071e3">Go to your profile →</a>';return}
+  if(me.user&&!APP_CHALLENGE){say('You are already signed in as @'+me.user.username+'.','ok');document.getElementById('gbtn').innerHTML='<a href="/#members-profile" style="color:#0071e3">Go to your profile →</a>';return}
   if(!cfg.googleClientId){say('Google sign-in is not available right now.','err');return}
   const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
   s.onerror=()=>say('Google sign-in could not be loaded. Check your connection and try again.','err');

@@ -9,6 +9,8 @@
   if (window.IPH_MESSENGER) return;
   const A = window.IPH_ACCOUNT || null;
   const me = () => (A && A.user) || null;
+  // A camera button in the composer on phones and tablets (a touch screen), where the file input can open the camera.
+  const CAN_SNAP = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ICONS = {
@@ -22,6 +24,8 @@
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.2a1.7 1.7 0 0 0-1.7-1.7H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
+    next: '<path d="M9 5l7 7-7 7"/>',
+    camera: '<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
     send: '<path d="M4 12 20 4l-4 16-4-7-8-1Z" fill="currentColor" stroke="none"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
     more: '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
@@ -80,7 +84,16 @@
   const faceOf = (w, size) => w && w.group ? groupAvatar(w, size) : avatar(w, size);
   const firstName = p => String((p && (p.name || p.username)) || '').replace(/^Engr\.\s+/, '').split(' ')[0];
   // Members appear under their real name; the username is only a fallback for an old account without one.
-  const nameOf = p => p && p.group ? p.name || 'Group chat' : (p && !p.gone && p.username) ? p.name || '@' + p.username : 'Deleted member';
+  // Your own notes chat: a one-to-one conversation whose other person is you (worker: no connection needed, no alerts).
+  const isSelf = p => !!(p && !p.group && !p.gone && me() && p.username === me().username);
+  const nameOf = p => p && p.group ? p.name || 'Group chat' : (p && !p.gone && p.username) ? (p.name || '@' + p.username) + (isSelf(p) ? ' (You)' : '') : 'Deleted member';
+  // You, as a person row ("Message yourself" in New message), from the signed-in account.
+  function selfPerson() {
+    const u = me(); if (!u) return null;
+    const pr = (A && A.profile) || {};
+    const name = pr.name || [pr.first, pr.last, pr.suffix].filter(Boolean).join(' ');
+    return { username: u.username, name, photo: pr.photo || '', discipline: pr.discipline || '', title: pr.title || '' };
+  }
   function ago(ts) {
     const s = Math.max(0, (Date.now() - ts) / 1000);
     if (s < 60) return 'now';
@@ -352,12 +365,15 @@
     const pos = keep ? keep.selectionStart : null;
     const q = S.query.trim().toLowerCase();
     const results = S.peopleFor === q ? S.people : null;
+    const you = selfPerson();
+    const youRow = you && (!q || nameOf(you).toLowerCase().includes(q) || you.username.includes(q) || 'yourself notes'.includes(q))
+      ? `<button type="button" class="ims-row" data-person="${esc(you.username)}">${avatar(you, 40)}<span class="ims-row-main"><span class="ims-row-name">Message yourself</span><span class="ims-row-last"><span class="ims-snip">Notes, links and files only you can see</span></span></span></button>` : '';
     panel.innerHTML = head('New message', { back: true }) +
       `<label class="ims-to"><span>To:</span><input type="search" placeholder="Type a name" aria-label="Find a member by name" value="${esc(S.query)}" autocomplete="off"></label>
       <div class="ims-list" role="list">${results === null ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
-        : results.length ? `<h3 class="ims-sub">Professional Connections</h3>` + results.map(personRow).join('')
+        : youRow + (results.length ? `<h3 class="ims-sub">Professional Connections</h3>` + results.map(personRow).join('')
         : q ? `<p class="ims-note">None of your connections match “${esc(S.query)}”.</p>`
-        : `<div class="ims-empty">${ico('chat')}<h3>No connections yet</h3><p>You can message members once you are connected. Find engineers on the Members page and send a connection request.</p><a class="ims-btn" href="#members" data-act="close">Find members</a></div>`}</div>`;
+        : `<div class="ims-empty">${ico('chat')}<h3>No connections yet</h3><p>You can message members once you are connected. Find engineers on the Members page and send a connection request.</p><a class="ims-btn" href="#members" data-act="close">Find members</a></div>`)}</div>`;
     const i = panel.querySelector('.ims-to input'); i.focus(); if (pos !== null) try { i.setSelectionRange(pos, pos); } catch (_) {}
   }
 
@@ -390,7 +406,7 @@
   // Who can add people to a group: its admin (the creator, or the longest-standing member if the creator left), or every
   // member when the admin allows it. Each person adds from their own connections.
   const canAdd = g => !!(g && g.group && me() && (g.admin === me().id || g.membersCanAdd));
-  const canInvite = t => t.with.group ? canAdd(t.with) : !t.with.gone && t.connected !== false && !!t.id;
+  const canInvite = t => t.with.group ? canAdd(t.with) : !t.with.gone && !isSelf(t.with) && t.connected !== false && !!t.id;
   function addSetting(g) {
     const admin = (g.members || []).find(m => m.id === g.admin);
     if (me() && g.admin === me().id) return `<label class="ims-setting"><input type="checkbox" data-act="gallow"${g.membersCanAdd ? ' checked' : ''}><span><b>Let all members add people</b><small>Members can add people from their own connections. When this is off, only you can add people.</small></span></label>`;
@@ -478,7 +494,8 @@
 
   function renderThread() {
     const t = S.thread;
-    const subtitle = t.with.group ? (t.with.members || []).filter(m => !me() || m.username !== me().username).map(firstName).join(', ') + ' and you' : t.with.gone ? '' : [t.with.discipline, t.with.title].filter(Boolean).join(' · ') || 'InhinyeroPH member';
+    const subtitle = t.with.group ? (t.with.members || []).filter(m => !me() || m.username !== me().username).map(firstName).join(', ') + ' and you' : t.with.gone ? ''
+      : isSelf(t.with) ? 'Notes to yourself · only you can see this chat' : [t.with.discipline, t.with.title].filter(Boolean).join(' · ') || 'InhinyeroPH member';
     const old = panel.querySelector('.ims-msgs');
     const atBottom = !old || old.scrollHeight - old.scrollTop - old.clientHeight < 60;
     const prevHeight = old ? old.scrollHeight : 0, prevTop = old ? old.scrollTop : 0;
@@ -499,8 +516,8 @@
         <div class="ims-editbar" hidden><span>${ico('edit')} Editing message. Saving sends it again.</span><button type="button" data-act="editcancel">Cancel</button></div>
         <div class="ims-replybar" hidden></div>
         <div class="ims-tray" hidden></div>
-        <form class="ims-compose"><button type="button" class="ims-icon ims-attach-btn" data-act="attach" aria-label="Send a photo, video or file" title="Photo, video or file">${ico('attach')}</button><input type="file" class="ims-file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/webm,video/quicktime,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.dwg,.dxf" hidden><button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><button type="button" class="ims-icon ims-mic-btn" data-act="record" aria-label="Record a voice message" title="Voice message">${ico('mic')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
-        <button type="submit" class="ims-send" aria-label="Send" disabled>${ico('send')}</button><button type="button" class="ims-icon ims-buzz" data-act="buzz" aria-label="Send a Psst!" title="Psst! Get their attention">${ico('buzz')}</button></form></div>`;
+        <form class="ims-compose"><button type="button" class="ims-icon ims-attach-btn" data-act="attach" aria-label="Send a photo, video or file" title="Photo, video or file">${ico('attach')}</button><input type="file" class="ims-file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/webm,video/quicktime,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.dwg,.dxf,.apk" hidden>${CAN_SNAP ? `<button type="button" class="ims-icon ims-cam-btn" data-act="camera" aria-label="Take a photo" title="Take a photo">${ico('camera')}</button><input type="file" class="ims-file ims-cam" accept="image/*" capture="environment" hidden>` : ''}<button type="button" class="ims-icon ims-emoji-btn" data-act="emoji" aria-label="Add an emoji" aria-expanded="false">${ico('smile')}</button><button type="button" class="ims-icon ims-mic-btn" data-act="record" aria-label="Record a voice message" title="Voice message">${ico('mic')}</button><textarea class="ims-input" rows="1" maxlength="2000" placeholder="Aa" aria-label="Write a message"></textarea>
+        <button type="submit" class="ims-send" aria-label="Send" disabled>${ico('send')}</button>${isSelf(t.with) ? '' : `<button type="button" class="ims-icon ims-buzz" data-act="buzz" aria-label="Send a Psst!" title="Psst! Get their attention">${ico('buzz')}</button>`}</form></div>`;
       const ta = panel.querySelector('.ims-input'); ta.value = draftText; grow(ta); panel.querySelector('.ims-send').disabled = !canSend(t, ta);
       if (t.with.gone) { ta.disabled = true; ta.placeholder = 'This member is no longer on InhinyeroPH'; }
       setTimeout(() => ta.focus(), 0);
@@ -570,7 +587,7 @@
     if (!list.length) {
       if (t.with.group && !t.loading) return `<div class="ims-intro">${groupAvatar(t.with, 72)}<strong>${esc(nameOf(t.with))}</strong><span>${esc((t.with.members || []).length + ' members')}</span><p>Say hello to the group.</p></div>`;
       return t.loading ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
-        : `<div class="ims-intro">${avatar(t.with, 72)}<strong>${esc(nameOf(t.with))}</strong><span>${esc([t.with.discipline, t.with.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span><p>Say hello and start the conversation.</p></div>`;
+        : `<div class="ims-intro">${avatar(t.with, 72)}<strong>${esc(nameOf(t.with))}</strong><span>${esc([t.with.discipline, t.with.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span><p>${isSelf(t.with) ? 'Keep notes, links and files here. Only you can see this chat.' : 'Say hello and start the conversation.'}</p></div>`;
     }
     let html = t.more ? `<button type="button" class="ims-older" data-act="older">${t.loadingOlder ? 'Loading…' : 'Load earlier messages'}</button>` : '';
     const lastMine = [...list].reverse().find(m => m.mine && !m.notice && !m.pending && !m.failed);
@@ -920,18 +937,20 @@
   const mediaWord = k => ({ photo: 'Photo', image: 'Photo', video: 'Video', voice: 'Voice message', file: 'File' })[k] || (k ? 'Attachment' : '');
   // ---------------------------------------------------------------- files (documents and drawings)
   const FILE_MAX = 25 * 1024 * 1024;
-  const FILE_EXT = /\.(pdf|docx?|xlsx?|pptx?|txt|csv|zip|dwg|dxf)$/i;
+  const FILE_EXT = /\.(pdf|docx?|xlsx?|pptx?|txt|csv|zip|dwg|dxf|apk)$/i;
   const fileSize = n => n >= 1048576 ? (n / 1048576).toFixed(n >= 10485760 ? 0 : 1) + ' MB' : n >= 1024 ? Math.round(n / 1024) + ' KB' : (n || 0) + ' bytes';
   const fileExt = name => ((String(name || '').match(/\.([a-z0-9]{2,5})$/i) || [])[1] || 'file').toUpperCase();
   function readFile(file) {
-    if (!FILE_EXT.test(file.name || '')) throw new Error('You can send photos, videos, and PDF, Word, Excel, PowerPoint, text, CSV, ZIP, DWG or DXF files.');
+    if (!FILE_EXT.test(file.name || '')) throw new Error('You can send photos, videos, and PDF, Word, Excel, PowerPoint, text, CSV, ZIP, DWG, DXF or APK files.');
     if (!file.size) throw new Error('That file is empty.');
     if (file.size > FILE_MAX) throw new Error(`That file is ${(file.size / 1048576).toFixed(0)} MB. The limit is 25 MB.`);
     return { kind: 'file', body: file, type: 'application/octet-stream', name: file.name, size: file.size, w: 1, h: 1, url: 'file:' + file.name + ':' + file.size + ':' + file.lastModified };
   }
   function fileHtml(m) {
     const md = m.media, up = m.pending ? `<span class="ims-up"><span data-up="${esc(m.id)}" style="width:${Math.round((md.progress || 0) * 100)}%"></span></span>` : '';
-    const inner = `<span class="ims-file-ico">${esc(fileExt(md.name))}</span><span class="ims-file-main"><span class="ims-file-name">${esc(md.name || 'File')}</span><span class="ims-file-size">${esc(fileSize(md.size))}${m.pending ? ' · Sending…' : ' · Download'}</span></span>${up}`;
+    // An Android app file: a reminder that installing one runs someone else's software on the phone.
+    const apk = fileExt(md.name) === 'APK' ? '<span class="ims-file-warn">Install apps only from people you trust.</span>' : '';
+    const inner = `<span class="ims-file-ico">${esc(fileExt(md.name))}</span><span class="ims-file-main"><span class="ims-file-name">${esc(md.name || 'File')}</span><span class="ims-file-size">${esc(fileSize(md.size))}${m.pending ? ' · Sending…' : ' · Download'}</span>${apk}</span>${up}`;
     return m.pending || !md.id ? `<span class="ims-filecard" title="${esc(md.name || '')}">${inner}</span>`
       : `<a class="ims-filecard" href="/api/dm/media/${encodeURIComponent(md.id)}" download="${esc(md.name || 'file')}" title="${esc('Download ' + (md.name || 'file') + ' · ' + fullTime(m.created))}">${inner}</a>`;
   }
@@ -989,15 +1008,46 @@
     if (md.kind === 'video') return `<span class="ims-media" style="${mediaBox(md)}"><video src="${esc(mediaUrl(md))}" controls playsinline preload="metadata" aria-label="Video"></video>${up}</span>`;
     return `<button type="button" class="ims-media" style="${mediaBox(md)}" ${md.local ? '' : `data-media-open="${esc(md.id)}"`} aria-label="Open photo" title="${esc(fullTime(m.created))}"><img src="${esc(mediaUrl(md))}" alt="Photo" loading="lazy">${up}</button>`;
   }
+  // The photo viewer: every photo of the open conversation, oldest first, side by side. Swipe (or scroll) left and right,
+  // or use the arrows and the arrow keys; the counter shows where you are. Tap beside the photo or press Esc to close.
   function viewMedia(id) {
     document.querySelector('dialog.ims-lightbox')?.remove();
+    const t = S.thread;
+    const all = t ? [...t.messages.values()].filter(m => m.media && m.media.kind === 'photo' && !m.media.local && !m.deleted).sort((a, b) => a.created - b.created).map(m => m.media.id) : [];
+    const ids = all.includes(id) ? all : [id];
+    let at = ids.indexOf(id);
     const d = document.createElement('dialog');
     d.className = 'ims-lightbox';
-    d.innerHTML = `<img src="/api/dm/media/${encodeURIComponent(id)}" alt="Photo"><button type="button" aria-label="Close photo">${ico('close')}</button>`;
-    const shut = () => { if (d.open) d.close(); d.remove(); };
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('button')) shut(); });
+    d.setAttribute('aria-label', 'Photos');
+    const many = ids.length > 1;
+    d.innerHTML = `<div class="ims-lb-track">${ids.map((x, i) => `<div class="ims-lb-slide"><img src="/api/dm/media/${encodeURIComponent(x)}" alt="Photo ${i + 1} of ${ids.length}" ${Math.abs(i - at) > 1 ? 'loading="lazy"' : ''} draggable="false"></div>`).join('')}</div>
+      <button type="button" class="ims-lb-close" data-lb="close" aria-label="Close photo">${ico('close')}</button>
+      ${many ? `<button type="button" class="ims-lb-nav ims-lb-prev" data-lb="prev" aria-label="Previous photo">${ico('back')}</button>
+      <button type="button" class="ims-lb-nav ims-lb-next" data-lb="next" aria-label="Next photo">${ico('next')}</button><span class="ims-lb-count" aria-live="polite"></span>` : ''}`;
+    const track = d.querySelector('.ims-lb-track');
+    const show = () => {
+      if (!many) return;
+      d.querySelector('.ims-lb-count').textContent = `${at + 1} / ${ids.length}`;
+      d.querySelector('.ims-lb-prev').hidden = at === 0;
+      d.querySelector('.ims-lb-next').hidden = at === ids.length - 1;
+    };
+    const go = (i, smooth = true) => { at = Math.max(0, Math.min(ids.length - 1, i)); track.scrollTo({ left: at * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); show(); };
+    track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (i !== at) { at = i; show(); } }, { passive: true });
+    const shut = () => { if (d.open) d.close(); d.remove(); removeEventListener('resize', fit); };
+    const fit = () => go(at, false);
+    d.addEventListener('click', e => {
+      const b = e.target.closest('[data-lb]');
+      if (b) { if (b.dataset.lb === 'close') shut(); else go(at + (b.dataset.lb === 'next' ? 1 : -1)); return; }
+      if (!e.target.closest('img')) shut();
+    });
+    d.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+    });
     d.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+    addEventListener('resize', fit);
     document.body.appendChild(d); d.showModal();
+    go(at, false);
   }
   async function shrinkPhoto(file) {
     if (file.size > 25e6) throw new Error('That photo is over 25 MB. Choose a smaller one.');
@@ -1569,7 +1619,8 @@
     if (vp) { toggleVoice(vp.closest('.ims-voice')); return; }
     const vt = e.target.closest('.ims-voice-track');
     if (vt) { seekVoice(vt.closest('.ims-voice'), e); return; }
-    if (e.target.closest('[data-act="attach"]')) { if (!S.editing) panel.querySelector('.ims-file')?.click(); return; }
+    if (e.target.closest('[data-act="attach"]')) { if (!S.editing) panel.querySelector('.ims-file:not(.ims-cam)')?.click(); return; }
+    if (e.target.closest('[data-act="camera"]')) { if (!S.editing) panel.querySelector('.ims-cam')?.click(); return; }
     if (e.target.closest('[data-act="unattach"]')) { dropAttach(S.thread); return; }
     const mo = e.target.closest('[data-media-open]');
     if (mo) { viewMedia(mo.dataset.mediaOpen); return; }
@@ -1604,7 +1655,7 @@
   const mediaFiles = list => [...(list || [])].filter(f => /^(image|video)\//.test(f.type || '') || /\.(jpe?g|png|webp|gif|heic|mp4|mov|webm)$/i.test(f.name || '') || FILE_EXT.test(f.name || ''));
   function attachFrom(files) {
     const media = mediaFiles(files);
-    if (!media.length) { S.err = 'You can send photos, videos, and PDF, Word, Excel, PowerPoint, text, CSV, ZIP, DWG or DXF files.'; render(); return; }
+    if (!media.length) { S.err = 'You can send photos, videos, and PDF, Word, Excel, PowerPoint, text, CSV, ZIP, DWG, DXF or APK files.'; render(); return; }
     pickMedia(S.thread, media[0]).then(() => {
       if (media.length > 1) { S.err = 'One photo or video at a time: the first one was attached.'; render(); }
     });
