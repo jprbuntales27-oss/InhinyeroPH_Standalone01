@@ -143,6 +143,16 @@ input[aria-invalid=true]{border-color:#dc2626}
   const A = () => window.IPH_ACCOUNT || null;
   const route = () => (window.IPH_ROUTE ? window.IPH_ROUTE.hash : location.hash) || '';
   const open = () => !signedIn && !OPEN_ROUTES.includes(route().split('?')[0]);
+  // Signed out, /plans opens the stand-alone pricing page (/pricing), which anyone can read, instead of the sign-in
+  // page. Not while this browser still says it is signed in: pricing.html sends a member back to /plans, so that would
+  // go round in circles (account.js turns the hint off once the server says the session has ended).
+  function toPricing() {
+    if (signedIn || route().split('?')[0] !== '#plans') return false;
+    let h = ''; try { h = localStorage.getItem('iph_member_session') || ''; } catch (_) {}
+    if (h === 'true') return false;
+    location.replace('/pricing' + location.search);
+    return true;
+  }
 
   function style() {
     const s = document.createElement('style');
@@ -266,7 +276,7 @@ input[aria-invalid=true]{border-color:#dc2626}
     } else { inertSet.forEach(c => { c.inert = false; }); inertSet = []; }
   }
   function update() {
-    if (!document.body) return;
+    if (toPricing() || !document.body) return;
     build();
     const show = open();
     const was = !el.hidden;
@@ -278,6 +288,7 @@ input[aria-invalid=true]{border-color:#dc2626}
   }
 
   // ---------------------------------------------------------------- start
+  if (toPricing()) return;
   style();
   if (!signedIn) root.classList.add('iph-gate-pending', 'iph-gated');
   if (document.body) update(); else document.addEventListener('DOMContentLoaded', update, { once: true });
