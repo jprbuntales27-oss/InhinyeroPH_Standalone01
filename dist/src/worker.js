@@ -2172,7 +2172,10 @@ async function dmRoute(req, env, url, path, method) {
       WHERE f.id = ? AND x.deleted = 0 AND x.media_id = f.id`).bind(m[1]).first();
     if (!row) fail(404, 'That photo or video is no longer available.');
     await dmThreadFor(env, user, row.thread_id);
-    const dl = row.kind === 'file' ? { 'Content-Disposition': `attachment; filename="${String(row.name || 'file').replace(/[^\x20-\x7e]|["\\]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(row.name || 'file')}` } : {};
+    // Files always download; a photo or video downloads (instead of opening) with ?download=1, from the viewer's Download.
+    const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov', 'audio/webm': 'webm', 'audio/mp4': 'm4a', 'audio/ogg': 'ogg' }[row.mime] || 'bin';
+    const fname = row.kind === 'file' ? row.name || 'file' : q.get('download') ? `InhinyeroPH-${row.kind}-${new Date(row.created_at || Date.now()).toISOString().slice(0, 10)}-${row.id.slice(-6)}.${ext}` : '';
+    const dl = fname ? { 'Content-Disposition': `attachment; filename="${String(fname).replace(/[^\x20-\x7e]|["\\]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(fname)}` } : {};
     return serveR2(req, env, `dm/${row.id}`, row.mime, row.bytes, 'private, max-age=86400', dl);
   }
 

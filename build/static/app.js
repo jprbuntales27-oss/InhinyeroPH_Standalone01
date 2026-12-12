@@ -21,6 +21,14 @@
   const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/i.test(ua);
   const nativeApp = /InhinyeroPHApp\//.test(ua);
+
+  // iPhone and iPad: Safari zooms the page in when a text box with text under 16 px is tapped, and leaves it zoomed, so
+  // the page ends up wider than the screen. maximum-scale=1 stops that automatic zoom; on iOS people can still pinch to
+  // zoom. (Android does not auto-zoom, and there maximum-scale would block pinch zoom, so it is left alone.)
+  if (isIOS) {
+    const vp = document.querySelector('meta[name="viewport"]');
+    if (vp && !/maximum-scale/.test(vp.content)) vp.content = vp.content + ', maximum-scale=1';
+  }
   const inApp = /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Snapchat|Twitter/i.test(ua);
   const standalone = () => nativeApp || (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches))
     || navigator.standalone === true;

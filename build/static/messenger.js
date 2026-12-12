@@ -25,6 +25,8 @@
     copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.2a1.7 1.7 0 0 0-1.7-1.7H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
     next: '<path d="M9 5l7 7-7 7"/>',
+    download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+    expand: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',
     camera: '<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
     send: '<path d="M4 12 20 4l-4 16-4-7-8-1Z" fill="currentColor" stroke="none"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
@@ -53,7 +55,13 @@
   ];
   const ico = n => `<svg class="ims-i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
-  async function api(method, path, body) {
+  async function api(method, path, body, again) {
+    // A read that meets a passing server or network hiccup is tried once more before it shows an error.
+    // (Writes are not repeated: the first try may have gone through.)
+    if (method === 'GET' && !again) {
+      try { return await api(method, path, body, true); }
+      catch (e) { if (e.status && e.status < 500) throw e; await new Promise(r => setTimeout(r, 700)); return api(method, path, body, true); }
+    }
     const r = await fetch(path, {
       method, credentials: 'same-origin',
       headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined,
@@ -1006,42 +1014,53 @@
     const md = m.media, up = m.pending && md.local ? `<span class="ims-up"><span data-up="${esc(m.id)}" style="width:${Math.round((md.progress || 0) * 100)}%"></span></span>` : '';
     if (md.kind === 'voice') return voiceHtml(m);
     if (md.kind === 'file') return fileHtml(m);
-    if (md.kind === 'video') return `<span class="ims-media" style="${mediaBox(md)}"><video src="${esc(mediaUrl(md))}" controls playsinline preload="metadata" aria-label="Video"></video>${up}</span>`;
+    if (md.kind === 'video') return `<span class="ims-media" style="${mediaBox(md)}"><video src="${esc(mediaUrl(md))}" controls playsinline preload="metadata" aria-label="Video"></video>${md.local ? '' : `<button type="button" class="ims-media-full" data-media-open="${esc(md.id)}" aria-label="Open video full screen" title="Full screen and download">${ico('expand')}</button>`}${up}</span>`;
     return `<button type="button" class="ims-media" style="${mediaBox(md)}" ${md.local ? '' : `data-media-open="${esc(md.id)}"`} aria-label="Open photo" title="${esc(fullTime(m.created))}"><img src="${esc(mediaUrl(md))}" alt="Photo" loading="lazy">${up}</button>`;
   }
-  // The photo viewer: every photo of the open conversation, oldest first, side by side. Swipe (or scroll) left and right,
-  // or use the arrows and the arrow keys; the counter shows where you are. Tap beside the photo or press Esc to close.
+  // The photo and video viewer: every photo and video of the open conversation, oldest first, side by side. Swipe (or
+  // scroll) left and right, or use the arrows and the arrow keys; the counter shows where you are. Download saves the one
+  // shown. Tap beside it or press Esc to close.
   function viewMedia(id) {
     document.querySelector('dialog.ims-lightbox')?.remove();
     const t = S.thread;
-    const all = t ? [...t.messages.values()].filter(m => m.media && m.media.kind === 'photo' && !m.media.local && !m.deleted).sort((a, b) => a.created - b.created).map(m => m.media.id) : [];
-    const ids = all.includes(id) ? all : [id];
-    let at = ids.indexOf(id);
+    const all = t ? [...t.messages.values()].filter(m => m.media && (m.media.kind === 'photo' || m.media.kind === 'video') && !m.media.local && !m.deleted)
+      .sort((a, b) => a.created - b.created).map(m => m.media) : [];
+    const items = all.some(x => x.id === id) ? all : [{ id, kind: 'photo' }];
+    let at = items.findIndex(x => x.id === id);
+    const src = x => '/api/dm/media/' + encodeURIComponent(x.id);
     const d = document.createElement('dialog');
     d.className = 'ims-lightbox';
-    d.setAttribute('aria-label', 'Photos');
-    const many = ids.length > 1;
-    d.innerHTML = `<div class="ims-lb-track">${ids.map((x, i) => `<div class="ims-lb-slide"><img src="/api/dm/media/${encodeURIComponent(x)}" alt="Photo ${i + 1} of ${ids.length}" ${Math.abs(i - at) > 1 ? 'loading="lazy"' : ''} draggable="false"></div>`).join('')}</div>
-      <button type="button" class="ims-lb-close" data-lb="close" aria-label="Close photo">${ico('close')}</button>
-      ${many ? `<button type="button" class="ims-lb-nav ims-lb-prev" data-lb="prev" aria-label="Previous photo">${ico('back')}</button>
-      <button type="button" class="ims-lb-nav ims-lb-next" data-lb="next" aria-label="Next photo">${ico('next')}</button><span class="ims-lb-count" aria-live="polite"></span>` : ''}`;
-    const track = d.querySelector('.ims-lb-track');
+    d.setAttribute('aria-label', 'Photos and videos');
+    const many = items.length > 1;
+    d.innerHTML = `<div class="ims-lb-track">${items.map((x, i) => `<div class="ims-lb-slide">${x.kind === 'video'
+        ? `<video src="${src(x)}" controls playsinline preload="${i === at ? 'auto' : 'none'}" aria-label="Video ${i + 1} of ${items.length}"></video>`
+        : `<img src="${src(x)}" alt="Photo ${i + 1} of ${items.length}" ${Math.abs(i - at) > 1 ? 'loading="lazy"' : ''} draggable="false">`}</div>`).join('')}</div>
+      <div class="ims-lb-top"><a class="ims-lb-btn" data-lb="download" href="#" aria-label="Download" title="Download">${ico('download')}</a><button type="button" class="ims-lb-btn" data-lb="close" aria-label="Close">${ico('close')}</button></div>
+      ${many ? `<button type="button" class="ims-lb-btn ims-lb-nav ims-lb-prev" data-lb="prev" aria-label="Previous">${ico('back')}</button>
+      <button type="button" class="ims-lb-btn ims-lb-nav ims-lb-next" data-lb="next" aria-label="Next">${ico('next')}</button><span class="ims-lb-count" aria-live="polite"></span>` : ''}`;
+    const track = d.querySelector('.ims-lb-track'), dl = d.querySelector('[data-lb="download"]');
     const show = () => {
+      const x = items[at];
+      dl.href = src(x) + '?download=1';
+      dl.setAttribute('aria-label', x.kind === 'video' ? 'Download video' : 'Download photo'); dl.title = dl.getAttribute('aria-label');
+      // Only the video on screen plays.
+      d.querySelectorAll('video').forEach((v, i) => { if (v.closest('.ims-lb-slide') !== track.children[at]) v.pause(); });
       if (!many) return;
-      d.querySelector('.ims-lb-count').textContent = `${at + 1} / ${ids.length}`;
+      d.querySelector('.ims-lb-count').textContent = `${at + 1} / ${items.length}`;
       d.querySelector('.ims-lb-prev').hidden = at === 0;
-      d.querySelector('.ims-lb-next').hidden = at === ids.length - 1;
+      d.querySelector('.ims-lb-next').hidden = at === items.length - 1;
     };
-    const go = (i, smooth = true) => { at = Math.max(0, Math.min(ids.length - 1, i)); track.scrollTo({ left: at * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); show(); };
+    const go = (i, smooth = true) => { at = Math.max(0, Math.min(items.length - 1, i)); track.scrollTo({ left: at * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); show(); };
     track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (i !== at) { at = i; show(); } }, { passive: true });
-    const shut = () => { if (d.open) d.close(); d.remove(); removeEventListener('resize', fit); };
     const fit = () => go(at, false);
+    const shut = () => { d.querySelectorAll('video').forEach(v => v.pause()); if (d.open) d.close(); d.remove(); removeEventListener('resize', fit); };
     d.addEventListener('click', e => {
       const b = e.target.closest('[data-lb]');
-      if (b) { if (b.dataset.lb === 'close') shut(); else go(at + (b.dataset.lb === 'next' ? 1 : -1)); return; }
-      if (!e.target.closest('img')) shut();
+      if (b) { if (b.dataset.lb === 'download') return; e.preventDefault(); if (b.dataset.lb === 'close') shut(); else go(at + (b.dataset.lb === 'next' ? 1 : -1)); return; }
+      if (!e.target.closest('img, video')) shut();
     });
     d.addEventListener('keydown', e => {
+      if (e.target.closest('video')) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
     });

@@ -314,17 +314,22 @@ dialog.ims-lightbox::backdrop { background: rgba(0,0,0,.9); }
 .ims-lb-track { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; }
 .ims-lb-track::-webkit-scrollbar { display: none; }
 .ims-lb-slide { flex: 0 0 100%; height: 100%; display: grid; place-items: center; scroll-snap-align: center; scroll-snap-stop: always; }
-dialog.ims-lightbox img { display: block; max-width: 96vw; max-height: 88dvh; border-radius: 10px; user-select: none; -webkit-user-drag: none; }
-dialog.ims-lightbox button { position: fixed; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; display: grid; place-items: center; cursor: pointer; }
-dialog.ims-lightbox button:hover { background: rgba(255,255,255,.28); }
-dialog.ims-lightbox button[hidden] { display: none; }
-dialog.ims-lightbox button .ims-i { width: 22px; height: 22px; }
-.ims-lb-close { top: 16px; right: 16px; }
+dialog.ims-lightbox img, dialog.ims-lightbox video { display: block; max-width: 96vw; max-height: 84dvh; border-radius: 10px; user-select: none; -webkit-user-drag: none; }
+dialog.ims-lightbox video { background: #000; }
+.ims-lb-btn { position: fixed; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff !important; display: grid; place-items: center; cursor: pointer; text-decoration: none; }
+.ims-lb-btn:hover { background: rgba(255,255,255,.28); }
+.ims-lb-btn[hidden] { display: none; }
+.ims-lb-btn .ims-i { width: 22px; height: 22px; }
+.ims-lb-top { position: fixed; top: max(16px, env(safe-area-inset-top)); right: 16px; display: flex; gap: 10px; }
+.ims-lb-top .ims-lb-btn { position: static; }
 .ims-lb-nav { top: 50%; transform: translateY(-50%); }
 .ims-lb-prev { left: 16px; }
 .ims-lb-next { right: 16px; }
-.ims-lb-count { position: fixed; top: 26px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; font-weight: 600; background: rgba(0,0,0,.45); padding: 3px 10px; border-radius: 999px; }
+.ims-lb-count { position: fixed; top: max(26px, calc(env(safe-area-inset-top) + 10px)); left: 16px; color: #fff; font-size: 14px; font-weight: 600; background: rgba(0,0,0,.45); padding: 3px 10px; border-radius: 999px; }
 @media (pointer: coarse) { .ims-lb-nav { display: none !important; } }
+.ims-media { position: relative; }
+.ims-media-full { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(0,0,0,.5); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.ims-media-full .ims-i { width: 16px; height: 16px; }
 .ims-cam-btn .ims-i { width: 22px; height: 22px; }
 
 /* Voice messages */
