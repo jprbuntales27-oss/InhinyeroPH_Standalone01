@@ -26,6 +26,8 @@
     back: '<path d="M15 5l-7 7 7 7"/>',
     next: '<path d="M9 5l7 7-7 7"/>',
     download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+    zoomin: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4M11 8v6M8 11h6"/>',
+    zoomout: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4M8 11h6"/>',
     expand: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',
     camera: '<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
     send: '<path d="M4 12 20 4l-4 16-4-7-8-1Z" fill="currentColor" stroke="none"/>',
@@ -1035,12 +1037,101 @@
     d.innerHTML = `<div class="ims-lb-track">${items.map((x, i) => `<div class="ims-lb-slide">${x.kind === 'video'
         ? `<video src="${src(x)}" controls playsinline preload="${i === at ? 'auto' : 'none'}" aria-label="Video ${i + 1} of ${items.length}"></video>`
         : `<img src="${src(x)}" alt="Photo ${i + 1} of ${items.length}" ${Math.abs(i - at) > 1 ? 'loading="lazy"' : ''} draggable="false">`}</div>`).join('')}</div>
-      <div class="ims-lb-top"><a class="ims-lb-btn" data-lb="download" href="#" aria-label="Download" title="Download">${ico('download')}</a><button type="button" class="ims-lb-btn" data-lb="close" aria-label="Close">${ico('close')}</button></div>
+      <div class="ims-lb-top"><button type="button" class="ims-lb-btn ims-lb-zoom" data-lb="zoomout" aria-label="Zoom out" title="Zoom out">${ico('zoomout')}</button><button type="button" class="ims-lb-btn ims-lb-zoom" data-lb="zoomin" aria-label="Zoom in" title="Zoom in">${ico('zoomin')}</button><a class="ims-lb-btn" data-lb="download" href="#" aria-label="Download" title="Download">${ico('download')}</a><button type="button" class="ims-lb-btn" data-lb="close" aria-label="Close">${ico('close')}</button></div>
       ${many ? `<button type="button" class="ims-lb-btn ims-lb-nav ims-lb-prev" data-lb="prev" aria-label="Previous">${ico('back')}</button>
       <button type="button" class="ims-lb-btn ims-lb-nav ims-lb-next" data-lb="next" aria-label="Next">${ico('next')}</button><span class="ims-lb-count" aria-live="polite"></span>` : ''}`;
     const track = d.querySelector('.ims-lb-track'), dl = d.querySelector('[data-lb="download"]');
+    // Zoom (photos): pinch with two fingers, double-tap or double-click, the mouse wheel, the + and − buttons or keys.
+    // Zoomed in, one finger or the mouse drags the photo around and swiping to the next photo pauses until you zoom out.
+    const MAXZ = 5, Z = { s: 1, x: 0, y: 0, img: null };
+    const zimg = () => track.children[at] && track.children[at].querySelector('img');
+    const clampZ = () => {
+      const im = Z.img; if (!im) return;
+      const w = im.offsetWidth, h = im.offsetHeight, vw = track.clientWidth, vh = track.clientHeight;
+      const mx = Math.max(0, (w * Z.s - vw) / 2), my = Math.max(0, (h * Z.s - vh) / 2);
+      Z.x = Math.max(-mx, Math.min(mx, Z.x)); Z.y = Math.max(-my, Math.min(my, Z.y));
+    };
+    const applyZ = (anim) => {
+      const im = Z.img; if (!im) return;
+      if (Z.s <= 1.01) { Z.s = 1; Z.x = 0; Z.y = 0; }
+      clampZ();
+      im.style.transition = anim ? 'transform .2s ease' : 'none';
+      im.style.transform = Z.s === 1 ? '' : `translate(${Z.x}px, ${Z.y}px) scale(${Z.s})`;
+      const zoomed = Z.s > 1;
+      d.classList.toggle('ims-lb-zoomed', zoomed);
+      track.style.overflowX = zoomed ? 'hidden' : '';
+      const zo = d.querySelector('[data-lb="zoomout"]'), zi = d.querySelector('[data-lb="zoomin"]');
+      zo.disabled = !zoomed; zi.disabled = Z.s >= MAXZ;
+    };
+    // Zoom to scale s, keeping the screen point (cx, cy) where it is.
+    const zoomTo = (s, cx, cy, anim) => {
+      const im = Z.img = zimg(); if (!im) return;
+      s = Math.max(1, Math.min(MAXZ, s));
+      const r = track.getBoundingClientRect();
+      const px = (cx ?? r.left + r.width / 2) - (r.left + r.width / 2), py = (cy ?? r.top + r.height / 2) - (r.top + r.height / 2);
+      const k = s / Z.s;
+      Z.x = px - (px - Z.x) * k; Z.y = py - (py - Z.y) * k; Z.s = s;
+      applyZ(anim);
+    };
+    const resetZ = () => { if (Z.img) { Z.img.style.transform = ''; Z.img.style.transition = ''; } Z.s = 1; Z.x = 0; Z.y = 0; Z.img = zimg(); applyZ(false); };
+    const pts = new Map(); let pinch = null, drag = null, lastTap = 0, moved = false, lastKind = 'mouse';
+    track.addEventListener('pointerdown', e => {
+      lastKind = e.pointerType;
+      if (!e.target.closest('img')) return;
+      Z.img = zimg();
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      moved = false;
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: Z.s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, x: Z.x, y: Z.y };
+        drag = null;
+      } else if (Z.s > 1) { drag = { x: e.clientX, y: e.clientY, ox: Z.x, oy: Z.y }; e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId); }
+    });
+    track.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && pts.size >= 2) {
+        e.preventDefault();
+        const [a, b] = [...pts.values()];
+        const s = Math.max(1, Math.min(MAXZ, pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.dist));
+        const r = track.getBoundingClientRect(), ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+        const k = s / pinch.s, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        // Scale about where the fingers started, and follow the fingers as they move.
+        Z.x = (pinch.cx - ox) - ((pinch.cx - ox) - pinch.x) * k + (mx - pinch.cx);
+        Z.y = (pinch.cy - oy) - ((pinch.cy - oy) - pinch.y) * k + (my - pinch.cy);
+        Z.s = s; moved = true; applyZ(false);
+      } else if (drag) {
+        e.preventDefault();
+        Z.x = drag.ox + e.clientX - drag.x; Z.y = drag.oy + e.clientY - drag.y;
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 4) moved = true;
+        applyZ(false);
+      }
+    });
+    const up = e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.delete(e.pointerId);
+      if (pts.size < 2) pinch = null;
+      if (!pts.size) {
+        drag = null;
+        // Double-tap: zoom in to 2.5x where tapped, or back out.
+        if (e.type === 'pointerup' && e.pointerType !== 'mouse' && !moved && e.target.closest('img')) {
+          const now = Date.now();
+          if (now - lastTap < 300) { lastTap = 0; zoomTo(Z.s > 1 ? 1 : 2.5, e.clientX, e.clientY, true); }
+          else lastTap = now;
+        }
+      } else if (Z.s > 1) { const [a] = [...pts.values()]; drag = { x: a.x, y: a.y, ox: Z.x, oy: Z.y }; }
+    };
+    track.addEventListener('pointerup', up); track.addEventListener('pointercancel', up);
+    track.addEventListener('dblclick', e => { if (lastKind === 'mouse' && e.target.closest('img')) zoomTo(Z.s > 1 ? 1 : 2.5, e.clientX, e.clientY, true); });
+    track.addEventListener('wheel', e => {
+      if (!e.target.closest('img') || (Math.abs(e.deltaX) > Math.abs(e.deltaY) && !e.ctrlKey)) return;   // sideways: next photo
+      e.preventDefault();
+      zoomTo(Z.s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), e.clientX, e.clientY, false);
+    }, { passive: false });
     const show = () => {
+      resetZ();
       const x = items[at];
+      d.querySelectorAll('.ims-lb-zoom').forEach(b => { b.hidden = x.kind !== 'photo'; });
       dl.href = src(x) + '?download=1';
       dl.setAttribute('aria-label', x.kind === 'video' ? 'Download video' : 'Download photo'); dl.title = dl.getAttribute('aria-label');
       // Only the video on screen plays.
@@ -1052,16 +1143,28 @@
     };
     const go = (i, smooth = true) => { at = Math.max(0, Math.min(items.length - 1, i)); track.scrollTo({ left: at * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); show(); };
     track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (i !== at) { at = i; show(); } }, { passive: true });
-    const fit = () => go(at, false);
+    const fit = () => { resetZ(); go(at, false); };
     const shut = () => { d.querySelectorAll('video').forEach(v => v.pause()); if (d.open) d.close(); d.remove(); removeEventListener('resize', fit); };
     d.addEventListener('click', e => {
       const b = e.target.closest('[data-lb]');
-      if (b) { if (b.dataset.lb === 'download') return; e.preventDefault(); if (b.dataset.lb === 'close') shut(); else go(at + (b.dataset.lb === 'next' ? 1 : -1)); return; }
-      if (!e.target.closest('img, video')) shut();
+      if (b) {
+        if (b.dataset.lb === 'download') return;
+        e.preventDefault();
+        if (b.dataset.lb === 'close') shut();
+        else if (b.dataset.lb === 'zoomin') zoomTo(Z.s * 1.6, null, null, true);
+        else if (b.dataset.lb === 'zoomout') zoomTo(Z.s / 1.6, null, null, true);
+        else go(at + (b.dataset.lb === 'next' ? 1 : -1));
+        return;
+      }
+      if (!e.target.closest('img, video') && Z.s === 1) shut();
     });
     d.addEventListener('keydown', e => {
       if (e.target.closest('video')) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomTo(Z.s * 1.6, null, null, true); }
+      else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomTo(Z.s / 1.6, null, null, true); }
+      else if (e.key === '0') { e.preventDefault(); zoomTo(1, null, null, true); }
+      else if (Z.s > 1 && e.key.startsWith('Arrow')) { e.preventDefault(); const k = 60; Z.x += e.key === 'ArrowLeft' ? k : e.key === 'ArrowRight' ? -k : 0; Z.y += e.key === 'ArrowUp' ? k : e.key === 'ArrowDown' ? -k : 0; applyZ(true); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
     });
     d.addEventListener('cancel', e => { e.preventDefault(); shut(); });

@@ -322,6 +322,12 @@ dialog.ims-lightbox video { background: #000; }
 .ims-lb-btn .ims-i { width: 22px; height: 22px; }
 .ims-lb-top { position: fixed; top: max(16px, env(safe-area-inset-top)); right: 16px; display: flex; gap: 10px; }
 .ims-lb-top .ims-lb-btn { position: static; }
+.ims-lb-btn:disabled { opacity: .35; cursor: default; }
+dialog.ims-lightbox img { touch-action: pan-x; transform-origin: center center; will-change: transform; }
+dialog.ims-lightbox.ims-lb-zoomed img { touch-action: none; cursor: grab; }
+dialog.ims-lightbox.ims-lb-zoomed img:active { cursor: grabbing; }
+dialog.ims-lightbox.ims-lb-zoomed .ims-lb-nav, dialog.ims-lightbox.ims-lb-zoomed .ims-lb-count { opacity: 0; pointer-events: none; }
+dialog.ims-lightbox.ims-lb-zoomed .ims-lb-slide { overflow: visible; }
 .ims-lb-nav { top: 50%; transform: translateY(-50%); }
 .ims-lb-prev { left: 16px; }
 .ims-lb-next { right: 16px; }
