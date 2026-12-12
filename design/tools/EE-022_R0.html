@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script>
+<script>window.IPH_TOOL={"id": "tx", "name": "Transformer Calculator", "slug": "transformer-calculator", "categoryName": "Equipment & motors"};</script>
+<script src="../assets/2.js"></script>
+<script src="../assets/6.js"></script>
+<script src="../assets/8.js"></script>
+<script src="../assets/20.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/19.js"></script>
+<script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="../assets/21.js";</script>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformer Calculator | Engineering Tools</title>
+<link rel="icon" type="image/png" href="../assets/4.png">
+<style>
+:root{
+  --bg:#FFFFFF; --card:#FFFFFF; --ink:#344B70; --ink2:#596579; --ink3:#657082;
+  --line:#E5E7EB; --line2:#E5E7EB; --field:#FFFFFF;
+  --brand:#344B70; --brand-ink:#344B70; --brand-soft:#DCE8F8; --slate:#344B70;
+  --ok:#1f8a5b; --ok-soft:#e6f4ec; --warn:#b06a00; --warn-soft:#fdf3dc; --bad:#c0392b; --bad-soft:#fbe9e6;
+  --blue:#344B70;
+  --shadow:0 1px 2px rgba(20,20,20,.05),0 6px 20px rgba(20,20,20,.05);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+[data-theme="dark"]{
+  --bg:#15171b; --card:#1e2127; --ink:#eceef1; --ink2:#a9b0bb; --ink3:#7b828d;
+  --line:#343943; --line2:#2a2e36; --field:#262a32;
+  --brand:#d6a06b; --brand-ink:#e0b283; --brand-soft:#33291f; --slate:#c9ced6;
+  --ok:#4cc38a; --ok-soft:#18301f; --warn:#e7a93c; --warn-soft:#352a12; --bad:#f0796b; --bad-soft:#3a1d19;
+  --blue:#6ea8e6;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 20px 60px}
+button,input,select{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- app bar ---------- */
+.appbar{position:sticky;top:0;z-index:20;background:#344B70;border-bottom:2px solid #344B70;color:#FFFFFF;display:flex;align-items:center;gap:10px;padding:7px 14px;flex-wrap:wrap}
+.appbar .ico{width:34px;height:34px;border-radius:8px;display:block;flex:none}
+.appbar .name{font-weight:800;letter-spacing:.04em;font-size:16px;text-transform:uppercase;margin-right:6px;white-space:nowrap}
+.appbar .tab{background:#FFFFFF;color:#344B70;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.appbar .sp{flex:1}
+.appbar .btn{background:#FFFFFF;color:#344B70;border-color:#FFFFFF;border-radius:7px;padding:6px 11px}
+.appbar .btn:hover{background:#FFFFFF;border-color:#FBF2DC}
+.appbar .btn.gold{background:#c4986b;border-color:#c4986b;color:#FFFFFF}
+.appbar .btn.gold:hover{background:#344B70;border-color:#344B70}
+.appbar .sw{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#8f97a6;margin-left:4px}
+.appbar .sw b.on{color:#FFFFFF}
+.appbar .sw button{width:38px;height:20px;border-radius:999px;border:0;background:#c4986b;position:relative;cursor:pointer;padding:0}
+.appbar .sw button::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;transition:transform .15s}
+.appbar .sw button[aria-checked="true"]::after{transform:translateX(18px)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#344B70;color:#FFFFFF;padding:8px 14px;border-radius:9px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#toast.show{opacity:1}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 13px;cursor:pointer;font-weight:600;font-size:13px}
+.btn:hover{border-color:var(--brand)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+
+/* ---------- calculation sheet header ---------- */
+.sheet{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--brand);box-shadow:var(--shadow);margin-bottom:18px;
+  display:grid;grid-template-columns:200px 1fr 250px}
+.sheet>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.h-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px}
+.h-logo .chip{background:#FFFFFF;border-radius:6px;padding:6px 8px;display:flex}
+.h-logo img{max-width:160px;max-height:78px;display:block}
+.h-logo button{font-size:12px;padding:4px 10px;font-weight:600}
+.h-title{padding:14px 18px;display:flex;flex-direction:column;justify-content:center}
+.h-title .eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.h-title h1{margin:4px 0 2px;font-size:25px;line-height:1.15;letter-spacing:-.01em}
+.h-title .sub{font-size:12.5px;color:var(--ink2)}
+.h-meta{border-right:0!important;display:grid;grid-template-columns:92px 1fr}
+.h-meta label,.h-meta input{border-bottom:1px solid var(--line);padding:6px 10px;min-height:31px}
+.h-meta label{color:var(--ink2);font-size:12.5px;border-right:1px solid var(--line);display:flex;align-items:center}
+.h-meta label:nth-last-of-type(1),.h-meta input:last-child{border-bottom:0}
+.h-meta input{font-family:var(--mono);font-size:12.5px}
+.h-meta input.txt{font-family:inherit;font-weight:600}
+.sheet input{border:0;background:transparent;width:100%;min-width:0}
+.sheet input::placeholder{color:var(--ink3)}
+.h-sign{grid-column:1/-1;border-right:0!important;border-bottom:0!important;display:grid;grid-template-columns:200px 1fr 1fr 250px}
+.h-sign>div{padding:7px 12px 9px;border-right:1px solid var(--line)}
+.h-sign>div:last-child{border-right:0}
+.h-sign span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.h-sign input{font-weight:700;font-size:14px;padding:1px 0}
+
+/* ---------- layout ---------- */
+.grid{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}
+.card h2{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:8px}
+.card h2 .pill{margin-left:auto}
+.stack{display:flex;flex-direction:column;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sec{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:16px 0 8px;font-weight:700}
+.sec:first-child{margin-top:0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.f label{display:block;font-size:12px;color:var(--ink2);margin-bottom:3px}
+.f label small{color:var(--ink3)}
+.f input,.f select{width:100%;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:7px 9px;min-width:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1px solid var(--line);background:var(--field);border-radius:9px;padding:9px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink);box-shadow:inset 0 0 0 1px var(--brand)}
+.hide{display:none!important}
+.vg{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:12px;color:var(--ink2)}
+.vg svg{flex:none}
+
+/* ---------- results ---------- */
+.banner{border-radius:12px;padding:12px 16px;border:1px solid;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.banner b{font-size:15px}
+.banner .d{font-size:12.5px;opacity:.9}
+.banner.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.banner.warn{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.banner.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.msgs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.msgs li{font-size:12.5px;border-radius:9px;padding:7px 11px;border:1px solid var(--line);background:var(--card);color:var(--ink2)}
+.msgs li.warn{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.msgs li.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:5px 14px;font-size:13px}
+.kv dt{color:var(--ink2)} .kv dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.kv dd.big{font-size:17px;color:var(--brand-ink)}
+.pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{font-size:11.5px;color:var(--ink2);font-weight:600;text-align:left;border-bottom:1px solid var(--line);padding:5px 6px}
+table.t td{padding:6px;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums}
+table.t tr:last-child td{border-bottom:0}
+table.t .r{text-align:right;white-space:nowrap} table.t td.s{color:var(--ink2);font-size:12px}
+table.t tr.hl td{background:var(--brand-soft);font-weight:600}
+.gauge{text-align:center}
+.gauge .v{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.gauge .c{font-size:12px;color:var(--ink2)}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:4px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+details.steps summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px}
+details.steps summary::-webkit-details-marker{display:none}
+details.steps summary::after{content:"▾";margin-left:auto;color:var(--ink2)}
+details.steps[open] summary::after{content:"▴"}
+ol.st{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
+ol.st li{counter-increment:s;border-top:1px solid var(--line2);padding:9px 0 9px 34px;position:relative}
+ol.st li::before{content:counter(s);position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-ink);font-size:11.5px;font-weight:700;display:grid;place-items:center}
+ol.st b{display:block;font-size:13px}
+ol.st code{display:block;font-family:var(--mono);font-size:12px;color:var(--ink2);white-space:pre-wrap;margin-top:2px}
+ol.st code.res{color:var(--ink);font-weight:600}
+.notes{font-size:12px;color:var(--ink2);margin:0;padding-left:18px}
+.notes li{margin:3px 0}
+.foot{margin-top:18px;font-size:11.5px;color:var(--ink3);text-align:center}
+
+@media screen and (max-width:980px){
+  .grid{grid-template-columns:1fr}
+  .sheet{grid-template-columns:150px 1fr}
+  .h-meta{grid-column:1/-1;border-right:0}
+  .h-sign{grid-template-columns:1fr 1fr}
+  .h-sign>div:nth-child(2){border-right:0}
+  .h-sign>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .h-title h1{font-size:20px}
+}
+@media screen and (max-width:760px){.appbar{position:static}}
+@media screen and (max-width:560px){.two,.fgrid{grid-template-columns:1fr}.wrap{padding:12px}}
+
+@media print{
+  @page{size:A4;margin:11mm}
+  :root,[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#111;--ink2:#444;--ink3:#777;--line:#bbb;--line2:#ddd;--field:#fff;
+    --brand:#344B70;--brand-ink:#01605C;--brand-soft:#E2F4F2;--ok:#136b44;--ok-soft:#e6f4ec;--warn:#8a5300;--warn-soft:#fdf3dc;--bad:#a52a1e;--bad-soft:#fbe9e6;--blue:#2f6fb5;--shadow:none}
+  body{font-size:10.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  .noprint{display:none!important}
+  .grid,.stack{display:block}
+  .card,.banner,.msgs,.two{margin-bottom:9px}
+  .two .card{margin-bottom:0}
+  .card,.banner{break-inside:avoid;box-shadow:none}
+  .card{padding:9px 12px;border-radius:6px}
+  details.steps{break-inside:auto}
+  .fgrid{grid-template-columns:repeat(4,1fr);gap:6px 10px}
+  .f input,.f select{padding:3px 6px;border-radius:4px}
+  .sheet{grid-template-columns:150px 1fr 215px;margin-bottom:10px}
+  .h-sign{grid-template-columns:150px 1fr 1fr 215px}
+  .h-title h1{font-size:19px}
+  .h-logo img{max-width:125px}
+  ol.st li{break-inside:avoid;padding-top:5px;padding-bottom:5px}
+  details.steps summary::after{content:""}
+}
+</style>
+<link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a><div class="iph-tool-label">Transformer Calculator</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details><button class="iph-theme" type="button" aria-label="Switch color theme">◐</button></div></div>
+<header class="appbar noprint">
+  
+  <span class="name">Transformer Calculator</span>
+  <span class="tab">Calculation Sheet</span>
+  <span class="sp"></span>
+  <button class="btn" id="printBtn" type="button">Print</button>
+  <button class="btn" id="openBtn" type="button">Open project</button>
+  <button class="btn gold" id="saveBtn" type="button" data-iph-output-hidden="true">Save project</button>
+  <button class="btn" id="csvBtn" type="button" data-iph-output-hidden="true">Export CSV</button>
+  <button class="btn" id="resetBtn" type="button">Reset</button>
+  <span class="sw"><b id="swL">LIGHT</b><button id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Dark mode"></button><b id="swD">DARK</b></span>
+  <input type="file" id="projFile" accept=".json,application/json" hidden>
+</header>
+<div id="toast" role="status"></div>
+<div class="wrap">
+
+  <!-- ================= CALCULATION SHEET HEADER ================= -->
+  <section class="sheet" aria-label="Calculation sheet header">
+    <div class="h-logo">
+      <span class="chip"><img id="logo" alt="Company logo" src="../assets/4.png"></span>
+      <button class="btn noprint" id="logoBtn" type="button">Replace Logo</button>
+      <input type="file" id="logoFile" accept="image/*" hidden>
+    </div>
+    <div class="h-title">
+      <div class="eyebrow">Calculation Sheet · Power Transformer</div>
+      <h1>Transformer Sizing &amp; Analysis Calculation</h1>
+      <div class="sub">Rated currents, impedance, fault contribution, losses, efficiency, voltage regulation, derating and protection sizing — per IEC 60076</div>
+    </div>
+    <div class="h-meta">
+      <label for="hProj">Project No.</label><input id="hProj" data-h placeholder="PRJ-xxxx">
+      <label for="hDoc">Doc. No.</label><input id="hDoc" data-h placeholder="CALC-E-xxx-xxx">
+      <label for="hRev">Revision</label><input id="hRev" data-h value="A">
+      <label for="hDate">Date</label><input id="hDate" data-h>
+      <label for="hStat">Status</label><input id="hStat" data-h class="txt" value="Issued for Review">
+    </div>
+    <div class="h-sign">
+      <div><span>Prepared</span><input id="hPrep" data-h value="JRB" aria-label="Prepared by"></div>
+      <div><span>Checked</span><input id="hChk" data-h aria-label="Checked by"></div>
+      <div><span>Approved</span><input id="hApp" data-h aria-label="Approved by"></div>
+      <div><span>Discipline</span><input id="hDisc" data-h value="Electrical" aria-label="Discipline"></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- ================= INPUTS ================= -->
+    <form class="card" id="form" autocomplete="off">
+      <div class="sec">Transformer type</div>
+      <div class="seg" id="typeSeg">
+        <button type="button" data-type="oil" aria-pressed="true">Oil-immersed</button>
+        <button type="button" data-type="dry" aria-pressed="false">Dry-type</button>
+      </div>
+
+      <div class="sec">Rating &amp; voltages</div>
+      <div class="fgrid">
+        <div class="f"><label for="S">Rating (kVA)</label><input id="S" type="number" min="1" step="any" value="1000" list="dlS"></div>
+        <div class="f"><label for="Vp">Primary voltage (V)</label><input id="Vp" type="number" min="1" step="any" value="13800" list="dlVp"></div>
+        <div class="f"><label for="Vs">Secondary voltage (V)</label><input id="Vs" type="number" min="1" step="any" value="400" list="dlVs"></div>
+        <div class="f"><label for="ph">Phases</label><select id="ph"><option value="3">Three phase</option><option value="1">Single phase</option></select></div>
+        <div class="f"><label for="fr">Frequency (Hz)</label><select id="fr"><option>60</option><option>50</option></select></div>
+        <div class="f"><label for="Z">Impedance (%) <small>blank = typical</small></label><input id="Z" type="number" min="0.1" step="any" value="5"></div>
+        <div class="f"><label for="P0">No-load loss P₀ (kW) <small>blank = typ.</small></label><input id="P0" type="number" min="0" step="any"></div>
+        <div class="f"><label for="Pk">Load loss P<sub>k</sub> (kW) <small>blank = typ.</small></label><input id="Pk" type="number" min="0" step="any"></div>
+      </div>
+      <datalist id="dlS"><option>100<option>160<option>250<option>315<option>400<option>500<option>630<option>800<option>1000<option>1250<option>1600<option>2000<option>2500<option>3150<option>4000<option>5000</datalist>
+      <datalist id="dlVp"><option>4160<option>6600<option>11000<option>13800<option>33000<option>34500</datalist>
+      <datalist id="dlVs"><option>380<option>400<option>415<option>480<option>690<option>4160</datalist>
+
+      <div class="sec">Configuration</div>
+      <div class="fgrid">
+        <div class="f"><label for="vg">Vector group</label><select id="vg">
+          <option>Dyn11</option><option>Dyn1</option><option>Dyn5</option><option>Yyn0</option><option>Dd0</option>
+          <option>Yd11</option><option>YNd11</option><option>YNd1</option><option>Yzn11</option><option>Dzn0</option></select></div>
+        <div class="f"><label for="cool">Cooling class</label><select id="cool"></select></div>
+        <div class="f hide" id="insWrap"><label for="ins">Insulation class</label><select id="ins">
+          <option value="60">A (60 K rise)</option><option value="75">E (75 K)</option><option value="80">B (80 K)</option>
+          <option value="100" selected>F (100 K)</option><option value="125">H (125 K)</option></select></div>
+      </div>
+      <div class="vg" id="vgBox"></div>
+
+      <div class="sec">Load &amp; environment</div>
+      <div class="fgrid">
+        <div class="f"><label for="load">Load demand (kVA)</label><input id="load" type="number" min="0" step="any" value="800"></div>
+        <div class="f"><label for="pf">Load power factor <small>lagging</small></label><input id="pf" type="number" min="0.1" max="1" step="0.01" value="0.85"></div>
+        <div class="f"><label for="Tdes">Design max. ambient (°C)</label><input id="Tdes" type="number" step="any" value="40"></div>
+        <div class="f"><label for="Tsite">Site max. ambient (°C)</label><input id="Tsite" type="number" step="any" value="55"></div>
+        <div class="f"><label for="alt">Altitude (m)</label><input id="alt" type="number" min="0" step="any" value="1500"></div>
+        <div class="f"><label for="meth">Derating method</label><select id="meth">
+          <option value="rise">IEC temperature-rise limits</option><option value="pct">Simplified % per K</option></select></div>
+        <div class="f hide" id="rateWrap"><label for="rate">Derating rate (% per K)</label><input id="rate" type="number" min="0" step="any" value="1.5"></div>
+      </div>
+
+      <div class="sec">Fault study</div>
+      <div class="fgrid">
+        <div class="f"><label for="Ssc">Source fault level (MVA) <small>blank = ∞ bus</small></label><input id="Ssc" type="number" min="0" step="any"></div>
+        <div class="f"><label for="cf">Voltage factor c</label><select id="cf">
+          <option value="1">1.00 (nominal)</option><option value="1.05">1.05 (IEC 60909 LV)</option><option value="1.1">1.10 (IEC 60909 max.)</option></select></div>
+      </div>
+    </form>
+
+    <!-- ================= RESULTS ================= -->
+    <div class="stack" id="out" aria-live="polite"></div>
+  </div>
+
+  <div class="foot">Transformer Calculator · IEC 60076 · Results are for design development; confirm against the manufacturer's guaranteed data and test certificates before issue.</div>
+</div>
+
+<script id="engine">
+/* ===================== CALCULATION ENGINE (no DOM) ===================== */
+var TX = (function(){
+  var SQ3 = Math.sqrt(3);
+  // Indicative losses for oil-immersed distribution transformers, EN 50464-1 loss classes D0 (no-load) / Ck (load, 75 °C). W.
+  var LOSS = [[50,145,1100],[100,260,1750],[160,375,2350],[250,530,3250],[315,630,3900],[400,750,4600],[500,880,5500],
+              [630,1030,6500],[800,1150,8400],[1000,1400,10500],[1250,1750,13500],[1600,2200,17000],[2000,2700,21000],[2500,3200,26500]];
+  function interp(S, col){
+    var a = LOSS[0], b = LOSS[1];
+    if (S >= LOSS[LOSS.length-1][0]) { a = LOSS[LOSS.length-2]; b = LOSS[LOSS.length-1]; }
+    else for (var i=0;i<LOSS.length-1;i++) if (S >= LOSS[i][0] && S <= LOSS[i+1][0]) { a = LOSS[i]; b = LOSS[i+1]; break; }
+    var m = Math.log(b[col]/a[col]) / Math.log(b[0]/a[0]);
+    return a[col] * Math.pow(S/a[0], m);           // log-log interpolation / extrapolation
+  }
+  function typLosses(S, type){
+    var p0 = interp(S,1)/1000, pk = interp(S,2)/1000;
+    if (type === 'dry') { p0 *= 1.5; pk *= 1.05; }  // indicative allowance for cast-resin units
+    return {P0:p0, Pk:pk};
+  }
+  // IEC 60076-5 Table 1 — recognised minimum short-circuit impedance
+  function typZ(S, type){
+    if (type === 'dry') return S <= 630 ? 4 : 6;
+    if (S <= 630) return 4; if (S <= 1250) return 5; if (S <= 2500) return 6; if (S <= 6300) return 7;
+    if (S <= 25000) return 8; if (S <= 40000) return 10; if (S <= 63000) return 11; if (S <= 100000) return 12.5; return 12.5;
+  }
+  function minZ(S){ return typZ(S,'oil'); }
+  function nextStd(list, x){ for (var i=0;i<list.length;i++) if (list[i] >= x - 1e-9) return list[i]; return null; }
+  var HVFUSE = [6.3,10,16,20,25,31.5,40,50,63,80,100,125,160,200];
+  var LVCB = [16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3200,4000,5000,6300];
+  var MVCB = [630,800,1250,1600,2000,2500,3150,4000];
+  var ICU = [10,16,25,36,50,65,85,100,150];
+  var CTP = [10,15,20,25,30,40,50,60,75,100,125,150,200,250,300,400,500,600,750,800,1000,1200,1250,1500,1600,2000,2500,3000,4000];
+
+  function regulation(n, pf, ur, ux){
+    var s = Math.sqrt(Math.max(0, 1 - pf*pf));
+    var a = ur*pf + ux*s, b = ux*pf - ur*s;
+    return n*a + n*n*b*b/200;
+  }
+  function efficiency(n, pf, S, P0, Pk){
+    var out = n*S*pf; if (out <= 0) return 0;
+    return 100*out/(out + P0 + n*n*Pk);
+  }
+  function parseVG(vg){
+    var m = /^([A-Z]+?)(N?)([a-z]+?)(n?)(\d+)$/.exec(vg) || [];
+    return {hv:(m[1]||'D').charAt(0), lv:(m[3]||'y').charAt(0), clock:+(m[5]||0)};
+  }
+
+  function compute(i){
+    var r = {i:i, msgs:[], typ:{}};
+    var three = i.phases === 3, k = three ? SQ3 : 1;
+    var forced = /F$/.test(i.cooling) && i.cooling !== 'AN' && i.cooling !== 'ONAN' && i.cooling !== 'KNAN';
+
+    // --- nameplate data
+    r.Z = i.Z; if (!(r.Z > 0)) { r.Z = typZ(i.S, i.type); r.typ.Z = true; }
+    var tl = typLosses(i.S, i.type);
+    r.P0 = i.P0; if (!(r.P0 >= 0) || i.P0 === null) { r.P0 = tl.P0; r.typ.P0 = true; }
+    r.Pk = i.Pk; if (!(r.Pk > 0)) { r.Pk = tl.Pk; r.typ.Pk = true; }
+
+    // --- rated currents and ratio
+    r.Ip = i.S*1000/(k*i.Vp); r.Is = i.S*1000/(k*i.Vs);
+    r.ratio = i.Vp/i.Vs;
+    var vg = parseVG(i.vg); r.vgp = vg;
+    var php = (three && vg.hv !== 'D') ? i.Vp/SQ3 : i.Vp, phs = (three && vg.lv !== 'd') ? i.Vs/SQ3 : i.Vs;
+    r.Vphp = php; r.Vphs = phs; r.turns = php/phs;
+
+    // --- impedance components
+    r.ur = r.Pk/i.S*100;
+    if (r.ur >= r.Z) { r.msgs.push({t:'bad', m:'Load loss gives a resistive drop u_r = '+r.ur.toFixed(2)+' % that is not less than the impedance '+r.Z.toFixed(2)+' %. Check P_k and Z — reactance has been taken as zero.'}); r.ux = 0; }
+    else r.ux = Math.sqrt(r.Z*r.Z - r.ur*r.ur);
+    r.XR = r.ur > 0 ? r.ux/r.ur : Infinity;
+
+    // --- fault contribution (secondary terminals, three-phase bolted fault)
+    r.zs = (i.Ssc > 0) ? i.S/(i.Ssc*1000)*100 : 0;         // source impedance, % on transformer base (taken as reactive)
+    var Rt = r.ur, Xt = r.ux + r.zs; r.Ztot = Math.sqrt(Rt*Rt + Xt*Xt);
+    r.Ik = i.c * r.Is/(r.Ztot/100) / 1000;                   // kA
+    r.Sk = i.c * i.S/(r.Ztot/100) / 1000;                    // MVA
+    r.kappa = 1.02 + 0.98*Math.exp(-3*(Xt > 0 ? Rt/Xt : 1e9));
+    r.ip = r.kappa*Math.SQRT2*r.Ik;
+    r.IkPrim = r.Ik*1000*i.Vs/i.Vp;                          // A, through-fault seen on primary
+
+    // --- environmental derating
+    var dT = Math.max(0, i.Tsite - i.Tdes), dH = Math.max(0, i.alt - 1000), d = {dT:dT, dH:dH, forced:forced};
+    if (i.method === 'rise') {
+      d.limit = i.type === 'oil' ? 65 : i.insRise;
+      d.y = i.type === 'oil' ? (forced ? 1.3 : 1.6) : (forced ? 2.0 : 1.6);
+      d.altK = i.type === 'oil' ? dH/(forced ? 250 : 400) : d.limit*(forced ? 0.05 : 0.025)*dH/500;
+      var f = function(x){ return Math.pow(Math.max(0, (d.limit - x)/d.limit), 1/d.y); };
+      d.kAlt = f(d.altK); d.kTemp = f(dT); d.k = f(d.altK + dT);
+    } else {
+      d.altRate = i.type === 'oil' ? (forced ? 0.5 : 0.4) : (forced ? 0.5 : 0.3);   // % per 100 m above 1000 m
+      d.kAlt = Math.max(0, 1 - d.altRate/100*dH/100);
+      d.kTemp = Math.max(0, 1 - i.rate/100*dT);
+      d.k = d.kAlt*d.kTemp;
+    }
+    r.der = d; r.Sder = i.S*d.k;
+
+    // --- loading
+    r.n = i.load/i.S;
+    r.loadPct = r.Sder > 0 ? i.load/r.Sder*100 : Infinity;
+    r.loadPctNp = r.n*100;
+    r.ILoadS = i.load*1000/(k*i.Vs);
+    r.kWcap = r.Sder*i.pf;
+
+    // --- losses and efficiency
+    r.PcuLoad = r.n*r.n*r.Pk; r.PlossLoad = r.P0 + r.PcuLoad;
+    r.Pout = i.load*i.pf; r.Pin = r.Pout + r.PlossLoad;
+    r.etaLoad = efficiency(r.n, i.pf, i.S, r.P0, r.Pk);
+    r.etaFL = efficiency(1, i.pf, i.S, r.P0, r.Pk);
+    r.nMax = Math.sqrt(r.P0/r.Pk);
+    r.etaMax = efficiency(r.nMax, i.pf, i.S, r.P0, r.Pk);
+    r.Eyear = r.PlossLoad*8760/1000;                          // MWh/yr at constant load
+    r.eta = function(n, pf){ return efficiency(n, pf, i.S, r.P0, r.Pk); };
+
+    // --- voltage regulation
+    r.reg = function(n){ return regulation(n, i.pf, r.ur, r.ux); };
+    r.regFL = r.reg(1); r.reg75 = r.reg(0.75); r.reg50 = r.reg(0.5); r.regLoad = r.reg(r.n);
+    r.VsLoad = i.Vs*(1 - r.regLoad/100);
+
+    // --- protection sizing
+    var p = {};
+    p.inrush = (i.type === 'oil' ? 12 : 14)*r.Ip;
+    p.hv = i.Vp > 1000;
+    p.fuse = p.hv ? nextStd(HVFUSE, 1.5*r.Ip) : null;
+    p.oc = 1.25*r.Ip;
+    p.inst = Math.max(1.3*r.IkPrim, p.inrush);
+    p.ct = nextStd(CTP, 1.25*r.Ip);
+    p.lv = i.Vs <= 1000;
+    p.cb = nextStd(p.lv ? LVCB : MVCB, r.Is);
+    p.ir = p.cb ? r.Is/p.cb : null;
+    p.icu = nextStd(ICU, r.Ik);
+    r.prot = p;
+
+    // --- messages
+    if (r.typ.Z || r.typ.P0 || r.typ.Pk) {
+      var w = []; if (r.typ.Z) w.push('impedance'); if (r.typ.P0) w.push('no-load loss'); if (r.typ.Pk) w.push('load loss');
+      r.msgs.push({t:'info', m:'Typical values used for ' + w.join(', ') + '. Replace with manufacturer data when available.'});
+    }
+    if (i.type === 'oil' && r.Z < minZ(i.S) - 1e-9) r.msgs.push({t:'warn', m:'Impedance '+r.Z+' % is below the IEC 60076-5 Table 1 minimum of '+minZ(i.S)+' % for this rating — confirm short-circuit withstand with the manufacturer.'});
+    if (d.k < 1 - 1e-9) r.msgs.push({t:'warn', m:'Environmental derating applied: capacity reduced to '+(d.k*100).toFixed(1)+' % ('+r.Sder.toFixed(0)+' kVA) for '+(dH>0?'altitude '+i.alt+' m':'')+(dH>0&&dT>0?' and ':'')+(dT>0?'site ambient '+i.Tsite+' °C (design '+i.Tdes+' °C)':'')+'.'});
+    if (r.loadPct > 100 + 1e-9) r.msgs.push({t:'bad', m:'Load of '+i.load+' kVA is '+r.loadPct.toFixed(0)+' % of the derated capacity. Select a larger rating, or assess short-time loading to IEC 60076-7 (oil) / IEC 60076-12 (dry).'});
+    if (p.hv && !p.fuse) r.msgs.push({t:'info', m:'Primary current is beyond the usual HV fuse range — use a circuit breaker with overcurrent relay on the primary.'});
+    if (!p.cb) r.msgs.push({t:'warn', m:'Secondary current exceeds the standard breaker frames listed — a split secondary or bus-duct arrangement is needed.'});
+    if (!p.icu) r.msgs.push({t:'warn', m:'Secondary fault level exceeds 150 kA — review impedance or the supply arrangement.'});
+    r.status = r.loadPct > 100 + 1e-9 ? 'bad' : (r.loadPct > 80 ? 'warn' : 'ok');
+    return r;
+  }
+  return {compute:compute, parseVG:parseVG, typZ:typZ, typLosses:typLosses};
+})();
+if (typeof module !== 'undefined') module.exports = TX;
+</script>
+
+<script>
+/* ===================== UI ===================== */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = 'iph.txcalc.v1';
+  var type = 'oil';
+  var COOL = {oil:['ONAN (natural)','ONAF (forced air)','KNAN (natural, K-class fluid)'], dry:['AN (natural)','AF (forced air)']};
+  var DEF = {S:'1000',Vp:'13800',Vs:'400',ph:'3',fr:'60',Z:'5',P0:'',Pk:'',vg:'Dyn11',cool:'ONAN',ins:'100',load:'800',pf:'0.85',Tdes:'40',Tsite:'55',alt:'1500',meth:'rise',rate:'1.5',Ssc:'',cf:'1'};
+  var store = {
+    get:function(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } },
+    set:function(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+  };
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function f(x, d){ if (x === null || x === undefined || !isFinite(x)) return '—'; return x.toLocaleString('en-US',{minimumFractionDigits:d, maximumFractionDigits:d}); }
+  function volt(v){ return v >= 1000 ? f(v/1000, v%1000 ? 1 : 0) + ' kV' : f(v,0) + ' V'; }
+  function numOrNull(id){ var v = $(id).value.trim(); if (v === '') return null; var n = parseFloat(v); return isFinite(n) ? n : null; }
+
+  function setType(t){
+    type = t;
+    document.querySelectorAll('#typeSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.type === t ? 'true' : 'false'); });
+    var cur = $('cool').value;
+    $('cool').innerHTML = COOL[t].map(function(c){ var v = c.split(' ')[0]; return '<option value="'+v+'">'+c+'</option>'; }).join('');
+    if (cur && [].some.call($('cool').options, function(o){ return o.value === cur; })) $('cool').value = cur;
+    $('insWrap').classList.toggle('hide', t !== 'dry');
+  }
+  function read(){
+    return {type:type, S:numOrNull('S'), Vp:numOrNull('Vp'), Vs:numOrNull('Vs'), phases:+$('ph').value, f:+$('fr').value,
+      Z:numOrNull('Z'), P0:numOrNull('P0'), Pk:numOrNull('Pk'), vg:$('vg').value, cooling:$('cool').value, insRise:+$('ins').value,
+      load:numOrNull('load') || 0, pf:numOrNull('pf'), Tdes:numOrNull('Tdes'), Tsite:numOrNull('Tsite'), alt:numOrNull('alt') || 0,
+      method:$('meth').value, rate:numOrNull('rate') || 0, Ssc:numOrNull('Ssc'), c:+$('cf').value};
+  }
+
+  /* ---- vector group phasor diagram ---- */
+  function vgSVG(vg, single){
+    if (single) return '<span>Single-phase unit — vector group not applicable (Ii0).</span>';
+    var p = TX.parseVG(vg), c = 62, R = 44, r = 30, s = '';
+    function pt(deg, len){ var a = (deg - 90)*Math.PI/180; return [(c + len*Math.cos(a)).toFixed(1), (c + len*Math.sin(a)).toFixed(1)]; }
+    s += '<circle cx="'+c+'" cy="'+c+'" r="54" fill="none" stroke="var(--line)"/>';
+    for (var h=0;h<12;h++){ var a = pt(h*30,54), b = pt(h*30,50); s += '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="var(--ink3)"/>'; }
+    var t = pt(p.clock*30, 60);
+    [0,120,240].forEach(function(o){ var e = pt(o, R); s += '<line x1="'+c+'" y1="'+c+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round"/>'; });
+    [0,120,240].forEach(function(o){ var e = pt(o + p.clock*30, r); s += '<line x1="'+c+'" y1="'+c+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="var(--brand)" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>'; });
+    s += '<text x="'+t[0]+'" y="'+t[1]+'" font-size="10" font-weight="700" fill="var(--brand-ink)" text-anchor="middle" dominant-baseline="middle">'+p.clock+'</text>';
+    var names = {D:'delta', Y:'star', d:'delta', y:'star', z:'zigzag'};
+    return '<svg width="124" height="124" viewBox="0 0 124 124" role="img" aria-label="Phasor diagram '+esc(vg)+'">'+s+'</svg>' +
+      '<div><b style="color:var(--ink)">'+esc(vg)+'</b><br>HV '+names[p.hv]+' · LV '+names[p.lv]+'<br>'+(p.clock === 0 ? 'LV in phase with HV' : p.clock > 6 ? 'LV leads HV by '+((12-p.clock)*30)+'°' : 'LV lags HV by '+(p.clock*30)+'°')+' (clock '+p.clock+')<br>' +
+      '<span style="color:var(--blue)">━</span> Primary &nbsp; <span style="color:var(--brand)">┅</span> Secondary</div>';
+  }
+
+  /* ---- loading gauge ---- */
+  function gauge(pct, status){
+    var L = Math.PI*70, fr = Math.min(pct, 150)/150, col = {ok:'var(--ok)', warn:'var(--warn)', bad:'var(--bad)'}[status];
+    var tick = function(p){ var a = Math.PI*(1 - p/150), x1 = 90 + 79*Math.cos(a), y1 = 92 - 79*Math.sin(a), x2 = 90 + 61*Math.cos(a), y2 = 92 - 61*Math.sin(a);
+      return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="var(--card)" stroke-width="2"/>'; };
+    return '<svg viewBox="0 0 180 100" width="200" role="img" aria-label="Loading '+f(pct,0)+' percent">' +
+      '<path d="M20 92 A70 70 0 0 1 160 92" fill="none" stroke="var(--line2)" stroke-width="14" stroke-linecap="round"/>' +
+      '<path d="M20 92 A70 70 0 0 1 160 92" fill="none" stroke="'+col+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+(fr*L).toFixed(1)+' '+L.toFixed(1)+'"/>' +
+      tick(80) + tick(100) + '</svg>';
+  }
+
+  /* ---- efficiency curve ---- */
+  function effChart(r){
+    var W = 640, H = 250, ml = 46, mr = 14, mt = 12, mb = 34, x0 = 10, x1 = 125, pf = r.i.pf, pts = [], pts1 = [], lo = 100;
+    for (var n = x0; n <= x1; n += 2.5){ var a = r.eta(n/100, pf), b = r.eta(n/100, 1); pts.push([n,a]); pts1.push([n,b]); lo = Math.min(lo, a, b); }
+    var step = (100 - lo) > 4 ? 1 : 0.5, ymin = Math.floor(lo/step)*step, ymax = 100;
+    var X = function(n){ return ml + (n - x0)/(x1 - x0)*(W - ml - mr); }, Y = function(e){ return mt + (ymax - e)/(ymax - ymin)*(H - mt - mb); };
+    var path = function(p){ return p.map(function(q, k){ return (k ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1); }).join(''); };
+    var s = '';
+    for (var e = ymin; e <= ymax + 1e-9; e += step) s += '<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(e).toFixed(1)+'" y2="'+Y(e).toFixed(1)+'" stroke="var(--line2)"/><text x="'+(ml-6)+'" y="'+(Y(e)+4).toFixed(1)+'" font-size="11" fill="var(--ink2)" text-anchor="end">'+e.toFixed(step < 1 ? 1 : 0)+'</text>';
+    [25,50,75,100,125].forEach(function(n){ s += '<line x1="'+X(n).toFixed(1)+'" x2="'+X(n).toFixed(1)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--line2)"/><text x="'+X(n).toFixed(1)+'" y="'+(H-mb+15)+'" font-size="11" fill="var(--ink2)" text-anchor="middle">'+n+'</text>'; });
+    s += '<text x="'+((ml+W-mr)/2)+'" y="'+(H-3)+'" font-size="11" fill="var(--ink2)" text-anchor="middle">Load (% of rated kVA)</text>';
+    s += '<text x="12" y="'+((mt+H-mb)/2)+'" font-size="11" fill="var(--ink2)" text-anchor="middle" transform="rotate(-90 12 '+((mt+H-mb)/2)+')">Efficiency (%)</text>';
+    s += '<path d="'+path(pts1)+'" fill="none" stroke="var(--slate)" stroke-width="1.8" stroke-dasharray="5 4"/>';
+    s += '<path d="'+path(pts)+'" fill="none" stroke="var(--brand)" stroke-width="2.6"/>';
+    var nm = r.nMax*100;
+    if (nm >= x0 && nm <= x1) s += '<circle cx="'+X(nm).toFixed(1)+'" cy="'+Y(r.etaMax).toFixed(1)+'" r="4.5" fill="var(--card)" stroke="var(--brand)" stroke-width="2"><title>Maximum efficiency '+r.etaMax.toFixed(2)+' % at '+nm.toFixed(0)+' % load</title></circle>';
+    var nl = r.n*100;
+    if (nl >= x0 && nl <= x1) s += '<line x1="'+X(nl).toFixed(1)+'" x2="'+X(nl).toFixed(1)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--blue)" stroke-dasharray="2 3"/><circle cx="'+X(nl).toFixed(1)+'" cy="'+Y(r.etaLoad).toFixed(1)+'" r="4.5" fill="var(--blue)"><title>Operating point '+r.etaLoad.toFixed(2)+' % at '+nl.toFixed(0)+' % load</title></circle>';
+    return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Efficiency versus load curve">'+s+'</svg>' +
+      '<div class="legend"><span><i style="border-color:var(--brand)"></i>PF '+f(pf,2)+'</span><span><i style="border-color:var(--slate);border-top-style:dashed"></i>Unity PF</span>' +
+      '<span style="color:var(--brand-ink)">○ Maximum efficiency</span><span style="color:var(--blue)">● Operating point</span></div>';
+  }
+
+  /* ---- calculation steps ---- */
+  function steps(r){
+    var i = r.i, t3 = i.phases === 3, k = t3 ? '√3 × ' : '', d = r.der, p = r.prot, L = [];
+    function add(t, fo, sub, res){ L.push('<li><b>'+t+'</b><code>'+esc(fo)+'</code>'+(sub ? '<code>'+esc(sub)+'</code>' : '')+'<code class="res">'+esc(res)+'</code></li>'); }
+    add('Primary rated current', 'Ip = S / ('+k+'Vp)', '= '+f(i.S,0)+' × 1000 / ('+k+f(i.Vp,0)+')', 'Ip = '+f(r.Ip,2)+' A');
+    add('Secondary rated current', 'Is = S / ('+k+'Vs)', '= '+f(i.S,0)+' × 1000 / ('+k+f(i.Vs,0)+')', 'Is = '+f(r.Is,2)+' A');
+    add('Voltage and turns ratio', 'a = Vp / Vs ;  N1/N2 = Vph,p / Vph,s', '= '+f(i.Vp,0)+' / '+f(i.Vs,0)+' ;  '+f(r.Vphp,1)+' / '+f(r.Vphs,1), 'a = '+f(r.ratio,3)+' : 1 ;  N1/N2 = '+f(r.turns,3)+' : 1');
+    add('Resistive voltage drop', 'u_r = Pk / S × 100', '= '+f(r.Pk,2)+' / '+f(i.S,0)+' × 100', 'u_r = '+f(r.ur,3)+' %');
+    add('Reactive voltage drop', 'u_x = √(Z² − u_r²)', '= √('+f(r.Z,2)+'² − '+f(r.ur,3)+'²)', 'u_x = '+f(r.ux,3)+' % ;  X/R = '+f(r.XR,2));
+    add('Source impedance on transformer base', 'z_s = S / S_sc × 100', i.Ssc > 0 ? '= '+f(i.S/1000,3)+' MVA / '+f(i.Ssc,0)+' MVA × 100' : 'infinite bus assumed', 'z_s = '+f(r.zs,3)+' % ;  Z_total = '+f(r.Ztot,3)+' %');
+    add('Secondary symmetrical fault current', 'Ik = c × Is / (Z_total / 100)', '= '+f(i.c,2)+' × '+f(r.Is,2)+' / '+f(r.Ztot/100,5), 'Ik = '+f(r.Ik,2)+' kA ;  S_k = '+f(r.Sk,2)+' MVA');
+    add('Peak fault current (IEC 60909-0)', 'ip = κ × √2 × Ik ;  κ = 1.02 + 0.98 e^(−3R/X)', 'κ = '+f(r.kappa,3), 'ip = '+f(r.ip,2)+' kA');
+    add('Through-fault current on primary', 'Ik,p = Ik × Vs / Vp', '= '+f(r.Ik*1000,0)+' × '+f(i.Vs,0)+' / '+f(i.Vp,0), 'Ik,p = '+f(r.IkPrim,1)+' A');
+    if (i.method === 'rise') {
+      add('Reduction of temperature-rise limit', 'Δθ_alt = '+(i.type === 'oil' ? '(h − 1000) / '+(d.forced ? 250 : 400)+' K' : f(d.forced ? 5 : 2.5,1)+' % of limit per 500 m')+' ;  Δθ_amb = θ_site − θ_design', 'Δθ_alt = '+f(d.altK,2)+' K ;  Δθ_amb = '+f(d.dT,1)+' K', 'Allowable rise = '+f(d.limit,0)+' − '+f(d.altK + d.dT,2)+' = '+f(d.limit - d.altK - d.dT,2)+' K');
+      add('Derating factor', 'k = (allowable rise / rated rise)^(1/y),  y = '+f(d.y,1), '= ('+f(d.limit - d.altK - d.dT,2)+' / '+f(d.limit,0)+')^(1/'+f(d.y,1)+')', 'k = '+f(d.k,4)+' p.u.  (altitude alone '+f(d.kAlt,3)+', temperature alone '+f(d.kTemp,3)+')');
+    } else {
+      add('Altitude derating', 'k_alt = 1 − '+f(d.altRate,1)+' % × (h − 1000) / 100', '= 1 − '+f(d.altRate/100,3)+' × '+f(d.dH/100,2), 'k_alt = '+f(d.kAlt,4)+' p.u.');
+      add('Temperature derating', 'k_temp = 1 − '+f(i.rate,2)+' % × (θ_site − θ_design)', '= 1 − '+f(i.rate/100,4)+' × '+f(d.dT,1), 'k_temp = '+f(d.kTemp,4)+' p.u. ;  k = k_alt × k_temp = '+f(d.k,4));
+    }
+    add('Derated capacity and loading', 'S_site = k × S ;  Loading = S_load / S_site', '= '+f(d.k,4)+' × '+f(i.S,0)+' ;  '+f(i.load,0)+' / '+f(r.Sder,1), 'S_site = '+f(r.Sder,1)+' kVA ;  Loading = '+f(r.loadPct,1)+' %');
+    add('Losses at load', 'P_loss = P0 + n² × Pk ,  n = S_load / S', '= '+f(r.P0,2)+' + '+f(r.n,3)+'² × '+f(r.Pk,2), 'P_loss = '+f(r.PlossLoad,2)+' kW  (copper '+f(r.PcuLoad,2)+' kW)');
+    add('Efficiency', 'η = n S cosφ / (n S cosφ + P0 + n² Pk)', 'at load: '+f(r.Pout,1)+' / ('+f(r.Pout,1)+' + '+f(r.PlossLoad,2)+')', 'η = '+f(r.etaLoad,2)+' % at load ;  '+f(r.etaFL,2)+' % at full load');
+    add('Load at maximum efficiency', 'n_max = √(P0 / Pk)', '= √('+f(r.P0,2)+' / '+f(r.Pk,2)+')', 'n_max = '+f(r.nMax*100,1)+' % ;  η_max = '+f(r.etaMax,2)+' %');
+    add('Voltage regulation', 'ε = n(u_r cosφ + u_x sinφ) + n²(u_x cosφ − u_r sinφ)² / 200', 'cosφ = '+f(i.pf,2)+' ,  sinφ = '+f(Math.sqrt(1 - i.pf*i.pf),4), 'ε = '+f(r.regFL,2)+' % at full load ;  '+f(r.regLoad,2)+' % at load → Vs = '+f(r.VsLoad,1)+' V');
+    add('Primary protection', (p.fuse ? 'HV fuse ≥ 1.5 × Ip ;  ' : '')+'I> = 1.25 × Ip ;  I>> ≥ max(1.3 × Ik,p , inrush)', '= '+(p.fuse ? f(1.5*r.Ip,1)+' A ;  ' : '')+f(p.oc,1)+' A ;  max('+f(1.3*r.IkPrim,0)+' , '+f(p.inrush,0)+') A', (p.fuse ? 'Fuse '+p.fuse+' A ;  ' : '')+'I> '+f(p.oc,1)+' A ;  I>> '+f(p.inst,0)+' A');
+    add('Secondary main breaker', 'In,CB ≥ Is ;  Ir = Is / In,CB ;  Icu ≥ Ik', '≥ '+f(r.Is,1)+' A ;  ≥ '+f(r.Ik,2)+' kA', p.cb ? 'CB '+p.cb+' A, Ir = '+f(p.ir,2)+' × In'+(p.icu ? ', Icu ≥ '+p.icu+' kA' : '') : 'beyond standard frames');
+    return L;
+  }
+
+  /* ---- render ---- */
+  function render(){
+    var i = read(), out = $('out');
+    $('rateWrap').classList.toggle('hide', i.method !== 'pct');
+    $('vg').disabled = i.phases === 1;
+    $('vgBox').innerHTML = vgSVG(i.vg, i.phases === 1);
+    var miss = [];
+    if (!(i.S > 0)) miss.push('rating'); if (!(i.Vp > 0)) miss.push('primary voltage'); if (!(i.Vs > 0)) miss.push('secondary voltage');
+    if (!(i.pf > 0 && i.pf <= 1)) miss.push('power factor between 0 and 1'); if (i.Tdes === null) miss.push('design ambient'); if (i.Tsite === null) miss.push('site ambient');
+    if (miss.length){ out.innerHTML = '<div class="banner warn"><div><b>Input needed</b><div class="d">Enter a valid '+miss.join(', ')+'.</div></div></div>'; return; }
+    last = null;
+    var r = TX.compute(i), d = r.der, p = r.prot, h = '';
+    var stName = {ok:'WITHIN RATING', warn:'HIGH LOADING', bad:'OVERLOADED'}[r.status];
+    h += '<div class="banner '+r.status+'"><div><b>'+stName+'</b><div class="d">'+f(i.S,0)+' kVA, '+volt(i.Vp)+' / '+volt(i.Vs)+', '+(i.phases === 3 ? esc(i.vg) : 'single phase')+', '+(i.type === 'oil' ? 'oil-immersed' : 'dry-type')+' '+esc(i.cooling)+', '+i.f+' Hz</div></div>' +
+         '<div style="margin-left:auto;text-align:right"><b>'+f(r.loadPct,0)+' %</b><div class="d">of '+f(r.Sder,0)+' kVA site capacity</div></div></div>';
+    if (r.msgs.length) h += '<ul class="msgs">'+r.msgs.map(function(m){ return '<li class="'+m.t+'">'+esc(m.m)+'</li>'; }).join('')+'</ul>';
+
+    h += '<div class="two"><div class="card"><h2>Transformer data</h2><dl class="kv">' +
+      '<dt>Rating</dt><dd>'+f(i.S,0)+' kVA</dd>' +
+      '<dt>Voltage ratio</dt><dd>'+f(r.ratio,2)+' : 1</dd>' +
+      '<dt>Turns ratio (phase)</dt><dd>'+f(r.turns,2)+' : 1</dd>' +
+      '<dt>Primary current</dt><dd class="big">'+f(r.Ip,2)+' A</dd>' +
+      '<dt>Secondary current</dt><dd class="big">'+f(r.Is,2)+' A</dd>' +
+      '<dt>Impedance Z'+(r.typ.Z ? ' (typical)' : '')+'</dt><dd>'+f(r.Z,2)+' %</dd>' +
+      '<dt>u<sub>r</sub> / u<sub>x</sub></dt><dd>'+f(r.ur,2)+' % / '+f(r.ux,2)+' %</dd>' +
+      '<dt>X/R ratio</dt><dd>'+f(r.XR,2)+'</dd>' +
+      '</dl></div>' +
+      '<div class="card gauge"><h2>Transformer loading<span class="pill '+(r.status === 'ok' ? '' : r.status)+'">'+stName+'</span></h2>'+gauge(r.loadPct, r.status) +
+      '<div class="v" style="color:var(--'+r.status+')">'+f(r.loadPct,0)+' %</div><div class="c">'+f(i.load,0)+' kVA on '+f(r.Sder,0)+' kVA (derated) · '+f(r.loadPctNp,0)+' % of nameplate</div>' +
+      '<div class="c">Load current '+f(r.ILoadS,1)+' A · supply capacity '+f(r.kWcap,0)+' kW at PF '+f(i.pf,2)+'</div></div></div>';
+
+    h += '<div class="card"><h2>Fault contribution <span class="pill '+(i.Ssc > 0 ? '' : 'warn')+'">'+(i.Ssc > 0 ? 'Source '+f(i.Ssc,0)+' MVA' : 'Infinite bus')+'</span></h2><dl class="kv">' +
+      '<dt>Symmetrical fault current at secondary terminals, I<sub>k</sub></dt><dd class="big">'+f(r.Ik,2)+' kA</dd>' +
+      '<dt>Fault level</dt><dd>'+f(r.Sk,2)+' MVA</dd>' +
+      '<dt>Peak fault current i<sub>p</sub> (κ = '+f(r.kappa,2)+')</dt><dd>'+f(r.ip,2)+' kA</dd>' +
+      '<dt>Through-fault current on primary</dt><dd>'+f(r.IkPrim,0)+' A</dd>' +
+      '<dt>Total impedance to fault (source '+f(r.zs,2)+' %)</dt><dd>'+f(r.Ztot,2)+' %</dd></dl></div>';
+
+    h += '<div class="card"><h2>Losses &amp; efficiency <span class="pill">η = '+f(r.etaLoad,2)+' % at load</span></h2>' +
+      '<table class="t"><thead><tr><th>Quantity</th><th class="r">At load ('+f(r.n*100,0)+' %)</th><th class="r">At full load</th></tr></thead><tbody>' +
+      '<tr><td>No-load (core) loss P₀'+(r.typ.P0 ? ' <span class="s">typical</span>' : '')+'</td><td class="r">'+f(r.P0,2)+' kW</td><td class="r">'+f(r.P0,2)+' kW</td></tr>' +
+      '<tr><td>Load (copper) loss'+(r.typ.Pk ? ' <span class="s">typical P<sub>k</sub></span>' : '')+'</td><td class="r">'+f(r.PcuLoad,2)+' kW</td><td class="r">'+f(r.Pk,2)+' kW</td></tr>' +
+      '<tr><td>Total loss</td><td class="r">'+f(r.PlossLoad,2)+' kW</td><td class="r">'+f(r.P0 + r.Pk,2)+' kW</td></tr>' +
+      '<tr><td>Output power</td><td class="r">'+f(r.Pout,1)+' kW</td><td class="r">'+f(i.S*i.pf,1)+' kW</td></tr>' +
+      '<tr class="hl"><td>Efficiency</td><td class="r">'+f(r.etaLoad,2)+' %</td><td class="r">'+f(r.etaFL,2)+' %</td></tr>' +
+      '</tbody></table><dl class="kv" style="margin:10px 0 12px"><dt>Maximum efficiency</dt><dd>'+f(r.etaMax,2)+' % at '+f(r.nMax*100,0)+' % load</dd>' +
+      '<dt>Annual energy loss at this load (8760 h)</dt><dd>'+f(r.Eyear,1)+' MWh</dd></dl>' + effChart(r) + '</div>';
+
+    h += '<div class="two"><div class="card"><h2>Voltage regulation <span class="pill">PF '+f(i.pf,2)+' lag</span></h2><table class="t"><thead><tr><th>Load</th><th class="r">Regulation</th><th class="r">Secondary voltage</th></tr></thead><tbody>' +
+      [[1,'Full load'],[0.75,'75 % load'],[0.5,'50 % load']].map(function(q){ var e = r.reg(q[0]); return '<tr><td>'+q[1]+'</td><td class="r">'+f(e,2)+' %</td><td class="r">'+f(i.Vs*(1 - e/100),1)+' V</td></tr>'; }).join('') +
+      '<tr class="hl"><td>Actual load ('+f(r.n*100,0)+' %)</td><td class="r">'+f(r.regLoad,2)+' %</td><td class="r">'+f(r.VsLoad,1)+' V</td></tr></tbody></table></div>' +
+      '<div class="card"><h2>Environmental derating <span class="pill '+(d.k < 1 - 1e-9 ? 'warn' : '')+'">'+(d.k < 1 - 1e-9 ? 'Applied' : 'None')+'</span></h2><dl class="kv">' +
+      '<dt>Altitude ('+f(i.alt,0)+' m)</dt><dd>'+f(d.kAlt,3)+' p.u.</dd>' +
+      '<dt>Temperature ('+f(i.Tsite,0)+' °C site / '+f(i.Tdes,0)+' °C design)</dt><dd>'+f(d.kTemp,3)+' p.u.</dd>' +
+      '<dt>Combined factor</dt><dd class="big">'+f(d.k,4)+' p.u.</dd>' +
+      '<dt>Site capacity</dt><dd>'+f(r.Sder,0)+' kVA</dd>' +
+      '<dt>Method</dt><dd style="font-weight:500">'+(i.method === 'rise' ? 'IEC rise limits, '+f(d.limit,0)+' K' : f(i.rate,1)+' %/K, '+f(d.altRate,1)+' %/100 m')+'</dd></dl></div></div>';
+
+    h += '<div class="card"><h2>Protection schedule</h2><table class="t"><thead><tr><th>Device</th><th class="r">Basis</th><th class="r">Selected</th><th>Remark</th></tr></thead><tbody>' +
+      (p.hv ? '<tr><td>Primary HV fuse</td><td class="r">1.5 × I<sub>p</sub> = '+f(1.5*r.Ip,1)+' A</td><td class="r"><b>'+(p.fuse ? p.fuse+' A' : '—')+'</b></td><td class="s">'+(p.fuse ? 'Verify with fuse maker\'s transformer table (IEC 60787)' : 'Use circuit breaker and relay')+'</td></tr>' : '') +
+      '<tr><td>Primary overcurrent 51 (I&gt;)</td><td class="r">1.25 × I<sub>p</sub></td><td class="r"><b>'+f(p.oc,1)+' A</b></td><td class="s">CT primary ≥ '+(p.ct || '—')+' A</td></tr>' +
+      '<tr><td>Primary instantaneous 50 (I&gt;&gt;)</td><td class="r">max(1.3 × I<sub>k,p</sub>, inrush)</td><td class="r"><b>'+f(p.inst,0)+' A</b></td><td class="s">Inrush taken as '+(i.type === 'oil' ? 12 : 14)+' × I<sub>p</sub> = '+f(p.inrush,0)+' A</td></tr>' +
+      '<tr><td>Secondary main '+(p.lv ? 'circuit breaker' : 'MV breaker')+'</td><td class="r">≥ I<sub>s</sub> = '+f(r.Is,0)+' A</td><td class="r"><b>'+(p.cb ? p.cb+' A' : '—')+'</b></td><td class="s">'+(p.cb ? 'Long-time setting I<sub>r</sub> = '+f(p.ir,2)+' × I<sub>n</sub>' : 'Beyond standard frames')+'</td></tr>' +
+      '<tr><td>Secondary breaking capacity</td><td class="r">≥ I<sub>k</sub> = '+f(r.Ik,2)+' kA</td><td class="r"><b>'+(p.icu ? p.icu+' kA' : '—')+'</b></td><td class="s">Making capacity ≥ i<sub>p</sub> = '+f(r.ip,1)+' kA</td></tr>' +
+      '<tr><td>Secondary cable / busbar</td><td class="r">≥ I<sub>s</sub></td><td class="r"><b>'+f(r.Is,0)+' A</b></td><td class="s">Before installation derating factors</td></tr>' +
+      '</tbody></table></div>';
+
+    var st = steps(r);
+    h += '<details class="card steps" id="stepsBox"'+(stepsOpen ? ' open' : '')+'><summary>Calculation steps ('+st.length+')</summary><ol class="st">'+st.join('')+'</ol></details>';
+
+    h += '<div class="card"><h2>Basis &amp; assumptions</h2><ul class="notes">' +
+      '<li>Rated currents, impedance voltage and loss definitions to IEC 60076-1. Typical impedance is the IEC 60076-5 Table 1 minimum for the rating'+(i.type === 'dry' ? ' (dry-type: 4 % up to 630 kVA, 6 % above)' : '')+'.</li>' +
+      '<li>Typical losses are indicative only (EN 50464-1 classes D0/C<sub>k</sub> for oil-immersed units, with an allowance for dry-type) and are interpolated between standard ratings. Use guaranteed values for final issue.</li>' +
+      '<li>Fault current is the three-phase symmetrical value at the secondary terminals, with source impedance treated as purely reactive and no motor contribution. The IEC 60909-0 transformer correction factor K<sub>T</sub> is not applied.</li>' +
+      (i.method === 'rise'
+        ? '<li>Derating reduces the winding temperature-rise limit by the ambient excess over the design value and by the altitude allowance above 1000 m (IEC 60076-2 for oil: 1 K per 400 m natural, 1 K per 250 m forced; IEC 60076-11 for dry: 2.5 % per 500 m natural, 5 % forced), then converts to load with the winding exponent from IEC 60076-7 / IEC 60076-12. No uprating is taken below the design ambient.</li>'
+        : '<li>Simplified derating uses the entered percentage per kelvin above the design ambient and a fixed altitude rate above 1000 m (common industry rule of thumb). No uprating is taken below the design ambient.</li>') +
+      '<li>Protection values are starting points for selection and must be confirmed by a grading study, including transformer inrush and damage curves (IEC 60076-5 short-circuit withstand of 2 s).</li>' +
+      '</ul></div>';
+    out.innerHTML = h; last = r;
+    var sb = $('stepsBox'); if (sb) sb.addEventListener('toggle', function(){ stepsOpen = sb.open; });
+  }
+  var stepsOpen = false, last = null;
+
+  /* ---- project files and CSV ---- */
+  function toast(m){ var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function(){ t.classList.remove('show'); }, 2600); }
+  function download(name, text, mime){
+    try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:mime})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000); }
+    catch(e){ toast('Download is not available here — open the file in a browser.'); }
+  }
+  function baseName(){ return ($('hDoc').value.trim() || 'Transformer_Calculation').replace(/[^\w.-]+/g, '_'); }
+  function saveProject(){
+    var o = {app:'IPH Transformer Calculator', version:1, type:type, inputs:{}, header:{}};
+    Object.keys(DEF).forEach(function(k){ o.inputs[k] = $(k).value; });
+    document.querySelectorAll('[data-h]').forEach(function(e){ o.header[e.id] = e.value; });
+    download(baseName() + '.json', JSON.stringify(o, null, 2), 'application/json');
+  }
+  function openProject(file){
+    var rd = new FileReader();
+    rd.onload = function(){
+      try {
+        var o = JSON.parse(rd.result); if (!o || typeof o.inputs !== 'object') throw 0;
+        setType(o.type === 'dry' ? 'dry' : 'oil'); apply(DEF); apply(o.inputs);
+        if (o.header) Object.keys(o.header).forEach(function(k){ var e = $(k); if (e && e.hasAttribute('data-h')) e.value = o.header[k]; });
+        save(); render(); toast('Project loaded: ' + file.name);
+      } catch(e){ toast('That file is not a Transformer Calculator project.'); }
+    };
+    rd.readAsText(file);
+  }
+  function exportCSV(){
+    if (!last){ toast('Complete the inputs first.'); return; }
+    var r = last, i = r.i, d = r.der, p = r.prot, R = [['Section','Item','Value','Unit']];
+    function q(v){ v = String(v === null || v === undefined ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    function n(x, dp){ return isFinite(x) ? (+x).toFixed(dp) : ''; }
+    function a(s, k, v, u){ R.push([s, k, v, u || '']); }
+    [['Project No.','hProj'],['Doc. No.','hDoc'],['Revision','hRev'],['Date','hDate'],['Status','hStat'],['Prepared','hPrep'],['Checked','hChk'],['Approved','hApp'],['Discipline','hDisc']].forEach(function(x){ a('Document', x[0], $(x[1]).value); });
+    a('Input','Type', i.type === 'oil' ? 'Oil-immersed' : 'Dry-type'); a('Input','Rating', i.S, 'kVA'); a('Input','Primary voltage', i.Vp, 'V'); a('Input','Secondary voltage', i.Vs, 'V');
+    a('Input','Phases', i.phases); a('Input','Frequency', i.f, 'Hz'); a('Input','Vector group', i.phases === 3 ? i.vg : 'Ii0'); a('Input','Cooling class', i.cooling);
+    a('Input','Impedance' + (r.typ.Z ? ' (typical)' : ''), n(r.Z,2), '%'); a('Input','No-load loss' + (r.typ.P0 ? ' (typical)' : ''), n(r.P0,3), 'kW'); a('Input','Load loss' + (r.typ.Pk ? ' (typical)' : ''), n(r.Pk,3), 'kW');
+    a('Input','Load demand', i.load, 'kVA'); a('Input','Power factor', i.pf); a('Input','Design max. ambient', i.Tdes, '°C'); a('Input','Site max. ambient', i.Tsite, '°C'); a('Input','Altitude', i.alt, 'm');
+    a('Input','Derating method', i.method === 'rise' ? 'IEC temperature-rise limits' : 'Simplified ' + i.rate + ' %/K'); a('Input','Source fault level', i.Ssc > 0 ? i.Ssc : 'Infinite bus', i.Ssc > 0 ? 'MVA' : ''); a('Input','Voltage factor c', i.c);
+    a('Rated','Primary current', n(r.Ip,2), 'A'); a('Rated','Secondary current', n(r.Is,2), 'A'); a('Rated','Voltage ratio', n(r.ratio,3)); a('Rated','Turns ratio (phase)', n(r.turns,3));
+    a('Impedance','u_r', n(r.ur,3), '%'); a('Impedance','u_x', n(r.ux,3), '%'); a('Impedance','X/R', n(r.XR,2));
+    a('Fault','Symmetrical fault current (secondary)', n(r.Ik,2), 'kA'); a('Fault','Fault level', n(r.Sk,2), 'MVA'); a('Fault','Peak fault current', n(r.ip,2), 'kA'); a('Fault','Through-fault current on primary', n(r.IkPrim,1), 'A');
+    a('Derating','Altitude factor', n(d.kAlt,4), 'p.u.'); a('Derating','Temperature factor', n(d.kTemp,4), 'p.u.'); a('Derating','Combined factor', n(d.k,4), 'p.u.'); a('Derating','Site capacity', n(r.Sder,1), 'kVA');
+    a('Loading','Loading on site capacity', n(r.loadPct,1), '%'); a('Loading','Loading on nameplate', n(r.loadPctNp,1), '%'); a('Loading','Load current (secondary)', n(r.ILoadS,1), 'A');
+    a('Losses','Copper loss at load', n(r.PcuLoad,3), 'kW'); a('Losses','Total loss at load', n(r.PlossLoad,3), 'kW'); a('Losses','Efficiency at load', n(r.etaLoad,3), '%'); a('Losses','Efficiency at full load', n(r.etaFL,3), '%');
+    a('Losses','Maximum efficiency', n(r.etaMax,3), '%'); a('Losses','Load at maximum efficiency', n(r.nMax*100,1), '%'); a('Losses','Annual energy loss at load', n(r.Eyear,2), 'MWh');
+    a('Regulation','Full load', n(r.regFL,3), '%'); a('Regulation','75 % load', n(r.reg75,3), '%'); a('Regulation','50 % load', n(r.reg50,3), '%'); a('Regulation','Actual load', n(r.regLoad,3), '%'); a('Regulation','Secondary voltage at load', n(r.VsLoad,1), 'V');
+    if (p.hv) a('Protection','Primary HV fuse', p.fuse || 'Use circuit breaker', p.fuse ? 'A' : '');
+    a('Protection','Primary overcurrent 51 pickup', n(p.oc,1), 'A'); a('Protection','Primary instantaneous 50 pickup', n(p.inst,0), 'A'); a('Protection','CT primary (minimum)', p.ct || '', 'A');
+    a('Protection','Secondary main breaker', p.cb || '', 'A'); a('Protection','Secondary breaking capacity', p.icu || '', 'kA');
+    download(baseName() + '.csv', '\ufeff' + R.map(function(x){ return x.map(q).join(','); }).join('\r\n'), 'text/csv');
+  }
+
+  /* ---- persistence ---- */
+  function save(){
+    var o = store.get(); o.type = type; o.v = {}; o.h = {};
+    Object.keys(DEF).forEach(function(k){ o.v[k] = $(k).value; });
+    document.querySelectorAll('[data-h]').forEach(function(e){ o.h[e.id] = e.value; });
+    store.set(o);
+  }
+  function apply(v){ Object.keys(DEF).forEach(function(k){ if (v[k] !== undefined) $(k).value = v[k]; }); }
+  function today(){ var d = new Date(), z = function(n){ return (n < 10 ? '0' : '') + n; }; return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()); }
+
+  /* ---- init ---- */
+  var saved = store.get();
+  setType(saved.type === 'dry' ? 'dry' : 'oil');
+  apply(DEF); if (saved.v) apply(saved.v);
+  $('hDate').value = today();
+  if (saved.h) Object.keys(saved.h).forEach(function(k){ if ($(k) && k !== 'hDate') $(k).value = saved.h[k]; });
+  if (saved.logo) $('logo').src = saved.logo;
+  var theme = saved.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  function setTheme(t){ theme = t; document.documentElement.setAttribute('data-theme', t); var dk = t === 'dark'; $('themeBtn').setAttribute('aria-checked', dk ? 'true' : 'false'); $('swL').className = dk ? '' : 'on'; $('swD').className = dk ? 'on' : ''; }
+  setTheme(theme);
+
+  document.querySelectorAll('#typeSeg button').forEach(function(b){ b.addEventListener('click', function(){ setType(b.dataset.type); save(); render(); }); });
+  $('form').addEventListener('input', function(){ save(); render(); });
+  $('form').addEventListener('submit', function(e){ e.preventDefault(); });
+  document.querySelectorAll('[data-h]').forEach(function(e){ e.addEventListener('input', save); });
+  $('themeBtn').addEventListener('click', function(){ setTheme(theme === 'dark' ? 'light' : 'dark'); var o = store.get(); o.theme = theme; store.set(o); });
+  $('resetBtn').addEventListener('click', function(){ setType('oil'); apply(DEF); save(); render(); });
+  $('printBtn').addEventListener('click', function(){ var sb = $('stepsBox'), was = sb && sb.open; if (sb) sb.open = true; try { window.print(); } catch(e){} if (sb) sb.open = was; });
+  window.addEventListener('beforeprint', function(){ var sb = $('stepsBox'); if (sb) sb.open = true; });
+  $('saveBtn').addEventListener('click', saveProject);
+  $('csvBtn').addEventListener('click', exportCSV);
+  $('openBtn').addEventListener('click', function(){ $('projFile').click(); });
+  $('projFile').addEventListener('change', function(){ if (this.files && this.files[0]) openProject(this.files[0]); this.value = ''; });
+  $('logoBtn').addEventListener('click', function(){ $('logoFile').click(); });
+  $('logoFile').addEventListener('change', function(){
+    var file = this.files && this.files[0]; if (!file) return;
+    var rd = new FileReader();
+    rd.onload = function(){ $('logo').src = rd.result; var o = store.get(); o.logo = rd.result; store.set(o); };
+    rd.readAsDataURL(file);
+  });
+  render();
+})();
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body>
+</html>

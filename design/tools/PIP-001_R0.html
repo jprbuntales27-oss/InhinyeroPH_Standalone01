@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSV Relief Sizing &amp; Discharge Reaction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Palette and calculation sheet layout from LV_Cable_Sizing(9).html. */
+:root {
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#24344D; --ink-2:#596579;
+  --rule:#E5E7EB; --field:#FFFFFF; --tint:#FFFFFF; --small:#596579;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#DCE8F8;
+  --sel:#DCE8F8; --sel-line:#344B70; --heading-ink:#344B70;
+  --ok:#1d7a46; --ok-bg:#DFEDE4; --warn:#9a6200; --warn-bg:#F5E9CD; --bad:#b42a2a; --bad-bg:#F4DEDF;
+  --section-steel:var(--navy);
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+  color-scheme:light;
+}
+@media screen {
+  :root[data-theme="dark"] {
+    --ground:#101B2C; --paper:#24344D; --ink:#F8F7F4; --ink-2:#B6C6DB;
+    --rule:#354963; --field:#243750; --tint:#243750; --small:#B6C6DB;
+    --copper-soft:#233E60; --sel:#233E60; --heading-ink:#DCE8F8;
+    --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+    --section-steel:#596579;
+    color-scheme:dark;
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ground:#101B2C; --paper:#24344D; --ink:#F8F7F4; --ink-2:#B6C6DB;
+    --rule:#354963; --field:#243750; --tint:#243750; --small:#B6C6DB;
+    --copper-soft:#233E60; --sel:#233E60; --heading-ink:#DCE8F8;
+    --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+    --section-steel:#596579;
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+[hidden],.hidden{display:none!important}
+body{margin:8px;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.print-value,.printonly{display:none}
+
+/* Toolbar and navigation */
+.bar,.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;min-width:0}
+.bar .hint{color:var(--small);font-size:12px;margin-right:auto;min-width:0}
+button,.toolbar-select{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 12px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.toolbar-select{max-width:100%;min-width:0}
+button.pri,button.primary{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+:is(button,input,select,textarea,a):focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper);max-width:100%}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"],button[aria-expanded="true"]{background:var(--navy);color:var(--navy-ink)}
+.seg button:focus-visible{outline-offset:-2px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap;min-width:0}
+.tabs :is(button,a){display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-bottom:0;border-radius:6px 6px 0 0;background:var(--paper);color:var(--ink-2);padding:8px 12px;font:600 12.5px var(--f-body);text-decoration:none}
+.tabs :is(button.on,a:hover),.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--rule);flex:none}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+
+/* Calculation sheet and title block */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.tb{display:grid;grid-template-columns:22% minmax(0,1fr) minmax(0,1fr) 27%;border:1.5px solid var(--ink);border-top:3px solid var(--copper);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;width:100%;height:76px;max-height:76px;object-fit:contain;object-position:center;background:#FFFFFF;border-radius:3px}
+.tb-co:has(.user-logo:not([hidden])) .brand-logo{display:none}
+.tb-co input[type=text]{border:0;background:transparent;width:100%;padding:0;color:var(--ink);font:600 11px var(--f-body);text-align:center}
+.logo-ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.logo-ctl button{color:var(--heading-ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;font:600 11px/1.4 var(--f-body);min-height:24px;padding:3px 9px}
+.logo-ctl button:hover{border-color:var(--copper);background:var(--copper-soft)}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--heading-ink)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto minmax(0,1fr);min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--small);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:last-of-type,.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;min-width:0;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f.span2{grid-column:span 2}
+.tb-f label,.tb-f .tb-key{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--small)}
+.tb-f input,.tb-f .tb-val{border:0;background:transparent;width:100%;min-width:0;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+.sheet section,#calcs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+#calcs{gap:18px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper);margin:0}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+.sh button{margin-left:auto;padding:2px 9px;font-size:11px;background:transparent;color:var(--navy-ink);border-color:rgba(255,255,255,.45)}
+.desc{margin:0;color:var(--small);font-size:12.5px}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;min-width:0;align-content:start}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:start}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f label em{font:500 10.5px var(--f-mono);color:var(--copper);white-space:nowrap}
+.f input,.f select,.f textarea{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.f input[type=checkbox]{width:auto;accent-color:var(--copper)}
+.f .src{color:var(--ink-2);font-size:10.5px;line-height:1.3}
+
+.tblwrap,.tw{min-width:0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+
+figure,.fig{margin:0;border:1px solid var(--rule);background:var(--paper);display:grid;min-width:0}
+:is(figure,.fig) svg{display:block;width:100%;height:auto}
+figcaption{font:600 10px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--small);padding:4px 8px;border-top:1px solid var(--rule);background:var(--tint)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--tint);padding:8px 10px;border:1px solid var(--rule);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.result{display:grid;grid-template-columns:minmax(0,1fr);border:1.5px solid var(--ok);background:var(--sel)}
+.result.warn,.result:has(.stamp.warn){border-color:var(--warn);background:var(--warn-bg)}
+.result.fail,.result:has(.stamp.bad){border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--small)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--small);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg);white-space:nowrap}
+.result.warn .stamp,.stamp.warn{color:var(--warn)}
+.result.fail .stamp,.stamp.bad{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;min-width:0;display:grid;gap:2px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);align-content:start}
+.kpi:last-child,.kpi.hero{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .v.txt{font-size:12.5px}
+.kpi.key .v{color:var(--heading-ink);font-weight:600}
+.kpi .s{font-size:11px;color:var(--small)}
+.flags{display:grid;gap:6px;margin:0;padding:8px 10px;list-style:none;border-top:1px solid var(--rule);background:var(--paper)}
+.flags:empty,.kpis:empty{display:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--tint)}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.flags li.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--small)}
+.notes b{color:var(--ink)}
+.sig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--small)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--small);border-top:1px solid var(--rule);padding-top:6px}
+
+@media screen and (max-width:620px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}
+  .tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}
+  .tb-f:nth-child(5),.tb-f:last-child{border-right:0}
+  .sheet{padding:14px 12px 18px}
+  .desig{font-size:20px}
+  .sig{grid-template-columns:1fr}
+  .sig div:not(:last-child){border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+/* A4 report with the light palette and row-by-row pagination. */
+@page{size:A4 portrait;margin:9mm 10mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{margin:0;padding:0;font-size:9pt;background:#fff}
+  .wrap{display:block;max-width:none}
+  .bar,.noprint,.screen-only,.logo-ctl{display:none!important}
+  .sheet{display:block;border:0;box-shadow:none;padding:0}
+  .sheet section,#calcs{display:block}
+  .sheet > * + *,#calcs > * + *{margin-block-start:7px}
+  .sheet section > * + *{margin-block-start:4px}
+  .tb,.sig,.result,fieldset,figure,.fig,.formula,.flags li,tr{break-inside:avoid}
+  .sh,legend{break-after:avoid}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% minmax(0,1fr) minmax(0,1fr) 27%}
+  .tb-main{padding:6px 12px;gap:2px}
+  .tb-co{padding:5px 10px;gap:2px}
+  .tb-co .logo{height:17mm;max-height:17mm}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label,.tb-f .tb-key{font-size:6.8pt}
+  .tb-f input,.tb-f .tb-val,.tb input{font-size:8.6pt}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .desc{font-size:8.5pt}
+  .groups,.gcol{gap:6px}
+  fieldset{gap:3px 8px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .f label{font-size:7.6pt}
+  .f label em,.f .src{font-size:7pt}
+  .sheet :is(input,select,textarea):has(+.print-value){display:none!important}
+  .print-value{display:block;width:100%;min-width:0;min-height:1em;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);line-height:1.2}
+  .f .print-value{border-bottom:1px solid var(--rule);font-size:8.6pt}
+  .f .print-value.numeric,.tb-meta .print-value{font-family:var(--f-mono)}
+  .tb-meta .print-value,.tb-f .print-value,.tb-co .print-value{font-size:8.4pt}
+  .tb-co .print-value{text-align:center}
+  .f input:not([type=checkbox]),.f select,.f textarea{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;font-size:8.6pt;appearance:none}
+  ::placeholder{color:transparent}
+  .tblwrap,.tw,.formula{overflow:visible}
+  thead{display:table-header-group}
+  table{font-size:8.3pt}
+  td,th{padding:2px 5px;white-space:normal}
+  th{font-size:7pt}
+  .formula{font-size:7.6pt;padding:5px 8px}
+  .res-head{padding:5px 8px}
+  .res-label{font-size:7pt}
+  .desig{font-size:15pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .v{font-size:11pt}
+  .kpi .v.txt{font-size:8pt}
+  .kpi .s{font-size:7pt}
+  .flags{gap:3px;padding:4px 8px}
+  .flags li{padding:2px 6px;font-size:7.5pt;line-height:1.3}
+  .notes{font-size:8.5pt;gap:3px}
+  .sig div{padding:4px 8px 18px;font-size:7pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  input:focus,select:focus,textarea:focus{outline:none!important}
+  .printonly{display:block}
+}
+
+
+.basis{margin:0;font-size:11.5px;color:var(--ink-2);border-left:3px solid var(--copper);padding:4px 10px;background:var(--field)}
+.basis b{color:var(--copper);font:600 10px var(--f-body);letter-spacing:.1em;text-transform:uppercase;margin-right:6px}
+.f select.pick{background:var(--copper-soft)}
+
+.s-pipe{stroke:var(--ink);stroke-width:5;fill:none;stroke-linejoin:round;stroke-linecap:butt}
+.s-pipe2{stroke:var(--ink-2);stroke-width:9;fill:none;stroke-linejoin:round;opacity:.35}
+.s-ln{stroke:var(--ink);stroke-width:1.2;fill:none}
+.s-dim{stroke:var(--copper);stroke-width:1;fill:none}
+.s-dash{stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3;fill:none}
+.s-cud{stroke:var(--copper);stroke-width:1.4;stroke-dasharray:5 3;fill:none}
+.s-grid{stroke:var(--rule);stroke-width:1;fill:none}
+.s-tx{font:500 10.5px var(--f-mono);fill:var(--ink)}
+.s-t2{font:500 9.5px var(--f-mono);fill:var(--ink-2)}
+.s-tc{font:600 10.5px var(--f-mono);fill:var(--copper)}
+.s-cu{fill:var(--copper)}
+.s-nv{fill:var(--navy)}
+.s-vb{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}
+.s-bar{fill:var(--field);stroke:var(--ink);stroke-width:1.1}
+.s-barg{fill:var(--copper-soft);stroke:var(--copper);stroke-width:1.4}
+.s-liq{fill:var(--navy);opacity:.28}
+.s-flm{fill:var(--copper);opacity:.85}
+.s-band{fill:var(--copper-soft);stroke:none}
+
+
+.act{display:flex;flex-wrap:wrap;gap:8px;padding:8px 10px;border-top:1px solid var(--rule);background:var(--paper)}
+
+table.dbt{border-collapse:collapse;width:100%;font-size:11.5px}
+table.dbt th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+table.dbt td{padding:4px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.dbt td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+table.dbt th.n{text-align:right}
+table.dbt tr.gov td{background:var(--copper-soft);font-weight:600}
+table.dbt tr.sub td:nth-child(2){padding-left:20px}
+table.dbt select,table.dbt input{font:500 11.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:3px 5px;width:100%;min-width:0}
+table.dbt input[type=number]{font-family:var(--f-mono);text-align:right;min-width:90px}
+table.dbt .g{font-size:10.5px;color:var(--ink-2);display:block;margin-top:2px;font-weight:400}
+.cite{font-size:10.5px;color:var(--ink-2);margin:0}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:12px;align-items:start}
+.cg fieldset{grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr))}
+.cg .f label{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.numbered-calcs #calcs{counter-reset:calculation}
+.numbered-calcs #calcs > section{counter-increment:calculation}
+.numbered-calcs #calcs .sh b::before{content:counter(calculation) " · "}
+#ff-fig svg > text:last-child{font-size:8px;text-anchor:middle;transform:translateX(95px)}
+.s-nv{fill:var(--section-steel)}
+.s-nvl{stroke:var(--section-steel)}
+table.dbt th{white-space:normal}
+.sheet .tblwrap{overflow:auto}
+
+@media screen and (max-width:700px){
+  .cg{grid-template-columns:minmax(0,1fr)}
+  figure{max-width:340px}
+}
+
+@media print{
+  .cg{grid-template-columns:minmax(0,1fr) 62mm;gap:8px;break-inside:avoid}
+  .cg fieldset{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sheet .tblwrap{overflow:visible}
+  .sheet .dbt{font-size:8pt}
+  .sheet .dbt :is(td,th){padding:2px 4px}
+  .sheet .dbt th{font-size:7pt}
+  .sheet .dbt td.n{white-space:normal}
+  .sheet .dbt .g{font-size:7pt}
+  .sheet .dbt .print-value{min-width:0;border-bottom:1px solid var(--rule)}
+  .sheet :is(.basis,.gov,.cite){font-size:7.5pt}
+  .result .flags{grid-template-columns:1fr}
+}
+</style>
+<meta name="revision" content="Rev01">
+<style id="iph-rev53-theme">
+:root{--small:#596579;--heading-ink:#344B70;--sel:#DFEDE4;--sel-line:#1d7a46}
+button.pri,button.primary{background:#344B70;color:#FFFFFF;border-color:#344B70}
+.sheet{box-shadow:none;border-radius:8px}.stamp,.trapeze-result .chip,.verdict .big{transform:none}
+@media screen{:root[data-theme="dark"]{--paper:#192A40;--ink:#EDF3FC;--ground:#101B2C;--heading-ink:#DCE8F8;--copper:#B5C9E9;--small:#B6C6DB;--sel:#16351f;--section-steel:#B6C6DB}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme]){--paper:#192A40;--ink:#EDF3FC;--ground:#101B2C;--heading-ink:#DCE8F8;--copper:#B5C9E9;--small:#B6C6DB;--sel:#16351f;--section-steel:#B6C6DB}}
+@media print{.sheet{border-radius:0}}
+</style>
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint">Enter the relief data; every card recalculates as you type. Inputs and title block are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Unit system">
+        <button type="button" id="u-us" aria-pressed="true">lb/h · psi · °F</button>
+        <button type="button" id="u-si" aria-pressed="false">kg/h · kPa · °C</button>
+      </div>
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnRef" type="button" aria-expanded="false" aria-controls="refSheet">Reference tables</button>
+      <button id="reset" type="button">Reset example</button>
+      <button id="copy-all" class="pri" type="button">Copy full report</button>
+      <button id="btnPrint" type="button">Print / PDF</button>
+    </div>
+  </div>
+  <nav class="tabs noprint" id="index" aria-label="Calculations"></nav>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet noprint" id="refSheet" hidden>
+    <section>
+      <div class="sh"><b>API 526 orifice designations</b><span>Effective areas used for orifice selection</span><button type="button" id="refClose">Close</button></div>
+      <p class="desc">API 526 effective orifice areas are standard values for selection only. The valve actually supplied has its own ASME-certified area and coefficient, so confirm the rated capacity on the vendor datasheet. Inlet × outlet sizes are the smallest typical connection for each letter; larger sizes and higher flange classes apply at higher pressures and temperatures.</p>
+      <div class="tblwrap"><table class="dbt" id="orfTbl"></table></div>
+    </section>
+    <section>
+      <div class="sh"><b>B31.1 Table II-2.2.1-1 — values of a and b</b><span>Steam exit-state constants</span></div>
+      <div class="tblwrap"><table class="dbt" id="abTbl"></table></div>
+      <p class="cite">Source: ASME B31.1-2026 (unchanged from 2024), Nonmandatory Appendix II, Table II-2.2.1-1, rows 1–3, retrieved through the Piping Toolset data service with citation. Confirm against your licensed copy before issue.</p>
+    </section>
+    <section>
+      <div class="sh"><b>Allowable overpressure (pressure vessels)</b><span>ASME BPVC VIII-1 / API 520 Part I</span></div>
+      <div class="tblwrap"><table class="dbt">
+        <thead><tr><th>Case</th><th>Max set pressure</th><th class="n">Accumulation</th><th>Minimum</th></tr></thead>
+        <tbody>
+          <tr><td>Single device, non-fire</td><td>≤ MAWP</td><td class="n">10 %</td><td>3 psi (20.7 kPa)</td></tr>
+          <tr><td>Multiple devices, non-fire</td><td>First ≤ MAWP, others ≤ 105 % MAWP</td><td class="n">16 %</td><td>4 psi (27.6 kPa)</td></tr>
+          <tr><td>Fire case (supplemental device)</td><td>≤ 110 % MAWP</td><td class="n">21 %</td><td>—</td></tr>
+        </tbody></table></div>
+      <p class="cite">Typical certified coefficients: Kd = 0.975 gas/vapour/steam (preliminary sizing), 0.65 liquid (capacity-certified liquid valve), 0.62 bare rupture disk. Kc = 0.9 with a rupture disk upstream and no certified combination factor, otherwise 1.0.</p>
+    </section>
+  </article>
+
+  <article class="sheet numbered-calcs" id="sheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo brand-logo" alt="InhinyeroPH" src="../assets/4.png"><img class="logo user-logo" id="logo" alt="Company logo" hidden><input id="t_co" type="text" aria-label="Company" value=""><div class="logo-ctl noprint"><button type="button" id="lg-up">Replace Logo</button><button type="button" id="lg-rm" hidden>Reset logo</button><input type="file" id="lg-file" accept="image/*" hidden></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Overpressure protection</div>
+        <h1>Pressure Relief Valve Sizing &amp; Discharge Reaction — API 520 / API 521 / B31.1 App. II</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-P-xxx-xxx"></div>
+        <label for="t_tag">PSV Tag</label><div class="v"><input id="t_tag" placeholder="PSV-xxxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc" value="Process / Piping"></div>
+    </header>
+
+    <div id="calcs"></div>
+
+    <section id="c-router">
+      <div class="sh"><b>8 · API 521 Overpressure Scenario Router</b><span>API 521 7th Ed. Table 1 / §4.4</span></div>
+      <p class="desc">Screen each contingency for this PSV: mark it credible or not, record the relief rate you established for it, and note the basis. The largest credible rate is flagged as the governing case and can be sent to the gas or steam card. The router does not compute rates; the guidance lines are short summaries — work each case from API 521.</p>
+      <p class="basis"><b>Governing code</b>API 521 7th Ed., Table 1 and §4.4 — scenario titles and section numbers retrieved with citation; guidance text is a summary, not the standard's wording.</p>
+      <div class="tblwrap"><table class="dbt" id="rtTbl"></table></div>
+      <div class="result" id="res-router">
+        <div class="res-head"><div><div class="res-label">Governing contingency</div><div class="desig" id="lead-router"></div></div><div class="stamp" id="st-router">OPEN</div></div>
+        <div class="act noprint" id="act-router"><button type="button" class="mini" id="rt-gas">Send governing rate to gas card</button><button type="button" class="mini" id="rt-stm">Send to steam card</button><button type="button" class="mini" id="rt-clr">Clear register</button></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>9 · Notes</b><span>Basis and limits</span></div>
+      <ol class="notes">
+        <li><b>API 520 Part I (10th Ed.) sizing equations</b> are solved in US customary units; SI inputs are converted internally and results converted back. Gas/vapour: critical-flow equation with C from k, or C entered from Table 11; subcritical flow with the F₂ coefficient, regime chosen by comparing backpressure with the critical-flow pressure Pcf. Steam: Napier equation with KN above 1,500 psia (to 3,200 psia) and KSH user-entered. Liquid: capacity-certified valve equation with the API 520 viscosity correction Kv, iterated on the selected orifice.</li>
+        <li><b>Coefficients are user inputs.</b> Kd, Kb (Figure 30/31 or vendor), Kw (Figure 32 or vendor), Kc, KSH (Table 12/13), Z and k come from the vendor, the standard or the process data. Gas presets are ideal-gas starter values near 60 °F; use k and Z at relieving conditions.</li>
+        <li><b>Orifice selection</b> uses API 526 effective areas. The supplied valve's certified area and coefficient govern; confirm rated capacity with the vendor.</li>
+        <li><b>B31.1 Nonmandatory Appendix II</b> reaction is for steam, open discharge only, within the geometry limits of ¶II-1.2. Mass flow is 1.11 × stamped capacity (¶II-2.3.1.1); a and b are from Table II-2.2.1-1; the dynamic load factor follows ¶II-3.5.1.3 and is never taken below 1.1. Closed discharge, vent-stack blowback (¶II-2.3.1.2), multiple-valve combinations and the ¶II-4 stress check are not covered. ¶101.5.5 is the mandatory requirement.</li>
+        <li><b>API 520 Part II</b> open-discharge reaction for gas/vapour uses the flow through the valve; the automatic exit-pressure estimate assumes ideal gas choked at the outlet plane.</li>
+        <li><b>Fire case</b> uses the API 521 §4.4.13 wetted-surface heat input for a liquid-filled vessel with the latent heat at relieving conditions. Unwetted (gas-filled) vessels, supercritical fluids and insulation credit need the detailed API 521 method.</li>
+        <li><b>Not covered:</b> two-phase or runaway-reaction relief, rupture-disk sizing, inlet pressure loss and built-up backpressure hydraulics, flare-header networks.</li>
+        <li>Figures are schematic, except the orifice bar chart and the pressure ladder, which follow the entered values. Results must be independently verified by a qualified engineer before use in design, procurement or operation.</li>
+      </ol>
+      <div class="sig"><div>Prepared by / date</div><div>Checked by / date</div><div>Approved by / date</div></div>
+      <div class="foot"><span>PSV relief sizing — API 520 Pt I &amp; II · API 521 · API 526 · ASME B31.1 Nonmandatory Appendix II</span><span id="footdoc"></span></div>
+    </section>
+  </article>
+</div>
+<script>
+/* ===== UNITS — every calculation runs in US customary; display converts ===== */
+const UN={
+  W:['lb/h','kg/h',0.45359237], P:['psia','kPa(a)',6.894757], Pg:['psig','kPa(g)',6.894757],
+  T:['°F','°C'], Tabs:['°R','K',1/1.8], A:['in²','mm²',645.16], d:['in','mm',25.4],
+  Q:['gpm','m³/h',0.2271247], h:['Btu/lb','kJ/kg',2.326], F:['lbf','kN',0.0044482216],
+  V:['ft/s','m/s',0.3048], md:['lb/s','kg/s',0.45359237], q:['Btu/h','kW',0.00029307107],
+  Aw:['ft²','m²',0.09290304], C:['USC form','SI form',0.03948/520], pct:['%','%',1], cP:['cP','cP',1]
+};
+let sys='us';
+const lab=u=>UN[u]?UN[u][sys==='us'?0:1]:(u||'');
+function usTo(v,u,to){ if(!isFinite(v)||!UN[u])return v; if(to==='us')return v; if(u==='T')return (v-32)/1.8; return v*UN[u][2]; }
+function toUs(v,u,from){ if(!isFinite(v)||!UN[u])return v; if(from==='us')return v; if(u==='T')return v*1.8+32; return v/UN[u][2]; }
+const fromUS=(v,u)=>usTo(v,u,sys);
+const rnd=(v,d)=>Math.round(v*10**d)/10**d;
+function fmt(v,d){ if(v===''||v==null||!isFinite(v))return '—';
+  if(d==null){const a=Math.abs(v);d=a>=10000?0:a>=1000?1:a>=100?2:a>=10?3:4;}
+  return rnd(v,d).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0}); }
+const q=(vUS,u,d)=>fmt(fromUS(vUS,u),d)+' '+lab(u);
+const R=(label,value,u,key,dec)=>({label,value,u:u||'',key:!!key,dec});
+
+/* ===== DATA ===== */
+// API 526 effective orifice areas (in²) and smallest typical inlet × outlet (NPS)
+const ORF=[['D',0.110,'1 × 2'],['E',0.196,'1 × 2'],['F',0.307,'1½ × 2'],['G',0.503,'1½ × 2½'],['H',0.785,'1½ × 3'],['J',1.287,'2 × 3'],['K',1.838,'3 × 4'],['L',2.853,'3 × 4'],['M',3.60,'4 × 6'],['N',4.34,'4 × 6'],['P',6.38,'4 × 6'],['Q',11.05,'6 × 8'],['R',16.0,'6 × 8'],['T',26.0,'8 × 10']];
+function pickOrf(A){ const i=ORF.findIndex(o=>o[1]>=A-1e-12); return i; }
+// ASME B31.1-2026 (unchanged from 2024) Table II-2.2.1-1 — cited lookup
+const AB={wet:{a:291,b:11,n:'Wet steam, < 90 % quality',ap:'Wet steam below 90 % quality'},
+          sat:{a:823,b:4.33,n:'Saturated steam, ≥ 90 % quality',ap:'15 psia ≤ P1 ≤ 1,000 psia'},
+          sup:{a:831,b:4.33,n:'Superheated steam, ≥ 90 % quality',ap:'1,000 psia < P1 ≤ 2,000 psia (approximation above 2,000 psi — verify by an alternate method)'}};
+// ideal-gas starter properties near 60 °F
+const GAS=[['Air',28.96,1.40],['Nitrogen',28.01,1.40],['Methane',16.04,1.31],['Natural gas (SG 0.60)',17.38,1.27],['Ethane',30.07,1.19],['Propane',44.10,1.13],['n-Butane',58.12,1.09],['Hydrogen',2.016,1.41],['Carbon dioxide',44.01,1.29],['Ammonia',17.03,1.31]];
+// API 521 7th Ed. Table 1 / §4.4 — titles & sections (cited lookup); guidance = short summary
+const SCN=[
+ ['1','Closed outlets','4.4.2','Rate ≈ maximum inflow at relieving conditions with the outlet blocked (pump or compressor curve at relieving pressure).'],
+ ['2','Cooling-water failure to condenser','4.4.3','Total vapour to the condenser at relieving conditions, less any duty credit API 521 allows.'],
+ ['3','Top-tower reflux failure','4.4.3','Overhead vapour that would have been condensed by the lost reflux.'],
+ ['4','Sidestream reflux failure','4.4.3','Vapour equivalent of the pumparound heat that is no longer removed.'],
+ ['5','Lean-oil failure to absorber','4.4.4','Usually little vapour generated; check downstream units for gas breakthrough.'],
+ ['6','Accumulation of noncondensables','4.4.5','Treated like loss of condensing duty where noncondensables blanket the condenser.'],
+ ['7','Entrance of highly volatile material','4.4.6','Vapour from flashing on contact; often prevented by design rather than relieved.'],
+ ['7a','Water into hot oil','4.4.6.1','Rapid steam generation; relief is rarely practical — prevent by design and operation.'],
+ ['7b','Light hydrocarbons into hot oil','4.4.6.2','Vaporisation of the light ends entering the hot stream.'],
+ ['8','Overfilling','4.4.7','Liquid relief at the maximum inflow rate.'],
+ ['9','Failure of automatic controls','4.4.8','Consider each control loop failing to its worst position.'],
+ ['9a','Inlet control devices and bypasses','4.4.8.3','Inlet valve fully open; add the bypass where it could be open.'],
+ ['9b','Outlet control devices','4.4.8.4','Outlet valve failing closed acts as a blocked outlet.'],
+ ['9c','Fail-stationary valves','4.4.8.5','Assume the valve can be in the position that gives the worst case.'],
+ ['9d','Choke valves','4.4.8.6','Maximum flow through the choke at the upstream pressure.'],
+ ['10','Abnormal process heat or vapor input','4.4.9','Extra heat or vapour entering beyond design.'],
+ ['10a','Abnormal process heat input','4.4.9.1','Heater or reboiler at maximum (clean, fully open) duty.'],
+ ['10b','Inadvertent valve opening','4.4.9.2','Flow from a high-pressure source through the opened valve.'],
+ ['10c','Check valve failure','4.4.9.3','Reverse flow through failed or leaking check valve(s).'],
+ ['11','Internal explosions / transient pressure surges','4.4.10','Relief valves usually respond too slowly — rupture disks, explosion vents or pressure containment.'],
+ ['12','Chemical reaction','4.4.11','Runaway reaction; frequently two-phase — outside this tool.'],
+ ['13','Hydraulic expansion (thermal relief)','4.4.12','Blocked-in liquid heated by sun, tracing or process; small thermal relief valve.'],
+ ['14','Exterior fire','4.4.13','Wetted-surface heat input — use the fire-case card.'],
+ ['15','Heat transfer equipment failure','4.4.14','Loss of a heat sink or source in exchangers.'],
+ ['15a','Heat exchanger tube rupture','4.4.14.2','High-pressure fluid through a ruptured tube; consider unless the low-pressure side is adequately rated per API 521.'],
+ ['16','Power failure (steam, electric, or other)','4.4.15','Total and partial utility loss; often governs the flare load.']
+];
+
+/* ===== CALCULATION CARDS (all calc() inputs arrive in US units) ===== */
+const CALCS=[
+{id:'p1',nav:'Relieving pressure',title:'Relieving Pressure & Allowable Overpressure',ref:'P1 = Pset + ΔPover + Patm',
+ basis:'ASME BPVC VIII-1 (UG-153, formerly UG-125) accumulation limits as applied in API 520 Part I §5 — single device 10 % (3 psi min), multiple 16 % (4 psi min), fire 21 %.',
+ desc:'Relieving pressure P1 used by the sizing cards. Overpressure is the larger of the percentage of set pressure and the minimum; the accumulated pressure is checked against MAWP plus the allowable accumulation.',
+ formula:'ΔPover = max(% × Pset, minimum)        P1 = Pset + ΔPover + Patm   (absolute)\nAllowable accumulated pressure = MAWP + max(% × MAWP, minimum)',
+ fields:[
+  {k:'case',type:'select',label:'Case',opts:[['single','Single device — 10 %'],['multi','Multiple devices — 16 %'],['fire','Fire case — 21 %'],['custom','Custom %']],d:'single'},
+  {k:'Ps',label:'Set pressure Pset',u:'Pg',d:75},
+  {k:'MAWP',label:'Vessel MAWP',u:'Pg',d:75},
+  {k:'pc',label:'Custom overpressure',u:'pct',d:10,hint:'Used only for the Custom case'},
+  {k:'Pa',label:'Atmospheric pressure',u:'P',d:14.7}],
+ calc(v){
+  if(!(v.Ps>0))return{error:'Set pressure must be > 0.'};
+  if(!(v.MAWP>0))return{error:'MAWP must be > 0.'};
+  if(!(v.Pa>0))return{error:'Atmospheric pressure must be > 0.'};
+  const C={single:[10,3,1.00],multi:[16,4,1.05],fire:[21,0,1.10],custom:[v.pc,0,1.10]}[v.case];
+  const pc=C[0],mn=C[1],lim=C[2];
+  const op=Math.max(pc/100*v.Ps,mn), P1g=v.Ps+op, P1=P1g+v.Pa, allow=v.MAWP+Math.max(pc/100*v.MAWP,mn);
+  const notes=[];let st={k:'ok',t:'WITHIN LIMIT'};
+  if(v.Ps>lim*v.MAWP+1e-9){notes.push({t:`Set pressure exceeds ${Math.round(lim*100)} % of MAWP, the maximum for this case.`,k:'bad'});st={k:'bad',t:'SET > LIMIT'};}
+  if(P1g>allow+1e-9){notes.push({t:'Accumulated pressure exceeds MAWP plus the allowable accumulation — lower the set pressure.',k:'bad'});st={k:'bad',t:'OVER ACCUM.'};}
+  if(v.case==='multi')notes.push({t:'Multiple devices: the first may be set at MAWP, the others up to 105 % of MAWP.',k:'info'});
+  if(v.case==='fire')notes.push({t:'Fire-case 21 % applies to the fire contingency only; size the non-fire cases at 10 % / 16 %.',k:'info'});
+  if(v.case==='custom')notes.push({t:'Custom accumulation — confirm it is permitted by the governing code (e.g. ASME Section I, B31.3 ¶322.6.3 for piping).'});
+  if(v.case==='custom'&&st.k==='ok')st={k:'warn',t:'CUSTOM'};
+  if(v.case!=='custom'&&mn>0&&pc/100*v.Ps<mn)notes.push({t:`Minimum overpressure of ${q(mn,'Pg',1)} governs (low set pressure).`,k:'info'});
+  return{rows:[R('Overpressure',op,'Pg',0),R('Relieving pressure (gauge)',P1g,'Pg',0),R('Relieving pressure P1',P1,'P',1),R('Allowable accumulated pressure',allow,'Pg',0),R('Accumulation used',pc,'pct',0,1)],
+    notes,st,lead:'P1 = '+q(P1,'P'),sub:'Set '+q(v.Ps,'Pg')+' + '+q(op,'Pg')+' overpressure + '+q(v.Pa,'P')+' atmospheric',
+    fig:{Ps:v.Ps,MAWP:v.MAWP,P1g,allow},out:{P1}};},
+ action:{label:'Use this P1 in the gas and steam cards',run(r){vals.gas.P1=fromUS(r.out.P1,'P');vals.steam.P1=fromUS(r.out.P1,'P');setInputs();computeAll();save();toast('P1 copied to the gas and steam cards.');}}},
+
+{id:'gas',nav:'Gas / vapour',title:'Gas / Vapour Orifice Sizing',ref:'A = W/(C·Kd·P1·Kb·Kc)·√(T·Z/M)',
+ basis:'API 520 Part I (10th Ed.) — critical flow Eq. 6 with C from Eq. 12 or Table 11; critical-flow pressure Eq. 5; subcritical Eq. 16 with F₂ (Eq. 22). Orifice per API 526.',
+ desc:'Required effective discharge area for gas or vapour. The card compares backpressure with the critical-flow pressure and selects critical or subcritical flow. If k is blank (0) and C is entered, flow is assumed critical. Opens on the API 520 critical-flow example.',
+ formula:'Critical:     A = W / (C·Kd·P1·Kb·Kc) · √(T·Z/M)        C = 520·√( k·(2/(k+1))^((k+1)/(k−1)) )\nPcf = P1·(2/(k+1))^(k/(k−1))        subcritical when P2 > Pcf\nSubcritical:  A = W / (735·F2·Kd·Kc) · √( Z·T / (M·P1·(P1−P2)) )\n              F2 = √( k/(k−1) · r^(2/k) · (1 − r^((k−1)/k)) / (1 − r) ),  r = P2/P1',
+ fields:[
+  {k:'preset',type:'select',label:'Fluid preset',pick:1,opts:[['-1','Custom (keep my values)']].concat(GAS.map((g,i)=>[String(i),g[0]])),d:'-1',hint:'Fills M and k with ideal-gas starter values'},
+  {k:'W',label:'Required relieving rate W',u:'W',d:53500},
+  {k:'M',label:'Molecular weight M',d:51},
+  {k:'T',label:'Relieving temperature T',u:'T',d:167.33},
+  {k:'Z',label:'Compressibility Z',d:0.90},
+  {k:'k',label:'Specific heat ratio k',d:0,hint:'0 = not known (critical flow assumed)'},
+  {k:'C',label:'Coefficient C',u:'C',d:328,hint:'From API 520 Table 11; 0 = compute from k'},
+  {k:'vt',type:'select',label:'Valve type',opts:[['conv','Conventional'],['bel','Balanced bellows'],['pilot','Pilot-operated']],d:'bel'},
+  {k:'Kd',label:'Discharge coefficient Kd',d:0.975},
+  {k:'Kb',label:'Backpressure factor Kb',d:0.88,hint:'Fig. 30 (bellows) or vendor; 1.0 conventional'},
+  {k:'Kc',label:'Combination factor Kc',d:1.0,hint:'0.9 with an upstream rupture disk'},
+  {k:'P1',label:'Relieving pressure P1',u:'P',d:97.2},
+  {k:'P2',label:'Backpressure P2',u:'P',d:14.7}],
+ onSelect(k,val){ if(k==='preset'&&+val>=0){const g=GAS[+val];vals.gas.M=g[1];vals.gas.k=g[2];vals.gas.C=0;} },
+ custom:['M','k'],
+ calc(v){
+  if(!(v.W>0))return{error:'Relieving rate W must be > 0.'};
+  if(!(v.M>0))return{error:'Molecular weight M must be > 0.'};
+  if(!(v.Z>0))return{error:'Compressibility Z must be > 0.'};
+  if(!(v.Kd>0&&v.Kb>0&&v.Kc>0))return{error:'Kd, Kb and Kc must be > 0.'};
+  if(!(v.P1>0))return{error:'Relieving pressure P1 must be > 0.'};
+  if(!(v.P2>=0)||v.P2>=v.P1)return{error:'Backpressure P2 must be ≥ 0 and below P1.'};
+  const TR=v.T+459.67; if(!(TR>0))return{error:'Temperature is below absolute zero.'};
+  const notes=[];let st={k:'ok',t:'SIZED'};
+  const hasK=v.k>1, k=v.k;
+  if(v.k>0&&v.k<=1)return{error:'k must be > 1 (or 0 if not known).'};
+  let C,cs;
+  if(v.C>0){C=v.C;cs='entered';}
+  else if(hasK){C=520*Math.sqrt(k*Math.pow(2/(k+1),(k+1)/(k-1)));cs='from k';}
+  else{C=315;cs='default';notes.push({t:'k and C not supplied — C = 315 used (k → 1), which is conservative. Enter k at relieving conditions.'});st={k:'warn',t:'C ASSUMED'};}
+  let Pcf=NaN,reg='critical';
+  if(hasK){Pcf=v.P1*Math.pow(2/(k+1),k/(k-1)); if(v.P2>Pcf)reg='subcritical';}
+  else {notes.push({t:'k not supplied — critical flow assumed; Pcf cannot be checked.'});if(st.k==='ok')st={k:'warn',t:'CRITICAL ASSUMED'};}
+  if(hasK&&v.C>0){const Ck=520*Math.sqrt(k*Math.pow(2/(k+1),(k+1)/(k-1)));if(Math.abs(Ck-v.C)/Ck>0.02)notes.push({t:`Entered C = ${fmt(v.C,1)} differs from the value from k (${fmt(Ck,1)}). Entered C is used.`});}
+  let A,F2=NaN,eq;
+  if(reg==='critical'||v.vt==='bel'){
+    A=v.W/(C*v.Kd*v.P1*v.Kb*v.Kc)*Math.sqrt(TR*v.Z/v.M); eq='critical (Eq. 6)';
+    if(reg==='subcritical')notes.push({t:'Subcritical flow with a balanced-bellows valve: API 520 sizes it with the critical equation and Kb from the bellows curve.',k:'info'});
+  }else{
+    const r=v.P2/v.P1; F2=Math.sqrt(k/(k-1)*Math.pow(r,2/k)*(1-Math.pow(r,(k-1)/k))/(1-r));
+    A=v.W/(735*F2*v.Kd*v.Kc)*Math.sqrt(v.Z*TR/(v.M*v.P1*(v.P1-v.P2))); eq='subcritical (Eq. 16)';
+  }
+  if(v.vt==='conv'&&v.Kb!==1&&reg==='critical')notes.push({t:'Conventional valve: Kb is normally 1.0 while built-up backpressure stays within the vendor limit (≈ 10 % of set).',k:'info'});
+  const o=orfRows(A,v.W);
+  if(o.st)st=o.st.k==='bad'||st.k==='ok'?o.st:st;
+  notes.push(...o.notes);
+  const rows=[R('Required effective area A',A,'A',1),R('Flow regime',eq),R('Coefficient C ('+cs+')',fromUSC(C),'',0,sys==='us'?1:5),R('Absolute temperature',TR,'Tabs',0)];
+  if(hasK)rows.push(R('Critical-flow pressure Pcf',Pcf,'P',0));
+  if(isFinite(F2))rows.push(R('Coefficient F2',F2,'',0,4));
+  rows.push(...o.rows);
+  return{rows,notes,st,lead:'A = '+q(A,'A',sys==='us'?5:1)+(o.letter?' → '+o.letter+' orifice':''),sub:eq+' · W = '+q(v.W,'W')+' · P1 = '+q(v.P1,'P'),fig:{A,idx:o.idx},out:{A}};}},
+
+{id:'steam',nav:'Steam',title:'Steam Orifice Sizing (Napier)',ref:'A = W/(51.5·P1·Kd·Kb·Kc·KN·KSH)',
+ basis:'API 520 Part I (10th Ed.) Eq. 25 — critical steam flow; KN per Eq. 27/28 above 1,500 psia (to 3,200 psia); KSH from Table 12/13 (user-entered). Orifice per API 526.',
+ desc:'Required area for saturated or superheated steam at critical flow. KN = 1.0 up to 1,500 psia. KSH = 1.0 for saturated steam; enter the superheat factor from your copy of API 520 for superheated steam.',
+ formula:'A = W / (51.5 · P1 · Kd · Kb · Kc · KN · KSH)\nKN = 1.0  for P1 ≤ 1,500 psia;   KN = (0.1906·P1 − 1000) / (0.2292·P1 − 1061)  for 1,500 < P1 ≤ 3,200 psia',
+ fields:[
+  {k:'W',label:'Required relieving rate W',u:'W',d:50000},
+  {k:'P1',label:'Relieving pressure P1',u:'P',d:289.7},
+  {k:'Kd',label:'Discharge coefficient Kd',d:0.975},
+  {k:'Kb',label:'Backpressure factor Kb',d:1.0},
+  {k:'Kc',label:'Combination factor Kc',d:1.0},
+  {k:'KSH',label:'Superheat factor KSH',d:1.0,hint:'1.0 saturated; Table 12/13 for superheat'}],
+ calc(v){
+  if(!(v.W>0))return{error:'Relieving rate W must be > 0.'};
+  if(!(v.P1>0))return{error:'Relieving pressure P1 must be > 0.'};
+  if(!(v.Kd>0&&v.Kb>0&&v.Kc>0&&v.KSH>0))return{error:'Kd, Kb, Kc and KSH must be > 0.'};
+  if(v.P1>3200)return{error:'P1 above 3,200 psia (22,060 kPa) — outside the Napier/KN range.'};
+  const notes=[];let st={k:'ok',t:'SIZED'};
+  const KN=v.P1<=1500?1:(0.1906*v.P1-1000)/(0.2292*v.P1-1061);
+  if(v.P1>1500)notes.push({t:'P1 above 1,500 psia — Napier correction KN applied.',k:'info'});
+  if(v.KSH>1)notes.push({t:'KSH > 1 is not expected; check the superheat factor.'});
+  const A=v.W/(51.5*v.P1*v.Kd*v.Kb*v.Kc*KN*v.KSH);
+  const o=orfRows(A,v.W); if(o.st)st=o.st; notes.push(...o.notes);
+  return{rows:[R('Required effective area A',A,'A',1),R('Napier factor KN',KN,'',0,4),R('Superheat factor KSH',v.KSH,'',0,3),...o.rows],notes,st,
+    lead:'A = '+q(A,'A',sys==='us'?5:1)+(o.letter?' → '+o.letter+' orifice':''),sub:'W = '+q(v.W,'W')+' · P1 = '+q(v.P1,'P')+' · KN = '+fmt(KN,4),fig:{A,idx:o.idx},out:{A}};}},
+
+{id:'liq',nav:'Liquid',title:'Liquid Orifice Sizing (capacity-certified valve)',ref:'A = Q/(38·Kd·Kw·Kc·Kv)·√(G/(p1−p2))',
+ basis:'API 520 Part I (10th Ed.) Eq. 32 — liquid service, capacity-certified valve; viscosity correction Kv from the API 520 Reynolds-number correlation, iterated on the API 526 orifice.',
+ desc:'Required area for liquid relief. Enter viscosity to apply Kv: the card sizes with Kv = 1, picks the next API 526 orifice, computes R and Kv for that orifice and steps up until the corrected area fits. Kw is 1.0 for conventional and pilot valves; use the bellows curve or vendor value for balanced bellows.',
+ formula:'A = Q / (38 · Kd · Kw · Kc · Kv) · √( G / (p1 − p2) )\nR = Q · 2800 · G / (μ · √A)        Kv = 1 / (0.9935 + 2.878/R^0.7 + 342.75/R^1.5)',
+ fields:[
+  {k:'Q',label:'Required relieving rate Q',u:'Q',d:600},
+  {k:'G',label:'Specific gravity G',d:0.90,hint:'At flowing temperature, water = 1'},
+  {k:'p1',label:'Relieving pressure p1',u:'Pg',d:275,hint:'Set + overpressure'},
+  {k:'p2',label:'Total backpressure p2',u:'Pg',d:0},
+  {k:'Kd',label:'Discharge coefficient Kd',d:0.65},
+  {k:'Kw',label:'Backpressure factor Kw',d:1.0},
+  {k:'Kc',label:'Combination factor Kc',d:1.0},
+  {k:'mu',label:'Viscosity μ (0 = Kv 1.0)',u:'cP',d:0}],
+ calc(v){
+  if(!(v.Q>0))return{error:'Relieving rate Q must be > 0.'};
+  if(!(v.G>0))return{error:'Specific gravity G must be > 0.'};
+  if(!(v.p1>v.p2))return{error:'p1 must exceed the backpressure p2.'};
+  if(!(v.Kd>0&&v.Kw>0&&v.Kc>0))return{error:'Kd, Kw and Kc must be > 0.'};
+  const notes=[];let st={k:'ok',t:'SIZED'};
+  const AR=v.Q/(38*v.Kd*v.Kw*v.Kc)*Math.sqrt(v.G/(v.p1-v.p2));
+  let A=AR,Kv=1,Rn=NaN;
+  if(v.mu>0){
+    let i=pickOrf(AR); if(i<0)i=ORF.length-1;
+    for(;i<ORF.length;i++){Rn=v.Q*2800*v.G/(v.mu*Math.sqrt(ORF[i][1]));Kv=1/(0.9935+2.878/Math.pow(Rn,0.7)+342.75/Math.pow(Rn,1.5));A=AR/Kv;if(A<=ORF[i][1])break;}
+    if(Kv<0.3){notes.push({t:'Kv below 0.3 — very viscous service; confirm with the vendor or consider another device.'});st={k:'warn',t:'HIGH VISCOSITY'};}
+  }else notes.push({t:'Viscosity not entered — Kv = 1.0 (valid for low-viscosity liquids).',k:'info'});
+  if(v.Kd!==0.65)notes.push({t:'Kd ≠ 0.65 — check that the coefficient matches a capacity-certified liquid valve.',k:'info'});
+  const o=orfRows(A,null); if(o.st&&(o.st.k==='bad'||st.k==='ok'))st=o.st; notes.push(...o.notes);
+  const rows=[R('Required effective area A',A,'A',1),R('Area before viscosity AR',AR,'A',0),R('Viscosity factor Kv',Kv,'',0,4)];
+  if(isFinite(Rn))rows.push(R('Reynolds number R',Rn,'',0,0));
+  rows.push(...o.rows);
+  return{rows,notes,st,lead:'A = '+q(A,'A',sys==='us'?5:1)+(o.letter?' → '+o.letter+' orifice':''),sub:'Q = '+q(v.Q,'Q')+' · Δp = '+q(v.p1-v.p2,'Pg')+' · Kv = '+fmt(Kv,3),fig:{A,idx:o.idx},out:{A}};}},
+
+{id:'b311',nav:'B31.1 reaction',title:'Safety Valve Reaction Force — B31.1 App. II Open Discharge',ref:'F1 = ṁ·V1/gc + (P1 − Pa)·A1',
+ basis:'ASME B31.1-2026 Nonmandatory Appendix II — ¶II-2.2.1 exit state, ¶II-2.3.1.1 reaction at the discharge elbow with ṁ = 1.11 × stamped capacity, Table II-2.2.1-1 constants a and b, ¶II-3.5.1.3 dynamic load factor.',
+ desc:'Reaction at the discharge elbow of an open-discharge steam safety valve, for the support and branch design. Use the stamped (nameplate) capacity, not the required load. The steam-condition picker fills a and b from Table II-2.2.1-1; check that the computed exit pressure P1 falls in the range of the row used.',
+ formula:'ṁ = 1.11 × stamped capacity / 3600        gc = 32.2 lbm·ft/(lbf·s²),  J = 778.16 ft·lbf/Btu\nV1 = √( 2·gc·J·(h0 − a) / (2b − 1) )\nP1 = (ṁ / A1) · ((b − 1)/b) · √( 2·(h0 − a)·J / (gc·(2b − 1)) )\nF1 = ṁ·V1/gc + (P1 − Pa)·A1        Design force = F1 × DLF   (DLF ≥ 1.1)',
+ fields:[
+  {k:'cap',label:'Stamped relieving capacity',u:'W',d:400000},
+  {k:'h0',label:'Stagnation enthalpy h0',u:'h',d:1512,hint:'Steam tables at valve inlet conditions'},
+  {k:'cond',type:'select',label:'Steam condition (Table II-2.2.1-1)',pick:1,opts:[['sat','Saturated, ≥ 90 % quality'],['sup','Superheated, ≥ 90 % quality'],['wet','Wet, < 90 % quality'],['custom','Custom a, b']],d:'sat'},
+  {k:'a',label:'Constant a',u:'h',d:823},
+  {k:'b',label:'Constant b',d:4.33},
+  {k:'D1',label:'Elbow exit ID',u:'d',d:10.02,hint:'A1 = π·ID²/4 (NPS 10 Sch 40 = 10.02 in)'},
+  {k:'Pa',label:'Atmospheric pressure Pa',u:'P',d:14.7},
+  {k:'DLF',label:'Dynamic load factor DLF',d:2.0,hint:'Fig. II-3.5.1.3-2; 2.0 without a period calculation'}],
+ onSelect(k,val){ if(k==='cond'&&AB[val]){vals.b311.a=fromUS(AB[val].a,'h');vals.b311.b=AB[val].b;} },
+ custom:['a','b'], customKey:'cond', customVal:'custom',
+ calc(v){
+  if(!(v.cap>0))return{error:'Stamped capacity must be > 0.'};
+  if(!(v.D1>0))return{error:'Elbow exit ID must be > 0.'};
+  if(!(v.b>1))return{error:'Constant b must be > 1.'};
+  if(!(v.h0>v.a))return{error:'h0 must exceed a (h0 − a > 0).'};
+  if(!(v.DLF>0))return{error:'DLF must be > 0.'};
+  const gc=32.2,J=778.16,notes=[];let st={k:'ok',t:'COMPUTED'};
+  const md=1.11*v.cap/3600, A1=Math.PI*v.D1*v.D1/4, dh=v.h0-v.a;
+  const V1=Math.sqrt(2*gc*J*dh/(2*v.b-1));
+  const P1=(md/A1)*((v.b-1)/v.b)*Math.sqrt(2*dh*J/(gc*(2*v.b-1)));
+  const Fm=md*V1/gc, Fp=(P1-v.Pa)*A1, F1=Fm+Fp, Fd=F1*v.DLF;
+  if(v.cond==='sat'&&(P1<15||P1>1000)){notes.push({t:`Exit pressure P1 = ${q(P1,'P')} is outside the saturated-row range (15–1,000 psia). Use the row that matches P1.`});st={k:'warn',t:'CHECK ROW'};}
+  if(v.cond==='sup'&&(P1<=1000||P1>2000)){notes.push({t:P1>2000?'P1 above 2,000 psia — Table II-2.2.1-1 note: approximation only, verify by an alternate method.':`Exit pressure P1 = ${q(P1,'P')} is below the superheated-row range (1,000–2,000 psia). Use the saturated row.`});st={k:'warn',t:'CHECK ROW'};}
+  if(v.cond==='custom'){notes.push({t:'Custom a and b — confirm against Table II-2.2.1-1 before issue.'});st={k:'warn',t:'CUSTOM a, b'};}
+  if(P1<v.Pa)notes.push({t:'Exit pressure below atmospheric — the pressure term is negative; check inputs.',k:'bad'});
+  if(v.DLF<1.1){notes.push({t:'DLF below 1.1 is not permitted by ¶II-3.5.1.3 without calculation or test support.',k:'bad'});st={k:'bad',t:'DLF < 1.1'};}
+  notes.push({t:`Pressure term is ${fmt(Fp/F1*100,0)} % of F1 — it cannot be neglected at the elbow exit.`,k:'info'});
+  notes.push({t:'Next: branch moment at the header, header stress and the vent-stack check (¶II-2.3.1.2) are separate steps.',k:'info'});
+  return{rows:[R('Design force F1 × DLF',Fd,'F',1),R('Reaction F1',F1,'F',1),R('Mass flow ṁ (1.11 × stamped)',md,'md',0),R('Exit velocity V1',V1,'V',0),R('Exit pressure P1',P1,'P',0),R('Momentum term ṁV1/gc',Fm,'F',0),R('Pressure term (P1 − Pa)·A1',Fp,'F',0),R('Exit area A1',A1,'A',0),R('h0 − a',dh,'h',0)],
+    notes,st,lead:'F1 = '+q(F1,'F',sys==='us'?0:2)+' · design '+q(Fd,'F',sys==='us'?0:2),sub:'ṁ = '+q(md,'md')+' · V1 = '+q(V1,'V',0)+' · P1 = '+q(P1,'P')+' · DLF '+fmt(v.DLF,2),fig:{F:F1,lab:'F1'}};}},
+
+{id:'gasr',nav:'Gas reaction',title:'Reaction Force — Gas / Vapour Open Discharge (API 520 Part II)',ref:'F = W/366·√(k·T/((k+1)·M)) + A·P2',
+ basis:'API 520 Part II — reaction force at the outlet of an open discharge to atmosphere, gas or vapour (USC form; F in lbf, W in lb/h, T in °R, A in in², P2 in psig).',
+ desc:'Steady-state reaction where a gas or vapour relief valve discharges to atmosphere. Use the flow through the valve (rated capacity of the selected orifice, not the required load). P2 is the static pressure at the outlet plane: the automatic option estimates it for ideal gas choked at the exit.',
+ formula:'F = (W / 366) · √( k·T / ((k+1)·M) ) + A · P2\nChoked exit estimate:  T* = 2T/(k+1),  P* = (W/A)·√( Z·R·T* / (k·M·gc) ),  P2 = P* − Patm  (0 if not choked)',
+ fields:[
+  {k:'W',label:'Flow through the valve W',u:'W',d:90000,hint:'Rated capacity of the selected orifice'},
+  {k:'k',label:'Specific heat ratio k',d:1.13},
+  {k:'M',label:'Molecular weight M',d:51},
+  {k:'T',label:'Inlet temperature T',u:'T',d:167.33},
+  {k:'Z',label:'Compressibility Z',d:0.90},
+  {k:'d',label:'Outlet (exit) ID',u:'d',d:6.065,hint:'NPS 6 Sch 40 = 6.065 in'},
+  {k:'Pa',label:'Atmospheric pressure',u:'P',d:14.7},
+  {k:'pm',type:'select',label:'Exit pressure P2',opts:[['auto','Estimate (choked exit)'],['man','Enter manually']],d:'auto'},
+  {k:'P2',label:'P2 (manual)',u:'Pg',d:0},
+  {k:'DLF',label:'Dynamic load factor',d:1.0,hint:'API 520 Pt II gives a steady force; apply a factor per company practice'}],
+ calc(v){
+  if(!(v.W>0))return{error:'Flow W must be > 0.'};
+  if(!(v.k>1))return{error:'k must be > 1.'};
+  if(!(v.M>0&&v.Z>0))return{error:'M and Z must be > 0.'};
+  if(!(v.d>0))return{error:'Outlet ID must be > 0.'};
+  const TR=v.T+459.67; if(!(TR>0))return{error:'Temperature is below absolute zero.'};
+  const A=Math.PI*v.d*v.d/4, notes=[];let st={k:'ok',t:'COMPUTED'};
+  const Ts=2*TR/(v.k+1), G=(v.W/3600)/(A/144), Ps=G*Math.sqrt(v.Z*1545.35*Ts/(v.k*v.M*32.174))/144;
+  let P2;
+  if(v.pm==='auto'){P2=Math.max(Ps-v.Pa,0); notes.push({t:Ps>v.Pa?`Exit is choked: static pressure at the outlet ≈ ${q(Ps,'P')}.`:'Exit is not choked — outlet static pressure taken as atmospheric (P2 = 0).',k:'info'});}
+  else P2=v.P2;
+  if(!(P2>=0))return{error:'P2 must be ≥ 0.'};
+  const Fm=v.W/366*Math.sqrt(v.k*TR/((v.k+1)*v.M)), Fp=A*P2, F=Fm+Fp, Fd=F*v.DLF;
+  if(v.DLF<1)notes.push({t:'Dynamic factor below 1.0 — check company practice.',k:'bad'});
+  return{rows:[R('Reaction F',F,'F',1),R('Design force F × factor',Fd,'F',0),R('Momentum term',Fm,'F',0),R('Pressure term A·P2',Fp,'F',0),R('Exit static pressure P2',P2,'Pg',0),R('Exit area A',A,'A',0),R('Choked exit pressure P*',Ps,'P',0)],
+    notes,st,lead:'F = '+q(F,'F',sys==='us'?0:2),sub:'W = '+q(v.W,'W')+' · exit '+q(v.d,'d')+' ID · P2 = '+q(P2,'Pg'),fig:{F,lab:'F'}};}},
+
+{id:'fire',nav:'Fire case',title:'Fire Case Relief Load — Wetted Vessel (API 521 §4.4.13)',ref:'Q = C1·F·A^0.82  ·  W = Q/λ',
+ basis:'API 521 7th Ed. §4.4.13 — heat absorbed by a liquid-filled vessel exposed to an open pool fire: C1 = 21,000 (adequate drainage and firefighting) or 34,500 (otherwise), Q in Btu/h, A in ft².',
+ desc:'Heat input and relief rate for the exterior-fire contingency. Wetted area is the vessel surface wetted by its liquid up to 25 ft (7.6 m) above grade or the fire-sustaining level. F is the environment factor: 1.0 bare vessel; lower values only for fire-proofed insulation or water application credited by API 521.',
+ formula:'Q = 21,000 · F · A^0.82   (adequate drainage & firefighting)        Q = 34,500 · F · A^0.82   (otherwise)\nW = Q / λ        SI equivalents: 43,200 / 70,900 · F · A^0.82 (W, m²)',
+ fields:[
+  {k:'Aw',label:'Wetted area A',u:'Aw',d:500},
+  {k:'F',label:'Environment factor F',d:1.0},
+  {k:'dr',type:'select',label:'Drainage & firefighting',opts:[['ok','Adequate — C1 = 21,000'],['no','Not adequate — C1 = 34,500']],d:'ok'},
+  {k:'lam',label:'Latent heat λ at relieving',u:'h',d:144}],
+ calc(v){
+  if(!(v.Aw>0))return{error:'Wetted area must be > 0.'};
+  if(!(v.F>0&&v.F<=1))return{error:'Environment factor F must be between 0 and 1.'};
+  if(!(v.lam>0))return{error:'Latent heat λ must be > 0.'};
+  const C1=v.dr==='ok'?21000:34500, Q=C1*v.F*Math.pow(v.Aw,0.82), W=Q/v.lam, notes=[];
+  if(v.F<1)notes.push({t:'F < 1 credits insulation or water — the insulation must resist fire and the jacket stay in place; confirm against API 521.',k:'info'});
+  if(v.lam<50)notes.push({t:'Low latent heat — the fluid may be near its critical point; use the API 521 unsteady-state method instead.'});
+  notes.push({t:'Use the fire-case P1 (21 % accumulation) in the gas card for this rate.',k:'info'});
+  return{rows:[R('Relief rate W',W,'W',1),R('Heat input Q',Q,'q',1),R('Coefficient C1',C1,'',0,0),R('Wetted area A',v.Aw,'Aw',0)],notes,st:{k:v.lam<50?'warn':'ok',t:'COMPUTED'},
+    lead:'W = '+q(W,'W',0),sub:'Q = '+q(Q,'q',0)+' · A = '+q(v.Aw,'Aw')+' · F = '+fmt(v.F,2),fig:{},out:{W}};},
+ action:{label:'Use this rate in the gas card (sets fire-case P1)',run(r){vals.gas.W=fromUS(r.out.W,'W');vals.p1.case='fire';setInputs();computeAll();
+   vals.gas.P1=fromUS(results.p1.out?results.p1.out.P1:NaN,'P');setInputs();computeAll();save();toast('Fire-case rate and 21 % P1 sent to the gas card.');}}}
+];
+const fromUSC=C=>fromUS(C,'C');
+
+function orfRows(A,W){
+  const i=pickOrf(A),rows=[],notes=[];let st=null,letter='';
+  if(i<0){const n=Math.ceil(A/ORF[ORF.length-1][1]);letter='';rows.push(R('API 526 orifice','Larger than T — '+n+' valves'));
+    notes.push({t:`Required area exceeds the largest API 526 orifice (T). Consider ${n} valves in parallel (multiple-device accumulation 16 %) or a non-API-526 valve.`,k:'bad'});st={k:'bad',t:'EXCEEDS T'};return{rows,notes,st,idx:-1,letter};}
+  letter=ORF[i][0];const Ao=ORF[i][1];
+  rows.push(R('API 526 orifice',letter+' — '+ORF[i][2]+' (typical)'),R('Orifice effective area',Ao,'A',1),R('Area utilisation',A/Ao*100,'pct',0,1));
+  if(W)rows.push(R('Capacity at selected orifice (same coefficients)',W*Ao/A,'W',0));
+  if(W)notes.push({t:'Use the rated capacity of the supplied valve — not the required load — for discharge-reaction and inlet-loss checks.',k:'info'});
+  return{rows,notes,st,idx:i,letter};
+}
+
+/* ===== STATE ===== */
+const KEY='psv-calc-v1';
+const vals={};
+let router={};
+function defaults(){ CALCS.forEach(c=>{vals[c.id]={};c.fields.forEach(f=>vals[c.id][f.k]=f.type==='select'?f.d:fromUS(f.d,f.u));}); }
+let saved=null;
+try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+if(saved&&saved.sys)sys=saved.sys;
+defaults();
+if(saved&&saved.vals)CALCS.forEach(c=>{if(saved.vals[c.id])Object.assign(vals[c.id],saved.vals[c.id]);});
+if(saved&&saved.router)router=saved.router;
+function save(){ try{localStorage.setItem(KEY,JSON.stringify({sys,vals,router}));}catch(e){} }
+
+/* ===== BUILD DOM ===== */
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const calcsEl=document.getElementById('calcs');
+const navEl=document.getElementById('index');
+CALCS.forEach(c=>{
+  const sec=document.createElement('section');sec.id='c-'+c.id;
+  let fh='';
+  c.fields.forEach(f=>{
+    const id=c.id+'-'+f.k;
+    if(f.type==='select'){
+      fh+=`<div class="f"><label for="${id}">${esc(f.label)}</label><select id="${id}" data-c="${c.id}" data-k="${f.k}" class="${f.pick?'pick':''}">${f.opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>${f.hint?`<div class="src">${esc(f.hint)}</div>`:''}</div>`;
+    }else{
+      fh+=`<div class="f"><label for="${id}">${esc(f.label)}<em data-u="${f.u||''}"></em></label><input id="${id}" type="number" step="any" inputmode="decimal" data-c="${c.id}" data-k="${f.k}">${f.hint?`<div class="src">${esc(f.hint)}</div>`:''}</div>`;
+    }
+  });
+  sec.innerHTML=`
+    <div class="sh"><b>${esc(c.title)}</b><span>${esc(c.ref)}</span></div>
+    <p class="desc">${esc(c.desc)}</p>
+    <p class="basis"><b>Governing code</b>${esc(c.basis)}</p>
+    <div class="cg">
+      <fieldset><legend>Inputs</legend>${fh}</fieldset>
+      <figure><svg id="fig-${c.id}" viewBox="0 0 260 190" role="img" aria-label="${esc(c.nav)} figure"></svg><figcaption id="cap-${c.id}"></figcaption></figure>
+    </div>
+    <div class="formula">${esc(c.formula)}</div>
+    <div class="result" id="res-${c.id}">
+      <div class="res-head"><div><div class="res-label">Result</div><div class="desig" id="lead-${c.id}"></div></div><div class="stamp" id="st-${c.id}">COMPUTED</div></div>
+      <div class="kpis" id="kp-${c.id}"></div>
+      <ul class="flags" id="fl-${c.id}"></ul>
+      ${c.action?`<div class="act noprint"><button type="button" class="mini" id="act-${c.id}">${esc(c.action.label)}</button></div>`:''}
+    </div>`;
+  calcsEl.appendChild(sec);
+  const a=document.createElement('a');a.href='#c-'+c.id;a.innerHTML=`<span class="dot" id="dot-${c.id}"></span>${esc(c.nav)}`;navEl.appendChild(a);
+  if(c.action)document.getElementById('act-'+c.id).onclick=()=>{const r=results[c.id];if(r&&!r.error)c.action.run(r);};
+});
+{const a=document.createElement('a');a.href='#c-router';a.innerHTML='<span class="dot" id="dot-router"></span>API 521 router';navEl.appendChild(a);}
+
+/* ===== INPUT WIRING ===== */
+function setInputs(){
+  CALCS.forEach(c=>c.fields.forEach(f=>{
+    const el=document.getElementById(c.id+'-'+f.k); const v=vals[c.id][f.k];
+    el.value=f.type==='select'?v:(isFinite(v)&&v!==''?String(+rnd(v,6)):'');
+  }));
+  document.querySelectorAll('[data-u]').forEach(e=>{const u=e.dataset.u;e.textContent=u?lab(u):'';});
+  document.getElementById('u-us').setAttribute('aria-pressed',sys==='us');
+  document.getElementById('u-si').setAttribute('aria-pressed',sys==='si');
+  buildRouter();
+}
+calcsEl.addEventListener('input',e=>{
+  const el=e.target; if(!el.dataset.c)return;
+  const cid=el.dataset.c,k=el.dataset.k,c=CALCS.find(x=>x.id===cid);
+  if(el.tagName==='SELECT'){ vals[cid][k]=el.value; if(c.onSelect){c.onSelect(k,el.value);setInputs();} }
+  else vals[cid][k]=el.value===''?NaN:+el.value;
+  // editing a preset-controlled value switches its picker to custom
+  if(c.custom&&c.custom.includes(k)){const ck=c.customKey||'preset',cv=c.customVal||'-1';vals[cid][ck]=cv;document.getElementById(cid+'-'+ck).value=cv;}
+  save(); compute(cid);
+});
+function setSys(to){
+  if(to===sys)return;
+  CALCS.forEach(c=>c.fields.forEach(f=>{ if(f.type==='select')return; vals[c.id][f.k]=usTo(toUs(vals[c.id][f.k],f.u,sys),f.u,to); }));
+  Object.values(router).forEach(r=>{if(isFinite(r.rate))r.rate=usTo(toUs(r.rate,'W',sys),'W',to);});
+  sys=to; setInputs(); save(); computeAll(); buildRef();
+}
+document.getElementById('u-us').onclick=()=>setSys('us');
+document.getElementById('u-si').onclick=()=>setSys('si');
+
+/* ===== COMPUTE + RENDER ===== */
+const results={};
+function compute(id){
+  if(id==='router')return computeRouter();
+  const c=CALCS.find(x=>x.id===id); const v={};
+  c.fields.forEach(f=>{const x=vals[id][f.k];v[f.k]=f.type==='select'?x:toUs(x,f.u,sys);});
+  let r; try{r=c.calc(v);}catch(err){r={error:'Calculation error: '+err.message};}
+  results[id]=r;
+  const res=document.getElementById('res-'+id),st=document.getElementById('st-'+id),lead=document.getElementById('lead-'+id),kp=document.getElementById('kp-'+id),fl=document.getElementById('fl-'+id),dot=document.getElementById('dot-'+id);
+  if(r.error){res.className='result fail';st.textContent='INPUT';lead.innerHTML='<small>'+esc(r.error)+'</small>';kp.innerHTML='';fl.innerHTML=`<li class="bad">${esc(r.error)}</li>`;fl.hidden=false;dot.className='dot bad';drawFig(id,null);return;}
+  res.className='result'+(r.st.k==='ok'?'':' '+(r.st.k==='bad'?'fail':'warn'));
+  st.textContent=r.st.t; dot.className='dot '+r.st.k;
+  lead.innerHTML=esc(r.lead)+(r.sub?'<small>'+esc(r.sub)+'</small>':'');
+  kp.innerHTML=r.rows.map(row=>{const isTxt=typeof row.value==='string';const val=isTxt?esc(row.value):fmt(UN[row.u]?fromUS(row.value,row.u):row.value,row.dec);
+    return `<div class="kpi${row.key?' key':''}"><div class="k">${esc(row.label)}</div><div class="v${isTxt?' txt':''}">${val}</div>${row.u?`<div class="s">${esc(lab(row.u))}</div>`:''}</div>`;}).join('');
+  fl.innerHTML=(r.notes||[]).map(n=>`<li class="${n.k||''}">${esc(n.t)}</li>`).join('');
+  fl.hidden=!(r.notes&&r.notes.length);
+  drawFig(id,r.fig);
+}
+function computeAll(){CALCS.forEach(c=>compute(c.id));computeRouter();}
+
+/* ===== FIGURES ===== */
+const DEFS=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,2 L8,5 L0,8 z" class="s-cu"/></marker><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="s-cu"/></marker></defs>`;
+function valve(x,y){ // PSV body: inlet from below, outlet to the right
+  return `<path class="s-vb" d="M${x-8},${y+14} L${x+8},${y+14} L${x},${y} Z"/><path class="s-vb" d="M${x+14},${y-8} L${x+14},${y+8} L${x},${y} Z"/><rect class="s-vb" x="${x-4}" y="${y-26}" width="8" height="20"/><path class="s-ln" d="M${x-7},${y-26} h14"/>`;
+}
+function drawOrf(f){
+  let s=DEFS;const x0=16,slot=(246-x0)/ORF.length,bw=slot-4,base=150,H=118;
+  const hf=A=>Math.max(2,Math.min(H,Math.log(A/0.07)/Math.log(40/0.07)*H));
+  ORF.forEach((o,i)=>{const h=hf(o[1]),x=x0+i*slot+2;s+=`<rect class="${i===f.idx?'s-barg':'s-bar'}" x="${x.toFixed(1)}" y="${(base-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}"/><text class="${i===f.idx?'s-tc':'s-t2'}" x="${(x+bw/2).toFixed(1)}" y="${base+12}" text-anchor="middle">${o[0]}</text>`;});
+  const yr=base-hf(f.A);
+  s+=`<line class="s-cud" x1="${x0}" y1="${yr.toFixed(1)}" x2="246" y2="${yr.toFixed(1)}"/>`;
+  s+=`<text class="s-tc" x="${x0}" y="${Math.max(12,yr-5).toFixed(1)}" text-anchor="start">A req ${q(f.A,'A',sys==='us'?3:0)}</text>`;
+  s+=`<line class="s-ln" x1="${x0}" y1="${base}" x2="246" y2="${base}"/>`;
+  s+=`<text class="s-t2" x="130" y="182" text-anchor="middle">API 526 letter · area (log scale)</text>`;
+  return s;
+}
+function drawFig(id,f){
+  const svg=document.getElementById('fig-'+id),cap=document.getElementById('cap-'+id);
+  if(!f){svg.innerHTML='';cap.textContent='';return;}
+  let s=DEFS;
+  if(id==='gas'||id==='steam'||id==='liq'){
+    s=drawOrf(f); cap.textContent=f.idx>=0?'Selected '+ORF[f.idx][0]+' orifice · '+q(ORF[f.idx][1],'A',sys==='us'?3:0):'Required area exceeds T orifice';
+  }else if(id==='p1'){
+    const mx=Math.max(f.P1g,f.allow,f.MAWP),mn=Math.min(f.Ps,f.MAWP),lo=Math.max(0,mn-(mx-mn)*1.6-mn*0.05),hi=mx+(mx-lo)*0.12;
+    const Y=p=>168-(p-lo)/(hi-lo)*146,x=50,w=68;
+    s+=`<line class="s-ln" x1="${x}" y1="170" x2="${x}" y2="18"/><text class="s-t2" x="${x}" y="12" text-anchor="middle">${lab('Pg')}</text>`;
+    s+=`<text class="s-t2" x="${x-6}" y="171" text-anchor="end">${fmt(fromUS(lo,'Pg'),1)}</text><line class="s-ln" x1="${x-4}" y1="168" x2="${x+4}" y2="168"/>`;
+    s+=`<rect class="s-band" x="${x+1}" y="${Y(f.P1g).toFixed(1)}" width="${w}" height="${Math.max(0,Y(f.Ps)-Y(f.P1g)).toFixed(1)}"/>`;
+    // merge marks that coincide so labels never overlap
+    const marks=[[f.Ps,'Set','s-tx',0],[f.MAWP,'MAWP','s-t2',1],[f.P1g,'Relief','s-tc',0],[f.allow,'Max accum.','s-t2',1]];
+    const grp=[];marks.sort((a,b)=>a[0]-b[0]).forEach(m=>{const g=grp.find(g=>Math.abs(Y(g.p)-Y(m[0]))<9);if(g){g.t.push(m[1]);if(m[2]!=='s-t2')g.cls=m[2];g.dash=g.dash&&m[3];}else grp.push({p:m[0],t:[m[1]],cls:m[2],dash:m[3]});});
+    let lastY=999;grp.forEach(g=>{const y=Y(g.p);let ty=Math.min(y+3,lastY-10);lastY=ty;
+      s+=`<line class="${g.dash?'s-cud':'s-ln'}" x1="${x-5}" y1="${y.toFixed(1)}" x2="${x+w+2}" y2="${y.toFixed(1)}"/><text class="${g.cls}" x="${x-8}" y="${ty.toFixed(1)}" text-anchor="end">${fmt(fromUS(g.p,'Pg'),1)}</text><text class="${g.cls}" x="${x+w+6}" y="${ty.toFixed(1)}">${g.t.join(' = ')}</text>`;});
+    if(Y(f.Ps)-Y(f.P1g)>12)s+=`<text class="s-t2" x="${x+w/2}" y="${((Y(f.Ps)+Y(f.P1g))/2+3).toFixed(1)}" text-anchor="middle">overpressure</text>`;
+    cap.textContent='Pressure ladder (to scale)';
+  }else if(id==='b311'||id==='gasr'){
+    // header, inlet riser, PSV, outlet, elbow up, open vent stack
+    s+=`<path class="s-pipe" d="M14,168 H150"/><path class="s-pipe" d="M60,168 V124"/>`+valve(60,110);
+    s+=`<path class="s-pipe" d="M74,110 H132 Q144,110 144,98 V70"/>`;
+    s+=`<rect class="s-pipe2" x="134" y="18" width="20" height="40" style="fill:none"/>`;
+    s+=`<path class="s-dash" d="M138,66 l-4,-10 M150,66 l4,-10"/>`;
+    s+=`<path class="s-dim" d="M139,64 q-3,-10 0,-20 M144,62 q3,-10 0,-22 M149,64 q-3,-10 0,-20"/>`;
+    s+=`<line class="s-dim" x1="176" y1="62" x2="176" y2="104" marker-end="url(#ar1)" style="stroke-width:2.4"/>`;
+    s+=`<text class="s-tc" x="182" y="82">${f.lab}</text><text class="s-tc" x="182" y="96">${q(f.F,'F',sys==='us'?0:1)}</text>`;
+    s+=`<text class="s-t2" x="16" y="160">header</text><text class="s-t2" x="34" y="98">PSV</text><text class="s-t2" x="96" y="124">outlet</text>`;
+    s+=`<text class="s-t2" x="160" y="30">vent stack</text><text class="s-t2" x="100" y="72" text-anchor="end">exit A1</text><line class="s-ln" x1="102" y1="70" x2="140" y2="70"/>`;
+    s+=`<text class="s-t2" x="130" y="184" text-anchor="middle">reaction acts opposite to the discharge</text>`;
+    cap.textContent=id==='b311'?'Open discharge · B31.1 App. II (schematic)':'Open discharge · API 520 Pt II (schematic)';
+  }else if(id==='fire'){
+    s+=`<line class="s-cud" x1="12" y1="30" x2="248" y2="30"/><text class="s-tc" x="14" y="25">25 ft (7.6 m) above grade</text>`;
+    s+=`<path class="s-vb" d="M64,70 H196 A16,28 0 0 1 196,126 H64 A16,28 0 0 1 64,70 Z"/>`;
+    s+=`<path class="s-liq" d="M49.5,104 H210.5 A16,28 0 0 1 196,126 H64 A16,28 0 0 1 49.5,104 Z"/>`;
+    s+=`<line class="s-ln" x1="52" y1="104" x2="208" y2="104"/><text class="s-t2" x="130" y="118" text-anchor="middle">wetted area</text>`;
+    s+=`<path class="s-ln" d="M84,126 V156 M176,126 V156"/><line class="s-ln" x1="12" y1="158" x2="248" y2="158"/>`;
+    s+=`<path class="s-pipe" d="M190,70 V58" style="stroke-width:3"/>`+valve(190,44);
+    for(let i=0;i<9;i++){const x=62+i*17;s+=`<path class="s-flm" d="M${x},158 q5,-14 2,-24 q7,8 8,24 Z"/>`;}
+    s+=`<text class="s-t2" x="130" y="176" text-anchor="middle">pool fire under the vessel</text>`;
+    cap.textContent='Wetted vessel exposed to fire (schematic)';
+  }
+  svg.innerHTML=s;
+}
+
+/* ===== API 521 ROUTER ===== */
+const rtEl=document.getElementById('rtTbl');
+function buildRouter(){
+  rtEl.innerHTML=`<thead><tr><th>Item</th><th>Contingency</th><th>API 521 §</th><th>Credible?</th><th class="n">Relief rate (${esc(lab('W'))})</th><th>Basis / note</th></tr></thead><tbody>`+
+   SCN.map(sc=>{const r=router[sc[0]]||{};const sub=/[a-z]$/.test(sc[0]);
+    return `<tr class="${sub?'sub':''}" id="rt-${sc[0]}"><td>${sc[0]}</td><td>${esc(sc[1])}<span class="g">${esc(sc[3])}</span></td><td>${sc[2]}</td>
+     <td><select data-rt="${sc[0]}" data-f="c"><option value="">—</option><option value="y"${r.c==='y'?' selected':''}>Yes</option><option value="n"${r.c==='n'?' selected':''}>No</option></select></td>
+     <td><input type="number" step="any" data-rt="${sc[0]}" data-f="rate" value="${isFinite(r.rate)&&r.rate!==''&&r.rate!=null?+rnd(r.rate,3):''}"></td>
+     <td><input type="text" data-rt="${sc[0]}" data-f="note" value="${esc(r.note||'')}"></td></tr>`;}).join('')+'</tbody>';
+  computeRouter();
+}
+rtEl.addEventListener('input',e=>{const el=e.target,id=el.dataset.rt;if(!id)return;router[id]=router[id]||{};
+  const f=el.dataset.f;router[id][f]=f==='rate'?(el.value===''?NaN:+el.value):el.value;save();computeRouter();});
+let govRate=NaN;
+function computeRouter(){
+  const rows=SCN.map(sc=>({sc,r:router[sc[0]]||{}}));
+  const yes=rows.filter(x=>x.r.c==='y'),done=rows.filter(x=>x.r.c==='y'||x.r.c==='n').length;
+  let gov=null;yes.forEach(x=>{if(isFinite(x.r.rate)&&x.r.rate>0&&(!gov||x.r.rate>gov.r.rate))gov=x;});
+  SCN.forEach(sc=>{const tr=document.getElementById('rt-'+sc[0]);if(tr)tr.classList.toggle('gov',!!gov&&gov.sc[0]===sc[0]);});
+  const res=document.getElementById('res-router'),st=document.getElementById('st-router'),lead=document.getElementById('lead-router'),dot=document.getElementById('dot-router');
+  govRate=gov?toUs(gov.r.rate,'W',sys):NaN;
+  if(gov){res.className='result'+(done<SCN.length?' warn':'');st.textContent=done<SCN.length?'INCOMPLETE':'SCREENED';dot.className='dot '+(done<SCN.length?'warn':'ok');
+    lead.innerHTML=esc('Item '+gov.sc[0]+' — '+gov.sc[1])+`<small>${esc(fmt(gov.r.rate)+' '+lab('W')+' · API 521 §'+gov.sc[2]+' · '+done+' of '+SCN.length+' items screened, '+yes.length+' credible')}</small>`;}
+  else{res.className='result warn';st.textContent='OPEN';dot.className='dot';lead.innerHTML=esc('No credible case with a rate yet')+`<small>${done} of ${SCN.length} items screened</small>`;}
+}
+document.getElementById('rt-gas').onclick=()=>{if(!isFinite(govRate))return toast('Mark a credible case and enter its rate first.');vals.gas.W=fromUS(govRate,'W');setInputs();computeAll();save();toast('Governing rate sent to the gas card.');};
+document.getElementById('rt-stm').onclick=()=>{if(!isFinite(govRate))return toast('Mark a credible case and enter its rate first.');vals.steam.W=fromUS(govRate,'W');setInputs();computeAll();save();toast('Governing rate sent to the steam card.');};
+document.getElementById('rt-clr').onclick=function(){
+  if(!this.dataset.arm){this.dataset.arm='1';this.textContent='Click again to clear';clearTimeout(this._t);this._t=setTimeout(()=>{delete this.dataset.arm;this.textContent='Clear register';},3000);return;}
+  delete this.dataset.arm;this.textContent='Clear register';router={};save();buildRouter();toast('Scenario register cleared.');};
+
+/* ===== REFERENCE TABLES ===== */
+function buildRef(){
+  document.getElementById('orfTbl').innerHTML=`<thead><tr><th>Letter</th><th class="n">Effective area (${esc(lab('A'))})</th><th class="n">Effective area (${sys==='us'?'mm²':'in²'})</th><th>Smallest typical inlet × outlet (NPS)</th></tr></thead><tbody>`+
+    ORF.map(o=>`<tr><td><b>${o[0]}</b></td><td class="n">${fmt(fromUS(o[1],'A'),sys==='us'?3:0)}</td><td class="n">${sys==='us'?fmt(o[1]*645.16,0):fmt(o[1],3)}</td><td>${o[2]}</td></tr>`).join('')+'</tbody>';
+  document.getElementById('abTbl').innerHTML=`<thead><tr><th>Line</th><th>Condition</th><th class="n">a (Btu/lbm)</th><th class="n">a (kJ/kg)</th><th class="n">b</th><th>Applicability</th></tr></thead><tbody>`+
+    ['wet','sat','sup'].map((k,i)=>`<tr><td>${i+1}</td><td>${AB[k].n}</td><td class="n">${AB[k].a}</td><td class="n">${fmt(AB[k].a*2.326,1)}</td><td class="n">${AB[k].b}</td><td>${esc(AB[k].ap)}</td></tr>`).join('')+'</tbody>';
+}
+document.getElementById('btnRef').onclick=function(){const s=document.getElementById('refSheet');s.hidden=!s.hidden;this.setAttribute('aria-expanded',!s.hidden);if(!s.hidden)s.scrollIntoView({block:'start'});};
+document.getElementById('refClose').onclick=()=>{document.getElementById('refSheet').hidden=true;document.getElementById('btnRef').setAttribute('aria-expanded','false');};
+
+/* ===== TOOLBAR ===== */
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;clearTimeout(toast._t);toast._t=setTimeout(()=>t.textContent='',2600);};
+document.getElementById('reset').onclick=()=>{defaults();setInputs();save();computeAll();toast('Example values restored (scenario register kept).');};
+document.getElementById('btnPrint').onclick=()=>window.print();
+document.getElementById('copy-all').onclick=async()=>{
+  const tb=id=>document.getElementById(id).value;
+  let out=`${tb('t_co')} — PRESSURE RELIEF VALVE SIZING & DISCHARGE REACTION\nPSV ${tb('t_tag')} · Project ${tb('t_proj')} · Doc ${tb('t_doc')} · Rev ${tb('t_rev')} · ${tb('t_date')}\nPrepared ${tb('t_prep')} · Checked ${tb('t_chk')} · Approved ${tb('t_appr')}\n`;
+  CALCS.forEach(c=>{const r=results[c.id];out+=`\n== ${c.title} ==\nBasis: ${c.basis}\nInputs:\n`;
+    c.fields.forEach(f=>{const v=vals[c.id][f.k];const lb=f.type==='select'?(f.opts.find(o=>o[0]===v)||[,v])[1]:fmt(v)+' '+(f.u?lab(f.u):'');out+=`  ${f.label}: ${lb}\n`;});
+    if(r.error){out+=`Result: INPUT ERROR — ${r.error}\n`;return;}
+    out+=`Result [${r.st.t}]: ${r.lead}\n`;r.rows.forEach(x=>{const isT=typeof x.value==='string';out+=`  ${x.label}: ${isT?x.value:fmt(UN[x.u]?fromUS(x.value,x.u):x.value,x.dec)} ${!isT&&x.u?lab(x.u):''}\n`;});
+    (r.notes||[]).forEach(n=>out+=`  • ${n.t}\n`);});
+  out+=`\n== API 521 scenario register ==\n`;
+  SCN.forEach(sc=>{const r=router[sc[0]]||{};out+=`  ${sc[0]}  ${sc[1]} (§${sc[2]}): ${r.c==='y'?'CREDIBLE':r.c==='n'?'not credible':'not screened'}${isFinite(r.rate)&&r.c==='y'?' · '+fmt(r.rate)+' '+lab('W'):''}${r.note?' · '+r.note:''}\n`;});
+  out+='\nAPI 520 Pt I & II, API 521, API 526, ASME B31.1 App. II. Coefficients user-supplied. Verify before use.\n';
+  try{await navigator.clipboard.writeText(out);toast('Full report copied to clipboard.');}catch(e){toast('Copy blocked — select and copy manually.');}
+};
+
+/* theme */
+const themeBtns=document.querySelectorAll('[data-theme-set]');
+function setTheme(t){ if(t==='auto')document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme',t);
+  themeBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===t)); try{localStorage.setItem('psv-theme',t);}catch(e){} }
+themeBtns.forEach(b=>b.onclick=()=>setTheme(b.dataset.themeSet));
+setTheme((()=>{try{return localStorage.getItem('psv-theme')||'auto';}catch(e){return 'auto';}})());
+
+/* title block persistence + logo */
+const TBK='psv-tb';
+const tbIds=['t_co','t_proj','t_doc','t_tag','t_rev','t_date','t_prep','t_chk','t_appr','t_disc'];
+try{const t=JSON.parse(localStorage.getItem(TBK)||'{}');tbIds.forEach(i=>{if(t[i]!=null)document.getElementById(i).value=t[i];});if(t.logo){const l=document.getElementById('logo');l.src=t.logo;l.hidden=false;document.getElementById('lg-rm').hidden=false;}}catch(e){}
+function saveTB(){const t={};tbIds.forEach(i=>t[i]=document.getElementById(i).value);const l=document.getElementById('logo');if(!l.hidden)t.logo=l.src;try{localStorage.setItem(TBK,JSON.stringify(t));}catch(e){}
+  document.getElementById('footdoc').textContent=[t.t_tag,t.t_doc,t.t_rev?'Rev '+t.t_rev:'',t.t_date].filter(Boolean).join(' · ');}
+tbIds.forEach(i=>document.getElementById(i).addEventListener('input',saveTB));
+if(!document.getElementById('t_date').value)document.getElementById('t_date').value=new Date().toISOString().slice(0,10);
+document.getElementById('lg-up').onclick=()=>document.getElementById('lg-file').click();
+document.getElementById('lg-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const l=document.getElementById('logo');l.src=r.result;l.hidden=false;document.getElementById('lg-rm').hidden=false;saveTB();};r.readAsDataURL(f);};
+document.getElementById('lg-rm').onclick=()=>{const l=document.getElementById('logo');l.removeAttribute('src');l.hidden=true;document.getElementById('lg-rm').hidden=true;saveTB();};
+saveTB();
+
+/* go */
+setInputs(); buildRef(); computeAll();
+</script>
+<script id="print-controls">
+/* Print the current values as wrapping text for the A4 report. */
+(() => {
+  function removePrintValues() {
+    document.querySelectorAll('.print-value').forEach(value => value.remove());
+  }
+
+  window.addEventListener('beforeprint', () => {
+    removePrintValues();
+    const fields = '.sheet :is(.tb,.f,.tblwrap,.tw) :is(input,select,textarea)';
+    for (const field of document.querySelectorAll(fields)) {
+      if (field.closest('[hidden],.hidden,.noprint,.screen-only') ||
+          field.matches('[type=hidden],[type=file],[type=checkbox],[type=radio]')) continue;
+      const value = document.createElement('span');
+      value.className = field.type === 'number' ? 'print-value numeric' : 'print-value';
+      value.textContent = field.matches('select') ? field.selectedOptions[0]?.textContent.trim() || '' : field.value;
+      field.after(value);
+    }
+  });
+  window.addEventListener('afterprint', removePrintValues);
+})();
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body>
+</html>

@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-theme="light">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script>
+<script>window.IPH_TOOL={"id": "arc", "name": "Arc Flash Calculator", "slug": "arc-flash-calculator", "categoryName": "Protection & safety"};</script>
+<script src="../assets/2.js"></script>
+<script src="../assets/6.js"></script>
+<script src="../assets/8.js"></script>
+<script src="../assets/20.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/19.js"></script>
+<script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="../assets/21.js";</script>
+
+<meta charset="utf-8">
+<script type="application/json" id="iph-logo-default">{"filename":"arc-flash-calculator.html"}</script><script>{const entry=document.getElementById("iph-logo-default");entry.textContent=JSON.stringify({...JSON.parse(entry.textContent),...window.SizeCalcBrand});}</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arc Flash Calculator | Engineering Tools</title>
+<link rel="icon" type="image/png" href="../assets/4.png">
+
+
+
+<style>
+:root{
+  --bg:#FFFFFF; --card:#FFFFFF; --ink:#344B70; --muted:#657082; --line:#E5E7EB; --field:#FFFFFF;
+  --accent:#344B70; --accent-ink:#344B70; --soft:#DCE8F8; --head:#8f6f47; --series:#34424F;
+  --slate:#344B70; --gold:#B99770; --steel:#657082;
+  --ok:#156f41; --ok-bg:#dcf2e5; --warn:#7a5200; --warn-bg:#fdf0cf; --bad:#ad2c21; --bad-bg:#fbe2de;
+  --c0:#34a853; --c1:#c9b400; --c2:#f29900; --c3:#e8590c; --c4:#d93025; --c5:#7a1010;
+  --font-ui:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --font-num:"IBM Plex Sans Condensed","Arial Narrow","Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#192128; --card:#202A33; --ink:#F4F6F8; --muted:#BCC5CC; --line:#495865; --field:#28333D;
+  --soft:#40392F; --head:#d7b78f; --series:#B99770;
+  --ok:#62d59c; --ok-bg:#12372a; --warn:#f2cd7a; --warn-bg:#3d3013; --bad:#ff9384; --bad-bg:#47211c;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:14px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:14px 20px;background:var(--slate);color:#FFFFFF;border-bottom:3px solid var(--gold)}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.brand img{width:64px;height:64px;object-fit:contain;display:block}
+.top h1{font-size:20px;font-weight:600;letter-spacing:.01em;line-height:1.2;margin:0}
+.top-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;margin-left:auto}
+.top-actions .sep{width:1px;height:22px;background:var(--steel);margin:0 4px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:4px;background:var(--card);cursor:pointer;font-weight:500;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#344B70}
+.top .btn{background:transparent;border-color:var(--steel);color:#FFFFFF}
+.top .btn:hover{border-color:#FFFFFF}
+.top .btn.primary{background:var(--gold);border-color:var(--gold);color:#344B70}
+.tsw{display:inline-flex;align-items:center;gap:7px;margin-left:8px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#E5E7EB}
+.sw{position:relative;width:40px;height:22px;padding:0;border-radius:999px;border:1px solid var(--steel);background:var(--gold);cursor:pointer}
+.sw i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#344B70;transition:transform .15s}
+.sw[aria-checked="true"] i{transform:translateX(18px)}
+@media (prefers-reduced-motion: reduce){.sw i{transition:none}}
+main{padding:16px 20px 40px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr);padding:14px 16px 28px}}
+.dh{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);display:grid;grid-template-columns:minmax(0,1fr) 250px}
+.dh p{margin:0}
+.dh-title{padding:16px 20px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-right:1px solid var(--line);min-width:0}
+.dh-eye{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.dh-h{font-family:var(--font-num);font-size:24px;font-weight:600;line-height:1.2}
+.dh-meta label{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;border-top:1px solid var(--line)}
+.dh-meta label:first-child{border-top:0}
+.dh-meta span{white-space:nowrap;padding:5px 10px;font-size:13px;font-weight:500}
+.dh-meta input{border:0;border-left:1px solid var(--line);background:transparent;padding:5px 10px;font-size:13px;font-weight:500;width:100%;min-width:0}
+.dh .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:400}
+.dh-sign{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 250px;border-top:1px solid var(--line)}
+.dh-sign label{padding:6px 10px 8px;border-left:1px solid var(--line);min-width:0}
+.dh-sign label:first-child{border-left:0}
+.dh-sign span{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.dh-sign input{border:0;background:transparent;padding:0;width:100%;font-size:14px;font-weight:600}
+.dh input::placeholder{color:var(--muted);opacity:.8}
+@media(max-width:700px){.dh{grid-template-columns:minmax(0,1fr)}.dh-title{border-right:0;border-bottom:1px solid var(--line)}.dh-sign{grid-template-columns:1fr 1fr}.dh-sign label:nth-child(3){border-left:0}.dh-sign label:nth-child(n+3){border-top:1px solid var(--line)}}
+.card{background:var(--card);border-radius:6px;padding:16px;border:1px solid var(--line)}
+.card + .card{margin-top:14px}
+.card h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--head);margin:0 0 12px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 12px}
+label.f{display:block;font-size:12px;color:var(--muted);font-weight:500}
+label.f span.u{font-weight:400}
+label.f input,label.f select{display:block;width:100%;margin-top:3px;padding:6px 8px;border-radius:5px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:14px}
+label.f input:disabled{opacity:.45}
+.full{grid-column:1/-1}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.banner{border-radius:4px;padding:12px 14px;display:flex;gap:12px;align-items:center;border:1px solid transparent;border-left-width:4px}
+.banner .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.banner b{font-size:16px;display:block;font-weight:600}
+.banner small{color:var(--muted);font-size:13px}
+.msgs{margin:10px 0 0;padding:0;list-style:none}
+.msgs li{font-size:13px;padding:8px 12px;border-radius:4px;margin-top:6px}
+.msgs li.w{background:var(--warn-bg);color:var(--warn)}
+.msgs li.e{background:var(--bad-bg);color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:620px){.kpis{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-width:0}
+.kpi .k{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--head);font-weight:600}
+.kpi .v{font-family:var(--font-num);font-size:24px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .v small{font-size:14px;font-weight:500;color:var(--muted);margin-left:3px}
+.kpi .s{font-size:12px;color:var(--muted)}
+.kpi.hero{border-left:4px solid var(--gold);background:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+tr.gov td{font-weight:600}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--gold);color:#344B70;margin-left:6px;letter-spacing:.04em}
+.scroll{overflow-x:auto}
+.scale{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:26px;position:relative}
+.scale div.seg{height:26px;border-radius:3px;color:#FFFFFF;font-size:11px;font-weight:600;display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+.scale .mark{position:absolute;top:-22px;transform:translateX(-50%);font-size:11.5px;font-weight:700;background:var(--ink);color:var(--card);padding:2px 7px;border-radius:4px;white-space:nowrap}
+.scale .mark:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:32px;background:var(--ink);transform:translateX(-50%)}
+.ticks{display:grid;grid-template-columns:repeat(6,1fr);font-size:11px;color:var(--muted);margin-top:8px}
+.ppe{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:620px){.ppe{grid-template-columns:1fr}}
+.ppe ul{margin:8px 0 0;padding-left:18px;font-size:13.5px}
+.ppe li{margin:3px 0}
+.bars .row{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;font-size:13px;margin:9px 0}
+.bars .track{height:8px;background:var(--field);border-radius:3px;overflow:hidden}
+.bars .fill{height:100%}
+.bars .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:620px){.bars .row{grid-template-columns:110px 1fr 84px}}
+#chart{width:100%;height:auto;display:block;touch-action:none}
+#chart text{fill:var(--muted);font-size:11px;font-family:inherit}
+#tip{font-size:12.5px;color:var(--muted);min-height:18px;margin-top:6px;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+summary span{color:var(--muted);font-weight:400;font-size:12px;white-space:nowrap}
+.step{font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--field);border-radius:4px;padding:10px 12px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.labelwrap{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.labelctl{flex:1 1 220px;max-width:300px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.labelctl label.f{width:100%}
+/* Label is always printed on white: single-theme region */
+.aflabel{width:640px;max-width:100%;background:#FFFFFF;color:#000;border:2px solid #000;font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact;container-type:inline-size}
+.aflabel b{font-weight:700}
+.aflabel .red{color:#d6001c}
+.lb-top{display:grid;grid-template-columns:76px 1fr 76px;gap:8px;align-items:center;padding:6px 8px 4px}
+.lb-top svg{width:100%;height:auto;display:block}
+.lb-sig{color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:44px;letter-spacing:.06em;text-align:center;line-height:1.1;padding:2px 0;border:2px solid #000}
+.lb-msg{text-align:center;font-weight:700;font-size:13.5px;margin-top:3px}
+.lb-cols{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #000}
+.lb-cols>div{padding:6px 10px 8px;min-width:0}
+.lb-cols>div+div{border-left:2px solid #000}
+.lb-cols h4{margin:0;font-size:14px;color:#d6001c;font-weight:700}
+.lb-lvl{text-align:center;color:#d6001c;font-weight:700;font-size:15px;margin:1px 0 3px}
+.lb-r{display:grid;grid-template-columns:1fr auto;gap:10px;font-weight:700;padding:1px 0}
+.lb-r b{color:#d6001c;text-align:right;white-space:nowrap}
+.lb-r.g{grid-template-columns:auto auto 1fr;margin-top:10px}
+.lb-ppe{margin:4px 0 0;font-size:12px}
+.lb-eq{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;border-top:2px solid #000;padding:5px 10px;font-size:12.5px}
+.lb-ref{display:grid;grid-template-columns:1.1fr 1.3fr .9fr;gap:8px;border-top:2px solid #000;padding:5px 10px;font-size:11.5px}
+.lb-eq b,.lb-ref b{color:#d6001c;margin-left:6px;overflow-wrap:anywhere}
+.lb-ft{border-top:2px solid #000;padding:5px 10px;font-size:11.5px;max-width:none}
+@container (max-width:520px){
+  .lb-sig{font-size:28px}.lb-top{grid-template-columns:48px 1fr 48px}.lb-cols,.lb-eq,.lb-ref{grid-template-columns:1fr}
+  .lb-cols>div+div{border-left:0;border-top:2px solid #000}
+}
+.notes{font-size:12.5px;color:var(--muted);margin:0;padding-left:18px}
+.notes li{margin:5px 0}
+.hide{display:none!important}
+@media print{
+  :root,[data-theme="dark"]{color-scheme:light;--bg:#fff;--card:#fff;--ink:#111;--muted:#444;--line:#bbb;--field:#FFFFFF;--soft:#FFFFFF;--head:#8f6f47;--series:#34424F;--ok:#156f41;--ok-bg:#dcf2e5;--warn:#7a5200;--warn-bg:#fdf0cf;--bad:#ad2c21;--bad-bg:#fbe2de}
+  .noprint,  body{background:#FFFFFF;color:#000}
+  .top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{display:block;padding:12px 0 0}
+  .dh{margin-bottom:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .dh input::placeholder{color:transparent}
+  .card{border:1px solid #ccc;break-inside:avoid;margin-bottom:12px}
+  body.print-label .top,body.print-label main>*{display:none!important}
+  body.print-label #results{display:block!important}
+  body.print-label #results>*{display:none!important}
+  body.print-label #labelCard{display:block!important;border:0;padding:0}
+  body.print-label #labelCard h2,body.print-label #labelCard .labelctl{display:none!important}
+}
+</style>
+<style id="sizecalc-arc-theme">
+/* Engineering Tools palette; print labels keep their original hazard colors. */
+@media screen {
+:root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#344B70;--muted:#657082;--line:#E5E7EB;--field:#FFFFFF;--accent:#344B70;--accent-ink:#FFFFFF;--soft:#DCE8F8;--head:#344B70;--series:#344B70;--slate:#344B70;--gold:#936100;--steel:#657082;--font-ui:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--font-num:"Segoe UI",system-ui,sans-serif}
+[data-theme="dark"]{--bg:#151B20;--card:#1D252B;--ink:#EEF2F3;--muted:#BCC5CC;--line:#36434C;--field:#26323A;--accent:#27C6B8;--accent-ink:#102C29;--soft:#133D38;--head:#6CDACF;--series:#27C6B8;--slate:#1D252B;--gold:#27C6B8;--steel:#8D9CA5}
+.top{padding:12px 20px;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);gap:14px}
+.brand img{width:138px;height:29px;object-fit:contain}
+.top h1{font-size:19px;font-weight:650;letter-spacing:-.01em}
+.top .btn{background:var(--card);border-color:var(--line);color:var(--ink);border-radius:8px}
+.top .btn:hover{border-color:var(--gold);background:var(--soft)}
+.top .tsw{color:var(--muted)}
+.top .sep{background:var(--line)}
+.arc-home{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13px;font-weight:600;text-decoration:none}
+.arc-home:hover{border-color:var(--gold);color:var(--head)}
+.dh{border-radius:12px;overflow:hidden;border-top:3px solid var(--gold)}
+.card{border-radius:12px;box-shadow:0 1px 2px #00000008}
+.card h2{color:var(--head);font-size:12px;letter-spacing:.06em}
+.btn{border-radius:8px}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:var(--accent-ink)}
+.kpi,.banner{border-radius:9px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+}
+@media print{.arc-home{display:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a><div class="iph-tool-label">Arc Flash Calculator</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details><button class="iph-theme" type="button" aria-label="Switch color theme">◐</button></div></div>
+<header class="top">
+  <a class="arc-home noprint" href="../index.html" aria-label="Home: all electrical tools">← Home</a>
+  <div class="brand">
+    <img id="logo" alt="InhinyeroPH" src="../assets/4.png"><div class="sc-report-logo-controls"><label>Replace report logo<input type="file" id="sc-report-logo-file" accept="image/png,image/jpeg,image/webp"></label><button type="button" id="sc-report-logo-reset">Restore Engineering Tools logo</button></div>
+  </div>
+  <div><h1>Arc Flash Calculator</h1></div>
+  <div class="top-actions noprint">
+    <button class="btn" id="printBtn" type="button">Print report</button>
+    <button class="btn" id="printLabelTop" type="button">Print label</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="btn" id="resetBtn" type="button">Reset</button>
+    <span class="tsw"><span aria-hidden="true">Dark</span><button class="sw" role="switch" id="themeSw" aria-checked="true" aria-label="Light theme" type="button"><i></i></button><span aria-hidden="true">Light</span></span>
+  </div>
+</header>
+
+
+<main>
+  <section class="dh" aria-label="Calculation sheet title block">
+    <div class="dh-title">
+      <p class="dh-eye">Calculation sheet · Arc flash hazard</p>
+      <p class="dh-h">Arc Flash Hazard Calculation</p>
+    </div>
+    <div class="dh-meta">
+      <label><span>Project No.</span><input id="tbProj" class="mono" type="text" placeholder="PRJ-xxxx"></label>
+      <label><span>Doc. No.</span><input id="tbDoc" class="mono" type="text" placeholder="CALC-E-xxx-xxx"></label>
+      <label><span>Revision</span><input id="tbRev" class="mono" type="text" value="A"></label>
+      <label><span>Date</span><input id="date" class="mono" type="date"></label>
+      <label><span>Status</span><input id="tbStatus" type="text" value="Issued for Review"></label>
+    </div>
+    <div class="dh-sign">
+      <label><span>Prepared</span><input id="tbPrep" type="text" value="JRB"></label>
+      <label><span>Checked</span><input id="tbChk" type="text"></label>
+      <label><span>Approved</span><input id="tbApp" type="text"></label>
+      <label><span>Discipline</span><input id="tbDisc" type="text" value="Electrical"></label>
+    </div>
+  </section>
+  <section id="inputs">
+    <div class="card">
+      <h2>Study reference</h2>
+      <div class="grid2">
+        <label class="f">Equipment ID<input id="eqid" type="text" placeholder="e.g. ATS-0A01 BUS"></label>
+        <label class="f">Equipment name<input id="eqname" type="text"></label>
+        <label class="f full">Source protective device<input id="spd" type="text" placeholder="e.g. CB-0A028"></label>
+        <label class="f">Contract #<input id="contract" type="text"></label>
+        <label class="f">Engineer<input id="engineer" type="text"></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>System parameters</h2>
+      <div class="grid2">
+        <label class="f">System voltage <span class="u">(V, L-L)</span><input id="V" type="number" min="208" max="15000" step="1" value="480"></label>
+        <label class="f">Bolted fault current <span class="u">(kA)</span><input id="Ibf" type="number" min="0.2" max="106" step="0.1" value="25"></label>
+        <label class="f full">Equipment class <span class="u">(fills typical gap, enclosure and working distance)</span>
+          <select id="preset"></select></label>
+        <label class="f full">Electrode configuration
+          <select id="EC">
+            <option value="VCB">VCB — vertical electrodes in a metal box</option>
+            <option value="VCBB">VCBB — vertical electrodes ending in an insulating barrier, in a box</option>
+            <option value="HCB">HCB — horizontal electrodes in a metal box</option>
+            <option value="VOA">VOA — vertical electrodes in open air</option>
+            <option value="HOA">HOA — horizontal electrodes in open air</option>
+          </select></label>
+      </div>
+      <hr>
+      <h2>Protective device clearing time</h2>
+      <div class="grid2">
+        <label class="f">At full arcing current <span class="u">(s)</span><input id="T" type="number" min="0.001" step="0.01" value="0.5"></label>
+        <label class="f">At reduced arcing current <span class="u">(s)</span><input id="T2" type="number" min="0.001" step="0.01" placeholder="same"></label>
+      </div>
+      <p class="hint">Read both times from the device's time-current curve. A lower arcing current can fall below the instantaneous pickup and clear much more slowly, so the reduced case often governs.</p>
+      <hr>
+      <h2>Geometry</h2>
+      <div class="grid2">
+        <label class="f">Conductor gap <span class="u">(mm)</span><input id="G" type="number" step="0.1"></label>
+        <label class="f">Working distance <span class="u">(mm)</span><input id="D" type="number" step="0.1"></label>
+      </div>
+      <div class="grid3" style="margin-top:12px">
+        <label class="f">Encl. height <span class="u">(mm)</span><input id="H" type="number" step="0.1"></label>
+        <label class="f">Encl. width <span class="u">(mm)</span><input id="W" type="number" step="0.1"></label>
+        <label class="f">Encl. depth <span class="u">(mm)</span><input id="Dp" type="number" step="0.1"></label>
+      </div>
+      <p class="hint" id="encHint"></p>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="card">
+      <h2>Results</h2>
+      <div class="banner" id="banner"><span class="dot"></span><div><b id="bTitle"></b><small id="bSub"></small></div></div>
+      <ul class="msgs" id="msgs"></ul>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <div class="card" id="scnCard">
+      <h2>Arcing current cases</h2>
+      <div class="scroll"><table id="scn"></table></div>
+      <p class="hint">The standard requires both cases to be evaluated; the higher incident energy and the larger boundary are reported.</p>
+    </div>
+
+    <div class="card" id="ppeCard">
+      <h2>Incident energy level and PPE</h2>
+      <div class="scale" id="scale"></div>
+      <div class="ticks"><span>0</span><span>1.2</span><span>4</span><span>8</span><span>25</span><span>40 cal/cm²</span></div>
+      <hr>
+      <div class="ppe">
+        <div><b id="ppeTitle"></b><div class="hint" id="ppeSub"></div><ul id="ppeList"></ul></div>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+
+    <div class="card" id="chartCard">
+      <h2>Incident energy vs distance from arc</h2>
+      <svg id="chart" viewBox="0 0 760 300" role="img" aria-label="Incident energy against distance"></svg>
+      <div id="tip">Move over the chart to read a value.</div>
+    </div>
+
+    <div class="card" id="stepsCard">
+      <h2>Calculation steps</h2>
+      <div id="steps"></div>
+    </div>
+
+    <div class="card" id="labelCard">
+      <h2>Arc flash warning label</h2>
+      <div class="labelwrap">
+        <div class="aflabel" id="aflabel"></div>
+        <div class="labelctl noprint">
+          <label class="f">Signal word<select id="sigword"><option>DANGER</option><option>WARNING</option></select></label>
+          <label class="f">PPE level shown on label<input id="lvltxt" type="text" placeholder="auto"></label>
+          <p class="hint">Leave blank to use the calculated level, or type your site designation (for example "Level B"). The other fields come from the study reference.</p>
+          <button id="printLabel" class="btn primary" type="button">Print label</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Basis and limits</h2>
+      <ul class="notes">
+        <li>Model: IEEE 1584-2018 empirical model, three-phase AC, 208 V to 15 kV. Bolted fault current 0.5–106 kA (≤ 600 V) or 0.2–65 kA (above 600 V). Gap 6.35–76.2 mm (≤ 600 V) or 19.05–254 mm (above 600 V). Working distance ≥ 305 mm.</li>
+        <li>Reduced arcing current uses the standard's variation correction factor (Eq. 2), not a fixed ± percentage.</li>
+        <li>Arc flash boundary is the distance at which incident energy falls to 1.2 cal/cm² (5.0 J/cm²).</li>
+        <li>PPE levels shown are the 4 / 8 / 25 / 40 cal/cm² arc-rating steps commonly used for selection. Under NFPA 70E the PPE category tables and an incident energy analysis are separate methods; with a calculated energy, select PPE with an arc rating at or above the calculated value.</li>
+        <li>Shock approach boundaries and glove class are indicative values for AC systems (NFPA 70E Table 130.4(E)(a), ASTM D120). Confirm against the edition adopted on your project.</li>
+        <li>This tool supports engineering judgement; it does not replace a full arc flash study with verified short-circuit and protection coordination data.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script id="engine">
+/* IEEE 1584-2018 calculation engine. Units: kV, kA, mm, ms, J/cm2. */
+var AF = (function(){
+  var L = Math.log10;
+  // Table 1 — arcing current coefficients k1..k10
+  var T1 = {
+    VCB:{0.6:[-0.04287,1.035,-0.083,0,0,-4.783e-9,1.962e-6,-0.000229,0.003141,1.092],
+         2.7:[0.0065,1.001,-0.024,-1.557e-12,4.556e-10,-4.186e-8,8.346e-7,5.482e-5,-0.003191,0.9729],
+         14.3:[0.005795,1.015,-0.011,-1.557e-12,4.556e-10,-4.186e-8,8.346e-7,5.482e-5,-0.003191,0.9729]},
+    VCBB:{0.6:[-0.017432,0.98,-0.05,0,0,-5.767e-9,2.524e-6,-0.00034,0.01187,1.013],
+         2.7:[0.002823,0.995,-0.0125,0,-9.204e-11,2.901e-8,-3.262e-6,0.0001569,-0.004003,0.9825],
+         14.3:[0.014827,1.01,-0.01,0,-9.204e-11,2.901e-8,-3.262e-6,0.0001569,-0.004003,0.9825]},
+    HCB:{0.6:[0.054922,0.988,-0.11,0,0,-5.382e-9,2.316e-6,-0.000302,0.0091,0.9725],
+         2.7:[0.001011,1.003,-0.0249,0,0,4.859e-10,-1.814e-7,-9.128e-6,-0.0007,0.9881],
+         14.3:[0.008693,0.999,-0.02,0,-5.043e-11,2.233e-8,-3.046e-6,0.000116,-0.001145,0.9839]},
+    VOA:{0.6:[0.043785,1.04,-0.18,0,0,-4.783e-9,1.962e-6,-0.000229,0.003141,1.092],
+         2.7:[-0.02395,1.006,-0.0188,-1.557e-12,4.556e-10,-4.186e-8,8.346e-7,5.482e-5,-0.003191,0.9729],
+         14.3:[0.005371,1.0102,-0.029,-1.557e-12,4.556e-10,-4.186e-8,8.346e-7,5.482e-5,-0.003191,0.9729]},
+    HOA:{0.6:[0.111147,1.008,-0.24,0,0,-3.895e-9,1.641e-6,-0.000197,0.002615,1.1],
+         2.7:[0.000435,1.006,-0.038,0,0,7.859e-10,-1.914e-7,-9.128e-6,-0.0007,0.9981],
+         14.3:[0.000904,0.999,-0.02,0,0,7.859e-10,-1.914e-7,-9.128e-6,-0.0007,0.9981]}
+  };
+  // Table 2 — arcing current variation coefficients k1..k7
+  var T2 = {
+    VCB:[0,-0.0000014269,0.000083137,-0.0019382,0.022366,-0.12645,0.30226],
+    VCBB:[1.138e-6,-6.0287e-5,0.0012758,-0.013778,0.080217,-0.24066,0.33524],
+    HCB:[0,-3.097e-6,0.00016405,-0.0033609,0.033308,-0.16182,0.34627],
+    VOA:[9.5606e-7,-5.1543e-5,0.0011161,-0.01242,0.075125,-0.23584,0.33696],
+    HOA:[0,-3.1555e-6,0.0001682,-0.0034607,0.034124,-0.1599,0.34629]
+  };
+  // Tables 3, 4, 5 — incident energy coefficients k1..k13
+  var TE = {
+    0.6:{VCB:[0.753364,0.566,1.752636,0,0,-4.783e-9,0.000001962,-0.000229,0.003141,1.092,0,-1.598,0.957],
+         VCBB:[3.068459,0.26,-0.098107,0,0,-5.767e-9,0.000002524,-0.00034,0.01187,1.013,-0.06,-1.809,1.19],
+         HCB:[4.073745,0.344,-0.370259,0,0,-5.382e-9,0.000002316,-0.000302,0.0091,0.9725,0,-2.03,1.036],
+         VOA:[0.679294,0.746,1.222636,0,0,-4.783e-9,0.000001962,-0.000229,0.003141,1.092,0,-1.598,0.997],
+         HOA:[3.470417,0.465,-0.261863,0,0,-3.895e-9,0.000001641,-0.000197,0.002615,1.1,0,-1.99,1.04]},
+    2.7:{VCB:[2.40021,0.165,0.354202,-1.557e-12,4.556e-10,-4.186e-8,8.346e-7,5.482e-5,-0.003191,0.9729,0,-1.569,0.9778],
+         VCBB:[3.870592,0.185,-0.736618,0,-9.204e-11,2.901e-8,-3.262e-6,0.0001569,-0.004003,0.9825,0,-1.742,1.09],
+         HCB:[3.486391,0.177,-0.193101,0,0,4.859e-10,-1.814e-7,-9.128e-6,-0.0007,0.9881,0.027,-1.723,1.055],
+         VOA:[3.880724,0.105,-1.906033,-1.557e-12,4.556e-10,-4.186e-8,8.346e-7,5.482e-5,-0.003191,0.9729,0,-1.515,1.115],
+         HOA:[3.616266,0.149,-0.761561,0,0,7.859e-10,-1.914e-7,-9.128e-6,-0.0007,0.9981,0,-1.639,1.078]},
+    14.3:{VCB:[3.825917,0.11,-0.999749,-1.557e-12,4.556e-10,-4.186e-8,8.346e-7,5.482e-5,-0.003191,0.9729,0,-1.568,0.99],
+         VCBB:[3.644309,0.215,-0.585522,0,-9.204e-11,2.901e-8,-3.262e-6,0.0001569,-0.004003,0.9825,0,-1.677,1.06],
+         HCB:[3.044516,0.125,0.245106,0,-5.043e-11,2.233e-8,-3.046e-6,0.000116,-0.001145,0.9839,0,-1.655,1.084],
+         VOA:[3.405454,0.12,-0.93245,-1.557e-12,4.556e-10,-4.186e-8,8.346e-7,5.482e-5,-0.003191,0.9729,0,-1.534,0.979],
+         HOA:[2.04049,0.177,1.005092,0,0,7.859e-10,-1.914e-7,-9.128e-6,-0.0007,0.9981,-0.05,-1.633,1.151]}
+  };
+  // Table 7 — enclosure size correction coefficients b1..b3
+  var T7 = {
+    Typical:{VCB:[-0.000302,0.03441,0.4325],VCBB:[-0.0002976,0.032,0.479],HCB:[-0.0001923,0.01935,0.6899]},
+    Shallow:{VCB:[0.002222,-0.02556,0.6222],VCBB:[-0.002778,0.1194,-0.2778],HCB:[-0.0005556,0.03722,0.4778]}
+  };
+  var LEVELS = [0.6, 2.7, 14.3];
+
+  function iarcInt(ec, lvl, ibf, g){ // Eq. 1
+    var k = T1[ec][lvl];
+    return Math.pow(10, k[0] + k[1]*L(ibf) + k[2]*L(g)) *
+      (k[3]*Math.pow(ibf,6) + k[4]*Math.pow(ibf,5) + k[5]*Math.pow(ibf,4) + k[6]*Math.pow(ibf,3) + k[7]*ibf*ibf + k[8]*ibf + k[9]);
+  }
+  function varCf(ec, v){ // Eq. 2 factor
+    var k = T2[ec];
+    return k[0]*Math.pow(v,6) + k[1]*Math.pow(v,5) + k[2]*Math.pow(v,4) + k[3]*Math.pow(v,3) + k[4]*v*v + k[5]*v + k[6];
+  }
+  function eInt(ec, lvl, iarc, ibf, tms, g, d, cf, iarc600){ // Eq. 3-6
+    var k = TE[lvl][ec];
+    var num = k[2] * (iarc600 == null ? iarc : iarc600);
+    var den = k[3]*Math.pow(ibf,7) + k[4]*Math.pow(ibf,6) + k[5]*Math.pow(ibf,5) + k[6]*Math.pow(ibf,4) + k[7]*Math.pow(ibf,3) + k[8]*ibf*ibf + k[9]*ibf;
+    return 12.552/50*tms * Math.pow(10, k[0] + k[1]*L(g) + num/den + k[10]*L(ibf) + k[12]*L(iarc) + L(1/cf) + k[11]*L(d));
+  }
+  function afbFromE(ec, lvl, E, d){ // Eq. 7-10, rearranged
+    var k12 = TE[lvl][ec][11];
+    return Math.pow(5.0208 / (E / Math.pow(d, k12)), 1/k12);
+  }
+  function interp(v, a, b, c){ // Eq. 16-24
+    var x1 = ((b - a)/2.1)*(v - 2.7) + b;
+    var x2 = ((c - b)/11.6)*(v - 14.3) + c;
+    var x3 = x1*(2.7 - v)/2.1 + x2*(v - 0.6)/2.1;
+    return v <= 2.7 ? x3 : x2;
+  }
+  function boxCF(ec, v, h, w, dep){ // Eq. 11-15, Table 6
+    if (ec === 'VOA' || ec === 'HOA') return {cf:1, type:'Open air', h1:null, w1:null, ees:null};
+    var type = (v < 0.6 && h < 508 && w < 508 && dep <= 203.2) ? 'Shallow' : 'Typical';
+    var AB = {VCB:[4,20], VCBB:[10,24], HCB:[10,22]}[ec];
+    var eq = function(dim){ return (660.4 + (dim - 660.4)*((v + AB[0])/AB[1]))/25.4; };
+    var mm2in = 0.03937, w1, h1;
+    if (w < 508) w1 = type === 'Typical' ? 20 : mm2in*w;
+    else if (w <= 660.4) w1 = mm2in*w;
+    else if (w <= 1244.6) w1 = eq(w);
+    else w1 = eq(1244.6);
+    if (h < 508) h1 = type === 'Typical' ? 20 : mm2in*h;
+    else if (h <= 660.4) h1 = mm2in*h;
+    else if (h <= 1244.6) h1 = ec === 'VCB' ? mm2in*h : eq(h);
+    else h1 = ec === 'VCB' ? 49 : eq(1244.6);
+    var ees = (h1 + w1)/2, b = T7[type][ec];
+    var x = b[0]*ees*ees + b[1]*ees + b[2];
+    return {cf: type === 'Typical' ? x : 1/x, type:type, h1:h1, w1:w1, ees:ees};
+  }
+
+  /* inp: V (volts), ibf (kA), ec, g, d, h, w, dep (mm), t, tRed (seconds) */
+  function compute(inp){
+    var v = inp.V/1000, ec = inp.ec, ibf = inp.ibf, g = inp.g, d = inp.d;
+    var lv = v <= 0.6;
+    var box = boxCF(ec, v, inp.h, inp.w, inp.dep), cf = box.cf;
+    var vcf = varCf(ec, v), red = 1 - 0.5*vcf;
+    var ia = LEVELS.map(function(l){ return iarcInt(ec, l, ibf, g); });
+    var iarcFull;
+    if (lv){ // Eq. 25
+      iarcFull = 1/Math.sqrt(Math.pow(0.6/v,2) * (1/(ia[0]*ia[0]) - (0.36 - v*v)/(0.36*ibf*ibf)));
+    } else iarcFull = interp(v, ia[0], ia[1], ia[2]);
+
+    function scenario(reduced, tSec){
+      var tms = tSec*1000, s = {reduced:reduced, t:tSec};
+      if (lv){
+        s.iarc = reduced ? iarcFull*red : iarcFull;
+        s.E = eInt(ec, 0.6, s.iarc, ibf, tms, g, d, cf, ia[0]);
+        s.afb = afbFromE(ec, 0.6, s.E, d);
+        s.eAt = function(x){ return s.E*Math.pow(x/d, TE[0.6][ec][11]); };
+      } else {
+        var il = reduced ? ia.map(function(x){ return x*red; }) : ia;
+        s.il = il;
+        s.iarc = interp(v, il[0], il[1], il[2]);
+        s.El = LEVELS.map(function(l, i){ return eInt(ec, l, il[i], ibf, tms, g, d, cf, null); });
+        s.afbl = LEVELS.map(function(l, i){ return afbFromE(ec, l, s.El[i], d); });
+        s.E = interp(v, s.El[0], s.El[1], s.El[2]);
+        s.afb = interp(v, s.afbl[0], s.afbl[1], s.afbl[2]);
+        s.eAt = function(x){
+          var e = LEVELS.map(function(l, i){ return s.El[i]*Math.pow(x/d, TE[l][ec][11]); });
+          return interp(v, e[0], e[1], e[2]);
+        };
+      }
+      s.Ecal = s.E/4.184;
+      return s;
+    }
+    var full = scenario(false, inp.t);
+    var reduced = scenario(true, inp.tRed == null ? inp.t : inp.tRed);
+    var gov = reduced.E > full.E ? reduced : full;
+    return {lv:lv, v:v, box:box, cf:cf, varCf:vcf, redFactor:red, ia:ia, full:full, reduced:reduced, gov:gov,
+            E:gov.E, Ecal:gov.Ecal, afb:Math.max(full.afb, reduced.afb)};
+  }
+  return {compute:compute, boxCF:boxCF};
+})();
+if (typeof module !== 'undefined') module.exports = AF;
+</script>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var PRESETS = [
+    ['LV switchgear', 32, 508, 508, 508, 609.6],
+    ['LV MCC / panelboard — depth over 203 mm', 25, 355.6, 304.8, 254, 457.2],
+    ['LV MCC / panelboard — shallow (≤ 203 mm)', 25, 355.6, 304.8, 203.2, 457.2],
+    ['Cable junction box', 13, 355.6, 304.8, 203.2, 457.2],
+    ['5 kV switchgear', 104, 914.4, 914.4, 914.4, 914.4],
+    ['5 kV switchgear — large cubicle', 104, 1143, 762, 762, 914.4],
+    ['5 kV MCC', 104, 660.4, 660.4, 660.4, 914.4],
+    ['15 kV switchgear', 152, 1143, 762, 762, 914.4],
+    ['15 kV MCC', 152, 914.4, 914.4, 914.4, 914.4],
+    ['Custom', null]
+  ];
+  var LEVELS = [
+    {max:1.2, name:'Below 1.2 cal/cm²', short:'< 1.2', col:'var(--c0)', rating:null,
+     ppe:['Non-melting or untreated natural-fibre long-sleeve shirt and trousers','Safety glasses','Hearing protection','Heavy-duty leather gloves as needed']},
+    {max:4, name:'Arc rating 4 cal/cm² (PPE level 1)', short:'Level 1', col:'var(--c1)', rating:4,
+     ppe:['Arc-rated long-sleeve shirt and trousers, or coverall','Arc-rated face shield, or arc flash suit hood','Hard hat, safety glasses, hearing protection','Heavy-duty leather gloves','Leather footwear']},
+    {max:8, name:'Arc rating 8 cal/cm² (PPE level 2)', short:'Level 2', col:'var(--c2)', rating:8,
+     ppe:['Arc-rated long-sleeve shirt and trousers, or coverall','Arc-rated face shield with balaclava, or arc flash suit hood','Hard hat, safety glasses, hearing protection','Heavy-duty leather gloves','Leather footwear']},
+    {max:25, name:'Arc rating 25 cal/cm² (PPE level 3)', short:'Level 3', col:'var(--c3)', rating:25,
+     ppe:['Arc-rated shirt and trousers plus arc flash suit jacket and trousers','Arc flash suit hood','Arc-rated gloves','Hard hat, safety glasses, hearing protection','Leather footwear']},
+    {max:40, name:'Arc rating 40 cal/cm² (PPE level 4)', short:'Level 4', col:'var(--c4)', rating:40,
+     ppe:['Arc-rated shirt and trousers plus multi-layer arc flash suit','Arc flash suit hood','Arc-rated gloves','Hard hat, safety glasses, hearing protection','Leather footwear']},
+    {max:Infinity, name:'Above 40 cal/cm²', short:'> 40', col:'var(--c5)', rating:null,
+     ppe:['Do not work energized at this location','De-energize and establish an electrically safe work condition','Reduce the hazard first: faster clearing, maintenance mode setting, remote operation or racking']}
+  ];
+  var BOUNDS = [0, 1.2, 4, 8, 25, 40];
+
+  function fx(x, n){ return isFinite(x) ? x.toLocaleString('en-US', {minimumFractionDigits:n, maximumFractionDigits:n}) : '—'; }
+  function sig(x){ return isFinite(x) ? (Math.abs(x) >= 100 ? fx(x,0) : Math.abs(x) >= 10 ? fx(x,1) : fx(x,2)) : '—'; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function levelOf(e){ for (var i = 0; i < LEVELS.length; i++) if (e <= LEVELS[i].max) return i; return 5; }
+  function shock(vV){
+    if (vV <= 750) return {lim:1070, res:300};
+    return {lim:1520, res:660};
+  }
+  function glove(vV){
+    if (vV <= 500) return '00'; if (vV <= 1000) return '0'; if (vV <= 7500) return '1'; return '2';
+  }
+
+  var sel = $('preset');
+  PRESETS.forEach(function(p, i){ var o = document.createElement('option'); o.value = i; o.textContent = p[0]; sel.appendChild(o); });
+
+  function applyPreset(){
+    var p = PRESETS[+sel.value]; if (p[1] == null) return;
+    $('G').value = p[1]; $('H').value = p[2]; $('W').value = p[3]; $('Dp').value = p[4]; $('D').value = p[5];
+  }
+  function reset(){
+    $('V').value = 480; $('Ibf').value = 25; $('T').value = 0.5; $('T2').value = ''; $('EC').value = 'VCB';
+    sel.value = 0; applyPreset(); ['eqid','eqname','spd','contract','engineer','lvltxt'].forEach(function(id){ $(id).value = ''; }); $('sigword').value = 'DANGER';
+    var n = new Date(); $('date').value = n.getFullYear() + '-' + ('0'+(n.getMonth()+1)).slice(-2) + '-' + ('0'+n.getDate()).slice(-2);
+    run();
+  }
+  function num(id){ var v = $(id).value.trim(); return v === '' ? NaN : parseFloat(v); }
+
+  var last = null;
+
+  function run(){
+    var ec = $('EC').value, open = ec === 'VOA' || ec === 'HOA';
+    ['H','W','Dp'].forEach(function(id){ $(id).disabled = open; });
+    var inp = {V:num('V'), ibf:num('Ibf'), ec:ec, g:num('G'), d:num('D'), h:num('H'), w:num('W'), dep:num('Dp'), t:num('T')};
+    var t2 = num('T2'); inp.tRed = isNaN(t2) ? null : t2;
+    var errs = [], warns = [];
+    if (!(inp.V > 0)) errs.push('Enter the system voltage.');
+    else if (inp.V < 208 || inp.V > 15000) errs.push('System voltage must be between 208 V and 15 000 V — the IEEE 1584-2018 model does not apply outside this range.');
+    if (!(inp.ibf > 0)) errs.push('Enter the bolted fault current.');
+    if (!(inp.t > 0)) errs.push('Enter the clearing time at full arcing current.');
+    if (inp.tRed != null && !(inp.tRed > 0)) errs.push('Clearing time at reduced arcing current must be greater than zero, or left blank.');
+    if (!(inp.g > 0)) errs.push('Enter the conductor gap.');
+    if (!(inp.d > 0)) errs.push('Enter the working distance.');
+    if (!open && !(inp.h > 0 && inp.w > 0 && inp.dep > 0)) errs.push('Enter the enclosure height, width and depth.');
+    if (open){ inp.h = inp.h || 508; inp.w = inp.w || 508; inp.dep = inp.dep || 508; }
+
+    var show = function(ok){ ['scnCard','ppeCard','chartCard','stepsCard','labelCard'].forEach(function(id){ $(id).classList.toggle('hide', !ok); }); $('kpis').classList.toggle('hide', !ok); };
+    if (errs.length){
+      show(false); last = null;
+      var b = $('banner'); b.style.background = 'var(--bad-bg)'; b.style.borderColor = 'var(--bad)';
+      b.querySelector('.dot').style.background = 'var(--bad)';
+      $('bTitle').textContent = 'Check the inputs'; $('bSub').textContent = 'Results appear once every value is valid.';
+      $('msgs').innerHTML = errs.map(function(e){ return '<li class="e">' + esc(e) + '</li>'; }).join('');
+      return;
+    }
+    var lv = inp.V <= 600;
+    if (lv && (inp.ibf < 0.5 || inp.ibf > 106)) warns.push('Bolted fault current is outside the model range for 600 V and below (0.5–106 kA). Result is an extrapolation.');
+    if (!lv && (inp.ibf < 0.2 || inp.ibf > 65)) warns.push('Bolted fault current is outside the model range above 600 V (0.2–65 kA). Result is an extrapolation.');
+    if (lv && (inp.g < 6.35 || inp.g > 76.2)) warns.push('Conductor gap is outside the model range for 600 V and below (6.35–76.2 mm).');
+    if (!lv && (inp.g < 19.05 || inp.g > 254)) warns.push('Conductor gap is outside the model range above 600 V (19.05–254 mm).');
+    if (inp.d < 305) warns.push('Working distance is below the 305 mm model minimum.');
+    if (!open && inp.w < 4*inp.g) warns.push('Enclosure width should be at least four times the conductor gap.');
+    if (!open && (inp.h > 1244.6 || inp.w > 1244.6)) warns.push('Enclosure dimensions above 1244.6 mm are capped at 1244.6 mm for the size correction.');
+    if (inp.t > 2 || (inp.tRed != null && inp.tRed > 2)) warns.push('Clearing time exceeds 2 s. Where a person can move away from the arc, 2 s is commonly taken as the maximum exposure — apply with judgement.');
+    if (inp.V <= 240 && inp.ibf < 2) warns.push('At 240 V and below with bolted fault current under 2 kA, a sustained arc is less likely.');
+
+    var r = AF.compute(inp);
+    if (!isFinite(r.Ecal) || !isFinite(r.afb) || r.Ecal < 0){
+      show(false); last = null;
+      $('bTitle').textContent = 'No valid result'; $('bSub').textContent = 'The inputs fall outside what the model can evaluate.';
+      $('msgs').innerHTML = warns.map(function(e){ return '<li class="w">' + esc(e) + '</li>'; }).join('');
+      return;
+    }
+    show(true);
+    last = {inp:inp, r:r};
+    var li = levelOf(r.Ecal), lev = LEVELS[li];
+    if (r.gov.reduced) warns.unshift('The reduced arcing current case governs the incident energy.');
+
+    // Banner
+    var b = $('banner');
+    b.style.background = li === 0 ? 'var(--ok-bg)' : li >= 4 ? 'var(--bad-bg)' : 'var(--warn-bg)';
+    b.style.borderColor = lev.col; b.querySelector('.dot').style.background = lev.col;
+    $('bTitle').textContent = li === 0 ? 'Low hazard — below the 1.2 cal/cm² threshold'
+      : li === 5 ? 'Extreme hazard — energized work not permitted' : (li >= 3 ? 'High hazard — ' : 'Hazard present — ') + lev.name;
+    $('bSub').textContent = sig(r.Ecal) + ' cal/cm² at ' + fx(inp.d, 0) + ' mm working distance';
+    $('msgs').innerHTML = warns.map(function(e){ return '<li class="w">' + esc(e) + '</li>'; }).join('');
+
+    // KPIs
+    var k = [
+      ['Incident energy', sig(r.Ecal) + ' <small>cal/cm²</small>', sig(r.E) + ' J/cm² at ' + fx(inp.d,0) + ' mm', true],
+      ['Arc flash boundary', fx(r.afb/1000, 2) + ' <small>m</small>', fx(r.afb, 0) + ' mm', true],
+      ['Minimum arc rating', (li === 5 ? '—' : sig(Math.max(r.Ecal, 0))) + ' <small>cal/cm²</small>', lev.rating ? 'Next standard level: ' + lev.rating + ' cal/cm²' : lev.short, true],
+      ['Arcing current', fx(r.full.iarc, 2) + ' <small>kA</small>', fx(100*r.full.iarc/inp.ibf, 1) + '% of bolted fault'],
+      ['Reduced arcing current', fx(r.reduced.iarc, 2) + ' <small>kA</small>', 'Variation factor ' + fx(r.varCf*100, 2) + '%'],
+      ['Enclosure correction', fx(r.cf, 3), r.box.type + (r.box.ees ? ' · equivalent size ' + fx(r.box.ees, 1) + ' in' : '')]
+    ];
+    $('kpis').innerHTML = k.map(function(x){ return '<div class="kpi' + (x[3] ? ' hero' : '') + '"><div class="k">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="s">' + esc(x[2]) + '</div></div>'; }).join('');
+    $('encHint').textContent = open ? 'Open-air configuration: enclosure dimensions are not used.' : 'Enclosure classed as ' + r.box.type.toLowerCase() + ' for the size correction.';
+
+    // Scenario table
+    var row = function(name, s){
+      return '<tr' + (s === r.gov ? ' class="gov"' : '') + '><td>' + name + (s === r.gov ? '<span class="tag">Governs</span>' : '') + '</td><td>' + fx(s.iarc, 2) + '</td><td>' + fx(s.t, 3) + '</td><td>' + sig(s.Ecal) + '</td><td>' + sig(s.E) + '</td><td>' + fx(s.afb, 0) + '</td></tr>';
+    };
+    $('scn').innerHTML = '<thead><tr><th>Case</th><th>Arcing current (kA)</th><th>Duration (s)</th><th>Energy (cal/cm²)</th><th>Energy (J/cm²)</th><th>Boundary (mm)</th></tr></thead><tbody>' +
+      row('Full arcing current', r.full) + row('Reduced arcing current', r.reduced) + '</tbody>';
+
+    // Scale
+    var pos;
+    if (li === 5) pos = (5 + Math.min((r.Ecal - 40)/40, 0.9))/6;
+    else pos = (li + (r.Ecal - BOUNDS[li])/(LEVELS[li].max - BOUNDS[li]))/6;
+    $('scale').innerHTML = LEVELS.map(function(l){ return '<div class="seg" style="background:' + l.col + '">' + l.short + '</div>'; }).join('') +
+      '<div class="mark" style="left:' + Math.min(Math.max(pos*100, 4), 96) + '%">' + sig(r.Ecal) + ' cal/cm²</div>';
+
+    // PPE
+    $('ppeTitle').textContent = lev.name;
+    $('ppeSub').textContent = li === 0 ? 'Arc-rated clothing is not required on the incident energy criterion.'
+      : li === 5 ? 'No standard PPE level covers this energy.' : 'Select PPE with an arc rating of at least ' + sig(r.Ecal) + ' cal/cm².';
+    $('ppeList').innerHTML = lev.ppe.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('');
+
+    // Boundaries
+    var sh = shock(inp.V);
+    var bs = [['Restricted approach', sh.res, 'var(--c4)'], ['Limited approach', sh.lim, 'var(--c2)'], ['Working distance', inp.d, 'var(--series)'], ['Arc flash boundary', r.afb, 'var(--c5)']];
+    var mx = Math.max.apply(null, bs.map(function(x){ return x[1]; }));
+    $('bars').innerHTML = '<b>Distances from the equipment</b>' + bs.map(function(x){
+      return '<div class="row"><span>' + x[0] + '</span><div class="track"><div class="fill" style="width:' + (100*x[1]/mx) + '%;background:' + x[2] + '"></div></div><span class="val">' + fx(x[1], 0) + ' mm</span></div>';
+    }).join('') + '<p class="hint">Insulating glove class ' + glove(inp.V) + ' for ' + fx(inp.V, 0) + ' V.</p>';
+
+    drawChart(); steps(); label(sh, lev, li);
+  }
+
+  // ---- Chart ----
+  var geom = null;
+  function drawChart(){
+    var inp = last.inp, r = last.r, s = r.gov;
+    var x0 = Math.min(305, inp.d), x1 = Math.max(r.afb*1.25, inp.d*2, 1000);
+    var ymax = Math.max(s.eAt(x0)/4.184, 1.5)*1.05;
+    var W = 760, H = 300, m = {l:54, r:16, t:14, b:40}, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var X = function(x){ return m.l + (x - x0)/(x1 - x0)*pw; }, Y = function(y){ return m.t + ph - Math.min(y, ymax)/ymax*ph; };
+    var nice = function(span, n){ var raw = span/n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw/p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10)*p; };
+    var o = '', i, sy = nice(ymax, 5), sx = nice(x1 - x0, 6);
+    for (i = 0; i <= ymax; i += sy) o += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(i) + '" y2="' + Y(i) + '" stroke="var(--line)"/><text x="' + (m.l - 8) + '" y="' + (Y(i) + 4) + '" text-anchor="end">' + +i.toFixed(2) + '</text>';
+    for (i = Math.ceil(x0/sx)*sx; i <= x1; i += sx) o += '<text x="' + X(i) + '" y="' + (H - m.b + 16) + '" text-anchor="middle">' + fx(i, 0) + '</text>';
+    o += '<text x="' + (m.l + pw/2) + '" y="' + (H - 4) + '" text-anchor="middle">Distance from arc (mm)</text>';
+    o += '<text transform="translate(13,' + (m.t + ph/2) + ') rotate(-90)" text-anchor="middle">Incident energy (cal/cm²)</text>';
+    if (ymax > 1.2) o += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(1.2) + '" y2="' + Y(1.2) + '" stroke="var(--c0)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="' + (W - m.r - 4) + '" y="' + (Y(1.2) - 5) + '" text-anchor="end">1.2 cal/cm² boundary threshold</text>';
+    var pts = [];
+    for (i = 0; i <= 160; i++){ var x = x0 + (x1 - x0)*i/160; pts.push(X(x).toFixed(1) + ',' + Y(s.eAt(x)/4.184).toFixed(1)); }
+    o += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--series)" stroke-width="2.5" stroke-linejoin="round"/>';
+    o += '<line x1="' + X(inp.d) + '" x2="' + X(inp.d) + '" y1="' + m.t + '" y2="' + (m.t + ph) + '" stroke="var(--muted)" stroke-dasharray="3 4"/>';
+    o += '<circle cx="' + X(inp.d) + '" cy="' + Y(s.Ecal) + '" r="5" fill="var(--series)" stroke="var(--card)" stroke-width="2"/>';
+    o += '<text x="' + (X(inp.d) + 9) + '" y="' + (Y(s.Ecal) - 8) + '" style="fill:var(--ink);font-weight:600">Working distance: ' + sig(s.Ecal) + ' cal/cm²</text>';
+    if (s.afb <= x1){ o += '<circle cx="' + X(s.afb) + '" cy="' + Y(1.2) + '" r="5" fill="var(--c0)" stroke="var(--card)" stroke-width="2"/>'; }
+    o += '<line id="cur" y1="' + m.t + '" y2="' + (m.t + ph) + '" stroke="var(--ink)" stroke-width="1" visibility="hidden"/><circle id="curd" r="4" fill="var(--ink)" visibility="hidden"/>';
+    $('chart').innerHTML = o;
+    geom = {x0:x0, x1:x1, m:m, pw:pw, W:W, X:X, Y:Y, s:s};
+  }
+  function hover(ev){
+    if (!geom) return;
+    var rc = $('chart').getBoundingClientRect(), px = (ev.clientX - rc.left)/rc.width*geom.W;
+    var x = geom.x0 + (px - geom.m.l)/geom.pw*(geom.x1 - geom.x0);
+    if (x < geom.x0 || x > geom.x1) return;
+    var e = geom.s.eAt(x)/4.184, c = $('cur'), d = $('curd');
+    c.setAttribute('x1', geom.X(x)); c.setAttribute('x2', geom.X(x)); c.setAttribute('visibility', 'visible');
+    d.setAttribute('cx', geom.X(x)); d.setAttribute('cy', geom.Y(e)); d.setAttribute('visibility', 'visible');
+    $('tip').textContent = 'At ' + fx(x, 0) + ' mm: ' + sig(e) + ' cal/cm² (' + sig(e*4.184) + ' J/cm²)';
+  }
+  $('chart').addEventListener('pointermove', hover);
+
+  // ---- Steps ----
+  function steps(){
+    var inp = last.inp, r = last.r, f = r.full, d = r.reduced, S = [];
+    var add = function(t, ref, body){ S.push('<details' + (S.length < 1 ? ' open' : '') + '><summary>' + (S.length + 1) + '. ' + t + '<span>' + ref + '</span></summary><div class="step">' + esc(body) + '</div></details>'); };
+    add('Intermediate arcing currents', 'Eq. 1, Table 1',
+      'I_arc = 10^(k1 + k2·lg I_bf + k3·lg G) × (k4·I_bf⁶ + k5·I_bf⁵ + k6·I_bf⁴ + k7·I_bf³ + k8·I_bf² + k9·I_bf + k10)\n' +
+      'I_bf = ' + inp.ibf + ' kA, G = ' + inp.g + ' mm, configuration ' + inp.ec + '\n' +
+      'I_arc,600 = ' + fx(r.ia[0], 3) + ' kA' + (r.lv ? '' : '\nI_arc,2700 = ' + fx(r.ia[1], 3) + ' kA\nI_arc,14300 = ' + fx(r.ia[2], 3) + ' kA'));
+    add('Final arcing current', r.lv ? 'Eq. 25' : 'Eq. 16–18',
+      r.lv ? 'I_arc = 1 / √[ (0.6/V_oc)² × ( 1/I_arc,600² − (0.6² − V_oc²)/(0.6² × I_bf²) ) ]\nV_oc = ' + fx(r.v, 3) + ' kV\nI_arc = ' + fx(f.iarc, 3) + ' kA'
+           : 'Interpolated between the 600 V, 2700 V and 14 300 V values for V_oc = ' + fx(r.v, 3) + ' kV\nI_arc = ' + fx(f.iarc, 3) + ' kA');
+    add('Reduced arcing current', 'Eq. 2, Table 2',
+      'VarCf = k1·V_oc⁶ + k2·V_oc⁵ + k3·V_oc⁴ + k4·V_oc³ + k5·V_oc² + k6·V_oc + k7 = ' + fx(r.varCf, 5) + '\n' +
+      'I_arc,min = I_arc × (1 − 0.5 × VarCf) = ' + fx(f.iarc, 3) + ' × ' + fx(r.redFactor, 5) + ' = ' + fx(d.iarc, 3) + ' kA');
+    add('Enclosure size correction', 'Eq. 11–15, Tables 6–7',
+      r.box.ees ? 'Enclosure ' + inp.h + ' × ' + inp.w + ' × ' + inp.dep + ' mm (H × W × D) → ' + r.box.type + '\n' +
+        'Equivalent height = ' + fx(r.box.h1, 2) + ' in, equivalent width = ' + fx(r.box.w1, 2) + ' in\n' +
+        'EES = (height₁ + width₁)/2 = ' + fx(r.box.ees, 2) + ' in\n' +
+        'CF = ' + (r.box.type === 'Typical' ? 'b1·EES² + b2·EES + b3' : '1/(b1·EES² + b2·EES + b3)') + ' = ' + fx(r.cf, 4)
+      : 'Open-air configuration: CF = 1');
+    var eq = 'E = (12.552/50)·T × 10^( k1 + k2·lg G + k3·I_arc,600/(k4·I_bf⁷ + … + k10·I_bf) + k11·lg I_bf + k13·lg I_arc + lg(1/CF) + k12·lg D )';
+    var one = function(n, s){
+      var o = n + ': I_arc = ' + fx(s.iarc, 3) + ' kA, T = ' + fx(s.t*1000, 0) + ' ms, D = ' + inp.d + ' mm\n';
+      if (!r.lv) o += '  E_600 = ' + sig(s.El[0]) + ', E_2700 = ' + sig(s.El[1]) + ', E_14300 = ' + sig(s.El[2]) + ' J/cm² → interpolated\n';
+      return o + '  E = ' + fx(s.E, 3) + ' J/cm² = ' + fx(s.Ecal, 3) + ' cal/cm²';
+    };
+    add('Incident energy at working distance', r.lv ? 'Eq. 6, Table 3' : 'Eq. 3–5, 19–21',
+      (r.lv ? eq : 'Eq. 3–5 evaluated at 600 V, 2700 V and 14 300 V with each level\'s arcing current, then interpolated.') + '\n' + one('Full', f) + '\n' + one('Reduced', d));
+    add('Arc flash boundary', r.lv ? 'Eq. 10' : 'Eq. 7–9, 22–24',
+      'Distance at which E = 5.0 J/cm² (1.2 cal/cm²), using the same coefficients' + (r.lv ? '' : ' at each voltage level, then interpolated') + '.\n' +
+      'Full: AFB = ' + fx(f.afb, 0) + ' mm\nReduced: AFB = ' + fx(d.afb, 0) + ' mm');
+    add('Reported result', 'Governing case',
+      'Incident energy = max(' + fx(f.Ecal, 3) + ', ' + fx(d.Ecal, 3) + ') = ' + fx(r.Ecal, 3) + ' cal/cm² (' + (r.gov.reduced ? 'reduced' : 'full') + ' arcing current)\n' +
+      'Arc flash boundary = max(' + fx(f.afb, 0) + ', ' + fx(d.afb, 0) + ') = ' + fx(r.afb, 0) + ' mm');
+    $('steps').innerHTML = S.join('');
+  }
+
+  // ---- Label ----
+  var burst = (function(){ var p = [], i, a, r; for (i = 0; i < 24; i++){ a = Math.PI*i/12; r = i % 2 ? 11 : (i % 4 ? 20 : 25); p.push((30 + r*Math.cos(a)).toFixed(1) + ',' + (30 + r*Math.sin(a)).toFixed(1)); } return p.join(' '); })();
+  var PIC_FLASH = '<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="1.5" y="1.5" width="57" height="57" fill="#FFFFFF" stroke="#000" stroke-width="3"/><polygon points="' + burst + '" fill="#000"/><circle cx="30" cy="30" r="6" fill="#FFFFFF"/><circle cx="30" cy="30" r="2.5" fill="#000"/></svg>';
+  var PIC_SHOCK = '<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="1.5" y="1.5" width="57" height="57" fill="#FFFFFF" stroke="#000" stroke-width="3"/><polygon points="54,6 35,19 41,22 29,33 45,25 39,22" fill="#000"/><g transform="rotate(-38 22 44)" fill="#000"><rect x="9" y="38" width="23" height="14" rx="4"/><rect x="9" y="25" width="4.800" height="16" rx="2.400"/><rect x="15" y="23" width="4.800" height="18" rx="2.400"/><rect x="21" y="24" width="4.800" height="17" rx="2.400"/><rect x="27" y="27" width="4.800" height="14" rx="2.400"/><rect x="29" y="42" width="11" height="4.800" rx="2.400"/></g></svg>';
+  function fdate(v){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) return '';
+    return m[3] + '-' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1] + '-' + m[1];
+  }
+  function label(sh, lev, li){
+    var inp = last.inp, r = last.r, val = function(id){ return esc($(id).value.trim()); };
+    var word = $('sigword').value, red = word === 'DANGER';
+    var lvl = $('lvltxt').value.trim() || (li === 5 ? 'Energized work prohibited' : 'Level ' + li);
+    var ppe = li === 5 ? 'Incident energy exceeds 40 cal/cm². De-energize and establish an electrically safe work condition before work.' : lev.ppe.join(', ') + '.';
+    $('aflabel').innerHTML =
+      '<div class="lb-top">' + PIC_FLASH +
+        '<div><div class="lb-sig" style="background:' + (red ? '#d6001c' : '#ff7900;color:#000') + '">' + word + '</div>' +
+        '<div class="lb-msg">Flash &amp; Shock Hazard with Covers or Doors Open<br>Appropriate PPE Required</div></div>' + PIC_SHOCK + '</div>' +
+      '<div class="lb-cols"><div><h4>Flash Protection</h4><div class="lb-lvl">' + esc(lvl) + '</div>' +
+        '<div class="lb-r"><span>Incident Energy (cal/cm²)</span><b>' + sig(r.Ecal) + '</b></div>' +
+        '<div class="lb-r"><span>Flash Protection Boundary</span><b>' + fx(r.afb/1000, 2) + ' m</b></div>' +
+        '<p class="lb-ppe">' + esc(ppe) + '</p></div>' +
+      '<div><h4>Shock Protection</h4><div class="lb-lvl">Voltage = ' + fx(inp.V, 0).replace(/,/g, '') + ' V</div>' +
+        '<div class="lb-r"><span>Limited Approach Boundary</span><b>' + fx(sh.lim/1000, 2) + ' m</b></div>' +
+        '<div class="lb-r"><span>Restricted Approach Boundary</span><b>' + fx(sh.res/1000, 2) + ' m</b></div>' +
+        '<div class="lb-r g"><span>PPE Glove</span><span>Class</span><b>' + glove(inp.V) + '</b></div></div></div>' +
+      '<div class="lb-eq"><div>Equipment<b>' + val('eqid') + '</b></div><div>Source Protective Device<b>' + val('spd') + '</b></div>' +
+        '<div>Equipment Name<b>' + val('eqname') + '</b></div></div>' +
+      '<div class="lb-ref"><div>Contract #<b>' + val('contract') + '</b></div><div>Engineer<b>' + val('engineer') + '</b></div><div>Date<b>' + fdate($('date').value) + '</b></div></div>' +
+      '<div class="lb-ft">Changes in equipment settings or system configuration will invalidate the calculated values and PPE requirements which may result in a hazardous condition.</div>';
+  }
+
+  // ---- Wiring ----
+  sel.addEventListener('change', function(){ applyPreset(); run(); });
+  ['G','D','H','W','Dp'].forEach(function(id){ $(id).addEventListener('input', function(){ sel.value = PRESETS.length - 1; run(); }); });
+  ['V','Ibf','T','T2','EC','eqid','date','eqname','spd','contract','engineer','sigword','lvltxt'].forEach(function(id){ $(id).addEventListener('input', run); });
+  $('resetBtn').addEventListener('click', reset);
+  $('printBtn').addEventListener('click', function(){ document.body.classList.remove('print-label'); window.print(); });
+  function printLabel(){ document.body.classList.add('print-label'); window.print(); setTimeout(function(){ document.body.classList.remove('print-label'); }, 500); }
+  $('printLabel').addEventListener('click', printLabel);
+  $('printLabelTop').addEventListener('click', printLabel);
+  var root = document.documentElement;
+  function setTheme(t){ root.setAttribute('data-theme', t); $('themeSw').setAttribute('aria-checked', String(t === 'light')); try { localStorage.setItem('af-theme', t); } catch (e) {} }
+  var saved = null; try { saved = localStorage.getItem('af-theme'); } catch (e) {}
+  setTheme(saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  $('themeSw').addEventListener('click', function(){ setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+  reset();
+})();
+</script>
+<script>
+    {
+      const logo=document.getElementById('logo');
+      const input=document.getElementById('sc-report-logo-file');
+      const reset=document.getElementById('sc-report-logo-reset');
+      reset.hidden=true;
+      input.addEventListener('change',()=>{
+        const file=input.files[0];
+        input.value='';
+        if(!file||!/^image\/(png|jpeg|webp)$/.test(file.type))return;
+        const reader=new FileReader();
+        reader.onload=()=>{
+          const picture=new Image();
+          picture.src=reader.result;
+          picture.decode().then(()=>{
+            logo.src=reader.result;
+            logo.alt='Company logo';
+            reset.hidden=false;
+          }).catch(()=>{});
+        };
+        reader.readAsDataURL(file);
+      });
+      reset.addEventListener('click',()=>{
+        logo.src=window.SizeCalcBrand.src;
+        logo.alt='Engineering Tools';
+        reset.hidden=true;
+      });
+    }
+    </script><script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body>
+</html>

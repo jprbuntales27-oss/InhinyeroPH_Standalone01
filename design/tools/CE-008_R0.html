@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-iph><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>One-Way Slab Calculator | Engineering Tools</title>
+<style>
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. */
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#DCE8F8;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#15312F;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#344B70; --copper-soft:#1B3550;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#18364F; --sel-line:#5fd18e; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding:20px 16px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:0}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#FFFFFF;font-size:11px;text-align:center}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.pg{display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-meta .v span{font-size:12px}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+
+section{display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0;align-content:start}
+fieldset.one{grid-template-columns:1fr}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.selhint{font-size:11.5px;color:var(--ink-2)}
+.ck{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:var(--ink);cursor:pointer}
+.ck input{margin:2px 0 0;accent-color:var(--copper);flex:none}
+.tcap{font:600 10.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-top:2px}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+.src{color:var(--ink-2);font-size:11px}
+tr.fail td{background:var(--bad-bg)}
+tr.fail td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+tr.gov td{background:var(--sel)}
+tr.gov td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+td.bad{color:var(--bad);font-weight:700}
+.intbl th{padding:4px 4px;font-size:9.5px}
+.intbl td{padding:3px 3px;vertical-align:middle}
+.intbl input,.intbl select{width:100%;min-width:46px;font:500 12px var(--f-mono);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:4px 5px}
+.intbl input{text-align:right}
+.intbl select{font-family:var(--f-body);min-width:54px}
+.intbl td.ix{font:600 12px var(--f-mono);color:var(--ink-2);width:24px}
+.intbl td.act{width:34px;text-align:right}
+.intbl td.fx{font-size:12px;color:var(--ink-2)}
+td .del{padding:2px 8px;font-size:11px}
+.lcbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.lcbar button{padding:4px 10px;font-size:11.5px}
+
+/* result */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .v.bad{color:var(--bad)}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+
+section>*,.pg>*,.fig>*{min-width:0}
+.figs{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.fig{border:1px solid var(--rule);padding:8px 10px;display:grid;gap:4px;min-width:0}
+.fig .cap{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.fig svg{display:block;width:100%;height:auto}
+.fig .src{line-height:1.35}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto;white-space:pre;margin:0}
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.empty{padding:18px;border:1.5px dashed var(--rule);color:var(--ink-2);text-align:center;font-size:12.5px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:620px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  .desig{font-size:20px}
+}
+
+/* ---------- PRINT: A4, colour exact, light tokens forced ---------- */
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+    --navy:#344B70; --copper:#344B70; --copper-soft:#DCE8F8;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#FFFFFF}
+  .wrap{max-width:none;gap:0}
+  .bar,.tabs,.toast,.noprint,td .del,.screen-only{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:7px}
+  .pg{gap:7px}
+  .pb{break-before:page}
+  .res-label{display:none!important}
+  section{gap:4px}
+  section,fieldset,.result,.tb,tr,.fig{break-inside:avoid}
+  .groups{grid-template-columns:1fr 1fr;gap:6px}
+  .gcol{gap:6px}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.6pt;line-height:1.25}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  .ck{font-size:8pt}
+  .tcap{font-size:6.8pt;margin-top:0}
+  .intbl input,.intbl select{background:transparent;border:0;padding:0;font-size:8.2pt;appearance:none;-webkit-appearance:none;min-width:0}
+  .intbl td{padding:1px 4px}
+  .intbl th{font-size:6.6pt;padding:1px 4px}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:2px 5px}
+  th{font-size:7pt}
+  .src{font-size:7.4pt}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input,.tb-co .co{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  .tb-main{padding:6px 12px;gap:2px}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input,.tb-f span{font-size:8.6pt}
+  .res-head{padding:5px 12px 4px}
+  .desig{font-size:17pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .v{font-size:11.5pt}
+  .kpi .s{font-size:7pt}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .figs{gap:5px}
+  .fig{padding:4px 8px;gap:2px}
+  .flags{gap:3px}
+  .flags li{padding:2px 6px;font-size:7.4pt;line-height:1.3}
+  .notes{font-size:8.5pt;gap:3px}
+  .formula{font-size:7.4pt;padding:5px 8px;gap:1px}
+  .fig .cap{font-size:7.5pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+</style>
+<link rel="stylesheet" href="../assets/3.css">
+<link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" href="../assets/1.css">
+<script>window.IPH_TOOL={"id":"one-way-slab","name":"One-Way Slab Calculator","categoryName":"Structural"};</script>
+<script src="../assets/6.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/5.js"></script>
+<script src="../assets/14.js"></script>
+<script src="../assets/17.js"></script>
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a>
+    <div class="iph-tool-label">One-Way Slab Calculator</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details></div></div>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint">Fill in the slab; the sheet re-checks as you type. Inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg sc-unit-controls" role="group" aria-label="Worksheet units"><button type="button" data-struct-unit="us" aria-pressed="true" title="in., psi, kips, kip-ft">US customary</button><button type="button" data-struct-unit="si" aria-pressed="false" title="mm, MPa, kN, kN·m">SI</button></div>
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnPdf" class="pri" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCalc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tabLog" aria-selected="false">Calc log</button>
+    <button type="button" role="tab" id="tabVer" aria-selected="false">Verification <span class="cnt" id="verCount"></span></button>
+    <button type="button" role="tab" id="scStructTabDb" aria-controls="scStructDb" aria-selected="false">Database</button>
+    <button type="button" role="tab" id="scStructTabMto" aria-controls="scStructMto" aria-selected="false">MTO</button>
+  </div>
+  <p class="sc-unit-basis">SI units apply to input fields and the results tables. Diagrams, calculation logs, and verification examples use the original US customary units.</p>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+   <div class="pg" id="p1">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Reinforced concrete one-way slab · ACI 318-19</div>
+        <h1>One-Way Slab Calculation</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-C-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Issued for</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Slab data</b><span>Design inputs · 12 in. strip · in., ft, psi, psf</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Slab and concrete</legend>
+            <div class="f wide"><label for="tag">Slab mark</label><input id="tag" placeholder="e.g. S1, level 2 bay A–B" maxlength="60"></div>
+            <div class="f"><label for="h">Slab thickness h (in.)</label><input id="h" type="number" step="0.5" min="1"></div>
+            <div class="f"><label for="fc">f′c (psi)</label><input id="fc" type="number" step="500" min="1000"></div>
+            <div class="f"><label for="fy">Rebar grade</label><select id="fy"><option value="40000">Grade 40</option><option value="60000">Grade 60</option><option value="80000">Grade 80</option></select></div>
+            <div class="f"><label for="ctype">Concrete type, λ</label><select id="ctype"><option value="1">Normalweight · 1.00</option><option value="0.85">Sand-lightweight · 0.85</option><option value="0.75">All-lightweight · 0.75</option></select></div>
+            <div class="f"><label for="wc">Unit weight wc (pcf)</label><input id="wc" type="number" step="5" min="50"></div>
+            <div class="f"><label>Self-weight (psf)</label><div class="ro" id="swOut"></div></div>
+            <div class="f"><label for="covT">Clear cover, top (in.)</label><input id="covT" type="number" step="0.25" min="0"></div>
+            <div class="f"><label for="covB">Clear cover, bottom (in.)</label><input id="covB" type="number" step="0.25" min="0"></div>
+          </fieldset>
+          <fieldset class="one">
+            <legend>Reinforcement</legend>
+            <div class="tblwrap"><table class="intbl" id="barTbl">
+              <thead><tr><th>Layer</th><th>Bar</th><th class="n">Spacing (in.)</th><th class="n">As (in²/ft)</th></tr></thead>
+              <tbody>
+                <tr><td class="fx">Bottom (+M)</td><td><select id="bBar" aria-label="Bottom bar size"></select></td><td><input id="bS" type="number" step="1" min="1" aria-label="Bottom bar spacing"></td><td class="n" id="bAs"></td></tr>
+                <tr><td class="fx">Top over supports (−M)</td><td><select id="tBar" aria-label="Top bar size"></select></td><td><input id="tS" type="number" step="1" min="1" aria-label="Top bar spacing"></td><td class="n" id="tAs"></td></tr>
+                <tr><td class="fx">Transverse (S&amp;T)</td><td><select id="rBar" aria-label="Transverse bar size"></select></td><td><input id="rS" type="number" step="1" min="1" aria-label="Transverse bar spacing"></td><td class="n" id="rAs"></td></tr>
+              </tbody></table></div>
+          </fieldset>
+          <fieldset>
+            <legend>Deflection limits</legend>
+            <div class="f"><label for="limL">Immediate live load, L /</label><input id="limL" type="number" step="60" min="1"></div>
+            <div class="f"><label for="limLT">Long-term, L /</label><input id="limLT" type="number" step="60" min="1"></div>
+            <div class="f"><label for="sus">Sustained live load (%)</label><input id="sus" type="number" step="5" min="0" max="100"></div>
+            <div class="f"><label for="xi">Sustained-load duration, ξ</label><select id="xi"><option value="2">5 years or more · 2.0</option><option value="1.4">12 months · 1.4</option><option value="1.2">6 months · 1.2</option><option value="1">3 months · 1.0</option></select></div>
+            <div class="f wide noprint"><span class="selhint">Table 24.2.2: L/360 for floor live load; long-term L/480 where attached elements are likely to be damaged, otherwise L/240. Cantilevers use twice their length.</span></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset class="one">
+            <legend>Spans and supports</legend>
+            <div class="f" style="max-width:150px"><label for="nsp">Number of spans</label><select id="nsp"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+            <div class="tblwrap"><table class="intbl" id="supTbl"></table></div>
+            <span class="selhint noprint">Spans are centre to centre of supports. A free end makes that span a cantilever.</span>
+          </fieldset>
+          <fieldset class="one">
+            <legend>Service loads</legend>
+            <label class="ck"><input type="checkbox" id="selfWt"><span>Include slab self-weight in dead load D</span></label>
+            <label class="ck"><input type="checkbox" id="pattern"><span>Pattern live load on continuous spans (§6.4.3)</span></label>
+            <div class="tcap">Uniform loads · psf, downward positive</div>
+            <div class="tblwrap"><table class="intbl" id="ulTbl"></table></div>
+            <div class="lcbar noprint"><button type="button" id="btnAddUl">+ Uniform load</button><span class="selhint">Blank From / To = full length. Blank end = same as start.</span></div>
+            <div class="tcap">Line loads · plf across the strip, downward positive</div>
+            <div class="tblwrap"><table class="intbl" id="plTbl"></table></div>
+            <div class="lcbar noprint"><button type="button" id="btnAddPl">+ Line load</button><span class="selhint">x is measured from the left end, ft.</span></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Result</b><span id="resSub">Governing ratio over strength, serviceability and detailing</span></div>
+      <div id="result"></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Flexure and one-way shear</b><span id="strSub"></span></div>
+      <div class="tblwrap"><table id="flxTbl"></table></div>
+      <div class="src">Moments in kip-ft per ft of width from the envelope of all load combinations; x from the left end. As,req is the area needed for Mu at φ = 0.90.</div>
+      <div class="tblwrap"><table id="shrTbl"></table></div>
+      <div class="src">Vu in kips per ft, taken at d from the centreline of each support. Vc = 8λsλ(ρw)^⅓√f′c·bw·d ≤ 5λ√f′c·bw·d (Table 22.5.5.1, no shear reinforcement), φ = 0.75.</div>
+    </section>
+   </div>
+
+   <div class="pg pb" id="p2">
+    <section>
+      <div class="sh"><b>4 · Deflection and detailing</b><span>ACI 318-19 Chapters 7 and 24</span></div>
+      <div class="tblwrap"><table id="dfTbl"></table></div>
+      <div class="src" id="dfCap"></div>
+      <div class="tblwrap"><table id="detTbl"></table></div>
+    </section>
+    <section>
+      <div class="sh"><b>5 · Diagrams</b><span id="figSub"></span></div>
+      <div class="figs">
+        <div class="fig"><div class="cap">Slab strip</div><div id="elFig"></div></div>
+        <div class="fig"><div class="cap">Factored moment envelope · kip-ft/ft</div><div id="mFig"></div></div>
+        <div class="fig"><div class="cap">Factored shear envelope · kips/ft</div><div id="vFig"></div></div>
+        <div class="fig"><div class="cap">Immediate deflection, D + transient load on all spans · in.</div><div id="dFig"></div></div>
+      </div>
+      <div class="src">Sagging moment is plotted upward against the bottom-bar strength +φMn, hogging moment downward against the top-bar strength −φMn. Dashed lines are design strengths.</div>
+    </section>
+    <section>
+      <div class="subh"><b>Load combinations</b><span>ASCE 7-22 §2.3.1 · largest values along the slab</span></div>
+      <div class="tblwrap"><table id="cmbTbl"></table></div>
+    </section>
+    <section>
+      <div class="subh"><b>Flags and notes</b><span></span></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+    <div class="foot"><span id="footDoc"></span><span>For preliminary design. Verify results with a licensed engineer.</span></div>
+   </div>
+
+    <section class="screen-only" id="methSec">
+      <div class="sh"><b>6 · Method &amp; basis</b><span>ACI 318-19 Chapters 6, 7, 9, 21, 22 and 24 · ASCE 7-22</span></div>
+      <pre class="formula">a       = As fy / (0.85 f′c b)      c = a / β1      εt = 0.003 (d − c) / c
+φMn     = φ As fy (d − a/2)         φ = 0.90 for εt ≥ εty + 0.003 (slabs must be tension-controlled)
+As,min  = 0.0018 Ag                 s ≤ min(3h, 18 in.) main bars;  s ≤ min(5h, 18 in.) transverse bars
+s,crack ≤ min[ 15 (40,000/fs) − 2.5cc , 12 (40,000/fs) ],  fs = ⅔ fy
+φVc     = 0.75 · 8 λs λ (ρw)^⅓ √f′c · bw d,   λs = √(2 / (1 + d/10)) ≤ 1.0,   Vc ≤ 5 λ √f′c · bw d
+h,min   = l/20, l/24, l/28, l/10    × (0.4 + fy/100,000) for fy ≠ 60 ksi    × max(1.65 − 0.005wc, 1.09) lightweight
+Mcr     = fr Ig / yt,  fr = 7.5 λ √f′c        Ec = 33 wc^1.5 √f′c
+Ie      = Ig  for Ma ≤ ⅔Mcr;   Icr / [1 − (⅔Mcr/Ma)² (1 − Icr/Ig)]  otherwise
+Δ live  = Δ(D + L) − Δ(D)           Δ long-term = ξ · Δ(D + ψL) + [Δ(D + L) − Δ(D + ψL)]</pre>
+      <div class="nb-head">What it checks</div>
+      <ul class="notes">
+        <li><b>Analysis:</b> a 12 in. strip as a continuous beam on knife-edge supports by the direct stiffness method. With pattern loading on, the live load of every span is switched on or off to give the worst value at each point. No moment redistribution.</li>
+        <li><b>Load combinations</b> of ASCE 7-22 §2.3.1 for D, L, Lr and S: 1.4D; 1.2D + 1.6L + (0.5Lr or 0.3S); 1.2D + (1.6Lr or 1.0S) + 1.0L.</li>
+        <li><b>Flexure:</b> rectangular stress block, φ from the net tensile strain (Table 21.2.2), tension-controlled limit of §7.3.3.1.</li>
+        <li><b>One-way shear</b> at d from each support with the size-effect factor λs (Table 22.5.5.1); the tension steel at that section sets ρw.</li>
+        <li><b>Detailing:</b> minimum flexural and shrinkage-temperature steel, maximum bar spacing and crack-control spacing (§24.3.2).</li>
+        <li><b>Deflection:</b> Ie per span from Eq. 24.2.3.5a, averaged over the positive and negative moment sections of continuous spans (§24.2.3.6), then the strip is re-analysed with Ec·Ie. Long-term factor λΔ = ξ with no compression steel.</li>
+      </ul>
+      <div class="nb-head">Assumptions and limitations</div>
+      <ul class="notes">
+        <li><b>One-way action only.</b> Two-way slabs, flat plates and punching shear are not covered.</li>
+        <li><b>Moments at support centrelines,</b> not at the support faces. Interior supports are knife edges.</li>
+        <li><b>One bar size and spacing</b> for each layer along the whole slab. Bar cut-offs, development lengths and splices are not checked.</li>
+        <li><b>Long-term deflection</b> takes all creep under D and the sustained share of L as occurring after the attached elements are installed.</li>
+        <li><b>Pattern loading</b> applies to L only. Lr and S act on all spans.</li>
+        <li><b>Minimum thickness</b> of Table 7.3.1.1 is reported for reference; a thinner slab is flagged, and then rests on the calculated deflections meeting the limits (§7.3.2).</li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="sheet" id="logSheet" hidden>
+    <div data-hdr="Calculation log · Reinforced concrete one-way slab · ACI 318-19|One-Way Slab Calculation Log"></div>
+    <section>
+      <div class="sh"><b>Calculation log</b><span id="logSub"></span></div>
+      <div id="logBody"></div>
+    </section>
+    <div class="foot"><span class="footDoc2"></span></div>
+  </article>
+
+  <article class="sheet" id="verSheet" hidden>
+    <div data-hdr="Verification · Engine self-check|One-Way Slab Calculator Verification"></div>
+    <section>
+      <div class="sh"><b>Hand-calc verification cases</b><span id="verSub"></span></div>
+      <div class="src">Each case runs the calculation engine with fixed inputs and compares it with closed-form beam formulas and hand-calculated section values (tolerance 0.1 %). They re-run every time this page loads.</div>
+      <div id="verBody"></div>
+    </section>
+    <div class="foot"><span class="footDoc2"></span></div>
+  </article>
+<article class="sheet sc-struct-sheet" id="scStructDb" role="tabpanel" aria-labelledby="scStructTabDb" hidden>
+  <header class="tb">
+    <div class="tb-co"><img class="logo" alt="InhinyeroPH"></div>
+    <div class="tb-main"><div class="eyebrow">Structural · Concrete Design</div><h1>Database</h1></div>
+    <div class="tb-meta"><label>Project No.</label><div class="v"><span data-m="t_proj"></span></div><label>Doc. No.</label><div class="v"><span data-m="t_doc"></span></div><label>Revision</label><div class="v"><span data-m="t_rev"></span></div><label>Date</label><div class="v"><span data-m="t_date"></span></div><label>Issued for</label><div class="v"><span data-m="t_status"></span></div></div>
+    <div class="tb-f"><label>Prepared</label><span data-m="t_prep"></span></div><div class="tb-f"><label>Checked</label><span data-m="t_chk"></span></div><div class="tb-f"><label>Approved</label><span data-m="t_appr"></span></div><div class="tb-f"><label>Discipline</label><span data-m="t_disc"></span></div>
+  </header>
+  <section>
+    <div class="sh"><b>Reinforcing bar reference</b></div>
+    <p class="sc-struct-note">Nominal dimensions and areas from this calculator’s bar database.</p>
+    <div class="tblwrap"><table class="sc-struct-table">
+      <thead><tr><th>Bar size</th><th>Diameter (in)</th><th>Diameter (mm)</th><th>Area (in²)</th><th>Area (mm²)</th></tr></thead>
+      <tbody id="scStructBars"></tbody>
+    </table></div>
+  </section>
+</article>
+<article class="sheet sc-struct-sheet" id="scStructMto" role="tabpanel" aria-labelledby="scStructTabMto" hidden>
+  <header class="tb">
+    <div class="tb-co"><img class="logo" alt="InhinyeroPH"></div>
+    <div class="tb-main"><div class="eyebrow">Structural · Concrete Design</div><h1>Material Take-Off</h1></div>
+    <div class="tb-meta"><label>Project No.</label><div class="v"><span data-m="t_proj"></span></div><label>Doc. No.</label><div class="v"><span data-m="t_doc"></span></div><label>Revision</label><div class="v"><span data-m="t_rev"></span></div><label>Date</label><div class="v"><span data-m="t_date"></span></div><label>Issued for</label><div class="v"><span data-m="t_status"></span></div></div>
+    <div class="tb-f"><label>Prepared</label><span data-m="t_prep"></span></div><div class="tb-f"><label>Checked</label><span data-m="t_chk"></span></div><div class="tb-f"><label>Approved</label><span data-m="t_appr"></span></div><div class="tb-f"><label>Discipline</label><span data-m="t_disc"></span></div>
+  </header>
+  <section>
+    <div class="sh"><b>Concrete</b></div>
+    <div class="sc-mto-dimensions">
+      <label>Number of identical members or runs<input type="number" id="scMtoCount" min="1" step="1" value="1"></label>
+      <label id="scMtoExtentLabel" hidden><span id="scMtoExtentName"></span><input type="number" id="scMtoExtent" min="0" step="any" inputmode="decimal"></label>
+    </div>
+    <p class="sc-struct-note" id="scMtoVolumeBasis"></p>
+    <div class="tblwrap"><table class="sc-struct-table">
+      <thead><tr><th>Item</th><th>Volume (ft³)</th><th>Volume (m³)</th></tr></thead>
+      <tbody id="scMtoConcrete"></tbody>
+    </table></div>
+  </section>
+  <section>
+    <div class="sh"><b>Reinforcing steel</b></div>
+    <p class="sc-struct-note">Enter total piece counts and cut lengths from your bar schedule. Estimated mass uses the nominal bar area and a steel density of 7,850 kg/m³.</p>
+    <div class="tblwrap"><table class="sc-struct-table">
+      <thead><tr><th>Item</th><th>Bar</th><th>Pieces</th><th>Cut length (ft)</th><th>Total length (ft)</th><th>Est. mass (kg)</th></tr></thead>
+      <tbody id="scMtoSteel"></tbody>
+    </table></div>
+    <div class="sc-mto-actions noprint"><button type="button" id="scMtoCsv" data-iph-output-hidden="true">Download MTO CSV</button></div>
+  </section>
+</article>
+</div>
+<input type="file" id="logoFile" accept="image/*" hidden>
+<script>
+/* ---------- ENGINE (ACI 318-19, US customary; 12 in. design strip; analysis in lb and ft) ---------- */
+const CODE={
+  BARS:{'#3':[0.375,0.11],'#4':[0.5,0.20],'#5':[0.625,0.31],'#6':[0.75,0.44],'#7':[0.875,0.60],'#8':[1.0,0.79],'#9':[1.128,1.00],'#10':[1.27,1.27],'#11':[1.41,1.56]},
+  ES:29e6, ECU:0.003, PHI_T:0.90, PHI_C:0.65, PHI_V:0.75, RHO_MIN:0.0018, B:12, NDIV:96
+};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function beta1(fc){return clamp(0.85-0.05*(fc-4000)/1000,0.65,0.85)}
+function mkSec(i,r,cover){ if(!r||r.bar==='none'||!CODE.BARS[r.bar]) return null;
+  const [db,Ab]=CODE.BARS[r.bar]; return {bar:r.bar,s:+r.s,db,Ab,As:Ab*CODE.B/r.s,d:i.h-cover-db/2,cc:cover}; }
+function flex(i,sec){
+  if(!sec) return {As:0,d:0,a:0,c:0,et:Infinity,phi:CODE.PHI_T,Mn:0,phiMn:0,tc:true};
+  const a=sec.As*i.fy/(0.85*i.fc*CODE.B), c=a/beta1(i.fc), et=CODE.ECU*(sec.d-c)/c, ety=i.fy/CODE.ES;
+  const phi=et<=ety?CODE.PHI_C:et>=ety+0.003?CODE.PHI_T:CODE.PHI_C+(CODE.PHI_T-CODE.PHI_C)*(et-ety)/0.003;
+  const Mn=sec.As*i.fy*(sec.d-a/2)/12000;                    /* kip-ft per ft */
+  return {As:sec.As,d:sec.d,a,c,et,ety,phi,Mn,phiMn:phi*Mn,tc:et>=ety+0.003-1e-12};
+}
+function asReq(i,Mu,d){ if(!(Mu>0)) return 0; if(!(d>0)) return NaN;
+  const k=0.85*i.fc*CODE.B, disc=d*d-2*Mu*12000/(CODE.PHI_T*k); return disc<0?NaN:k/i.fy*(d-Math.sqrt(disc)); }
+function shearCap(i,sec){
+  const rho=sec.As/(CODE.B*sec.d), ls=Math.min(1,Math.sqrt(2/(1+sec.d/10))), rt=Math.min(Math.sqrt(i.fc),100);
+  const Vc=Math.min(8*ls*i.lam*Math.cbrt(rho)*rt*CODE.B*sec.d,5*i.lam*rt*CODE.B*sec.d)/1000;
+  return {rho,ls,Vc,phiVc:CODE.PHI_V*Vc};
+}
+function EcOf(i){return 33*Math.pow(i.wc,1.5)*Math.sqrt(i.fc)}
+function crackedI(i,sec){ if(!sec) return {kd:0,Icr:0,n:CODE.ES/EcOf(i)};
+  const n=CODE.ES/EcOf(i), B=CODE.B/(n*sec.As), kd=(Math.sqrt(2*sec.d*B+1)-1)/B;
+  return {n,kd,Icr:CODE.B*kd*kd*kd/3+n*sec.As*(sec.d-kd)*(sec.d-kd)}; }
+function crackSpacing(i,cc){const fs=2/3*i.fy; return Math.min(15*40000/fs-2.5*cc,12*40000/fs)}
+
+function slabRun(i){
+  const n=i.spans.length, xs=[0]; i.spans.forEach(L=>xs.push(xs[xs.length-1]+L)); const Lt=xs[n];
+  const sup=i.sup.slice(0,n+1), cant=i.spans.map((_,j)=>sup[j]==='free'||sup[j+1]==='free');
+  const secB=mkSec(i,i.bot,i.covB), secT=mkSec(i,i.top,i.covT), secR=mkSec(i,i.tr,i.covB);
+  const dB=secB.d, dT=secT?secT.d:i.h-i.covT-0.25;
+  const TOL=1e-7;
+  /* loads */
+  const UL=[], PL=[], skipped=[];
+  if(i.selfWt) UL.push({lc:'D',w1:i.wc*i.h/12,w2:i.wc*i.h/12,a:0,b:Lt,self:true});
+  (i.ul||[]).forEach((u,k)=>{ let a=(u.a===''||u.a==null||isNaN(u.a))?0:+u.a, b=(u.b===''||u.b==null||isNaN(u.b))?Lt:+u.b, w1=+u.w1||0, w2=(u.w2===''||u.w2==null||isNaN(u.w2))?w1:+u.w2;
+    if(a>b){[a,b]=[b,a];[w1,w2]=[w2,w1]}
+    const a2=clamp(a,0,Lt), b2=clamp(b,0,Lt); if(b2-a2<1e-6||(w1===0&&w2===0)){ if(w1||w2) skipped.push('Uniform load '+(k+1)); return; }
+    const f=x=>w1+(w2-w1)*(x-a)/(b-a); UL.push({lc:u.lc,w1:f(a2),w2:f(b2),a:a2,b:b2}); });
+  (i.pl||[]).forEach((p,k)=>{ const x=+p.x, P=+p.P||0; if(!P) return; if(!(x>=-1e-9&&x<=Lt+1e-9)){skipped.push('Line load '+(k+1));return} PL.push({lc:p.lc,P,x:clamp(x,0,Lt)}); });
+  /* mesh */
+  let bp=xs.slice(); const add=x=>{ if(x>TOL&&x<Lt-TOL) bp.push(x) };
+  UL.forEach(u=>{add(u.a);add(u.b)}); PL.forEach(p=>add(p.x)); for(let j=0;j<n;j++) add(0.5*(xs[j]+xs[j+1]));
+  for(let k=0;k<=n;k++){ if(sup[k]==='free') continue; [dB/12,dT/12].forEach(d=>{ if(k<n&&d<i.spans[k]-TOL) add(xs[k]+d); if(k>0&&d<i.spans[k-1]-TOL) add(xs[k]-d); }); }
+  bp.sort((a,b)=>a-b); bp=bp.filter((x,k)=>k===0||x-bp[k-1]>TOL);
+  const spanAt=x=>{ for(let j=0;j<n;j++) if(x<xs[j+1]-TOL) return j; return n-1 };
+  const X=[0], eSpan=[];
+  for(let k=0;k<bp.length-1;k++){ const p=bp[k],q=bp[k+1], j=spanAt(0.5*(p+q)), ns=Math.max(1,Math.ceil((q-p)/(i.spans[j]/CODE.NDIV)-1e-9));
+    for(let m=1;m<=ns;m++){ X.push(m===ns?q:p+(q-p)*m/ns); eSpan.push(j); } }
+  const nn=X.length, ne=nn-1;
+  const nodeAt=x=>{ let lo=0,hi=nn-1; while(lo<hi){const mid=(lo+hi)>>1; if(X[mid]<x-TOL) lo=mid+1; else hi=mid} return lo };
+  const supNode=xs.map(nodeAt);
+  /* load vectors per basic case */
+  const keys=['D']; const has={Lr:false,S:false,L:false};
+  const W={}, F={}, mk=k=>{ if(!W[k]){W[k]=new Float64Array(2*ne);F[k]=new Float64Array(2*nn); if(k!=='D') keys.push(k);} };
+  mk('D');
+  UL.forEach(u=>{ for(let e=0;e<ne;e++){ if(X[e]<u.a-TOL||X[e+1]>u.b+TOL) continue;
+      const k=u.lc==='L'?'L'+eSpan[e]:u.lc; mk(k); if(u.lc!=='D') has[u.lc]=true;
+      const f=x=>u.w1+(u.w2-u.w1)*(x-u.a)/(u.b-u.a); W[k][2*e]+=f(X[e]); W[k][2*e+1]+=f(X[e+1]); } });
+  PL.forEach(p=>{ const k=p.lc==='L'?'L'+spanAt(Math.min(p.x,Lt-1e-6)):p.lc; mk(k); if(p.lc!=='D') has[p.lc]=true; F[k][2*nodeAt(p.x)]+=p.P; });
+  keys.forEach(k=>{ const w=W[k], f=F[k]; for(let e=0;e<ne;e++){ const L=X[e+1]-X[e], a=w[2*e], b=w[2*e+1]; if(!a&&!b) continue;
+      f[2*e]+=L*(7*a+3*b)/20; f[2*e+1]+=L*L*(3*a+2*b)/60; f[2*e+2]+=L*(3*a+7*b)/20; f[2*e+3]-=L*L*(2*a+3*b)/60; } });
+  /* stiffness solve (symmetric band, half-bandwidth 3) */
+  const map=new Int32Array(2*nn).fill(0); for(let k=0;k<=n;k++){ if(sup[k]==='free') continue; map[2*supNode[k]]=-1; if(sup[k]==='fix') map[2*supNode[k]+1]=-1; }
+  let nf=0; for(let d=0;d<2*nn;d++) map[d]=map[d]<0?-1:nf++;
+  function solve(EIs,Fv){
+    const K=[]; for(let r=0;r<nf;r++) K.push(new Float64Array(4));
+    for(let e=0;e<ne;e++){ const L=X[e+1]-X[e], c=EIs[eSpan[e]]/(L*L*L);
+      const k=[[12,6*L,-12,6*L],[6*L,4*L*L,-6*L,2*L*L],[-12,-6*L,12,-6*L],[6*L,2*L*L,-6*L,4*L*L]];
+      for(let r=0;r<4;r++){ const gr=map[2*e+r]; if(gr<0) continue; for(let s=r;s<4;s++){ const gs=map[2*e+s]; if(gs<0) continue; K[gr][gs-gr]+=c*k[r][s]; } } }
+    const b=new Float64Array(nf); for(let d=0;d<2*nn;d++) if(map[d]>=0) b[map[d]]=Fv[d];
+    for(let r=0;r<nf;r++){ const piv=K[r][0]; if(!(Math.abs(piv)>1e-9)) return null;
+      for(let j=1;j<4&&r+j<nf;j++){ const f=K[r][j]/piv; if(!f) continue; for(let m=j;m<4;m++) K[r+j][m-j]-=f*K[r][m]; b[r+j]-=f*b[r]; } }
+    const x=new Float64Array(nf); for(let r=nf-1;r>=0;r--){ let s=b[r]; for(let j=1;j<4&&r+j<nf;j++) s-=K[r][j]*x[r+j]; x[r]=s/K[r][0]; }
+    const u=new Float64Array(2*nn); for(let d=0;d<2*nn;d++) if(map[d]>=0) u[d]=x[map[d]];
+    return u;
+  }
+  const Ec=EcOf(i), Ig=CODE.B*Math.pow(i.h,3)/12, EIg=Ec*Ig/144, gross=i.spans.map(()=>EIg);
+  /* basic responses: moment (sagging +) and shear at both ends of every element */
+  const R={}; let stable=true;
+  keys.forEach(k=>{ const u=solve(gross,F[k]); if(!u){stable=false;return}
+    const M=new Float64Array(2*ne), V=new Float64Array(2*ne), w=W[k];
+    for(let e=0;e<ne;e++){ const L=X[e+1]-X[e], c=EIg/(L*L*L), v1=u[2*e],t1=u[2*e+1],v2=u[2*e+2],t2=u[2*e+3], a=w[2*e], b=w[2*e+1];
+      const q1=c*(12*v1+6*L*t1-12*v2+6*L*t2)-L*(7*a+3*b)/20, q2=c*(6*L*v1+4*L*L*t1-6*L*v2+2*L*L*t2)-L*L*(3*a+2*b)/60;
+      const q3=c*(-12*v1-6*L*t1+12*v2-6*L*t2)-L*(3*a+7*b)/20, q4=c*(6*L*v1+2*L*L*t1-6*L*v2+4*L*L*t2)+L*L*(2*a+3*b)/60;
+      M[2*e]=q2; M[2*e+1]=-q4; V[2*e]=-q1; V[2*e+1]=q3; }
+    R[k]={M,V}; });
+  if(!stable) return {error:'The slab is not stable with these supports.'};
+  const Lkeys=keys.filter(k=>k[0]==='L'&&k!=='Lr');
+  /* strength combinations, ASCE 7-22 §2.3.1 (gravity) */
+  const combos=[{name:'1.4D',D:1.4,L:0,Lr:0,S:0}];
+  if(has.L&&!has.Lr&&!has.S) combos.push({name:'1.2D + 1.6L',D:1.2,L:1.6,Lr:0,S:0});
+  if(has.Lr){ combos.push({name:'1.2D + 1.6L + 0.5Lr',D:1.2,L:1.6,Lr:0.5,S:0}); combos.push({name:'1.2D + 1.6Lr + 1.0L',D:1.2,L:1.0,Lr:1.6,S:0}); }
+  if(has.S){ combos.push({name:'1.2D + 1.6L + 0.3S',D:1.2,L:1.6,Lr:0,S:0.3}); combos.push({name:'1.2D + 1.0S + 1.0L',D:1.2,L:1.0,Lr:0,S:1.0}); }
+  const N2=2*ne, env={Mmax:new Float64Array(N2).fill(-Infinity),Mmin:new Float64Array(N2).fill(Infinity),Vmax:new Float64Array(N2).fill(-Infinity),Vmin:new Float64Array(N2).fill(Infinity)};
+  combos.forEach(c=>{ c.Mp=0;c.Mn=0;c.V=0;
+    for(let q=0;q<N2;q++){ for(const [arr,hi,lo] of [['M','Mmax','Mmin'],['V','Vmax','Vmin']]){
+        let base=c.D*R.D[arr][q]; if(R.Lr) base+=c.Lr*R.Lr[arr][q]; if(R.S) base+=c.S*R.S[arr][q];
+        let mx=base, mn=base; for(const k of Lkeys){ const v=c.L*R[k][arr][q]; if(i.pattern){ if(v>0) mx+=v; else mn+=v; } else { mx+=v; mn+=v; } }
+        if(mx>env[hi][q]) env[hi][q]=mx; if(mn<env[lo][q]) env[lo][q]=mn;
+        if(arr==='M'){ if(mx>c.Mp) c.Mp=mx; if(mn<c.Mn) c.Mn=mn; } else c.V=Math.max(c.V,Math.abs(mx),Math.abs(mn)); } } });
+  /* per-span design moments */
+  const fB=flex(i,secB), fT=flex(i,secT);
+  const eOf=i.spans.map(()=>[]); eSpan.forEach((j,e)=>eOf[j].push(e));
+  const spans=i.spans.map((L,j)=>{ let Mp=0,xp=null,Mn=0,xn=null;
+    eOf[j].forEach(e=>{ for(let t=0;t<2;t++){ const q=2*e+t; if(env.Mmax[q]>Mp){Mp=env.Mmax[q];xp=X[e+t]} if(env.Mmin[q]<Mn){Mn=env.Mmin[q];xn=X[e+t]} } });
+    Mp/=1000; Mn=-Mn/1000; if(Mp<1e-6){Mp=0;xp=null} if(Mn<1e-6){Mn=0;xn=null}
+    const o={j,L,cant:cant[j],Mp,xp,Mn,xn,AsP:asReq(i,Mp,dB),AsN:asReq(i,Mn,dT)};
+    o.rP=Mp>0?Mp/fB.phiMn:0; o.rN=Mn>0?(fT.phiMn>0?Mn/fT.phiMn:Infinity):0; o.ok=o.rP<=1+1e-9&&o.rN<=1+1e-9; return o; });
+  /* one-way shear at d from each support */
+  const shear=[]; const endIdx=(node,side)=>side==='R'?2*node:2*(node-1)+1;
+  for(let k=0;k<=n;k++){ if(sup[k]==='free') continue;
+    for(const side of ['L','R']){ const j=side==='R'?k:k-1; if(j<0||j>=n) continue; const sg=side==='R'?1:-1;
+      if(dB/12>=i.spans[j]-TOL) continue;
+      const q0=endIdx(nodeAt(xs[k]+sg*dB/12),side), useT=secT&&-env.Mmin[q0]>env.Mmax[q0], sec=useT?secT:secB;
+      if(sec.d/12>=i.spans[j]-TOL) continue;
+      const x=xs[k]+sg*sec.d/12, q=endIdx(nodeAt(x),side), Vu=Math.max(Math.abs(env.Vmax[q]),Math.abs(env.Vmin[q]))/1000, cap=shearCap(i,sec);
+      shear.push({k,side,j,x,d:sec.d,steel:useT?'top':'bottom',Vu,...cap,ratio:Vu/cap.phiVc,ok:Vu<=cap.phiVc*(1+1e-9)}); } }
+  /* minimum thickness, Table 7.3.1.1 */
+  const fyF=i.fy===60000?1:0.4+i.fy/100000, lwF=i.lam<1?Math.max(1.65-0.005*i.wc,1.09):1;
+  const thick=i.spans.map((L,j)=>{ let den,cond;
+    if(cant[j]){den=10;cond='cantilever'} else { const cl=sup[j]==='fix'||(j>0&&!cant[j-1]), cr=sup[j+1]==='fix'||(j<n-1&&!cant[j+1]), c=(cl?1:0)+(cr?1:0);
+      den=[20,24,28][c]; cond=['simply supported','one end continuous','both ends continuous'][c]; }
+    const hmin=L*12/den*fyF*lwF; return {j,L,den,cond,hmin,ok:i.h>=hmin-1e-9}; });
+  /* deflection: Ie per span (Eq. 24.2.3.5a), re-analysis with Ec·Ie */
+  const fr=7.5*i.lam*Math.sqrt(i.fc), Mcr=fr*Ig/(i.h/2)/12, crB=crackedI(i,secB), crT=crackedI(i,secT);
+  const ieAt=(Ma,cr)=>{ if(Ma<=2/3*Mcr||!(cr.Icr>0)) return Ig; return Math.min(Ig,cr.Icr/(1-Math.pow(2/3*Mcr/Ma,2)*(1-cr.Icr/Ig))); };
+  const cache={};
+  function service(fL,mask,lr,s){
+    const key=[fL,mask?mask.join(''):'all',lr,s].join('|'); if(cache[key]) return cache[key];
+    const M=new Float64Array(N2), Fv=new Float64Array(2*nn), parts=[['D',1]];
+    if(fL) Lkeys.forEach(k=>{ const j=+k.slice(1); if(!mask||mask[j]) parts.push([k,fL]); });
+    if(lr&&R.Lr) parts.push(['Lr',1]); if(s&&R.S) parts.push(['S',1]);
+    parts.forEach(([k,f])=>{ const m=R[k].M, fv=F[k]; for(let q=0;q<N2;q++) M[q]+=f*m[q]; for(let d=0;d<2*nn;d++) Fv[d]+=f*fv[d]; });
+    const Ie=i.spans.map((L,j)=>{ let Mp=0; eOf[j].forEach(e=>{Mp=Math.max(Mp,M[2*e],M[2*e+1])});
+      const Ml=M[2*supNode[j]], Mr=M[2*(supNode[j+1]-1)+1], neg=[]; if(Ml<-1e-6) neg.push(ieAt(-Ml,crT)); if(Mr<-1e-6) neg.push(ieAt(-Mr,crT));
+      const ip=ieAt(Mp,crB), mean=neg.length?neg.reduce((a,b)=>a+b,0)/neg.length:Ig;
+      return cant[j]?mean:neg.length?0.5*ip+0.5*mean:ip; });
+    const u=solve(Ie.map(I=>Ec*I/144),Fv), v=new Float64Array(nn); for(let m=0;m<nn;m++) v[m]=u[2*m]*12;
+    return cache[key]={v,Ie};
+  }
+  const psi=clamp((+i.sus||0)/100,0,1), xi=+i.xi||2;
+  const tsets=[]; if(has.Lr) tsets.push([1,0]); if(has.S) tsets.push([0,1]); if(!tsets.length) tsets.push([0,0]);
+  const defl=i.spans.map((L,j)=>{ const mask=i.pattern?i.spans.map((_,m)=>((m-j)%2===0)?1:0):null, Leff=(cant[j]?2:1)*L*12;
+    const vD=service(0,null,0,0), vS=service(psi,mask,0,0); let dL=0,dLT=0,IeT=Ig;
+    tsets.forEach(([lr,s])=>{ const vT=service(1,mask,lr,s); let a=0,b=0;
+      for(let m=supNode[j];m<=supNode[j+1];m++){ a=Math.max(a,Math.abs(vT.v[m]-vD.v[m])); b=Math.max(b,Math.abs(xi*vS.v[m]+vT.v[m]-vS.v[m])); }
+      if(a>=dL){dL=a;IeT=vT.Ie[j]} dLT=Math.max(dLT,b); });
+    const limL=Leff/i.limL, limLT=Leff/i.limLT;
+    return {j,L,Leff,dL,dLT,limL,limLT,rL:dL/limL,rLT:dLT/limLT,IeD:vD.Ie[j],IeT,ok:dL<=limL*(1+1e-9)&&dLT<=limLT*(1+1e-9)}; });
+  const vAll=service(1,null,has.Lr?1:0,(!has.Lr&&has.S)?1:0);
+  /* detailing */
+  const AsMin=CODE.RHO_MIN*CODE.B*i.h, sMain=Math.min(3*i.h,18), sTr=Math.min(5*i.h,18);
+  const MpMax=Math.max(...spans.map(s=>s.Mp)), MnMax=Math.max(...spans.map(s=>s.Mn));
+  return {n,xs,Lt,sup,cant,X,ne,nn,secB,secT,secR,fB,fT,env,combos,spans,shear,thick,defl,vAll:vAll.v,
+    Ec,Ig,Mcr:Mcr/1000,fr,crB,crT,AsMin,sMain,sTr,sCrB:crackSpacing(i,i.covB),sCrT:crackSpacing(i,i.covT),MpMax,MnMax,has,skipped,psi,xi,fyF,lwF,
+    selfW:i.selfWt?i.wc*i.h/12:0};
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const LS_IN='ows-slab-inputs-v1', LS_TH='ows-slab-theme-v1', LS_TAB='ows-slab-tab-v1', LS_LOGO='ows-slab-logo-v1';
+const today=()=>{const d=new Date(),m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return String(d.getDate()).padStart(2,'0')+'-'+m[d.getMonth()]+'-'+d.getFullYear()};
+const TB=['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const EXAMPLE={t_co:'',t_proj:'',t_doc:'',t_rev:'',t_date:'',t_status:'',t_prep:'',t_chk:'',t_appr:'',t_disc:'',
+  tag:'S1',h:6,fc:4000,fy:'60000',ctype:'1',wc:150,covT:0.75,covB:0.75,bBar:'#4',bS:12,tBar:'#4',tS:10,rBar:'#4',rS:18,
+  nsp:'3',selfWt:true,pattern:true,limL:360,limLT:240,sus:25,xi:'2',
+  sup:['pin','pin','pin','pin'],spans:[12,14,12],
+  ul:[{lc:'D',w1:20,w2:'',a:'',b:''},{lc:'L',w1:100,w2:'',a:'',b:''}],pl:[]};
+const FIELDS=Object.keys(EXAMPLE).filter(k=>!['sup','spans','ul','pl'].includes(k));
+const CHECKS=['selfWt','pattern'];
+const NUM=['h','fc','wc','covT','covB','bS','tS','rS','limL','limLT','sus'];
+let S={sup:[],spans:[],ul:[],pl:[]}, tab='calc', forceLight=false;
+
+{const sizes=['#3','#4','#5','#6','#7','#8','#9','#10','#11'], o=sizes.map(b=>`<option>${b}</option>`).join('');
+ $('bBar').innerHTML=o; $('rBar').innerHTML=o; $('tBar').innerHTML='<option value="none">None</option>'+o;}
+
+/* ---------- helpers ---------- */
+const fx=(x,d=1)=>!isFinite(x)?(isNaN(x)?'–':'∞'):x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const f3=x=>!isFinite(x)?(isNaN(x)?'–':'∞'):x.toFixed(3);
+const chip=(ok,t)=>`<span class="chip ${ok?'ok':'bad'}">${t||(ok?'OK':'Fail')}</span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT; function toast(m){const t=$('toast');t.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>t.textContent='',4000)}
+const isDark=()=>{if(forceLight)return false;const a=document.documentElement.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const PAL={light:{ink:'#344B70',ink2:'#596579',rule:'#E5E7EB',field:'#FFFFFF',navy:'#344B70',copper:'#344B70',paper:'#FFFFFF',bad:'#b42a2a',fill:'#e3e9f1',conc:'#eceff3'},
+           dark:{ink:'#e6ebf2',ink2:'#9aa6b6',rule:'#2f3a48',field:'#1f2935',navy:'#8fb3e6',copper:'#344B70',paper:'#18202b',bad:'#ff8a80',fill:'#22344d',conc:'#232e3b'}};
+const SUPN={pin:'Pinned',fix:'Fixed',free:'Free'};
+
+/* ---------- inputs ---------- */
+function read(){
+  const v={}; FIELDS.forEach(k=>{const el=$(k); if(el) v[k]=CHECKS.includes(k)?el.checked:el.value});
+  v.sup=S.sup.slice(); v.spans=S.spans.slice(); v.ul=S.ul.map(u=>({...u})); v.pl=S.pl.map(p=>({...p})); return v;
+}
+function load(v){
+  FIELDS.forEach(k=>{const el=$(k); if(!el||v[k]===undefined||v[k]===null) return; if(CHECKS.includes(k)) el.checked=!!v[k]; else el.value=v[k]});
+  const n=clampInt(+$('nsp').value||1,1,5); $('nsp').value=n;
+  S.spans=(Array.isArray(v.spans)?v.spans:[]).slice(0,n).map(x=>+x||0); while(S.spans.length<n) S.spans.push(12);
+  S.sup=(Array.isArray(v.sup)?v.sup:[]).slice(0,n+1).map(t=>SUPN[t]?t:'pin'); while(S.sup.length<n+1) S.sup.push('pin');
+  fixSup();
+  S.ul=(Array.isArray(v.ul)?v.ul:[]).map(u=>({lc:['D','L','Lr','S'].includes(u.lc)?u.lc:'D',w1:u.w1??'',w2:u.w2??'',a:u.a??'',b:u.b??''}));
+  S.pl=(Array.isArray(v.pl)?v.pl:[]).map(p=>({lc:['D','L','Lr','S'].includes(p.lc)?p.lc:'D',P:p.P??'',x:p.x??''}));
+  drawSup(); drawUl(); drawPl();
+}
+function clampInt(x,a,b){return Math.max(a,Math.min(b,Math.round(x)))}
+function fixSup(){ for(let k=1;k<S.sup.length-1;k++) S.sup[k]='pin'; }
+function save(){store.set(LS_IN,read())}
+const pf=x=>(x===''||x===null||x===undefined)?NaN:parseFloat(x);
+function engineInput(){
+  const v=read(), i={fy:+v.fy,lam:+v.ctype,selfWt:v.selfWt,pattern:v.pattern,xi:+v.xi};
+  NUM.forEach(k=>i[k]=parseFloat(v[k]));
+  i.bot={bar:v.bBar,s:i.bS}; i.top={bar:v.tBar,s:i.tS}; i.tr={bar:v.rBar,s:i.rS};
+  i.sup=S.sup.slice(); i.spans=S.spans.map(Number);
+  i.ul=S.ul.map(u=>({lc:u.lc,w1:pf(u.w1)||0,w2:pf(u.w2),a:pf(u.a),b:pf(u.b)}));
+  i.pl=S.pl.map(p=>({lc:p.lc,P:pf(p.P)||0,x:pf(p.x)}));
+  return i;
+}
+function validate(i){
+  const bad=x=>!(isFinite(x)&&x>0);
+  if(bad(i.h)) return 'Slab thickness h must be greater than zero.';
+  if(bad(i.fc)) return 'f′c must be greater than zero.';
+  if(bad(i.wc)) return 'Unit weight wc must be greater than zero.';
+  if(!(i.covT>=0)||!(i.covB>=0)) return 'Clear cover must be zero or more.';
+  if(bad(i.bS)||bad(i.rS)||(i.top.bar!=='none'&&bad(i.tS))) return 'Bar spacing must be greater than zero.';
+  if(i.spans.some(bad)) return 'Every span must be longer than zero.';
+  if(bad(i.limL)||bad(i.limLT)) return 'Deflection limits L/… must be greater than zero.';
+  if(!(i.sus>=0&&i.sus<=100)) return 'Sustained live load must be between 0 and 100 %.';
+  if(i.h-i.covB-CODE.BARS[i.bot.bar][0]/2<=0||(i.top.bar!=='none'&&i.h-i.covT-CODE.BARS[i.top.bar][0]/2<=0)||i.covT+i.covB+CODE.BARS[i.bot.bar][0]+(i.top.bar!=='none'?CODE.BARS[i.top.bar][0]:0)>i.h) return 'Cover and bars do not fit inside this slab thickness.';
+  const held=i.sup.filter(t=>t!=='free').length;
+  if(!(held>=2||i.sup.includes('fix'))) return 'The slab is not stable: it needs two supports, or one fixed support.';
+  return null;
+}
+
+/* ---------- editable tables ---------- */
+function drawSup(){
+  const n=S.spans.length;
+  $('supTbl').innerHTML='<thead><tr><th>Support</th><th>Type</th><th class="n">Span to next (ft)</th></tr></thead><tbody>'+
+    S.sup.map((t,k)=>{ const end=k===0||k===n;
+      const typ=end?`<select data-t="sup" data-r="${k}" aria-label="Support ${k+1} type">${['pin','fix','free'].map(o=>`<option value="${o}"${o===t?' selected':''}>${SUPN[o]}</option>`).join('')}</select>`:'<span>Pinned · continuous</span>';
+      return `<tr><td class="ix">${k+1}</td><td class="${end?'':'fx'}">${typ}</td><td>${k<n?`<input type="number" step="0.5" min="0" data-t="span" data-r="${k}" value="${S.spans[k]}" aria-label="Span ${k+1} length">`:'<span class="fx" style="display:block;text-align:right;color:var(--ink-2)">–</span>'}</td></tr>`}).join('')+'</tbody>';
+}
+const lcSel=(t,r,v)=>`<select data-t="${t}" data-r="${r}" data-k="lc" aria-label="Load case">${['D','L','Lr','S'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`;
+const cell=(t,r,k,v,lab,ph)=>`<td><input type="number" step="any" data-t="${t}" data-r="${r}" data-k="${k}" value="${v??''}" aria-label="${lab}"${ph?` placeholder="${ph}"`:''}></td>`;
+function drawUl(){
+  $('ulTbl').innerHTML='<thead><tr><th>Case</th><th class="n">Start</th><th class="n">End</th><th class="n">From (ft)</th><th class="n">To (ft)</th><th class="noprint"></th></tr></thead><tbody>'+
+    (S.ul.length?S.ul.map((u,r)=>`<tr><td>${lcSel('ul',r,u.lc)}</td>${cell('ul',r,'w1',u.w1,'Start intensity')}${cell('ul',r,'w2',u.w2,'End intensity','=')}${cell('ul',r,'a',u.a,'From','0')}${cell('ul',r,'b',u.b,'To','end')}<td class="act noprint"><button type="button" class="del" data-del="ul" data-r="${r}" title="Remove uniform load ${r+1}">×</button></td></tr>`).join('')
+      :'<tr><td colspan="6" class="fx">No uniform loads.</td></tr>')+'</tbody>';
+}
+function drawPl(){
+  $('plTbl').innerHTML='<thead><tr><th>Case</th><th class="n">P (plf)</th><th class="n">x (ft)</th><th class="noprint"></th></tr></thead><tbody>'+
+    (S.pl.length?S.pl.map((p,r)=>`<tr><td>${lcSel('pl',r,p.lc)}</td>${cell('pl',r,'P',p.P,'Line load P')}${cell('pl',r,'x',p.x,'Location x')}<td class="act noprint"><button type="button" class="del" data-del="pl" data-r="${r}" title="Remove line load ${r+1}">×</button></td></tr>`).join('')
+      :'<tr><td colspan="4" class="fx">No line loads.</td></tr>')+'</tbody>';
+}
+function onCell(e){
+  const t=e.target, d=t.dataset; if(!d.t) return false;
+  if(d.t==='sup') S.sup[+d.r]=t.value;
+  else if(d.t==='span') S.spans[+d.r]=parseFloat(t.value)||0;
+  else S[d.t][+d.r][d.k]=t.value;
+  return true;
+}
+$('calcSheet').addEventListener('click',e=>{ const b=e.target.closest('[data-del]'); if(!b) return; S[b.dataset.del].splice(+b.dataset.r,1); b.dataset.del==='ul'?drawUl():drawPl(); render(); save(); });
+$('btnAddUl').onclick=()=>{S.ul.push({lc:'D',w1:'',w2:'',a:'',b:''}); drawUl(); render(); save(); const q=$('ulTbl').querySelector('tbody tr:last-child input'); if(q) q.focus();};
+$('btnAddPl').onclick=()=>{S.pl.push({lc:'D',P:'',x:''}); drawPl(); render(); save(); const q=$('plTbl').querySelector('tbody tr:last-child input'); if(q) q.focus();};
+$('nsp').addEventListener('change',()=>{ const n=clampInt(+$('nsp').value,1,5), last=S.sup[S.sup.length-1];
+  S.spans=S.spans.slice(0,n); while(S.spans.length<n) S.spans.push(S.spans[S.spans.length-1]||12);
+  S.sup=S.sup.slice(0,n); while(S.sup.length<n) S.sup.push('pin'); S.sup.push(last||'pin'); fixSup(); drawSup(); });
+$('ctype').addEventListener('change',()=>{ $('wc').value={'1':150,'0.85':115,'0.75':100}[$('ctype').value]||150; });
+
+/* ---------- figures ---------- */
+const FT='font-family="IBM Plex Mono,Consolas,monospace"', FB='font-family="IBM Plex Sans,Segoe UI,Arial,sans-serif"';
+const GW=640, GL=62, GR=18;
+function niceStep(range,n){const raw=range/n; if(!(raw>0)) return 1; const p=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+function elevSvg(R,i){
+  const p=isDark()?PAL.dark:PAL.light, H=118, X=x=>GL+(GW-GL-GR)*x/R.Lt, y0=40, th=13;
+  let g=`<rect x="${X(0)}" y="${y0}" width="${X(R.Lt)-X(0)}" height="${th}" fill="${p.conc}" stroke="${p.ink}" stroke-width="1.3"/>`;
+  g+=`<line x1="${X(0)+3}" y1="${y0+th-3.5}" x2="${X(R.Lt)-3}" y2="${y0+th-3.5}" stroke="${p.navy}" stroke-width="1.8"/>`;
+  if(R.secT) g+=`<line x1="${X(0)+3}" y1="${y0+3.5}" x2="${X(R.Lt)-3}" y2="${y0+3.5}" stroke="${p.copper}" stroke-width="1.8"/>`;
+  R.sup.forEach((t,k)=>{ const x=X(R.xs[k]), y=y0+th;
+    if(t==='pin') g+=`<polygon points="${x},${y} ${x-8},${y+14} ${x+8},${y+14}" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.3"/><line x1="${x-12}" y1="${y+14}" x2="${x+12}" y2="${y+14}" stroke="${p.ink}" stroke-width="1.3"/>`;
+    else if(t==='fix'){ const dir=k===0?-1:1; g+=`<line x1="${x}" y1="${y0-10}" x2="${x}" y2="${y+10}" stroke="${p.ink}" stroke-width="2.4"/>`; for(let m=0;m<5;m++) g+=`<line x1="${x}" y1="${y0-8+m*7.5}" x2="${x+dir*8}" y2="${y0-2+m*7.5}" stroke="${p.ink}" stroke-width="1"/>`; }
+    if(t!=='free') g+=`<text x="${x}" y="${y+28}" font-size="11" ${FB} fill="${p.ink2}" text-anchor="middle">${k+1}</text>`; });
+  R.spans.forEach(s=>{ const xa=X(R.xs[s.j]), xb=X(R.xs[s.j+1]), y=y0+th+40;
+    g+=`<line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}" stroke="${p.ink2}" stroke-width="1"/><line x1="${xa}" y1="${y-4}" x2="${xa}" y2="${y+4}" stroke="${p.ink2}"/><line x1="${xb}" y1="${y-4}" x2="${xb}" y2="${y+4}" stroke="${p.ink2}"/>`;
+    g+=`<text x="${(xa+xb)/2}" y="${y+14}" font-size="11.5" ${FT} fill="${p.ink}" text-anchor="middle">${fx(s.L,2)} ft${s.cant?' · cantilever':''}</text>`; });
+  g+=`<text x="${GL}" y="14" font-size="11.5" ${FB} fill="${p.copper}">${R.secT?`Top ${R.secT.bar} @ ${fx(R.secT.s,1)} in.`:'No top bars'}</text>`;
+  g+=`<text x="${GL}" y="29" font-size="11.5" ${FB} fill="${p.navy}">Bottom ${R.secB.bar} @ ${fx(R.secB.s,1)} in. · transverse ${R.secR.bar} @ ${fx(R.secR.s,1)} in.</text>`;
+  g+=`<text x="${GW-GR}" y="14" font-size="11.5" ${FB} fill="${p.ink2}" text-anchor="end">h = ${fx(i.h,2)} in. · 12 in. strip</text>`;
+  return `<svg viewBox="0 0 ${GW} ${H}" role="img" aria-label="Slab strip with supports and spans">${g}</svg>`;
+}
+/* series: [{y:Float64Array per element end, color, w}], lines: [{y,label,color}] */
+function chartSvg(R,series,lines,opt){
+  const p=isDark()?PAL.dark:PAL.light, H=opt.H||190, T=12, B=26, X=x=>GL+(GW-GL-GR)*x/R.Lt;
+  let lo=0, hi=0; series.forEach(s=>{ for(const v of s.y){ if(v<lo) lo=v; if(v>hi) hi=v; } }); lines.forEach(l=>{ if(isFinite(l.y)){ lo=Math.min(lo,l.y); hi=Math.max(hi,l.y); } });
+  if(hi-lo<1e-9){hi=1;lo=-1}
+  const st=niceStep(hi-lo,5), y0=Math.floor(lo/st-0.05)*st, y1=Math.ceil(hi/st+0.05)*st;
+  const Y=v=>opt.flip?T+(H-T-B)*(v-y0)/(y1-y0):T+(H-T-B)*(y1-v)/(y1-y0);
+  const dec=st>=1?0:st>=0.1?1:st>=0.01?2:3;
+  let g=`<rect x="${GL}" y="${T}" width="${GW-GL-GR}" height="${H-T-B}" fill="${p.paper}" stroke="${p.rule}"/>`;
+  for(let v=y0;v<=y1+st*1e-6;v+=st) g+=`<line x1="${GL}" y1="${Y(v)}" x2="${GW-GR}" y2="${Y(v)}" stroke="${p.rule}" stroke-width="1"/><text x="${GL-7}" y="${Y(v)+4}" font-size="11" ${FT} fill="${p.ink2}" text-anchor="end">${fx(Math.abs(v)<st*1e-6?0:v,dec)}</text>`;
+  R.xs.forEach((x,k)=>{ g+=`<line x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${H-B}" stroke="${p.rule}" stroke-width="1" stroke-dasharray="3 3"/><text x="${X(x)}" y="${H-B+15}" font-size="11" ${FT} fill="${p.ink2}" text-anchor="middle">${fx(x,1)}</text>`; });
+  g+=`<line x1="${GL}" y1="${Y(0)}" x2="${GW-GR}" y2="${Y(0)}" stroke="${p.ink2}" stroke-width="1.3"/>`;
+  if(opt.fill&&series.length>=2){ const a=series[0].y,b=series[1].y; let d=''; for(let e=0;e<R.ne;e++) d+=`${X(R.X[e]).toFixed(1)},${Y(a[2*e]).toFixed(1)} ${X(R.X[e+1]).toFixed(1)},${Y(a[2*e+1]).toFixed(1)} `; for(let e=R.ne-1;e>=0;e--) d+=`${X(R.X[e+1]).toFixed(1)},${Y(b[2*e+1]).toFixed(1)} ${X(R.X[e]).toFixed(1)},${Y(b[2*e]).toFixed(1)} `; g+=`<polygon points="${d}" fill="${p.fill}" stroke="none"/>`; }
+  lines.forEach(l=>{ if(!isFinite(l.y)) return; g+=`<line x1="${GL}" y1="${Y(l.y)}" x2="${GW-GR}" y2="${Y(l.y)}" stroke="${p[l.color]||p.copper}" stroke-width="1.5" stroke-dasharray="7 5"/><text x="${GW-GR-5}" y="${Y(l.y)+(l.below?13:-5)}" font-size="11" ${FB} fill="${p[l.color]||p.copper}" text-anchor="end">${l.label}</text>`; });
+  series.forEach(s=>{ let d=''; if(s.node){ for(let m=0;m<R.nn;m++) d+=`${X(R.X[m]).toFixed(1)},${Y(s.y[m]).toFixed(1)} `; } else for(let e=0;e<R.ne;e++) d+=`${X(R.X[e]).toFixed(1)},${Y(s.y[2*e]).toFixed(1)} ${X(R.X[e+1]).toFixed(1)},${Y(s.y[2*e+1]).toFixed(1)} `;
+    g+=`<polyline points="${d}" fill="none" stroke="${p[s.color]||p.navy}" stroke-width="${s.w||2.2}" stroke-linejoin="round"/>`; });
+  g+=`<text x="${GW-GR}" y="${H-1}" font-size="10.5" ${FB} fill="${p.ink2}" text-anchor="end">x (ft)</text>`;
+  return `<svg viewBox="0 0 ${GW} ${H}" role="img" aria-label="${opt.label}">${g}</svg>`;
+}
+const scale=(a,k)=>{const o=new Float64Array(a.length); for(let q=0;q<a.length;q++) o[q]=a[q]*k; return o};
+
+/* ---------- render ---------- */
+const OUT=['flxTbl','shrTbl','dfTbl','detTbl','cmbTbl','elFig','mFig','vFig','dFig','flags','logBody'];
+function render(){
+  const i=engineInput(), err=validate(i);
+  TB.forEach(k=>document.querySelectorAll(`[data-m="${k}"]`).forEach(el=>el.textContent=$(k).value));
+  const docTxt=[$('t_doc').value.trim(),$('tag').value.trim()&&('Slab '+$('tag').value.trim()),'ACI 318-19'].filter(Boolean).join(' · ');
+  $('footDoc').textContent=docTxt; document.querySelectorAll('.footDoc2').forEach(el=>el.textContent=docTxt);
+  const asTxt=(bar,s)=>CODE.BARS[bar]&&s>0?(CODE.BARS[bar][1]*12/s).toFixed(3):'–';
+  $('bAs').textContent=asTxt(i.bot.bar,i.bS); $('tAs').textContent=asTxt(i.top.bar,i.tS); $('rAs').textContent=asTxt(i.tr.bar,i.rS);
+  $('tS').disabled=i.top.bar==='none';
+  $('swOut').textContent=isFinite(i.wc*i.h)?fx(i.wc*i.h/12,1)+(i.selfWt?'':' (not applied)'):'–';
+  let R=null; if(!err){ R=slabRun(i); }
+  if(err||R.error){
+    $('result').innerHTML=`<div class="empty">${esc(err||R.error)}</div>`; OUT.forEach(id=>$(id).innerHTML=''); $('dfCap').textContent=''; $('strSub').textContent=''; $('figSub').textContent=''; return;
+  }
+  const B=R.fB, T=R.fT, hasT=!!R.secT, ety=i.fy/CODE.ES;
+
+  /* detailing rows */
+  const det=[], add=(name,prov,lim,ratio,ok,ref,warn)=>det.push({name,prov,lim,ratio,ok,ref,warn});
+  add('Bottom bars · tension-controlled','εt = '+B.et.toFixed(4),'≥ '+(ety+0.003).toFixed(4),(ety+0.003)/B.et,B.tc,'εty + 0.003, §7.3.3.1');
+  if(hasT) add('Top bars · tension-controlled','εt = '+T.et.toFixed(4),'≥ '+(ety+0.003).toFixed(4),(ety+0.003)/T.et,T.tc,'εty + 0.003, §7.3.3.1');
+  add('Bottom bars · minimum steel',B.As.toFixed(3)+' in²/ft','≥ '+R.AsMin.toFixed(3),R.AsMin/B.As,B.As>=R.AsMin-1e-9,'As,min = 0.0018Ag, §7.6.1.1');
+  if(hasT&&R.MnMax>0) add('Top bars · minimum steel',T.As.toFixed(3)+' in²/ft','≥ '+R.AsMin.toFixed(3),R.AsMin/T.As,T.As>=R.AsMin-1e-9,'As,min = 0.0018Ag, §7.6.1.1');
+  if(!hasT&&R.MnMax>0) add('Top bars over supports','none','required',null,false,'−Mu = '+fx(R.MnMax,2)+' kip-ft/ft has no reinforcement');
+  add('Bottom bars · maximum spacing',fx(i.bS,1)+' in.','≤ '+fx(R.sMain,1)+' in.',i.bS/R.sMain,i.bS<=R.sMain+1e-9,'min(3h, 18 in.), §7.7.2.3');
+  if(hasT) add('Top bars · maximum spacing',fx(i.tS,1)+' in.','≤ '+fx(R.sMain,1)+' in.',i.tS/R.sMain,i.tS<=R.sMain+1e-9,'min(3h, 18 in.), §7.7.2.3');
+  add('Bottom bars · crack control',fx(i.bS,1)+' in.','≤ '+fx(R.sCrB,1)+' in.',i.bS/R.sCrB,i.bS<=R.sCrB+1e-9,'fs = ⅔fy, cc = '+fx(i.covB,2)+' in., §24.3.2');
+  if(hasT) add('Top bars · crack control',fx(i.tS,1)+' in.','≤ '+fx(R.sCrT,1)+' in.',i.tS/R.sCrT,i.tS<=R.sCrT+1e-9,'fs = ⅔fy, cc = '+fx(i.covT,2)+' in., §24.3.2');
+  add('Transverse bars · shrinkage and temperature',R.secR.As.toFixed(3)+' in²/ft','≥ '+R.AsMin.toFixed(3),R.AsMin/R.secR.As,R.secR.As>=R.AsMin-1e-9,'0.0018Ag, §24.4.3.2');
+  add('Transverse bars · maximum spacing',fx(i.rS,1)+' in.','≤ '+fx(R.sTr,1)+' in.',i.rS/R.sTr,i.rS<=R.sTr+1e-9,'min(5h, 18 in.), §24.4.3.3');
+  R.thick.forEach(t=>add(`Span ${t.j+1} · minimum thickness`,fx(i.h,2)+' in.','≥ '+fx(t.hmin,2)+' in.',t.hmin/i.h,true,`l/${t.den}, ${t.cond}, Table 7.3.1.1`,!t.ok));
+
+  /* governing */
+  const items=[];
+  R.spans.forEach(s=>{ if(s.Mp>0) items.push({r:s.rP,ok:s.rP<=1+1e-9,name:`Span ${s.j+1} · +M flexure`}); if(s.Mn>0) items.push({r:s.rN,ok:s.rN<=1+1e-9,name:`Span ${s.j+1} · −M flexure`}); });
+  R.shear.forEach(s=>items.push({r:s.ratio,ok:s.ok,name:`Shear at support ${s.k+1}`}));
+  R.defl.forEach(d=>{ items.push({r:d.rL,ok:d.rL<=1+1e-9,name:`Span ${d.j+1} · live-load deflection`}); items.push({r:d.rLT,ok:d.rLT<=1+1e-9,name:`Span ${d.j+1} · long-term deflection`}); });
+  det.filter(d=>!d.warn&&!/minimum thickness/.test(d.name)).forEach(d=>items.push({r:d.ratio===null?(d.ok?0:Infinity):d.ratio,ok:d.ok,name:d.name}));
+  const gov=items.reduce((a,b)=>b.r>a.r?b:a,items[0]), allOk=items.every(x=>x.ok), nFail=items.filter(x=>!x.ok).length;
+  const hminMax=Math.max(...R.thick.map(t=>t.hmin)), dMax=Math.max(...R.defl.map(d=>Math.max(d.rL,d.rLT)));
+  const vcMin=R.shear.length?Math.min(...R.shear.map(s=>s.phiVc)):shearCap(i,R.secB).phiVc;
+  const desig=`${fx(i.h,2)} in. one-way slab · ${R.n} span${R.n>1?'s':''}`;
+  const reinf=`Bottom ${i.bot.bar} @ ${fx(i.bS,1)} in.`+(hasT?` · top ${i.top.bar} @ ${fx(i.tS,1)} in.`:' · no top bars')+` · transverse ${i.tr.bar} @ ${fx(i.rS,1)} in.`;
+  $('result').innerHTML=`<div class="result${allOk?'':' fail'}">
+    <div class="res-head"><div><div class="res-label">Slab ${esc($('tag').value.trim()||'')}</div>
+      <div class="desig">${desig}<small>${reinf} · f′c ${fx(i.fc,0)} psi · Grade ${i.fy/1000} · max ratio <b>${f3(gov.r)}</b> (${esc(gov.name)})${allOk?'':' · '+nFail+' check'+(nFail>1?'s':'')+' not met'}</small></div></div>
+      <div class="stamp">${allOk?'ADEQUATE':'NOT ADEQUATE'}</div></div>
+    <div class="kpis">
+      <div class="kpi"><span class="k">+φMn</span><span class="v${R.MpMax>B.phiMn?' bad':''}">${fx(B.phiMn,2)}</span><span class="s">kip-ft/ft · +Mu ${fx(R.MpMax,2)}</span></div>
+      <div class="kpi"><span class="k">−φMn</span><span class="v${R.MnMax>T.phiMn?' bad':''}">${hasT?fx(T.phiMn,2):'–'}</span><span class="s">kip-ft/ft · −Mu ${fx(R.MnMax,2)}</span></div>
+      <div class="kpi"><span class="k">φVc</span><span class="v">${fx(vcMin,2)}</span><span class="s">kips/ft · Vu ${fx(Math.max(0,...R.shear.map(s=>s.Vu)),2)}</span></div>
+      <div class="kpi"><span class="k">As,min</span><span class="v">${R.AsMin.toFixed(3)}</span><span class="s">in²/ft · 0.0018Ag</span></div>
+      <div class="kpi"><span class="k">h,min</span><span class="v">${fx(hminMax,2)} in.</span><span class="s">Table 7.3.1.1</span></div>
+      <div class="kpi"><span class="k">Deflection</span><span class="v${dMax>1?' bad':''}">${f3(dMax)}</span><span class="s">largest Δ / limit</span></div>
+    </div></div>`;
+
+  /* flexure + shear */
+  $('strSub').textContent=`d = ${fx(B.d,3)} in. bottom`+(hasT?`, ${fx(T.d,3)} in. top`:'')+` · ${R.combos.length} combination${R.combos.length>1?'s':''}`+(i.pattern&&R.has.L?' · pattern live load':'');
+  const xt=x=>x===null?'–':fx(x,2);
+  $('flxTbl').innerHTML=`<thead><tr><th>Span</th><th class="n">L (ft)</th><th class="n">+Mu</th><th class="n">at x</th><th class="n">As,req</th><th class="n">+Mu/φMn</th><th class="n">−Mu</th><th class="n">at x</th><th class="n">As,req</th><th class="n">−Mu/φMn</th><th>Result</th></tr></thead><tbody>`+
+    R.spans.map(s=>`<tr class="${s.ok?'':'fail'}"><td>${s.j+1}${s.cant?' · cant.':''}</td><td class="n">${fx(s.L,2)}</td><td class="n">${fx(s.Mp,2)}</td><td class="n">${xt(s.xp)}</td><td class="n">${s.Mp>0?f3(s.AsP):'–'}</td><td class="n${s.rP>1?' bad':''}">${s.Mp>0?f3(s.rP):'–'}</td>
+      <td class="n">${fx(s.Mn,2)}</td><td class="n">${xt(s.xn)}</td><td class="n">${s.Mn>0?f3(s.AsN):'–'}</td><td class="n${s.rN>1?' bad':''}">${s.Mn>0?f3(s.rN):'–'}</td><td>${chip(s.ok)}</td></tr>`).join('')+'</tbody>';
+  $('shrTbl').innerHTML=`<thead><tr><th>Support</th><th>Side</th><th>Tension steel</th><th class="n">d (in.)</th><th class="n">λs</th><th class="n">ρw</th><th class="n">Vu</th><th class="n">φVc</th><th class="n">Ratio</th><th>Result</th></tr></thead><tbody>`+
+    (R.shear.length?R.shear.map(s=>`<tr class="${s.ok?'':'fail'}"><td>${s.k+1}</td><td>${s.side==='R'?'right':'left'} · span ${s.j+1}</td><td>${s.steel}</td><td class="n">${fx(s.d,3)}</td><td class="n">${f3(s.ls)}</td><td class="n">${s.rho.toFixed(5)}</td><td class="n">${fx(s.Vu,2)}</td><td class="n">${fx(s.phiVc,2)}</td><td class="n${s.ratio>1?' bad':''}">${f3(s.ratio)}</td><td>${chip(s.ok)}</td></tr>`).join(''):'<tr><td colspan="10" class="src">Spans are shorter than d; no critical section.</td></tr>')+'</tbody>';
+
+  /* deflection + detailing */
+  $('dfTbl').innerHTML=`<thead><tr><th>Span</th><th class="n">L (ft)</th><th class="n">Ie/Ig</th><th class="n">Δ live (in.)</th><th class="n">Limit</th><th class="n">Ratio</th><th class="n">Δ long-term (in.)</th><th class="n">Limit</th><th class="n">Ratio</th><th>Result</th></tr></thead><tbody>`+
+    R.defl.map(d=>`<tr class="${d.ok?'':'fail'}"><td>${d.j+1}${R.cant[d.j]?' · cant.':''}</td><td class="n">${fx(d.L,2)}</td><td class="n">${f3(d.IeT/R.Ig)}</td><td class="n">${f3(d.dL)}</td><td class="n">${f3(d.limL)}</td><td class="n${d.rL>1?' bad':''}">${f3(d.rL)}</td><td class="n">${f3(d.dLT)}</td><td class="n">${f3(d.limLT)}</td><td class="n${d.rLT>1?' bad':''}">${f3(d.rLT)}</td><td>${chip(d.ok)}</td></tr>`).join('')+'</tbody>';
+  $('dfCap').textContent=`Limits L/${fx(i.limL,0)} (immediate live) and L/${fx(i.limLT,0)} (long-term). Ie/Ig is for dead plus transient load. Ec = ${fx(R.Ec/1000,0)} ksi, Ig = ${fx(R.Ig,0)} in⁴, Mcr = ${fx(R.Mcr,2)} kip-ft/ft, Icr = ${fx(R.crB.Icr,1)} in⁴ (bottom)`+(hasT?` and ${fx(R.crT.Icr,1)} in⁴ (top)`:'')+`, ξ = ${fx(R.xi,1)}, sustained live load ${fx(R.psi*100,0)} %.`;
+  $('detTbl').innerHTML='<thead><tr><th>Check</th><th class="n">Provided</th><th class="n">Limit</th><th class="n">Ratio</th><th>Result</th><th>Reference</th></tr></thead><tbody>'+
+    det.map(d=>`<tr class="${d.ok?'':'fail'}"><td>${d.name}</td><td class="n">${d.prov}</td><td class="n">${d.lim}</td><td class="n">${d.ratio===null?'–':f3(d.ratio)}</td><td>${d.warn?'<span class="chip warn">Below</span>':chip(d.ok)}</td><td class="src">${d.ref}</td></tr>`).join('')+'</tbody>';
+
+  /* figures */
+  $('figSub').textContent=`${desig} · total length ${fx(R.Lt,2)} ft`;
+  $('elFig').innerHTML=elevSvg(R,i);
+  $('mFig').innerHTML=chartSvg(R,[{y:scale(R.env.Mmax,0.001),color:'navy'},{y:scale(R.env.Mmin,0.001),color:'navy'}],
+    [{y:B.phiMn,label:'+φMn = '+fx(B.phiMn,2)},...(hasT?[{y:-T.phiMn,label:'−φMn = '+fx(T.phiMn,2),below:true}]:[])],{fill:true,label:'Factored moment envelope',H:200});
+  $('vFig').innerHTML=chartSvg(R,[{y:scale(R.env.Vmax,0.001),color:'navy'},{y:scale(R.env.Vmin,0.001),color:'navy'}],
+    [{y:vcMin,label:'φVc = '+fx(vcMin,2)},{y:-vcMin,label:'−φVc',below:true}],{fill:true,label:'Factored shear envelope',H:180});
+  $('dFig').innerHTML=chartSvg(R,[{y:R.vAll,node:true,color:'copper'}],[],{flip:true,label:'Immediate deflection',H:150});
+
+  /* combinations */
+  const gM=Math.max(...R.combos.map(c=>c.Mp)), gN=Math.min(...R.combos.map(c=>c.Mn)), gV=Math.max(...R.combos.map(c=>c.V));
+  $('cmbTbl').innerHTML='<thead><tr><th>Combination</th><th class="n">Max +Mu (kip-ft/ft)</th><th class="n">Max −Mu (kip-ft/ft)</th><th class="n">Max Vu at supports (kips/ft)</th></tr></thead><tbody>'+
+    R.combos.map(c=>`<tr><td>${c.name}</td><td class="n">${fx(c.Mp/1000,2)}${c.Mp===gM&&gM>0?' ◂':''}</td><td class="n">${fx(-c.Mn/1000,2)}${c.Mn===gN&&gN<0?' ◂':''}</td><td class="n">${fx(c.V/1000,2)}${c.V===gV&&gV>0?' ◂':''}</td></tr>`).join('')+'</tbody>';
+
+  /* flags */
+  const fl=[];
+  R.spans.forEach(s=>{ if(s.rP>1+1e-9) fl.push(['bad',`Span ${s.j+1}: +Mu = ${fx(s.Mp,2)} kip-ft/ft exceeds φMn = ${fx(B.phiMn,2)}. `+(isNaN(s.AsP)?'The section is too thin for this moment.':`Bottom steel of ${f3(s.AsP)} in²/ft is needed.`)]);
+    if(s.rN>1+1e-9) fl.push(['bad',`Span ${s.j+1}: −Mu = ${fx(s.Mn,2)} kip-ft/ft exceeds φMn = ${hasT?fx(T.phiMn,2):'0'}. `+(isNaN(s.AsN)?'The section is too thin for this moment.':`Top steel of ${f3(s.AsN)} in²/ft is needed.`)]); });
+  R.shear.filter(s=>!s.ok).forEach(s=>fl.push(['bad',`Support ${s.k+1}, ${s.side==='R'?'right':'left'}: Vu = ${fx(s.Vu,2)} kips/ft exceeds φVc = ${fx(s.phiVc,2)}. Thicken the slab; slabs are not normally given shear reinforcement.`]));
+  R.defl.forEach(d=>{ if(d.rL>1+1e-9) fl.push(['bad',`Span ${d.j+1}: live-load deflection ${f3(d.dL)} in. exceeds L/${fx(i.limL,0)} = ${f3(d.limL)} in.`]); if(d.rLT>1+1e-9) fl.push(['bad',`Span ${d.j+1}: long-term deflection ${f3(d.dLT)} in. exceeds L/${fx(i.limLT,0)} = ${f3(d.limLT)} in.`]); });
+  det.filter(d=>!d.ok).forEach(d=>fl.push(['bad',`${d.name}: ${d.prov} against ${d.lim} (${d.ref}).`]));
+  const thin=R.thick.filter(t=>!t.ok);
+  if(thin.length) fl.push(['',`h = ${fx(i.h,2)} in. is below the Table 7.3.1.1 minimum for span${thin.length>1?'s':''} ${thin.map(t=>t.j+1).join(', ')} (up to ${fx(Math.max(...thin.map(t=>t.hmin)),2)} in.). Deflections are calculated instead and must meet the limits (§7.3.2); see section 4.`]);
+  if(R.skipped.length) fl.push(['',`${R.skipped.join(', ')} lie${R.skipped.length>1?'':'s'} outside the slab or has no length and was ignored.`]);
+  if(!i.pattern&&R.has.L&&R.n>1) fl.push(['','Pattern live load is off: L acts on all spans at once. §6.4.3 requires pattern loading for continuous slabs unless L ≤ 0.75D is shown to govern otherwise.']);
+  if(!i.selfWt) fl.push(['','Slab self-weight is not included in D. Make sure it is covered by the entered dead loads.']);
+  if(i.fy===80000) fl.push(['info','Grade 80 bars: fs = ⅔fy tightens the crack-control spacing, and the deflection is more often critical.']);
+  if(R.cant.some(Boolean)) fl.push(['info','Cantilever spans: the top bars must be developed into the back span. Development is not checked here.']);
+  fl.push(['info','One-way action on knife-edge supports. Bar cut-offs, development, splices, two-way action and punching shear are not checked.']);
+  $('flags').innerHTML=fl.map(f=>`<li class="${f[0]}">${f[1]}</li>`).join('');
+
+  renderLog(R,i,det);
+}
+
+/* ---------- calc log ---------- */
+function renderLog(R,i,det){
+  const L=[], P=(a,b)=>L.push(a.padEnd(12)+'= '+b), B=R.fB, T=R.fT, hasT=!!R.secT;
+  L.push('MATERIALS AND SECTION (b = 12 in.)');
+  P('β1',beta1(i.fc).toFixed(3)+'   λ = '+i.lam.toFixed(2)+'   Ec = 33 wc^1.5 √f′c = '+fx(R.Ec,0)+' psi   n = Es/Ec = '+R.crB.n.toFixed(3));
+  P('Ig','12 h³/12 = '+fx(R.Ig,2)+' in⁴   fr = 7.5λ√f′c = '+fx(R.fr,1)+' psi   Mcr = fr Ig / (h/2) = '+fx(R.Mcr,3)+' kip-ft/ft');
+  const secLog=(nm,sec,f,cr)=>{ L.push('',nm+'   '+sec.bar+' @ '+fx(sec.s,2)+' in.');
+    P('As',sec.Ab.toFixed(2)+' × 12 / '+fx(sec.s,2)+' = '+f.As.toFixed(4)+' in²/ft   d = '+fx(i.h,2)+' − '+fx(sec.cc,2)+' − '+fx(sec.db/2,4)+' = '+fx(f.d,4)+' in.');
+    P('a',f.As.toFixed(4)+' × '+fx(i.fy,0)+' / (0.85 × '+fx(i.fc,0)+' × 12) = '+f.a.toFixed(4)+' in.   c = '+f.c.toFixed(4)+' in.   εt = '+f.et.toFixed(5)+'   φ = '+f.phi.toFixed(3));
+    P('φMn',f.phi.toFixed(2)+' × As fy (d − a/2) = '+fx(f.phiMn,3)+' kip-ft/ft   (Mn = '+fx(f.Mn,3)+')');
+    P('kd',cr.kd.toFixed(4)+' in.   Icr = b(kd)³/3 + nAs(d − kd)² = '+fx(cr.Icr,2)+' in⁴'); };
+  secLog('BOTTOM BARS',R.secB,B,R.crB); if(hasT) secLog('TOP BARS',R.secT,T,R.crT);
+  L.push('','LOADS');
+  P('Self-weight',i.selfWt?fx(i.wc,1)+' × '+fx(i.h,2)+' / 12 = '+fx(R.selfW,2)+' psf (in D)':'not included');
+  P('Cases','D'+(R.has.L?', L':'')+(R.has.Lr?', Lr':'')+(R.has.S?', S':'')+'   pattern live load '+(i.pattern?'on':'off'));
+  R.combos.forEach((c,k)=>P('Combo '+(k+1),c.name+':  +Mu '+fx(c.Mp/1000,3)+'   −Mu '+fx(-c.Mn/1000,3)+' kip-ft/ft   Vu '+fx(c.V/1000,3)+' kips/ft'));
+  R.spans.forEach(s=>{ const t=R.thick[s.j], d=R.defl[s.j];
+    L.push('','SPAN '+(s.j+1)+'   L = '+fx(s.L,2)+' ft'+(s.cant?' (cantilever)':'')+'   supports '+SUPN[R.sup[s.j]]+' – '+SUPN[R.sup[s.j+1]]);
+    P('+Mu',fx(s.Mp,3)+' kip-ft/ft'+(s.xp===null?'':' at x = '+fx(s.xp,2)+' ft')+'   As,req = '+(s.Mp>0?f3(s.AsP):'–')+' in²/ft   +Mu/φMn = '+(s.Mp>0?f3(s.rP):'–'));
+    P('−Mu',fx(s.Mn,3)+' kip-ft/ft'+(s.xn===null?'':' at x = '+fx(s.xn,2)+' ft')+'   As,req = '+(s.Mn>0?f3(s.AsN):'–')+' in²/ft   −Mu/φMn = '+(s.Mn>0?f3(s.rN):'–'));
+    P('h,min',fx(s.L,2)+' × 12 / '+t.den+(R.fyF!==1?' × '+R.fyF.toFixed(3):'')+(R.lwF!==1?' × '+R.lwF.toFixed(3):'')+' = '+fx(t.hmin,3)+' in. ('+t.cond+')');
+    P('Ie',fx(d.IeD,1)+' in⁴ under D   '+fx(d.IeT,1)+' in⁴ under D + transient load');
+    P('Δ live',f3(d.dL)+' in. against '+fx(d.Leff,1)+' / '+fx(i.limL,0)+' = '+f3(d.limL)+' in.   ratio '+f3(d.rL));
+    P('Δ long-term',f3(d.dLT)+' in. against '+fx(d.Leff,1)+' / '+fx(i.limLT,0)+' = '+f3(d.limLT)+' in.   ratio '+f3(d.rLT)); });
+  L.push('','ONE-WAY SHEAR AT d FROM SUPPORTS');
+  R.shear.forEach(s=>P('Support '+(s.k+1)+(s.side==='R'?' R':' L'),'x = '+fx(s.x,3)+' ft   '+s.steel+' steel, d = '+fx(s.d,3)+' in.   λs = '+f3(s.ls)+'   ρw = '+s.rho.toFixed(5)+'   Vu = '+fx(s.Vu,3)+'   φVc = '+fx(s.phiVc,3)+' kips/ft   ratio '+f3(s.ratio)));
+  L.push('','DETAILING');
+  det.forEach(d=>L.push((d.name+' ').padEnd(46,'.')+' '+d.prov+'  '+d.lim+'  → '+(d.warn?'below (see deflection)':d.ok?'OK':'NOT OK')));
+  const pre=document.createElement('pre'); pre.className='formula'; pre.textContent=L.join('\n');
+  $('logBody').replaceChildren(pre);
+  $('logSub').textContent='Units: in., ft, psi, kip-ft/ft, kips/ft';
+}
+
+/* ---------- verification ---------- */
+const VB={h:8,fc:4000,fy:60000,lam:1,wc:150,covT:0.75,covB:0.75,bot:{bar:'#4',s:12},top:{bar:'#4',s:12},tr:{bar:'#4',s:18},selfWt:false,pattern:false,ul:[],pl:[],limL:360,limLT:240,sus:25,xi:2};
+const D100=[{lc:'D',w1:100}];
+const VERIFY=[
+ {t:'Case 1 · simple span 20 ft, D = 100 psf, 1.4D: Mu = wL²/8, Vu at d from the support',i:{spans:[20],sup:['pin','pin'],ul:D100},
+  c:R=>[['+Mu (kip-ft/ft)',7.0000,R.spans[0].Mp],['Vu at d = 7 in. (kips/ft)',1.31833,R.shear[0].Vu],['−Mu (kip-ft/ft)',0,R.spans[0].Mn]]},
+ {t:'Case 2 · simple span 20 ft, D = 50 psf, uncracked: Δ = 5wL⁴ / 384EcIg',i:{spans:[20],sup:['pin','pin'],ul:[{lc:'D',w1:50}]},
+  c:R=>[['Midspan deflection (in.)',0.09169,Math.max(...R.vAll)],['Mcr (kip-ft/ft)',5.05964,R.Mcr]]},
+ {t:'Case 3 · two equal spans 15 ft, D = 100 psf: −Mu = wL²/8, +Mu = 9wL²/128',i:{spans:[15,15],sup:['pin','pin','pin'],ul:D100},
+  c:R=>[['−Mu at centre support',3.9375,R.spans[0].Mn],['+Mu',2.21484,R.spans[0].Mp]]},
+ {t:'Case 4 · fixed–fixed span 18 ft, D = 100 psf: −Mu = wL²/12, +Mu = wL²/24',i:{spans:[18],sup:['fix','fix'],ul:D100},
+  c:R=>[['−Mu',3.7800,R.spans[0].Mn],['+Mu',1.8900,R.spans[0].Mp]]},
+ {t:'Case 5 · propped cantilever 18 ft (fixed–pinned), D = 100 psf: −Mu = wL²/8, +Mu = 9wL²/128',i:{spans:[18],sup:['fix','pin'],ul:D100},
+  c:R=>[['−Mu',5.6700,R.spans[0].Mn],['+Mu',3.18938,R.spans[0].Mp]]},
+ {t:'Case 6 · cantilever 6 ft, D = 100 psf plus 200 plf at the tip: −Mu = 1.4 (wL²/2 + PL)',i:{spans:[6],sup:['fix','free'],ul:D100,pl:[{lc:'D',P:200,x:6}]},
+  c:R=>[['−Mu',4.2000,R.spans[0].Mn],['Vu at d = 7 in.',1.03833,R.shear[0].Vu]]},
+ {t:'Case 7 · two spans 15 ft, D = L = 100 psf, pattern live load: +Mu with L on one span, −Mu with L on both',i:{spans:[15,15],sup:['pin','pin','pin'],pattern:true,ul:[{lc:'D',w1:100},{lc:'L',w1:100}]},
+  c:R=>[['+Mu',5.31362,R.spans[0].Mp],['−Mu',7.8750,R.spans[0].Mn]]},
+ {t:'Case 8 · overhanging slab 4 + 16 + 4 ft, D = 100 psf: −Mu = wa²/2, +Mu = wL²/8 − wa²/2',i:{spans:[4,16,4],sup:['free','pin','pin','free'],ul:D100},
+  c:R=>[['−Mu at supports',1.1200,R.spans[1].Mn],['+Mu',3.3600,R.spans[1].Mp],['h,min of the cantilever, l/10 (in.)',4.8000,R.thick[0].hmin]]},
+ {t:'Case 9 · section values, h = 6 in., #4 at 12 in., d = 5 in., two spans of 12 ft',i:{h:6,spans:[12,12],sup:['pin','pin','pin'],ul:D100},
+  c:R=>[['φMn (kip-ft/ft)',4.36765,R.fB.phiMn],['φVc (kips/ft)',3.40115,R.shear[0].phiVc],['As,min (in²/ft)',0.12960,R.AsMin],['h,min, one end continuous (in.)',6.0000,R.thick[0].hmin],['Icr (in⁴)',28.2027,R.crB.Icr],['Crack-control spacing (in.)',12.0000,R.sCrB]]}
+];
+function renderVerify(){
+  let pass=0,total=0,html='';
+  VERIFY.forEach(v=>{
+    let rows=[],ok=true;
+    try{ rows=v.c(slabRun({...VB,...v.i})); }catch(e){ rows=[['Engine error',0,NaN]]; }
+    const body=rows.map(r=>{const good=isFinite(r[2])&&Math.abs(r[2]-r[1])<=0.001*Math.max(Math.abs(r[1]),1e-3); total++; if(good)pass++; else ok=false;
+      return `<tr class="${good?'':'fail'}"><td>${r[0]}</td><td class="n">${r[1].toFixed(4)}</td><td class="n">${isFinite(r[2])?r[2].toFixed(4):'–'}</td><td>${chip(good,good?'Pass':'Fail')}</td></tr>`}).join('');
+    html+=`<div class="subh" style="margin-top:10px"><b>${v.t}</b><span></span>${chip(ok,ok?'Pass':'Fail')}</div><div class="tblwrap"><table><thead><tr><th>Check</th><th class="n">Expected</th><th class="n">Calculated</th><th>Result</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  });
+  $('verBody').innerHTML=html;
+  $('verSub').textContent=pass+' of '+total+' checks pass';
+  $('verCount').textContent=pass===total?'✓':String(total-pass);
+  return {pass,total};
+}
+
+/* ---------- mirrored title blocks ---------- */
+document.querySelectorAll('[data-hdr]').forEach(el=>{
+  const [eye,title]=el.dataset.hdr.split('|'), m=(k,c)=>`<span class="${c||''}" data-m="${k}"></span>`;
+  const h=document.createElement('header'); h.className='tb';
+  h.innerHTML=`<div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="t_co"></span></div>
+    <div class="tb-main"><div class="eyebrow">${eye}</div><h1>${title}</h1></div>
+    <div class="tb-meta"><label>Project No.</label><div class="v">${m('t_proj','mono')}</div><label>Doc. No.</label><div class="v">${m('t_doc','mono')}</div><label>Revision</label><div class="v">${m('t_rev','mono')}</div><label>Date</label><div class="v">${m('t_date','mono')}</div><label>Issued for</label><div class="v">${m('t_status')}</div></div>
+    <div class="tb-f"><label>Prepared</label>${m('t_prep')}</div><div class="tb-f"><label>Checked</label>${m('t_chk')}</div><div class="tb-f"><label>Approved</label>${m('t_appr')}</div><div class="tb-f"><label>Discipline</label>${m('t_disc')}</div>`;
+  el.replaceWith(h);
+});
+
+/* ---------- tabs ---------- */
+const TABS={calc:'calcSheet',log:'logSheet',ver:'verSheet',db:'scStructDb',mto:'scStructMto'}, TABBTN={calc:'tabCalc',log:'tabLog',ver:'tabVer',db:'scStructTabDb',mto:'scStructTabMto'};
+function setTab(k){ if(!TABS[k]) k='calc'; tab=k;
+  Object.entries(TABS).forEach(([n,id])=>$(id).hidden=n!==k);
+  Object.entries(TABBTN).forEach(([n,id])=>$(id).setAttribute('aria-selected',String(n===k)));
+  try{localStorage.setItem(LS_TAB,k)}catch(_){}
+}
+Object.entries(TABBTN).forEach(([k,id])=>$(id).onclick=()=>setTab(k));
+
+/* ---------- logo ---------- */
+function applyLogo(url){
+  document.querySelectorAll('.tb-co .logo').forEach(im=>{im.src=url||window.SizeCalcBrand.src;im.alt=url?'Company logo':'Engineering Tools';im.hidden=false});
+  document.querySelectorAll('.co-txt').forEach(el=>el.hidden=!!url);
+  document.querySelectorAll('.lg-rm').forEach(b=>b.hidden=!url);
+  document.querySelectorAll('.lg-up').forEach(b=>b.textContent=url?'Replace logo':'Upload logo');
+}
+document.querySelectorAll('.lg-up').forEach(b=>b.onclick=()=>$('logoFile').click());
+document.querySelectorAll('.lg-rm').forEach(b=>b.onclick=()=>{applyLogo(null);try{localStorage.removeItem(LS_LOGO)}catch(_){ } toast('Logo removed')});
+$('logoFile').addEventListener('change',e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ const img=new Image();
+    img.onload=()=>{ const k=Math.min(1,600/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const url=c.toDataURL('image/png'); applyLogo(url);
+      try{localStorage.setItem(LS_LOGO,url)}catch(_){toast('Logo shown, but this browser could not keep it for next time.');return}
+      toast('Logo added');};
+    img.onerror=()=>toast('That file could not be read as an image. Use PNG, JPG, SVG or WebP.');
+    img.src=rd.result;};
+  rd.readAsDataURL(f);
+});
+applyLogo(null);
+try{const lg=localStorage.getItem(LS_LOGO); if(lg) applyLogo(lg);}catch(_){}
+
+/* ---------- export to PDF ---------- */
+let framed=false;
+async function deliver(blob,name){
+  let dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads'); }catch(_){}
+  if(dl){ try{await dl.save({filename:name,data:blob}); toast('PDF saved');}catch(err){ toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here. Open the downloaded .html file to export.'); } return; }
+  if(!framed){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('PDF downloaded'); return; }
+  toast('PDF export is not available in this view. Open the downloaded .html file to export.');
+}
+const PG={w:210,h:297,m:9,fmt:'a4',o:'portrait'};
+async function capture(el,pg){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96);
+  const sc=Math.min(4,Math.floor(30000/W));
+  return window.html2canvas(el,{scale:sc,backgroundColor:'#FFFFFF',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]):not([type=checkbox]),select').forEach((f,index)=>{const reportValue=window.SizeCalcStructuralUnits.reportValue(f,index,'input:not([type=file]):not([type=hidden]):not([type=checkbox]),select');const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(reportValue||'');f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#344B70}.intbl .pdfv{font:500 8.2pt "IBM Plex Mono",Consolas,monospace;text-align:right}.intbl td:first-child .pdfv,.intbl td:nth-child(2) select+.pdfv{text-align:left}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#FFFFFF!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+      doc.querySelectorAll('.fig svg').forEach(g=>{ /* html2canvas mis-sizes inline SVG: hand it an image instead */
+        const vb=(g.getAttribute('viewBox')||'0 0 640 200').split(/\s+/).map(Number), k=1600/vb[2];
+        g.setAttribute('xmlns','http://www.w3.org/2000/svg'); g.setAttribute('width',(vb[2]*k).toFixed(0)); g.setAttribute('height',(vb[3]*k).toFixed(0));
+        const im=doc.createElement('img'); im.alt=''; im.style.cssText='display:block;width:100%;height:auto';
+        im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(g)); g.replaceWith(im); });
+    }});
+}
+function addCanvas(pdf,canvas,pg,first,fit){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, pxPerMm=canvas.width/cw, sliceH=Math.floor(ch*pxPerMm);
+  if(fit&&canvas.height>sliceH&&canvas.height<=sliceH*1.25){
+    const k=sliceH/canvas.height, w=cw*k; if(!first) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(canvas,'PNG',pg.m+(cw-w)/2,pg.m,w,ch,undefined,'FAST'); return; }
+  for(let y=0,n=0;y<canvas.height;y+=sliceH,n++){
+    const h=Math.min(sliceH,canvas.height-y), c=document.createElement('canvas'); c.width=canvas.width; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#FFFFFF'; g.fillRect(0,0,c.width,h); g.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+    if(!(first&&n===0)) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(c,'PNG',pg.m,pg.m,cw,h/pxPerMm,undefined,'FAST');
+  }
+}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function exportPdf(){
+  const btn=$('btnPdf'); if(btn.disabled) return; const lbl=btn.textContent; btn.disabled=true; btn.textContent='Preparing PDF…';
+  try{
+    if(!window.html2canvas||!window.jspdf?.jsPDF){toast('PDF export is unavailable. Use Print to save a PDF.');return;}
+    if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    forceLight=true; render(); await tick();
+    const blocks=tab==='calc'?[$('p1'),$('p2')]:[$(TABS[tab])];
+    const {jsPDF}=window.jspdf, pdf=new jsPDF({orientation:PG.o,unit:'mm',format:PG.fmt,compress:true});
+    for(let n=0;n<blocks.length;n++){ btn.textContent=`Page ${n+1} of ${blocks.length}…`; addCanvas(pdf,await capture(blocks[n],PG),PG,n===0,true); }
+    const base=($('t_doc').value.trim()||'One-Way-Slab')+(tab==='db'?'_Database':tab==='mto'?'_MTO':tab==='log'?'_Calc-Log':tab==='ver'?'_Verification':'_'+($('tag').value.trim()||'slab'));
+    await deliver(pdf.output('blob'),safeName(base));
+  }catch(err){ toast('The PDF could not be prepared. Try again.'); }
+  finally{ forceLight=false; render(); btn.disabled=false; btn.textContent=lbl; }
+}
+$('btnPdf').onclick=exportPdf;
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+window.addEventListener('beforeprint',()=>{forceLight=true;render()});
+window.addEventListener('afterprint',()=>{forceLight=false;render()});
+
+/* ---------- theme ---------- */
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS_TH,b.dataset.themeSet);render()});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>render())}catch(_){}
+{const th=store.get(LS_TH); if(th&&th!=='auto') applyTheme(th);}
+
+/* ---------- wiring ---------- */
+function onEdit(e){ onCell(e); render(); save(); }
+$('calcSheet').addEventListener('input',onEdit);
+$('calcSheet').addEventListener('change',onEdit);
+$('btnReset').onclick=()=>{const keep={}; TB.forEach(k=>keep[k]=$(k).value); load({...EXAMPLE,...keep}); render(); save(); toast('Example values restored')};
+
+load({...EXAMPLE,...(store.get(LS_IN)||{})});
+renderVerify();
+render();
+{let t0='calc'; try{t0=localStorage.getItem(LS_TAB)||'calc'}catch(_){ } setTab(t0);}
+</script>
+<script>
+  
+  window.initSizeCalcStructural("one-way-slab",Object.entries(CODE.BARS).map(([name,[diameter,area]])=>[name,diameter,area]),read);
+  window.SizeCalcStructuralUnits.start("one-way-slab");
+  </script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body></html>

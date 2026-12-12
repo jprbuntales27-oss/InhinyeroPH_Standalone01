@@ -432,7 +432,9 @@
   // When the tab is hidden, a new notification also shows as a system alert (bottom corner on Windows, top right on
   // Mac). Members switch this on with the bell button at the top of Connect; the browser asks for permission once.
   const ALERT_KEY = 'iph_desktop_alerts';
-  const alertsOn = () => { try { return 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem(ALERT_KEY) === 'on'; } catch (_) { return false; } };
+  // Inside the Android app (mobile/) alerts come from Firebase through @capacitor/push-notifications: see "app alerts" below.
+  const NP = (() => { const C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.PushNotifications || null; })();
+  const alertsOn = () => { try { if (NP) return localStorage.getItem(ALERT_KEY) === 'on'; return 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem(ALERT_KEY) === 'on'; } catch (_) { return false; } };
   function systemAlert(n) {
     if (!alertsOn() || P.active) return; // with web push on, the service worker shows the alert (with sound)
     try {
@@ -469,6 +471,7 @@
   }
   // Make sure this browser has a subscription and that the server has it for the signed-in member.
   async function pushEnable() {
+    if (NP) return appEnable();
     if (!pushSupported() || !me() || Notification.permission !== 'granted') return false;
     const { key } = await api('GET', '/api/push/key');
     if (!key) return false; // push not set up on this server: in-tab alerts still work
@@ -490,12 +493,70 @@
   async function pushDisable() {
     P.active = false;
     try { localStorage.removeItem(PUSH_SENT); } catch (_) {}
+    if (NP) return appDisable();
     const sub = await currentSub().catch(() => null);
     if (!sub) return;
     await api('POST', '/api/push/unsubscribe', { endpoint: sub.endpoint }).catch(() => {});
     await sub.unsubscribe().catch(() => {});
   }
   const pushSync = () => (P.busy = (alertsOn() && me() ? pushEnable() : pushDisable()).catch(e => { console.warn('push', e); P.active = false; }).finally(() => { P.busy = null; }));
+
+  // ---------------------------------------------------------------- app alerts (Android app)
+  // The app's WebView has no web push, so the bell registers the phone with Firebase Cloud Messaging and saves its
+  // token for the member (/api/push/app in src/worker.js), who then gets the same alerts as web push. Android shows
+  // them while the app is closed; with the app open, the in-page card and chime come instead (presentationOptions []
+  // in mobile/capacitor.config.json). Tapping one opens the item, like a web push click.
+  const FCM_TOKEN = 'iph_fcm_token';
+  let appToken = null;
+  function registerApp() {
+    if (appToken) return appToken;
+    appToken = new Promise((resolve, reject) => {
+      const done = [];
+      const end = () => done.forEach(h => h && h.then ? h.then(x => x.remove()) : h && h.remove && h.remove());
+      done.push(NP.addListener('registration', t => { end(); resolve(t.value); }));
+      done.push(NP.addListener('registrationError', e => { end(); reject(new Error((e && e.error) || 'registration failed')); }));
+      NP.register().catch(e => { end(); reject(e); });
+    });
+    appToken.catch(() => { appToken = null; });
+    return appToken;
+  }
+  async function appEnable() {
+    if (!me()) return false;
+    const perm = await NP.checkPermissions();
+    if (perm.receive !== 'granted') return false;
+    const { app } = await api('GET', '/api/push/key');
+    if (!app) return false; // app alerts not set up on this server: in-page alerts still work
+    await NP.createChannel({ id: 'alerts', name: 'Messages and notifications', description: 'New messages, replies, mentions and connection requests', importance: 4, visibility: 0, vibration: true }).catch(() => {});
+    const token = await registerApp();
+    try { localStorage.setItem(FCM_TOKEN, token); } catch (_) {}
+    const mark = me().id + '|' + token;
+    let sent = null; try { sent = JSON.parse(localStorage.getItem(PUSH_SENT) || 'null'); } catch (_) {}
+    if (!sent || sent.mark !== mark || Date.now() - sent.at > 7 * 864e5) {
+      await api('POST', '/api/push/app', { token });
+      try { localStorage.setItem(PUSH_SENT, JSON.stringify({ mark, at: Date.now() })); } catch (_) {}
+    }
+    P.active = true;
+    return true;
+  }
+  async function appDisable() {
+    let token = null; try { token = localStorage.getItem(FCM_TOKEN); localStorage.removeItem(FCM_TOKEN); } catch (_) {}
+    if (!token) return;
+    await api('POST', '/api/push/app-remove', { token }).catch(() => {});
+    appToken = null;
+    await NP.unregister().catch(() => {});
+  }
+  if (NP) {
+    // Tapped an alert (also the one that started the app: the plugin keeps it until this listener is added).
+    NP.addListener('pushNotificationActionPerformed', a => {
+      const d = (a && a.notification && a.notification.data) || {};
+      let actor = null; try { actor = d.actor ? JSON.parse(d.actor) : null; } catch (_) {}
+      const item = { id: d.id || '', type: d.type || '', target: d.target || '', actor };
+      const A0 = window.IPH_ACCOUNT, go = () => { if (me()) openPushed(item); };
+      if (A0 && A0.ready) A0.ready.then(go, go); else go();
+    });
+    // Arrived with the app open: show the in-page card and chime now instead of at the next check.
+    NP.addListener('pushNotificationReceived', () => live(true));
+  }
 
   // Clicking a push alert: the service worker asks an open tab to open the item, or opens /?iph_open=<item>.
   function openPushed(item) {
@@ -534,14 +595,24 @@
 
   window.IPH_ALERTS = {
     // On iPhone and iPad outside the Home Screen app the button still shows, to explain how to get alerts there.
-    supported: () => 'Notification' in window || needsHomeScreen(),
+    supported: () => !!NP || 'Notification' in window || needsHomeScreen(),
     on: alertsOn,
     push: () => P.active,
-    pushSupported,
-    needsHomeScreen,
+    pushSupported: () => !!NP || pushSupported(),
+    needsHomeScreen: () => !NP && needsHomeScreen(),
+    app: !!NP,
     // Switch on (asking the browser's permission the first time) or off. Resolves to the new state, 'denied', or
     // 'homescreen' (iPhone/iPad Safari: add the site to the Home Screen first).
     async toggle() {
+      if (NP) {
+        if (alertsOn()) { localStorage.setItem(ALERT_KEY, 'off'); await pushDisable(); return false; }
+        let perm = (await NP.checkPermissions()).receive;
+        if (perm === 'prompt' || perm === 'prompt-with-rationale') perm = (await NP.requestPermissions()).receive;
+        if (perm !== 'granted') return 'denied';
+        localStorage.setItem(ALERT_KEY, 'on');
+        await pushSync();
+        return true;
+      }
       if (needsHomeScreen() && !alertsOn()) return 'homescreen';
       if (!('Notification' in window)) return false;
       if (alertsOn()) { localStorage.setItem(ALERT_KEY, 'off'); await pushDisable(); return false; }

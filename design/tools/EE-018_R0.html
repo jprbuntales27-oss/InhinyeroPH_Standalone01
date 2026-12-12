@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script>
+<script>window.IPH_TOOL={"id": "gen", "name": "Generator Sizing", "slug": "generator-sizing", "categoryName": "Equipment & motors"};</script>
+<script src="../assets/2.js"></script>
+<script src="../assets/6.js"></script>
+<script src="../assets/8.js"></script>
+<script src="../assets/20.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/19.js"></script>
+<script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="../assets/21.js";</script>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>Generator Sizing | Engineering Tools</title>
+<style>
+:root{
+  --bg:#FFFFFF;--card:#FFFFFF;--ink:#344B70;--mut:#657082;--line:#E5E7EB;--field:#FFFFFF;
+  --acc:#344B70;--acc-soft:#DCE8F8;--gold:#936100;--bar:#1b2130;--sec:#344B70;--calc:#D5EFEC;--calcb:#A9DAD6;--frame:#1f2937;
+  --ok:#1e8a5a;--ok-soft:#e5f5ec;--warn:#a8660a;--warn-soft:#fbf0dc;
+  --bad:#c0362c;--bad-soft:#fde8e6;--info:#4a5568;--info-soft:#eceff3;
+  --cE:#c9483f;--cL:#344B70;--cO:#344B70;--ups:#7a6aa8;
+}
+html[data-theme=dark]{
+  --bg:#12161f;--card:#12161f;--ink:#e6e9ee;--mut:#98a2b1;--line:#333c4b;--field:#1a202b;
+  --acc:#4FD1C5;--acc-soft:#2c2619;--gold:#936100;--bar:#0d1118;--sec:#2a3444;--calc:#3a2f20;--calcb:#8a6f4c;--frame:#5a6475;
+  --ok:#4fc79c;--ok-soft:#12332a;--warn:#f0b24a;--warn-soft:#3a2c10;
+  --bad:#f0776d;--bad-soft:#3d1b18;--info:#a9b6c8;--info-soft:#202a37;
+  --cE:#ef6b6b;--cL:#4FD1C5;--cO:#7f8da3;--ups:#a98bea;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:18px}
+.topbar{background:var(--bar);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px 14px;flex-wrap:wrap}
+.topbar img{width:36px;height:36px;border-radius:8px;flex:none}
+.topbar h1{font-size:17px;margin:0 6px 0 4px;color:#FFFFFF;font-weight:700;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.topbar button{background:#FFFFFF;border-color:#FFFFFF;color:#1b2130;font-weight:600;font-size:13.5px;padding:7px 13px;border-radius:8px}
+.topbar button:hover{background:#FFFFFF;border-color:#eef0f4}
+.topbar button.save{background:var(--gold);border-color:var(--gold);color:#FFFFFF}
+.topbar button.save:hover{filter:brightness(1.07);background:var(--gold)}
+.topbar button.ico{background:transparent;border-color:#3a4358;color:#FFFFFF;padding:7px 10px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.sp{flex:1}
+.modal{position:fixed;inset:0;background:rgba(10,14,22,.55);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.modal.on{display:flex}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:860px;width:100%;padding:18px 20px}
+.modal h3{margin:14px 0 6px;font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.pvbar{display:none}
+body.preview{background:#8a8f99}
+body.preview .wrap{background:var(--bg);max-width:1000px;margin:60px auto 30px;box-shadow:0 6px 30px rgba(0,0,0,.35);padding:28px}
+body.preview .noprint,body.preview .topbar{display:none!important}
+body.preview .pvbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:30;background:var(--bar);padding:8px 14px;gap:8px;align-items:center;color:#FFFFFF;font-weight:600}
+.phead{display:none;align-items:center;gap:10px;border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:12px}
+.phead img{width:34px;height:34px;border-radius:7px}.phead b{font-size:16px;letter-spacing:.03em;text-transform:uppercase}
+body.preview .phead{display:flex}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.pri{background:var(--gold);border-color:var(--gold);color:#FFFFFF;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:14px;margin:0 0 10px;letter-spacing:.01em}
+.card h2 small{font-weight:400;color:var(--mut);margin-left:6px}
+.grid{display:grid;gap:10px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cols .card{margin-bottom:0}
+label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:3px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:7px;padding:6px 8px;min-width:0}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:-1px}
+input[type=checkbox]{width:auto;accent-color:var(--acc)}
+input:disabled,select:disabled{opacity:.4}
+.proj{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+.stds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.std{text-align:left;padding:9px 11px;border-radius:9px}
+.std b{display:block;font-size:13px}
+.std span{font-size:11.5px;color:var(--mut)}
+.std.on{border-color:var(--gold);background:var(--acc-soft)}
+.std.on b{color:var(--acc)}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{font-size:12.5px;padding:5px 10px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:11.5px;font-weight:600;color:var(--mut);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right}
+td.c,th.c{text-align:center}
+#loads td{padding:4px 4px}
+#loads input[type=number]{width:78px}
+#loads .nm{min-width:190px}
+#loads select{min-width:118px}#loads select[data-f=cls]{min-width:186px}
+.del{border:none;background:none;color:var(--mut);padding:4px 8px;font-size:16px}
+.del:hover{color:var(--bad)}
+tfoot td{font-weight:600;border-bottom:none}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.tile .k{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.tile .v{font-size:21px;font-weight:650;margin:2px 0;letter-spacing:-.01em}
+.tile .s{font-size:12px;color:var(--mut)}
+.tile.hl{border-color:var(--gold);background:var(--acc-soft)}
+.tile.hl .v{color:var(--acc)}
+.banner{border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;gap:10px;align-items:center;font-weight:600;border:1px solid}
+.banner span{font-weight:400;margin-left:auto;font-size:12.5px}
+.banner.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.banner.warn{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.banner.fail{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .card{margin-bottom:0}
+.two{margin-bottom:14px}
+.chk{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.chk:last-child{border-bottom:none}
+.pill{font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.fail{background:var(--bad-soft);color:var(--bad)}.pill.info{background:var(--info-soft);color:var(--info)}
+.ref{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.tag{font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;color:#FFFFFF}
+.tag.E{background:var(--cE)}.tag.L{background:var(--cL)}.tag.O{background:var(--cO)}.tag.U{background:var(--ups)}
+svg text{fill:var(--mut);font-size:11px;font-family:inherit}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:4px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.bar{height:16px;border-radius:8px;background:var(--field);border:1px solid var(--line);position:relative;overflow:hidden;display:flex}
+.bar div{height:100%}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px}
+.kv div:nth-child(odd){color:var(--mut)}
+.kv div:nth-child(even){font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+details{font-size:13px}
+details summary{cursor:pointer;font-weight:600;font-size:14px}
+details ol,details ul{padding-left:20px;margin:10px 0 0}
+details li{margin-bottom:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.gov{color:var(--acc);font-weight:700}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}.cols,.two{grid-template-columns:1fr}.cols .card{margin-bottom:0}.stds{grid-template-columns:repeat(2,1fr)}.proj{grid-template-columns:1fr 1fr}.g6{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}.g4,.g6{grid-template-columns:repeat(2,1fr)}}
+@media print{
+  body{background:#FFFFFF}.noprint,.topbar,.pvbar,.modal{display:none!important}.phead{display:flex}.card,.tile{break-inside:avoid}
+  .wrap{max-width:none;padding:0}details{display:block}details>*{display:block}
+}
+
+/* IPH calculation-sheet theme */
+body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1180px}
+.card{background:transparent;border:none;border-radius:0;padding:0;margin-bottom:18px}
+.card h2{background:var(--sec);color:#FFFFFF;border-left:5px solid var(--gold);padding:9px 14px;margin:0 0 12px;font-size:14px;text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 small{color:#d5dae2;text-transform:none;letter-spacing:0;font-size:12px}
+.legend{margin-left:auto;display:flex;gap:14px;font-size:12px;font-weight:400;text-transform:none;letter-spacing:0}
+.legend i{display:inline-block;width:20px;height:10px;margin-right:5px;background:#FFFFFF;border:1px solid #FFFFFF}
+.legend i.c{background:var(--calc);border-color:var(--calcb)}
+.card.plain{border:1px solid var(--line);border-left:4px solid var(--gold);padding:10px 14px}
+input,select{border-radius:4px;border-color:var(--line)}
+#loads input[type=number],.cols input[type=number]{font-family:Consolas,ui-monospace,Menlo,monospace}
+button{border-radius:6px}
+.std{border-radius:4px}.std.on b{color:var(--ink)}
+.tile{border-radius:4px;background:var(--calc);border-color:var(--calcb)}
+.tile.hl{background:var(--calc);border:2px solid var(--gold)}
+.tile.hl .v{color:var(--ink)}
+.tile .v{font-family:Consolas,ui-monospace,Menlo,monospace;font-weight:700;font-size:20px}
+.tile .k{color:var(--ink);opacity:.75}
+.cv{display:inline-block;min-width:74px;text-align:right;background:var(--calc);border:1px solid var(--calcb);border-radius:4px;padding:4px 8px;font-family:Consolas,ui-monospace,Menlo,monospace;font-weight:700}
+.banner{border-radius:4px}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+.kv div:nth-child(even){font-family:Consolas,ui-monospace,Menlo,monospace}
+.bar{border-radius:3px}
+.sheet{border:1px solid var(--frame);border-top:3px solid var(--gold);margin-bottom:18px}
+.sheet .r1{display:grid;grid-template-columns:184px 1fr 262px;border-bottom:1px solid var(--frame)}
+.sheet .lg0{padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-right:1px solid var(--frame);background:#FFFFFF}
+.sheet .lg0 img{max-width:160px;max-height:84px}
+.sheet .lg0 button{font-size:12px;padding:4px 10px}
+.sheet .tt{padding:14px 16px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--frame)}
+.sheet .tt span{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.sheet .tt b{font-size:24px;font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;margin-top:4px}
+.sheet .meta{display:grid;grid-template-columns:86px 1fr}
+.sheet .meta>*{border-bottom:1px solid var(--line);padding:4px 8px;display:flex;align-items:center}
+.sheet .meta>*:nth-last-child(-n+2){border-bottom:none}
+.sheet .meta label{margin:0;font-size:13px;border-right:1px solid var(--line)}
+.sheet input{border:none;background:transparent;padding:2px 0;font-weight:700;font-family:Consolas,ui-monospace,Menlo,monospace}
+.sheet .r2{display:grid;grid-template-columns:184px 1fr 1fr 262px}
+.sheet .r2>div{padding:6px 10px;border-right:1px solid var(--line)}
+.sheet .r2>div:last-child{border-right:none}
+.sheet .r2 label{text-transform:uppercase;font-weight:700;letter-spacing:.04em;font-size:11px}
+.sheet .r2 input{font-family:inherit;font-weight:400}
+@media (max-width:760px){.sheet .r1{grid-template-columns:1fr}.sheet .lg0,.sheet .tt{border-right:none;border-bottom:1px solid var(--frame)}.sheet .r2{grid-template-columns:1fr 1fr}}
+@media print{.sheet .lg0 button{display:none}.card h2,.tile,.cv,.sheet{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.cmp td{vertical-align:top;padding:8px 8px;font-size:13px}.cmp td:first-child{white-space:nowrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;border-bottom:2px solid var(--sec);margin-bottom:16px}
+.tabs .tab{border:1px solid var(--line);border-bottom:none;border-radius:6px 6px 0 0;background:var(--info-soft);padding:8px 14px;font-weight:600;color:var(--mut)}
+.tabs .tab.on{background:var(--sec);border-color:var(--sec);color:#FFFFFF;box-shadow:inset 0 3px 0 var(--gold)}
+.tabs .tab span{margin-left:10px;opacity:.7;font-weight:400}.tabs .tab span:hover{opacity:1}
+.tabs #addGen{border-style:dashed;margin:0 0 5px 6px;font-size:13px}
+#printAll{display:none}
+@media print{body.pall>.wrap{display:none}body.pall #printAll{display:block}#printAll .wrap{break-before:page}#printAll .wrap:first-child{break-before:auto}}
+</style>
+<link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a><div class="iph-tool-label">Generator Sizing</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details><button class="iph-theme" type="button" aria-label="Switch color theme">◐</button></div></div>
+<div class="topbar">
+  
+  <h1>Generator Sizing</h1>
+  <div class="sp"></div>
+  <button id="pvBtn">Print preview</button>
+  <button id="printBtn">Print all</button>
+  <button id="openBtn">Open project</button>
+  <button id="saveBtn" class="save" data-iph-output-hidden="true">Save project</button>
+  <button id="csvBtn" data-iph-output-hidden="true">Export CSV</button>
+  <button id="dbBtn">Database</button>
+  <button id="themeBtn" class="ico" title="Light / dark mode"><svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px"><circle cx="8" cy="8" r="7" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><path d="M8 1a7 7 0 0 1 0 14z" fill="#FFFFFF"/></svg></button>
+  <input type="file" id="openFile" accept=".json,application/json" hidden>
+</div>
+<div class="pvbar"><span>Print preview</span><div class="sp"></div><button id="pvPrint" class="pri">Print</button><button id="pvClose">Close preview</button></div>
+<div class="modal" id="dbModal"><div class="box"><div style="display:flex;align-items:center"><b style="font-size:16px">Database — reference data used by this calculator</b><div class="sp"></div><button id="dbClose">Close</button></div><div id="dbBody"></div></div></div>
+<div class="wrap">
+
+
+<div class="sheet">
+  <div class="r1">
+    <div class="lg0"><img id="logo" alt="InhinyeroPH" src="../assets/4.png"><button class="noprint" id="logoBtn">Replace Logo</button><input type="file" id="logoFile" accept="image/*" hidden></div>
+    <div class="tt"><span>Calculation sheet · Generator sizing</span><b>Generator Sizing Calculation</b></div>
+    <div class="meta">
+      <label>Project No.</label><div><input id="pj" placeholder="PRJ-xxxx"></div>
+      <label>Doc. No.</label><div><input id="dn" placeholder="CALC-E-xxx-xxx"></div>
+      <label>Revision</label><div><input id="rev" value="A"></div>
+      <label>Date</label><div><input id="dt" type="date"></div>
+      <label>Status</label><div><input id="stt" value="Issued for Review"></div>
+    </div>
+  </div>
+  <div class="r2">
+    <div><label>Prepared</label><input id="by"></div>
+    <div><label>Checked</label><input id="chk"></div>
+    <div><label>Approved</label><input id="app"></div>
+    <div><label>Discipline</label><input id="dis" value="Electrical"></div>
+  </div>
+</div>
+
+<div class="tabs noprint" id="tabs"></div>
+
+<div class="card">
+  <h2>Design standard<span class="legend"><span><i></i>Data input required</span><span><i class="c"></i>Calculated value</span></span></h2>
+  <div class="stds" id="stds"></div>
+  <div class="note" id="stdNote"></div>
+  <div class="tw noprint" style="margin-top:12px"><table class="cmp">
+    <thead><tr><th>Feature</th><th>NEC 700 (Emergency)</th><th>NEC 701 (Legally required)</th><th>NEC 702 (Optional standby)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Core purpose</b></td><td>Safeguard human life</td><td>Protect life and support rescue and fire-fighting</td><td>Protect property, equipment and business continuity</td></tr>
+      <tr><td><b>Who requires it?</b></td><td>Law / building codes</td><td>Law / building codes</td><td>Facility owner (voluntary)</td></tr>
+      <tr><td><b>Transfer time</b></td><td><b>10 s or less</b></td><td><b>60 s or less</b></td><td><b>No time limit</b></td></tr>
+      <tr><td><b>Wiring rules</b></td><td>Kept entirely independent of all other wiring</td><td>May share raceways with general wiring, but kept separate from Art. 700 circuits</td><td>Standard wiring rules; may share raceways with normal power</td></tr>
+    </tbody></table></div>
+</div>
+
+<div class="cols" style="margin-bottom:14px">
+  <div class="card">
+    <h2>System &amp; site</h2>
+    <div class="grid g4" style="grid-template-columns:1fr 1fr">
+      <div><label>Generator tag</label><input data-k="tag" data-s="1" placeholder="e.g. G-001"></div>
+      <div><label>Building no.</label><input data-k="bldg" data-s="1" placeholder="e.g. B-101"></div>
+      <div><label>Supply voltage (V, L-L)</label><input type="number" data-k="V"></div>
+      <div><label>Phases</label><select data-k="ph"><option value="3">3-phase</option><option value="1">1-phase</option></select></div>
+      <div><label>Frequency (Hz)</label><select data-k="f"><option>50</option><option>60</option></select></div>
+      <div><label>Rating (ISO 8528-1)</label><select data-k="rating" data-s="1"><option value="ESP">Standby (ESP)</option><option value="PRP">Prime (PRP)</option><option value="COP">Continuous (COP)</option></select></div>
+      <div><label>Site altitude (m)</label><input type="number" data-k="alt"></div>
+      <div><label>Ambient temperature (°C)</label><input type="number" data-k="amb"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Generator criteria</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div><label>Max. steady loading (%)</label><input type="number" data-k="maxLoad"></div>
+      <div><label>Generator rated PF</label><input type="number" step="0.05" data-k="genPF"></div>
+      <div><label>Transient reactance X′d (%)</label><input type="number" data-k="xd"></div>
+      <div><label>Allowable voltage dip (%)</label><input type="number" data-k="dipLim"></div>
+      <div><label>Max. single load step (% of kW)</label><input type="number" data-k="stepAcc"></div>
+      <div><label>Motor efficiency (%)</label><input type="number" data-k="eff"></div>
+      <div><label>Start + transfer time (s)</label><input type="number" step="0.5" data-k="t0"></div>
+      <div><label>Interval between steps (s)</label><input type="number" step="0.5" data-k="tStep"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Fuel &amp; UPS</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div><label>Fuel</label><select data-k="fuel" data-s="1"><option value="diesel">Diesel</option><option value="gas">Natural gas</option><option value="lpg">LPG (liquid)</option></select></div>
+      <div><label>Required autonomy (h)</label><input type="number" data-k="hrs"></div>
+      <div><label>Fuel margin (%)</label><input type="number" data-k="fMargin"></div>
+      <div><label style="margin-bottom:9px">UPS</label><label style="font-size:13px;color:var(--ink)"><input type="checkbox" data-k="upsOn"> UPS installed</label></div>
+      <div><label>UPS topology</label><select data-k="topo" data-s="1"><option value="online">Online double conversion</option><option value="li">Line-interactive</option><option value="off">Offline / standby</option></select></div>
+      <div><label>Battery autonomy (min)</label><input type="number" data-k="upsMin"></div>
+      <div><label>UPS output PF</label><input type="number" step="0.05" data-k="upsPF"></div>
+      <div><label>UPS design margin (%)</label><input type="number" data-k="upsMargin"></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Load schedule <small>step = pickup order on the generator; tick UPS for loads fed through the UPS</small></h2>
+  <div class="presets noprint" style="margin-bottom:10px">
+    <button data-p="dc">Data centre</button><button data-p="hosp">Hospital essential</button>
+    <button data-p="comm">Commercial building</button><button data-p="ind">Industrial facility</button>
+    <span class="sp" style="flex:1"></span><button id="addBtn" class="pri">+ Add load</button>
+  </div>
+  <div class="tw">
+    <table id="loads">
+      <thead><tr><th>Load</th><th>kW</th><th>PF</th><th>Step</th><th>Classification</th><th class="c">UPS</th><th class="c">Motor</th><th>Motor kW</th><th>Starting method</th><th class="n">kVA</th><th class="n">Start kVA</th><th></th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr><td>Total connected</td><td id="tkw"></td><td id="tpf"></td><td colspan="6"></td><td class="n" id="tkva"></td><td></td><td></td></tr></tfoot>
+    </table>
+  </div>
+</div>
+
+<div id="out"></div>
+
+<div class="card plain noprint">
+  <details><summary>Calculation method</summary><div id="method"></div></details>
+</div>
+<div class="card plain noprint">
+  <details><summary>Standard references &amp; assumptions</summary>
+  <ul>
+    <li><b>NEC/NFPA 70 Art. 700 — Emergency systems:</b> power available within 10 s of normal-supply failure (700.12); capacity for all emergency loads operating simultaneously (700.4); other loads on the same source only with selective load pickup/shedding that gives emergency circuits priority (700.4); transfer equipment supplies emergency loads only (700.5); on-site fuel for at least 2 h at full demand for engine-driven sets (700.12); selective coordination (700.32).</li>
+    <li><b>NEC/NFPA 70 Art. 701 — Legally required standby:</b> power available within 60 s (701.12); capacity per 701.4; on-site fuel for at least 2 h at full demand (701.12); selective coordination (701.32).</li>
+    <li><b>NEC/NFPA 70 Art. 702 — Optional standby:</b> no mandated restoration time or fuel quantity; with automatic transfer the source carries the full transferred load unless a load-management system is used (702.4).</li>
+    <li><b>IEC 60364-5-56 — Safety services:</b> automatic supplies classified by changeover time: no-break; very short break ≤ 0.15 s; short break ≤ 0.5 s; average break ≤ 5 s; medium break ≤ 15 s; long break &gt; 15 s. Required class and rated operating time come from national regulations for each safety service.</li>
+    <li><b>ISO 8528-1 / -5:</b> ESP, PRP and COP ratings; average load over 24 h not above 70 % of ESP or PRP unless the manufacturer agrees otherwise; load acceptance in steps depends on engine BMEP and performance class (G1–G4).</li>
+    <li><b>Assumptions in this tool:</b> starting kVA multipliers on motor full-load kVA — DOL 6.0, star-delta 2.0, autotransformer (65 % tap) 2.5, soft starter 3.0, VFD 1.1. Voltage dip uses the single-reactance method with X′d. Derating 4 % per 300 m above 1000 m and 2 % per 5 °C above 40 °C. Fuel-rate curves, UPS efficiencies and battery energy are typical values. Replace all of these with manufacturer data for final design.</li>
+    <li>Clause numbers follow NFPA 70-2023 and IEC 60364-5-56:2018; confirm against the edition adopted for the project and with the authority having jurisdiction.</li>
+  </ul></details>
+</div>
+<div class="note" style="text-align:center;margin:0 0 20px">Preliminary sizing aid. Final generator, UPS and fuel selection must be verified with manufacturer sizing software and data sheets.</div>
+</div>
+
+<script id="core">
+var GEN_SIZES=[20,30,40,50,60,80,100,125,150,200,250,300,350,400,450,500,600,650,750,800,1000,1250,1500,1750,2000,2250,2500,2750,3000];
+var UPS_SIZES=[1,2,3,5,6,8,10,15,20,30,40,50,60,80,100,120,160,200,250,300,400,500,600,750,800,1000,1200,1500,2000];
+var ATS_SIZES=[30,40,63,80,100,125,160,200,250,315,400,630,800,1000,1250,1600,2000,2500,3200,4000,5000,6300];
+var START={dol:{n:'DOL',m:6},sd:{n:'Star-delta',m:2},at:{n:'Autotransformer',m:2.5},ss:{n:'Soft starter',m:3},vfd:{n:'VFD',m:1.1}};
+var FUEL={diesel:{n:'Diesel',u:'L',a:0.03,b:0.24},gas:{n:'Natural gas',u:'m³',a:0.035,b:0.265},lpg:{n:'LPG',u:'L',a:0.05,b:0.37}};
+var TOPO={online:{n:'Online double conversion',eff:0.95,ipf:0.99,tr:'0 ms (no break)'},li:{n:'Line-interactive',eff:0.97,ipf:null,tr:'2–4 ms'},off:{n:'Offline / standby',eff:0.98,ipf:null,tr:'4–10 ms'}};
+var RANK={E:0,L:1,O:2};
+function nextStd(list,x){for(var i=0;i<list.length;i++)if(list[i]>=x-1e-9)return list[i];return null}
+function iecBreak(t){return t<=0?'no-break':t<=0.15?'very short break (≤ 0.15 s)':t<=0.5?'short break (≤ 0.5 s)':t<=5?'average break (≤ 5 s)':t<=15?'medium break (≤ 15 s)':'long break (> 15 s)'}
+function pq(kw,pf){pf=Math.min(Math.max(pf||1,0.05),1);return{p:kw,q:kw*Math.tan(Math.acos(pf)),s:kw/pf}}
+
+function calc(s){
+  var r={checks:[]},eff=Math.max(s.eff,50)/100,xd=Math.max(s.xd,1)/100,ml=Math.min(Math.max(s.maxLoad,10),100)/100;
+  var dl=Math.min(Math.max(s.dipLim,1),50)/100,acc=Math.min(Math.max(s.stepAcc,5),100)/100,gpf=Math.min(Math.max(s.genPF,0.5),1);
+  // per-load
+  var P=0,Q=0,cls={E:0,L:0,O:0};
+  r.loads=s.loads.map(function(l){
+    var x=pq(l.kw,l.pf),o={name:l.name,kw:l.kw,pf:l.pf,step:l.step,cls:l.cls,ups:s.upsOn&&l.ups,motor:l.motor,kva:x.s,q:x.q,startKva:0,trans:x.s};
+    if(l.motor&&l.mkw>0){var mk=l.mkw/(eff*Math.min(Math.max(l.pf,0.05),1));o.mkva=mk;o.startKva=START[l.start].m*mk;o.trans=Math.max(x.s-mk,0)+o.startKva;o.start=l.start}
+    P+=x.p;Q+=x.q;cls[l.cls]+=l.kw;return o});
+  r.P=P;r.Q=Q;r.S=Math.sqrt(P*P+Q*Q);r.pf=r.S?P/r.S:1;r.cls=cls;
+  // UPS
+  var ul=r.loads.filter(function(l){return l.ups}),u=null;
+  if(ul.length){
+    var t=TOPO[s.topo],up=0,uq=0,st=99,rk=2;
+    ul.forEach(function(l){up+=l.kw;uq+=l.q;st=Math.min(st,l.step);rk=Math.min(rk,RANK[l.cls])});
+    var us=Math.sqrt(up*up+uq*uq),opf=Math.min(Math.max(s.upsPF,0.5),1),mg=1+Math.max(s.upsMargin,0)/100;
+    var req=Math.max(us,up/opf)*mg,rating=nextStd(UPS_SIZES,req),units=1;
+    if(!rating){units=Math.ceil(req/UPS_SIZES[UPS_SIZES.length-1]);rating=nextStd(UPS_SIZES,req/units)}
+    var rkw=rating*units*opf,inKw=up/t.eff+0.1*rkw,ipf=t.ipf||(us?up/us:1);
+    var dcKw=up/0.96,kwh=dcKw*s.upsMin/60*1.25*1.1;
+    u={p:up,s:us,req:req,rating:rating,units:units,rkw:rkw,inKw:inKw,ipf:ipf,inKva:inKw/ipf,eff:t.eff,topo:t,dcKw:dcKw,kwh:kwh,step:st,
+       cls:['E','L','O'][rk],load:rkw?up/rkw:0};
+  }
+  r.ups=u;
+  // loads seen by generator
+  var gl=r.loads.filter(function(l){return !l.ups});
+  if(u){var x=pq(u.inKw,u.ipf);gl.push({name:'UPS input ('+u.units*u.rating+' kVA, incl. losses + recharge)',kw:u.inKw,pf:u.ipf,step:u.step,cls:u.cls,kva:x.s,q:x.q,startKva:0,trans:x.s,isUps:true})}
+  var GP=0,GQ=0;gl.forEach(function(l){GP+=l.kw;GQ+=l.q});
+  r.GP=GP;r.GQ=GQ;r.GS=Math.sqrt(GP*GP+GQ*GQ);
+  // steps
+  var nums=[];gl.forEach(function(l){if(nums.indexOf(l.step)<0)nums.push(l.step)});nums.sort(function(a,b){return a-b});
+  var cp=0,cq=0;
+  r.steps=nums.map(function(n,i){
+    var ls=gl.filter(function(l){return l.step===n}),kw=0,q=0,tr=0,c={};
+    ls.forEach(function(l){kw+=l.kw;q+=l.q;tr+=l.trans;c[l.cls]=1});
+    var before=Math.sqrt(cp*cp+cq*cq);cp+=kw;cq+=q;
+    return{n:n,t:s.t0+i*s.tStep,loads:ls,kw:kw,trans:tr,before:before,cumKw:cp,cumKva:Math.sqrt(cp*cp+cq*cq),peak:before+tr,cls:c}});
+  // derating
+  var dAlt=Math.max(0,(s.alt-1000)/300*0.04),dTmp=Math.max(0,(s.amb-40)/5*0.02);
+  r.derate=Math.max(0.3,(1-dAlt)*(1-dTmp));r.dAlt=dAlt;r.dTmp=dTmp;
+  // sizing criteria (required nameplate kVA)
+  var maxT=0,maxK=0;r.steps.forEach(function(x){maxT=Math.max(maxT,x.trans);maxK=Math.max(maxK,x.kw)});
+  r.crit=[
+    {k:'Steady-state kVA',f:'S / (derate × max loading)',v:r.GS/(r.derate*ml)},
+    {k:'Steady-state kW',f:'P / (PF × derate × max loading)',v:GP/(gpf*r.derate*ml)},
+    {k:'Transient voltage dip',f:'SkVA × X′d × (1 − dip) / dip',v:maxT*xd*(1-dl)/dl},
+    {k:'Largest load step',f:'step kW / (acceptance × PF × derate)',v:maxK/(acc*gpf*r.derate)}];
+  var req=0,gi=0;r.crit.forEach(function(c,i){if(c.v>req){req=c.v;gi=i}});
+  r.req=req;r.gov=gi;
+  var size=nextStd(GEN_SIZES,req),n=1;
+  if(!size){n=Math.ceil(req/2500);size=nextStd(GEN_SIZES,req/n)}
+  r.units=n;r.unit=size;r.gen=size*n;r.genKw=r.gen*gpf;
+  r.capKva=r.gen*r.derate;r.capKw=r.genKw*r.derate;
+  r.loadKva=r.capKva?r.GS/r.capKva:0;r.loadKw=r.capKw?GP/r.capKw:0;r.loading=Math.max(r.loadKva,r.loadKw);
+  r.steps.forEach(function(x){x.dip=x.trans*xd/(r.gen+x.trans*xd);x.stepPct=r.capKw?x.kw/r.capKw:0;x.ok=x.dip<=dl+1e-9&&x.stepPct<=acc+1e-9});
+  r.maxDip=0;r.steps.forEach(function(x){r.maxDip=Math.max(r.maxDip,x.dip)});
+  // currents / ATS
+  var k=s.ph==3?Math.sqrt(3):1;
+  r.genI=s.V?r.gen*1000/(k*s.V):0;r.loadI=s.V?r.GS*1000/(k*s.V):0;r.ats=nextStd(ATS_SIZES,r.genI);
+  // fuel
+  var f=FUEL[s.fuel];r.fuel=f;
+  r.rate=f.a*r.genKw+f.b*GP;r.rateFull=(f.a+f.b)*r.genKw;
+  r.tank=r.rate*s.hrs*(1+Math.max(s.fMargin,0)/100);r.tank2h=r.rateFull*2;
+  r.autAtFull=r.rateFull?r.tank/r.rateFull:0;
+  r.curve=[];for(var p=25;p<=100;p+=5){var c=f.a*r.genKw+f.b*r.genKw*p/100;r.curve.push({p:p,c:c,h:c?r.tank/c:0})}
+  // checks
+  var C=r.checks,nec=s.std!=='IEC';
+  function add(st,tx,ref){C.push({st:st,tx:tx,ref:ref||''})}
+  if(!s.loads.length){add('info','Add loads to the schedule to size the system.');r.overall='warn';return r}
+  add(n>1?'warn':'ok',n>1?'Demand exceeds the largest single standard set: '+n+' × '+size+' kVA in parallel (synchronising switchgear required).':'Generator '+size+' kVA carries the running load at '+(r.loading*100).toFixed(0)+' % of site-derated capacity (limit '+(ml*100).toFixed(0)+' %).',nec?(s.std==='700'?'700.4':s.std==='701'?'701.4':'702.4'):'IEC 60364-5-56');
+  add(r.maxDip<=dl+1e-9?'ok':'fail','Worst-case transient voltage dip '+(r.maxDip*100).toFixed(1)+' % (limit '+(dl*100).toFixed(0)+' %).','ISO 8528-5');
+  var sm=0;r.steps.forEach(function(x){sm=Math.max(sm,x.stepPct)});
+  add(sm<=acc+1e-9?'ok':'fail','Largest load step is '+(sm*100).toFixed(0)+' % of generator kW (acceptance limit '+(acc*100).toFixed(0)+' %).','ISO 8528-5');
+  function lastT(c){var t=-1;r.steps.forEach(function(x){if(x.cls[c])t=Math.max(t,x.t)});return t}
+  var tE=lastT('E'),tL=lastT('L');
+  if(nec){
+    if(tE>=0)add(tE<=10?'ok':'fail','Emergency loads energised at t = '+tE.toFixed(1)+' s after normal-supply failure (limit 10 s).'+(tE>10?' Move them to an earlier step or shorten start/transfer time.':''),'700.12');
+    if(tL>=0)add(tL<=60?'ok':'fail','Legally required standby loads energised at t = '+tL.toFixed(1)+' s (limit 60 s).','701.12');
+    var firstLow=1e9;r.steps.forEach(function(x){if(!x.cls.E&&x.t<firstLow)firstLow=x.t});
+    if(tE>=0&&firstLow<tE)add('warn','Lower-priority loads are picked up before all emergency loads. Emergency circuits must have priority in the pickup sequence.','700.4');
+    if(s.std==='700'&&(cls.L>0||cls.O>0))add('info','Legally required / optional loads share the emergency source: provide selective load pickup and load shedding, and separate transfer switches for emergency loads.','700.4, 700.5');
+    if(s.std==='701'&&cls.E>0)add('warn','Schedule contains emergency (life-safety) loads: those circuits must comply with Article 700, not only 701.','Art. 700');
+    if(s.std==='702'&&(cls.E>0||cls.L>0))add('warn','Schedule contains emergency or legally required loads: Article 702 alone does not cover them.','Art. 700 / 701');
+    if(s.std==='702')add('info','Optional standby: with automatic transfer the source must carry the full transferred load, or a load-management system must limit it.','702.4');
+    if(s.std!=='702'){
+      add(s.hrs>=2?'ok':'fail','On-site fuel autonomy '+s.hrs+' h at design load (minimum 2 h at full demand; tank also gives '+r.autAtFull.toFixed(1)+' h at 100 % rated load).',s.std==='700'?'700.12':'701.12');
+      if(s.fuel==='gas')add('warn','Piped natural gas is an off-site fuel supply: acceptable only where the authority having jurisdiction agrees there is low probability of simultaneous failure of gas and electric utility.',s.std==='700'?'700.12':'701.12');
+      add('info','Overcurrent devices on the '+(s.std==='700'?'emergency':'legally required standby')+' system must be selectively coordinated with all supply-side devices.',s.std==='700'?'700.32':'701.32');
+    }
+  }else{
+    add('info','Generator changeover time '+s.t0+' s → IEC classification: '+iecBreak(s.t0)+'. Confirm this meets the class required for each safety service (e.g. emergency lighting, fire-fighting lifts, smoke extraction).','IEC 60364-5-56, 560.4');
+    if(u)add('ok','UPS-backed loads are supplied without interruption (no-break) by the '+u.topo.n.toLowerCase()+' UPS for '+s.upsMin+' min.','IEC 60364-5-56, 560.4');
+    if(tE>s.t0+1e-9)add('warn','Some safety-service loads are energised in a later step (t = '+tE.toFixed(1)+' s); their changeover class is '+iecBreak(tE)+'.','IEC 60364-5-56');
+    add('info','Rated operating time of the safety source ('+s.hrs+' h fuel) must match national regulations for the building type; IEC 60364-5-56 sets no universal figure.','IEC 60364-5-56, 560.6');
+  }
+  if(u){
+    add(s.upsMin*60>=(u.step===r.steps[0].n?s.t0:tE>0?tE:s.t0)*2?'ok':'warn','UPS battery autonomy '+s.upsMin+' min bridges generator start and transfer ('+s.t0+' s) with margin.','IEC 62040-3');
+    if(s.topo!=='online'&&cls.E>0)add('info','Transfer time of '+u.topo.n.toLowerCase()+' UPS is '+u.topo.tr+'; confirm critical loads tolerate it.','IEC 62040-3');
+  }
+  if(r.derate<1)add('info','Site derating applied: '+((1-r.derate)*100).toFixed(1)+' % (altitude '+(dAlt*100).toFixed(1)+' %, temperature '+(dTmp*100).toFixed(1)+' %). Confirm with the manufacturer.','ISO 8528-1');
+  if(s.rating!=='COP'&&r.loadKw>0.7)add('info','Running load is '+(r.loadKw*100).toFixed(0)+' % of '+s.rating+' kW rating: the 24 h average load should not exceed 70 % unless the manufacturer agrees.','ISO 8528-1');
+  r.overall=C.some(function(c){return c.st==='fail'})?'fail':C.some(function(c){return c.st==='warn'})?'warn':'ok';
+  return r;
+}
+</script>
+
+<script>
+(function(){
+var $=function(q,e){return (e||document).querySelector(q)},$$=function(q,e){return Array.prototype.slice.call((e||document).querySelectorAll(q))};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function f(x,d){return isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}):'–'}
+function L(n,kw,pf,step,cls,ups,motor,mkw,start){return{name:n,kw:kw,pf:pf,step:step,cls:cls,ups:!!ups,motor:!!motor,mkw:mkw||0,start:start||'dol'}}
+var PRE={
+ dc:[L('IT Load - Rack A',200,.9,1,'E',1),L('IT Load - Rack B',200,.9,1,'E',1),L('Network / Telecom',30,.9,1,'E',1),L('Security & Fire',10,.9,1,'E',1),
+     L('CRAC Units (Computer Room AC)',150,.85,2,'L',0,1,75,'vfd'),L('Chiller Plant',200,.85,2,'L',0,1,150,'vfd'),L('Cooling Towers',50,.85,3,'L',0,1,37,'vfd'),L('Office Areas & Lighting',25,.9,4,'O')],
+ hosp:[L('Life safety lighting & exit signs',60,.95,1,'E'),L('Fire alarm & communications',15,.9,1,'E'),L('Critical branch (OR / ICU)',180,.9,1,'E',1),
+     L('Medical gas & vacuum plant',45,.85,2,'L',0,1,37,'dol'),L('Elevators',90,.85,2,'L',0,1,75,'vfd'),L('Smoke control fans',55,.85,2,'L',0,1,45,'dol'),
+     L('HVAC equipment branch',220,.85,3,'O',0,1,160,'ss'),L('Kitchen & general services',60,.9,4,'O')],
+ comm:[L('Emergency & exit lighting',40,.95,1,'E'),L('Fire alarm & voice evacuation',10,.9,1,'E'),L('Fire pump',75,.85,1,'E',0,1,75,'sd'),
+     L('Smoke exhaust fans',45,.85,2,'L',0,1,37,'dol'),L('Elevators',60,.85,2,'L',0,1,45,'vfd'),L('Sump & sewage pumps',22,.85,3,'L',0,1,18.5,'dol'),
+     L('Server room',30,.9,3,'O',1),L('Tenant essential power',120,.9,4,'O')],
+ ind:[L('Emergency lighting',25,.95,1,'E'),L('Fire & gas / ESD systems',15,.9,1,'E',1),L('DCS & control systems',40,.9,1,'L',1),
+     L('Lube oil pumps',30,.85,2,'L',0,1,22,'dol'),L('Instrument air compressor',90,.85,2,'L',0,1,75,'sd'),
+     L('Cooling water pump',132,.86,3,'O',0,1,110,'ss'),L('Process trace heating',100,1,4,'O')]
+};
+var S={tag:'G-001',bldg:'',std:'700',V:400,ph:3,f:50,rating:'ESP',alt:0,amb:40,maxLoad:80,genPF:0.8,xd:20,dipLim:15,stepAcc:60,eff:93,t0:10,tStep:5,
+       fuel:'diesel',hrs:24,fMargin:10,upsOn:true,topo:'online',upsMin:10,upsPF:0.9,upsMargin:20,loads:JSON.parse(JSON.stringify(PRE.dc))};
+var DEF=JSON.parse(JSON.stringify(S)),gens=[S],cur=0;
+var STD=[['700','NEC 700','Emergency systems'],['701','NEC 701','Legally required standby'],['702','NEC 702','Optional standby'],['IEC','IEC 60364-5-56','Safety services']];
+var NOTE={ '700':'NFPA 70 Article 700 — life-safety loads: restore within 10 s, 2 h on-site fuel, emergency circuits have priority and their own transfer equipment.',
+  '701':'NFPA 70 Article 701 — loads required by code to aid fire-fighting, rescue and hazard control: restore within 60 s, 2 h on-site fuel.',
+  '702':'NFPA 70 Article 702 — owner-selected loads protecting business continuity and property: no mandated restoration time or fuel quantity.',
+  'IEC':'IEC 60364-5-56 — safety services classified by changeover time; operating duration and required class come from national regulations.'};
+function clsName(c){var iec=S.std==='IEC';return c==='E'?(iec?'Safety service':'Emergency (700)'):c==='L'?(iec?'Safety / statutory':'Legally required (701)'):(iec?'Standby (non-safety)':'Optional (702)')}
+
+/* ---------- inputs ---------- */
+function drawStd(){
+  $('#stds').innerHTML=STD.map(function(s){return'<button class="std'+(S.std===s[0]?' on':'')+'" data-std="'+s[0]+'"><b>'+s[1]+'</b><span>'+s[2]+'</span></button>'}).join('');
+  $('#stdNote').textContent=NOTE[S.std];
+}
+function drawParams(){$$('[data-k]').forEach(function(e){var k=e.dataset.k;if(e.type==='checkbox')e.checked=S[k];else e.value=S[k]})}
+function drawLoads(){
+  $('#loads tbody').innerHTML=S.loads.map(function(l,i){
+    var st='';for(var n=1;n<=8;n++)st+='<option'+(l.step===n?' selected':'')+'>'+n+'</option>';
+    var cl=['E','L','O'].map(function(c){return'<option value="'+c+'"'+(l.cls===c?' selected':'')+'>'+clsName(c)+'</option>'}).join('');
+    var sm=Object.keys(START).map(function(k){return'<option value="'+k+'"'+(l.start===k?' selected':'')+'>'+START[k].n+'</option>'}).join('');
+    return'<tr data-i="'+i+'"><td><input class="nm" data-f="name" value="'+esc(l.name)+'"></td>'+
+      '<td><input type="number" min="0" data-f="kw" value="'+l.kw+'"></td><td><input type="number" min="0.1" max="1" step="0.01" data-f="pf" value="'+l.pf+'"></td>'+
+      '<td><select data-f="step" style="min-width:56px">'+st+'</select></td><td><select data-f="cls">'+cl+'</select></td>'+
+      '<td class="c"><input type="checkbox" data-f="ups"'+(l.ups?' checked':'')+'></td><td class="c"><input type="checkbox" data-f="motor"'+(l.motor?' checked':'')+'></td>'+
+      '<td><input type="number" min="0" data-f="mkw" value="'+l.mkw+'"'+(l.motor?'':' disabled')+'></td><td><select data-f="start"'+(l.motor?'':' disabled')+'>'+sm+'</select></td>'+
+      '<td class="n" data-o="kva"></td><td class="n" data-o="sk"></td><td><button class="del noprint" title="Remove">×</button></td></tr>'}).join('');
+}
+document.addEventListener('input',onIn);document.addEventListener('change',onIn);
+function onIn(ev){
+  var e=ev.target;
+  if(e.dataset.k){var k=e.dataset.k;S[k]=e.type==='checkbox'?e.checked:(e.dataset.s?e.value:(parseFloat(e.value)||0));if(k==='tag')drawTabs();update();return}
+  if(e.dataset.f){var tr=e.closest('tr'),l=S.loads[+tr.dataset.i],k2=e.dataset.f;
+    l[k2]=e.type==='checkbox'?e.checked:(k2==='name'||k2==='cls'||k2==='start')?e.value:(k2==='step'?parseInt(e.value,10):(parseFloat(e.value)||0));
+    if(k2==='motor'){$('[data-f=mkw]',tr).disabled=!l.motor;$('[data-f=start]',tr).disabled=!l.motor;if(l.motor&&!l.mkw){l.mkw=l.kw;$('[data-f=mkw]',tr).value=l.kw}}
+    update()}
+}
+document.addEventListener('click',function(ev){
+  var e=ev.target.closest('button');if(!e)return;
+  if(e.dataset.g){if(ev.target.dataset.x){gens.splice(cur,1);activate(Math.min(cur,gens.length-1))}else activate(+e.dataset.g)}
+  else if(e.id==='addGen'){var g=JSON.parse(JSON.stringify(S)),n=gens.length+1;g.tag='G-'+('00'+n).slice(-3);g.loads=[L('New load',10,.9,1,'O')];gens.push(g);activate(gens.length-1)}
+  else if(e.dataset.std){S.std=e.dataset.std;drawStd();drawLoads();update()}
+  else if(e.dataset.p){S.loads=JSON.parse(JSON.stringify(PRE[e.dataset.p]));drawLoads();update()}
+  else if(e.id==='addBtn'){S.loads.push(L('New load',10,.9,1,'O'));drawLoads();update()}
+  else if(e.classList.contains('del')){S.loads.splice(+e.closest('tr').dataset.i,1);drawLoads();update()}
+  else if(e.id==='printBtn'||e.id==='pvPrint'){printAll()}
+  else if(e.id==='pvBtn'){document.body.classList.add('preview');window.scrollTo(0,0)}
+  else if(e.id==='pvClose'){document.body.classList.remove('preview')}
+  else if(e.id==='saveBtn'){saveProject()}
+  else if(e.id==='openBtn'){$('#openFile').click()}
+  else if(e.id==='logoBtn'){$('#logoFile').click()}
+  else if(e.id==='dbBtn'){drawDb();$('#dbModal').classList.add('on')}
+  else if(e.id==='dbClose'){$('#dbModal').classList.remove('on')}
+  else if(e.id==='themeBtn'){var d=document.documentElement;d.dataset.theme=d.dataset.theme!=='dark'?'dark':'light'}
+  else if(e.id==='csvBtn'){copyCsv()}
+});
+
+/* ---------- charts ---------- */
+function stepChart(r){
+  var W=720,H=250,l=52,rt=14,t=14,b=34,st=r.steps;if(!st.length)return'';
+  var tEnd=st[st.length-1].t+Math.max(S.tStep,2),ym=Math.max(r.capKva,st.reduce(function(m,x){return Math.max(m,x.peak)},0))*1.1||1;
+  var X=function(v){return l+(W-l-rt)*v/tEnd},Y=function(v){return H-b-(H-t-b)*v/ym},o='';
+  for(var i=0;i<=4;i++){var v=ym*i/4;o+='<line x1="'+l+'" x2="'+(W-rt)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+f(v)+'</text>'}
+  var p='M'+X(0)+' '+Y(0),prev=0;
+  st.forEach(function(x){p+=' H'+X(x.t)+' V'+Y(x.cumKva);prev=x.cumKva});p+=' H'+X(tEnd);
+  o+='<path d="'+p+' V'+Y(0)+' Z" fill="var(--acc)" opacity=".15"/><path d="'+p+'" fill="none" stroke="var(--acc)" stroke-width="2"/>';
+  st.forEach(function(x){
+    o+='<line x1="'+X(x.t)+'" x2="'+X(x.t)+'" y1="'+Y(x.before)+'" y2="'+Y(x.peak)+'" stroke="var(--warn)" stroke-width="2"/><circle cx="'+X(x.t)+'" cy="'+Y(x.peak)+'" r="3.5" fill="var(--warn)"/>'+
+       '<text x="'+X(x.t)+'" y="'+(H-b+14)+'" text-anchor="middle">'+f(x.t,1)+' s</text><text x="'+(X(x.t)+6)+'" y="'+(Y(x.cumKva)-6)+'">Step '+x.n+'</text>'});
+  o+='<line x1="'+l+'" x2="'+(W-rt)+'" y1="'+Y(r.capKva)+'" y2="'+Y(r.capKva)+'" stroke="var(--bad)" stroke-dasharray="6 4"/>'+
+     '<line x1="'+l+'" x2="'+(W-rt)+'" y1="'+Y(r.capKva*S.maxLoad/100)+'" y2="'+Y(r.capKva*S.maxLoad/100)+'" stroke="var(--ok)" stroke-dasharray="3 4"/>'+
+     '<text x="'+X(0)+'" y="'+(H-b+14)+'" text-anchor="middle">0</text><text x="'+(W-rt)+'" y="'+(H-4)+'" text-anchor="end">time after normal-supply failure</text><text x="'+(l+5)+'" y="11">kVA</text>';
+  return'<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Load pickup sequence">'+o+'</svg>'+
+   '<div class="lg"><span><i style="background:var(--acc)"></i>Running kVA</span><span><i style="background:var(--warn)"></i>Transient peak at pickup</span><span><i style="background:var(--bad)"></i>Site-derated capacity</span><span><i style="background:var(--ok)"></i>Max. loading limit</span></div>';
+}
+function dipChart(r){
+  var W=340,H=210,l=40,rt=10,t=12,b=30,st=r.steps;if(!st.length)return'';
+  var ym=Math.max(S.dipLim*1.3,r.maxDip*120),bw=Math.min(46,(W-l-rt)/st.length*0.55),o='';
+  var Y=function(v){return H-b-(H-t-b)*v/ym};
+  for(var i=0;i<=4;i++){var v=ym*i/4;o+='<line x1="'+l+'" x2="'+(W-rt)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(l-5)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+f(v)+'%</text>'}
+  st.forEach(function(x,i){var cx=l+(W-l-rt)*(i+0.5)/st.length,d=x.dip*100;
+    o+='<rect x="'+(cx-bw/2)+'" y="'+Y(d)+'" width="'+bw+'" height="'+(Y(0)-Y(d))+'" rx="3" fill="var('+(d<=S.dipLim?'--ok':'--bad')+')"/><text x="'+cx+'" y="'+(Y(d)-5)+'" text-anchor="middle">'+f(d,1)+'%</text><text x="'+cx+'" y="'+(H-b+14)+'" text-anchor="middle">Step '+x.n+'</text>'});
+  o+='<line x1="'+l+'" x2="'+(W-rt)+'" y1="'+Y(S.dipLim)+'" y2="'+Y(S.dipLim)+'" stroke="var(--bad)" stroke-dasharray="6 4"/><text x="'+(W-rt)+'" y="'+(Y(S.dipLim)-5)+'" text-anchor="end">limit '+S.dipLim+'%</text>';
+  return'<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Voltage dip per step">'+o+'</svg>';
+}
+function fuelChart(r){
+  var W=340,H=220,l=44,rt=40,t=26,b=30,c=r.curve,cm=c[c.length-1].c*1.1||1,hm=c[0].h*1.1||1,o='';
+  var X=function(p){return l+(W-l-rt)*(p-25)/75},Y1=function(v){return H-b-(H-t-b)*v/cm},Y2=function(v){return H-b-(H-t-b)*v/hm};
+  for(var i=0;i<=4;i++){var y=H-b-(H-t-b)*i/4;o+='<line x1="'+l+'" x2="'+(W-rt)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(l-5)+'" y="'+(y+4)+'" text-anchor="end">'+f(cm*i/4)+'</text><text x="'+(W-rt+5)+'" y="'+(y+4)+'">'+f(hm*i/4)+'</text>'}
+  [25,50,75,100].forEach(function(p){o+='<text x="'+X(p)+'" y="'+(H-b+14)+'" text-anchor="middle">'+p+'%</text>'});
+  o+='<polyline fill="none" stroke="var(--acc)" stroke-width="2" points="'+c.map(function(d){return X(d.p)+','+Y1(d.c)}).join(' ')+'"/>'+
+     '<polyline fill="none" stroke="var(--ok)" stroke-width="2" points="'+c.map(function(d){return X(d.p)+','+Y2(d.h)}).join(' ')+'"/>';
+  var lp=Math.min(Math.max(r.loadKw*r.derate*100,25),100);
+  o+='<line x1="'+X(lp)+'" x2="'+X(lp)+'" y1="'+t+'" y2="'+(H-b)+'" stroke="var(--warn)" stroke-dasharray="4 3"/><text x="'+l+'" y="10" text-anchor="end">'+r.fuel.u+'/h</text><text x="'+(W-rt)+'" y="10">h</text>';
+  return'<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Fuel consumption and autonomy">'+o+'</svg>'+
+   '<div class="lg"><span><i style="background:var(--acc)"></i>Consumption</span><span><i style="background:var(--ok)"></i>Autonomy on selected tank</span><span><i style="background:var(--warn)"></i>Design load</span></div>';
+}
+
+/* ---------- render ---------- */
+var R;
+function update(){
+  R=calc(S);var r=R,i;
+  $$('#loads tbody tr').forEach(function(tr,i){var l=r.loads[i];if(!l)return;$('[data-o=kva]',tr).innerHTML='<span class="cv">'+f(l.kva,1)+'</span>';$('[data-o=sk]',tr).innerHTML=l.startKva?'<span class="cv">'+f(l.startKva,1)+'</span>':'–'});
+  ['tkw','tkva','tpf'].forEach(function(k,i){$('#'+k).innerHTML='<span class="cv">'+[f(r.P,1),f(r.S,1),f(r.pf,2)][i]+'</span>'});
+  var h='',ft=r.fuel,u=r.ups,genTxt=(r.units>1?r.units+' × ':'')+f(r.unit)+' kVA';
+  h+='<div class="tiles">'+
+   tile('Connected load',f(r.P)+' kW',f(r.S)+' kVA @ '+f(r.pf,2)+' PF')+
+   tile('Generator'+(S.tag?' '+esc(S.tag):''),genTxt,f(r.genKw)+' kW · '+S.rating+' · '+S.f+' Hz',1)+
+   tile('Loading',f(r.loading*100,1)+' %',f(r.GP)+' kW / '+f(r.GS)+' kVA on set')+
+   tile('ATS rating',r.ats?f(r.ats)+' A':'> 6300 A',f(r.genI)+' A generator FLC · '+S.V+' V '+S.ph+'ph')+
+   tile('UPS',u?(u.units>1?u.units+' × ':'')+f(u.rating)+' kVA':'None',u?f(u.p)+' kW load · '+S.upsMin+' min':'no UPS-backed loads')+
+   tile('Fuel tank',f(r.tank)+' '+ft.u,f(r.rate,1)+' '+ft.u+'/h · '+S.hrs+' h + '+S.fMargin+' %')+'</div>';
+  var bt={ok:'Design OK',warn:'Design OK — review the notes below',fail:'Design does not comply — see failed checks'}[r.overall];
+  h+='<div class="banner '+r.overall+'">'+(r.overall==='ok'?'✓':'!')+' '+bt+'<span>'+(S.std==='IEC'?'IEC 60364-5-56':'NEC / NFPA 70, Article '+S.std)+'</span></div>';
+  // checks + sizing
+  h+='<div class="two"><div class="card"><h2>Compliance checks</h2>'+r.checks.map(function(c){return'<div class="chk"><span class="pill '+c.st+'">'+{ok:'PASS',warn:'REVIEW',fail:'FAIL',info:'NOTE'}[c.st]+'</span><div>'+esc(c.tx)+'</div><span class="ref">'+esc(c.ref)+'</span></div>'}).join('')+'</div>';
+  h+='<div class="card"><h2>Generator sizing criteria</h2><table><thead><tr><th>Criterion</th><th>Basis</th><th class="n">Required kVA</th></tr></thead><tbody>'+
+     r.crit.map(function(c,i){return'<tr><td'+(i===r.gov?' class="gov"':'')+'>'+c.k+(i===r.gov?' — governs':'')+'</td><td><code>'+c.f+'</code></td><td class="n">'+f(c.v)+'</td></tr>'}).join('')+
+     '</tbody><tfoot><tr><td colspan="2">Selected standard rating</td><td class="n">'+genTxt+'</td></tr></tfoot></table>'+
+     '<div style="margin:14px 0 6px;font-size:12px;color:var(--mut)">Loading on site-derated capacity ('+f(r.capKva)+' kVA / '+f(r.capKw)+' kW, derate '+f(r.derate*100,1)+' %)</div>'+
+     '<div class="bar"><div style="width:'+Math.min(r.loading*100,100)+'%;background:var('+(r.loading*100<=S.maxLoad+0.01?'--ok':'--bad')+')"></div></div>'+
+     '<div class="lg"><span>kVA loading '+f(r.loadKva*100,1)+' %</span><span>kW loading '+f(r.loadKw*100,1)+' %</span><span>limit '+S.maxLoad+' %</span></div>'+
+     '<div style="margin:14px 0 6px;font-size:12px;color:var(--mut)">Load classification (connected kW)</div><div class="bar">'+
+     ['E','L','O'].map(function(c){return'<div style="width:'+(r.P?r.cls[c]/r.P*100:0)+'%;background:var(--c'+c+')"></div>'}).join('')+'</div><div class="lg">'+
+     ['E','L','O'].map(function(c){return'<span><i style="background:var(--c'+c+')"></i>'+clsName(c)+': '+f(r.cls[c])+' kW</span>'}).join('')+'</div></div></div>';
+  // sequence
+  h+='<div class="card"><h2>Load pickup sequence</h2>'+stepChart(r)+'<div class="tw" style="margin-top:10px"><table><thead><tr><th>Step</th><th class="n">t (s)</th><th>Loads</th><th class="n">Step kW</th><th class="n">% of gen kW</th><th class="n">Cum. kW</th><th class="n">Cum. kVA</th><th class="n">Applied kVA</th><th class="n">Dip %</th><th class="c">Status</th></tr></thead><tbody>'+
+    r.steps.map(function(x){return'<tr><td>'+x.n+'</td><td class="n">'+f(x.t,1)+'</td><td>'+x.loads.map(function(l){return'<span class="tag '+(l.isUps?'U':l.cls)+'">'+(l.isUps?'UPS':l.cls)+'</span> '+esc(l.name)}).join('<br>')+'</td><td class="n">'+f(x.kw,1)+'</td><td class="n">'+f(x.stepPct*100)+'</td><td class="n">'+f(x.cumKw,1)+'</td><td class="n">'+f(x.cumKva,1)+'</td><td class="n">'+f(x.trans,1)+'</td><td class="n">'+f(x.dip*100,1)+'</td><td class="c"><span class="pill '+(x.ok?'ok':'fail')+'">'+(x.ok?'OK':'FAIL')+'</span></td></tr>'}).join('')+
+    '</tbody></table></div><div class="note">Applied kVA = block kVA of the step, with motor starting kVA in place of motor running kVA. E / L / O = load classification; UPS = rectifier input.</div></div>';
+  // dip, fuel, ups
+  h+='<div class="cols" style="margin-bottom:14px"><div class="card"><h2>Transient voltage dip</h2>'+dipChart(r)+'</div>'+
+     '<div class="card"><h2>Fuel — '+ft.n+'</h2>'+fuelChart(r)+'<div class="kv" style="margin-top:8px"><div>Consumption at design load</div><div>'+f(r.rate,1)+' '+ft.u+'/h</div><div>Consumption at 100 % rating</div><div>'+f(r.rateFull,1)+' '+ft.u+'/h</div><div>Tank for '+S.hrs+' h + '+S.fMargin+' % margin</div><div>'+f(r.tank)+' '+ft.u+'</div><div>Autonomy at 100 % rating</div><div>'+f(r.autAtFull,1)+' h</div><div>2 h full-demand minimum (NEC 700/701)</div><div>'+f(r.tank2h)+' '+ft.u+'</div></div></div>'+
+     '<div class="card"><h2>UPS</h2>'+(u?'<div class="kv"><div>Topology</div><div>'+u.topo.n+'</div><div>Critical load</div><div>'+f(u.p,1)+' kW / '+f(u.s,1)+' kVA</div><div>Required incl. '+S.upsMargin+' % margin</div><div>'+f(u.req,1)+' kVA</div><div>Selected rating</div><div>'+(u.units>1?u.units+' × ':'')+f(u.rating)+' kVA / '+f(u.rkw)+' kW</div><div>UPS loading</div><div>'+f(u.load*100,1)+' %</div><div>Transfer time</div><div>'+u.topo.tr+'</div><div>Efficiency (typical)</div><div>'+f(u.eff*100)+' %</div><div>Input to generator (losses + 10 % recharge)</div><div>'+f(u.inKw,1)+' kW / '+f(u.inKva,1)+' kVA</div><div>Battery DC power</div><div>'+f(u.dcKw,1)+' kW</div><div>Battery energy for '+S.upsMin+' min</div><div>'+f(u.kwh,1)+' kWh</div></div><div class="note">Battery energy includes 1.25 ageing and 1.10 design factors (IEEE 485 practice). High-rate discharge needs the battery maker’s constant-power tables for the final cell selection.</div>':'<div class="note">No UPS-backed loads. Tick “UPS installed” and the UPS box on the loads that need no-break supply.</div>')+'</div></div>';
+  $('#out').innerHTML=h;
+  // method
+  var k3=S.ph==3?'√3 × ':'';
+  $('#method').innerHTML='<ol>'+
+   '<li>Load kVA = kW / PF; kvar = kW × tan(cos⁻¹ PF). Totals are vector sums: <code>S = √(ΣP² + ΣQ²)</code> = √('+f(r.P)+'² + '+f(r.Q)+'²) = '+f(r.S,1)+' kVA.</li>'+
+   (u?'<li>UPS rating ≥ max(S, P / PF<sub>out</sub>) × (1 + margin) = '+f(u.req,1)+' kVA → '+(u.units>1?u.units+' × ':'')+f(u.rating)+' kVA. Generator sees UPS input = P / η + 10 % × rated kW (battery recharge) = '+f(u.inKw,1)+' kW at PF '+f(u.ipf,2)+'.</li>':'')+
+   '<li>Load on generator: P = '+f(r.GP,1)+' kW, S = '+f(r.GS,1)+' kVA.</li>'+
+   '<li>Site derating = (1 − 4 %/300 m above 1000 m) × (1 − 2 %/5 °C above 40 °C) = '+f(r.derate,3)+'.</li>'+
+   '<li>Motor starting kVA = multiplier × motor kW / (η × PF). Applied kVA per step replaces motor running kVA with starting kVA.</li>'+
+   '<li>Voltage dip = <code>SkVA × X′d / (G + SkVA × X′d)</code>, G = generator kVA. Worst step: '+f(r.maxDip*100,1)+' %.</li>'+
+   '<li>Required kVA = largest of the four criteria ('+f(r.req)+' kVA, governed by “'+r.crit[r.gov].k.toLowerCase()+'”) → next standard rating '+genTxt+'.</li>'+
+   '<li>Generator full-load current = kVA × 1000 / ('+k3+'V) = '+f(r.genI)+' A → ATS '+(r.ats?f(r.ats)+' A':'above 6300 A')+'. Check ATS withstand/closing rating against the available fault current separately.</li>'+
+   '<li>Fuel rate = a × rated kW + b × load kW (a = '+ft.a+', b = '+ft.b+' '+ft.u+'/kWh) = '+f(r.rate,1)+' '+ft.u+'/h; tank = rate × hours × (1 + margin) = '+f(r.tank)+' '+ft.u+'.</li>'+
+   '<li>Step n is energised at t = (start + transfer time) + (n − 1) × interval, compared with 10 s (Art. 700) and 60 s (Art. 701) or classified per IEC 60364-5-56.</li></ol>';
+}
+function tile(k,v,s,hl){return'<div class="tile'+(hl?' hl':'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>'}
+function copyCsv(){
+  var r,q=function(s){return'"'+String(s).replace(/"/g,'""')+'"'},o=[];
+  o.push(['Generator Sizing Calculation']);o.push(['Project No.',$('#pj').value,'Doc. No.',$('#dn').value,'Rev',$('#rev').value,'Date',$('#dt').value,'Status',$('#stt').value]);o.push(['Prepared',$('#by').value,'Checked',$('#chk').value,'Approved',$('#app').value,'Discipline',$('#dis').value]);
+  var keepS=S;gens.forEach(function(g){S=g;r=calc(S);o.push([]);o.push(['Generator tag',S.tag,'Building no.',S.bldg,'Voltage',S.V,'Phases',S.ph,'Hz',S.f]);
+  o.push(['Standard',S.std==='IEC'?'IEC 60364-5-56':'NEC Article '+S.std]);o.push([]);
+  o.push(['Load','kW','PF','kVA','Step','Class','UPS','Motor kW','Start','Start kVA']);
+  r.loads.forEach(function(l,i){var s=S.loads[i];o.push([l.name,l.kw,l.pf,l.kva.toFixed(1),l.step,l.cls,l.ups?'Y':'N',s.motor?s.mkw:'',s.motor?START[s.start].n:'',l.startKva?l.startKva.toFixed(1):''])});
+  o.push([]);o.push(['Generator kVA',r.gen,'Units',r.units,'Loading %',(r.loading*100).toFixed(1),'ATS A',r.ats||'']);
+  o.push(['Fuel tank',r.tank.toFixed(0),r.fuel.u,'Rate/h',r.rate.toFixed(1)]);
+  if(r.ups)o.push(['UPS kVA',r.ups.rating*r.ups.units,'Battery kWh',r.ups.kwh.toFixed(1)]);
+  o.push([]);o.push(['Step','t (s)','Step kW','Cum kVA','Applied kVA','Dip %']);
+  r.steps.forEach(function(x){o.push([x.n,x.t,x.kw.toFixed(1),x.cumKva.toFixed(1),x.trans.toFixed(1),(x.dip*100).toFixed(1)])});
+  o.push([]);r.checks.forEach(function(c){o.push([c.st.toUpperCase(),c.tx,c.ref])});});S=keepS;
+  download('\ufeff'+o.map(function(a){return a.map(q).join(',')}).join('\r\n'),fname('csv'),'text/csv');
+}
+function fname(ext){return(($('#dn').value||$('#pj').value||'Generator_Sizing').replace(/[^\w\-]+/g,'_'))+'.'+ext}
+function download(txt,name,type){var a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)}
+function saveProject(){download(JSON.stringify({app:'IPH Generator Sizing',version:2,project:PF.reduce(function(o,k){o[k]=$('#'+k).value;return o},{logo:$('#logo').src}),gens:gens},null,1),fname('json'),'application/json')}
+$('#openFile').addEventListener('change',function(ev){var fl=ev.target.files[0];if(!fl)return;var rd=new FileReader();
+  rd.onload=function(){try{var d=JSON.parse(rd.result),src=Array.isArray(d.gens)?d.gens:(d.inputs?[d.inputs]:null);if(!src||!src.length)throw 0;
+    gens=src.map(norm);var pr=d.project||{};PF.forEach(function(k){if(pr[k]!=null)$('#'+k).value=pr[k]});if(/^data:image\//.test(pr.logo||''))$('#logo').src=pr.logo;
+    activate(0)}catch(e){$('#out').insertAdjacentHTML('afterbegin','<div class="banner fail">! That file is not a valid project file for this calculator.</div>')}
+    ev.target.value=''};rd.readAsText(fl)});
+var PF=['pj','dn','rev','dt','stt','by','chk','app','dis'];
+$('#logoFile').addEventListener('change',function(ev){var fl=ev.target.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){$('#logo').src=rd.result};rd.readAsDataURL(fl);ev.target.value=''});
+function drawDb(){
+  var chips=function(a,u){return'<div style="display:flex;flex-wrap:wrap;gap:5px">'+a.map(function(x){return'<code>'+x+u+'</code>'}).join('')+'</div>'};
+  $('#dbBody').innerHTML='<h3>Standard generator ratings (kVA)</h3>'+chips(GEN_SIZES,'')+'<h3>Standard UPS ratings (kVA)</h3>'+chips(UPS_SIZES,'')+'<h3>Standard ATS ratings (A)</h3>'+chips(ATS_SIZES,'')+
+   '<h3>Motor starting kVA multipliers</h3><table><thead><tr><th>Method</th><th class="n">× motor full-load kVA</th></tr></thead><tbody>'+Object.keys(START).map(function(k){return'<tr><td>'+START[k].n+'</td><td class="n">'+START[k].m+'</td></tr>'}).join('')+'</tbody></table>'+
+   '<h3>Fuel consumption model (rate = a × rated kW + b × load kW)</h3><table><thead><tr><th>Fuel</th><th>Unit</th><th class="n">a</th><th class="n">b</th><th class="n">At 100 % (per kWh)</th></tr></thead><tbody>'+Object.keys(FUEL).map(function(k){var x=FUEL[k];return'<tr><td>'+x.n+'</td><td>'+x.u+'/h</td><td class="n">'+x.a+'</td><td class="n">'+x.b+'</td><td class="n">'+(x.a+x.b).toFixed(3)+' '+x.u+'</td></tr>'}).join('')+'</tbody></table>'+
+   '<h3>UPS topologies</h3><table><thead><tr><th>Topology</th><th class="n">Efficiency</th><th class="n">Input PF</th><th>Transfer time</th></tr></thead><tbody>'+Object.keys(TOPO).map(function(k){var x=TOPO[k];return'<tr><td>'+x.n+'</td><td class="n">'+(x.eff*100)+' %</td><td class="n">'+(x.ipf||'load PF')+'</td><td>'+x.tr+'</td></tr>'}).join('')+'</tbody></table>'+
+   '<div class="note">Typical values for preliminary sizing. Replace with manufacturer data for final design.</div>';
+}
+$('#by').value='JRB';try{$('#dt').value=new Date().toISOString().slice(0,10)}catch(e){}
+function drawTabs(){
+  $('#tabs').innerHTML=gens.map(function(g,i){return'<button class="tab'+(i===cur?' on':'')+'" data-g="'+i+'">'+esc(g.tag||('Generator '+(i+1)))+(i===cur&&gens.length>1?'<span data-x="1" title="Remove this generator">×</span>':'')+'</button>'}).join('')+'<button id="addGen">+ Add generator</button>';
+}
+function activate(i){cur=Math.max(0,Math.min(i,gens.length-1));S=gens[cur];drawTabs();drawStd();drawParams();drawLoads();update()}
+function norm(src){
+  var g=JSON.parse(JSON.stringify(DEF));Object.keys(g).forEach(function(k){if(k!=='loads'&&src[k]!=null&&typeof src[k]===typeof g[k])g[k]=src[k]});
+  g.loads=(Array.isArray(src.loads)?src.loads:[]).map(function(l){return L(String(l.name||''),+l.kw||0,+l.pf||1,parseInt(l.step,10)||1,RANK[l.cls]!=null?l.cls:'O',l.ups,l.motor,+l.mkw||0,START[l.start]?l.start:'dol')});
+  if(!FUEL[g.fuel])g.fuel='diesel';if(!TOPO[g.topo])g.topo='online';if(!/^(700|701|702|IEC)$/.test(g.std))g.std='700';if(!/^(ESP|PRP|COP)$/.test(g.rating))g.rating='ESP';
+  return g}
+function printAll(){
+  var old=$('#printAll');if(old)old.remove();document.body.classList.remove('pall');
+  if(gens.length>1){var keep=cur,box=document.createElement('div');box.id='printAll';
+    gens.forEach(function(g,i){activate(i);box.appendChild($('.wrap').cloneNode(true))});activate(keep);
+    document.body.appendChild(box);document.body.classList.add('pall')}
+  window.print();
+}
+window.addEventListener('afterprint',function(){var b=$('#printAll');if(b)b.remove();document.body.classList.remove('pall')});
+activate(0);
+})();
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body>
+</html>

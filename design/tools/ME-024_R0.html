@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nozzle Reinforcement & Saddle Support (Zick)</title>
+<meta name="claude:search" content="Nozzle reinforcement and saddle support calculator for horizontal pressure vessels. Area-replacement check to ASME Section VIII Division 1 UG-37 with optional reinforcing pad, and Zick analysis of longitudinal bending, tangential shear and circumferential stress at the saddle horn. A navy and copper calculation sheet with a nozzle section showing the reinforcement areas and a vessel on saddles you can drag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#e6e9ee; --paper:#ffffff; --ink:#16202c; --ink-2:#56606e; --rule:#cfd5de; --field:#f4f6f9;
+  --navy:#1d3557; --navy-ink:#ffffff; --copper:#b5652b; --copper-soft:#f6e6d9;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46; --fluid:#5b9bd0; --fluid-soft:#d6e8f6; --steel:#8894a3;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --fluid:#4f8fc4; --fluid-soft:#1c3448; --steel:#7c8a9c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --fluid:#4f8fc4; --fluid-soft:#1c3448; --steel:#7c8a9c; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding:20px 16px 48px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0;flex:1 1 260px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:1.2em}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input.co-txt{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+section{display:grid;gap:10px;min-width:0}
+#figs>div,#tables>div,#refs>div,section>*{min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0;align-content:start}
+fieldset.c3{grid-template-columns:1fr 1fr 1fr}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink)}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.sel td{background:var(--sel);font-weight:600}
+tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+.src{color:var(--ink-2);font-size:11px}
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.result.inc{border-color:var(--warn);background:var(--warn-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg);white-space:nowrap}
+.result.fail .stamp{color:var(--bad)}
+.result.inc .stamp{color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:-1px;display:grid;gap:2px;min-width:0;align-content:start}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.flags li.good{border-left-color:var(--ok);background:var(--ok-bg)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto;white-space:pre-wrap}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+.chart{border:1px solid var(--rule);background:var(--paper);padding:6px 8px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:560px;height:auto;touch-action:pan-y;font-family:var(--f-body)}
+.chart svg text{font-size:11px;fill:var(--ink);user-select:none;-webkit-user-select:none}
+.chart svg [data-drag]{cursor:grab;touch-action:none}
+.chart svg [data-set]{cursor:pointer}
+.chart svg [data-tip]:hover{filter:brightness(1.15)}
+body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px}
+.sl{display:grid;gap:2px;min-width:0}
+.sl label{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--ink-2);font-weight:500}
+.sl label b{font:600 12px var(--f-mono);color:var(--copper)}
+.sl input{width:100%;accent-color:var(--copper);margin:0}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--paper);font-size:11.5px;padding:5px 8px;border-radius:4px;max-width:260px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media (max-width:620px){
+  .groups{grid-template-columns:1fr}.sliders{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}.desig{font-size:20px}
+}
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{--ground:#fff;--paper:#fff;--ink:#16202c;--ink-2:#56606e;--rule:#cfd5de;--field:#f4f6f9;--navy:#1d3557;--copper:#b5652b;--copper-soft:#f6e6d9;--ok:#1d7a46;--ok-bg:#dff3e7;--warn:#9a6200;--warn-bg:#fdf0d2;--bad:#b42a2a;--bad-bg:#fbe1df;--sel:#e5f4ea;--sel-line:#1d7a46;--fluid:#5b9bd0;--fluid-soft:#d6e8f6;--steel:#8894a3;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#fff}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,.screen-only,.tabs,#tip{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:7px}
+  section,fieldset,.result,.tb,tr,.chart{break-inside:avoid}
+  section{gap:4px}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.6pt;line-height:1.25}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}td,th{padding:2px 5px}
+  .groups{gap:6px}.gcol{gap:6px}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  .f label{font-size:7.6pt}
+  .f .ro{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  legend{font-size:7.5pt}h1{font-size:13.5pt}
+  .tb-co input.co-txt{font-size:15pt}.tb-co .logo{max-height:17mm}
+  .tb-main{padding:6px 12px;gap:2px}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}.tb-meta label{font-size:7.6pt}.tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}.tb-f label{font-size:6.8pt}.tb-f input{font-size:8.6pt}
+  .res-head{padding:5px 12px 4px}.res-label{font-size:7pt}
+  .kpi{padding:3px 8px;gap:0}.kpi .k{font-size:6.6pt}.kpi .v{font-size:10.5pt}.kpi .s{font-size:7pt}
+  .desig{font-size:16pt}.desig small{font-size:8pt;margin-top:1px}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .flags{display:block}.flags li{padding:2px 6px;font-size:7.4pt;line-height:1.3;margin-bottom:3px}
+  .sh{padding:3px 8px}.sh b{font-size:10pt}.sh span{font-size:7.5pt}
+  .subh b{font-size:7.8pt}.subh span{font-size:7.5pt}.src{font-size:7pt}
+  .chip{font-size:6.8pt;padding:1px 5px}.foot{font-size:7.5pt;padding-top:4px}
+  .formula{font-size:7.4pt;padding:4px 8px}.notes{font-size:7.6pt;gap:2px}
+  .chart{padding:2px 6px;overflow:visible}.chart svg{min-width:0;max-height:92mm}
+  .tblwrap{overflow:visible}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+
+</style></head><body>
+<div class="wrap" id="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint"></div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnCopy" type="button">Copy results</button>
+      <button id="btnPrint" class="pri" type="button">Print / Save PDF</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCalc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tabRef" aria-selected="false">Reference data</button>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" id="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" id="lgUp">Upload logo</button><button type="button" id="lgRm" hidden>Remove logo</button><input type="file" id="lgFile" accept="image/*" hidden></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Pressure Vessels</div>
+        <h1>Nozzle Reinforcement & Saddle Support (Zick)</h1>
+        <div class="src">Perform area-replacement nozzle checks and Zick stress analysis for horizontal pressure vessel saddles</div>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-J-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+    <section><div class="sh"><b>1 · Design inputs</b><span id="s1sub"></span></div><div class="groups" id="groups"></div></section>
+    <section><div class="sh"><b>2 · Result</b><span id="s2sub"></span></div>
+      <div class="result" id="result"><div class="res-head"><div><div class="res-label" id="resLabel"></div><div class="desig" id="desig"></div></div><div class="stamp" id="stamp"></div></div><div class="kpis" id="kpis"></div></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+    <section><div class="sh"><b>3 · Interactive figure</b><span id="s3sub"></span></div><div id="figs" style="display:grid;gap:10px"></div><div class="sliders screen-only" id="sliders"></div></section>
+    <section><div class="sh"><b>4 · Calculation detail</b><span>Step values and checks</span></div><div id="tables" style="display:grid;gap:12px"></div></section>
+    <section><div class="sh"><b>5 · Basis and notes</b><span>ASME BPVC Sec VIII Div. 1</span></div><div class="formula" id="formula"></div><ol class="notes" id="notes"></ol></section>
+    <div class="foot"><span>Nozzle Reinforcement & Saddle Support (Zick) · ASME BPVC Sec VIII Div. 1</span><span>Engineering aid. Verify against the controlled standard and vendor data before issue.</span></div>
+  </article>
+
+  <article class="sheet" id="refSheet" hidden>
+    <section><div class="sh"><b>Reference data</b><span>ASME BPVC Sec VIII Div. 1</span></div><div id="refs" style="display:grid;gap:14px"></div></section>
+    <div class="foot"><span>Nozzle Reinforcement & Saddle Support (Zick) · reference data</span><span>Typical values for screening; confirm against the licensed standard or manufacturer.</span></div>
+  </article>
+</div>
+<div id="tip" hidden></div>
+<script>
+/* helpers shared by every tool */
+const C={navy:'var(--navy)',cu:'var(--copper)',cus:'var(--copper-soft)',ink:'var(--ink)',ink2:'var(--ink-2)',rule:'var(--rule)',ok:'var(--ok)',okb:'var(--ok-bg)',bad:'var(--bad)',badb:'var(--bad-bg)',warn:'var(--warn)',warnb:'var(--warn-bg)',field:'var(--field)',paper:'var(--paper)',fl:'var(--fluid)',fls:'var(--fluid-soft)',st:'var(--steel)',none:'none'};
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const lg=Math.log10;
+function fx(x,d){if(!isFinite(x))return '–';return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function sig(x,n){if(!isFinite(x))return '–';if(x===0)return '0';n=n||3;const a=Math.abs(x);if(a>=1e6||a<1e-3)return x.toExponential(n-1).replace('e+','E').replace('e','E');const d=Math.max(0,n-1-Math.floor(lg(a)));return x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0})}
+function sci(x,n){if(!isFinite(x))return '–';return x.toExponential(n==null?2:n).replace('e+','E').replace('e','E')}
+const CH=(cls,t)=>`<span class="chip ${cls}">${t}</span>`;
+const PF=(ok,a,b)=>CH(ok?'ok':'bad',ok?(a||'OK'):(b||'FAIL'));
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||80);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+function need(v,ids){ids.forEach(i=>{if(!(isFinite(v[i])))throw new Error('Enter a number for every input ('+i+').')})}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let _cp=0;
+const S={
+ at(o){o=o||{};let s='';const st=[];if(o.f!==undefined)st.push('fill:'+o.f);if(o.s)st.push('stroke:'+o.s);if(o.sw)st.push('stroke-width:'+o.sw);if(o.d)st.push('stroke-dasharray:'+o.d);if(o.o!=null)st.push('opacity:'+o.o);if(o.fo!=null)st.push('fill-opacity:'+o.fo);if(o.css)st.push(o.css);if(st.length)s+=` style="${st.join(';')}"`;if(o.tip)s+=` data-tip="${esc(o.tip)}"`;if(o.set)s+=` data-set="${o.set}"`;if(o.x)s+=' '+o.x;return s},
+ r(x,y,w,h,o){o=o||{};return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0,w).toFixed(1)}" height="${Math.max(0,h).toFixed(1)}"${o.rx?` rx="${o.rx}"`:''}${S.at(Object.assign({f:'none'},o))}/>`},
+ l(x1,y1,x2,y2,o){return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"${S.at(Object.assign({s:C.ink,sw:1},o))}/>`},
+ c(x,y,r,o){return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"${S.at(Object.assign({f:'none'},o))}/>`},
+ p(d,o){return `<path d="${d}"${S.at(Object.assign({f:'none'},o))}/>`},
+ t(x,y,s,o){o=o||{};const st=[];if(o.f)st.push('fill:'+o.f);if(o.sz)st.push('font-size:'+o.sz+'px');if(o.w)st.push('font-weight:'+o.w);if(o.mono)st.push('font-family:var(--f-mono)');return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${o.a||'start'}"${st.length?` style="${st.join(';')}"`:''}${o.tip?` data-tip="${esc(o.tip)}"`:''}${o.rot?` transform="rotate(${o.rot} ${x.toFixed(1)} ${y.toFixed(1)})"`:''}>${s}</text>`},
+ arrow(x1,y1,x2,y2,o){o=Object.assign({s:C.ink,sw:1.4},o);const a=Math.atan2(y2-y1,x2-x1),h=o.h||7;return S.l(x1,y1,x2,y2,o)+S.p(`M${x2.toFixed(1)},${y2.toFixed(1)} L${(x2-h*Math.cos(a-.4)).toFixed(1)},${(y2-h*Math.sin(a-.4)).toFixed(1)} L${(x2-h*Math.cos(a+.4)).toFixed(1)},${(y2-h*Math.sin(a+.4)).toFixed(1)} Z`,{f:o.s})},
+ dim(x1,y1,x2,y2,lab,o){o=o||{};const v=Math.abs(x2-x1)<1;return S.arrow((x1+x2)/2,(y1+y2)/2,x1,y1,{s:C.ink2,sw:1,h:5})+S.arrow((x1+x2)/2,(y1+y2)/2,x2,y2,{s:C.ink2,sw:1,h:5})+(v?S.t(x1+(o.side||6),(y1+y2)/2+4,lab,{f:C.ink2,sz:10.5,a:(o.side||6)<0?'end':'start'}):S.t((x1+x2)/2,y1-5,lab,{f:C.ink2,sz:10.5,a:'middle'}))},
+ /* draggable handle: field value changes by k per SVG unit along axis */
+ h(x,y,field,ax,k,min,max,o){o=o||{};return `<g data-drag="${field}" data-ax="${ax}" data-k="${k}" data-min="${min}" data-max="${max}" data-step="${o.step||0}" data-tip="${esc(o.tip||'Drag to change')}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" style="fill:var(--copper);opacity:.18"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" style="fill:var(--copper);stroke:var(--paper);stroke-width:2"/>${ax==='x'?S.p(`M${x-11},${y} l4,-3 v6 Z M${x+11},${y} l-4,-3 v6 Z`,{f:C.cu}):S.p(`M${x},${y-11} l-3,4 h6 Z M${x},${y+11} l-3,-4 h6 Z`,{f:C.cu})}</g>`},
+ pipe(x1,x2,y,d,o){o=o||{};return S.r(x1,y-d/2,x2-x1,d,{f:o.f||C.fls,tip:o.tip})+S.l(x1,y-d/2,x2,y-d/2,{s:C.st,sw:3})+S.l(x1,y+d/2,x2,y+d/2,{s:C.st,sw:3})},
+ valve(cx,cy,s,o){o=o||{};const f=o.f||C.navy;return S.p(`M${cx-s},${cy-s*.62} L${cx},${cy} L${cx-s},${cy+s*.62} Z M${cx+s},${cy-s*.62} L${cx},${cy} L${cx+s},${cy+s*.62} Z`,{f:f,s:C.ink,sw:1.2,tip:o.tip})+S.l(cx,cy,cx,cy-s*1.25,{sw:2})+S.p(`M${cx-s*.75},${cy-s*1.25} A${s*.75},${s*.6} 0 0 1 ${cx+s*.75},${cy-s*1.25} Z`,{f:C.cus,s:C.ink,sw:1.2,tip:o.atip||'Pneumatic actuator'})},
+ inst(cx,cy,r,a,b,o){o=o||{};return S.c(cx,cy,r,{f:C.paper,s:C.ink,sw:1.3,tip:o.tip})+S.t(cx,cy-1,a,{a:'middle',sz:10.5,w:700})+S.t(cx,cy+10,b||'',{a:'middle',sz:8.5,f:C.ink2})},
+ label(x,y,s,o){o=o||{};const w=(o.w||s.length*6.2+10);return S.r(x-w/2,y-11,w,16,{f:o.bg||C.paper,s:o.s||C.rule,rx:3,tip:o.tip})+S.t(x,y+1,s,{a:'middle',sz:10.5,f:o.f||C.ink,w:o.b?700:500})},
+ ticks(a,b,n){n=n||5;const s=(b-a)/n,p=Math.pow(10,Math.floor(lg(s))),e=s/p,st=(e>=5?10:e>=2?5:e>=1?2:1)*p,r=[];for(let x=Math.ceil(a/st-1e-9)*st;x<=b+st*1e-6;x+=st)r.push(+x.toPrecision(12));return r},
+ /* chart: o={x,y,w,h,xr,yr,lx,ly,xl,yl,ser:[{p,c,d,sw,n,area}],hl:[[y,label,col]],vl:[[x,label,col]],pt:[[x,y,label,col]],bands:[[y0,y1,col,label]],legend:1} */
+ chart(o){const m={l:o.ml||56,r:16,t:14,b:36},x0=o.x+m.l,y0=o.y+m.t,w=o.w-m.l-m.r,h=o.h-m.t-m.b,xr=o.xr,yr=o.yr;
+  const X=x=>x0+(o.lx?(lg(x)-lg(xr[0]))/(lg(xr[1])-lg(xr[0])):(x-xr[0])/(xr[1]-xr[0]))*w;
+  const Y=y=>y0+h-(o.ly?(lg(Math.max(y,1e-300))-lg(yr[0]))/(lg(yr[1])-lg(yr[0])):(y-yr[0])/(yr[1]-yr[0]))*h;
+  o.X=X;o.Y=Y;o.x0=x0;o.y0=y0;o.pw=w;o.ph=h;const id='cp'+(++_cp);
+  const tf=(v,l)=>l?(v>=0.01&&v<1e5?String(+v.toPrecision(3)):'1E'+Math.round(lg(v))):String(+v.toPrecision(6));
+  let s=`<clipPath id="${id}"><rect x="${x0}" y="${y0}" width="${w}" height="${h}"/></clipPath>`+S.r(x0,y0,w,h,{f:C.paper,s:C.rule});
+  (o.bands||[]).forEach(b=>{const ya=clamp(Y(b[1]),y0,y0+h),yb=clamp(Y(b[0]),y0,y0+h);s+=S.r(x0,ya,w,yb-ya,{f:b[2],fo:b[4]==null?.55:b[4],tip:b[3]});if(b[3]&&yb-ya>12)s+=S.t(x0+w-5,ya+12,b[3],{a:'end',sz:10,f:C.ink2})});
+  const xt=o.lx?decades(xr):S.ticks(xr[0],xr[1],o.nx||6),yt=o.ly?decades(yr):S.ticks(yr[0],yr[1],o.ny||5);
+  xt.forEach(v=>{const px=X(v);s+=S.l(px,y0,px,y0+h,{s:C.rule,sw:.6})+S.t(px,y0+h+14,tf(v,o.lx),{a:'middle',sz:10,f:C.ink2,mono:1})});
+  yt.forEach(v=>{const py=Y(v);s+=S.l(x0,py,x0+w,py,{s:C.rule,sw:.6})+S.t(x0-6,py+3.5,tf(v,o.ly),{a:'end',sz:10,f:C.ink2,mono:1})});
+  s+=`<g clip-path="url(#${id})">`;
+  (o.ser||[]).forEach(q=>{const pts=q.p.filter(p=>isFinite(p[0])&&isFinite(p[1])&&(!o.ly||p[1]>0)&&(!o.lx||p[0]>0));if(!pts.length)return;const d=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+clamp(Y(p[1]),y0-50,y0+h+50).toFixed(1)).join(' ');
+   if(q.area)s+=S.p(d+` L${X(pts[pts.length-1][0]).toFixed(1)},${y0+h} L${X(pts[0][0]).toFixed(1)},${y0+h} Z`,{f:q.c,fo:.14});
+   s+=S.p(d,{s:q.c||C.navy,sw:q.sw||2,d:q.d});
+   const st=Math.max(1,Math.floor(pts.length/40));if(!q.notip)for(let i=0;i<pts.length;i+=st){const p=pts[i];s+=S.c(X(p[0]),Y(p[1]),7,{f:q.c||C.navy,fo:0,tip:(q.n?q.n+': ':'')+(o.xl||'x')+' = '+sig(p[0],4)+' → '+sig(p[1],4)})}});
+  (o.hl||[]).forEach(a=>{const py=Y(a[0]);if(py<y0-1||py>y0+h+1)return;s+=S.l(x0,py,x0+w,py,{s:a[2]||C.bad,sw:1.3,d:'6 4'})+S.t(x0+6,py-4,a[1],{sz:10,f:a[2]||C.bad,w:600})});
+  (o.vl||[]).forEach(a=>{const px=X(a[0]);if(px<x0-1||px>x0+w+1)return;s+=S.l(px,y0,px,y0+h,{s:a[2]||C.bad,sw:1.3,d:'6 4'})+S.t(px+4,y0+12,a[1],{sz:10,f:a[2]||C.bad,w:600})});
+  s+='</g>';
+  (o.pt||[]).forEach(a=>{const px=X(a[0]),py=Y(a[1]);if(px<x0-2||px>x0+w+2||py<y0-2||py>y0+h+2)return;s+=S.c(px,py,5.5,{f:a[3]||C.cu,s:C.paper,sw:2,tip:a[2]});if(a[2]&&!a[4])s+=S.t(px+(px>x0+w*.7?-9:9),py-8,a[2],{sz:10.5,w:600,a:px>x0+w*.7?'end':'start',f:a[3]||C.cu})});
+  if(o.xl)s+=S.t(x0+w/2,y0+h+30,o.xl,{a:'middle',sz:10.5,f:C.ink2});
+  if(o.yl)s+=S.t(o.x+12,y0+h/2,o.yl,{a:'middle',sz:10.5,f:C.ink2,rot:-90});
+  if(o.legend){let lx=x0+8,ly=y0+h-8-((o.ser.filter(q=>q.n).length-1)*13);if(o.legend==='t')ly=y0+14;o.ser.filter(q=>q.n).forEach((q,i)=>{s+=S.l(lx,ly+i*13-3,lx+16,ly+i*13-3,{s:q.c||C.navy,sw:2.2,d:q.d})+S.t(lx+21,ly+i*13,q.n,{sz:10,f:C.ink2})})}
+  return s}
+};
+function decades(r){const o=[];for(let e=Math.ceil(lg(r[0])-1e-9);e<=Math.floor(lg(r[1])+1e-9);e++)o.push(Math.pow(10,e));return o}
+function range(a,b,n){const o=[];for(let i=0;i<=n;i++)o.push(a+(b-a)*i/n);return o}
+
+window.TOOL={id:'nozzick',disc:'Mechanical',docp:'CALC-M-xxx-xxx',
+groups:[
+ {t:'Vessel',c:0,f:[{id:'tag',l:'Vessel tag',t:'t',d:'V-2301'},{id:'P',l:'Design pressure',u:'bar g',d:18,min:0},{id:'D',l:'Shell inside diameter',u:'mm',d:2000,min:10},{id:'t',l:'Shell nominal thickness',u:'mm',d:20,min:1},{id:'CA',l:'Corrosion allowance',u:'mm',d:3,min:0},{id:'S',l:'Shell allowable stress',u:'MPa',d:138,min:1},{id:'E',l:'Shell joint efficiency',d:.85,min:.1,max:1},{id:'Sy',l:'Shell yield strength',u:'MPa',d:260,min:1}]},
+ {t:'Nozzle',c:0,f:[{id:'dn',l:'Nozzle outside diameter',u:'mm',d:323.9,min:5},{id:'tn',l:'Nozzle wall thickness',u:'mm',d:12.7,min:.5},{id:'Sn',l:'Nozzle allowable stress',u:'MPa',d:118,min:1},{id:'leg',l:'Fillet weld leg',u:'mm',d:10,min:0},{id:'Dp',l:'Reinforcing pad OD',u:'mm, 0 = no pad',d:520,min:0},{id:'te',l:'Pad thickness',u:'mm',d:20,min:0}]},
+ {t:'Saddles (Zick)',c:1,f:[{id:'L',l:'Tangent-to-tangent length',u:'mm',d:6000,min:100},{id:'A',l:'Saddle centre to tangent line A',u:'mm',d:900,min:0},{id:'th',l:'Saddle contact angle',t:'s',d:'120',o:[['120','120°'],['150','150°']]},{id:'b',l:'Saddle width',u:'mm',d:250,min:10},{id:'Wt',l:'Operating weight',u:'kg, 0 = estimate full of liquid',d:0,min:0},{id:'rho',l:'Contents density',u:'kg/m³',d:1000,min:0},{id:'tw',l:'Wear plate thickness at saddle',u:'mm',d:0,min:0,w:1}]}],
+sl:[['A',100,v=>v.L/2-100,10,'Saddle position A'],['Dp',0,v=>2*v.dn,5,'Pad OD'],['t',6,60,1,'Shell thickness']],
+calc(v){need(v,['P','D','t','CA','S','E','Sy','dn','tn','Sn','leg','Dp','te','L','A','b','Wt','rho','tw']);const p=v.P/10,tc=v.t-v.CA,tnc=v.tn-v.CA,R=v.D/2+v.CA;if(tc<=0||tnc<=0)throw new Error('Corrosion allowance leaves no shell or nozzle thickness.');
+ const tr=p*R/(v.S*1-.6*p),d=v.dn-2*tnc,Rn=d/2,trn=p*Rn/(v.Sn-.6*p),fr1=Math.min(1,v.Sn/v.S),fr2=fr1,pad=v.Dp>v.dn,fr4=1,F=1,E1=1;
+ const Areq=d*tr*F+2*tnc*tr*F*(1-fr1),A1=Math.max(d*(E1*tc-F*tr)-2*tnc*(E1*tc-F*tr)*(1-fr1),2*(tc+tnc)*(E1*tc-F*tr)-2*tnc*(E1*tc-F*tr)*(1-fr1),0),A2=Math.max(0,pad?Math.min(5*(tnc-trn)*fr2*tc,2*(tnc-trn)*(2.5*tnc+v.te)*fr2):Math.min(5*(tnc-trn)*fr2*tc,5*(tnc-trn)*fr2*tnc)),A41=v.leg*v.leg*fr2,lim=2*Math.max(d,Rn+tc+tnc),Dpe=pad?Math.min(v.Dp,lim):0,A5=pad?Math.max(0,(Dpe-d-2*tnc)*v.te*fr4):0,A42=pad?v.leg*v.leg*fr4:0,Aav=A1+A2+A41+A42+A5,okN=Aav>=Areq;
+ const padNeed=okN?0:(Areq-(A1+A2+A41+v.leg*v.leg))/Math.max(v.te,1)+d+2*tnc;
+ /* Zick */
+ const Rm=v.D/2+v.t/2,H=v.D/4,Lm=v.L,Ws=Math.PI*(v.D+v.t)*v.t*Lm*7.85e-6+2*1.084*Math.pow(v.D+v.t,2)*v.t*7.85e-6,Vol=(Math.PI*v.D*v.D/4*Lm+2*Math.PI*Math.pow(v.D,3)/24)/1e9,W=v.Wt>0?v.Wt:Ws*1.1+Vol*v.rho,Q=W*9.80665/2,th=+v.th,K=th===120?{K1:.335,K2:1.171,K3:.88,K6a:.0132,K6b:.0528,K7:.76}:{K1:.161,K2:.799,K3:.485,K6a:.0079,K6b:.0316,K7:.673};
+ const stiff=v.A<=Rm/2,den=1+4*H/(3*Lm),M1=Q*v.A*(1-(1-v.A/Lm+(Rm*Rm-H*H)/(2*v.A*Lm))/den),M2=Q*Lm/4*((1+2*(Rm*Rm-H*H)/(Lm*Lm))/den-4*v.A/Lm),ts=tc,Sm=M2/(Math.PI*Rm*Rm*ts),Ss=M1/((stiff?1:K.K1)*Math.PI*Rm*Rm*ts),Sp=p*Rm/(2*ts),S1=Sp+Math.max(Math.abs(Sm),Math.abs(Ss)),S1c=Math.max(Math.abs(Sm),Math.abs(Ss));
+ const tau=stiff?K.K3*Q/(Rm*ts):K.K2*Q/(Rm*ts)*(Lm-2*v.A)/(Lm+4*H/3),ar=v.A/Rm,K6=ar<=.5?K.K6a:ar>=1?K.K6b:K.K6a+(ar-.5)/.5*(K.K6b-K.K6a),te=ts+(v.tw>0?v.tw:0),bw=v.b+1.56*Math.sqrt(Rm*ts),S3=Lm>=8*Rm?-Q/(4*te*bw)-3*K6*Q/(2*(ts*ts+(v.tw>0?v.tw*v.tw:0))):-Q/(4*te*bw)-12*K6*Q*Rm/(Lm*(ts*ts+(v.tw>0?v.tw*v.tw:0))),S5=-K.K7*Q/(te*bw),Bc=.0625*2e5/(Rm/ts);
+ const Z=[['Longitudinal, tension side (pressure + bending)',S1,v.S*v.E,'S·E'],['Longitudinal, compression (empty, bending only)',S1c,Math.min(v.S,Bc),'min(S, B)'],['Tangential shear at the saddle',Math.abs(tau),.8*v.S,'0.8·S'],['Circumferential at the saddle horn',Math.abs(S3),1.25*v.S,'1.25·S'],['Ring compression over the saddle',Math.abs(S5),.5*v.Sy,'0.5·Sy']].map(z=>({n:z[0],s:z[1],a:z[2],b:z[3],u:z[1]/z[2]})),zu=Math.max(...Z.map(z=>z.u)),zg=Z.find(z=>z.u===zu),okZ=zu<=1,st=!okN||!okZ?'fail':(v.A>.2*Lm||(v.A>Rm/2&&v.A<.2*Lm&&zu>.85))?'inc':'ok',fl=[];
+ if(okN)fl.push(['good','Nozzle opening is adequately reinforced: '+fx(Aav,0)+' mm² available against '+fx(Areq,0)+' mm² required ('+fx(Aav/Areq*100,0)+' %)'+(pad?' with the pad.':' without a pad.')]);
+ else fl.push(['bad','Nozzle reinforcement is short by '+fx(Areq-Aav,0)+' mm². '+(pad?'Increase the pad diameter or thickness (limit of reinforcement is '+fx(lim,0)+' mm diameter).':'Add a reinforcing pad of about '+fx(Math.min(padNeed,lim),0)+' mm OD × '+v.te+' mm, or use a heavier nozzle neck.')]);
+ if(okZ)fl.push(['good','Saddle stresses are within Zick limits; highest utilisation '+fx(zu*100,0)+' % in '+zg.n.toLowerCase()+'.']);else fl.push(['bad','Zick check fails in '+zg.n.toLowerCase()+': '+fx(zg.s,0)+' MPa against '+fx(zg.a,0)+' MPa. Options: wear plate, wider saddle, 150° contact angle, stiffening rings, or move the saddles closer to the heads.']);
+ fl.push(['info',stiff?'Saddles are within R/2 of the tangent line, so the heads stiffen the shell at the saddle (A = '+fx(v.A,0)+' mm ≤ '+fx(Rm/2,0)+' mm).':'Saddles are beyond R/2 from the tangent line; the shell at the saddle is treated as unstiffened. Zick recommends A ≤ 0.2·L and preferably A ≤ R/2.']);
+ if(v.A>.2*Lm)fl.push(['','Saddle position A exceeds 0.2·L = '+fx(.2*Lm,0)+' mm.']);
+ return{st,tr,trn,d,Areq,A1,A2,A41,A42,A5,Aav,okN,lim,pad,tc,tnc,Rm,W,Q,M1,M2,Z,zu,zg,stiff,Sp,S3,label:(v.tag||'Vessel')+' · nozzle and saddles',desig:'Nozzle '+fx(Aav/Areq*100,0)+' % reinforced · saddles '+fx(zu*100,0)+' % utilised',small:'Area required '+fx(Areq,0)+' mm², available '+fx(Aav,0)+' mm² · saddle reaction '+fx(Q/1000,0)+' kN each · weight '+fx(W/1000,1)+' t',stamp:st==='ok'?'PASS':st==='inc'?'REVIEW':'FAIL',
+  kpis:[['Area required',fx(Areq,0)+' mm²','d·tr·F'],['Area available',fx(Aav,0)+' mm²',fx(Aav/Areq*100,0)+' %'],['Required shell tr',fx(tr,2)+' mm','E = 1 at the opening'],['Saddle reaction Q',fx(Q/1000,1)+' kN','each'],['Governing Zick stress',fx(zg.s,0)+' MPa','allow '+fx(zg.a,0)],['Zick utilisation',fx(zu*100,0)+' %',zg.n.split(',')[0]]],
+  flags:fl,tables:[{t:'Nozzle reinforcement (UG-37)',h:['Area','Description','mm²'],num:[2],sel:pad?6:4,r:[['A','Required: d·tr·F + 2·tn·tr·F·(1 − fr1)',fx(Areq,0)],['A1','Excess shell thickness',fx(A1,0)],['A2','Excess nozzle wall, outward',fx(A2,0)],['A41','Nozzle-to-shell (or pad) fillet weld',fx(A41,0)]].concat(pad?[['A42','Pad outer fillet weld',fx(A42,0)],['A5','Reinforcing pad (within the '+fx(lim,0)+' mm limit)',fx(A5,0)]]:[]).concat([['<b>Available</b>','A1 + A2 + A41'+(pad?' + A42 + A5':''),'<b>'+fx(Aav,0)+'</b>']])},
+   {t:'Saddle stresses (Zick)',h:['Stress','Calculated (MPa)','Allowable (MPa)','Basis','Utilisation','Check'],num:[1,2,4],sel:Z.indexOf(zg),r:Z.map(z=>[z.n,fx(z.s,1),fx(z.a,1),z.b,fx(z.u*100,0)+' %',z.u<=1?CH('ok','OK'):CH('bad','Fail')])},
+   {t:'Step values',h:['Quantity','Value','Basis'],r:[['Finished opening diameter d',fx(d,1)+' mm','Nozzle ID, corroded'],['Required nozzle wall trn',fx(trn,2)+' mm','P·Rn/(Sn − 0.6·P)'],['Strength ratio fr1',fx(fr1,3),'Sn/Sv ≤ 1'],['Operating weight',fx(W,0)+' kg',v.Wt>0?'Entered':'Steel × 1.1 + '+fx(Vol,1)+' m³ contents'],['Bending moment at the saddle M₁',fx(M1/1e6,1)+' kN·m','Zick'],['Bending moment at mid-span M₂',fx(M2/1e6,1)+' kN·m','Zick'],['Longitudinal pressure stress',fx(Sp,1)+' MPa','P·R/(2·t)']]}]}},
+draw(v,R){let a='';const cx=210,sy=190,sc=Math.min(150/v.dn,.9),ts=Math.max(v.t*sc*2.2,8),rn=v.dn*sc/2,tn=Math.max(v.tn*sc*2.2,5),hn=110,te=Math.max(v.te*sc*2.2,7),padW=R.pad?Math.min((Math.min(v.Dp,R.lim)-v.dn)*sc/2,150):0,ft=R.tr/R.tc;
+ a+=S.r(cx-190,sy,190-rn,ts,{f:C.st,fo:.45,s:C.ink})+S.r(cx+rn,sy,190-rn,ts,{f:C.st,fo:.45,s:C.ink})+S.r(cx-rn,sy-hn,tn,hn+ts,{f:C.st,fo:.45,s:C.ink})+S.r(cx+rn-tn,sy-hn,tn,hn+ts,{f:C.st,fo:.45,s:C.ink});
+ const lw=Math.min(190-rn,Math.max(R.d*sc/2,20));a+=S.r(cx-rn+tn,sy+ts*(1-ft),2*(rn-tn),ts*ft,{f:C.bad,fo:.3,s:C.bad,d:'4 3',tip:'A required: '+fx(R.Areq,0)+' mm² of shell removed by the opening'});
+ a+=S.r(cx-rn-lw,sy,lw,ts*(1-ft),{f:C.ok,fo:.55,tip:'A1 excess shell: '+fx(R.A1,0)+' mm²'})+S.r(cx+rn,sy,lw,ts*(1-ft),{f:C.ok,fo:.55,tip:'A1 excess shell: '+fx(R.A1,0)+' mm²'});
+ const fn=Math.max(0,1-R.trn/R.tnc),h2=Math.min(hn-10,2.5*Math.min(v.t,v.tn)*sc*2.2+(R.pad?te:0));a+=S.r(cx-rn,sy-h2,tn*fn,h2,{f:C.navy,fo:.6,tip:'A2 excess nozzle wall: '+fx(R.A2,0)+' mm²'})+S.r(cx+rn-tn*fn,sy-h2,tn*fn,h2,{f:C.navy,fo:.6,tip:'A2 excess nozzle wall: '+fx(R.A2,0)+' mm²'});
+ if(R.pad)a+=S.r(cx-rn-padW,sy-te,padW,te,{f:C.cu,fo:.8,s:C.ink,tip:'A5 reinforcing pad: '+fx(R.A5,0)+' mm²'})+S.r(cx+rn,sy-te,padW,te,{f:C.cu,fo:.8,s:C.ink,tip:'A5 reinforcing pad: '+fx(R.A5,0)+' mm²'});
+ const wl=Math.max(v.leg*sc*2.2,5),wy=sy-(R.pad?te:0);a+=S.p(`M${cx-rn},${wy} l-${wl},0 l${wl},-${wl} Z M${cx+rn},${wy} l${wl},0 l-${wl},-${wl} Z`,{f:'#c98a16',tip:'A41 fillet welds: '+fx(R.A41,0)+' mm²'});
+ a+=S.h(cx+rn+Math.max(padW,14),sy-(R.pad?te/2:6),'Dp','x',2/sc,0,2*v.dn,{step:5,tip:'Drag outward to add or widen a reinforcing pad'})+S.t(cx,sy-hn-8,'nozzle ⌀'+v.dn+' × '+v.tn,{a:'middle',sz:10.5,w:600})+S.t(cx-186,sy+ts+16,'shell '+v.t+' mm (tr '+fx(R.tr,1)+' mm)',{sz:10,f:C.ink2})+S.t(cx,sy+ts+16,'P = '+v.P+' bar g',{a:'middle',sz:10,f:C.bad});
+ const bx=440,bw=330,mx=Math.max(R.Areq,R.Aav)*1.05;a+=S.t(bx,40,'Area replacement (mm²)',{sz:10.5,f:C.ink2,w:600})+S.t(bx,62,'Required',{sz:10.5})+S.r(bx+70,50,R.Areq/mx*(bw-70),16,{f:C.bad,fo:.5})+S.t(bx+74+R.Areq/mx*(bw-70),63,fx(R.Areq,0),{sz:10,mono:1})+S.t(bx,90,'Available',{sz:10.5});
+ let x=bx+70;[['A1',R.A1,C.ok],['A2',R.A2,C.navy],['A41',R.A41+R.A42,'#c98a16'],['A5',R.A5,C.cu]].forEach(q=>{const w=q[1]/mx*(bw-70);if(w>0){a+=S.r(x,78,w,16,{f:q[2],fo:.8,tip:q[0]+': '+fx(q[1],0)+' mm²'})+(w>22?S.t(x+w/2,90,q[0],{a:'middle',sz:9.5,f:'#fff'}):'');x+=w}});a+=S.t(x+4,91,fx(R.Aav,0),{sz:10,mono:1,w:700,f:R.okN?C.ok:C.bad})+S.l(bx+70+R.Areq/mx*(bw-70),44,bx+70+R.Areq/mx*(bw-70),100,{s:C.ink,d:'3 2'});
+ a+=S.label(bx+bw/2,126,R.okN?'Adequately reinforced':'Short by '+fx(R.Areq-R.Aav,0)+' mm²',{b:1,f:R.okN?C.ok:C.bad,s:R.okN?C.ok:C.bad,w:230});
+ [['A1 shell',C.ok],['A2 nozzle',C.navy],['A41 weld','#c98a16'],['A5 pad',C.cu],['A required',C.bad]].forEach((q,i)=>a+=S.r(bx+(i%3)*110,150+Math.floor(i/3)*18,11,11,{f:q[1],fo:.7})+S.t(bx+16+(i%3)*110,160+Math.floor(i/3)*18,q[0],{sz:10}));
+ /* zick */
+ let b='';const x0=110,w=600,cy=70,scl=w/(v.L+v.D/2),hh=Math.min(v.D*scl,90),hd=hh/4,xa=x0+hd+v.A*scl,xb=x0+hd+(v.L-v.A)*scl,xt1=x0+hd,xt2=x0+hd+v.L*scl;
+ b+=S.r(xt1,cy-hh/2,v.L*scl,hh,{f:C.fls,s:C.ink,sw:1.5,tip:'Shell ID '+v.D+' × '+v.L+' mm T/T, '+fx(R.W/1000,1)+' t operating'})+S.p(`M${xt1},${cy-hh/2} Q${xt1-hd*1.33},${cy-hh/2} ${xt1-hd},${cy} Q${xt1-hd*1.33},${cy+hh/2} ${xt1},${cy+hh/2} M${xt2},${cy-hh/2} Q${xt2+hd*1.33},${cy-hh/2} ${xt2+hd},${cy} Q${xt2+hd*1.33},${cy+hh/2} ${xt2},${cy+hh/2}`,{f:C.fls,s:C.ink,sw:1.5});
+ [xa,xb].forEach(sx=>b+=S.p(`M${sx-16},${cy+hh/2+30} L${sx-12},${cy+hh*.28} Q${sx},${cy+hh/2+8} ${sx+12},${cy+hh*.28} L${sx+16},${cy+hh/2+30} Z`,{f:C.navy,tip:'Saddle: '+v.th+'° contact, '+v.b+' mm wide, reaction '+fx(R.Q/1000,0)+' kN'})+S.t(sx,cy+hh/2+44,fx(R.Q/1000,0)+' kN',{a:'middle',sz:10,mono:1}));
+ b+=S.dim(xt1,cy-hh/2-12,xa,cy-hh/2-12,'A '+fx(v.A,0))+S.h(xa,cy+hh/2+30,'A','x',1/scl,100,v.L/2-100,{step:10,tip:'Drag the saddle along the vessel'})+S.l(xt1,cy-hh/2-4,xt1,cy+hh/2+4,{s:C.ink2,d:'3 3'});
+ const my=cy+hh/2+100,ms=44/Math.max(Math.abs(R.M1),Math.abs(R.M2),1);b+=S.l(x0,my,x0+w+20,my,{s:C.ink2})+S.p(`M${xt1-hd},${my} Q${(xt1+xa)/2},${my-R.M1*ms*.3} ${xa},${my-R.M1*ms} Q${(xa+xb)/2},${my+R.M2*ms*2+R.M1*ms} ${xb},${my-R.M1*ms} Q${(xb+xt2)/2},${my-R.M1*ms*.3} ${xt2+hd},${my} Z`,{f:C.cu,fo:.2,s:C.cu,sw:1.8,tip:'Bending moment diagram'})+S.t(xa,my-R.M1*ms-6,'M₁ '+fx(R.M1/1e6,0)+' kN·m',{a:'middle',sz:10,w:600})+S.t((xa+xb)/2,my+Math.max(R.M2*ms,8)+14,'M₂ '+fx(R.M2/1e6,0)+' kN·m',{a:'middle',sz:10,w:600})+S.t(x0-20,my+4,'M',{sz:10,f:C.ink2});
+ const zx=110,zy=my+70;R.Z.forEach((z,i)=>{const y=zy+i*20,ok=z.u<=1;b+=S.t(zx+250,y+10,z.n,{a:'end',sz:10})+S.r(zx+258,y+1,330,12,{f:C.field})+S.r(zx+258,y+1,clamp(z.u,0,1)*330,12,{f:ok?(z.u>.85?C.warn:C.ok):C.bad,tip:z.n+': '+fx(z.s,0)+' of '+fx(z.a,0)+' MPa'})+S.t(zx+594,y+11,fx(z.u*100,0)+' %',{sz:10,mono:1,w:600})});
+ return[{t:'Nozzle section and area replacement',s:'Hover the coloured areas; drag the copper handle to add a reinforcing pad',h:240,svg:a},{t:'Vessel on saddles, bending moments and Zick utilisation',s:'Drag the saddle handle to change A',h:zy+110,svg:b}]},
+formula:['UG-37:  A = d·tr·F + 2·tn·tr·F·(1 − fr1)        A1 = max[ d·(E₁·t − F·tr), 2·(t + tn)·(E₁·t − F·tr) ] − 2·tn·(E₁·t − F·tr)·(1 − fr1)','        A2 = min[ 5·(tn − trn)·fr2·t, 5·(tn − trn)·fr2·tn ]        A5 = (Dp − d − 2·tn)·te·fr4        A41, A42 = leg²·fr','Zick:   M₁ = Q·A·{1 − [1 − A/L + (R² − H²)/(2·A·L)] / [1 + 4H/(3L)]}       M₂ = (Q·L/4)·{[1 + 2(R² − H²)/L²]/[1 + 4H/(3L)] − 4A/L}','        S = M/(K₁·π·R²·t)      τ = K₂·Q/(R·t)·(L − 2A)/(L + 4H/3)      S₃ = −Q/[4t(b + 1.56√(R·t))] − 3·K₆·Q/(2t²)'],
+notes:['Nozzle: ASME Section VIII Division 1 UG-37 area replacement for a radial nozzle in a cylindrical shell under internal pressure, set-in type with no inward projection, all in the corroded condition with E₁ = 1 and F = 1. UG-41 weld strength paths and UG-45 minimum neck thickness are not checked.','Saddles: L. P. Zick’s method (1951, revised 1971) as used in industry and reproduced in pressure vessel handbooks; Division 2 Part 4.15 gives the codified version. 2:1 ellipsoidal heads (H = D/4) are assumed and K factors are for 120° or 150° saddles.','Allowables follow Zick: S·E in longitudinal tension, 0.8·S in tangential shear, 1.25·S for circumferential stress at the horn, 0.5·Sy for ring compression. The compressive limit uses a simplified B factor; check UG-23(b) for thin shells.','A wear plate is counted only if it extends at least R/10 beyond the horn and is wider than b + 1.56·√(R·t). Wind, seismic, thermal expansion and saddle component design need separate calculations.'],
+ref:[{t:'Zick coefficients used',h:['Coefficient','120° saddle','150° saddle','Applies to'],num:[1,2],r:[['K₁','0.335','0.161','Longitudinal bending at the saddle, shell unstiffened (A > R/2)'],['K₂','1.171','0.799','Tangential shear, shell unstiffened'],['K₃','0.880','0.485','Tangential shear, saddle near the head (A ≤ R/2)'],['K₆, A/R ≤ 0.5','0.0132','0.0079','Circumferential bending at the horn'],['K₆, A/R ≥ 1.0','0.0528','0.0316','Circumferential bending at the horn'],['K₇','0.760','0.673','Ring compression']]},
+ {t:'Limits of reinforcement (UG-40)',h:['Direction','Limit'],r:[['Parallel to the shell, each side of the nozzle axis','larger of d or (Rn + t + tn)'],['Normal to the shell, outward','smaller of 2.5·t or 2.5·tn + te']]},
+ {t:'Saddle placement guidance',h:['Parameter','Guidance'],r:[['Distance A from tangent line','≤ 0.2·L; preferably ≤ R/2 so the head stiffens the shell'],['Contact angle','120° minimum; 150° for thin or heavy vessels'],['Saddle width','About √(30·D) mm as a first estimate; 150 mm minimum'],['Sliding saddle','One saddle fixed, one free to slide for thermal growth']]}]};
+
+</script>
+<script>
+(function(){
+const T=window.TOOL,$=s=>document.querySelector(s),KEY='sasec_inst_'+T.id,F={},DEF={};
+let v={},tb={},theme='auto',logo='',lastR=null;
+const TB={t_co:'SASEC',t_proj:'',t_doc:'',t_rev:'A',t_date:new Date().toISOString().slice(0,10),t_status:'For review',t_prep:'JRB',t_chk:'',t_appr:'',t_disc:T.disc||'Instrumentation & Control'};
+function fh(f){F[f.id]=f;if(f.t!=='r')DEF[f.id]=f.d!==undefined?f.d:(f.t==='t'?'':0);const lab=f.l+(f.u?` (${f.u})`:''),cls='f'+(f.w?' wide':'');
+ if(f.t==='s')return `<div class="${cls}" data-f="${f.id}"><label for="i_${f.id}">${lab}</label><select id="i_${f.id}">${f.o.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select></div>`;
+ if(f.t==='r')return `<div class="${cls}" data-f="${f.id}"><label>${lab}</label><div class="ro" id="ro_${f.id}"></div></div>`;
+ return `<div class="${cls}" data-f="${f.id}"><label for="i_${f.id}">${lab}</label><input id="i_${f.id}" ${f.t==='t'?'type="text"':`type="number" step="${f.step||'any'}"${f.min!=null?` min="${f.min}"`:''}${f.max!=null?` max="${f.max}"`:''}`}></div>`}
+function build(){const cols=[[],[]];T.groups.forEach(g=>cols[g.c||0].push(`<fieldset class="${g.c3?'c3':''}" data-g="${g.id||''}"><legend>${g.t}</legend>${g.f.map(fh).join('')}</fieldset>`));
+ $('#groups').innerHTML=cols.map(c=>`<div class="gcol">${c.join('')}</div>`).join('');
+ $('#hint').textContent=T.hint||'Type values or drag the copper handles in the figure; the sheet re-checks as you go. Inputs are kept in this browser.';
+ $('#s1sub').textContent=T.s1||'Process, equipment and acceptance data';$('#s2sub').textContent=T.s2||'';$('#s3sub').textContent=T.s3||'Hover for values · drag the copper handles';
+ $('#sliders').innerHTML=(T.sl||[]).map(s=>`<div class="sl"><label for="sl_${s[0]}"><span>${s[4]||F[s[0]].l}</span><b id="slv_${s[0]}"></b></label><input id="sl_${s[0]}" type="range" data-sl="${s[0]}"></div>`).join('');
+ if(T.docp)$('#t_doc').placeholder=T.docp;$('#notes').innerHTML=(T.notes||[]).map(n=>`<li>${n}</li>`).join('');
+ $('#refs').innerHTML=(T.ref||[]).map(tbl).join('')}
+function tbl(t){const num=t.num||[];return `<div><div class="subh"><b>${t.t}</b><span>${t.s||''}</span></div><div class="tblwrap"><table><thead><tr>${t.h.map((h,i)=>`<th class="${num.includes(i)?'n':''}">${h}</th>`).join('')}</tr></thead><tbody>${t.r.map((r,ri)=>`<tr class="${t.sel===ri||(t.sels&&t.sels.includes(ri))?'sel':''}">${r.map((c,i)=>`<td class="${num.includes(i)?'n':''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}
+function load(){v=Object.assign({},DEF);tb=Object.assign({},TB);try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){Object.keys(DEF).forEach(k=>{if(s.v&&s.v[k]!==undefined&&typeof s.v[k]===typeof DEF[k])v[k]=s.v[k]});Object.assign(tb,s.tb||{});theme=s.theme||'auto';logo=s.logo||''}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v,tb,theme,logo}))}catch(e){try{localStorage.setItem(KEY,JSON.stringify({v,tb,theme}))}catch(e2){}}}
+function push(){Object.keys(DEF).forEach(k=>{const e=$('#i_'+k);if(e&&document.activeElement!==e)e.value=v[k]});Object.keys(TB).forEach(k=>{const e=$('#'+k);if(e&&document.activeElement!==e)e.value=tb[k]});
+ document.documentElement.removeAttribute('data-theme');if(theme!=='auto')document.documentElement.setAttribute('data-theme',theme);
+ document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===theme));
+ const im=$('#logo');im.hidden=!logo;if(logo)im.src=logo;$('#t_co').hidden=!!logo;$('#lgRm').hidden=!logo}
+function render(){let R;try{R=T.calc(v)}catch(e){R={st:'inc',stamp:'CHECK INPUT',label:'Input check',desig:'Cannot calculate',small:e.message,kpis:[],flags:[['bad',e.message]],tables:[],_err:1}}
+ lastR=R;const vis=T.show?T.show(v,R):{};Object.keys(F).forEach(k=>{const e=document.querySelector(`[data-f="${k}"]`);if(e)e.hidden=vis[k]===false});
+ document.querySelectorAll('fieldset[data-g]').forEach(fs=>{if(fs.dataset.g)fs.hidden=vis['g:'+fs.dataset.g]===false});
+ Object.keys(F).forEach(k=>{if(F[k].t==='r'){$('#ro_'+k).innerHTML=(R.ro&&R.ro[k]!=null)?R.ro[k]:'–'}});
+ $('#result').className='result'+(R.st==='fail'?' fail':R.st==='inc'?' inc':'');$('#resLabel').textContent=R.label||'';$('#desig').innerHTML=(R.desig||'')+(R.small?`<small>${R.small}</small>`:'');$('#stamp').textContent=R.stamp||(R.st==='ok'?'PASS':R.st==='fail'?'FAIL':'REVIEW');
+ $('#kpis').innerHTML=(R.kpis||[]).map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]||''}${k[3]?' '+k[3]:''}</div></div>`).join('');
+ $('#flags').innerHTML=(R.flags||[]).map(f=>`<li class="${f[0]}">${f[1]}</li>`).join('');
+ const figs=R._err?[]:(T.draw(v,R)||[]),host=$('#figs');
+ if(host.children.length!==figs.length)host.innerHTML=figs.map((f,i)=>`<div><div class="subh"><b></b><span></span></div><div class="chart"><svg id="fig${i}" role="img"></svg></div></div>`).join('');
+ figs.forEach((f,i)=>{const d=host.children[i];d.querySelector('.subh b').textContent=f.t;d.querySelector('.subh span').textContent=f.s||'';const sv=d.querySelector('svg');sv.setAttribute('viewBox',`0 0 ${f.w||820} ${f.h}`);sv.setAttribute('aria-label',f.t);sv.innerHTML=f.svg});
+ $('#tables').innerHTML=(R.tables||[]).map(tbl).join('');
+ $('#formula').textContent=(R.formula||T.formula||[]).join('\n');
+ (T.sl||[]).forEach(s=>{const e=$('#sl_'+s[0]),mn=typeof s[1]==='function'?s[1](v):s[1],mx=typeof s[2]==='function'?s[2](v):s[2];e.min=mn;e.max=mx;e.step=s[3];if(document.activeElement!==e)e.value=v[s[0]];$('#slv_'+s[0]).textContent=sig(+v[s[0]],4)+(F[s[0]].u?' '+F[s[0]].u.split(',')[0]:'');const box=e.closest('.sl');box.hidden=vis[s[0]]===false})}
+function setv(k,val,src){const f=F[k];if(!f)return;if(f.t==='s'||f.t==='t')v[k]=String(val);else{const x=parseFloat(val);v[k]=isFinite(x)?x:NaN}
+ if(f.t==='s'&&T.preset&&T.preset[k]&&T.preset[k][v[k]])Object.assign(v,T.preset[k][v[k]]);
+ if(T.onset)T.onset(k,v);push();if(src&&src.id==='i_'+k){}render();save()}
+function toast(m){$('#toast').textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').textContent='',3500)}
+function wire(){
+ $('#groups').addEventListener('input',e=>{const id=e.target.id||'';if(id.startsWith('i_'))setv(id.slice(2),e.target.value,e.target)});
+ $('#groups').addEventListener('change',e=>{const id=e.target.id||'';if(id.startsWith('i_'))setv(id.slice(2),e.target.value,e.target)});
+ $('#sliders').addEventListener('input',e=>{const k=e.target.dataset.sl;if(k)setv(k,e.target.value)});
+ document.querySelector('.tb').addEventListener('input',e=>{if(TB[e.target.id]!==undefined){tb[e.target.id]=e.target.value;save()}});
+ document.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.themeSet;push();save()}));
+ $('#btnReset').addEventListener('click',()=>{v=Object.assign({},DEF);push();render();save();toast('Example values restored.')});
+ $('#btnCopy').addEventListener('click',()=>{const R=lastR||{};const tx=[document.title,(tb.t_proj?'Project '+tb.t_proj+' · ':'')+'Rev '+tb.t_rev+' · '+tb.t_date,'',(R.label||'')+': '+String(R.desig||'').replace(/<[^>]+>/g,'')+' ['+($('#stamp').textContent)+']'].concat((R.kpis||[]).map(k=>k[0]+': '+String(k[1]).replace(/<[^>]+>/g,'')+(k[2]?' ('+String(k[2]).replace(/<[^>]+>/g,'')+')':''))).concat((R.flags||[]).map(f=>'- '+String(f[1]).replace(/<[^>]+>/g,''))).join('\n');
+  const done=()=>toast('Results copied to the clipboard.');try{navigator.clipboard.writeText(tx).then(done,()=>fallback(tx,done))}catch(e){fallback(tx,done)}});
+ function fallback(tx,done){const ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('Copy was blocked by the browser.')}ta.remove()}
+ $('#btnPrint').addEventListener('click',()=>{let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}if(framed)toast('Printing is blocked inside this preview: open the downloaded .html file in Chrome or Edge, then Print / Save PDF (A4, background graphics on).');try{window.print()}catch(e){}});
+ const tabs=[['tabCalc','calcSheet'],['tabRef','refSheet']];tabs.forEach(t=>$('#'+t[0]).addEventListener('click',()=>tabs.forEach(u=>{$('#'+u[0]).setAttribute('aria-selected',u===t);$('#'+u[1]).hidden=u!==t})));
+ $('#lgUp').addEventListener('click',()=>$('#lgFile').click());
+ $('#lgFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{logo=r.result;push();save()};r.readAsDataURL(f)});
+ $('#lgRm').addEventListener('click',()=>{logo='';push();save()});
+ /* tooltips */
+ const tip=$('#tip');document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(!el||drag){if(!drag)tip.hidden=true;return}tip.textContent=el.dataset.tip;tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=clamp(e.clientX+14,4,innerWidth-w-4)+'px';tip.style.top=(e.clientY+18+h>innerHeight?e.clientY-h-10:e.clientY+18)+'px'});
+ document.addEventListener('pointerleave',()=>tip.hidden=true);
+ /* click-to-set */
+ $('#figs').addEventListener('click',e=>{const el=e.target.closest('[data-set]');if(!el)return;const p=el.dataset.set.split(':');setv(p[0],p[1])});
+ /* drag handles */
+ let drag=null;const pt=(sv,e)=>{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())};
+ $('#figs').addEventListener('pointerdown',e=>{const el=e.target.closest('[data-drag]');if(!el)return;const sv=el.ownerSVGElement,p=pt(sv,e),d=el.dataset;drag={sv,k:d.drag,ax:d.ax,f:+d.k,min:+d.min,max:+d.max,step:+d.step,p0:d.ax==='x'?p.x:p.y,v0:+v[d.drag]};document.body.classList.add('dragging');tip.hidden=true;e.preventDefault()});
+ window.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(drag.sv,e),dl=(drag.ax==='x'?p.x:p.y)-drag.p0;let nv=clamp(drag.v0+dl*drag.f,drag.min,drag.max);if(drag.step)nv=Math.round(nv/drag.step)*drag.step;else nv=+nv.toPrecision(4);setv(drag.k,nv)});
+ const end=()=>{if(drag){drag=null;document.body.classList.remove('dragging')}};window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end)}
+build();load();wire();push();render();window.__tool={get v(){return v},setv,get R(){return lastR}};
+})();
+
+</script>
+</body></html>

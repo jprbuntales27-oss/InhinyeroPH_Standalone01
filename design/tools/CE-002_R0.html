@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-iph><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>Concrete Beam Calculator | Engineering Tools</title>
+<style>
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. */
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#DCE8F8;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#15312F;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#344B70; --copper-soft:#1B3550;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#18364F; --sel-line:#5fd18e; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding:20px 16px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:0}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#FFFFFF;font-size:11px;text-align:center}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.pg{display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-meta .v span{font-size:12px}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+
+section{display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0;align-content:start}
+fieldset.one{grid-template-columns:1fr}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:6px}
+.chk{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink);grid-column:1/-1}
+.chk input{width:15px;height:15px;margin:0;accent-color:var(--copper);flex:none}
+.selhint{font-size:11.5px;color:var(--ink-2)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+.src{color:var(--ink-2);font-size:11px}
+tr.fail td{background:var(--bad-bg)}
+tr.fail td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+tr.gov td{background:var(--sel)}
+tr.gov td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+td.bad{color:var(--bad);font-weight:700}
+.ltbl th{padding:4px 4px}
+.ltbl td{padding:3px 3px;vertical-align:middle}
+.ltbl input,.ltbl select{width:100%;min-width:46px;font:500 12.5px var(--f-mono);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:4px 5px;text-align:right}
+.ltbl select{font-family:var(--f-body);text-align:left;min-width:58px}
+#supTbl select{min-width:92px}
+.ltbl td.ix{font:600 12px var(--f-mono);color:var(--ink-2);width:22px}
+.ltbl td.act{width:34px;text-align:right}
+td .del{padding:2px 8px;font-size:11px}
+.lcbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.lcbar button{padding:4px 10px;font-size:11.5px}
+.sublbl{font:600 10.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-top:2px}
+
+/* result */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .v.bad{color:var(--bad)}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+
+section>*,.pg>*,.fig>*{min-width:0}
+.figs{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:12px;align-items:start}
+.fig{border:1px solid var(--rule);padding:8px 10px;display:grid;gap:4px;min-width:0}
+.fig .cap{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.fig svg{display:block;width:100%;height:auto}
+.fig .src{line-height:1.35}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto;white-space:pre;margin:0}
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.empty{padding:18px;border:1.5px dashed var(--rule);color:var(--ink-2);text-align:center;font-size:12.5px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:620px){
+  .groups,.figs{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  .desig{font-size:20px}
+}
+
+/* ---------- PRINT: A4, colour exact, light tokens forced ---------- */
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+    --navy:#344B70; --copper:#344B70; --copper-soft:#DCE8F8;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#FFFFFF}
+  .wrap{max-width:none;gap:0}
+  .bar,.tabs,.toast,.noprint,td .del,.screen-only{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:7px}
+  .pg{gap:7px}
+  .pb{break-before:page}
+  .res-label{display:none!important}
+  section{gap:4px}
+  section,fieldset,.result,.tb,tr,.fig{break-inside:avoid}
+  .groups{grid-template-columns:1fr 1fr;gap:6px}
+  .gcol{gap:6px}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.6pt;line-height:1.25}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  .ltbl input,.ltbl select{background:transparent;border:0;padding:0;font-size:8.4pt;appearance:none;-webkit-appearance:none}
+  .ltbl td{padding:2px 5px}
+  .chk{font-size:8pt}
+  .sublbl{font-size:7pt}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:2px 5px}
+  th{font-size:7pt}
+  .src{font-size:7.4pt}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input,.tb-co .co{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  .tb-main{padding:6px 12px;gap:2px}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input,.tb-f span{font-size:8.6pt}
+  .res-head{padding:5px 12px 4px}
+  .desig{font-size:17pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .v{font-size:11.5pt}
+  .kpi .s{font-size:7pt}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .flags{gap:3px}
+  .flags li{padding:2px 6px;font-size:7.4pt;line-height:1.3}
+  .notes{font-size:8.5pt;gap:3px}
+  .formula{font-size:7.4pt;padding:5px 8px;gap:1px}
+  .fig .cap{font-size:7.5pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+</style>
+<link rel="stylesheet" href="../assets/3.css">
+<link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" href="../assets/1.css">
+<script>window.IPH_TOOL={"id":"concrete-beam","name":"Concrete Beam Calculator","categoryName":"Structural"};</script>
+<script src="../assets/6.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/5.js"></script>
+<script src="../assets/14.js"></script>
+<script src="../assets/17.js"></script>
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a>
+    <div class="iph-tool-label">Concrete Beam Calculator</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details></div></div>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint">Fill in the beam; the sheet re-checks as you type. Inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg sc-unit-controls" role="group" aria-label="Worksheet units"><button type="button" data-struct-unit="us" aria-pressed="true" title="in., psi, kips, kip-ft">US customary</button><button type="button" data-struct-unit="si" aria-pressed="false" title="mm, MPa, kN, kN·m">SI</button></div>
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnPdf" class="pri" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCalc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tabLog" aria-selected="false">Calc log</button>
+    <button type="button" role="tab" id="tabVer" aria-selected="false">Verification <span class="cnt" id="verCount"></span></button>
+    <button type="button" role="tab" id="scStructTabDb" aria-controls="scStructDb" aria-selected="false">Database</button>
+    <button type="button" role="tab" id="scStructTabMto" aria-controls="scStructMto" aria-selected="false">MTO</button>
+  </div>
+  <p class="sc-unit-basis">SI units apply to input fields and the results tables. Diagrams, calculation logs, and verification examples use the original US customary units.</p>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+   <div class="pg" id="p1">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Reinforced concrete beam · ACI 318-19</div>
+        <h1>Concrete Beam Calculation</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-C-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Issued for</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Beam data</b><span>Design inputs · in., psi, ft, kips, klf</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Section and concrete</legend>
+            <div class="f wide"><label for="tag">Beam mark</label><input id="tag" placeholder="e.g. B1, grid 3 / A–C" maxlength="60"></div>
+            <div class="f wide"><label for="shape">Shape</label><select id="shape"><option value="R">Rectangular</option><option value="T">T-beam (flange in compression for +M)</option></select></div>
+            <div class="f"><label for="bw">Web width bw (in.)</label><input id="bw" type="number" step="1" min="1"></div>
+            <div class="f"><label for="h">Total depth h (in.)</label><input id="h" type="number" step="1" min="1"></div>
+            <div class="f" data-show="T"><label for="bf">Flange width bf (in.)</label><input id="bf" type="number" step="1" min="1"></div>
+            <div class="f" data-show="T"><label for="hf">Flange thickness hf (in.)</label><input id="hf" type="number" step="0.5" min="0.5"></div>
+            <div class="f"><label for="fc">f′c (psi)</label><input id="fc" type="number" step="500" min="1000"></div>
+            <div class="f"><label for="lam">Concrete λ</label><select id="lam"><option value="1">Normalweight (1.0)</option><option value="0.85">Sand-lightweight (0.85)</option><option value="0.75">All-lightweight (0.75)</option></select></div>
+            <div class="f"><label for="wc">Unit weight wc (pcf)</label><input id="wc" type="number" step="5" min="80"></div>
+            <div class="f"><label for="agg">Max. aggregate (in.)</label><input id="agg" type="number" step="0.25" min="0"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Reinforcement</legend>
+            <div class="f"><label for="fy">Bar grade</label><select id="fy"><option value="40">Grade 40</option><option value="60">Grade 60</option><option value="80">Grade 80</option></select></div>
+            <div class="f"><label for="cover">Clear cover to stirrups (in.)</label><input id="cover" type="number" step="0.25" min="0"></div>
+            <div class="f"><label for="n1">Bottom bars, layer 1</label><div class="pair"><input id="n1" type="number" step="1" min="0" aria-label="Number of bottom bars, layer 1"><select id="bar1" class="barsel" aria-label="Bar size, bottom layer 1"></select></div></div>
+            <div class="f"><label for="n2">Bottom bars, layer 2</label><div class="pair"><input id="n2" type="number" step="1" min="0" aria-label="Number of bottom bars, layer 2"><select id="bar2" class="barsel" aria-label="Bar size, bottom layer 2"></select></div></div>
+            <div class="f"><label for="nt">Top bars (full length)</label><div class="pair"><input id="nt" type="number" step="1" min="0" aria-label="Number of top bars"><select id="bart" class="barsel" aria-label="Bar size, top"></select></div></div>
+            <div class="f"><label for="stir">Stirrups: size, legs</label><div class="pair"><select id="stir"><option>#3</option><option>#4</option><option>#5</option></select><input id="legs" type="number" step="1" min="0" aria-label="Stirrup legs"></div></div>
+            <div class="f"><label for="s">Stirrup spacing (in.)</label><input id="s" type="number" step="0.5" min="0.5"></div>
+            <div class="f"><label for="fyt">Stirrup grade</label><select id="fyt"><option value="40">Grade 40</option><option value="60">Grade 60</option></select></div>
+            <div class="f wide noprint"><span class="selhint">Legs = 0 means no stirrups. Layer 2 sits 1 in. clear above layer 1. Top bars act as compression steel at midspan.</span></div>
+          </fieldset>
+          <fieldset>
+            <legend>Deflection</legend>
+            <div class="f"><label for="limL">Immediate live limit, L /</label><input id="limL" type="number" step="10" min="1"></div>
+            <div class="f"><label for="limLT">Long-term limit, L /</label><input id="limLT" type="number" step="10" min="1"></div>
+            <div class="f"><label for="sus">Sustained part of live (%)</label><input id="sus" type="number" step="5" min="0" max="100"></div>
+            <div class="f"><label for="xi">Load duration ξ</label><select id="xi"><option value="2">5 years or more (2.0)</option><option value="1.4">12 months (1.4)</option><option value="1.2">6 months (1.2)</option><option value="1">3 months (1.0)</option></select></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset class="one">
+            <legend>Spans and supports</legend>
+            <div class="tblwrap"><table id="supTbl" class="ltbl"></table></div>
+            <div class="lcbar noprint"><button type="button" id="btnAddSpan">+ Span</button><button type="button" id="btnDelSpan">− Span</button><span class="selhint">Spans centre to centre, up to 5. A free end makes a cantilever.</span></div>
+          </fieldset>
+          <fieldset class="one">
+            <legend>Service loads</legend>
+            <label class="chk"><input type="checkbox" id="selfwt"> Include self-weight (bw × h) in D <span class="mono" id="swOut" style="color:var(--copper)"></span></label>
+            <label class="chk"><input type="checkbox" id="pattern"> Pattern live load on continuous spans (§6.4.3)</label>
+            <div class="sublbl">Uniform loads · klf, downward positive</div>
+            <div class="tblwrap"><table id="ulTbl" class="ltbl"></table></div>
+            <div class="sublbl">Point loads · kips, downward positive</div>
+            <div class="tblwrap"><table id="plTbl" class="ltbl"></table></div>
+            <div class="lcbar noprint"><button type="button" id="btnAddUl">+ Uniform load</button><button type="button" id="btnAddPl">+ Point load</button></div>
+            <div class="selhint noprint">From, To and x are measured in ft from the left end of the beam. Blank From / To loads the full length.</div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Result</b><span id="resSub">Governing ratio over strength, detailing and deflection</span></div>
+      <div id="result"></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Flexure</b><span>Factored envelope against φMn · ACI 318-19 Chapters 9, 21, 22</span></div>
+      <div class="tblwrap"><table id="flxTbl"></table></div>
+      <div class="src">Mu in kip-ft, at the point of maximum positive moment in each span and at each support centreline. As in in². φMn by strain compatibility including compression steel. As,req is for a singly reinforced section at φ = 0.90.</div>
+    </section>
+   </div>
+
+   <div class="pg pb" id="p2">
+    <section>
+      <div class="sh"><b>4 · Shear</b><span>One-way shear between the critical sections at d from each support face · §22.5</span></div>
+      <div class="tblwrap"><table id="shrTbl"></table></div>
+      <div class="src">Forces in kips. Vu is the largest factored shear between the critical sections of the span. s,req is the stirrup spacing that carries Vu with the chosen stirrup size and legs, capped by the maximum spacing and Av,min.</div>
+    </section>
+    <section>
+      <div class="sh"><b>5 · Deflection</b><span id="dflSub">Immediate and long-term · §24.2</span></div>
+      <div class="tblwrap"><table id="dflTbl"></table></div>
+      <div class="src">Deflections in inches with the effective moment of inertia Ie of Table 24.2.3.5 at midspan (at the support for a cantilever). Long-term = λΔ × sustained deflection + immediate live deflection.</div>
+    </section>
+    <section>
+      <div class="sh"><b>6 · Reinforcement and detailing</b><span>ACI 318-19 Chapters 9, 24 and 25</span></div>
+      <div class="tblwrap"><table id="detTbl"></table></div>
+    </section>
+   </div>
+
+   <div class="pg pb" id="p3">
+    <section>
+      <div class="sh"><b>7 · Section, loading and envelopes</b><span id="figSub"></span></div>
+      <div class="figs">
+        <div class="fig"><div class="cap">Section</div><div id="secFig"></div><div class="src" id="secCap"></div></div>
+        <div class="fig"><div class="cap">Beam and service loads</div><div id="elvFig"></div><div class="src">Service (unfactored) loads. Triangles are pinned supports, hatched blocks are fixed supports.</div></div>
+      </div>
+      <div class="fig"><div class="cap">Factored moment envelope · kip-ft</div><div id="momFig"></div><div class="src">Sagging moment (positive) is plotted below the axis and hogging above, each on its tension side. Dashed lines are the design strengths φMn of the bottom and top steel.</div></div>
+      <div class="fig"><div class="cap">Factored shear envelope · kips</div><div id="shvFig"></div><div class="src">Dashed lines are ±φVn of each span.</div></div>
+    </section>
+    <section>
+      <div class="subh"><b>Flags and notes</b><span></span></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+    <div class="foot"><span id="footDoc"></span><span>For preliminary design. Verify results with a licensed engineer.</span></div>
+   </div>
+
+    <section class="screen-only" id="methSec">
+      <div class="sh"><b>8 · Method &amp; basis</b><span>ACI 318-19 Chapters 6, 9, 21, 22, 24, 25 · ASCE 7-22 combinations</span></div>
+      <pre class="formula">Combos  : 1.4D   1.2D + 1.6L + 0.5(Lr or S)   1.2D + 1.6(Lr or S) + 1.0L
+φMn     : εcu = 0.003, a = β1 c, fs = Es εs ≤ fy, C = 0.85 f′c × compression area;  φ = 0.65 … 0.90 from εt
+As,min  = max(3√f′c, 200) bw d / fy                     (§9.6.1.2, waived where As ≥ 4/3 As,req)
+Vc      = max(2λ√f′c bw d, 8λ ρw^⅓ √f′c bw d) ≤ 5λ√f′c bw d        with Av ≥ Av,min
+Vc      = 8 λs λ ρw^⅓ √f′c bw d,  λs = √(2 / (1 + d/10)) ≤ 1          with Av &lt; Av,min
+Vs      = Av fyt d / s      φVn = 0.75 (Vc + Vs)      Vu ≤ φ (Vc + 8√f′c bw d)
+Av,min  = max(0.75√f′c, 50) bw s / fyt   where Vu > φ λ√f′c bw d
+Ie      = Icr / (1 − ((2/3)Mcr / Ma)² (1 − Icr/Ig))   for Ma > (2/3)Mcr, otherwise Ig
+Mcr     = fr Ig / yt,  fr = 7.5λ√f′c
+λΔ      = ξ / (1 + 50ρ′)      Ec = 33 wc^1.5 √f′c</pre>
+      <div class="nb-head">What it checks</div>
+      <ul class="notes">
+        <li><b>Analysis:</b> elastic continuous-beam analysis by the stiffness method with a prismatic section, for up to 5 spans with pinned, fixed or free ends. Each load case (D, L per span, Lr, S) is solved once and combined.</li>
+        <li><b>Pattern live load:</b> every combination of loaded spans is enveloped, which covers the alternate-span and adjacent-span arrangements of §6.4.3.</li>
+        <li><b>Flexure:</b> φMn for positive moment in each span and negative moment at each support, the net tensile strain (εt ≥ εty + 0.003, §9.3.3.1), required and minimum steel.</li>
+        <li><b>Shear:</b> Vc, Vs, the section-size limit, Av,min and the maximum stirrup spacing of §9.7.6.2.2, checked at d from the support face.</li>
+        <li><b>Serviceability:</b> minimum depth (Table 9.3.1.1), crack-control bar spacing (§24.3.2), bar clear spacing (§25.2.1), and immediate live and long-term deflection against the L/ limits.</li>
+      </ul>
+      <div class="nb-head">Assumptions and limitations</div>
+      <ul class="notes">
+        <li><b>Moments at support centrelines</b>, without reduction to the support face. No moment redistribution.</li>
+        <li><b>One reinforcement arrangement</b> for the whole beam: bottom and top bars run the full length and stirrups are uniform. Bar cut-offs, development and splices are not checked.</li>
+        <li><b>T-beams:</b> the flange is in compression for positive moment only. Over supports the section is checked as the rectangular web. The flange width entered is used as given; it is compared with bw + 2 × min(8hf, ln/8) and flagged if larger.</li>
+        <li><b>Icr</b> ignores compression steel. Deflection of each span is found from the prismatic analysis and scaled by Ec·Ie of that span. Lr and S are treated as transient loads; the larger of L, Lr or S governs the immediate live deflection.</li>
+        <li><b>Not covered:</b> torsion, axial load, deep beams, skin reinforcement for h &gt; 36 in., structural integrity steel, seismic detailing of Chapter 18, and uplift combinations (0.9D).</li>
+        <li><b>Net tensile strain:</b> this sheet applies the ACI 318-19 limit εt ≥ εty + 0.003. The reference calculator this tool is modelled on quotes εt ≥ 0.004, the limit of earlier editions.</li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="sheet" id="logSheet" hidden>
+    <div data-hdr="Calculation log · Reinforced concrete beam · ACI 318-19|Concrete Beam Calculation Log"></div>
+    <section>
+      <div class="sh"><b>Load combinations</b><span>ASCE 7-22 gravity strength combinations</span></div>
+      <div class="tblwrap"><table id="cmbTbl"></table></div>
+    </section>
+    <section>
+      <div class="sh"><b>Calculation log</b><span id="logSub"></span></div>
+      <div id="logBody"></div>
+    </section>
+    <div class="foot"><span class="footDoc2"></span></div>
+  </article>
+
+  <article class="sheet" id="verSheet" hidden>
+    <div data-hdr="Verification · Engine self-check|Concrete Beam Calculator Verification"></div>
+    <section>
+      <div class="sh"><b>Closed-form verification cases</b><span id="verSub"></span></div>
+      <div class="src">Each case runs the calculation engine with fixed inputs and compares it with a textbook closed-form result or a hand calculation (tolerance 0.2 %). They re-run every time this page loads.</div>
+      <div id="verBody"></div>
+    </section>
+    <div class="foot"><span class="footDoc2"></span></div>
+  </article>
+<article class="sheet sc-struct-sheet" id="scStructDb" role="tabpanel" aria-labelledby="scStructTabDb" hidden>
+  <header class="tb">
+    <div class="tb-co"><img class="logo" alt="InhinyeroPH"></div>
+    <div class="tb-main"><div class="eyebrow">Structural · Concrete Design</div><h1>Database</h1></div>
+    <div class="tb-meta"><label>Project No.</label><div class="v"><span data-m="t_proj"></span></div><label>Doc. No.</label><div class="v"><span data-m="t_doc"></span></div><label>Revision</label><div class="v"><span data-m="t_rev"></span></div><label>Date</label><div class="v"><span data-m="t_date"></span></div><label>Issued for</label><div class="v"><span data-m="t_status"></span></div></div>
+    <div class="tb-f"><label>Prepared</label><span data-m="t_prep"></span></div><div class="tb-f"><label>Checked</label><span data-m="t_chk"></span></div><div class="tb-f"><label>Approved</label><span data-m="t_appr"></span></div><div class="tb-f"><label>Discipline</label><span data-m="t_disc"></span></div>
+  </header>
+  <section>
+    <div class="sh"><b>Reinforcing bar reference</b></div>
+    <p class="sc-struct-note">Nominal dimensions and areas from this calculator’s bar database.</p>
+    <div class="tblwrap"><table class="sc-struct-table">
+      <thead><tr><th>Bar size</th><th>Diameter (in)</th><th>Diameter (mm)</th><th>Area (in²)</th><th>Area (mm²)</th></tr></thead>
+      <tbody id="scStructBars"></tbody>
+    </table></div>
+  </section>
+</article>
+<article class="sheet sc-struct-sheet" id="scStructMto" role="tabpanel" aria-labelledby="scStructTabMto" hidden>
+  <header class="tb">
+    <div class="tb-co"><img class="logo" alt="InhinyeroPH"></div>
+    <div class="tb-main"><div class="eyebrow">Structural · Concrete Design</div><h1>Material Take-Off</h1></div>
+    <div class="tb-meta"><label>Project No.</label><div class="v"><span data-m="t_proj"></span></div><label>Doc. No.</label><div class="v"><span data-m="t_doc"></span></div><label>Revision</label><div class="v"><span data-m="t_rev"></span></div><label>Date</label><div class="v"><span data-m="t_date"></span></div><label>Issued for</label><div class="v"><span data-m="t_status"></span></div></div>
+    <div class="tb-f"><label>Prepared</label><span data-m="t_prep"></span></div><div class="tb-f"><label>Checked</label><span data-m="t_chk"></span></div><div class="tb-f"><label>Approved</label><span data-m="t_appr"></span></div><div class="tb-f"><label>Discipline</label><span data-m="t_disc"></span></div>
+  </header>
+  <section>
+    <div class="sh"><b>Concrete</b></div>
+    <div class="sc-mto-dimensions">
+      <label>Number of identical members or runs<input type="number" id="scMtoCount" min="1" step="1" value="1"></label>
+      <label id="scMtoExtentLabel" hidden><span id="scMtoExtentName"></span><input type="number" id="scMtoExtent" min="0" step="any" inputmode="decimal"></label>
+    </div>
+    <p class="sc-struct-note" id="scMtoVolumeBasis"></p>
+    <div class="tblwrap"><table class="sc-struct-table">
+      <thead><tr><th>Item</th><th>Volume (ft³)</th><th>Volume (m³)</th></tr></thead>
+      <tbody id="scMtoConcrete"></tbody>
+    </table></div>
+  </section>
+  <section>
+    <div class="sh"><b>Reinforcing steel</b></div>
+    <p class="sc-struct-note">Enter total piece counts and cut lengths from your bar schedule. Estimated mass uses the nominal bar area and a steel density of 7,850 kg/m³.</p>
+    <div class="tblwrap"><table class="sc-struct-table">
+      <thead><tr><th>Item</th><th>Bar</th><th>Pieces</th><th>Cut length (ft)</th><th>Total length (ft)</th><th>Est. mass (kg)</th></tr></thead>
+      <tbody id="scMtoSteel"></tbody>
+    </table></div>
+    <div class="sc-mto-actions noprint"><button type="button" id="scMtoCsv" data-iph-output-hidden="true">Download MTO CSV</button></div>
+  </section>
+</article>
+</div>
+<input type="file" id="logoFile" accept="image/*" hidden>
+
+<script>
+/* ---------- ENGINE (ACI 318-19, US customary: in., kip, ksi, kip-ft, ft) ---------- */
+const CODE={
+  BARS:{'#3':[0.375,0.11],'#4':[0.5,0.20],'#5':[0.625,0.31],'#6':[0.75,0.44],'#7':[0.875,0.60],'#8':[1.0,0.79],'#9':[1.128,1.00],'#10':[1.27,1.27],'#11':[1.41,1.56],'#14':[1.693,2.25],'#18':[2.257,4.00]},
+  ES:29000, ECU:0.003, PHI_C:0.65, PHI_T:0.90, PHI_V:0.75
+};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function beta1(fcPsi){return clamp(0.85-0.05*(fcPsi-4000)/1000,0.65,0.85)}
+
+function buildSection(i){
+  const T=i.shape==='T', bw=+i.bw, h=+i.h, bf=T?Math.max(+i.bf,bw):bw, hf=T?+i.hf:0;
+  const fc=i.fc/1000, fy=+i.fy, sq=Math.sqrt(i.fc), sqv=Math.min(sq,100);
+  const legs=Math.max(0,Math.round(i.legs)||0), ds=legs>0?CODE.BARS[i.stir][0]:0;
+  const B1=CODE.BARS[i.bar1], B2=CODE.BARS[i.bar2], BT=CODE.BARS[i.bart];
+  const n1=Math.max(0,Math.round(i.n1)||0), n2=Math.max(0,Math.round(i.n2)||0), nt=Math.max(0,Math.round(i.nt)||0);
+  const bot=[], top=[];
+  if(n1>0) bot.push({y:h-i.cover-ds-B1[0]/2,As:n1*B1[1],n:n1,db:B1[0],name:'Bottom layer 1',bar:i.bar1});
+  if(n2>0) bot.push({y:h-i.cover-ds-(n1>0?B1[0]+1:0)-B2[0]/2,As:n2*B2[1],n:n2,db:B2[0],name:'Bottom layer 2',bar:i.bar2});
+  if(nt>0) top.push({y:i.cover+ds+BT[0]/2,As:nt*BT[1],n:nt,db:BT[0],name:'Top bars',bar:i.bart});
+  const Ag=bw*h+(bf-bw)*hf, yb=(bw*h*h/2+(bf-bw)*hf*hf/2)/Ag;
+  const Ig=bw*h*h*h/12+bw*h*(h/2-yb)*(h/2-yb)+(bf-bw)*hf*hf*hf/12+(bf-bw)*hf*(hf/2-yb)*(hf/2-yb);
+  const lam=+i.lam, Ec=33*Math.pow(i.wc,1.5)*sq/1000, fr=7.5*lam*sq/1000;
+  const S={T,bw,h,bf,hf,fc,fy,sq,sqv,legs,ds,bot,top,Ag,yb,Ig,lam,Ec,fr,n:CODE.ES/Ec,b1:beta1(i.fc),ety:fy/CODE.ES,
+    cc:i.cover+ds, sw:bw*h/144*i.wc/1000, Av:legs*CODE.BARS[i.stir][1], s:+i.s, fyt:Math.min(+i.fyt,60),
+    McrP:fr*Ig/(h-yb)/12, McrN:fr*Ig/yb/12};
+  S.P=side(S,1); S.N=side(S,-1);
+  S.flexP=flex(S,1); S.flexN=flex(S,-1);
+  S.IcrP=icr(S,1); S.IcrN=icr(S,-1);
+  return S;
+}
+/* tension / compression steel and the concrete width profile measured from the compression face */
+function side(S,sign){
+  const ten=(sign>0?S.bot:S.top).map(l=>({...l,d:sign>0?l.y:S.h-l.y}));
+  const com=(sign>0?S.top:S.bot).map(l=>({...l,d:sign>0?l.y:S.h-l.y}));
+  const prof=!S.T?[[S.bw,S.h]]:sign>0?[[S.bf,S.hf],[S.bw,S.h-S.hf]]:[[S.bw,S.h-S.hf],[S.bf,S.hf]];
+  const As=ten.reduce((a,l)=>a+l.As,0), Asc=com.reduce((a,l)=>a+l.As,0);
+  const d=As>0?ten.reduce((a,l)=>a+l.As*l.d,0)/As:0, dt=As>0?Math.max(...ten.map(l=>l.d)):0;
+  return {sign,ten,com,prof,As,Asc,d,dt,b:prof[0][0]};
+}
+function block(prof,a){ let A=0,Ay=0,y=0;
+  for(const [w,t] of prof){ const t2=Math.min(t,a-y); if(t2<=0) break; A+=w*t2; Ay+=w*t2*(y+t2/2); y+=t2; }
+  return {A,Ay};
+}
+/* design flexural strength by strain compatibility */
+function flex(S,sign){
+  const sd=sign>0?S.P:S.N;
+  if(!(sd.As>0)) return {sign,Mn:0,phi:CODE.PHI_T,phiMn:0,c:0,a:0,et:0,etOk:false,d:0,As:0};
+  const F=c=>{ const a=Math.min(S.b1*c,S.h), cb=block(sd.prof,a); let P=0.85*S.fc*cb.A, M=0.85*S.fc*cb.Ay;
+    for(const l of sd.ten.concat(sd.com)){ const fs=clamp(CODE.ES*CODE.ECU*(c-l.d)/c,-S.fy,S.fy); let f=l.As*fs; if(l.d<a) f-=0.85*S.fc*l.As; P+=f; M+=f*l.d; }
+    return {P,M,a}; };
+  let lo=1e-6, hi=3*S.h;
+  for(let k=0;k<90;k++){ const m=0.5*(lo+hi); if(F(m).P>0) hi=m; else lo=m; }
+  const c=0.5*(lo+hi), r=F(c), et=CODE.ECU*(sd.dt-c)/c;
+  const phi=et<=S.ety?CODE.PHI_C:et>=S.ety+0.003?CODE.PHI_T:CODE.PHI_C+(CODE.PHI_T-CODE.PHI_C)*(et-S.ety)/0.003;
+  const Mn=-r.M/12;
+  return {sign,Mn,phi,phiMn:phi*Mn,c,a:r.a,et,etOk:et>=S.ety+0.003-1e-9,d:sd.d,As:sd.As};
+}
+/* required tension steel, singly reinforced, φ = 0.90. Mu in kip-ft. null = section too small */
+function asReq(S,sign,Mu){
+  const sd=sign>0?S.P:S.N, d=sd.d, phi=CODE.PHI_T, M=Math.abs(Mu)*12;
+  if(!(d>0)) return null; if(M<=0) return 0;
+  const rect=(b,Mx)=>{ const R=Mx/(phi*b*d*d), q=1-2*R/(0.85*S.fc); return q<0?null:0.85*S.fc*b*d/S.fy*(1-Math.sqrt(q)); };
+  let As=rect(sd.b,M); if(As===null) return null;
+  if(S.T&&sign>0&&As*S.fy/(0.85*S.fc*S.bf)>S.hf){
+    const Cf=0.85*S.fc*(S.bf-S.bw)*S.hf, Mf=phi*Cf*(d-S.hf/2), Aw=rect(S.bw,Math.max(0,M-Mf)); if(Aw===null) return null; As=Cf/S.fy+Aw; }
+  return As;
+}
+function asMin(S,sign,determinate){
+  const sd=sign>0?S.P:S.N, fyp=Math.min(S.fy,80)*1000;
+  const b=(S.T&&sign<0&&determinate)?Math.min(S.bf,2*S.bw):S.bw;
+  return Math.max(3*S.sq,200)/fyp*b*sd.d;
+}
+/* cracked moment of inertia, compression steel ignored */
+function icr(S,sign){
+  const sd=sign>0?S.P:S.N; if(!(sd.As>0)) return 0;
+  const n=S.n, Q=c=>{ let q=0,I=0,y=0; for(const [w,t] of sd.prof){ const y1=Math.min(y+t,c); if(y1<=y) break; q+=w*((c-y)*(c-y)-(c-y1)*(c-y1))/2; I+=w*(Math.pow(c-y,3)-Math.pow(c-y1,3))/3; y=y1; } return {q,I}; };
+  const g=c=>Q(c).q-n*sd.ten.reduce((a,l)=>a+l.As*(l.d-c),0);
+  let lo=0, hi=S.h; for(let k=0;k<80;k++){ const m=0.5*(lo+hi); if(g(m)>0) hi=m; else lo=m; }
+  const c=0.5*(lo+hi); return Q(c).I+n*sd.ten.reduce((a,l)=>a+l.As*(l.d-c)*(l.d-c),0);
+}
+function ieff(S,sign,Ma){
+  const Mcr=sign>0?S.McrP:S.McrN, Icr=sign>0?S.IcrP:S.IcrN, m=Math.abs(Ma);
+  if(!(Icr>0)||m<=2/3*Mcr) return S.Ig;
+  return Math.min(S.Ig,Icr/(1-Math.pow(2/3*Mcr/m,2)*(1-Icr/S.Ig)));
+}
+/* one-way shear, Vu in kips */
+function shear(S,sign,Vu){
+  let sd=sign>0?S.P:S.N; if(!(sd.As>0)) sd=sign>0?S.N:S.P;
+  const d=sd.d, bw=S.bw, k=S.sqv*bw*d/1000, rho=sd.As/(bw*d), phi=CODE.PHI_V;
+  const avMinS=Math.max(0.75*S.sqv,50)*bw/(S.fyt*1000);            /* in² per in. */
+  const has=S.legs>0&&S.s>0, hasMin=has&&S.Av/S.s>=avMinS-1e-12;
+  const VcM=Math.min(Math.max(2*S.lam*k,8*S.lam*Math.cbrt(rho)*k),5*S.lam*k);
+  const ls=Math.min(1,Math.sqrt(2/(1+d/10))), Vc0=Math.min(8*ls*S.lam*Math.cbrt(rho)*k,5*S.lam*k);
+  const Vc=hasMin?VcM:Vc0;
+  const Vs=has?Math.min(S.Av*S.fyt*d/S.s,8*k):0;
+  const phiVn=phi*(Vc+Vs), need=Vu>phi*S.lam*k+1e-9;
+  const sectionOk=Vu<=phi*(Vc+8*k)+1e-9;
+  const VsReq=Math.max(0,Vu/phi-VcM);
+  const sMax=VsReq<=4*k?Math.min(d/2,24):Math.min(d/4,12);
+  let sReq=null;
+  if(S.Av>0){ sReq=Math.min(sMax,S.Av/avMinS); if(VsReq>0) sReq=Math.min(sReq,S.Av*S.fyt*d/VsReq); }
+  const sOk=!need||(has&&S.s<=sMax+1e-9), minOk=!need||hasMin;
+  return {sign:sd.sign,d,rho,Vu,Vc,VcM,Vc0,ls,Vs,phiVn,need,hasMin,has,sectionOk,sMax,sReq,sOk,minOk,avMinS,
+    ratio:phiVn>0?Vu/phiVn:(Vu>0?Infinity:0), ok:Vu<=phiVn+1e-9&&sectionOk&&sOk&&minOk};
+}
+
+/* ---------- continuous-beam analysis: stiffness method, EI = 1, lengths in ft, loads in kips and klf ---------- */
+function analyse(i,S){
+  const n=i.spans.length, xs=[0]; i.spans.forEach(L=>xs.push(xs[xs.length-1]+L)); const Lt=xs[n];
+  const dist=[], pts=[];
+  if(i.selfwt) dist.push({c:'D',w1:S.sw,w2:S.sw,a:0,b:Lt,self:true});
+  (i.ul||[]).forEach(u=>{ const w1=+u.w1||0, w2=(u.w2===''||u.w2===null||u.w2===undefined||!isFinite(+u.w2))?w1:+u.w2;
+    const a=(u.a===''||u.a===null||!isFinite(+u.a))?0:clamp(+u.a,0,Lt), b=(u.b===''||u.b===null||!isFinite(+u.b))?Lt:clamp(+u.b,0,Lt);
+    if((w1||w2)&&b>a+1e-9) dist.push({c:u.c,w1,w2,a,b}); });
+  (i.pl||[]).forEach(p=>{ const P=+p.P||0, x=+p.x; if(P&&isFinite(x)&&x>=-1e-9&&x<=Lt+1e-9) pts.push({c:p.c,P,x:clamp(x,0,Lt)}); });
+  /* mesh */
+  let bp=xs.slice(); for(let j=0;j<n;j++) bp.push((xs[j]+xs[j+1])/2);
+  dist.forEach(d=>bp.push(d.a,d.b)); pts.forEach(p=>bp.push(p.x));
+  bp.sort((a,b)=>a-b); bp=bp.filter((x,k)=>k===0||x-bp[k-1]>1e-7);
+  const hmax=Math.max(Math.min(...i.spans)/40,Lt/400), xn=[bp[0]];
+  for(let k=1;k<bp.length;k++){ const len=bp[k]-bp[k-1], m=Math.max(1,Math.ceil(len/hmax-1e-9)); for(let q=1;q<=m;q++) xn.push(q===m?bp[k]:bp[k-1]+len*q/m); }
+  const nn=xn.length, ne=nn-1, nd=2*nn;
+  const nodeAt=x=>{ let lo=0,hi=nn-1; while(hi-lo>1){const m=(lo+hi)>>1; if(xn[m]<=x+1e-7) lo=m; else hi=m;} return Math.abs(xn[hi]-x)<Math.abs(xn[lo]-x)?hi:lo; };
+  const spanOfX=x=>{ for(let j=0;j<n;j++) if(x<xs[j+1]-1e-9) return j; return n-1; };
+  const eSpan=new Int32Array(ne); for(let e=0;e<ne;e++) eSpan[e]=spanOfX((xn[e]+xn[e+1])/2);
+  const supNode=xs.map(nodeAt);
+  /* banded stiffness, half-bandwidth 3 */
+  const K=[]; for(let r=0;r<nd;r++) K.push(new Float64Array(7));
+  const add=(r,c,v)=>{K[r][c-r+3]+=v};
+  for(let e=0;e<ne;e++){ const L=xn[e+1]-xn[e], a=1/(L*L*L), g=2*e;
+    const ke=[[12,6*L,-12,6*L],[6*L,4*L*L,-6*L,2*L*L],[-12,-6*L,12,-6*L],[6*L,2*L*L,-6*L,4*L*L]];
+    for(let r=0;r<4;r++) for(let c=0;c<4;c++) add(g+r,g+c,a*ke[r][c]); }
+  const fixed=new Uint8Array(nd);
+  i.sups.forEach((s,k)=>{ if(s.type==='free') return; fixed[2*supNode[k]]=1; if(s.type==='fixed') fixed[2*supNode[k]+1]=1; });
+  for(let r=0;r<nd;r++) if(fixed[r]){ for(let c=Math.max(0,r-3);c<=Math.min(nd-1,r+3);c++){K[r][c-r+3]=0;K[c][r-c+3]=0} K[r][3]=1; }
+  /* load vectors */
+  const keys=['D','Lr','S']; for(let j=0;j<n;j++) keys.push('L'+j);
+  const F={}, FE={}; keys.forEach(k=>{F[k]=new Float64Array(nd);FE[k]=new Float64Array(4*ne)});
+  const has={D:false,L:false,Lr:false,S:false};
+  dist.forEach(d=>{ has[d.c]=true; const wAt=x=>d.w1+(d.w2-d.w1)*(x-d.a)/(d.b-d.a);
+    for(let e=0;e<ne;e++){ const xm=(xn[e]+xn[e+1])/2; if(xm<d.a||xm>d.b) continue;
+      const L=xn[e+1]-xn[e], wa=wAt(xn[e]), wb=wAt(xn[e+1]), key=d.c==='L'?'L'+eSpan[e]:d.c;
+      const q=[-(7*wa+3*wb)*L/20,-(3*wa+2*wb)*L*L/60,-(3*wa+7*wb)*L/20,(2*wa+3*wb)*L*L/60];
+      for(let r=0;r<4;r++){ F[key][2*e+r]+=q[r]; FE[key][4*e+r]+=q[r]; } } });
+  pts.forEach(p=>{ has[p.c]=true; const key=p.c==='L'?'L'+spanOfX(Math.min(p.x,Lt-1e-6)):p.c; F[key][2*nodeAt(p.x)]-=p.P; });
+  keys.forEach(k=>{ for(let r=0;r<nd;r++) if(fixed[r]) F[k][r]=0; });
+  /* eliminate */
+  for(let k=0;k<nd;k++){ const p=K[k][3]; if(!(Math.abs(p)>1e-12)) return {error:'The beam is not stable. Check the supports: it needs two supports, or one fixed support.'};
+    for(let r=k+1;r<=Math.min(nd-1,k+3);r++){ const f=K[r][k-r+3]/p; if(f===0) continue;
+      for(let c=k;c<=Math.min(nd-1,k+3);c++) K[r][c-r+3]-=f*K[k][c-k+3];
+      for(const key of keys) F[key][r]-=f*F[key][k]; } }
+  const res={};
+  for(const key of keys){ const u=F[key];
+    for(let k=nd-1;k>=0;k--){ let v=u[k]; for(let c=k+1;c<=Math.min(nd-1,k+3);c++) v-=K[k][c-k+3]*u[c]; u[k]=v/K[k][3]; }
+    const M=new Float64Array(2*ne), V=new Float64Array(2*ne), v=new Float64Array(nn);
+    for(let q=0;q<nn;q++) v[q]=u[2*q];
+    for(let e=0;e<ne;e++){ const L=xn[e+1]-xn[e], a=1/(L*L*L), u1=u[2*e],t1=u[2*e+1],u2=u[2*e+2],t2=u[2*e+3], fe=FE[key];
+      const f0=a*(12*u1+6*L*t1-12*u2+6*L*t2)-fe[4*e], f1=a*(6*L*u1+4*L*L*t1-6*L*u2+2*L*L*t2)-fe[4*e+1];
+      const f2=a*(-12*u1-6*L*t1+12*u2-6*L*t2)-fe[4*e+2], f3=a*(6*L*u1+2*L*L*t1-6*L*u2+4*L*L*t2)-fe[4*e+3];
+      V[2*e]=f0; M[2*e]=-f1; V[2*e+1]=-f2; M[2*e+1]=f3; }
+    if(![...M].every(isFinite)) return {error:'The beam is not stable. Check the supports.'};
+    res[key]={M,V,v};
+  }
+  return {n,xs,Lt,xn,nn,ne,eSpan,supNode,nodeAt,res,has,dist,pts,keys};
+}
+function combos(has){
+  const C=[{name:'1.4D',D:1.4}];
+  if(has.L||has.Lr||has.S){
+    if(has.Lr||!has.S) C.push({name:'1.2D + 1.6L'+(has.Lr?' + 0.5Lr':''),D:1.2,L:1.6,Lr:has.Lr?0.5:0});
+    if(has.S) C.push({name:'1.2D + 1.6L + 0.5S',D:1.2,L:1.6,S:0.5});
+    if(has.Lr) C.push({name:'1.2D + 1.6Lr + 1.0L',D:1.2,Lr:1.6,L:1});
+    if(has.S) C.push({name:'1.2D + 1.6S + 1.0L',D:1.2,S:1.6,L:1});
+  }
+  return C;
+}
+function envelope(A,pattern){
+  const N=2*A.ne, E={Mmax:new Float64Array(N).fill(-Infinity),Mmin:new Float64Array(N).fill(Infinity),Vmax:new Float64Array(N).fill(-Infinity),Vmin:new Float64Array(N).fill(Infinity)};
+  const C=combos(A.has), R=A.res;
+  C.forEach(cb=>{ cb.Mpos=0; cb.Mneg=0; cb.V=0;
+    for(const q of ['M','V']) for(let k=0;k<N;k++){
+      const base=cb.D*R.D[q][k]+(cb.Lr||0)*R.Lr[q][k]+(cb.S||0)*R.S[q][k]; let hi=base, lo=base;
+      if(cb.L) for(let j=0;j<A.n;j++){ const v=cb.L*R['L'+j][q][k]; if(pattern){ if(v>0) hi+=v; else lo+=v; } else { hi+=v; lo+=v; } }
+      if(q==='M'){ if(hi>E.Mmax[k])E.Mmax[k]=hi; if(lo<E.Mmin[k])E.Mmin[k]=lo; cb.Mpos=Math.max(cb.Mpos,hi); cb.Mneg=Math.min(cb.Mneg,lo); }
+      else { if(hi>E.Vmax[k])E.Vmax[k]=hi; if(lo<E.Vmin[k])E.Vmin[k]=lo; cb.V=Math.max(cb.V,Math.abs(hi),Math.abs(lo)); }
+    } });
+  E.combos=C; return E;
+}
+/* envelope value at x (ft) inside span j */
+function envAt(A,E,x){
+  let e=0; while(e<A.ne-1&&A.xn[e+1]<x-1e-9) e++;
+  const t=clamp((x-A.xn[e])/(A.xn[e+1]-A.xn[e]),0,1), f=a=>a[2*e]+(a[2*e+1]-a[2*e])*t;
+  return {Mmax:f(E.Mmax),Mmin:f(E.Mmin),Vmax:f(E.Vmax),Vmin:f(E.Vmin)};
+}
+function runAll(i){
+  const S=buildSection(i), A=analyse(i,S); if(A.error) return {error:A.error,S};
+  const pattern=!!i.pattern&&A.n>1, E=envelope(A,pattern), n=A.n, sups=i.sups;
+  const cont=k=>sups[k].type==='fixed'||(k>0&&k<n&&sups[k].type!=='free');
+  const isCant=j=>sups[j].type==='free'||sups[j+1].type==='free';
+  /* flexure: critical sections */
+  const crit=[];
+  const mk=(name,x,sign,Mu,determinate)=>{ const fl=sign>0?S.flexP:S.flexN, req=asReq(S,sign,Mu), min=asMin(S,sign,determinate);
+    const minOk=fl.As>=min-1e-9||(req!==null&&fl.As>=4/3*req-1e-9);
+    const ratio=fl.phiMn>0?Mu/fl.phiMn:(Mu>1e-9?Infinity:0);
+    return {name,x,sign,Mu,phiMn:fl.phiMn,et:fl.et,phi:fl.phi,etOk:fl.As>0?fl.etOk:true,As:fl.As,req,min,minOk,ratio,ok:ratio<=1+1e-9&&(fl.As>0?fl.etOk:Mu<=1e-9)}; };
+  for(let j=0;j<n;j++){ let m=0,x=(A.xs[j]+A.xs[j+1])/2;
+    for(let e=0;e<A.ne;e++) if(A.eSpan[e]===j) for(let q=0;q<2;q++) if(E.Mmax[2*e+q]>m){m=E.Mmax[2*e+q];x=A.xn[e+q]}
+    if(m>1e-6||!isCant(j)) crit.push(mk('Span '+(j+1)+' · +M',x,1,Math.max(0,m),false)); }
+  for(let k=0;k<=n;k++){ if(sups[k].type==='free') continue; const p=A.supNode[k]; let m=0;
+    if(p>0) m=Math.min(m,E.Mmin[2*(p-1)+1]); if(p<A.ne) m=Math.min(m,E.Mmin[2*p]);
+    const cantRoot=(k>0&&sups[k-1].type==='free')||(k<n&&sups[k+1].type==='free');
+    if(m<-1e-6) crit.push(mk('Support '+String.fromCharCode(65+k)+' · −M',A.xs[k],-1,-m,cantRoot)); }
+  /* shear, per span */
+  const dmin=Math.min(...[S.P.d,S.N.d].filter(d=>d>0));
+  const shr=[];
+  for(let j=0;j<n;j++){
+    const offL=sups[j].type==='free'?0:((+sups[j].w||0)/2+dmin)/12, offR=sups[j+1].type==='free'?0:((+sups[j+1].w||0)/2+dmin)/12;
+    let xl=A.xs[j]+offL, xr=A.xs[j+1]-offR; if(xl>=xr) xl=xr=(A.xs[j]+A.xs[j+1])/2;
+    let best={v:-1,x:xl,neg:false};
+    const test=(x,q)=>{ const v=Math.max(Math.abs(q.Vmax),Math.abs(q.Vmin)); if(v>best.v) best={v,x,neg:-q.Mmin>q.Mmax}; };
+    test(xl,envAt(A,E,xl)); test(xr,envAt(A,E,xr));
+    for(let e=0;e<A.ne;e++) if(A.eSpan[e]===j) for(let q=0;q<2;q++){ const x=A.xn[e+q]; if(x>xl+1e-9&&x<xr-1e-9) test(x,{Vmax:E.Vmax[2*e+q],Vmin:E.Vmin[2*e+q],Mmax:E.Mmax[2*e+q],Mmin:E.Mmin[2*e+q]}); }
+    const r=shear(S,best.neg?-1:1,Math.max(0,best.v)); r.name='Span '+(j+1); r.x=best.x; r.span=j; shr.push(r);
+  }
+  /* deflection, per span */
+  const R=A.res, sumL=(arr,set)=>{ let v=0; for(const j of set) v+=R['L'+j][arr.q][arr.k]; return v; };
+  const psi=clamp((+i.sus||0)/100,0,1), dfl=[];
+  for(let j=0;j<n;j++){
+    const L=i.spans[j], cant=isCant(j);
+    const refNode=cant?(sups[j].type==='free'?A.supNode[j+1]:A.supNode[j]):A.nodeAt((A.xs[j]+A.xs[j+1])/2);
+    const mIdx=cant?(sups[j].type==='free'?2*(refNode-1)+1:2*refNode):2*refNode;       /* moment station inside this span */
+    const tipNode=cant?(sups[j].type==='free'?A.supNode[j]:A.supNode[j+1]):refNode;
+    const nodes=[]; for(let p=A.supNode[j];p<=A.supNode[j+1];p++) nodes.push(p);
+    const all=[...Array(n).keys()];
+    const setL=pattern?all.filter(q=>R['L'+q].v[tipNode]<0):all;
+    const cand=[];
+    if(A.has.L) cand.push({name:'L',M:setL.reduce((a,q)=>a+R['L'+q].M[mIdx],0),v:p=>setL.reduce((a,q)=>a+R['L'+q].v[p],0)});
+    if(A.has.Lr) cand.push({name:'Lr',M:R.Lr.M[mIdx],v:p=>R.Lr.v[p]});
+    if(A.has.S) cand.push({name:'S',M:R.S.M[mIdx],v:p=>R.S.v[p]});
+    const MD=R.D.M[mIdx], sgnD=MD<0?-1:1, IeD=ieff(S,sgnD,MD), conv=1728/S.Ec;
+    let g={name:'–',dL:0,Ie:IeD,M:MD,node:tipNode,sign:sgnD};
+    for(const c of cand){ const Mt=MD+c.M, sg=Mt<0?-1:1, Ie=ieff(S,sg,Mt); let bestN=tipNode, bv=-1;
+      for(const p of nodes){ const t=Math.abs(R.D.v[p]+c.v(p)); if(t>bv){bv=t;bestN=p} }
+      const dL=Math.abs((R.D.v[bestN]+c.v(bestN))*conv/Ie-R.D.v[bestN]*conv/IeD);
+      if(dL>g.dL||g.name==='–') g={name:c.name,dL,Ie,M:Mt,node:bestN,sign:sg}; }
+    if(g.name==='–'){ let bv=-1; for(const p of nodes){ const t=Math.abs(R.D.v[p]); if(t>bv){bv=t;g.node=p} } }
+    const vL=all.reduce((a,q)=>a+R['L'+q].v[g.node],0);
+    const dSus=Math.abs((R.D.v[g.node]+psi*vL)*conv/g.Ie);
+    const sd=g.sign>0?S.P:S.N, rhoP=sd.d>0?sd.Asc/(sd.b*sd.d):0, lamD=(+i.xi)/(1+50*rhoP);
+    const dLT=lamD*dSus+g.dL, limL=L*12/(+i.limL), limLT=L*12/(+i.limLT);
+    dfl.push({name:'Span '+(j+1),L,cant,gov:g.name,Ma:Math.abs(g.M),sign:g.sign,Mcr:g.sign>0?S.McrP:S.McrN,Icr:g.sign>0?S.IcrP:S.IcrN,IeD,Ie:g.Ie,dD:Math.abs(R.D.v[g.node]*conv/IeD),
+      dL:g.dL,limL,dSus,lamD,rhoP,dLT,limLT,x:A.xn[g.node],okL:g.dL<=limL+1e-9,okLT:dLT<=limLT+1e-9});
+  }
+  /* detailing */
+  const det=[], f2=x=>x.toFixed(2), addD=(name,prov,lim,ratio,ok,ref)=>det.push({name,prov,lim,ratio,ok,ref});
+  const anyNeg=crit.some(c=>c.sign<0), anyPos=crit.some(c=>c.sign>0&&c.Mu>1e-6);
+  [[1,anyPos,'Bottom steel'],[-1,anyNeg,'Top steel']].forEach(([sg,on,nm])=>{ if(!on) return; const fl=sg>0?S.flexP:S.flexN, cs=crit.filter(c=>c.sign===sg);
+    const min=Math.max(...cs.map(c=>c.min)), ok=cs.every(c=>c.minOk);
+    addD(nm+', minimum area','As = '+f2(fl.As)+' in²','≥ '+f2(min)+' in²',fl.As>0?min/fl.As:Infinity,ok,'§9.6.1.2'+(ok&&fl.As<min?'; waived, As ≥ 4/3 As,req (§9.6.1.3)':''));
+    if(fl.As>0) addD(nm+', net tensile strain','εt = '+fl.et.toFixed(4),'≥ '+(S.ety+0.003).toFixed(4),(S.ety+0.003)/fl.et,fl.etOk,'εty + 0.003, §9.3.3.1'); });
+  const inner=S.bw-2*S.cc;
+  S.bot.concat(S.top).forEach(l=>{ if(l.n<2){ addD(l.name+', fit in web',l.n+' '+l.bar,'width '+f2(inner)+' in.',l.db/inner,l.db<=inner+1e-9,'between stirrup legs'); return; }
+    const clr=(inner-l.n*l.db)/(l.n-1), lim=Math.max(1,l.db,4/3*(+i.agg||0));
+    addD(l.name+', clear spacing',f2(clr)+' in.','≥ '+f2(lim)+' in.',clr>0?lim/clr:Infinity,clr>=lim-1e-9,'max(1 in., db, 4/3·dagg), §25.2.1'); });
+  const fsS=2/3*S.fy*1000, sCr=Math.min(15*40000/fsS-2.5*S.cc,12*40000/fsS);
+  [[S.bot[0],anyPos],[S.top[0],anyNeg]].forEach(([l,on])=>{ if(!l||!on||l.n<2) return; const sp=(inner-l.db)/(l.n-1);
+    addD(l.name+', crack-control spacing',f2(sp)+' in. c/c','≤ '+f2(sCr)+' in.',sp/sCr,sp<=sCr+1e-9,'fs = 2/3 fy, cc = '+f2(S.cc)+' in., §24.3.2'); });
+  if(S.bot.length>1&&S.bot[1].y>=S.h/2) addD('Bottom layer 2, position',f2(S.bot[1].y)+' in. from top','below mid-depth',null,false,'section too shallow for two layers');
+  const needAny=shr.some(r=>r.need);
+  if(S.legs>0||needAny){
+    const avs=S.legs>0?S.Av/S.s:0, mn=shr[0].avMinS;
+    addD('Stirrups, minimum area','Av/s = '+avs.toFixed(4)+' in²/in.','≥ '+mn.toFixed(4),avs>0?mn/avs:Infinity,!needAny||avs>=mn-1e-12,needAny?'max(0.75√f′c, 50) bw / fyt, §9.6.3.4':'not required: Vu ≤ φλ√f′c·bw·d (§9.6.3.1)');
+    const sm=Math.min(...shr.map(r=>r.sMax));
+    addD('Stirrups, maximum spacing',S.legs>0?f2(S.s)+' in.':'none','≤ '+f2(sm)+' in.',S.legs>0?S.s/sm:Infinity,!needAny||(S.legs>0&&shr.every(r=>r.sOk)),'d/2 ≤ 24 in., halved where Vs > 4√f′c·bw·d, §9.7.6.2.2');
+  }
+  const kfy=0.4+S.fy/100, kw=S.lam<1?Math.max(1.65-0.005*(+i.wc),1.09):1;
+  for(let j=0;j<n;j++){ const cL=cont(j), cR=cont(j+1), cant=isCant(j), div=cant?8:(cL&&cR)?21:(cL||cR)?18.5:16;
+    const hmin=i.spans[j]*12/div*kfy*kw;
+    addD('Span '+(j+1)+', minimum depth','h = '+f2(S.h)+' in.','≥ '+f2(hmin)+' in.',hmin/S.h,S.h>=hmin-1e-9,'ℓ/'+div+(cant?' cantilever':(cL&&cR)?' both ends continuous':(cL||cR)?' one end continuous':' simply supported')+(kfy!==1?' × '+kfy.toFixed(2)+' (fy)':'')+(kw!==1?' × '+kw.toFixed(2)+' (wc)':'')+', Table 9.3.1.1; advisory where deflection is calculated'); }
+  let bfLim=null;
+  if(S.T){ let ln=Infinity; for(let j=0;j<n;j++) ln=Math.min(ln,i.spans[j]*12-((+sups[j].w||0)+(+sups[j+1].w||0))/2); bfLim=S.bw+2*Math.min(8*S.hf,ln/8); }
+  return {S,A,E,crit,shr,dfl,det,pattern,bfLim,combos:E.combos};
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const LS_IN='cb-beam-inputs-v1', LS_TH='cb-beam-theme-v1', LS_TAB='cb-beam-tab-v1', LS_LOGO='cb-beam-logo-v1';
+const today=()=>{const d=new Date(),m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return String(d.getDate()).padStart(2,'0')+'-'+m[d.getMonth()]+'-'+d.getFullYear()};
+const TB=['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const EXAMPLE={t_co:'',t_proj:'',t_doc:'',t_rev:'',t_date:'',t_status:'',t_prep:'',t_chk:'',t_appr:'',t_disc:'',
+  tag:'B1',shape:'R',bw:14,h:24,bf:60,hf:5,fc:4000,lam:'1',wc:150,agg:0.75,
+  fy:'60',cover:1.5,n1:4,bar1:'#8',n2:0,bar2:'#8',nt:4,bart:'#8',stir:'#3',legs:2,s:8,fyt:'60',
+  limL:360,limLT:240,sus:25,xi:'2',selfwt:true,pattern:true,
+  spans:[24,24],sups:[{type:'pinned',w:16},{type:'pinned',w:16},{type:'pinned',w:16}],
+  ul:[{c:'D',w1:1.2,w2:1.2,a:'',b:''},{c:'L',w1:1.0,w2:1.0,a:'',b:''}],pl:[]};
+const ARR=['spans','sups','ul','pl'], CHK=['selfwt','pattern'];
+const FIELDS=Object.keys(EXAMPLE).filter(k=>!ARR.includes(k));
+const NUM=['bw','h','bf','hf','fc','lam','wc','agg','fy','cover','n1','n2','nt','legs','s','fyt','limL','limLT','sus','xi'];
+let st={spans:[],sups:[],ul:[],pl:[]}, tab='calc', forceLight=false;
+
+document.querySelectorAll('.barsel').forEach(s=>s.innerHTML=['#3','#4','#5','#6','#7','#8','#9','#10','#11','#14','#18'].map(b=>`<option>${b}</option>`).join(''));
+
+/* ---------- helpers ---------- */
+const fx=(x,d=1)=>!isFinite(x)?'∞':x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const f3=x=>!isFinite(x)?'∞':x.toFixed(3);
+const chip=(ok,t)=>`<span class="chip ${ok?'ok':'bad'}">${t||(ok?'OK':'Fail')}</span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT; function toast(m){const t=$('toast');t.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>t.textContent='',4000)}
+const isDark=()=>{if(forceLight)return false;const a=document.documentElement.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const PAL={light:{ink:'#344B70',ink2:'#596579',rule:'#E5E7EB',field:'#FFFFFF',navy:'#344B70',copper:'#344B70',paper:'#FFFFFF',bad:'#b42a2a',fill:'#e3e9f1',conc:'#eceff3',ok:'#1d7a46'},
+           dark:{ink:'#e6ebf2',ink2:'#9aa6b6',rule:'#2f3a48',field:'#1f2935',navy:'#8fb3e6',copper:'#344B70',paper:'#18202b',bad:'#ff8a80',fill:'#22344d',conc:'#232e3b',ok:'#5fd18e'}};
+const SUPL=k=>String.fromCharCode(65+k);
+
+/* ---------- inputs ---------- */
+function read(){
+  const v={}; FIELDS.forEach(k=>{const el=$(k); if(el) v[k]=CHK.includes(k)?el.checked:el.value});
+  ARR.forEach(k=>v[k]=JSON.parse(JSON.stringify(st[k]))); return v;
+}
+function load(v){
+  FIELDS.forEach(k=>{const el=$(k); if(!el||v[k]===undefined||v[k]===null) return; if(CHK.includes(k)) el.checked=!!v[k]; else el.value=v[k]});
+  const ok=Array.isArray(v.spans)&&v.spans.length>=1&&v.spans.length<=5&&Array.isArray(v.sups)&&v.sups.length===v.spans.length+1;
+  st.spans=(ok?v.spans:EXAMPLE.spans).map(x=>+x||0);
+  st.sups=(ok?v.sups:EXAMPLE.sups).map(s=>({type:['pinned','fixed','free'].includes(s.type)?s.type:'pinned',w:+s.w||0}));
+  st.ul=(Array.isArray(v.ul)?v.ul:EXAMPLE.ul).map(u=>({c:u.c||'D',w1:u.w1,w2:u.w2,a:u.a??'',b:u.b??''}));
+  st.pl=(Array.isArray(v.pl)?v.pl:EXAMPLE.pl).map(p=>({c:p.c||'D',P:p.P,x:p.x}));
+  drawTables();
+}
+function save(){store.set(LS_IN,read())}
+function engineInput(){
+  const v=read(), i={shape:v.shape,bar1:v.bar1,bar2:v.bar2,bart:v.bart,stir:v.stir,selfwt:v.selfwt,pattern:v.pattern};
+  NUM.forEach(k=>i[k]=parseFloat(v[k]));
+  i.spans=st.spans.map(Number); i.sups=st.sups; i.ul=st.ul; i.pl=st.pl; return i;
+}
+function validate(i){
+  const bad=x=>!(isFinite(x)&&x>0);
+  if(bad(i.bw)) return 'Web width bw must be greater than zero.';
+  if(bad(i.h)) return 'Total depth h must be greater than zero.';
+  if(i.shape==='T'){ if(bad(i.bf)||i.bf<i.bw) return 'Flange width bf must be at least the web width.'; if(bad(i.hf)||i.hf>=i.h) return 'Flange thickness hf must be greater than zero and less than h.'; }
+  if(bad(i.fc)) return 'f′c must be greater than zero.';
+  if(bad(i.wc)) return 'Unit weight wc must be greater than zero.';
+  if(!(i.cover>=0)) return 'Clear cover must be zero or more.';
+  if(!(i.n1>=0)||!(i.n2>=0)||!(i.nt>=0)) return 'Bar counts must be zero or more.';
+  if(!(i.n1>0)&&!(i.nt>0)) return 'Enter at least one layer of bars.';
+  if(i.n2>0&&!(i.n1>0)) return 'Fill bottom layer 1 before layer 2.';
+  if(!(i.legs>=0)) return 'Stirrup legs must be zero or more.';
+  if(i.legs>0&&bad(i.s)) return 'Stirrup spacing must be greater than zero.';
+  if(bad(i.limL)||bad(i.limLT)) return 'Deflection limits L/ must be greater than zero.';
+  const ds=i.legs>0?CODE.BARS[i.stir][0]:0;
+  if(2*(i.cover+ds)+1>=Math.min(i.bw,i.h)) return 'Cover and stirrups do not fit inside this section.';
+  if(i.spans.some(bad)) return 'Every span length must be greater than zero.';
+  const n=i.spans.length;
+  for(let k=1;k<n;k++) if(i.sups[k].type==='free') return 'Only the first or last support can be a free end.';
+  const sup=i.sups.filter(s=>s.type!=='free').length, fix=i.sups.filter(s=>s.type==='fixed').length;
+  if(sup<2&&fix<1) return 'The beam is not stable. It needs two supports, or one fixed support.';
+  return null;
+}
+
+/* ---------- tables ---------- */
+const CASES=['D','L','Lr','S'];
+const inp=(t,r,k,v,ph)=>`<input type="number" step="any" data-t="${t}" data-r="${r}" data-k="${k}" value="${v===''||v===null||v===undefined?'':esc(v)}"${ph?` placeholder="${ph}"`:''} aria-label="${t} ${r+1} ${k}">`;
+const selCase=(t,r,v)=>`<select data-t="${t}" data-r="${r}" data-k="c" aria-label="Load case">${CASES.map(c=>`<option${c===v?' selected':''}>${c}</option>`).join('')}</select>`;
+function drawTables(){
+  const n=st.spans.length;
+  $('supTbl').innerHTML='<thead><tr><th>#</th><th>Support</th><th class="n">Width (in.)</th><th class="n">Span to next (ft)</th></tr></thead><tbody>'+
+    st.sups.map((s,k)=>{ const end=k===0||k===n, opts=[['pinned','Pinned'],['fixed','Fixed']].concat(end?[['free','Free end']]:[]);
+      return `<tr><td class="ix">${SUPL(k)}</td><td><select data-t="sups" data-r="${k}" data-k="type" aria-label="Support ${SUPL(k)} type">${opts.map(o=>`<option value="${o[0]}"${o[0]===s.type?' selected':''}>${o[1]}</option>`).join('')}</select></td>
+      <td>${s.type==='free'?'':inp('sups',k,'w',s.w)}</td><td>${k<n?inp('spans',k,'L',st.spans[k]):''}</td></tr>`}).join('')+'</tbody>';
+  $('ulTbl').innerHTML='<thead><tr><th>Case</th><th class="n">w start</th><th class="n">w end</th><th class="n">From</th><th class="n">To</th><th class="noprint"></th></tr></thead><tbody>'+
+    (st.ul.length?st.ul.map((u,r)=>`<tr><td>${selCase('ul',r,u.c)}</td><td>${inp('ul',r,'w1',u.w1)}</td><td>${inp('ul',r,'w2',u.w2)}</td><td>${inp('ul',r,'a',u.a,'0')}</td><td>${inp('ul',r,'b',u.b,'end')}</td><td class="act noprint"><button type="button" class="del" data-del="ul" data-r="${r}" title="Remove uniform load ${r+1}">×</button></td></tr>`).join(''):'<tr><td colspan="6" class="src">No uniform loads.</td></tr>')+'</tbody>';
+  $('plTbl').innerHTML='<thead><tr><th>Case</th><th class="n">P (k)</th><th class="n">x (ft)</th><th class="noprint"></th></tr></thead><tbody>'+
+    (st.pl.length?st.pl.map((p,r)=>`<tr><td>${selCase('pl',r,p.c)}</td><td>${inp('pl',r,'P',p.P)}</td><td>${inp('pl',r,'x',p.x)}</td><td class="act noprint"><button type="button" class="del" data-del="pl" data-r="${r}" title="Remove point load ${r+1}">×</button></td></tr>`).join(''):'<tr><td colspan="4" class="src">No point loads.</td></tr>')+'</tbody>';
+  $('btnAddSpan').disabled=n>=5; $('btnDelSpan').disabled=n<=1;
+}
+function tblInput(e){
+  const t=e.target, T=t.dataset.t; if(!T) return;
+  const r=+t.dataset.r, k=t.dataset.k;
+  if(T==='spans') st.spans[r]=parseFloat(t.value)||0;
+  else if(T==='sups'){ st.sups[r][k]=k==='type'?t.value:(parseFloat(t.value)||0); if(k==='type'){ drawTables(); } }
+  else st[T][r][k]=k==='c'?t.value:t.value;
+  render(); save();
+}
+['supTbl','ulTbl','plTbl'].forEach(id=>{ $(id).addEventListener('input',tblInput); $(id).addEventListener('change',e=>{ if(e.target.tagName==='SELECT') tblInput(e); });
+  $(id).addEventListener('click',e=>{ const d=e.target.closest('[data-del]'); if(!d) return; st[d.dataset.del].splice(+d.dataset.r,1); drawTables(); render(); save(); }); });
+$('btnAddSpan').onclick=()=>{ if(st.spans.length>=5) return; const last=st.sups[st.sups.length-1]; st.spans.push(st.spans[st.spans.length-1]||20);
+  if(last.type==='free') last.type='pinned'; st.sups.push({type:'pinned',w:last.w||16}); drawTables(); render(); save(); };
+$('btnDelSpan').onclick=()=>{ if(st.spans.length<=1) return; st.spans.pop(); st.sups.pop(); drawTables(); render(); save(); };
+$('btnAddUl').onclick=()=>{ st.ul.push({c:'D',w1:0,w2:0,a:'',b:''}); drawTables(); render(); save(); const ins=$('ulTbl').querySelectorAll('tbody tr:last-child input'); if(ins[0]) ins[0].focus(); };
+$('btnAddPl').onclick=()=>{ st.pl.push({c:'D',P:0,x:0}); drawTables(); render(); save(); const ins=$('plTbl').querySelectorAll('tbody tr:last-child input'); if(ins[0]) ins[0].focus(); };
+
+function vis(){ const T=$('shape').value==='T'; document.querySelectorAll('[data-show]').forEach(el=>el.hidden=!(el.dataset.show==='T'&&T)); }
+
+/* ---------- figures ---------- */
+const FT='font-family="IBM Plex Mono,Consolas,monospace"', FB='font-family="IBM Plex Sans,Segoe UI,Arial,sans-serif"';
+function secSvg(S,i){
+  const p=isDark()?PAL.dark:PAL.light, W=S.bf, H=S.h, m=Math.max(W,H)*0.2, x0=(S.bf-S.bw)/2;
+  const fs=Math.max(W,H)*0.058, sw=Math.max(W,H)*0.008, o=i.cover+S.ds/2;
+  let g='';
+  const out=S.T?`M0,0 H${W} V${S.hf} H${x0+S.bw} V${H} H${x0} V${S.hf} H0 Z`:`M0,0 H${W} V${H} H0 Z`;
+  g+=`<path d="${out}" fill="${p.conc}" stroke="${p.ink}" stroke-width="${sw}"/>`;
+  if(S.legs>0) g+=`<rect x="${x0+o}" y="${o}" width="${S.bw-2*o}" height="${H-2*o}" rx="${S.ds*2}" fill="none" stroke="${p.copper}" stroke-width="${Math.max(S.ds,sw*1.5)}"/>`;
+  const inner=S.bw-2*S.cc;
+  S.bot.concat(S.top).forEach(l=>{ for(let k=0;k<l.n;k++){ const x=l.n>1?x0+S.cc+l.db/2+(inner-l.db)*k/(l.n-1):x0+S.bw/2;
+    g+=`<circle cx="${x.toFixed(3)}" cy="${l.y.toFixed(3)}" r="${(l.db/2).toFixed(3)}" fill="${p.navy}"/>`; } });
+  const tx=(x,y,t,rot)=>`<text x="${x}" y="${y}" font-size="${fs}" ${FB} fill="${p.ink2}" text-anchor="middle"${rot?` transform="rotate(-90 ${x} ${y})"`:''}>${t}</text>`;
+  g+=tx(W/2,H+m*0.6,`bw = ${fx(S.bw,1)} in.`);
+  g+=tx(-m*0.4,H/2,`h = ${fx(H,1)} in.`,true);
+  if(S.T) g+=tx(W/2,-m*0.3,`bf = ${fx(S.bf,1)} in., hf = ${fx(S.hf,1)} in.`);
+  return `<svg viewBox="${-m} ${-m*(S.T?0.75:0.35)} ${W+2*m} ${H+m*(S.T?1.6:1.2)}" role="img" aria-label="Beam cross-section">${g}</svg>`;
+}
+function supMark(p,type,x,y){
+  if(type==='pinned') return `<path d="M${x},${y} l-9,15 h18 Z" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.5"/><line x1="${x-13}" y1="${y+15}" x2="${x+13}" y2="${y+15}" stroke="${p.ink}" stroke-width="1.5"/>`;
+  if(type==='fixed'){ let h=`<rect x="${x-5}" y="${y-22}" width="10" height="40" fill="${p.ink2}" opacity=".35"/><line x1="${x}" y1="${y-22}" x2="${x}" y2="${y+18}" stroke="${p.ink}" stroke-width="2"/>`; return h; }
+  return '';
+}
+function elevSvg(R,i){
+  const p=isDark()?PAL.dark:PAL.light, A=R.A, W=640, L=38, Rm=38, H=190, yb=118, X=x=>L+(W-L-Rm)*x/A.Lt;
+  let g='';
+  const dl=A.dist.filter(d=>!d.self), wmax=Math.max(1e-9,...dl.map(d=>Math.max(Math.abs(d.w1),Math.abs(d.w2))));
+  const col={D:p.navy,L:p.copper,Lr:p.ok,S:p.ink2};
+  let lane=0;
+  dl.forEach(d=>{ const y0=yb-12-lane*26, h1=6+16*Math.abs(d.w1)/wmax, h2=6+16*Math.abs(d.w2)/wmax, c=col[d.c];
+    g+=`<path d="M${X(d.a)},${y0} V${y0-h1} L${X(d.b)},${y0-h2} V${y0} Z" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="1.3"/>`;
+    g+=`<text x="${(X(d.a)+X(d.b))/2}" y="${y0-Math.max(h1,h2)/2+4}" font-size="11" ${FB} font-weight="600" fill="${c}" text-anchor="middle">${d.c} ${d.w1===d.w2?fx(d.w1,2):fx(d.w1,2)+' → '+fx(d.w2,2)} klf</text>`;
+    lane=(lane+1)%3; });
+  A.pts.forEach(q=>{ const c=col[q.c], x=X(q.x); g+=`<line x1="${x}" y1="${yb-78}" x2="${x}" y2="${yb-9}" stroke="${c}" stroke-width="1.8"/><path d="M${x},${yb-6} l-4.5,-9 h9 Z" fill="${c}"/><text x="${x}" y="${yb-82}" font-size="11" ${FB} font-weight="600" fill="${c}" text-anchor="middle">${q.c} ${fx(q.P,1)} k</text>`; });
+  g+=`<rect x="${X(0)}" y="${yb-6}" width="${X(A.Lt)-X(0)}" height="12" fill="${p.conc}" stroke="${p.ink}" stroke-width="1.5"/>`;
+  i.sups.forEach((s,k)=>{ const x=X(A.xs[k]); g+=supMark(p,s.type,x,yb+6);
+    g+=`<text x="${x}" y="${yb+38}" font-size="12" ${FB} font-weight="700" fill="${p.ink}" text-anchor="middle">${s.type==='free'?'free':SUPL(k)}</text>`; });
+  for(let j=0;j<A.n;j++){ const x1=X(A.xs[j]), x2=X(A.xs[j+1]), y=yb+52;
+    g+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${p.ink2}" stroke-width="1"/><line x1="${x1}" y1="${y-4}" x2="${x1}" y2="${y+4}" stroke="${p.ink2}"/><line x1="${x2}" y1="${y-4}" x2="${x2}" y2="${y+4}" stroke="${p.ink2}"/>`;
+    g+=`<text x="${(x1+x2)/2}" y="${y+14}" font-size="11.5" ${FT} fill="${p.ink2}" text-anchor="middle">${fx(i.spans[j],2)} ft</text>`; }
+  if(i.selfwt) g+=`<text x="${W-Rm}" y="14" font-size="11" ${FB} fill="${p.ink2}" text-anchor="end">+ self-weight ${fx(R.S.sw,3)} klf (D)</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Beam elevation with supports and service loads">${g}</svg>`;
+}
+function niceStep(range,n){const raw=range/n, p=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+function envSvg(R,kind){
+  const p=isDark()?PAL.dark:PAL.light, A=R.A, E=R.E, S=R.S, W=760, H=250, L=56, Rm=34, T=14, B=30;
+  const hi=kind==='M'?E.Mmax:E.Vmax, lo=kind==='M'?E.Mmin:E.Vmin, flip=kind==='M'?-1:1;
+  const caps=[];                                   /* [x1,x2,value] in plot sense */
+  if(kind==='M'){ if(S.flexP.phiMn>0) caps.push([0,A.Lt,S.flexP.phiMn]); if(S.flexN.phiMn>0) caps.push([0,A.Lt,-S.flexN.phiMn]); }
+  else R.shr.forEach(r=>{ caps.push([A.xs[r.span],A.xs[r.span+1],r.phiVn]); caps.push([A.xs[r.span],A.xs[r.span+1],-r.phiVn]); });
+  let vmax=1e-6, vmin=-1e-6; for(let k=0;k<hi.length;k++){ vmax=Math.max(vmax,hi[k]); vmin=Math.min(vmin,lo[k]); }
+  caps.forEach(c=>{ if(Math.abs(c[2])<3*Math.max(vmax,-vmin)){ vmax=Math.max(vmax,c[2]); vmin=Math.min(vmin,c[2]); } });
+  const stp=niceStep(vmax-vmin,6), v1=Math.ceil(vmax*1.04/stp)*stp, v0=Math.floor(vmin*1.04/stp)*stp;
+  const X=x=>L+(W-L-Rm)*x/A.Lt, Y=v=>flip>0?T+(H-T-B)*(v1-v)/(v1-v0):T+(H-T-B)*(v-v0)/(v1-v0);
+  let g=`<rect x="${L}" y="${T}" width="${W-L-Rm}" height="${H-T-B}" fill="${p.paper}" stroke="${p.rule}"/>`;
+  for(let v=v0;v<=v1+1e-9;v+=stp) g+=`<line x1="${L}" y1="${Y(v)}" x2="${W-Rm}" y2="${Y(v)}" stroke="${p.rule}"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" ${FT} fill="${p.ink2}" text-anchor="end">${fx(Math.abs(v)<1e-9?0:v,0)}</text>`;
+  A.xs.forEach((x,k)=>{ g+=`<line x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${H-B}" stroke="${p.rule}" stroke-dasharray="3 3"/><text x="${X(x)}" y="${H-B+14}" font-size="11" ${FB} font-weight="700" fill="${p.ink}" text-anchor="middle">${SUPL(k)}</text><text x="${X(x)}" y="${H-B+26}" font-size="10" ${FT} fill="${p.ink2}" text-anchor="middle">${fx(x,1)} ft</text>`; });
+  const top=[], bot=[];
+  for(let e=0;e<A.ne;e++) for(let q=0;q<2;q++){ const x=X(A.xn[e+q]).toFixed(1); top.push(x+','+Y(hi[2*e+q]).toFixed(1)); bot.push(x+','+Y(lo[2*e+q]).toFixed(1)); }
+  g+=`<polygon points="${top.join(' ')} ${bot.slice().reverse().join(' ')}" fill="${p.fill}"/>`;
+  g+=`<polyline points="${X(0)},${Y(0)} ${top.join(' ')} ${X(A.Lt)},${Y(0)}" fill="none" stroke="${p.navy}" stroke-width="2" stroke-linejoin="round"/>`;
+  g+=`<polyline points="${X(0)},${Y(0)} ${bot.join(' ')} ${X(A.Lt)},${Y(0)}" fill="none" stroke="${p.copper}" stroke-width="2" stroke-linejoin="round"/>`;
+  g+=`<line x1="${L}" y1="${Y(0)}" x2="${W-Rm}" y2="${Y(0)}" stroke="${p.ink}" stroke-width="1.4"/>`;
+  caps.forEach(c=>{ if(c[2]<=v1&&c[2]>=v0) g+=`<line x1="${X(c[0])}" y1="${Y(c[2])}" x2="${X(c[1])}" y2="${Y(c[2])}" stroke="${p.ok}" stroke-width="1.5" stroke-dasharray="7 4"/>`; });
+  const lab=(x,v,a)=>`<text x="${X(x)}" y="${Y(v)+((flip>0?v>=0:v<0)?-5:13)}" font-size="11" ${FT} font-weight="500" fill="${p.ink}" text-anchor="${a||'middle'}" stroke="${p.paper}" stroke-width="3" paint-order="stroke">${fx(Math.abs(v),1)}</text>`;
+  if(kind==='M') R.crit.forEach(c=>{ if(c.Mu>1e-6) g+=lab(c.x,c.sign*c.Mu,c.x<A.Lt*0.03?'start':c.x>A.Lt*0.97?'end':'middle'); });
+  else R.shr.forEach(r=>{ const q=envAt(A,E,r.x), v=Math.abs(q.Vmax)>=Math.abs(q.Vmin)?q.Vmax:q.Vmin; g+=`<circle cx="${X(r.x)}" cy="${Y(v)}" r="3.4" fill="${p.bad}"/>`+lab(r.x,v,r.x<A.Lt/2?'start':'end'); });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${kind==='M'?'Factored moment envelope':'Factored shear envelope'}">${g}</svg>`;
+}
+
+/* ---------- render ---------- */
+const OUT=['flxTbl','shrTbl','dflTbl','detTbl','secFig','elvFig','momFig','shvFig','flags','logBody','cmbTbl'];
+function render(){
+  vis();
+  const i=engineInput(); let err=validate(i), R=null;
+  TB.forEach(k=>document.querySelectorAll(`[data-m="${k}"]`).forEach(el=>el.textContent=$(k).value));
+  const docTxt=[$('t_doc').value.trim(),$('tag').value.trim()&&('Beam '+$('tag').value.trim()),'ACI 318-19'].filter(Boolean).join(' · ');
+  $('footDoc').textContent=docTxt; document.querySelectorAll('.footDoc2').forEach(el=>el.textContent=docTxt);
+  if(!err){ try{ R=runAll(i); if(R.error) err=R.error; }catch(e){ err='The beam could not be analysed with these inputs.'; } }
+  if(err){ $('result').innerHTML=`<div class="empty">${esc(err)}</div>`; OUT.forEach(id=>$(id).innerHTML=''); $('swOut').textContent=''; return; }
+  const S=R.S, A=R.A;
+  $('swOut').textContent=i.selfwt?'= '+fx(S.sw,3)+' klf':'';
+
+  /* governing */
+  const items=[];
+  R.crit.forEach(c=>items.push({r:c.ratio,ok:c.ok,name:c.name+' · flexure'}));
+  R.shr.forEach(s=>items.push({r:s.ratio,ok:s.ok,name:s.name+' · shear'}));
+  R.dfl.forEach(d=>{ items.push({r:d.dL/d.limL,ok:d.okL,name:d.name+' · live deflection'}); items.push({r:d.dLT/d.limLT,ok:d.okLT,name:d.name+' · long-term deflection'}); });
+  R.det.forEach(d=>{ if(/minimum depth/.test(d.name)) return; items.push({r:d.ok?(d.ratio===null?0:Math.min(d.ratio,1)):(isFinite(d.ratio)&&d.ratio!==null?Math.max(d.ratio,1.0001):1.0001),ok:d.ok,name:d.name}); });
+  const gov=items.reduce((a,b)=>b.r>a.r?b:a,items[0]), allOk=items.every(x=>x.ok), nFail=items.filter(x=>!x.ok).length;
+  const bars=[S.bot.map(l=>l.n+' '+l.bar).join(' + ')||'no bottom bars',S.top.length?S.top[0].n+' '+S.top[0].bar+' top':'no top bars'];
+  const desig=(S.T?`T-beam ${fx(S.bw,1)} × ${fx(S.h,1)} in., bf ${fx(S.bf,1)} in.`:`${fx(S.bw,1)} × ${fx(S.h,1)} in. beam`)+` · ${bars[0]} bottom`;
+  const mx=(arr,f)=>arr.length?arr.reduce((a,b)=>f(b)>f(a)?b:a,arr[0]):null;
+  const cp=mx(R.crit.filter(c=>c.sign>0),c=>c.ratio), cn=mx(R.crit.filter(c=>c.sign<0),c=>c.ratio), sv=mx(R.shr,s=>s.ratio), dl=mx(R.dfl,d=>d.dL/d.limL), dt=mx(R.dfl,d=>d.dLT/d.limLT);
+  const kpi=(k,v,s,bad)=>`<div class="kpi"><span class="k">${k}</span><span class="v${bad?' bad':''}">${v}</span><span class="s">${s}</span></div>`;
+  $('result').innerHTML=`<div class="result${allOk?'':' fail'}">
+    <div class="res-head"><div><div class="res-label">Beam ${esc($('tag').value.trim()||'')}</div>
+      <div class="desig">${desig}<small>${bars[1]} · ${S.legs>0?i.stir+' stirrups, '+S.legs+' legs at '+fx(S.s,2)+' in.':'no stirrups'} · f′c ${fx(i.fc,0)} psi · Grade ${i.fy} · ${A.n} span${A.n>1?'s':''}, ${fx(A.Lt,1)} ft · max ratio <b>${f3(gov.r)}</b> (${esc(gov.name)})${allOk?'':' · '+nFail+' check'+(nFail>1?'s':'')+' not met'}</small></div></div>
+      <div class="stamp">${allOk?'ADEQUATE':'NOT ADEQUATE'}</div></div>
+    <div class="kpis">
+      ${cp?kpi('Mu⁺ / φMn',f3(cp.ratio),`${fx(cp.Mu,1)} / ${fx(cp.phiMn,1)} kip-ft`,!cp.ok):kpi('Mu⁺ / φMn','–','no sagging moment')}
+      ${cn?kpi('Mu⁻ / φMn',f3(cn.ratio),`${fx(cn.Mu,1)} / ${fx(cn.phiMn,1)} kip-ft`,!cn.ok):kpi('Mu⁻ / φMn','–','no hogging moment')}
+      ${kpi('Vu / φVn',f3(sv.ratio),`${fx(sv.Vu,1)} / ${fx(sv.phiVn,1)} k`,!sv.ok)}
+      ${kpi('Δ live',fx(dl.dL,3)+' in.',`limit ${fx(dl.limL,3)} in. (L/${fx(i.limL,0)})`,!dl.okL)}
+      ${kpi('Δ long-term',fx(dt.dLT,3)+' in.',`limit ${fx(dt.limLT,3)} in. (L/${fx(i.limLT,0)})`,!dt.okLT)}
+      ${kpi('d',fx(S.P.d||S.N.d,2)+' in.',`ρw = ${(100*(S.P.As||S.N.As)/(S.bw*(S.P.d||S.N.d))).toFixed(2)} %`)}
+    </div></div>`;
+
+  /* flexure */
+  $('flxTbl').innerHTML='<thead><tr><th>Section</th><th class="n">x (ft)</th><th class="n">Mu</th><th class="n">As,req</th><th class="n">As</th><th class="n">εt</th><th class="n">φ</th><th class="n">φMn</th><th class="n">Ratio</th><th>Result</th></tr></thead><tbody>'+
+    R.crit.map(c=>`<tr class="${c.ok?'':'fail'}"><td>${c.name}</td><td class="n">${fx(c.x,2)}</td><td class="n">${fx(c.Mu,1)}</td><td class="n${c.req===null?' bad':''}">${c.req===null?'–':fx(c.req,2)}</td><td class="n">${fx(c.As,2)}</td>
+      <td class="n${c.etOk?'':' bad'}">${c.As>0?c.et.toFixed(4):'–'}</td><td class="n">${c.As>0?c.phi.toFixed(3):'–'}</td><td class="n">${fx(c.phiMn,1)}</td><td class="n${c.ratio>1?' bad':''}">${f3(c.ratio)}</td><td>${chip(c.ok)}</td></tr>`).join('')+'</tbody>';
+
+  /* shear */
+  $('shrTbl').innerHTML='<thead><tr><th>Span</th><th class="n">x (ft)</th><th class="n">Vu</th><th class="n">d (in.)</th><th class="n">Vc</th><th class="n">Vs</th><th class="n">φVn</th><th class="n">Ratio</th><th class="n">s,req (in.)</th><th>Result</th></tr></thead><tbody>'+
+    R.shr.map(s=>`<tr class="${s.ok?'':'fail'}"><td>${s.name}</td><td class="n">${fx(s.x,2)}</td><td class="n">${fx(s.Vu,1)}</td><td class="n">${fx(s.d,2)}</td><td class="n">${fx(s.Vc,1)}</td><td class="n">${fx(s.Vs,1)}</td><td class="n">${fx(s.phiVn,1)}</td>
+      <td class="n${s.ratio>1?' bad':''}">${f3(s.ratio)}</td><td class="n">${!s.need?'not req.':s.sReq===null?'–':fx(Math.floor(s.sReq*2)/2,1)}</td><td>${chip(s.ok)}</td></tr>`).join('')+'</tbody>';
+
+  /* deflection */
+  $('dflSub').textContent=`Immediate and long-term · ξ = ${fx(+i.xi,1)}, sustained live ${fx(+i.sus||0,0)} % · §24.2`;
+  $('dflTbl').innerHTML='<thead><tr><th>Span</th><th class="n">Ma (k-ft)</th><th class="n">Mcr</th><th class="n">Ie / Ig</th><th class="n">Δ live</th><th class="n">Limit</th><th></th><th class="n">λΔ</th><th class="n">Δ long-term</th><th class="n">Limit</th><th></th></tr></thead><tbody>'+
+    R.dfl.map(d=>`<tr class="${d.okL&&d.okLT?'':'fail'}"><td>${d.name}${d.cant?' (cantilever)':''}</td><td class="n">${fx(d.Ma,1)}</td><td class="n">${fx(d.Mcr,1)}</td><td class="n">${f3(d.Ie/S.Ig)}</td>
+      <td class="n${d.okL?'':' bad'}">${fx(d.dL,3)}</td><td class="n">${fx(d.limL,3)}</td><td>${chip(d.okL)}</td><td class="n">${f3(d.lamD)}</td><td class="n${d.okLT?'':' bad'}">${fx(d.dLT,3)}</td><td class="n">${fx(d.limLT,3)}</td><td>${chip(d.okLT)}</td></tr>`).join('')+'</tbody>';
+
+  /* detailing */
+  $('detTbl').innerHTML='<thead><tr><th>Check</th><th class="n">Provided</th><th class="n">Limit</th><th class="n">Ratio</th><th>Result</th><th>Reference</th></tr></thead><tbody>'+
+    R.det.map(d=>{ const adv=/minimum depth/.test(d.name)&&!d.ok; return `<tr class="${d.ok||adv?'':'fail'}"><td>${d.name}</td><td class="n">${d.prov}</td><td class="n">${d.lim}</td><td class="n">${d.ratio===null?'–':f3(d.ratio)}</td><td>${adv?'<span class="chip warn">Check Δ</span>':chip(d.ok)}</td><td class="src">${d.ref}</td></tr>`}).join('')+'</tbody>';
+
+  /* figures */
+  $('figSub').textContent=desig;
+  $('secFig').innerHTML=secSvg(S,i);
+  $('secCap').textContent=`d = ${fx(S.P.d||0,2)} in. (bottom steel), ${fx(S.N.d||0,2)} in. (top steel).`;
+  $('elvFig').innerHTML=elevSvg(R,i);
+  $('momFig').innerHTML=envSvg(R,'M');
+  $('shvFig').innerHTML=envSvg(R,'V');
+
+  /* flags */
+  const fl=[];
+  R.crit.forEach(c=>{
+    if(c.ratio>1) fl.push(['bad',`${c.name}: Mu = ${fx(c.Mu,1)} kip-ft exceeds φMn = ${fx(c.phiMn,1)} kip-ft.`+(c.req!==null?` About ${fx(c.req,2)} in² of ${c.sign>0?'bottom':'top'} steel is needed.`:' The section is too small for a singly reinforced design; increase the depth or width.')+(c.As===0?` There are no ${c.sign>0?'bottom':'top'} bars.`:'')]);
+    if(c.As>0&&!c.etOk) fl.push(['bad',`${c.name}: net tensile strain εt = ${c.et.toFixed(4)} is below εty + 0.003 = ${(S.ety+0.003).toFixed(4)} (§9.3.3.1). Reduce the tension steel, add compression steel or enlarge the section.`]);
+  });
+  R.shr.forEach(s=>{
+    if(!s.sectionOk) fl.push(['bad',`${s.name}: Vu = ${fx(s.Vu,1)} k exceeds the section limit φ(Vc + 8√f′c·bw·d). Enlarge the section.`]);
+    else if(s.need&&!s.has) fl.push(['bad',`${s.name}: Vu = ${fx(s.Vu,1)} k exceeds φλ√f′c·bw·d, so stirrups are required and none are provided (φVc alone = ${fx(s.phiVn,1)} k).`]);
+    else if(s.Vu>s.phiVn) fl.push(['bad',`${s.name}: Vu = ${fx(s.Vu,1)} k exceeds φVn = ${fx(s.phiVn,1)} k.`+(s.sReq!==null?` ${i.stir} stirrups with ${S.legs} legs are needed at ${fx(Math.floor(s.sReq*2)/2,1)} in. or closer.`:' Add stirrups.')]);
+    if(s.need&&s.has&&!s.minOk) fl.push(['bad',`${s.name}: stirrups are required (Vu > φλ√f′c·bw·d) but Av is below Av,min.`]);
+    if(s.need&&s.has&&!s.sOk) fl.push(['bad',`${s.name}: stirrup spacing ${fx(S.s,1)} in. exceeds the maximum ${fx(s.sMax,2)} in.`]);
+    if(!s.hasMin&&s.ls<1) fl.push(['info',`${s.name}: without minimum stirrups Vc includes the size effect factor λs = ${f3(s.ls)}.`]);
+  });
+  R.dfl.forEach(d=>{ if(!d.okL) fl.push(['bad',`${d.name}: immediate live deflection ${fx(d.dL,3)} in. exceeds L/${fx(i.limL,0)} = ${fx(d.limL,3)} in.`]); if(!d.okLT) fl.push(['bad',`${d.name}: long-term deflection ${fx(d.dLT,3)} in. exceeds L/${fx(i.limLT,0)} = ${fx(d.limLT,3)} in.`]); });
+  R.det.filter(d=>!d.ok&&!(S.legs===0&&/^Stirrups/.test(d.name))).forEach(d=>fl.push([/minimum depth/.test(d.name)?'':'bad',`${d.name}: ${d.prov} against ${d.lim} (${d.ref}).`]));
+  if(S.T&&R.bfLim!==null&&S.bf>R.bfLim+1e-9) fl.push(['',`Flange width bf = ${fx(S.bf,1)} in. is more than bw + 2 × min(8hf, ln/8) = ${fx(R.bfLim,1)} in. Confirm the effective width against §6.3.2.1, including half the clear distance to the next beam.`]);
+  if(S.h>36) fl.push(['','h exceeds 36 in.: skin reinforcement on the side faces is required (§9.7.2.3) and is not checked here.']);
+  if(i.pattern&&A.n===1) fl.push(['info','Pattern live load has no effect on a single span.']);
+  if(R.pattern) fl.push(['info','Live load is patterned over every combination of loaded spans, so the envelope lines are not one single load arrangement.']);
+  fl.push(['info','Moments are taken at the support centrelines. Bars and stirrups are assumed to run the full length; cut-offs, development, torsion and seismic detailing are not checked.']);
+  $('flags').innerHTML=fl.map(f=>`<li class="${f[0]}">${f[1]}</li>`).join('');
+
+  renderLog(R,i);
+}
+
+/* ---------- calc log ---------- */
+function renderLog(R,i){
+  const S=R.S, A=R.A, L=[], P=(a,b)=>L.push(a.padEnd(12)+'= '+b);
+  $('cmbTbl').innerHTML='<thead><tr><th>Combination</th><th class="n">Max +Mu (kip-ft)</th><th class="n">Max −Mu (kip-ft)</th><th class="n">Max |Vu| (k)</th></tr></thead><tbody>'+
+    R.combos.map(c=>`<tr><td>${c.name}${c.L&&R.pattern?' · L patterned':''}</td><td class="n">${fx(c.Mpos,1)}</td><td class="n">${fx(-c.Mneg,1)}</td><td class="n">${fx(c.V,1)}</td></tr>`).join('')+'</tbody>';
+  L.push('SECTION AND MATERIALS');
+  P('Ag',fx(S.Ag,1)+' in²   Ig = '+fx(S.Ig,0)+' in⁴   ȳ from top = '+fx(S.yb,3)+' in.');
+  P('β1',S.b1.toFixed(3)+'   Ec = 33 wc^1.5 √f′c = '+fx(S.Ec,1)+' ksi   n = Es/Ec = '+S.n.toFixed(3));
+  P('fr','7.5λ√f′c = '+fx(S.fr*1000,1)+' psi   Mcr⁺ = '+fx(S.McrP,2)+' kip-ft   Mcr⁻ = '+fx(S.McrN,2)+' kip-ft');
+  P('Self-weight',fx(S.sw,4)+' klf'+(i.selfwt?' (included in D)':' (not included)'));
+  S.bot.concat(S.top).forEach(l=>P(l.name,l.n+' '+l.bar+'   As = '+fx(l.As,2)+' in²   centre '+fx(l.y,3)+' in. from top'));
+  [[1,'POSITIVE MOMENT (bottom steel in tension)'],[-1,'NEGATIVE MOMENT (top steel in tension)']].forEach(([sg,t])=>{ const f=sg>0?S.flexP:S.flexN, sd=sg>0?S.P:S.N; L.push('',t);
+    if(!(f.As>0)){ L.push('  no tension steel on this face'); return; }
+    P('As',fx(sd.As,2)+' in²   d = '+fx(sd.d,3)+' in.   dt = '+fx(sd.dt,3)+' in.   A′s = '+fx(sd.Asc,2)+' in²   b = '+fx(sd.b,1)+' in.');
+    P('c',fx(f.c,4)+' in.   a = β1 c = '+fx(f.a,4)+' in.   εt = 0.003 (dt − c)/c = '+f.et.toFixed(5)+(f.etOk?' ≥ ':' < ')+(S.ety+0.003).toFixed(5));
+    P('Mn',fx(f.Mn,2)+' kip-ft   φ = '+f.phi.toFixed(3)+'   φMn = '+fx(f.phiMn,2)+' kip-ft');
+    P('Icr',fx(sg>0?S.IcrP:S.IcrN,0)+' in⁴ ('+f3((sg>0?S.IcrP:S.IcrN)/S.Ig)+' Ig)   As,min = '+fx(asMin(S,sg,false),3)+' in²'); });
+  L.push('','FLEXURE');
+  R.crit.forEach(c=>P(c.name,'Mu = '+fx(c.Mu,2)+' kip-ft at x = '+fx(c.x,2)+' ft   As,req = '+(c.req===null?'n/a':fx(c.req,3)+' in²')+'   Mu/φMn = '+f3(c.ratio)+' → '+(c.ok?'OK':'NOT OK')));
+  L.push('','SHEAR');
+  R.shr.forEach(s=>{ P(s.name,'Vu = '+fx(s.Vu,2)+' k at x = '+fx(s.x,2)+' ft   d = '+fx(s.d,3)+' in.   ρw = '+s.rho.toFixed(5)+' ('+(s.sign>0?'bottom':'top')+' steel)');
+    P('  Vc',fx(s.Vc,2)+' k '+(s.hasMin?'= max(2λ√f′c bw d, 8λρw^⅓√f′c bw d), Av ≥ Av,min':'= 8λsλρw^⅓√f′c bw d, λs = '+f3(s.ls)+', Av < Av,min'));
+    P('  Vs',fx(s.Vs,2)+' k   φVn = 0.75 (Vc + Vs) = '+fx(s.phiVn,2)+' k   s,max = '+fx(s.sMax,2)+' in.   ratio = '+f3(s.ratio)+' → '+(s.ok?'OK':'NOT OK')); });
+  L.push('','DEFLECTION');
+  R.dfl.forEach(d=>{ P(d.name,'L = '+fx(d.L,2)+' ft'+(d.cant?' cantilever':'')+'   governing transient load: '+d.gov+'   at x = '+fx(d.x,2)+' ft');
+    P('  Ie','Ma = '+fx(d.Ma,2)+' kip-ft, Mcr = '+fx(d.Mcr,2)+' kip-ft, Icr = '+fx(d.Icr,0)+' in⁴ → Ie = '+fx(d.Ie,0)+' in⁴   (dead load alone: '+fx(d.IeD,0)+' in⁴)');
+    P('  Δ','dead '+fx(d.dD,4)+' in.   live '+fx(d.dL,4)+' in. (limit '+fx(d.limL,4)+')   sustained '+fx(d.dSus,4)+' in.');
+    P('  λΔ',fx(+i.xi,1)+' / (1 + 50 × '+d.rhoP.toFixed(5)+') = '+f3(d.lamD)+'   Δ long-term = λΔ Δsus + Δlive = '+fx(d.dLT,4)+' in. (limit '+fx(d.limLT,4)+')'); });
+  const pre=document.createElement('pre'); pre.className='formula'; pre.textContent=L.join('\n');
+  $('logBody').replaceChildren(pre);
+  $('logSub').textContent='Units: in., ft, kips, ksi, kip-ft';
+}
+
+/* ---------- verification ---------- */
+const VB={shape:'R',bw:12,h:24,bf:48,hf:4,fc:4000,lam:1,wc:150,agg:0.75,fy:60,cover:1.5,n1:3,bar1:'#8',n2:0,bar2:'#8',nt:0,bart:'#8',stir:'#3',legs:2,s:10,fyt:60,
+  limL:360,limLT:240,sus:0,xi:2,selfwt:false,pattern:false,spans:[20],sups:[{type:'pinned',w:0},{type:'pinned',w:0}],ul:[{c:'D',w1:1,w2:1,a:'',b:''}],pl:[]};
+const pin=n=>Array.from({length:n},()=>({type:'pinned',w:0}));
+const vAbs=(R,k)=>Math.max(...[...R.A.res[k].v].map(Math.abs));
+const VERIFY=[
+ {t:'Case 1 · simple span 20 ft, D = 1 klf: wL²/8, wL/2 and 5wL⁴/384EI',i:{},
+  c:R=>[['Mu = 1.4 × wL²/8 (kip-ft)',70,R.crit[0].Mu],['Max Vu = 1.4 × wL/2 (k)',14,R.combos[0].V],['EI·Δ = 5wL⁴/384 (k-ft³)',2083.3333,vAbs(R,'D')]]},
+ {t:'Case 2 · fixed-fixed span 20 ft, D = 1 klf: wL²/12 and wL²/24',i:{sups:[{type:'fixed',w:0},{type:'fixed',w:0}],nt:3},
+  c:R=>[['Support Mu = 1.4 × wL²/12',46.6667,R.crit.find(c=>c.sign<0).Mu],['Midspan Mu = 1.4 × wL²/24',23.3333,R.crit[0].Mu],['EI·Δ = wL⁴/384',416.6667,vAbs(R,'D')]]},
+ {t:'Case 3 · two equal spans 20 ft, D = 1 klf: −wL²/8 over the support, 9wL²/128 in the span',i:{spans:[20,20],sups:pin(3),nt:3},
+  c:R=>[['Support B Mu = 1.4 × wL²/8',70,R.crit.find(c=>c.sign<0).Mu],['Span Mu = 1.4 × 9wL²/128',39.375,R.crit[0].Mu],['Max Vu = 1.4 × 5wL/8',17.5,R.combos[0].V]]},
+ {t:'Case 4 · propped cantilever 20 ft, D = 10 k at midspan: 3PL/16 and 5PL/32',i:{sups:[{type:'fixed',w:0},{type:'pinned',w:0}],ul:[],pl:[{c:'D',P:10,x:10}],nt:3},
+  c:R=>[['Fixed-end Mu = 1.4 × 3PL/16',52.5,R.crit.find(c=>c.sign<0).Mu],['Mu under the load = 1.4 × 5PL/32',43.75,R.crit[0].Mu]]},
+ {t:'Case 5 · cantilever 10 ft, D = 1 klf: wL²/2 and wL⁴/8EI',i:{spans:[10],sups:[{type:'fixed',w:0},{type:'free',w:0}],nt:3},
+  c:R=>[['Root Mu = 1.4 × wL²/2',70,R.crit.find(c=>c.sign<0).Mu],['EI·Δ tip = wL⁴/8',1250,vAbs(R,'D')]]},
+ {t:'Case 6 · two spans 20 ft, L = 1 klf patterned: one span loaded gives 49wL²/512',i:{spans:[20,20],sups:pin(3),nt:3,pattern:true,ul:[{c:'L',w1:1,w2:1,a:'',b:''}]},
+  c:R=>[['Span Mu = 1.6 × 49wL²/512',61.25,R.crit[0].Mu],['Support Mu = 1.6 × wL²/8',80,R.crit.find(c=>c.sign<0).Mu]]},
+ {t:'Case 7 · triangular load 0 → 2 klf on a 20 ft simple span: Mmax = w0L²/(9√3)',i:{ul:[{c:'D',w1:0,w2:2,a:'',b:''}]},
+  c:R=>[['Mu = 1.4 × w0L²/9√3',71.8468,R.crit[0].Mu],['Max Vu = 1.4 × w0L/3',18.6667,R.combos[0].V]]},
+ {t:'Case 8 · 12 × 24 in., 3 #8, f′c 4,000 psi, Grade 60, #3 stirrups 2 legs at 10 in. (d = 21.625 in.)',i:{},
+  c:R=>[['a = As fy / 0.85f′c b (in.)',3.4853,R.S.flexP.a],['Mn = As fy (d − a/2) (kip-ft)',235.6059,R.S.flexP.Mn],['εt',0.012822,R.S.flexP.et],['φMn (kip-ft)',212.0453,R.S.flexP.phiMn],
+    ['2λ√f′c bw d (k)',32.8245,2*R.S.sqv*12*21.625/1000],['Vs = Av fyt d / s (k)',28.545,R.shr[0].Vs],['Mcr = fr Ig / yt (kip-ft)',45.5368,R.S.McrP],['Icr (in⁴)',5195.6,R.S.IcrP],['As,min (in²)',0.865,asMin(R.S,1,false)]]},
+ {t:'Case 9 · T-beam bf 48, hf 4, bw 12, h 24 in., 4 #9: stress block inside the flange',i:{shape:'T',n1:4,bar1:'#9'},
+  c:R=>[['a (in.)',1.4706,R.S.flexP.a],['Mn (kip-ft)',416.5139,R.S.flexP.Mn],['Vc = max(2λ√f′c bw d, 8λρw^⅓√f′c bw d) (k)',32.7275,R.shr[0].Vc]]}
+];
+function renderVerify(){
+  let pass=0,total=0,html='';
+  VERIFY.forEach(v=>{
+    let rows=[],ok=true;
+    try{ rows=v.c(runAll({...VB,...v.i})); }catch(e){ rows=[['Engine error',0,NaN]]; }
+    const body=rows.map(r=>{const good=isFinite(r[2])&&Math.abs(r[2]-r[1])<=0.002*Math.max(Math.abs(r[1]),1e-9); total++; if(good)pass++; else ok=false;
+      const d=r[1]<0.1?6:4; return `<tr class="${good?'':'fail'}"><td>${r[0]}</td><td class="n">${r[1].toFixed(d)}</td><td class="n">${isFinite(r[2])?r[2].toFixed(d):'–'}</td><td>${chip(good,good?'Pass':'Fail')}</td></tr>`}).join('');
+    html+=`<div class="subh" style="margin-top:10px"><b>${v.t}</b><span></span>${chip(ok,ok?'Pass':'Fail')}</div><div class="tblwrap"><table><thead><tr><th>Check</th><th class="n">Expected</th><th class="n">Calculated</th><th>Result</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  });
+  $('verBody').innerHTML=html;
+  $('verSub').textContent=pass+' of '+total+' checks pass';
+  $('verCount').textContent=pass===total?'✓':String(total-pass);
+}
+
+/* ---------- mirrored title blocks ---------- */
+document.querySelectorAll('[data-hdr]').forEach(el=>{
+  const [eye,title]=el.dataset.hdr.split('|'), m=(k,c)=>`<span class="${c||''}" data-m="${k}"></span>`;
+  const h=document.createElement('header'); h.className='tb';
+  h.innerHTML=`<div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="t_co"></span></div>
+    <div class="tb-main"><div class="eyebrow">${eye}</div><h1>${title}</h1></div>
+    <div class="tb-meta"><label>Project No.</label><div class="v">${m('t_proj','mono')}</div><label>Doc. No.</label><div class="v">${m('t_doc','mono')}</div><label>Revision</label><div class="v">${m('t_rev','mono')}</div><label>Date</label><div class="v">${m('t_date','mono')}</div><label>Issued for</label><div class="v">${m('t_status')}</div></div>
+    <div class="tb-f"><label>Prepared</label>${m('t_prep')}</div><div class="tb-f"><label>Checked</label>${m('t_chk')}</div><div class="tb-f"><label>Approved</label>${m('t_appr')}</div><div class="tb-f"><label>Discipline</label>${m('t_disc')}</div>`;
+  el.replaceWith(h);
+});
+
+/* ---------- tabs ---------- */
+const TABS={calc:'calcSheet',log:'logSheet',ver:'verSheet',db:'scStructDb',mto:'scStructMto'}, TABBTN={calc:'tabCalc',log:'tabLog',ver:'tabVer',db:'scStructTabDb',mto:'scStructTabMto'};
+function setTab(k){ if(!TABS[k]) k='calc'; tab=k;
+  Object.entries(TABS).forEach(([n,id])=>$(id).hidden=n!==k);
+  Object.entries(TABBTN).forEach(([n,id])=>$(id).setAttribute('aria-selected',String(n===k)));
+  try{localStorage.setItem(LS_TAB,k)}catch(_){}
+}
+Object.entries(TABBTN).forEach(([k,id])=>$(id).onclick=()=>setTab(k));
+
+/* ---------- logo ---------- */
+function applyLogo(url){
+  document.querySelectorAll('.tb-co .logo').forEach(im=>{im.src=url||window.SizeCalcBrand.src;im.alt=url?'Company logo':'Engineering Tools';im.hidden=false});
+  document.querySelectorAll('.co-txt').forEach(el=>el.hidden=!!url);
+  document.querySelectorAll('.lg-rm').forEach(b=>b.hidden=!url);
+  document.querySelectorAll('.lg-up').forEach(b=>b.textContent=url?'Replace logo':'Upload logo');
+}
+document.querySelectorAll('.lg-up').forEach(b=>b.onclick=()=>$('logoFile').click());
+document.querySelectorAll('.lg-rm').forEach(b=>b.onclick=()=>{applyLogo(null);try{localStorage.removeItem(LS_LOGO)}catch(_){ } toast('Logo removed')});
+$('logoFile').addEventListener('change',e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ const img=new Image();
+    img.onload=()=>{ const k=Math.min(1,600/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const url=c.toDataURL('image/png'); applyLogo(url);
+      try{localStorage.setItem(LS_LOGO,url)}catch(_){toast('Logo shown, but this browser could not keep it for next time.');return}
+      toast('Logo added');};
+    img.onerror=()=>toast('That file could not be read as an image. Use PNG, JPG, SVG or WebP.');
+    img.src=rd.result;};
+  rd.readAsDataURL(f);
+});
+applyLogo(null);
+try{const lg=localStorage.getItem(LS_LOGO); if(lg) applyLogo(lg);}catch(_){}
+
+/* ---------- export to PDF ---------- */
+let framed=false;
+async function deliver(blob,name){
+  let dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads'); }catch(_){}
+  if(dl){ try{await dl.save({filename:name,data:blob}); toast('PDF saved');}catch(err){ toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here. Open the downloaded .html file to export.'); } return; }
+  if(!framed){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('PDF downloaded'); return; }
+  toast('PDF export is not available in this view. Open the downloaded .html file to export.');
+}
+const PG={w:210,h:297,m:9,fmt:'a4',o:'portrait'};
+async function capture(el,pg){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96);
+  const sc=Math.min(4,Math.floor(30000/W));
+  return window.html2canvas(el,{scale:sc,backgroundColor:'#FFFFFF',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      doc.querySelectorAll('input[type=checkbox]').forEach((f,index)=>{const reportValue=window.SizeCalcStructuralUnits.reportValue(f,index,'input[type=checkbox]');const sp=doc.createElement('span');sp.textContent=f.checked?'☑':'☐';sp.style.cssText='font-size:10pt;line-height:1';f.replaceWith(sp)});
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(reportValue||'');f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#344B70}.ltbl .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace;text-align:right}.ltbl select+.pdfv,.ltbl td:first-child .pdfv,.ltbl td:nth-child(2) .pdfv.s{text-align:left}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#FFFFFF!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+      doc.querySelectorAll('.fig svg').forEach(g=>{ /* html2canvas mis-sizes inline SVG: hand it an image instead */
+        const vb=(g.getAttribute('viewBox')||'0 0 640 430').split(/\s+/).map(Number), k=1600/vb[2];
+        g.setAttribute('xmlns','http://www.w3.org/2000/svg'); g.setAttribute('width',(vb[2]*k).toFixed(0)); g.setAttribute('height',(vb[3]*k).toFixed(0));
+        const im=doc.createElement('img'); im.alt=''; im.style.cssText='display:block;width:100%;height:auto';
+        im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(g)); g.replaceWith(im); });
+    }});
+}
+function addCanvas(pdf,canvas,pg,first,fit){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, pxPerMm=canvas.width/cw, sliceH=Math.floor(ch*pxPerMm);
+  if(fit&&canvas.height>sliceH&&canvas.height<=sliceH*1.25){
+    const k=sliceH/canvas.height, w=cw*k; if(!first) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(canvas,'PNG',pg.m+(cw-w)/2,pg.m,w,ch,undefined,'FAST'); return; }
+  for(let y=0,n=0;y<canvas.height;y+=sliceH,n++){
+    const h=Math.min(sliceH,canvas.height-y), c=document.createElement('canvas'); c.width=canvas.width; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#FFFFFF'; g.fillRect(0,0,c.width,h); g.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+    if(!(first&&n===0)) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(c,'PNG',pg.m,pg.m,cw,h/pxPerMm,undefined,'FAST');
+  }
+}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function exportPdf(){
+  const btn=$('btnPdf'); if(btn.disabled) return; const lbl=btn.textContent; btn.disabled=true; btn.textContent='Preparing PDF…';
+  try{
+    if(!window.html2canvas||!window.jspdf?.jsPDF){toast('PDF export is unavailable. Use Print to save a PDF.');return;}
+    if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    forceLight=true; render(); await tick();
+    const blocks=tab==='calc'?[$('p1'),$('p2'),$('p3')]:[$(TABS[tab])];
+    const {jsPDF}=window.jspdf, pdf=new jsPDF({orientation:PG.o,unit:'mm',format:PG.fmt,compress:true});
+    for(let n=0;n<blocks.length;n++){ btn.textContent=`Page ${n+1} of ${blocks.length}…`; addCanvas(pdf,await capture(blocks[n],PG),PG,n===0,true); }
+    const base=($('t_doc').value.trim()||'Concrete-Beam')+(tab==='db'?'_Database':tab==='mto'?'_MTO':tab==='log'?'_Calc-Log':tab==='ver'?'_Verification':'_'+($('tag').value.trim()||'beam'));
+    await deliver(pdf.output('blob'),safeName(base));
+  }catch(err){ toast('The PDF could not be prepared. Try again.'); }
+  finally{ forceLight=false; render(); btn.disabled=false; btn.textContent=lbl; }
+}
+$('btnPdf').onclick=exportPdf;
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+window.addEventListener('beforeprint',()=>{forceLight=true;render()});
+window.addEventListener('afterprint',()=>{forceLight=false;render()});
+
+/* ---------- theme ---------- */
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS_TH,b.dataset.themeSet);render()});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>render())}catch(_){}
+{const th=store.get(LS_TH); if(th&&th!=='auto') applyTheme(th);}
+
+/* ---------- wiring ---------- */
+document.querySelector('#calcSheet').addEventListener('input',e=>{ if(e.target.closest('.ltbl')) return; render(); save(); });
+document.querySelector('#calcSheet').addEventListener('change',e=>{ if(e.target.closest('.ltbl')) return; render(); save(); });
+$('btnReset').onclick=()=>{const keep={}; TB.forEach(k=>keep[k]=$(k).value); load({...EXAMPLE,...keep}); render(); save(); toast('Example values restored')};
+
+load({...EXAMPLE,...(store.get(LS_IN)||{})});
+renderVerify();
+render();
+{let t0='calc'; try{t0=localStorage.getItem(LS_TAB)||'calc'}catch(_){ } setTab(t0);}
+</script>
+<script>
+  
+  window.initSizeCalcStructural("concrete-beam",Object.entries(CODE.BARS).map(([name,[diameter,area]])=>[name,diameter,area]),read);
+  window.SizeCalcStructuralUnits.start("concrete-beam");
+  </script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body></html>

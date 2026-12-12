@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-iph>
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>B31.4 / B31.8 Pipeline Calculator | Engineering Tools</title>
+<style>
+/* Layout idea: calculation sheet. Sticky top bar, sheet header, one shared design-basis card feeding four pipeline checks, then three standalone tools. */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunk:#f5f7fa; --ink:#344B70; --muted:#657082; --line:#E5E7EB;
+  --brand:#344B70; --brand-ink:#344B70; --accent:#344B70;
+  --ok:#1a7f4b; --ok-bg:#e3f4ea; --warn:#9a5b00; --warn-bg:#fdf0d8; --bad:#b3261e; --bad-bg:#fbe5e3;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#FFFFFF; --surface:#FFFFFF; --sunk:#111a23; --ink:#e6edf4; --muted:#95a3b3; --line:#E5E7EB;
+    --brand:#344B70; --brand-ink:#344B70; --accent:#344B70;
+    --ok:#5fd394; --ok-bg:#12331f; --warn:#f0b24a; --warn-bg:#3a2a0c; --bad:#ff8a80; --bad-bg:#40181a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e141b; --surface:#16202b; --sunk:#111a23; --ink:#e6edf4; --muted:#95a3b3; --line:#2b3948;
+  --brand:#0b2c50; --brand-ink:#e9f1fa; --accent:#4fc3cc;
+  --ok:#5fd394; --ok-bg:#12331f; --warn:#f0b24a; --warn-bg:#3a2a0c; --bad:#ff8a80; --bad-bg:#40181a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans)}
+.top{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--brand-ink);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 20px}
+.top h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.01em}
+.top .sub{font-size:12px;opacity:.8}
+.top .sp{flex:1}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:6px;overflow:hidden}
+.seg button,.tbtn{font:500 12px var(--sans);color:var(--brand-ink);background:transparent;border:0;padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--brand-ink);color:var(--brand)}
+.tbtn{border:1px solid rgba(255,255,255,.35);border-radius:6px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0}
+.sheet label{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.sheet input{border:0;background:transparent;color:var(--ink);font:500 14px var(--sans);padding:2px 0;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:12.5px}
+.pill{font:600 11px var(--mono);padding:2px 8px;border-radius:999px;letter-spacing:.04em}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)} .pill.info{background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
+.card>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;padding:12px 16px;border-bottom:1px solid var(--line)}
+.card>header .no{font:600 12px var(--mono);color:var(--accent)}
+.card>header h2{font-size:15.5px;margin:0;font-weight:600;text-wrap:balance}
+.card>header .pill{margin-left:auto}
+.eq{font:500 13px var(--mono);background:var(--sunk);border-left:3px solid var(--accent);padding:8px 12px;margin:12px 16px 0;border-radius:0 4px 4px 0;overflow-x:auto;white-space:nowrap}
+.code{margin:6px 16px 0;font-size:12px;color:var(--muted);max-width:90ch}
+.body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding:14px 16px 16px}
+.body.one{grid-template-columns:minmax(0,1fr)}
+@media (max-width:820px){.body{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px 12px;align-content:start}
+.f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fl{font-size:12px;color:var(--muted);font-weight:500}
+.fl em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--accent)}
+.f input,.f select{font:500 14px var(--mono);color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:5px;padding:7px 8px;width:100%;min-width:0}
+.f select{font-family:var(--sans);font-size:13px}
+.f small{font-size:11px;color:var(--muted)}
+.btn{font:500 12.5px var(--sans);color:var(--accent);background:transparent;border:1px solid var(--accent);border-radius:5px;padding:7px 10px;cursor:pointer;align-self:end}
+.res{background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:4px 12px 10px;align-self:start}
+.res table{width:100%;border-collapse:collapse}
+.res td{padding:7px 0;border-bottom:1px dashed var(--line);vertical-align:baseline}
+.res td:first-child{color:var(--muted);font-size:12.5px;padding-right:10px}
+.res td:last-child{text-align:right;font:500 14px var(--mono);font-variant-numeric:tabular-nums}
+.res tr.key td:last-child{font-size:19px;font-weight:600;color:var(--ink)}
+.res tr.key td:first-child{color:var(--ink);font-weight:600}
+.notes{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:12px}
+.notes li{padding:5px 8px;border-radius:4px;background:var(--warn-bg);color:var(--warn)}
+.notes li.bad{background:var(--bad-bg);color:var(--bad)} .notes li.i{background:transparent;color:var(--muted);padding:2px 0}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+figure{margin:0;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--surface)}
+figure svg{display:block;width:100%;height:auto;max-height:230px}
+figcaption{font-size:11.5px;color:var(--muted);margin-top:4px}
+svg text{font:11px var(--mono);fill:var(--ink)}
+svg .w{fill:var(--line);stroke:var(--ink);stroke-width:1}
+svg .dim{stroke:var(--accent);stroke-width:1;fill:none} svg .dt{fill:var(--accent)}
+svg .a1{fill:var(--bad);opacity:.55} svg .a2{fill:var(--ok);opacity:.6} svg .a3{fill:var(--accent);opacity:.6} svg .a4{fill:var(--warn);opacity:.6}
+details{padding:0 16px 14px}
+summary{cursor:pointer;font-weight:500;color:var(--accent);font-size:13px}
+.ref{overflow-x:auto;margin-top:8px}
+.ref table{border-collapse:collapse;font-size:12.5px;min-width:420px}
+.ref th,.ref td{border:1px solid var(--line);padding:4px 10px;text-align:left}
+.ref th{background:var(--sunk);font-weight:600}
+.ref td.n{font-family:var(--mono);text-align:right}
+footer{font-size:12px;color:var(--muted);max-width:95ch}
+@media print{.top .seg,.tbtn,.chips,.btn,details{display:none}.top{position:static}body{background:#FFFFFF}.card{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="../assets/3.css">
+<link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" href="../assets/18.css">
+<script>window.IPH_TOOL={"id":"pipeline-b314-b318","name":"B31.4 / B31.8 Pipeline Calculator","categoryName":"Piping"};</script>
+<script src="../assets/6.js"></script>
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body>
+<div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a>
+    <div class="iph-tool-label">B31.4 / B31.8 Pipeline Calculator</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details></div></div>
+<main class="pipeline-worksheet">
+  <div class="pipeline-actions noprint">
+    <div class="seg" role="group" aria-label="Units">
+    <button id="uUS" type="button" aria-pressed="true">US (psi, in)</button>
+    <button id="uSI" type="button" aria-pressed="false">SI (bar, mm)</button>
+  </div>
+  <button class="tbtn" id="theme" type="button">Light / dark</button>
+    <button class="tbtn pri" id="btnPrint" type="button">Print / PDF</button>
+  </div>
+  <header class="tb" aria-label="Calculation sheet header">
+    <div class="tb-co">
+      <img class="logo" src="../assets/4.png" alt="InhinyeroPH">
+      <details data-sc-report-logo class="pipeline-report-logo noprint">
+        <summary>Report logo</summary>
+        <div class="sc-report-logo-controls">
+          <label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label>
+          <button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button>
+          <p role="status" data-sc-logo-status></p>
+        </div>
+      </details>
+    </div>
+    <div class="tb-main"><div class="eyebrow">Calculation sheet · Pipeline engineering</div>
+      <h1>B31.4 / B31.8 Pipeline Calculator</h1>
+      <p>ASME B31.4 / B31.8 / B31.4 Ch. XI slurry (formerly B31.11)</p>
+    </div>
+    <div class="tb-meta">
+      <label for="h1">Project</label><div><input id="h1"></div>
+      <label for="h2">Calculation no.</label><div><input id="h2"></div>
+      <label for="h3">Line / tag</label><div><input id="h3"></div>
+      <label for="h4">Revision</label><div><input id="h4"></div>
+      <label for="h7">Date</label><div><input id="h7" type="date"></div>
+    </div>
+    <div class="tb-f"><label for="h5">Prepared by</label><input id="h5"></div>
+    <div class="tb-f"><label for="h6">Checked by</label><input id="h6"></div>
+    <div class="tb-f"><label for="h8">Issued for</label><input id="h8"></div>
+  </header>
+
+  <nav class="chips" id="chips" aria-label="Checks summary"></nav>
+
+  <!-- DESIGN BASIS -->
+  <section class="card" id="basis">
+    <header class="sh"><span class="no">BASIS</span><h2>Pipeline design basis</h2><span class="pill info">feeds checks 1 to 4</span></header>
+    <div class="body">
+      <div class="grid">
+        <label class="f" for="code" style="grid-column:1/-1"><span class="fl">Governing code</span>
+          <select id="code">
+            <option value="b314">B31.4 Liquid pipeline transportation (oil, LPG, liquid hydrocarbons)</option>
+            <option value="b318">B31.8 Gas transmission and distribution</option>
+            <option value="slurry">B31.4 Ch. XI slurry (formerly B31.11)</option>
+          </select></label>
+        <div id="fP" style="display:contents"></div>
+        <label class="f" for="nps"><span class="fl">Pipe size (B36.10M)</span><select id="nps"></select></label>
+        <label class="f" for="sch"><span class="fl">Schedule</span><select id="sch"></select></label>
+        <div id="fDT" style="display:contents"></div>
+        <label class="f" for="grade"><span class="fl">Pipe grade (API 5L)</span><select id="grade"></select></label>
+        <div id="fS" style="display:contents"></div>
+        <label class="f" for="fpre"><span class="fl">Design factor preset</span><select id="fpre"></select></label>
+        <div id="fFET" style="display:contents"></div>
+      </div>
+      <div class="side">
+        <figure>
+          <svg viewBox="0 0 320 200" role="img" aria-label="Pipe cross-section showing outside diameter D, wall thickness t and internal pressure P">
+            <circle cx="120" cy="100" r="78" class="w"/><circle cx="120" cy="100" r="62" fill="var(--surface)" stroke="var(--ink)"/>
+            <text x="120" y="96" text-anchor="middle">P</text>
+            <g class="dim"><line x1="120" y1="100" x2="120" y2="52"/><line x1="120" y1="100" x2="162" y2="124"/><line x1="120" y1="100" x2="78" y2="124"/></g>
+            <g class="dim"><line x1="42" y1="188" x2="198" y2="188"/><line x1="42" y1="100" x2="42" y2="192"/><line x1="198" y1="100" x2="198" y2="192"/></g>
+            <text x="120" y="184" text-anchor="middle" class="dt">D (outside)</text>
+            <g class="dim"><line x1="182" y1="100" x2="230" y2="60"/></g>
+            <text x="234" y="58" class="dt">t</text>
+            <text x="222" y="100">S_h = P·D / 2t</text>
+            <text x="222" y="118">≤ SMYS·F·E·T</text>
+          </svg>
+          <figcaption>Hoop stress by the Barlow form on outside diameter and nominal wall.</figcaption>
+        </figure>
+        <div class="res" id="rBasis"></div>
+      </div>
+    </div>
+    <details><summary>Reference values behind the presets</summary>
+      <div class="ref"><table>
+        <tr><th>Item</th><th>Basis</th><th>Value</th></tr>
+        <tr><td>B31.4 liquid design factor F</td><td>B31.4 ¶403.2.1</td><td class="n">0.72</td></tr>
+        <tr><td>B31.4 Ch. XI slurry design factor F</td><td>B31.4 Ch. XI (ex-B31.11)</td><td class="n">0.80</td></tr>
+        <tr><td>B31.8 Location Class 1, Division 1</td><td>B31.8 Table 841.1.6-1</td><td class="n">0.80</td></tr>
+        <tr><td>B31.8 Location Class 1, Division 2</td><td>B31.8 Table 841.1.6-1</td><td class="n">0.72</td></tr>
+        <tr><td>B31.8 Location Class 2</td><td>B31.8 Table 841.1.6-1</td><td class="n">0.60</td></tr>
+        <tr><td>B31.8 Location Class 3</td><td>B31.8 Table 841.1.6-1</td><td class="n">0.50</td></tr>
+        <tr><td>B31.8 Location Class 4</td><td>B31.8 Table 841.1.6-1</td><td class="n">0.40</td></tr>
+        <tr><td>B31.8 temperature derating T, ≤ 250 °F (121 °C)</td><td>B31.8 Table 841.1.8-1</td><td class="n">1.000</td></tr>
+        <tr><td>T at 300 °F (149 °C)</td><td>same table</td><td class="n">0.967</td></tr>
+        <tr><td>T at 350 °F (177 °C)</td><td>same table</td><td class="n">0.933</td></tr>
+        <tr><td>T at 400 °F (204 °C)</td><td>same table</td><td class="n">0.900</td></tr>
+        <tr><td>T at 450 °F (232 °C)</td><td>same table</td><td class="n">0.867</td></tr>
+        <tr><td>Joint factor E, seamless / ERW / SAW to API 5L</td><td>B31.4 Table 403.2.1-1, B31.8 Table 841.1.7-1</td><td class="n">1.00</td></tr>
+        <tr><td>Joint factor E, furnace butt welded</td><td>same tables</td><td class="n">0.60</td></tr>
+      </table></div>
+      <p class="code">Presets are entered from memory of the code tables for convenience. Confirm each against the edition your project invokes (and SAES-L / SAES-B requirements where they are stricter) before issue.</p>
+    </details>
+  </section>
+
+  <!-- 1 -->
+  <section class="card" id="wall">
+    <header class="sh"><span class="no">01</span><h2>Pipeline wall thickness</h2><span class="pill" id="sWall"></span></header>
+    <div class="eq">t = P·D / (2·SMYS·F·E·T) &nbsp;&nbsp; t_n = t + A</div>
+    <p class="code">ASME B31.4 ¶403.2.1 / B31.8 ¶841.1.1 pressure design. Nominal wall is used; mill under-tolerance is covered by the design factor.</p>
+    <div class="body"><div class="grid" id="fWall"></div><div class="res" id="rWall"></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="card" id="allow">
+    <header class="sh"><span class="no">02</span><h2>Pipeline allowable pressure</h2><span class="pill" id="sAllow"></span></header>
+    <div class="eq">P = 2·t_p·SMYS·F·E·T / D &nbsp;&nbsp; t_p = t − A</div>
+    <p class="code">Inverse Barlow on the selected nominal wall less allowance, compared with the design pressure.</p>
+    <div class="body one"><div class="res" id="rAllow"></div></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card" id="maop">
+    <header class="sh"><span class="no">03</span><h2>MAOP / MOP</h2><span class="pill" id="sMaop"></span></header>
+    <div class="eq">MAOP = min( 2·t·SMYS·F·E·T / D , P_t / test factor , other cap )</div>
+    <p class="code">ASME B31.8 ¶845.2.2 / B31.4 ¶403. Lowest of the pipe design pressure, the test-qualified pressure and any component or historical limit.</p>
+    <div class="body"><div class="grid" id="fMaop"></div><div class="res" id="rMaop"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card" id="hydro">
+    <header class="sh"><span class="no">04</span><h2>Hydrotest pressure</h2><span class="pill" id="sHydro"></span></header>
+    <div class="eq">P_t = factor·P &nbsp;&nbsp; S_test = P_t·D / 2t ≤ cap·SMYS</div>
+    <p class="code">ASME B31.4 ¶437.4.1 (1.25 × design) / B31.8 ¶841.3, Table 841.3.2-1 (class dependent). Factor and %SMYS cap are yours to enter.</p>
+    <div class="body"><div class="grid" id="fHydro"></div><div class="res" id="rHydro"></div></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card" id="branch">
+    <header class="sh"><span class="no">05</span><h2>Welded branch reinforcement</h2><span class="pill" id="sBranch"></span></header>
+    <div class="eq">A2 + A3 + A4 ≥ A1 &nbsp;&nbsp; A1 = t_h·d1·(2 − sin β)</div>
+    <p class="code">Area replacement in the B31.3 ¶304.3.3 form. B31.4 ¶404.3.5 and B31.8 ¶831.4 / Appendix F set their own reinforcement zone and required-area rules; use this as a screen and verify against the governing pipeline code.</p>
+    <div class="body">
+      <div class="grid">
+        <div id="fBr0" style="display:contents"></div>
+        <label class="f" for="hN"><span class="fl">Header size</span><select id="hN"></select></label>
+        <label class="f" for="hS"><span class="fl">Header schedule</span><select id="hS"></select></label>
+        <div id="fBrH" style="display:contents"></div>
+        <label class="f" for="bN"><span class="fl">Branch size</span><select id="bN"></select></label>
+        <label class="f" for="bS"><span class="fl">Branch schedule</span><select id="bS"></select></label>
+        <div id="fBrB" style="display:contents"></div>
+        <button class="btn" id="useBasis" type="button">Compute t_h, t_b from basis</button>
+      </div>
+      <div class="side">
+        <figure>
+          <svg viewBox="0 0 330 190" role="img" aria-label="Branch connection showing required area A1 and reinforcement areas A2, A3 and A4">
+            <rect x="10" y="120" width="310" height="22" class="w"/>
+            <rect x="130" y="120" width="70" height="12" class="a1"/>
+            <rect x="60" y="120" width="70" height="8" class="a2"/><rect x="200" y="120" width="70" height="8" class="a2"/>
+            <rect x="118" y="20" width="12" height="100" class="w"/><rect x="200" y="20" width="12" height="100" class="w"/>
+            <rect x="118" y="78" width="6" height="42" class="a3"/><rect x="206" y="78" width="6" height="42" class="a3"/>
+            <rect x="70" y="110" width="48" height="10" class="a4"/><rect x="212" y="110" width="48" height="10" class="a4"/>
+            <g class="dim"><line x1="130" y1="160" x2="200" y2="160"/><line x1="130" y1="146" x2="130" y2="164"/><line x1="200" y1="146" x2="200" y2="164"/>
+              <line x1="60" y1="176" x2="270" y2="176"/><line x1="60" y1="146" x2="60" y2="180"/><line x1="270" y1="146" x2="270" y2="180"/>
+              <line x1="290" y1="78" x2="290" y2="120"/><line x1="214" y1="78" x2="294" y2="78"/></g>
+            <text x="165" y="157" text-anchor="middle" class="dt">d1</text>
+            <text x="100" y="173" text-anchor="middle" class="dt">2·d2</text>
+            <text x="296" y="102" class="dt">L4</text>
+            <text x="165" y="116" text-anchor="middle">A1</text><text x="36" y="116">A2</text>
+            <text x="92" y="72">A3</text><text x="232" y="104">A4 pad</text>
+            <text x="165" y="14" text-anchor="middle">branch D_b</text><text x="14" y="158">header D_h</text>
+          </svg>
+          <figcaption>A1 metal removed; A2 header excess, A3 branch excess, A4 pad and welds within the zone 2·d2 by L4.</figcaption>
+        </figure>
+        <div class="res" id="rBranch"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="card" id="eros">
+    <header class="sh"><span class="no">06</span><h2>Erosional velocity and line sizing</h2><span class="pill" id="sEros"></span></header>
+    <div class="eq">V_e = C / √ρ &nbsp;(ft/s, lb/ft³) &nbsp;&nbsp; V = 0.4085·Q / d² &nbsp;(gpm, in)</div>
+    <p class="code">API RP 14E ¶2.5 screen. C is the empirical service constant (100 continuous and 125 intermittent are the commonly used solids-free values). Flow of 0 reports the limit only.</p>
+    <div class="body"><div class="grid" id="fEros"></div><div class="res" id="rEros"></div></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="card" id="slurry">
+    <header class="sh"><span class="no">07</span><h2>Slurry deposition velocity</h2><span class="pill" id="sSlurry"></span></header>
+    <div class="eq">V_D = F_L · √( 2·g·D_i·(s − 1) ) &nbsp;&nbsp; s = SG_solids / SG_carrier</div>
+    <p class="code">Durand and Condolios limit deposit velocity, the method referenced for slurry lines under B31.4 Chapter XI. F_L comes from the Durand chart for the particle d50 and volume concentration.</p>
+    <div class="body"><div class="grid" id="fSlurry"></div><div class="res" id="rSlurry"></div></div>
+  </section>
+
+  <footer>Engineering aid. Equations are the public code forms; SMYS, F, E, T, test factors and caps are user-supplied and the built-in presets and pipe dimensions must be confirmed against the governing edition of ASME B31.4, B31.8, B36.10M and API 5L. Results need independent checking by a qualified engineer before use in design, construction or operation.</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var si=false;
+var U={
+  p:{us:"psi",si:"bar",f:0.0689476,d:[1,2]},
+  s:{us:"psi",si:"MPa",f:0.00689476,d:[0,1]},
+  len:{us:"in",si:"mm",f:25.4,d:[4,2]},
+  area:{us:"in²",si:"mm²",f:645.16,d:[4,1]},
+  dens:{us:"lb/ft³",si:"kg/m³",f:16.0185,d:[2,1]},
+  q:{us:"gpm",si:"m³/h",f:0.227125,d:[1,1]},
+  v:{us:"ft/s",si:"m/s",f:0.3048,d:[3,3]},
+  n:{us:"",si:"",f:1,d:[4,4]}, deg:{us:"°",si:"°",f:1,d:[1,1]}, pct:{us:"%",si:"%",f:1,d:[1,1]}
+};
+// ASME B36.10M: OD (in) and wall (in) by schedule, ascending wall
+var PIPE={
+ "2":[2.375,[["5S",.065],["10S",.109],["STD / 40",.154],["XS / 80",.218],["160",.344],["XXS",.436]]],
+ "3":[3.5,[["5S",.083],["10S",.120],["STD / 40",.216],["XS / 80",.300],["160",.438],["XXS",.600]]],
+ "4":[4.5,[["5S",.083],["10S",.120],["STD / 40",.237],["XS / 80",.337],["120",.438],["160",.531],["XXS",.674]]],
+ "6":[6.625,[["5S",.109],["10S",.134],["STD / 40",.280],["XS / 80",.432],["120",.562],["160",.719],["XXS",.864]]],
+ "8":[8.625,[["5S",.109],["10S",.148],["20",.250],["30",.277],["STD / 40",.322],["60",.406],["XS / 80",.500],["100",.594],["120",.719],["140",.812],["XXS",.875],["160",.906]]],
+ "10":[10.75,[["5S",.134],["10S",.165],["20",.250],["30",.307],["STD / 40",.365],["XS / 60",.500],["80",.594],["100",.719],["120",.844],["140",1.000],["160",1.125]]],
+ "12":[12.75,[["5S",.156],["10S",.180],["20",.250],["30",.330],["STD",.375],["40",.406],["XS",.500],["60",.562],["80",.688],["100",.844],["120",1.000],["140",1.125],["160",1.312]]],
+ "14":[14,[["10",.250],["20",.312],["STD / 30",.375],["40",.438],["XS",.500],["60",.594],["80",.750],["100",.938],["120",1.094],["140",1.250],["160",1.406]]],
+ "16":[16,[["10",.250],["20",.312],["STD / 30",.375],["XS / 40",.500],["60",.656],["80",.844],["100",1.031],["120",1.219],["140",1.438],["160",1.594]]],
+ "18":[18,[["10",.250],["20",.312],["STD",.375],["30",.438],["XS",.500],["40",.562],["60",.750],["80",.938],["100",1.156],["120",1.375],["140",1.562],["160",1.781]]],
+ "20":[20,[["10",.250],["STD / 20",.375],["XS / 30",.500],["40",.594],["60",.812],["80",1.031],["100",1.281],["120",1.500],["140",1.750],["160",1.969]]],
+ "24":[24,[["10",.250],["STD / 20",.375],["XS",.500],["30",.562],["40",.688],["60",.969],["80",1.219],["100",1.531],["120",1.812],["140",2.062],["160",2.344]]],
+ "30":[30,[["10",.312],["STD",.375],["XS / 20",.500],["30",.625]]],
+ "36":[36,[["10",.312],["STD",.375],["XS / 20",.500],["30",.625],["40",.750]]],
+ "42":[42,[["STD",.375],["XS",.500],["30",.625],["40",.750]]],
+ "48":[48,[["STD",.375],["XS",.500]]]
+};
+var GRADES=[["B",35000],["X42",42000],["X46",46000],["X52",52000],["X56",56000],["X60",60000],["X65",65000],["X70",70000],["X80",80000]];
+var FPRE={
+  b314:[["Liquid pipeline, F = 0.72",.72,1.25,0]],
+  b318:[["Class 1 Div. 1, F = 0.80",.80,1.25,1],["Class 1 Div. 2, F = 0.72",.72,1.25,0],["Class 2, F = 0.60",.60,1.25,0],["Class 3, F = 0.50",.50,1.4,0],["Class 4, F = 0.40",.40,1.4,0]],
+  slurry:[["Slurry pipeline, F = 0.80",.80,1.25,0]]
+};
+function fld(id,label,dim,def,hint){
+  return '<label class="f" for="'+id+'"><span class="fl">'+label+' <em data-u="'+dim+'"></em></span><input id="'+id+'" type="number" step="any" value="'+def+'" data-dim="'+dim+'">'+(hint?'<small>'+hint+'</small>':'')+'</label>';
+}
+function put(host,arr){$(host).innerHTML=arr.map(function(a){return fld.apply(null,a)}).join("")}
+put("fP",[["P","Design pressure P","p",1440]]);
+put("fDT",[["D","Outside diameter D","len",12.75],["t","Nominal wall t","len",0.25]]);
+put("fS",[["smys","SMYS","s",52000]]);
+put("fFET",[["F","Design factor F","n",0.72],["E","Joint factor E","n",1],["T","Temperature derating T","n",1,"B31.8 only; 1.0 for B31.4"],["A","Allowance A","len",0,"Corrosion, threads, grooving"]]);
+put("fWall",[]);
+put("fMaop",[["Pt","Test pressure P_t","p",2200],["tfM","Test factor","n",1.25],["cap","Other cap (0 = none)","p",0,"Flange, valve or historical limit"]]);
+put("fHydro",[["tfH","Test factor","n",1.25],["hcap","Hoop cap (× SMYS)","n",0.9]]);
+put("fBr0",[["mill","Mill tolerance","pct",12.5,"Applied to autofilled walls"]]);
+put("fBrH",[["Dh","Header D_h","len",8.625],["Th","Header T_h (minimum wall)","len",0.28175],["th","Header t_h required","len",0.147]]);
+put("fBrB",[["Db","Branch D_b","len",4.5],["Tb","Branch T_b (minimum wall)","len",0.207375],["tb","Branch t_b required","len",0.077],
+  ["c","Allowance c","len",0],["beta","Angle β","deg",90],["Tr","Pad thickness T_r","len",0],["Dp","Pad diameter D_p","len",0],["A4w","Weld area","area",0],
+  ["Sb","Branch S_b (optional)","s",0],["Sh","Run S_h (optional)","s",0]]);
+put("fEros",[["C","Constant C","n",100],["rho","Mixture density ρ","dens",62.4],["de","Inside diameter d","len",6.065],["Qe","Flow Q (0 = skip)","q",800]]);
+put("fSlurry",[["FL","Durand F_L","n",1.34],["ds","Inside diameter D_i","len",12],["sgs","Solids SG","n",2.65],["sgc","Carrier SG","n",1],["Qs","Flow Q (0 = skip)","q",5000]]);
+$("fWall").parentNode.classList.add("one"); $("fWall").remove();
+
+function g(id){var el=$(id),v=parseFloat(el.value);if(!isFinite(v))return NaN;var u=U[el.dataset.dim];return si?v/u.f:v}
+function setUS(id,v){var el=$(id),u=U[el.dataset.dim];el.value=parseFloat((si?v*u.f:v).toPrecision(6))}
+function fmt(v,dim){if(!isFinite(v))return "n/a";var u=U[dim],x=si?v*u.f:v,d=u.d[si?1:0];
+  return x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})+(u.us?" "+(si?u.si:u.us):"")}
+function num(v,d){return isFinite(v)?v.toFixed(d):"n/a"}
+function labels(){document.querySelectorAll("[data-u]").forEach(function(e){var u=U[e.dataset.u],s=si?u.si:u.us;e.textContent=s?"("+s+")":""})}
+
+// size pickers
+function picker(nId,sId,defN,defS,cb){
+  var n=$(nId),s=$(sId);
+  n.innerHTML='<option value="">Manual entry</option>'+Object.keys(PIPE).map(function(k){return '<option value="'+k+'">NPS '+k+'</option>'}).join("");
+  function fill(keep){var k=n.value;if(!k){s.innerHTML='<option value="">n/a</option>';return}
+    s.innerHTML=PIPE[k][1].map(function(r,i){return '<option value="'+i+'">'+r[0]+' ('+r[1].toFixed(3)+' in)</option>'}).join("");
+    if(keep!=null)s.value=keep}
+  function fire(){var k=n.value;if(!k)return;var r=PIPE[k][1][+s.value||0];cb(PIPE[k][0],r[1]);calc()}
+  n.addEventListener("change",function(){fill();fire()});s.addEventListener("change",fire);
+  n.value=defN;fill(defS);
+}
+picker("nps","sch","12",2,function(od,w){setUS("D",od);setUS("t",w)});
+function mt(){var m=g("mill");return 1-(isFinite(m)?m:0)/100}
+picker("hN","hS","8",4,function(od,w){setUS("Dh",od);setUS("Th",w*mt())});
+picker("bN","bS","4",2,function(od,w){setUS("Db",od);setUS("Tb",w*mt())});
+
+$("grade").innerHTML='<option value="">Manual entry</option>'+GRADES.map(function(r){return '<option value="'+r[1]+'">'+r[0]+' ('+r[1].toLocaleString("en-US")+' psi)</option>'}).join("");
+$("grade").value="52000";
+$("grade").addEventListener("change",function(){if(this.value){setUS("smys",+this.value);calc()}});
+function fillF(){var L=FPRE[$("code").value],def=0;
+  $("fpre").innerHTML=L.map(function(r,i){if(r[1]===.72)def=i;return '<option value="'+i+'">'+r[0]+'</option>'}).join("")+'<option value="x">Manual entry</option>';
+  $("fpre").value=def;applyF()}
+function applyF(){var v=$("fpre").value;if(v==="x")return;var r=FPRE[$("code").value][+v];$("F").value=r[1];$("tfH").value=r[2];$("tfM").value=r[2];
+  if($("code").value!=="b318")$("T").value=1}
+$("code").addEventListener("change",function(){fillF();calc()});
+$("fpre").addEventListener("change",function(){applyF();calc()});
+fillF();
+
+var STAT={};
+function out(key,title,status,rows,notes){
+  var cls={PASS:"ok",FAIL:"bad",CHECK:"warn",INFO:"info","CHECK INPUT":"warn"}[status]||"info";
+  STAT[key]=[title,status,cls];
+  var p=$("s"+key);if(p){p.className="pill "+cls;p.textContent=status}
+  var h="<table>"+rows.map(function(r){return '<tr'+(r[2]?' class="key"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join("")+"</table>";
+  if(notes&&notes.length)h+='<ul class="notes">'+notes.map(function(n){return '<li'+(n[1]?' class="'+n[1]+'"':'')+'>'+n[0]+'</li>'}).join("")+"</ul>";
+  $("r"+key).innerHTML=h;
+}
+function pos(){for(var i=0;i<arguments.length;i++)if(!(arguments[i]>0))return false;return true}
+function bad(key,title){out(key,title,"CHECK INPUT",[["Result","n/a",1]],[["Enter positive numbers in every required field.","bad"]])}
+
+function calc(){
+  var P=g("P"),D=g("D"),t=g("t"),S=g("smys"),F=g("F"),E=g("E"),T=g("T"),A=g("A");if(!isFinite(A))A=0;
+  var okB=pos(P,D,t,S,F,E,T), Sa=S*F*E*T;
+  // basis
+  var bn=[];
+  if(F>0.8)bn.push(["F above 0.80 is outside both codes."]);
+  if(E>1||T>1)bn.push(["E and T cannot exceed 1.0."]);
+  if(okB&&D/t>96)bn.push(["D/t above 96: check handling, buckling and ovality."]);
+  $("rBasis").innerHTML="<table><tr><td>Allowable hoop stress SMYS·F·E·T</td><td>"+(okB?fmt(Sa,"s"):"n/a")+"</td></tr><tr><td>Hoop utilisation of SMYS</td><td>"+(okB?num(F*E*T,3):"n/a")+"</td></tr><tr><td>D / t</td><td>"+(okB?num(D/t,1):"n/a")+"</td></tr></table>"+(bn.length?'<ul class="notes">'+bn.map(function(n){return "<li>"+n[0]+"</li>"}).join("")+"</ul>":"");
+
+  // 1 wall
+  if(!okB)bad("Wall","Wall thickness");else{
+    var tr=P*D/(2*Sa),tn=tr+A,rows=[["t, pressure design",fmt(tr,"len")],["t_n, nominal required",fmt(tn,"len"),1],["Selected nominal wall",fmt(t,"len")],["Wall margin t − t_n",fmt(t-tn,"len")]],n=[];
+    var k=$("nps").value;
+    if(k){var L=PIPE[k][1],hit=-1;for(var i=0;i<L.length;i++)if(L[i][1]>=tn-1e-9){hit=i;break}
+      rows.push(["Lightest B36.10M schedule ≥ t_n",hit<0?"none in NPS "+k:"NPS "+k+" Sch "+L[hit][0]+", "+fmt(L[hit][1],"len")]);
+      if(hit>0)rows.push(["Next lighter schedule",L[hit-1][0]+", "+fmt(L[hit-1][1],"len")+" (insufficient)"]);
+      if(hit<0)n.push(["No listed schedule is thick enough. Use a higher grade or a made-to-order wall.","bad"]);}
+    else n.push(["Pick a pipe size in the design basis to get a schedule recommendation.","i"]);
+    out("Wall","Wall thickness",t>=tn-1e-9?"PASS":"FAIL",rows,n);
+  }
+  // 2 allowable
+  if(!okB||!(t-A>0))bad("Allow","Allowable pressure");else{
+    var tp=t-A,Pa=2*tp*Sa/D;
+    out("Allow","Allowable pressure",Pa>=P-1e-6?"PASS":"FAIL",[["t_p, available wall",fmt(tp,"len")],["Allowable pressure",fmt(Pa,"p"),1],["Design pressure",fmt(P,"p")],["P / P allowable",num(P/Pa,3)]],
+      Pa<P?[["Design pressure exceeds the allowable for this wall.","bad"]]:[]);
+  }
+  // 3 MAOP
+  var Pt=g("Pt"),tfM=g("tfM"),cap=g("cap");
+  if(!okB||!pos(Pt,tfM))bad("Maop","MAOP / MOP");else{
+    var Pd=2*t*Sa/D,Pq=Pt/tfM,m=Math.min(Pd,Pq),basis=Pd<=Pq?"design":"test",mn=[];
+    if(cap>0&&cap<m){m=cap;basis="other cap"}
+    if(m<P)mn.push(["MAOP is below the design pressure in the basis."]);
+    out("Maop","MAOP / MOP",m>=P-1e-6?"PASS":"CHECK",[["Pipe design pressure",fmt(Pd,"p")],["Test-qualified pressure",fmt(Pq,"p")],["Other cap",cap>0?fmt(cap,"p"):"none"],["MAOP",fmt(m,"p"),1],["Governing basis",basis]],mn);
+  }
+  // 4 hydro
+  var tfH=g("tfH"),hc=g("hcap");
+  if(!pos(P,D,t,S,tfH,hc))bad("Hydro","Hydrotest");else{
+    var Ph=tfH*P,sh=Ph*D/(2*t),r=sh/S;
+    out("Hydro","Hydrotest",r<=hc+1e-9?"PASS":"FAIL",[["Test pressure",fmt(Ph,"p"),1],["Hoop stress at test",fmt(sh,"s")],["Hoop / SMYS",num(r,4)],["Cap",num(hc,2)+" × SMYS"],["Pressure at cap",fmt(2*t*S*hc/D,"p")]],
+      (r>hc?[["Hoop stress at test exceeds the cap. Reduce the test pressure or increase the wall.","bad"]]:[]).concat([["Static head across an elevation change raises the local test pressure. Check the low point.","i"],["Check flange and valve test limits separately.","i"]]));
+  }
+  // 5 branch
+  var Dh=g("Dh"),Th=g("Th"),th=g("th"),Db=g("Db"),Tb=g("Tb"),tb=g("tb"),c=g("c")||0,be=g("beta"),Tr=g("Tr")||0,Dp=g("Dp")||0,A4w=g("A4w")||0,Sb=g("Sb"),Sh=g("Sh");
+  if(!pos(Dh,Th,th,Db,Tb,tb,be)||be>90||be<45)bad("Branch","Branch reinforcement");else{
+    var sn=Math.sin(be*Math.PI/180),d1=(Db-2*(Tb-c))/sn,d2=Math.min(Math.max(d1,(Tb-c)+(Th-c)+d1/2),Dh),
+        L4=Math.min(2.5*(Th-c),2.5*(Tb-c)+Tr),fr=(Sb>0&&Sh>0)?Math.min(1,Sb/Sh):1,
+        A1=th*d1*(2-sn),A2=Math.max(0,(2*d2-d1)*(Th-th-c)),A3=Math.max(0,2*L4*(Tb-tb-c)/sn)*fr,
+        pad=(Tr>0&&Dp>0)?Math.max(0,(Math.min(Dp,2*d2)-Db/sn)*Tr):0,A4=pad+A4w,mg=A2+A3+A4-A1,bn2=[];
+    var wallOK=(Th-c>=th-1e-9)&&(Tb-c>=tb-1e-9);
+    if(!wallOK)bn2.push(["A wall net of allowance is thinner than its own pressure design thickness.","bad"]);
+    if(mg<0)bn2.push(["Reinforcement is short by "+fmt(-mg,"area")+". Add a pad or use a heavier wall or an integrally reinforced fitting.","bad"]);
+    if(Db/Dh>0.5)bn2.push(["Branch-to-header ratio above 0.5: pipeline codes generally call for a tee or full encirclement reinforcement at higher hoop stress."]);
+    out("Branch","Branch reinforcement",(mg>=-1e-9&&wallOK)?"PASS":"FAIL",[["d1 effective opening",fmt(d1,"len")],["d2 zone half-width",fmt(d2,"len")],["L4 zone height",fmt(L4,"len")],["A1 required",fmt(A1,"area"),1],["A2 header excess",fmt(A2,"area")],["A3 branch excess",fmt(A3,"area")],["A4 pad + welds",fmt(A4,"area")],["S_b/S_h applied to A3",num(fr,3)],["Margin",fmt(mg,"area"),1]],bn2);
+  }
+  // 6 erosional
+  var C=g("C"),rho=g("rho"),de=g("de"),Qe=g("Qe");
+  if(!pos(C,rho,de))bad("Eros","Erosional velocity");else{
+    var Ve=C/Math.sqrt(rho),rows6=[["Erosional velocity V_e",fmt(Ve,"v"),1]],st="INFO",n6=[];
+    if(Qe>0){var V=0.4085*Qe/(de*de);rows6.push(["Actual velocity V",fmt(V,"v")],["V / V_e",num(V/Ve,4)],["Minimum ID for this flow",fmt(Math.sqrt(0.4085*Qe/Ve),"len")]);st=V<=Ve?"PASS":"FAIL";
+      if(V>Ve)n6.push(["Velocity is above the erosional limit. Increase the line size.","bad"])}
+    n6.push(["RP 14E limits do not cover solids-laden service. Use erosion modelling such as DNV-RP-O501 when sand is present.","i"]);
+    out("Eros","Erosional velocity",st,rows6,n6);
+  }
+  // 7 slurry
+  var FL=g("FL"),ds=g("ds"),sgs=g("sgs"),sgc=g("sgc"),Qs=g("Qs");
+  if(!pos(FL,ds,sgs,sgc)||sgs<=sgc)bad("Slurry","Deposition velocity");else{
+    var VD=FL*Math.sqrt(2*32.174*(ds/12)*(sgs/sgc-1)),rows7=[["Deposition velocity V_D",fmt(VD,"v"),1]],st7="INFO",n7=[];
+    if(Qs>0){var Vs=0.4085*Qs/(ds*ds),rr=Vs/VD;rows7.push(["Actual velocity V",fmt(Vs,"v")],["V / V_D",num(rr,4)],["Flow at V_D",fmt(VD*ds*ds/0.4085,"q")]);st7=rr>=1?"PASS":"FAIL";
+      if(rr<1)n7.push(["Velocity is below the deposition velocity. Solids will settle.","bad"]);
+      else if(rr<1.1)n7.push(["Operating margin over deposition velocity is under 10%. Turndown may settle the line."])}
+    n7.push(["Durand form assumes a heterogeneous settling slurry in a water-like carrier. Verify F_L against d50 and concentration.","i"]);
+    out("Slurry","Deposition velocity",st7,rows7,n7);
+  }
+  var ids={Wall:"wall",Allow:"allow",Maop:"maop",Hydro:"hydro",Branch:"branch",Eros:"eros",Slurry:"slurry"};
+  $("chips").innerHTML=Object.keys(ids).map(function(k){var s=STAT[k];return '<a class="chip" href="#'+ids[k]+'">'+s[0]+' <span class="pill '+s[2]+'">'+s[1]+'</span></a>'}).join("");
+}
+
+$("useBasis").addEventListener("click",function(){
+  var P=g("P"),Sa=g("smys")*g("F")*g("E")*g("T");if(!pos(P,Sa))return;
+  setUS("th",P*g("Dh")/(2*Sa));setUS("tb",P*g("Db")/(2*Sa));calc();
+});
+function setUnits(toSI){
+  if(toSI===si)return;
+  document.querySelectorAll("input[data-dim]").forEach(function(el){var v=parseFloat(el.value),u=U[el.dataset.dim];
+    if(isFinite(v)&&u.f!==1)el.value=parseFloat((toSI?v*u.f:v/u.f).toPrecision(6))});
+  si=toSI;$("uUS").setAttribute("aria-pressed",String(!si));$("uSI").setAttribute("aria-pressed",String(si));labels();calc();
+}
+$("uUS").addEventListener("click",function(){setUnits(false)});
+$("uSI").addEventListener("click",function(){setUnits(true)});
+$("theme").addEventListener("click",function(){
+  var r=document.documentElement,cur=r.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+  r.setAttribute("data-theme",cur==="dark"?"light":"dark");
+});
+document.querySelector("main").addEventListener("input",function(e){if(e.target.matches("input[type=number]"))calc()});
+["D","t"].forEach(function(id){$(id).addEventListener("input",function(){$("nps").value="";$("sch").innerHTML='<option value="">n/a</option>'})});
+$("smys").addEventListener("input",function(){$("grade").value=""});
+$("F").addEventListener("input",function(){$("fpre").value="x"});
+labels();calc();
+})();
+</script>
+<script>document.getElementById("btnPrint").addEventListener("click",()=>window.print());</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body>
+</html>

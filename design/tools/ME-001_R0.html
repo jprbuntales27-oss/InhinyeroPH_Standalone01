@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-iph><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>Clean Agent &amp; CO₂ Quantity Calculator | Engineering Tools</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+<style>
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. */
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#DCE8F8;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#019C95;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#15312F;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#019C95; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#344B70; --copper-soft:#1B3550;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#18364F; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#019C95; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-foot{display:contents}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+fieldset{align-content:start}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+.fv{display:inline-block;min-width:46px;text-align:right;padding:1px 6px;border-radius:3px}
+.fv.lo{background:var(--warn-bg);color:var(--warn)}
+.fv.hi{background:var(--ok-bg);color:var(--ok)}
+.src{color:var(--ink-2);font-size:11px}
+
+/* result */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.fails{display:flex;flex-wrap:wrap;gap:3px}
+#schedTbl td:first-child,#schedTbl td:nth-child(5),#schedTbl td:nth-child(4){white-space:nowrap}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+.ins-tag{display:inline-block;font:700 10.5px var(--f-body);letter-spacing:.05em;color:#FFFFFF;padding:2px 7px;border-radius:3px}
+
+/* size table */
+#sizeTbl tr.sel td{background:var(--sel);font-weight:600}
+#sizeTbl tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+#sizeTbl tr.na td{color:var(--ink-2)}
+#sizeTbl td.bad{color:var(--bad);font-weight:600}
+#sizeTbl td.ok{color:var(--ok)}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.signoff{display:grid;gap:6px}
+.f .ro .nx{font:500 11px var(--f-body);color:var(--ink-2);margin-left:8px}
+.lnkbtn{border:0;background:none;padding:0;font-size:11.5px;color:var(--copper);text-decoration:underline;cursor:pointer}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.selbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:end}
+.selbar .f{min-width:200px}
+.selhint{font-size:12px;color:var(--ink-2);padding-bottom:6px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.subh button{padding:3px 10px;font-size:11px}
+#sizeTbl tr.xtra{display:none}
+#sizeTbl.all tr.xtra{display:table-row}
+.peline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:6px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.peline .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.peline .pe-f{font-size:12px}
+.peline .pe-sel{font:700 15px var(--f-display);font-stretch:85%;color:var(--ink)}
+.peline .pe-man{font-size:11px;color:var(--copper);font-weight:600}
+.peline .pe-sel.bad{color:var(--bad)}
+.kpi .v.bad{color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.chain .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-right:4px}
+.chain .lk{display:grid;padding:3px 9px;border-radius:4px;border:1px solid var(--rule);min-width:0}
+.chain .lk small{font-size:9.5px;color:var(--ink-2);white-space:nowrap}
+.chain .lk b{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums}
+.chain .lk.ok{background:var(--ok-bg);border-color:transparent}.chain .lk.ok b{color:var(--ok)}
+.chain .lk.bad{background:var(--bad-bg);border-color:transparent}.chain .lk.bad b{color:var(--bad)}
+.chain .lk.warn{background:var(--warn-bg);border-color:transparent}.chain .lk.warn b{color:var(--warn)}
+.chain i{font-style:normal;font:700 15px var(--f-mono);color:var(--ink-2)}
+.chain .chip{margin-left:auto}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#FFFFFF;font-size:11px;text-align:center}
+.wrap.wide{max-width:1400px}
+.tagrow{display:flex;gap:6px;min-width:0}
+.tagrow select{flex:1 1 120px;min-width:0}
+.tagedit{display:flex;gap:6px;margin-top:6px;min-width:0}
+.tagedit input{flex:1 1 120px;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--copper);border-radius:4px;padding:5px 7px}
+.tagedit button{padding:4px 10px;white-space:nowrap}
+.tagmsg{font-size:11.5px;color:var(--bad);margin-top:3px}
+.tagrow button{padding:4px 10px;white-space:nowrap}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+.tb-meta .v span{font-size:12px}
+#schedTbl{font-size:11.5px}
+#schedTbl th{white-space:normal;vertical-align:bottom;font-size:10px}
+#schedTbl td{vertical-align:top}
+#schedTbl th,#schedTbl td{border:1px solid var(--rule)}
+#schedTbl thead th{border-bottom:1.5px solid var(--ink);background:var(--field)}
+#schedTbl th.grp{border-bottom:1px solid var(--rule)}
+#schedTbl td.n,#schedTbl td.nw{white-space:nowrap}
+#schedTbl td .src{white-space:normal}
+#schedTbl .fx{display:block;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+#schedTbl .fx.lo{color:var(--warn)}
+#schedTbl td .src{display:block;font-size:10px;line-height:1.25}
+#schedTbl tr.cur td{background:var(--sel)}
+#schedTbl th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+button.lnk{border:0;background:none;padding:0;font:700 12px var(--f-body);color:var(--navy);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+:root[data-theme="dark"] button.lnk{color:var(--copper)}
+.sched-notes{display:grid;gap:4px}
+.defs{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:12px}
+.defs dt{font:700 12px var(--f-mono);color:var(--copper)}
+.defs dd{margin:0;color:var(--ink-2)}
+ol.notes{padding-left:20px}
+#schedTbl .cable{font-weight:700;white-space:nowrap}
+#schedTbl tr.fail td{background:var(--bad-bg)}
+#schedTbl tr.fail td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+#schedTbl .cable.bad,#schedTbl td.badc .fx{color:var(--bad);font-weight:700}
+#schedTbl .lim{display:block;font-size:10px;white-space:nowrap}
+#schedTbl .lim.ok{color:var(--ok)}#schedTbl .lim.bad{color:var(--bad);font-weight:700}
+#schedTbl td.act{white-space:nowrap}
+#schedTbl td.act button{padding:3px 9px;font-size:11px}
+#schedTbl td.act button.ed{border-color:var(--navy);color:var(--navy)}
+:root[data-theme="dark"] #schedTbl td.act button.ed{color:var(--ink)}
+.dbbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.dbbar .f{min-width:150px;flex:1 1 150px}
+.dbbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dbadd{border:1.5px solid var(--copper);border-radius:6px;padding:10px 12px;display:grid;gap:8px;background:var(--copper-soft)}
+.dbform{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 10px}
+.dbgrp-h{font:700 13px var(--f-display);font-stretch:85%;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin:6px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dbsec-h{font:700 15px var(--f-display);font-stretch:85%;text-transform:uppercase;color:var(--copper);border-bottom:2px solid var(--copper);padding-bottom:2px;margin-top:8px}
+table.dbt{font-size:11.5px}
+table.dbt td,table.dbt th{padding:3px 6px}
+table.dbt th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+table.dbt td input{width:68px;font:500 11.5px var(--f-mono);padding:2px 4px;border:1px solid var(--copper);border-radius:3px;background:var(--paper);color:var(--ink)}
+table.dbt tr.ed td{background:var(--warn-bg)}
+table.dbt tr.ad td{background:var(--sel)}
+table.dbt tr.editing td{background:var(--copper-soft)}
+table.dbt td.act{white-space:nowrap}
+table.dbt td.act button{padding:2px 8px;font-size:11px}
+.mto td,.mto th{white-space:nowrap}
+.mto td.desc{white-space:normal;min-width:220px}
+.mto td.mto-sub{font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--copper);padding-top:10px}
+.ins-tag.pe-tag{background:#2e8b3e}
+.mto tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
+.mto tr.fail td{background:var(--bad-bg)}
+.bkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 16px;align-items:start}
+.chip.nv{background:var(--navy);color:var(--navy-ink)}
+.empty{padding:18px;border:1.5px dashed var(--rule);color:var(--ink-2);text-align:center;font-size:12.5px}
+td .del{padding:2px 8px;font-size:11px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:620px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  fieldset{grid-template-columns:1fr 1fr}
+  .desig{font-size:20px}
+  .sig{grid-template-columns:1fr}
+  .sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+/* ---------- PRINT: A4, colour exact, light tokens forced ---------- */
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+    --navy:#344B70; --copper:#344B70; --copper-soft:#DCE8F8;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#019C95; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#FFFFFF}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,td .del,th.del{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:10px}
+  .pb{break-before:page}
+  .res-label,#szSub,#schedSub,.sched-nh,.sched-nl{display:none!important}
+  .peline{padding:2px 8px;gap:2px 8px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .peline .src{font-size:6.8pt}
+  #calcSheet.sheet{gap:5px}
+  #calcSheet section{gap:3px}
+  .kpi{padding:2px 8px}
+  .res-head{padding:5px 12px 4px}
+  fieldset{padding:2px 8px 4px}
+  .peline .pe-f{font-size:7.8pt}
+  .peline .pe-sel{font-size:9.5pt}
+  .peline .lbl{font-size:6.5pt}
+  table.dbt{font-size:8pt}
+  table.dbt td,table.dbt th{padding:2px 4px}
+  table.dbt tr.ed td,table.dbt tr.ad td{background:transparent}
+  .dbgrp-h{font-size:9pt;break-after:avoid}
+  table.dbt{break-inside:auto}
+  table.dbt tr{break-inside:avoid}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  .chain{padding:3px 8px;gap:3px 6px}
+  .chain .lk{padding:1px 6px}
+  .chain .lk small{font-size:6.5pt}
+  .chain .lk b{font-size:8.5pt}
+  .chain .lbl{font-size:6.5pt}
+  .tb-co .co{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  #schedTbl .lim{font-size:7pt}
+  .tb-f span{font-size:8.6pt}
+  #schedTbl{font-size:6.6pt;table-layout:auto}
+  #schedTbl th{font-size:5.8pt;padding:2px 2px;letter-spacing:0}
+  #schedTbl td{padding:2px 2px}
+  #schedTbl td .src,#schedTbl .lim{font-size:5.5pt}
+  #schedTbl .ins-tag{font-size:5.6pt;padding:0 3px}
+  #schedSheet .tblwrap,#mtoSheet .tblwrap{overflow:visible}
+  table.mto{font-size:7.5pt}
+  table.mto td,table.mto th{padding:2px 4px}
+  .defs{font-size:7pt}.defs dt{font-size:7pt}
+  table.dbt{font-size:7pt}
+  .defs{font-size:8.5pt}.defs dt{font-size:8.5pt}
+  #schedTbl tr.cur td{background:transparent}
+  button.lnk{font-size:7pt;color:var(--ink);text-decoration:none}
+  #sizeTbl tr.xtra,#sizeTbl.all tr.xtra{display:none!important}
+  #sizeTbl{font-size:7.8pt}
+  .subh b{font-size:7.8pt}
+  .subh span{font-size:7.5pt}
+  .notes{font-size:8.5pt;gap:3px}
+  .nb-head{font-size:8pt}
+  .screen-only{display:none!important}
+  section,fieldset,.result,.tb,tr,.sig{break-inside:avoid}
+  #calcSheet section.selsec{break-inside:auto}
+  #calcSheet section.selsec .flags li,#calcSheet section.selsec .tblwrap{break-inside:avoid}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:1px 0;appearance:none;-webkit-appearance:none;font-size:9pt}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:3px 5px}
+  .groups{grid-template-columns:1fr 1fr;gap:8px}
+  fieldset{padding:5px 8px 7px;gap:3px 8px}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  .f input,.f select{font-size:8.6pt;padding:0}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .groups{gap:6px}
+  .gcol{gap:6px}
+  section{gap:6px}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input{font-size:15pt}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input{font-size:8.6pt}
+  .res-head{padding:8px 12px 6px}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:5px 8px}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}
+  .flags li{padding:2px 6px;font-size:7.2pt;line-height:1.3}
+  .print-note{font-size:7pt!important}
+  .f input,.f select{line-height:1.25}
+  #schedTbl td{font-size:8.5pt}
+  .desig{font-size:17pt}
+  .kpi .v{font-size:12pt}
+  .sh{padding:4px 8px}
+  .sh b{font-size:11pt}
+  .formula{font-size:7.6pt;padding:5px 8px;gap:1px}
+  .sig div{padding:4px 8px 18px;font-size:7pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  .sheet{gap:7px}
+  section{gap:4px}
+  td,th{padding:2px 5px}
+  #drTbl{font-size:7.9pt}
+  #drTbl td,#drTbl th{white-space:nowrap}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .tb-main{padding:6px 12px;gap:2px}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .s{font-size:7pt}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .res-label{font-size:7pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+</style>
+<style>
+.result.rev{border-color:var(--warn);background:var(--warn-bg)}
+.result.rev .stamp{color:var(--warn)}
+.ins-tag.fm200{background:#2f6fb0}.ins-tag.novec{background:#7b4bb0}.ins-tag.co2{background:#344B70}
+#calcTbl td.sym{font-family:var(--f-mono);color:var(--copper);white-space:nowrap}
+#calcTbl td.n{white-space:nowrap}
+#schedTbl td:nth-child(2){white-space:normal;min-width:120px}
+.refgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media (max-width:620px){.refgrid{grid-template-columns:1fr}}
+@media print{.refgrid{gap:8px}#calcTbl{font-size:7.9pt}}
+</style>
+<style>
+fieldset.encl{grid-template-columns:1fr;gap:10px;align-items:start}
+.encfig{max-width:660px;width:100%;margin:0 auto}
+.encleft{display:grid;gap:6px;min-width:0}
+.encfig{border:1px solid var(--rule);border-radius:6px;background:var(--paper);overflow:hidden}
+.encfig svg{display:block;width:100%;height:auto}
+.encfig [data-tog]{cursor:pointer}
+.encfig [data-tog]:focus-visible{outline:2px solid var(--copper);outline-offset:-2px}
+.enclegend{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:11px;color:var(--ink-2)}
+.enclegend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.lg-p{background:var(--copper-soft);border:1.5px dashed var(--copper)}.lg-n{background:var(--field);border:1px solid var(--rule)}.lg-a{background:var(--copper)}
+.encnote{font-size:11.5px;color:var(--ink-2);background:var(--field);border-left:4px solid var(--navy);padding:6px 10px}
+.enczones{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px;min-width:0}
+.zrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:4px 8px;border:1px dashed var(--rule);border-radius:6px;padding:7px 9px 9px}
+.zrow.off{opacity:.6}
+.zrow.ztot{border-style:solid;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+.zh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.zh b{font:700 12px var(--f-body)}
+.zinc{font-size:11.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.zinc input{margin:0;accent-color:var(--copper)}
+@media (max-width:620px){.zrow.ztot{grid-template-columns:1fr 1fr}}
+@media print{.encnote{display:none}.zrow{padding:2px 6px 3px;gap:1px 6px}.zrow .f{grid-template-columns:1fr;gap:0}.zh b{font-size:8pt}.zinc{font-size:7.5pt}.enclegend{font-size:7pt}.enczones{gap:4px}fieldset.encl{grid-template-columns:44% 1fr;gap:4px 10px}.enczones{grid-template-columns:1fr}.zrow,.zrow.ztot{grid-template-columns:repeat(4,minmax(0,1fr))}.zrow.off{opacity:1}.zrow ::placeholder{color:var(--ink-2)}.zrow.off ::placeholder{color:transparent}.zrow .f label{font-size:6.6pt;overflow:hidden;text-overflow:clip}.zrow .f{min-width:0;overflow:hidden}}
+</style>
+<link rel="stylesheet" href="../assets/3.css">
+<link rel="stylesheet" href="../assets/16.css">
+<script>window.IPH_TOOL={"id":"clean-agent","name":"Clean Agent & CO₂ Quantity Calculator","categoryName":"Fire Protection"};</script>
+<script src="../assets/6.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/23.js"></script>
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a>
+    <div class="iph-tool-label">Clean Agent &amp; CO₂ Quantity Calculator</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details></div></div>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint">Fill in the hazard; the sheet recalculates as you type. Inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnPdf" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnAllPdf" class="pri" type="button" title="Hazard schedule, then every hazard's calculation sheet">Export full report</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCalc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tabSched" aria-selected="false">Hazard schedule <span class="cnt" id="schedCount"></span></button>
+    <button type="button" role="tab" id="tabRef" aria-selected="false">Reference data</button>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Gaseous fire suppression</div>
+        <h1>Clean Agent &amp; CO₂ Quantity Calculation</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-F-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Hazard data</b><span>Design inputs</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Protected hazard</legend>
+            <div class="f wide"><label for="tagSel">Hazard tag</label>
+              <div class="tagrow"><input id="tag" type="hidden"><select id="tagSel" aria-label="Hazard tag" title="Browse hazards"></select><button type="button" id="btnRen" class="noprint" title="Rename this hazard tag">Rename</button><button type="button" id="btnNew" class="noprint" title="Add a new hazard">+ New</button></div>
+              <div class="tagedit noprint" id="tagEd" hidden><input id="tagEdit" aria-label="Hazard tag name" placeholder="New hazard tag, e.g. FS-102" maxlength="40"><button type="button" id="tagOk" class="pri">Add</button><button type="button" id="tagCancel">Cancel</button></div>
+              <div class="tagmsg noprint" id="tagMsg" hidden></div>
+            </div>
+            <div class="f wide"><label for="desc">Hazard description</label><input id="desc" placeholder="e.g. Server room"></div>
+            <div class="f wide"><label for="loc">Building / location</label><input id="loc" placeholder="e.g. Substation building, ground floor"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Conditions</legend>
+            <div class="f"><label for="tmin">Min. temperature (°C)</label><input id="tmin" type="number" step="1"></div>
+            <div class="f"><label for="tmax">Max. temperature (°C)</label><input id="tmax" type="number" step="1"></div>
+            <div class="f" data-show="clean"><label for="alt">Site altitude (m)</label><input id="alt" type="number" step="10"></div>
+            <div class="f"><label for="occ">Occupancy</label><select id="occ"><option value="occ">Normally occupied</option><option value="unocc">Normally unoccupied</option></select></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Agent &amp; design concentration</legend>
+            <div class="f wide"><label for="agent">Extinguishing agent</label><select id="agent"><option value="fm200">FM-200 (HFC-227ea) · NFPA 2001</option><option value="novec">Novec 1230 (FK-5-1-12) · NFPA 2001</option><option value="co2">Carbon dioxide (CO₂) · NFPA 12 total flooding</option></select></div>
+            <div class="f wide" data-show="clean"><label for="hclass">Hazard class</label><select id="hclass"><option value="A">Class A · surface fires</option><option value="B">Class B · flammable liquids (n-heptane)</option><option value="C">Class C · energized electrical</option><option value="X">Custom extinguishing concentration</option></select></div>
+            <div class="f" data-show="clean"><label for="mec">Extinguishing conc. MEC (%)</label><input id="mec" type="number" step="0.1" min="0"></div>
+            <div class="f" data-show="clean"><label for="sf">Safety factor</label><input id="sf" type="number" step="0.05" min="1"></div>
+            <div class="f" data-show="clean"><label>Minimum design conc. (%)</label><div class="ro" id="cminOut"></div></div>
+            <div class="f" data-show="clean"><label for="cdes">Design conc. C (%)</label><input id="cdes" type="number" step="0.05" min="0" placeholder="= minimum"></div>
+            <div class="f wide" data-show="co2"><label for="co2type">Fire type · NFPA 12</label><select id="co2type"><option value="surf">Surface fire (flammable liquids, gases)</option><option value="elec">Deep-seated · dry electrical, wiring hazards (50 %)</option><option value="rec">Deep-seated · record storage, ducts, covered trenches (65 %)</option><option value="fur">Deep-seated · fur storage vaults, dust collectors (75 %)</option></select></div>
+            <div class="f" data-show="co2surf"><label for="co2c">Design conc. C (%)</label><input id="co2c" type="number" step="1" min="34" max="100"></div>
+            <div class="f" data-show="co2"><label>Volume factor (kg/m³)</label><div class="ro" id="ffOut"></div></div>
+          </fieldset>
+          <fieldset data-show="co2">
+            <legend>CO₂ allowances</legend>
+            <div class="f"><label for="opn">Uncloseable openings (m²)</label><input id="opn" type="number" step="0.1" min="0"></div>
+            <div class="f"><label for="oprate">Opening allowance (kg/m²)</label><input id="oprate" type="number" step="0.5" min="0"></div>
+            <div class="f"><label for="vent">Ventilation not shut down (m³/min)</label><input id="vent" type="number" step="1" min="0"></div>
+            <div class="f"><label for="vtime">Run-down time (min)</label><input id="vtime" type="number" step="0.5" min="0"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Agent storage</legend>
+            <div class="f" data-show="clean"><label for="cmax">Max. fill per container (kg)</label><input id="cmax" type="number" step="1" min="1"></div>
+            <div class="f" data-show="clean"><label for="cmin">Min. fill per container (kg)</label><input id="cmin" type="number" step="1" min="0" placeholder="optional"></div>
+            <div class="f" data-show="co2"><label for="cyl">Cylinder capacity (kg)</label><select id="cyl"><option>22.7</option><option>34</option><option>45</option><option>54.4</option></select></div>
+            <div class="f"><label for="resv">Reserve supply</label><select id="resv"><option value="0">None</option><option value="1">100 % connected reserve</option></select></div>
+          </fieldset>
+        </div>
+      </div>
+      <fieldset class="encl">
+        <legend>Enclosure volume</legend>
+        <div class="encleft">
+          <div class="encfig" id="encFig" aria-label="Enclosure section"></div>
+          <div class="enclegend"><span><i class="lg-p"></i>Protected volume</span><span><i class="lg-n"></i>Not included</span><span><i class="lg-a"></i>Agent piping &amp; nozzles</span></div>
+          <div class="encnote" id="encNote"></div>
+        </div>
+        <div class="enczones">
+          <div class="zrow" id="zRoom"><div class="zh"><b id="zRoomLbl">Room</b><span class="zinc">Included</span></div><div class="f"><label for="len">Length (m)</label><input id="len" type="number" step="0.1" min="0"></div><div class="f"><label for="wid">Width (m)</label><input id="wid" type="number" step="0.1" min="0"></div><div class="f"><label for="hr">Height (m)</label><input id="hr" type="number" step="0.05" min="0"></div><div class="f"><label for="ded">Fixed structures (m³)</label><input id="ded" type="number" step="0.1" min="0"></div></div>
+          <div class="zrow" id="zCeil" data-show="clean"><div class="zh"><b>Ceiling void</b><label class="zinc"><input type="checkbox" id="cinc"> Include</label></div><div class="f"><label for="clen">Length (m)</label><input id="clen" type="number" step="0.1" min="0" placeholder="= room"></div><div class="f"><label for="cwid">Width (m)</label><input id="cwid" type="number" step="0.1" min="0" placeholder="= room"></div><div class="f"><label for="hc">Height (m)</label><input id="hc" type="number" step="0.05" min="0"></div><div class="f"><label for="cded">Fixed structures (m³)</label><input id="cded" type="number" step="0.1" min="0"></div></div>
+          <div class="zrow" id="zFloor" data-show="clean"><div class="zh"><b>Raised floor void</b><label class="zinc"><input type="checkbox" id="finc"> Include</label></div><div class="f"><label for="flen">Length (m)</label><input id="flen" type="number" step="0.1" min="0" placeholder="= room"></div><div class="f"><label for="fwid">Width (m)</label><input id="fwid" type="number" step="0.1" min="0" placeholder="= room"></div><div class="f"><label for="hf">Height (m)</label><input id="hf" type="number" step="0.05" min="0"></div><div class="f"><label for="fded">Fixed structures (m³)</label><input id="fded" type="number" step="0.1" min="0"></div></div>
+          <div class="zrow ztot"><div class="f"><label>Gross volume (m³)</label><div class="ro" id="vgOut"></div></div><div class="f"><label>Fixed structures (m³)</label><div class="ro" id="vdOut"></div></div><div class="f" style="grid-column:span 2"><label>Net protected volume V (m³)</label><div class="ro" id="vnOut" aria-live="polite"></div></div></div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Quantity calculation</b><span id="calcSub"></span></div>
+      <div class="tblwrap"><table id="calcTbl"></table></div>
+    </section>
+
+    <section class="selsec">
+      <div class="sh"><b>3 · Agent quantity &amp; storage</b><span id="resSub"></span></div>
+      <div id="result"></div>
+      <div class="subh"><b>Agent distribution by zone</b><span id="szSub">Proportional to net zone volume, for nozzle allocation</span></div>
+      <div class="tblwrap"><table id="zoneTbl"></table></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <div class="signoff">
+      <div class="foot"><span id="footDoc"></span></div>
+    </div>
+
+    <section class="screen-only" id="methSec">
+      <div class="sh"><b>4 · Method &amp; basis</b><span id="methSub"></span></div>
+      <div class="formula" id="formula"></div>
+      <div class="nb-head">Clean agents · NFPA 2001 / ISO 14520</div>
+      <ul class="notes">
+        <li><b>Agent mass</b> W = (V / S) × C / (100 − C) × ACF, with V the net hazard volume, S the specific vapour volume at the minimum enclosure temperature and C the design concentration in % by volume.</li>
+        <li><b>Specific vapour volume</b> S = k₁ + k₂ · T (T in °C). FM-200: k₁ = 0.1269, k₂ = 0.000513. Novec 1230: k₁ = 0.0664, k₂ = 0.0002741.</li>
+        <li><b>Design concentration</b> C ≥ MEC × safety factor: 1.2 for Class A, 1.3 for Class B, 1.35 for Class C. The MEC defaults are typical values; the governing figure is the one in the system manufacturer's listing.</li>
+        <li><b>Altitude correction</b> ACF from the NFPA 2001 atmospheric correction table, interpolated linearly between tabulated elevations.</li>
+        <li><b>Concentration at maximum temperature</b> from the mass actually stored: x = (M / ACF) × S(T<sub>max</sub>) / V, C = 100 x / (1 + x). In a normally occupied space it is compared with the NOAEL and LOAEL of the agent.</li>
+        <li><b>Containers</b> n = ⌈W / max. fill⌉, all filled equally and rounded up to the next 0.5 kg.</li>
+      </ul>
+      <div class="nb-head">Carbon dioxide · NFPA 12 total flooding</div>
+      <ul class="notes">
+        <li><b>Surface fires:</b> W = V × volume factor at 34 %, not less than the tabulated minimum, then multiplied by the material conversion factor MCF = ln(1 − C) / ln(1 − 0.34) for design concentrations above 34 %.</li>
+        <li><b>Deep-seated fires:</b> W = V × flooding factor for the hazard (50 %, 65 % or 75 %). Dry electrical hazards over 56.6 m³ use 1.33 kg/m³ with a 91 kg minimum.</li>
+        <li><b>Openings:</b> uncloseable opening area × the allowance entered (5 kg/m² is a simplified figure). NFPA 12 requires the actual leakage loss to be calculated; deep-seated hazards need a tight enclosure.</li>
+        <li><b>Ventilation:</b> air moved during fan run-down × flooding factor × MCF is added.</li>
+        <li><b>Temperature:</b> +1 % for each 2.8 °C above 93 °C, and +1 % for each 0.56 °C below −18 °C.</li>
+        <li><b>Discharge:</b> surface fires reach design concentration within 1 min. Deep-seated fires reach 30 % within 2 min and design concentration within 7 min.</li>
+      </ul>
+      <div class="nb-head">Scope</div>
+      <ul class="notes">
+        <li>This sheet sizes agent quantity and storage for one total-flooding hazard. It does not replace the manufacturer's listed flow calculation, the enclosure integrity (door fan) test or the pressure-relief vent calculation.</li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="sheet" id="schedSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Hazard schedule · Gaseous fire suppression</div>
+        <h1>Clean Agent &amp; CO₂ Quantity Summary Sheet</h1>
+      </div>
+      <div class="tb-meta">
+        <label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div>
+        <label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div>
+        <label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div>
+        <label>Date</label><div class="v"><span class="mono" data-m="date"></span></div>
+        <label>Status</label><div class="v"><span data-m="status"></span></div>
+      </div>
+      <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div>
+      <div class="tb-f"><label>Checked</label><span data-m="chk"></span></div>
+      <div class="tb-f"><label>Approved</label><span data-m="appr"></span></div>
+      <div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+    <section>
+      <div class="sh"><b>Hazard schedule</b><span id="schedSub"></span></div>
+      <div class="tblwrap"><table id="schedTbl"></table></div>
+      <div class="sched-notes">
+        <div class="nb-head sched-nh">Notes</div>
+        <ol class="notes sched-nl">
+          <li>Agent required is the calculated quantity for the hazard; agent stored is containers × fill, excluding any reserve.</li>
+          <li>Clean agents: W = (V / S) × C / (100 − C) × ACF at the minimum temperature (NFPA 2001). CO₂: volume factor method (NFPA 12).</li>
+          <li>C at T max is the concentration reached by the stored quantity at the maximum temperature, checked against the NOAEL in occupied spaces.</li>
+          <li>Rows highlighted red fail a check; open them with Edit to correct.</li>
+        </ol>
+      </div>
+    </section>
+    <div class="foot"><span class="footDocX"></span></div>
+  </article>
+
+  <article class="sheet" id="refSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Reference data · Gaseous fire suppression</div>
+        <h1>Clean Agent &amp; CO₂ Design Data</h1>
+      </div>
+      <div class="tb-meta">
+        <label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div>
+        <label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div>
+        <label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div>
+        <label>Date</label><div class="v"><span class="mono" data-m="date"></span></div>
+        <label>Status</label><div class="v"><span data-m="status"></span></div>
+      </div>
+      <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div>
+      <div class="tb-f"><label>Checked</label><span data-m="chk"></span></div>
+      <div class="tb-f"><label>Approved</label><span data-m="appr"></span></div>
+      <div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+    <section>
+      <div class="sh"><b>Clean agents</b><span>NFPA 2001 · values used by this sheet</span></div>
+      <div class="dbgrp-h">Agent properties and design concentrations</div>
+      <div class="tblwrap"><table class="dbt" id="refAgent"></table></div>
+      <div class="dbgrp-h">Flooding factors · kg of agent per m³ at sea level</div>
+      <div class="tblwrap"><table class="dbt" id="refFF"></table></div>
+      <div class="dbgrp-h">Altitude correction factor</div>
+      <div class="tblwrap"><table class="dbt" id="refAcf"></table></div>
+    </section>
+    <section>
+      <div class="sh"><b>Carbon dioxide</b><span>NFPA 12 total flooding · values used by this sheet</span></div>
+      <div class="refgrid">
+        <div><div class="dbgrp-h">Surface fires · 34 %</div><div class="tblwrap"><table class="dbt" id="refSurf"></table></div></div>
+        <div><div class="dbgrp-h">Deep-seated fires</div><div class="tblwrap"><table class="dbt" id="refDeep"></table></div></div>
+      </div>
+      <div class="dbgrp-h">Material conversion factor · surface fires above 34 %</div>
+      <div class="tblwrap"><table class="dbt" id="refMcf"></table></div>
+    </section>
+    <div class="foot"><span class="footDocX"></span></div>
+  </article>
+</div>
+<style id="pageStyle"></style>
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+
+<script>
+/*ENGINE*/
+const AG={
+  fm200:{name:'FM-200',chem:'HFC-227ea',k1:0.1269,k2:0.000513,noael:9.0,loael:10.5,loaelTxt:'10.5',mec:{A:5.8,B:6.7,C:5.2},tdis:10,cmax:67},
+  novec:{name:'Novec 1230',chem:'FK-5-1-12',k1:0.0664,k2:0.0002741,noael:10.0,loael:10.0,loaelTxt:'> 10.0',mec:{A:3.5,B:4.5,C:3.5},tdis:10,cmax:80},
+  co2:{name:'CO₂',chem:'Carbon dioxide'}
+};
+const SF={A:1.2,B:1.3,C:1.35,X:1.2};
+const CLS={A:'Class A',B:'Class B',C:'Class C',X:'Custom'};
+/* NFPA 2001 atmospheric correction factors: [elevation m, factor] */
+const ACF=[[-920,1.11],[-610,1.07],[-300,1.04],[0,1.00],[300,0.96],[610,0.93],[920,0.89],[1220,0.86],[1520,0.82],[1830,0.78],[2130,0.75],[2440,0.72],[2740,0.69],[3050,0.66]];
+function acf(h){
+  if(!isFinite(h)) return {k:1,out:false};
+  if(h<=ACF[0][0]) return {k:ACF[0][1],out:h<ACF[0][0]};
+  const last=ACF[ACF.length-1]; if(h>=last[0]) return {k:last[1],out:h>last[0]};
+  for(let i=1;i<ACF.length;i++){ if(h<=ACF[i][0]){const [a,ka]=ACF[i-1],[b,kb]=ACF[i]; return {k:ka+(kb-ka)*(h-a)/(b-a),out:false}} }
+}
+/* NFPA 12 surface fires at 34 %: [upper volume m3, kg/m3, minimum kg] */
+const SURF=[[3.96,1.15,0],[14.15,1.07,4.5],[45.28,1.01,15.9],[127.35,0.90,45.4],[1415,0.80,113.5],[Infinity,0.74,1135]];
+const DEEP={elec:{c:50,lbl:'Dry electrical, wiring hazards'},rec:{c:65,f:2.00,lbl:'Record storage, ducts, covered trenches'},fur:{c:75,f:2.66,lbl:'Fur storage vaults, dust collectors'}};
+const num=(x,d)=>{const n=parseFloat(x);return isFinite(n)?n:d};
+const sv=(a,t)=>a.k1+a.k2*t;
+const mcf=c=>Math.log(1-c/100)/Math.log(1-0.34);
+function compute(v){
+  const isCo2=v.agent==='co2', P=x=>Math.max(0,num(x,0)), L=P(v.len), W=P(v.wid);
+  const dim=k=>v[k]===''||v[k]==null?null:P(v[k]);
+  const Z=[{k:'room',n:'Room',sym:'Vr',l:L,w:W,h:P(v.hr),d:P(v.ded),inc:true}];
+  if(!isCo2){
+    Z.push({k:'ceil',n:'Ceiling void',sym:'Vc',l:dim('clen')??L,w:dim('cwid')??W,h:P(v.hc),d:P(v.cded),inc:v.cinc==='1'});
+    Z.push({k:'floor',n:'Raised floor void',sym:'Vf',l:dim('flen')??L,w:dim('fwid')??W,h:P(v.hf),d:P(v.fded),inc:v.finc==='1'});
+  }
+  Z.forEach(z=>{z.g=z.l*z.w*z.h; z.v=Math.max(0,z.g-z.d)});
+  const zones=Z.filter(z=>z.inc), Vg=zones.reduce((s,z)=>s+z.g,0), V=zones.reduce((s,z)=>s+z.v,0), ded=zones.reduce((s,z)=>s+Math.min(z.d,z.g),0);
+  const tmin=num(v.tmin,20), tmax=num(v.tmax,tmin), occ=v.occ!=='unocc', resv=v.resv==='1';
+  const r={agent:v.agent,L,W,Vg,V,ded,allZones:Z,zones:zones.filter(z=>z.k==='room'||z.v>0),tmin,tmax,occ,resv,rows:[],checks:[],flags:[],ok:V>0};
+  const chk=(k,label,val,state)=>r.checks.push({k,label,val,state});
+  const flag=(t,info)=>r.flags.push({t,info:!!info});
+  zones.forEach(z=>{if(z.d>z.g&&z.g>0) flag(`Fixed structures exceed the ${z.n.toLowerCase()} volume; that volume is taken as zero.`)});
+  if(tmax<tmin) flag('Maximum temperature is below the minimum temperature; check the two values.');
+  if(!r.ok){ r.status='na'; flag('Enter the enclosure dimensions to get an agent quantity.',true); return r; }
+  zones.forEach(z=>r.rows.push([z.n+' volume',z.sym,z.v,2,'m³',`${z.l} × ${z.w} × ${z.h} m${z.d?` − ${z.d} m³ fixed structures`:''}`]));
+  r.rows.push(['Net protected volume','V',V,2,'m³',zones.length>1?'Sum of the included volumes':'Room only']);
+  Z.filter(z=>!z.inc&&z.h>0).forEach(z=>flag(`${z.n} (${z.h} m) is not included. It needs a tight barrier from the room, or its own protection.`,true));
+  if(v.agent==='co2'){
+    const type=DEEP[v.co2type]?v.co2type:'surf'; r.co2type=type;
+    let f,min=0,C,k=1,base;
+    if(type==='surf'){
+      const row=SURF.find(x=>V<=x[0]); f=row[1]; min=row[2];
+      C=Math.min(95,num(v.co2c,34)); if(C<34){flag('NFPA 12 sets 34 % as the minimum design concentration for surface fires; 34 % is used.'); C=34;}
+      base=Math.max(V*f,min); k=mcf(C);
+      r.rows.push(['Volume factor at 34 %','f',f,2,'kg/m³','NFPA 12 surface-fire table for this volume band']);
+      r.rows.push(['Basic quantity','W₁',base,1,'kg',V*f<min?`V × f = ${(V*f).toFixed(1)} kg, raised to the ${min} kg minimum`:'V × f']);
+      r.rows.push(['Material conversion factor','MCF',k,3,'–',C>34?`ln(1 − ${C/100}) / ln(1 − 0.34) for ${C} %`:'1.00 at 34 %']);
+      r.minApplied=V*f<min;
+    } else {
+      C=DEEP[type].c;
+      if(type==='elec'){ f=V<=56.6?1.60:1.33; min=V<=56.6?0:91; } else f=DEEP[type].f;
+      base=Math.max(V*f,min);
+      r.rows.push(['Flooding factor','f',f,2,'kg/m³',`NFPA 12 deep-seated table · ${DEEP[type].lbl}, ${C} %`]);
+      r.rows.push(['Basic quantity','W₁',base,1,'kg',V*f<min?`V × f = ${(V*f).toFixed(1)} kg, raised to the ${min} kg minimum`:'V × f']);
+      r.minApplied=V*f<min;
+    }
+    const Wb=base*k, opn=Math.max(0,num(v.opn,0)), rate=Math.max(0,num(v.oprate,5)), Wop=opn*rate;
+    const vent=Math.max(0,num(v.vent,0)), vt=Math.max(0,num(v.vtime,0)), Wv=vent*vt*f*k;
+    let pct=0, pctTxt='Within −18 °C to 93 °C: no allowance';
+    if(tmax>93){pct+=(tmax-93)/2.8; pctTxt=`+1 % per 2.8 °C above 93 °C`}
+    if(tmin<-18){pct+=(-18-tmin)/0.56; pctTxt=(tmax>93?pctTxt+'; ':'')+`+1 % per 0.56 °C below −18 °C`}
+    const Wt=(Wb+Wop+Wv)*pct/100, Wreq=Wb+Wop+Wv+Wt;
+    if(k!==1) r.rows.push(['Quantity at design concentration','W₂',Wb,1,'kg','W₁ × MCF']);
+    r.rows.push(['Opening allowance','Wₒ',Wop,1,'kg',opn?`${opn} m² × ${rate} kg/m²`:'No uncloseable openings']);
+    r.rows.push(['Ventilation allowance','Wᵥ',Wv,1,'kg',vent&&vt?`${vent} m³/min × ${vt} min × ${f} kg/m³${k!==1?' × MCF':''}`:'Ventilation shut down before discharge']);
+    r.rows.push(['Temperature allowance','Wₜ',Wt,1,'kg',pct?`${pct.toFixed(1)} % · ${pctTxt}`:pctTxt]);
+    r.rows.push(['CO₂ required','W',Wreq,1,'kg','Sum of the above']);
+    const cyl=Math.max(1,num(v.cyl,45)), n=Math.ceil(Wreq/cyl-1e-9);
+    Object.assign(r,{C,Cmin:type==='surf'?34:C,f,ff:Wreq/V,Wreq,n,fill:cyl,stored:n*cyl,nTot:n*(resv?2:1),
+      tdis:type==='surf'?60:420,disTxt:type==='surf'?'≤ 1 min':'≤ 7 min',disSub:type==='surf'?'':'30 % in 2 min · ',rate:Wreq/(type==='surf'?1:7)});
+    r.rows.push(['Cylinders','n',n,0,'–',`⌈W / ${cyl} kg⌉`]);
+    r.rows.push(['CO₂ stored','M',r.stored,1,'kg',`n × ${cyl} kg${resv?' · plus 100 % connected reserve':''}`]);
+    chk('occ','Occupancy',occ?'Occupied':'Unoccupied',occ?'bad':'ok');
+    chk('c','Design conc.',C+' %',C>=34?'ok':'bad');
+    chk('min','NFPA 12 minimum',r.minApplied?min+' kg applied':'Met','ok');
+    chk('m','Stored ≥ required',`${r.stored.toFixed(1)} ≥ ${Wreq.toFixed(1)} kg`,'ok');
+    if(occ) flag('CO₂ total flooding is lethal at design concentration. NFPA 12 does not permit new total-flooding CO₂ systems in normally occupied enclosures; use a clean agent or reclassify the space.');
+    else flag('CO₂ systems need a pneumatic pre-discharge alarm and time delay, lockout valves, odorizer and warning signs per NFPA 12.',true);
+    if(opn&&type!=='surf') flag('Deep-seated hazards need a tight enclosure so the concentration is held for the soaking period. Close the openings or calculate the leakage loss per NFPA 12.');
+    if(opn&&type==='surf') flag('The opening allowance is a simplified figure. Calculate the leakage loss per NFPA 12 where openings exceed 3 % of the volume (in m³, expressed as m²) or 10 % of the total surface.',true);
+    if(type==='surf'&&C>34) flag(`Design concentration ${C} % is above 34 %; confirm it against the NFPA 12 minimum design concentration table for the fuel.`,true);
+  } else {
+    const a=AG[v.agent]||AG.fm200, cls=CLS[v.hclass]?v.hclass:'C';
+    const mec=Math.max(0,num(v.mec,cls==='X'?0:a.mec[cls])), sf=Math.max(1,num(v.sf,SF[cls])), Cmin=mec*sf;
+    const Cin=num(v.cdes,NaN), C=isFinite(Cin)&&Cin>0?Cin:Cmin;
+    const S=sv(a,tmin), Smax=sv(a,tmax), ac=acf(num(v.alt,0));
+    if(!(C>0&&C<100)){ r.ok=false; r.status='na'; flag('Enter an extinguishing concentration to get an agent quantity.',true); return r; }
+    const ff=C/(100-C)/S, W0=V*ff, Wreq=W0*ac.k;
+    const cmax=Math.max(1,num(v.cmax,a.cmax)), cminF=Math.max(0,num(v.cmin,0));
+    const n=Math.ceil(Wreq/cmax-1e-9), fill=Math.min(cmax,Math.ceil(Wreq/n*2-1e-9)/2), stored=n*fill;
+    const x=(stored/ac.k)*Smax/V, Cmax=100*x/(1+x);
+    Object.assign(r,{a,cls,mec,sf,Cmin,C,S,Smax,acf:ac.k,ff,W0,Wreq,n,fill,stored,nTot:n*(resv?2:1),Cmax,tdis:a.tdis,disTxt:'≤ 10 s',rate:Wreq/a.tdis,cmax,cminF});
+    r.rows.push(['Minimum design concentration','C min',Cmin,2,'%',`MEC ${mec} % × safety factor ${sf} (${CLS[cls]})`]);
+    r.rows.push(['Design concentration','C',C,2,'%',isFinite(Cin)&&Cin>0?'Entered by user':'= minimum design concentration']);
+    r.rows.push(['Specific vapour volume at T min','S',S,4,'m³/kg',`${a.k1} + ${a.k2} × ${tmin} °C`]);
+    r.rows.push(['Flooding factor','W/V',ff,4,'kg/m³','C / (100 − C) / S']);
+    r.rows.push(['Agent at sea level','W₀',W0,2,'kg','V × flooding factor']);
+    r.rows.push(['Altitude correction factor','ACF',ac.k,3,'–',`NFPA 2001 table at ${num(v.alt,0)} m`]);
+    r.rows.push(['Agent required','W',Wreq,2,'kg','W₀ × ACF']);
+    r.rows.push(['Containers','n',n,0,'–',`⌈W / ${cmax} kg max. fill⌉`]);
+    r.rows.push(['Fill per container','m',fill,1,'kg','W / n, rounded up to 0.5 kg']);
+    r.rows.push(['Agent stored','M',stored,1,'kg',`n × m${resv?' · plus 100 % connected reserve':''}`]);
+    r.rows.push(['Concentration at T max','C max',Cmax,2,'%',`From M at ${tmax} °C, S = ${Smax.toFixed(4)} m³/kg`]);
+    chk('c','C ≥ MEC × SF',`${C.toFixed(2)} ≥ ${Cmin.toFixed(2)} %`,C+1e-9>=Cmin?'ok':'bad');
+    if(occ) chk('noael','C max ≤ NOAEL',`${Cmax.toFixed(2)} ≤ ${a.noael.toFixed(1)} %`,Cmax<=a.noael+1e-9?'ok':(a.loael>a.noael&&Cmax<=a.loael?'warn':'bad'));
+    else chk('noael','C max (unoccupied)',`${Cmax.toFixed(2)} %`,'na');
+    chk('fill','Container fill',`${fill.toFixed(1)} kg`,cminF&&fill<cminF?'warn':'ok');
+    chk('m','Stored ≥ required',`${stored.toFixed(1)} ≥ ${Wreq.toFixed(1)} kg`,stored+1e-9>=Wreq?'ok':'bad');
+    if(C+1e-9<Cmin) flag(`Design concentration ${C.toFixed(2)} % is below the minimum ${Cmin.toFixed(2)} % (MEC × safety factor).`);
+    if(occ&&Cmax>a.noael+1e-9){
+      if(a.loael>a.noael&&Cmax<=a.loael) flag(`Concentration at ${tmax} °C is ${Cmax.toFixed(2)} %, above the NOAEL of ${a.noael} % but not above the LOAEL of ${a.loaelTxt} %. NFPA 2001 then limits exposure time; provide egress within the permitted time or lower the concentration.`);
+      else flag(`Concentration at ${tmax} °C is ${Cmax.toFixed(2)} %, above the ${a.loael>a.noael?'LOAEL':'NOAEL'} for a normally occupied space. Reduce the quantity, split the hazard or treat the space as unoccupied with lockout.`);
+    }
+    if(cminF&&fill<cminF) flag(`Fill of ${fill.toFixed(1)} kg is below the ${cminF} kg minimum for this container; choose a smaller container size.`);
+    if(ac.out) flag('Site altitude is outside the NFPA 2001 correction table (−920 m to 3 050 m); the end value is used.');
+    if(cls==='X') flag('Custom extinguishing concentration: record the source (cup-burner value or listing) with the calculation.',true);
+    else flag(`MEC of ${mec} % for ${CLS[cls]} is a typical value. Confirm the design concentration against the system manufacturer's listing.`,true);
+    if(isFinite(Cin)&&Cin>Cmin+1e-9) flag(`Design concentration was raised from the minimum ${Cmin.toFixed(2)} % to ${C.toFixed(2)} %.`,true);
+  }
+  r.status=r.checks.some(c=>c.state==='bad')?'bad':r.checks.some(c=>c.state==='warn')?'warn':'ok';
+  return r;
+}
+/*END*/
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fx=(n,d)=>isFinite(n)?n.toFixed(d):'–';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LS_IN='gfs-qty-inputs-v1', LS_C='gfs-qty-hazards-v1', LS_TH='gfs-qty-theme-v1', LS_TAB='gfs-qty-tab', LS_LOGO='gfs-qty-logo-v1';
+const today=new Date().toISOString().slice(0,10);
+const META=['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const HAZ=['tag','desc','loc','len','wid','hr','ded','cinc','clen','cwid','hc','cded','finc','flen','fwid','hf','fded','tmin','tmax','alt','occ','agent','hclass','mec','sf','cdes','co2type','co2c','opn','oprate','vent','vtime','cmax','cmin','cyl','resv'];
+const FIELDS=[...META,...HAZ];
+const EXAMPLE={t_co:'',t_proj:'',t_doc:'',t_rev:'A',t_date:today,t_status:'Issued for Review',t_prep:'JRB',t_chk:'',t_appr:'',t_disc:'Fire Protection',
+  tag:'FS-101',desc:'Server room',loc:'',len:'6',wid:'5',hr:'3',ded:'0',cinc:'0',clen:'',cwid:'',hc:'0.6',cded:'0',finc:'1',flen:'',fwid:'',hf:'0.3',fded:'0',tmin:'18',tmax:'27',alt:'0',occ:'occ',
+  agent:'fm200',hclass:'C',mec:'5.2',sf:'1.35',cdes:'',co2type:'elec',co2c:'34',opn:'0',oprate:'5',vent:'0',vtime:'0',cmax:'67',cmin:'',cyl:'45',resv:'0'};
+const pickK=(o,ks)=>Object.fromEntries(ks.map(k=>[k,o[k]??'']));
+const uid=()=>Math.random().toString(36).slice(2,9);
+let hazards=[], curId=null, tab='calc';
+const curH=()=>hazards.find(h=>h.id===curId);
+const TABS={calc:'calcSheet',sched:'schedSheet',ref:'refSheet'}, TABBTN={calc:'tabCalc',sched:'tabSched',ref:'tabRef'};
+let toastT; function toast(m){const t=$('toast');t.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>t.textContent='',4000)}
+
+const isChk=e=>e.type==='checkbox';
+function read(){return Object.fromEntries(FIELDS.map(k=>[k,isChk($(k))?($(k).checked?'1':'0'):$(k).value]))}
+function load(o){FIELDS.forEach(k=>{if(o[k]!==undefined&&$(k)){ if(isChk($(k))) $(k).checked=o[k]==='1'; else $(k).value=o[k]; }})}
+function migrate(v){ if(v.cinc===undefined||v.cinc==='') v.cinc=parseFloat(v.hc)>0?'1':'0'; if(v.finc===undefined||v.finc==='') v.finc=parseFloat(v.hf)>0?'1':'0'; return v; }
+function setDefaultsForClass(){
+  const ag=$('agent').value, cls=$('hclass').value;
+  if(ag==='co2'||cls==='X') return;
+  $('mec').value=AG[ag].mec[cls]; $('sf').value=SF[cls]; $('cdes').value='';
+}
+function showFor(){
+  const ag=$('agent').value, co2=ag==='co2', surf=co2&&$('co2type').value==='surf';
+  document.querySelectorAll('[data-show]').forEach(e=>{const k=e.dataset.show; e.hidden=k==='clean'?co2:k==='co2'?!co2:k==='co2surf'?!surf:false});
+}
+const agentTag=ag=>`<span class="ins-tag ${ag}">${esc(AG[ag].name)}</span>`;
+const STAMP={ok:'PASS',warn:'REVIEW',bad:'FAIL',na:'–'};
+
+/* ---------- enclosure drawing ---------- */
+const PAL={light:{paper:'#FFFFFF',ink:'#344B70',ink2:'#596579',rule:'#E5E7EB',field:'#FFFFFF',navy:'#344B70',copper:'#344B70',soft:'#DCE8F8',cyl:'#b42a2a',slab:'#aeb6c2'},
+           dark:{paper:'#18202b',ink:'#e6ebf2',ink2:'#9aa6b6',rule:'#3a4656',field:'#1f2935',navy:'#3b5f92',copper:'#344B70',soft:'#1B3550',cyl:'#c94a44',slab:'#4a5666'}};
+let lastFig=null, forceLight=false;
+const mqDark=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+function curPal(){ if(forceLight) return PAL.light; const t=document.documentElement.getAttribute('data-theme'); return (t==='dark'||(!t&&mqDark&&mqDark.matches))?PAL.dark:PAL.light; }
+function figSvg(v,r,p){
+  const co2=v.agent==='co2', Z=r.allZones, room=Z[0], ceil=Z.find(z=>z.k==='ceil'), floor=Z.find(z=>z.k==='floor');
+  const X0=150,X1=520,Y0=30,Y1=262,ft='font-family="Arial,Helvetica,sans-serif"';
+  const bands=[]; if(ceil) bands.push(ceil); bands.push(room); if(floor) bands.push(floor);
+  const hs=bands.map(z=>z.h>0?z.h:(z.k==='room'?3:0.4)), tot=hs.reduce((a,b)=>a+b,0), H=Y1-Y0, minV=40;
+  let px=hs.map(h=>h/tot*H); bands.forEach((z,i)=>{if(z.k!=='room'&&px[i]<minV) px[i]=minV}); const ri=bands.indexOf(room); px[ri]=H-px.reduce((a,b,i)=>i===ri?a:a+b,0);
+  let y=Y0; const pos={}; bands.forEach((z,i)=>{pos[z.k]={y,h:px[i]}; y+=px[i]});
+  const title=co2?`${r.co2type==='surf'?'SURFACE-FIRE':'DEEP-SEATED'} HAZARD`:'ROOM';
+  let o=`<svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img"><title>Enclosure section showing protected volumes, agent container, piping and nozzles</title>
+  <defs><pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="${p.field}"/><line x1="0" y1="0" x2="0" y2="7" stroke="${p.slab}" stroke-width="2.4"/></pattern></defs>
+  <rect width="600" height="320" fill="${p.paper}"/>
+  <rect x="${X0-12}" y="${Y0-14}" width="${X1-X0+24}" height="14" fill="url(#ht)"/><rect x="${X0-12}" y="${Y1}" width="${X1-X0+24}" height="14" fill="url(#ht)"/>
+  <rect x="${X0-12}" y="${Y0}" width="12" height="${H}" fill="url(#ht)"/><rect x="${X1}" y="${Y0}" width="12" height="${H}" fill="url(#ht)"/>`;
+  bands.forEach(z=>{
+    const b=pos[z.k], inc=z.inc, tog=z.k==='room'?'':` data-tog="${z.k==='ceil'?'cinc':'finc'}" tabindex="0" role="button" aria-pressed="${inc}" aria-label="${z.n}: ${inc?'included, activate to exclude':'not included, activate to include'}"`;
+    const name=z.k==='room'?title:z.n.toUpperCase();
+    o+=`<g${tog}><rect x="${X0}" y="${b.y}" width="${X1-X0}" height="${b.h}" fill="${inc?p.soft:p.field}"/>
+      <rect x="${X0+3}" y="${b.y+3}" width="${X1-X0-6}" height="${b.h-6}" fill="none" stroke="${inc?p.copper:p.rule}" stroke-width="${inc?1.6:1}" stroke-dasharray="${inc?'5 3':'2 3'}"/>
+      <text x="${X0+12}" y="${b.y+16}" ${ft} font-size="9.5" font-weight="700" letter-spacing=".8" fill="${inc?p.ink:p.ink2}">${name}${inc?` · ${z.v.toFixed(1)} m³`:''}</text>
+      <text x="${X1-12}" y="${b.y+16}" ${ft} font-size="8.5" font-weight="700" letter-spacing=".8" text-anchor="end" fill="${inc?p.copper:p.ink2}">${inc?'PROTECTED':'NOT INCLUDED'}</text></g>`;
+    /* dimension */
+    o+=`<line x1="548" y1="${b.y+2}" x2="548" y2="${b.y+b.h-2}" stroke="${p.ink2}" stroke-width="1"/><path d="M544 ${b.y+7} L548 ${b.y+2} L552 ${b.y+7} M544 ${b.y+b.h-7} L548 ${b.y+b.h-2} L552 ${b.y+b.h-7}" fill="none" stroke="${p.ink2}" stroke-width="1"/>
+      <text x="556" y="${b.y+b.h/2+3.5}" ${ft} font-size="10" font-weight="700" fill="${p.ink}">${z.h.toFixed(2)} m</text>`;
+  });
+  /* contents */
+  const rb=pos.room, base=rb.y+rb.h-4, eh=Math.min(rb.h*0.55,110);
+  if(co2){
+    o+=`<rect x="${X0+70}" y="${base-eh}" width="150" height="${eh}" rx="6" fill="${p.navy}"/><circle cx="${X0+112}" cy="${base-eh/2}" r="${Math.min(22,eh/2-6)}" fill="none" stroke="${p.paper}" stroke-opacity=".35" stroke-width="3"/>
+       <rect x="${X0+150}" y="${base-eh*0.7}" width="54" height="5" rx="2" fill="${p.paper}" fill-opacity=".3"/><rect x="${X0+150}" y="${base-eh*0.5}" width="54" height="5" rx="2" fill="${p.paper}" fill-opacity=".3"/>
+       <rect x="${X0+250}" y="${base-eh*0.7}" width="70" height="${eh*0.7}" rx="5" fill="${p.navy}"/><rect x="${X0+262}" y="${base-eh*0.55}" width="26" height="4" rx="2" fill="${p.copper}"/>`;
+  } else {
+    for(let i=0;i<4;i++){ const x=X0+48+i*58; o+=`<rect x="${x}" y="${base-eh}" width="44" height="${eh}" rx="3" fill="${p.navy}"/>`;
+      for(let k=0;k<5;k++) o+=`<rect x="${x+6}" y="${base-eh+8+k*(eh-16)/5}" width="32" height="2.4" rx="1" fill="${p.paper}" fill-opacity=".45"/>`; }
+    o+=`<rect x="${X0+300}" y="${base-eh*0.45}" width="46" height="${eh*0.45}" rx="3" fill="${p.ink2}" fill-opacity=".7"/>`;
+    if(floor){ const fb=pos.floor; for(let x=X0+30;x<X1-10;x+=38) o+=`<line x1="${x}" y1="${fb.y+2}" x2="${x}" y2="${fb.y+fb.h-2}" stroke="${p.slab}" stroke-width="2"/>`; }
+    if(ceil){ const cb=pos.ceil; o+=`<line x1="${X0+20}" y1="${cb.y+cb.h}" x2="${X1-20}" y2="${cb.y+cb.h}" stroke="${p.slab}" stroke-width="3"/>`; }
+  }
+  /* piping */
+  const hy=ceil?pos.ceil.y+pos.ceil.h*0.55:rb.y+26, cylX=78, cylTop=base-88, pipe=`stroke="${p.copper}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+  o+=`<path d="M${cylX} ${cylTop-8} V${hy} H${X0+300}" ${pipe}/>`;
+  const noz=(x,yy)=>`<path d="M${x-22} ${yy+40} L${x} ${yy+8} L${x+22} ${yy+40} Z" fill="${p.copper}" fill-opacity=".22"/><rect x="${x-5}" y="${yy}" width="10" height="9" rx="2" fill="${p.ink}"/>`;
+  const ny=ceil?rb.y+2:hy;
+  [X0+110,X0+270].forEach(x=>{ if(ceil) o+=`<path d="M${x} ${hy} V${ny}" ${pipe}/>`; o+=noz(x,ny); });
+  if(ceil&&ceil.inc) o+=`<rect x="${X0+185}" y="${hy+2}" width="10" height="8" rx="2" fill="${p.ink}"/><path d="M${X0+172} ${hy+24} L${X0+190} ${hy+9} L${X0+208} ${hy+24} Z" fill="${p.copper}" fill-opacity=".22"/>`;
+  if(floor&&floor.inc){ const fy=pos.floor.y+pos.floor.h*0.5; o+=`<path d="M${X0+14} ${hy} V${fy} H${X0+250}" stroke="${p.copper}" stroke-opacity=".6" stroke-width="2.4" fill="none" stroke-linejoin="round"/><rect x="${X0+246}" y="${fy-9}" width="10" height="9" rx="2" fill="${p.ink}"/>`; }
+  /* container */
+  const lbl=co2?'CO₂':v.agent==='novec'?'FK-5-1-12':'FM-200';
+  o+=`<rect x="${cylX-5}" y="${cylTop-12}" width="10" height="12" fill="${p.ink}"/><rect x="${cylX-11}" y="${cylTop-4}" width="22" height="7" rx="2" fill="${p.copper}"/>
+     <rect x="${cylX-17}" y="${cylTop}" width="34" height="88" rx="12" fill="${p.cyl}"/><rect x="${cylX-17}" y="${cylTop+34}" width="34" height="20" fill="#FFFFFF"/>
+     <text x="${cylX}" y="${cylTop+47.5}" ${ft} font-size="${lbl.length>6?6.2:8}" font-weight="700" text-anchor="middle" fill="#344B70">${lbl}</text>
+     <rect x="${cylX-24}" y="${base}" width="48" height="4" rx="2" fill="${p.slab}"/>`;
+  /* plan dimension */
+  o+=`<line x1="${X0}" y1="296" x2="${X0+110}" y2="296" stroke="${p.ink2}"/><line x1="${X1-110}" y1="296" x2="${X1}" y2="296" stroke="${p.ink2}"/>
+     <path d="M${X0+5} 292 L${X0} 296 L${X0+5} 300 M${X1-5} 292 L${X1} 296 L${X1-5} 300" fill="none" stroke="${p.ink2}"/>
+     <text x="${(X0+X1)/2}" y="300" ${ft} font-size="10.5" font-weight="700" text-anchor="middle" fill="${p.ink}">L ${room.l.toFixed(2)} m × W ${room.w.toFixed(2)} m</text></svg>`;
+  return o;
+}
+function drawFig(){ if(lastFig) $('encFig').innerHTML=figSvg(lastFig.v,lastFig.r,curPal()); }
+function togZone(t,kb){ const g=t.closest&&t.closest('[data-tog]'); if(!g) return false; const c=$(g.dataset.tog); c.checked=!c.checked; render(); save(); if(kb){const n=document.querySelector(`#encFig [data-tog="${g.dataset.tog}"]`); if(n) n.focus();} return true; }
+$('encFig').addEventListener('click',e=>togZone(e.target));
+$('encFig').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){ if(togZone(e.target,true)) e.preventDefault(); }});
+if(mqDark&&mqDark.addEventListener) mqDark.addEventListener('change',drawFig);
+window.addEventListener('beforeprint',()=>{forceLight=true;drawFig()});
+window.addEventListener('afterprint',()=>{forceLight=false;drawFig()});
+
+function render(){
+  showFor();
+  const v=read(), r=compute(v), co2=v.agent==='co2';
+  $('vgOut').textContent=fx(r.Vg,2); $('vdOut').textContent=fx(r.ded,2); $('vnOut').textContent=fx(r.V,2);
+  [['zCeil','cinc',['clen','cwid','hc','cded']],['zFloor','finc',['flen','fwid','hf','fded']]].forEach(([row,ck,ids])=>{const on=$(ck).checked; $(row).classList.toggle('off',!on); ids.forEach(id=>$(id).disabled=!on)});
+  $('zRoomLbl').textContent=co2?'Protected enclosure':'Room';
+  $('encNote').textContent=co2?'NFPA 12: the protected volume is the enclosure volume less permanent, impermeable structures. The enclosure is treated as one volume.':'NFPA 2001 §5.5.1: net volume is the gross volume less fixed structures the agent cannot enter. Each included void is its own volume with its own nozzles. Click a void on the drawing to include or exclude it.';
+  ['clen','flen'].forEach(id=>$(id).placeholder=`${r.L} (room)`); ['cwid','fwid'].forEach(id=>$(id).placeholder=`${r.W} (room)`);
+  lastFig={v,r}; drawFig();
+  $('cminOut').textContent=!co2&&r.ok?fx(r.Cmin,2):'–';
+  $('ffOut').textContent=co2&&r.ok?fx(r.f,2):'–';
+  $('calcSub').textContent=co2?'NFPA 12 volume factor method':'NFPA 2001 · W = (V / S) × C / (100 − C) × ACF';
+  $('calcTbl').innerHTML='<thead><tr><th>Step</th><th>Symbol</th><th class="n">Value</th><th>Unit</th><th>Basis</th></tr></thead><tbody>'+
+    r.rows.map(x=>`<tr${/required$/.test(x[0])?' class="tot"':''}><td>${esc(x[0])}</td><td class="sym">${esc(x[1])}</td><td class="n">${fx(x[2],x[3])}</td><td>${esc(x[4])}</td><td class="src">${esc(x[5])}</td></tr>`).join('')+'</tbody>';
+  const box=$('result'), tag=v.tag||'hazard';
+  if(!r.ok){
+    box.className='result rev';
+    box.innerHTML=`<div class="res-head"><div style="min-width:0"><div class="res-label">No result · ${esc(tag)}</div><div class="desig">Enter the enclosure and agent data<small>The quantity appears once the net volume and design concentration are set.</small></div></div></div>`;
+    $('zoneTbl').innerHTML=''; $('resSub').textContent='';
+  } else {
+    const name=AG[v.agent].name, unit=co2?'cylinder':'container';
+    box.className='result'+(r.status==='bad'?' fail':r.status==='warn'?' rev':'');
+    const sub=co2?`${r.co2type==='surf'?'Surface fire':'Deep-seated fire'} · ${r.C} % design · net volume ${fx(r.V,1)} m³`
+                 :`${AG[v.agent].chem} · ${CLS[r.cls]} · ${fx(r.C,2)} % design · net volume ${fx(r.V,1)} m³ · ${r.tmin} °C min.`;
+    const kp=[
+      ['Agent required',fx(r.Wreq,1)+' kg',co2?'incl. allowances':`sea level ${fx(r.W0,1)} kg × ACF ${fx(r.acf,3)}`],
+      ['Agent stored',fx(r.stored,1)+' kg',r.resv?`+ ${fx(r.stored,1)} kg reserve`:'no reserve'],
+      [co2?'Cylinders':'Containers',`${r.n} × ${fx(r.fill,1)} kg`,r.resv?`${r.nTot} with reserve`:(co2?'':`max. fill ${r.cmax} kg`)],
+      ['Flooding factor',fx(co2?r.ff:r.ff*r.acf,3)+' kg/m³',co2?'overall, W / V':'incl. altitude correction'],
+      co2?['Design concentration',r.C+' %','NFPA 12']:['Conc. at T max',fx(r.Cmax,2)+' %',r.occ?`NOAEL ${r.a.noael} % · LOAEL ${r.a.loaelTxt} %`:'unoccupied',r.checks.find(c=>c.k==='noael').state==='bad'],
+      ['Discharge time',r.disTxt,co2?`${r.disSub}avg. ${fx(r.rate,1)} kg/min`:`average ${fx(r.rate,2)} kg/s`]
+    ];
+    box.innerHTML=`<div class="res-head"><div style="min-width:0"><div class="res-label">Agent quantity · ${esc(tag)}${v.desc?' · '+esc(v.desc):''}</div>
+      <div class="desig">${r.n} × ${fx(r.fill,1)} kg ${unit}${r.n>1?'s':''} · ${fx(r.stored,1)} kg ${esc(name)}<small>${esc(sub)}</small></div></div>
+      <div class="stamp">${STAMP[r.status]}</div></div>
+      <div class="kpis">${kp.map(k=>`<div class="kpi"><div class="k">${esc(k[0])}</div><div class="v${k[3]?' bad':''}">${esc(k[1])}</div><div class="s">${esc(k[2])}</div></div>`).join('')}</div>
+      <div class="chain"><span class="lbl">Checks</span>${r.checks.map(c=>`<span class="lk ${c.state==='na'?'':c.state}"><small>${esc(c.label)}</small><b>${esc(c.val)}</b></span>`).join('')}
+      <span class="chip ${r.status==='ok'?'ok':r.status}">${r.status==='ok'?'All checks met':r.status==='warn'?'Review needed':'Not acceptable'}</span></div>`;
+    $('resSub').textContent=`${name} · ${co2?'NFPA 12':'NFPA 2001'}`;
+    $('zoneTbl').innerHTML='<thead><tr><th>Zone</th><th class="n">Net volume (m³)</th><th class="n">Share (%)</th><th class="n">Agent required (kg)</th><th class="n">Agent stored (kg)</th></tr></thead><tbody>'+
+      r.zones.map(z=>`<tr><td>${z.n}</td><td class="n">${fx(z.v,2)}</td><td class="n">${fx(z.v/r.V*100,1)}</td><td class="n">${fx(r.Wreq*z.v/r.V,1)}</td><td class="n">${fx(r.stored*z.v/r.V,1)}</td></tr>`).join('')+
+      `<tr class="tot"><td>Total</td><td class="n">${fx(r.V,2)}</td><td class="n">100.0</td><td class="n">${fx(r.Wreq,1)}</td><td class="n">${fx(r.stored,1)}</td></tr></tbody>`;
+  }
+  $('flags').innerHTML=r.flags.map(f=>`<li${f.info?' class="info"':''}>${esc(f.t)}</li>`).join('');
+  $('formula').innerHTML=!r.ok?'':co2
+    ?`<div>W = (V × f${r.co2type==='surf'?' × MCF':''} + Wₒ + Wᵥ) × (1 + temperature allowance)</div><div>W = ${fx(r.Wreq,1)} kg for V = ${fx(r.V,2)} m³, f = ${fx(r.f,2)} kg/m³, C = ${r.C} %</div><div>n = ⌈${fx(r.Wreq,1)} / ${fx(r.fill,1)}⌉ = ${r.n} cylinders</div>`
+    :`<div>S = ${r.a.k1} + ${r.a.k2} × ${r.tmin} = ${fx(r.S,4)} m³/kg</div><div>W = (${fx(r.V,2)} / ${fx(r.S,4)}) × ${fx(r.C,2)} / (100 − ${fx(r.C,2)}) × ${fx(r.acf,3)} = ${fx(r.Wreq,2)} kg</div><div>n = ⌈${fx(r.Wreq,2)} / ${r.cmax}⌉ = ${r.n} · fill ${fx(r.fill,1)} kg · M = ${fx(r.stored,1)} kg</div><div>C max = 100 x / (1 + x), x = (${fx(r.stored,1)} / ${fx(r.acf,3)}) × ${fx(r.Smax,4)} / ${fx(r.V,2)} → ${fx(r.Cmax,2)} %</div>`;
+  $('methSub').textContent=co2?'NFPA 12':'NFPA 2001 / ISO 14520';
+  $('footDoc').textContent=[$('t_doc').value,$('t_rev').value&&('Rev. '+$('t_rev').value),$('t_date').value].filter(Boolean).join(' · ')||'Clean agent & CO₂ quantity';
+  const h=curH(); if(h){h.v=pickK(v,HAZ); h.row=r;}
+  renderSched(); renderTagSel();
+}
+function refreshAllRows(){hazards.forEach(h=>{h.row=compute(h.v)})}
+function renderTagSel(){
+  const s=$('tagSel'); s.innerHTML=hazards.map(h=>`<option value="${h.id}">${esc(h.v.tag||'(untitled)')}</option>`).join(''); s.value=curId;
+  $('schedCount').textContent=hazards.length;
+}
+function renderSched(){
+  document.querySelectorAll('[data-m]').forEach(e=>e.textContent=$('t_'+e.dataset.m).value);
+  document.querySelectorAll('.footDocX').forEach(e=>e.textContent=$('footDoc').textContent);
+  const fails=hazards.filter(h=>h.row&&h.row.status==='bad').length;
+  $('schedSub').textContent=`${hazards.length} hazard${hazards.length===1?'':'s'}${fails?` · ${fails} not acceptable`:''}`;
+  const head='<thead><tr><th>Tag</th><th>Hazard</th><th>Agent</th><th>Basis</th><th class="n">Net vol. (m³)</th><th class="n">T min / max (°C)</th><th class="n">Design C (%)</th><th class="n">ACF</th><th class="n">Agent req. (kg)</th><th>Storage</th><th class="n">Agent stored (kg)</th><th class="n">C at T max (%)</th><th>Status</th><th class="del noprint"></th></tr></thead>';
+  const tot={};
+  const body=hazards.map(h=>{
+    const r=h.row, v=h.v, co2=v.agent==='co2';
+    if(!r||!r.ok) return `<tr${h.id===curId?' class="cur"':''}><td><button type="button" class="lnk" data-open="${h.id}">${esc(v.tag||'(untitled)')}</button></td><td>${esc(v.desc)}</td><td>${agentTag(v.agent)}</td><td colspan="9" class="src">Incomplete input</td><td><span class="chip na">–</span></td><td class="act noprint"><button type="button" class="ed" data-open="${h.id}">Edit</button> <button type="button" class="del" data-del="${h.id}">Delete</button></td></tr>`;
+    const t=tot[v.agent]||(tot[v.agent]={req:0,st:0,n:0,res:0}); t.req+=r.Wreq; t.st+=r.stored; t.n+=r.n; t.res+=r.resv?r.stored:0;
+    const basis=co2?(r.co2type==='surf'?'Surface fire':'Deep-seated'):CLS[r.cls];
+    const na=r.checks.find(c=>c.k==='noael');
+    return `<tr class="${r.status==='bad'?'fail':h.id===curId?'cur':''}"><td><button type="button" class="lnk" data-open="${h.id}">${esc(v.tag||'(untitled)')}</button></td>
+      <td>${esc(v.desc)}<span class="src">${esc(v.loc)}</span></td><td>${agentTag(v.agent)}</td><td class="nw">${basis}<span class="src">${r.occ?'Occupied':'Unoccupied'}</span></td>
+      <td class="n">${fx(r.V,1)}</td><td class="n">${r.tmin} / ${r.tmax}</td><td class="n">${fx(r.C,2)}</td><td class="n">${co2?'–':fx(r.acf,3)}</td><td class="n">${fx(r.Wreq,1)}</td>
+      <td class="nw"><span class="cable">${r.n} × ${fx(r.fill,1)} kg</span>${r.resv?'<span class="src">+ 100 % reserve</span>':''}</td><td class="n">${fx(r.stored,1)}</td>
+      <td class="n${na&&na.state==='bad'?' badc':''}"><span class="fx">${co2?'–':fx(r.Cmax,2)}</span>${na&&na.state!=='na'?`<span class="lim ${na.state==='ok'?'ok':'bad'}">${na.state==='ok'?'✓':'✗'} NOAEL ${r.a.noael}</span>`:''}</td>
+      <td><span class="chip ${r.status}">${STAMP[r.status]}</span></td>
+      <td class="act noprint"><button type="button" class="ed" data-open="${h.id}">Edit</button> <button type="button" class="del" data-del="${h.id}">Delete</button></td></tr>`;
+  }).join('');
+  const foot=Object.entries(tot).map(([ag,t])=>`<tr class="tot"><td colspan="8">Total ${esc(AG[ag].name)}${t.res?` · plus ${fx(t.res,1)} kg reserve`:''}</td><td class="n">${fx(t.req,1)}</td><td class="nw">${t.n} ${ag==='co2'?'cylinder':'container'}${t.n===1?'':'s'}</td><td class="n">${fx(t.st,1)}</td><td colspan="3"></td></tr>`).join('');
+  $('schedTbl').innerHTML=head+'<tbody>'+body+foot+'</tbody>';
+}
+function renderRef(){
+  $('refAgent').innerHTML='<thead><tr><th>Agent</th><th class="n">k₁</th><th class="n">k₂</th><th class="n">S at 20 °C (m³/kg)</th><th class="n">Class A (%)</th><th class="n">Class B (%)</th><th class="n">Class C (%)</th><th class="n">NOAEL (%)</th><th class="n">LOAEL (%)</th><th>Discharge</th></tr></thead><tbody>'+
+    ['fm200','novec'].map(k=>{const a=AG[k];return `<tr><td>${agentTag(k)} <span class="src">${a.chem}</span></td><td class="n">${a.k1}</td><td class="n">${a.k2}</td><td class="n">${fx(sv(a,20),4)}</td>${['A','B','C'].map(c=>`<td class="n">${fx(a.mec[c]*SF[c],2)} <span class="src">${a.mec[c]} × ${SF[c]}</span></td>`).join('')}<td class="n">${fx(a.noael,1)}</td><td class="n">${a.loaelTxt}</td><td>≤ 10 s</td></tr>`}).join('')+'</tbody>';
+  const T=[0,10,15,20,25,30,40,50], CC={fm200:[6.25,7,7.5,8,8.7,9,10.5],novec:[4.2,4.5,4.7,5,5.3,5.85,6]};
+  $('refFF').innerHTML=['fm200','novec'].map(k=>{const a=AG[k];return `<thead><tr><th>${a.name} · T (°C)</th><th class="n">S (m³/kg)</th>${CC[k].map(c=>`<th class="n">${c} %</th>`).join('')}</tr></thead><tbody>`+
+    T.map(t=>`<tr><td class="n" style="text-align:left">${t}</td><td class="n">${fx(sv(a,t),4)}</td>${CC[k].map(c=>`<td class="n">${fx(c/(100-c)/sv(a,t),4)}</td>`).join('')}</tr>`).join('')+'</tbody>'}).join('');
+  $('refAcf').innerHTML='<thead><tr><th>Elevation (m)</th>'+ACF.map(x=>`<th class="n">${x[0]}</th>`).join('')+'</tr></thead><tbody><tr><td>ACF</td>'+ACF.map(x=>`<td class="n">${fx(x[1],2)}</td>`).join('')+'</tr></tbody>';
+  let lo=0;
+  $('refSurf').innerHTML='<thead><tr><th>Net volume (m³)</th><th class="n">Factor (kg/m³)</th><th class="n">Minimum (kg)</th></tr></thead><tbody>'+
+    SURF.map(x=>{const lbl=x[0]===Infinity?`Over ${lo}`:lo?`${lo} – ${x[0]}`:`Up to ${x[0]}`; lo=x[0]; return `<tr><td>${lbl}</td><td class="n">${fx(x[1],2)}</td><td class="n">${x[2]?fx(x[2],1):'–'}</td></tr>`}).join('')+'</tbody>';
+  $('refDeep').innerHTML='<thead><tr><th>Hazard</th><th class="n">Conc. (%)</th><th class="n">Factor (kg/m³)</th></tr></thead><tbody>'+
+    '<tr><td>Dry electrical, up to 56.6 m³</td><td class="n">50</td><td class="n">1.60</td></tr><tr><td>Dry electrical, over 56.6 m³ <span class="src">minimum 91 kg</span></td><td class="n">50</td><td class="n">1.33</td></tr>'+
+    `<tr><td>${DEEP.rec.lbl}</td><td class="n">65</td><td class="n">2.00</td></tr><tr><td>${DEEP.fur.lbl}</td><td class="n">75</td><td class="n">2.66</td></tr></tbody>`;
+  const MC=[34,40,45,50,55,60,65,70,75];
+  $('refMcf').innerHTML='<thead><tr><th>Design conc. (%)</th>'+MC.map(c=>`<th class="n">${c}</th>`).join('')+'</tr></thead><tbody><tr><td>MCF</td>'+MC.map(c=>`<td class="n">${fx(mcf(c),2)}</td>`).join('')+'</tr></tbody>';
+}
+
+function save(){store.set(LS_IN,pickK(read(),META)); store.set(LS_C,{cur:curId,list:hazards.map(h=>({id:h.id,v:h.v}))})}
+function onChange(e){
+  const id=e.target.id;
+  if(id==='agent'){ if($('agent').value!=='co2'){ setDefaultsForClass(); $('cmax').value=AG[$('agent').value].cmax; } }
+  if(id==='hclass') setDefaultsForClass();
+  if(id==='mec'||id==='sf') $('cdes').value='';
+  render(); save();
+}
+function openHazard(id){const h=hazards.find(x=>x.id===id); if(!h) return; curId=id; load({...pickK(EXAMPLE,HAZ),...h.v}); render(); save();}
+let tagMode=null;
+function openTagEd(mode){tagMode=mode; $('tagEd').hidden=false; $('tagMsg').hidden=true; $('tagOk').textContent=mode==='new'?'Add':'Rename'; const i=$('tagEdit'); i.value=mode==='rename'?$('tag').value:''; i.focus();}
+function closeTagEd(){tagMode=null; $('tagEd').hidden=true; $('tagMsg').hidden=true}
+function commitTag(){
+  const name=$('tagEdit').value.trim(), msg=$('tagMsg');
+  if(!name){msg.textContent='Enter a hazard tag.'; msg.hidden=false; return}
+  if(hazards.some(h=>h.v.tag.toLowerCase()===name.toLowerCase()&&!(tagMode==='rename'&&h.id===curId))){msg.textContent='That tag is already used.'; msg.hidden=false; return}
+  if(tagMode==='rename'){ $('tag').value=name; closeTagEd(); render(); save(); toast('Hazard renamed'); }
+  else { const v={...pickK(read(),HAZ),tag:name,desc:'',loc:''}; const h={id:uid(),v,row:null}; hazards.push(h); closeTagEd(); openHazard(h.id); toast('Hazard added with the current inputs as a starting point'); }
+}
+function removeHazard(id){
+  if(hazards.length<=1){toast('The last hazard cannot be deleted. Use Reset example instead.'); return}
+  const i=hazards.findIndex(h=>h.id===id); if(i<0) return; const t=hazards[i].v.tag; hazards.splice(i,1);
+  if(curId===id) openHazard(hazards[Math.max(0,i-1)].id); else {render(); save();}
+  toast(`Hazard ${t} deleted`);
+}
+let framed=false;
+function setTab(tb){
+  if(!TABS[tb]) tb='calc'; tab=tb;
+  Object.entries(TABS).forEach(([k,id])=>{$(id).hidden=k!==tb; $(TABBTN[k]).setAttribute('aria-selected',String(k===tb))});
+  document.querySelector('.wrap').classList.toggle('wide',tb==='sched');
+  $('pageStyle').textContent=tb==='sched'?'@page{size:A4 landscape;margin:8mm}':'';
+  $('hint').textContent=tb==='calc'?'Fill in the hazard; the sheet recalculates as you type. Inputs are kept in this browser.':tb==='sched'?'One row per hazard. Edit opens its calculation sheet.':'Design data behind the calculation, per NFPA 2001 and NFPA 12.';
+  try{localStorage.setItem(LS_TAB,tb)}catch(e){}
+}
+
+document.addEventListener('input',e=>{if(FIELDS.includes(e.target.id))onChange(e)});
+document.addEventListener('change',e=>{if(FIELDS.includes(e.target.id))onChange(e)});
+
+/* ---------- logo (kept in this browser) ---------- */
+function applyLogo(src){
+  document.querySelectorAll('img.logo').forEach(img=>{
+    img.src=src||window.SizeCalcBrand.src;
+    img.alt=src?'Company logo':'Engineering Tools';
+    img.hidden=false;
+  });
+  document.querySelectorAll('.co-txt').forEach(field=>field.hidden=!!src);
+  document.querySelectorAll('.lg-rm').forEach(button=>button.hidden=!src);
+  document.querySelectorAll('.lg-up').forEach(button=>button.textContent='Change report logo');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.lg-up')) $('logoFile').click();
+  if(e.target.closest('.lg-rm')){try{localStorage.removeItem(LS_LOGO)}catch(_){} applyLogo(null); toast('Engineering Tools report logo restored');}
+});
+$('logoFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{const img=new Image();img.onload=()=>{
+      const k=Math.min(1,900/img.width,360/img.height), c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const url=c.toDataURL('image/png'); applyLogo(url);
+      try{localStorage.setItem(LS_LOGO,url)}catch(_){toast('Logo shown, but this browser could not keep it for next time.');return}
+      toast('Logo added');};
+    img.onerror=()=>toast('That file could not be read as an image. Use PNG, JPG, SVG or WebP.');
+    img.src=rd.result;};
+  rd.readAsDataURL(f);
+});
+applyLogo(null);
+try{const lg=localStorage.getItem(LS_LOGO); if(lg) applyLogo(lg);}catch(_){}
+
+/* ---------- export to PDF ---------- */
+async function deliver(blob,name){
+  let dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads'); }catch(_){}
+  if(dl){ try{await dl.save({filename:name,data:blob}); toast('PDF saved');}catch(err){ toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here. Open the downloaded .html file to export.'); } return; }
+  if(!framed){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('PDF downloaded'); return; }
+  toast('PDF export is not available in this view. Open the downloaded .html file to export.');
+}
+const PG={calc:{w:210,h:297,m:9,fmt:'a4',o:'portrait'},sched:{w:297,h:210,m:8,fmt:'a4',o:'landscape'},ref:{w:210,h:297,m:9,fmt:'a4',o:'portrait'}};
+async function capture(el,pg){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96);
+  const sc=Math.min(4,Math.floor(30000/W));
+  return window.html2canvas(el,{scale:sc,backgroundColor:'#FFFFFF',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');
+      doc.documentElement.setAttribute('data-theme','light');
+      const fg=doc.getElementById('encFig'); if(fg&&lastFig) fg.innerHTML=figSvg(lastFig.v,lastFig.r,PAL.light);
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]):not([type=checkbox]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(f.value||(f.closest('.zrow')&&!f.disabled?f.placeholder:''));f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#344B70}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}.tagrow .pdfv{flex:1}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#FFFFFF!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+    }});
+}
+function addCanvas(pdf,canvas,pg,first,fit){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, pxPerMm=canvas.width/cw, sliceH=Math.floor(ch*pxPerMm);
+  if(fit&&canvas.height>sliceH&&canvas.height<=sliceH*1.25){
+    const k=sliceH/canvas.height, w=cw*k; if(!first) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(canvas,'PNG',pg.m+(cw-w)/2,pg.m,w,ch,undefined,'FAST'); return; }
+  for(let y=0,i=0;y<canvas.height;y+=sliceH,i++){
+    const h=Math.min(sliceH,canvas.height-y), c=document.createElement('canvas'); c.width=canvas.width; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#FFFFFF'; g.fillRect(0,0,c.width,h); g.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+    if(!(first&&i===0)) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(c,'PNG',pg.m,pg.m,cw,h/pxPerMm,undefined,'FAST');
+  }
+}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const docBase=fb=>(($('t_doc').value||'').trim()||fb);
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function runExport(btn,job){
+  if(btn.disabled) return; const lbl=btn.textContent; document.querySelectorAll('#btnPdf,#btnAllPdf').forEach(b=>b.disabled=true); btn.textContent='Preparing PDF…';
+  try{ if(!window.html2canvas||!window.jspdf?.jsPDF) throw new Error('PDF libraries unavailable'); if(document.fonts&&document.fonts.ready) await document.fonts.ready; await job(m=>btn.textContent=m); }
+  catch(err){ toast('The PDF tools could not be loaded. Reload Engineering Tools and try again.'); }
+  finally{ document.querySelectorAll('#btnPdf,#btnAllPdf').forEach(b=>b.disabled=false); btn.textContent=lbl; }
+}
+function exportPdf(){
+  return runExport($('btnPdf'),async()=>{
+    const pg=PG[tab]||PG.calc, canvas=await capture($(TABS[tab]),pg);
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:pg.o,unit:'mm',format:pg.fmt,compress:true});
+    addCanvas(pdf,canvas,pg,true,tab==='calc');
+    await deliver(pdf.output('blob'),safeName(tab==='ref'?docBase('Agent-Design-Data'):tab==='sched'?docBase('Agent-Quantity-Summary'):docBase('Agent-Quantity')+'_'+((($('tag').value||'').trim())||'hazard')));
+  });
+}
+function exportAll(){
+  return runExport($('btnAllPdf'),async prog=>{
+    const keepId=curId, keepTab=tab;
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+    try{
+      const total=hazards.length+1;
+      prog(`Page 1 of ${total}…`); setTab('sched'); render(); await tick();
+      addCanvas(pdf,await capture($('schedSheet'),PG.sched),PG.sched,true);
+      setTab('calc');
+      for(let i=0;i<hazards.length;i++){
+        prog(`Page ${i+2} of ${total}…`); openHazard(hazards[i].id); await tick();
+        addCanvas(pdf,await capture($('calcSheet'),PG.calc),PG.calc,false,true);
+      }
+    } finally { openHazard(keepId); setTab(keepTab); }
+    await deliver(pdf.output('blob'),safeName(docBase('Agent-Quantity')+'_Full-Report'));
+  });
+}
+$('btnPdf').onclick=exportPdf;
+$('btnAllPdf').onclick=exportAll;
+$('btnReset').onclick=()=>{const t=$('tag').value; load({...pickK(EXAMPLE,HAZ),tag:t}); render(); save(); toast('Example values restored for this hazard')};
+$('schedTbl').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){removeHazard(d.dataset.del);return}const o=e.target.closest('[data-open]');if(o){openHazard(o.dataset.open);setTab('calc')}});
+$('tagSel').addEventListener('change',e=>{closeTagEd();openHazard(e.target.value)});
+$('btnNew').onclick=()=>openTagEd('new');
+$('btnRen').onclick=()=>openTagEd('rename');
+$('tagOk').onclick=commitTag; $('tagCancel').onclick=closeTagEd;
+$('tagEdit').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commitTag()} if(e.key==='Escape'){e.preventDefault();closeTagEd()}});
+Object.entries(TABBTN).forEach(([k,id])=>$(id).onclick=()=>setTab(k));
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS_TH,b.dataset.themeSet);drawFig()});
+{const th=store.get(LS_TH); if(th&&th!=='auto') applyTheme(th);}
+{
+  const meta=store.get(LS_IN)||{}, saved=store.get(LS_C);
+  load({...EXAMPLE,...meta});
+  if(saved&&Array.isArray(saved.list)&&saved.list.length&&saved.list.every(h=>h&&h.id&&h.v)){
+    hazards=saved.list.map(h=>({id:String(h.id),v:{...pickK(EXAMPLE,HAZ),...migrate({...h.v})},row:null}));
+    curId=hazards.some(h=>h.id===saved.cur)?saved.cur:hazards[0].id;
+  } else {
+    hazards=[{id:uid(),v:pickK(EXAMPLE,HAZ),row:null},
+      {id:uid(),v:{...pickK(EXAMPLE,HAZ),tag:'FS-102',desc:'Switchgear room cable basement',agent:'co2',occ:'unocc',len:'8',wid:'6',hr:'4',hclass:'C'},row:null}];
+    curId=hazards[0].id;
+  }
+  refreshAllRows(); renderRef(); load(curH().v); render(); save();
+  let tb0='calc'; try{tb0=localStorage.getItem(LS_TAB)||'calc'}catch(e){}
+  setTab(tb0);
+}
+
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body></html>

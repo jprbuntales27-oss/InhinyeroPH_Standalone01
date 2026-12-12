@@ -1,17 +1,19 @@
 {
   "name": "inhinyeroph-mobile",
   "private": true,
-  "description": "InhinyeroPH Android app (Phase 2 of the mobile plan): a Capacitor shell that opens https://inhinyeroph.com. See README.md.",
+  "description": "InhinyeroPH Android app (Phases 2 and 3 of the mobile plan): a Capacitor shell that opens https://inhinyeroph.com. See README.md.",
   "scripts": {
     "sync": "cap sync android",
     "assets": "capacitor-assets generate --android",
-    "open": "cap open android"
+    "open": "cap open android",
+    "bundle": "cap sync android && cd android && gradlew.bat bundleRelease"
   },
   "dependencies": {
     "@capacitor/android": "9.2.0",
     "@capacitor/app": "9.0.2",
     "@capacitor/browser": "9.0.2",
     "@capacitor/core": "9.2.0",
+    "@capacitor/push-notifications": "9.0.2",
     "@capacitor/splash-screen": "9.0.2",
     "@capacitor/status-bar": "9.0.2"
   },

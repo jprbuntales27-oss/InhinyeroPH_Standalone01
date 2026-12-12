@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="naval-marine" lang="en">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bollard Pull Calculator</title>
+
+
+<style>
+/* VOICE: engineering calculation sheet, same family as the LV Cable Sizing tool.
+   IDEA: a marine calc sheet with the vessel drawn live on the drafting table.
+   PICTURE: interactive elevation / plan / chart sized from the inputs.
+   COLOUR & TYPE: navy section bands, copper accent, green/amber/red checks; Archivo / IBM Plex.
+   LAYOUT: toolbar, title block, inputs, drawing, result, calculation, method & basis. */
+:root{
+  --ground:#FFFFFF; --paper:#ffffff; --ink:#16202c; --ink-2:#56606e; --rule:#cfd5de; --field:#FFFFFF;
+  --navy:#16243a; --navy-ink:#ffffff; --copper:#9e2a2b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46; --air:#2f6fb0; --hot:#d9480f;
+  --sea:#a9cde9; --sea-2:#6b9fcc; --deep:#2d5d8f; --hull:#34495e; --hull-2:#22303f; --deck:#c9a66b;
+  --bed:#c4b28a; --bed-2:#96835d; --sky:#eaf1f8; --steel:#4f6378;
+  --lred:#d92d20; --lgrn:#12a150; --lyel:#e8a800; --lwht:#fff6cf; --night:#0b1626;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --air:#6ea8e6; --hot:#ff8a4c;
+  --sea:#2b5f8e; --sea-2:#1f4a73; --deep:#163453; --hull:#8fa6bd; --hull-2:#6b7f95; --deck:#8a6f43;
+  --bed:#6a5c40; --bed-2:#4e432e; --sky:#1a2533; --steel:#8fa6bd; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --air:#6ea8e6; --hot:#ff8a4c;
+  --sea:#2b5f8e; --sea-2:#1f4a73; --deep:#163453; --hull:#8fa6bd; --hull-2:#6b7f95; --deck:#8a6f43;
+  --bed:#6a5c40; --bed-2:#4e432e; --sky:#1a2533; --steel:#8fa6bd; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding:20px max(16px,env(safe-area-inset-left,0px)) 48px;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:14px}
+.mono,td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0;flex:1 1 320px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible,svg:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:0}
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:20% 1fr 1fr 27%;border:1.5px solid var(--ink)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{max-width:100%;max-height:72px;object-fit:contain}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;display:flex;align-items:center;min-width:0}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:last-of-type,.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+section{display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.groups.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;min-width:0;align-content:start}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f input::placeholder{color:var(--copper);opacity:.85}
+.src{color:var(--ink-2);font-size:11px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+td.sym{font-family:var(--f-mono);color:var(--copper);white-space:nowrap}
+tr.grp td{background:var(--field);font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+tr.hl td{background:var(--sel);font-weight:600}
+tr.pick{cursor:pointer}
+tr.dimrow td{color:var(--ink-2);opacity:.6}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.bad{background:var(--bad-bg);color:var(--bad)}.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.na{background:var(--field);color:var(--ink-2)}
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--ok);background:var(--ok-bg);font-size:12px}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.flags li.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.panel{border:1px solid var(--rule);display:grid;grid-template-rows:auto 1fr auto;min-width:0;background:var(--paper)}
+.ph{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--rule)}
+.ph b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.ph .btns button,.ph .seg button{padding:4px 10px;font-size:11.5px}
+.ph input[type=range]{accent-color:var(--copper);width:140px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:var(--f-body);fill:var(--ink-2);font-size:11px}
+svg .mono{font-family:var(--f-mono)}
+svg .dim{stroke:var(--ink-2);stroke-width:1;fill:none}
+svg .dimt{fill:var(--ink);font:600 11px var(--f-mono)}
+svg .lbl{fill:var(--ink);font-weight:600}
+svg .wht{fill:#fff}
+svg .grab{cursor:grab}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--ink-2);padding:6px 10px;border-top:1px solid var(--rule)}
+.legend i{display:inline-block;width:12px;height:10px;vertical-align:middle;margin-right:4px;border:1px solid var(--rule)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto;white-space:pre}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.wide2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.result{border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.result.warnr{border-color:var(--warn);background:var(--warn-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg);white-space:nowrap}
+.result.fail .stamp{color:var(--bad)}.result.warnr .stamp{color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 18px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .v.bad{color:var(--bad)}.kpi .v.warn{color:var(--warn)}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.meter{display:grid;gap:4px}
+.meter .row{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:8px;align-items:center;font-size:11.5px}
+.meter .trk{height:12px;background:var(--field);border:1px solid var(--rule);position:relative;overflow:hidden}
+.meter .trk i{position:absolute;inset:0 auto 0 0;background:var(--copper);transition:width .35s}
+.meter .row span:last-child{font-family:var(--f-mono);text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{padding:4px 10px;font:600 11.5px var(--f-mono);border-radius:14px}
+.chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.rtbl input,.rtbl select{width:100%;min-width:52px;font:500 12px var(--f-mono);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:4px 6px;text-align:right}
+.rtbl input.d,.rtbl select{font-family:var(--f-body);text-align:left;min-width:110px}
+.rtbl td{vertical-align:middle}
+.rtbl td.act button{padding:2px 8px;font-size:11px}
+.rbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.flow{animation:dash 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.15}}
+@media (max-width:760px){.groups,.groups.g2{grid-template-columns:minmax(0,1fr)}.two,.wide2{grid-template-columns:minmax(0,1fr)}.meter .row{grid-template-columns:100px minmax(0,1fr) 92px}}
+@media (max-width:620px){
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}
+  .sheet{padding:14px 12px 18px}.sig{grid-template-columns:1fr}.sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{--ground:#fff;--paper:#fff;--ink:#16202c;--ink-2:#56606e;--rule:#cfd5de;--field:#FFFFFF;--navy:#16243a;--copper:#9e2a2b;--copper-soft:#FFFFFF;--ok:#1d7a46;--ok-bg:#dff3e7;--warn:#9a6200;--warn-bg:#fdf0d2;--bad:#b42a2a;--bad-bg:#fbe1df;--sel:#e5f4ea;--air:#2f6fb0;--hot:#d9480f;--sea:#a9cde9;--sea-2:#6b9fcc;--deep:#2d5d8f;--hull:#34495e;--hull-2:#22303f;--deck:#c9a66b;--bed:#c4b28a;--bed-2:#96835d;--sky:#eaf1f8;--steel:#4f6378;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;background:#fff;font-size:8.6pt}
+  .wrap{max-width:none;gap:0}
+  .noprint,.screen-only{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:8px}
+  section,fieldset,.result,.tb,tr,.panel,.sig{break-inside:avoid}
+  .f input,.f select,.rtbl input,.rtbl select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.4pt}
+  .f label{font-size:7.4pt}
+  ::placeholder{color:var(--ink)!important}
+  table{font-size:7.8pt}td,th{padding:2px 5px}
+  .sh{padding:3px 8px}.sh b{font-size:10pt}.sh span{font-size:7.5pt}
+  h1{font-size:13.5pt}.desig{font-size:16pt}.kpi .v{font-size:11.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .groups{grid-template-columns:repeat(3,1fr);gap:6px}.groups.g2{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1fr}.wide2{grid-template-columns:1.6fr 1fr}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}.flags li{padding:2px 6px;font-size:7.2pt}
+  .flow,.anim{animation:none!important}
+}
+
+</style>
+<link rel="stylesheet" media="screen" href="../assets/72.css">
+<style id="iph-naval-marine-palette">
+@media screen {
+html:root[data-iph-sheet] {
+ --ground:var(--ds-paper);--paper:var(--ds-surface);--ink:var(--ds-ink);--ink-2:var(--ds-secondary);
+ --rule:#c3baa2;--field:var(--ds-field);--navy:#16243a;--navy-ink:#f6eed6;
+ --copper:#9e2a2b;--copper-soft:#FFFFFF;--sel:rgba(0,113,227,.12);--sel-line:#897e68;
+}
+html:root[data-iph-sheet][data-theme="dark"] {
+ --ground:#16243a;--paper:#203149;--ink:#f6eed6;--ink-2:#d7d8cf;--rule:#52657b;--field:#23354b;
+ --navy:#2b4059;--copper:#efaaa2;--copper-soft:#2b4059;--sel:#2b4059;--sel-line:#c3baa2;
+}
+html[data-iph-sheet] .tb-co .logo {background:transparent}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint">Engine power, number of engines and propulsion type · estimated bollard pull in tonnes, US tons and kN. Inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnCopy" type="button" title="Copy the result summary as text">Copy summary</button>
+      <button id="btnPdf" class="pri" type="button">Export to PDF</button>
+    </div>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" id="logo" alt="Company logo" hidden><input id="t_co" aria-label="Company"><div class="logo-ctl noprint"><button type="button" id="lgUp">Upload logo</button><button type="button" id="lgRm" hidden>Remove logo</button><input type="file" id="lgFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · towing</div>
+        <h1>Bollard Pull Estimate Calculator</h1>
+        <div class="src">BP (t) = K × installed power (kW) · K by propulsion type · thrust (kN) = BP × 9.80665</div>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-M-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Inputs</b><span>Installed power and propulsion — every field can be changed</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Engines</legend>
+            <div class="f wide"><label for="units">Units</label><select id="units"><option value="imp">Imperial — HP, US tons</option><option value="met">Metric — kW, tonnes</option></select></div>
+            <div class="f"><label for="pwr">Power per engine (<span data-u="p">HP</span>)</label><input id="pwr" type="number" step="50" min="0"></div>
+            <div class="f"><label for="neng">Number of engines</label><input id="neng" type="number" step="1" min="1" max="6"></div>
+            <div class="f wide"><label for="basis">Power rating entered</label><select id="basis"><option value="mcr">Continuous rating (MCR)</option><option value="int">Maximum intermittent / overload</option></select></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Propulsion</legend>
+            <div class="f wide"><label for="prop">Propulsion type</label><select id="prop"></select></div>
+            <div class="f wide"><label for="kov">K-factor override (t/kW) — leave blank to use the preset</label><input id="kov" type="number" step="0.0005" min="0"></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Target (optional)</legend>
+            <div class="f wide"><label for="tgt">Bollard pull wanted (<span data-u="t">US tons</span>)</label><input id="tgt" type="number" step="1" min="0"></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Bollard pull picture</b><span>Static pull against a shore bollard · use the slider, or drag the point on the chart</span></div>
+      <div class="wide2">
+        <div class="panel">
+          <div class="ph"><b>Trial arrangement</b><span class="btns noprint"><span class="chips"><button type="button" data-set="neng:1">1 eng</button><button type="button" data-set="neng:2">2 eng</button><button type="button" data-set="neng:3">3 eng</button></span><input type="range" id="rgP" data-bind="pwr" min="100" max="6000" step="50" aria-label="Power per engine"></span></div>
+          <div class="fig" style="min-height:320px"><svg id="trial" role="img" aria-label="Tug pulling on a shore bollard through a load cell"></svg></div>
+          <div class="legend"><span><i style="background:var(--copper)"></i>Towline tension = bollard pull</span><span><i style="background:var(--air)"></i>Propeller wash</span><span><i style="background:var(--bed)"></i>Quay</span></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><b>Pull against installed power</b><span class="src noprint">drag the point</span></div>
+          <div class="fig" style="min-height:320px"><svg id="chart" role="img" aria-label="Chart of bollard pull against total installed power by propulsion type"></svg></div>
+          <div class="legend"><span><i style="background:var(--sel);border-color:var(--ok)"></i>K range, selected type</span><span><i style="background:var(--copper)"></i>This vessel</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Result</b><span>Estimated static bollard pull</span></div>
+      <div class="result" id="res">
+        <div class="res-head">
+          <div><div class="res-label">Estimated bollard pull</div><div class="desig" id="desig"></div></div>
+          <div class="stamp" id="stamp">ESTIMATE</div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+      </div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <section>
+      <div class="sh"><b>4 · Calculation</b><span>Step by step</span></div>
+      <div class="tblwrap"><table id="qTbl"></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>5 · Propulsion types at this power</b><span>Click a row to select it</span></div>
+      <div class="tblwrap"><table id="pTbl"></table></div>
+      <div class="meter" id="cmp" aria-label="Bollard pull by propulsion type"></div>
+    </section>
+    <div class="sig"><div>Prepared</div><div>Checked</div><div>Approved</div></div>
+    <div class="foot"><span id="footDoc"></span><span>Estimate only. Certified bollard pull comes from a witnessed trial to the class society procedure.</span></div>
+    <section class="screen-only">
+      <div class="sh"><b>6 · Method &amp; basis</b><span>Formulas and constants used on this sheet</span></div>
+      <div class="formula"><span>Total power      P (kW) = power per engine × number of engines        1 HP = 0.7457 kW</span><span>Bollard pull     BP (t) = K × P (kW)</span><span>US tons          = tonnes × 1.10231</span><span>Thrust           T (kN) = BP (t) × 9.80665</span><span>Power for target P (kW) = BP wanted (t) / K</span><span>Towline MBL      BP ≤ 40 t: 3.0 × BP   ·   40 – 90 t: (3.8 − BP/50) × BP   ·   over 90 t: 2.0 × BP</span></div>
+      <ul class="notes">
+        <li><b>K is an estimating factor,</b> tonnes of static pull per kW of installed brake power. It rolls together propeller efficiency at zero speed, shaft and gear losses and thrust deduction. Typical values: open propeller 0.011–0.012, ducted (Kort nozzle) 0.013–0.015, azimuth thruster about 0.013, tractor tug 0.014–0.016.</li>
+        <li><b>Use the continuous rating.</b> Entering a maximum intermittent rating overstates the pull the tug can hold by roughly 5 to 15 %.</li>
+        <li><b>Estimate against trial:</b> the reference page notes open-propeller tugs often test 5–15 % under this estimate, and well-designed nozzle tugs 10–25 % over. A certified figure needs a witnessed trial in deep, clear water with a calibrated load cell and a steady pull held for the class society's stated time.</li>
+        <li><b>Towline MBL</b> is the minimum breaking load relation used for ocean tows outside benign areas in DNV-ST-N001 (formerly Noble Denton 0030). It is given here for orientation and entered from memory; confirm against the current edition before use.</li>
+        <li><b>Not covered:</b> pull available at towing speed, which falls as speed rises, and the pull a particular tow needs. Both need a towing resistance calculation.</li>
+      </ul>
+      <div class="nb-head">References</div><div class="tblwrap"><table id="stdTbl"></table></div>
+    </section>
+  </article>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const fi=x=>Number.isFinite(x)?Math.round(x).toLocaleString('en-US'):'–';
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{$('toast').textContent=t;clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').textContent='',4000)};
+const num=id=>{const el=$(id);if(!el)return 0;const v=parseFloat(el.value);if(Number.isFinite(v))return v;const p=parseFloat(el.placeholder);return Number.isFinite(p)?p:0};
+const val=id=>{const el=$(id);return el?el.value:''};
+const setv=(id,v)=>{const el=$(id);if(el)el.value=v};
+const rnd=(x,d=2)=>{const k=Math.pow(10,d);return Math.round(x*k)/k};
+const DRAWS=[];
+function fig(id,fn){const s=$(id);const d=()=>{const W=s.clientWidth,H=s.clientHeight;if(W<10||H<10)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);try{s.innerHTML=fn(W,H,s)}catch(e){console.error(e)}};DRAWS.push(d);const ro=new ResizeObserver(d);ro.observe(s);return d}
+const redraw=()=>DRAWS.forEach(d=>d());
+const n1=v=>Number(v).toFixed(1);
+const T=(x,y,t,a='')=>`<text x="${n1(x)}" y="${n1(y)}" ${a}>${esc(t)}</text>`;
+const Ln=(x1,y1,x2,y2,a='')=>`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" ${a}/>`;
+const pts=p=>p.map(q=>n1(q[0])+','+n1(q[1])).join(' ');
+const Pg=(p,a='')=>`<polygon points="${pts(p)}" ${a}/>`;
+const Pl=(p,a='')=>`<polyline points="${pts(p)}" fill="none" ${a}/>`;
+const Rc=(x,y,w,h,a='')=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0,w))}" height="${n1(Math.max(0,h))}" ${a}/>`;
+const Ci=(x,y,r,a='')=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(Math.max(0,r))}" ${a}/>`;
+const Pa=(d,a='')=>`<path d="${d}" ${a}/>`;
+const tag=(x,y,t,anchor='middle')=>{const w=String(t).length*6.7+8;const x0=anchor==='middle'?x-w/2:anchor==='end'?x-w:x;return `<rect x="${n1(x0)}" y="${n1(y-11)}" width="${n1(w)}" height="15" rx="2" fill="var(--paper)" opacity=".92"/>`+T(anchor==='middle'?x:anchor==='end'?x-4:x+4,y,t,`class="dimt" text-anchor="${anchor}"`)};
+const arrowDefs=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-2)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--copper)"/></marker><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--air)"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--hot)"/></marker></defs>`;
+const dimH=(x1,x2,y,t)=>Ln(x1,y,x2,y,'class="dim" marker-start="url(#ah)" marker-end="url(#ah)"')+Ln(x1,y-6,x1,y+6,'class="dim"')+Ln(x2,y-6,x2,y+6,'class="dim"')+tag((x1+x2)/2,y+4,t);
+const dimV=(x,y1,y2,t,anchor='middle')=>Ln(x,y1,x,y2,'class="dim" marker-start="url(#ah)" marker-end="url(#ah)"')+Ln(x-6,y1,x+6,y1,'class="dim"')+Ln(x-6,y2,x+6,y2,'class="dim"')+tag(anchor==='middle'?x:anchor==='end'?x-8:x+8,(y1+y2)/2+4,t,anchor);
+const hatch=(id,col,sp=7,ang=45,w=1)=>`<pattern id="${id}" patternUnits="userSpaceOnUse" width="${sp}" height="${sp}" patternTransform="rotate(${ang})"><line x1="0" y1="0" x2="0" y2="${sp}" stroke="${col}" stroke-width="${w}"/></pattern>`;
+const fmtT=v=>Math.abs(v)>=1000?Math.round(v).toLocaleString('en-US'):String(+v.toFixed(3));
+function ticks(a,b,n=5){const span=b-a;if(!(span>0))return[a];const st0=Math.pow(10,Math.floor(Math.log10(span/n)));const e=span/n/st0;const st=st0*(e>=5?10:e>=2?5:e>=1?2:1);const out=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9;v+=st)out.push(+v.toFixed(10));return out}
+function axes(W,H,o){const ml=o.ml??48,mr=o.mr??24,mt=o.mt??14,mb=o.mb??36;const X=x=>ml+(x-o.x0)/(o.x1-o.x0)*(W-ml-mr),Y=y=>H-mb-(y-o.y0)/(o.y1-o.y0)*(H-mt-mb);let s='';
+ ticks(o.x0,o.x1,o.nx||6).forEach(v=>{s+=Ln(X(v),mt,X(v),H-mb,'stroke="var(--rule)" stroke-width=".6"')+T(X(v),H-mb+14,fmtT(v),'text-anchor="middle" class="mono"')});
+ ticks(o.y0,o.y1,o.ny||5).forEach(v=>{s+=Ln(ml,Y(v),W-mr,Y(v),'stroke="var(--rule)" stroke-width=".6"')+T(ml-6,Y(v)+4,fmtT(v),'text-anchor="end" class="mono"')});
+ s+=Ln(ml,H-mb,W-mr,H-mb,'stroke="var(--ink)"')+Ln(ml,mt,ml,H-mb,'stroke="var(--ink)"');
+ if(o.xl)s+=T((ml+W-mr)/2,H-5,o.xl,'text-anchor="middle"');
+ if(o.yl)s+=`<text transform="translate(12,${n1((mt+H-mb)/2)}) rotate(-90)" text-anchor="middle">${esc(o.yl)}</text>`;
+ return{s,X,Y,xi:px=>o.x0+(px-ml)/(W-ml-mr)*(o.x1-o.x0),yi:py=>o.y0+(H-mb-py)/(H-mt-mb)*(o.y1-o.y0),ml,mr,mt,mb,W,H}}
+const curve=(ax,fn,a,b,n=60)=>{const p=[];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;const y=fn(x);if(Number.isFinite(y))p.push([ax.X(x),ax.Y(y)])}return p};
+function drag(id,fn){const s=$(id);let on=false;const p=e=>{const r=s.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ s.addEventListener('pointerdown',e=>{const q=p(e);if(fn(q[0],q[1],'down')===false)return;on=true;try{s.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ s.addEventListener('pointermove',e=>{if(!on)return;const q=p(e);fn(q[0],q[1],'move')});
+ const up=()=>{if(on){on=false;fn(0,0,'up')}};s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);s.style.touchAction='none';s.style.cursor='crosshair'}
+function calcTbl(id,rows){$(id).innerHTML=`<thead><tr><th>Item</th><th>Symbol</th><th class="n">Value</th><th>Unit</th><th>Basis</th></tr></thead><tbody>${rows.map(r=>typeof r==='string'?`<tr class="grp"><td colspan="5">${esc(r)}</td></tr>`:`<tr class="${r[5]||''}"><td>${esc(r[0])}</td><td class="sym">${esc(r[1]||'')}</td><td class="n">${esc(r[2])}</td><td>${esc(r[3]||'')}</td><td class="src">${esc(r[4]||'')}</td></tr>`).join('')}</tbody>`}
+function kpis(list){$('kpis').innerHTML=list.map(k=>`<div class="kpi"><span class="k">${esc(k[0])}</span><span class="v ${k[3]||''}">${esc(k[1])}</span><span class="s">${esc(k[2]||'')}</span></div>`).join('')}
+function flags(list){$('flags').innerHTML=list.map(l=>`<li class="${l[0]}">${esc(l[1])}</li>`).join('')}
+function setResult(state,desig,small,stamp){$('res').className='result'+(state==='bad'?' fail':state==='warn'?' warnr':'');$('desig').innerHTML=esc(desig)+(small?`<small>${esc(small)}</small>`:'');$('stamp').textContent=stamp||(state==='bad'?'FAIL':state==='warn'?'CHECK':'PASS')}
+function meter(id,rows){const mx=Math.max(1e-9,...rows.map(r=>r[1]));$(id).innerHTML=rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><span class="trk"><i style="width:${clamp(r[1]/mx*100,0,100).toFixed(1)}%;background:${r[3]||'var(--copper)'}"></i></span><span>${esc(r[2])}</span></div>`).join('')}
+const worst=list=>list.some(c=>c[0]==='bad')?'bad':list.some(c=>c[0]==='warn')?'warn':'ok';
+const chip=(c,t)=>`<span class="chip ${c}">${esc(t||(c==='ok'?'OK':c==='bad'?'FAIL':c==='warn'?'CHECK':'–'))}</span>`;
+let LAST=null;
+
+/* ---------- calculator ---------- */
+const HPK=0.7457,UST=1.10231,GN=9.80665;
+const PT=[['open','Open propeller (fixed pitch)',0.0115,0.011,0.012],['kort','Ducted propeller / Kort nozzle',0.014,0.013,0.015],['azi','Azimuth thruster / Z-drive',0.013,0.013,0.013],['trac','Tractor tug (Voith or ASD in nozzles)',0.015,0.014,0.016]];
+$('prop').innerHTML=PT.map(p=>`<option value="${p[0]}">${esc(p[1])} — K ${p[2]}</option>`).join('');
+const mbl=bp=>bp<=40?3*bp:bp<=90?(3.8-bp/50)*bp:2*bp;
+const APP={
+ key:'mar_bollard_v1',disc:'Marine',u:'imp',
+ ex:{units:'imp',pwr:2000,neng:2,basis:'mcr',prop:'open',kov:'',tgt:''},
+ std:[['IACS Rec. 90 / class rules','Bollard pull trial procedures','Certified bollard pull'],['DNV-ST-N001','Marine operations and marine warranty','Towing vessel selection, towline MBL'],['IMO MSC/Circ.884','Guidelines for safe ocean towing','Towing arrangements'],['Reference page','calcspec.com — bollard pull calculator','K-factors and conversions']],
+ onField(id){if(id==='units'){const nu=val('units');if(nu!==this.u){const m=nu==='met';setv('pwr',rnd(m?num('pwr')*HPK:num('pwr')/HPK,1));if(val('tgt')!=='')setv('tgt',rnd(m?num('tgt')/UST:num('tgt')*UST,2));this.u=nu}}},
+ init(){this.u=val('units')},reset(){this.u='imp'},
+ render(){
+  const met=val('units')==='met';document.querySelectorAll('[data-u="p"]').forEach(e=>e.textContent=met?'kW':'HP');document.querySelectorAll('[data-u="t"]').forEach(e=>e.textContent=met?'tonnes':'US tons');
+  $('rgP').max=met?4500:6000;
+  const p=Math.max(0,num('pwr')),n=clamp(Math.round(num('neng'))||1,1,6),pk=met?p:p*HPK,P=pk*n,Php=P/HPK;
+  const pt=PT.find(x=>x[0]===val('prop'))||PT[0],kov=parseFloat(val('kov')),K=kov>0?kov:pt[2];
+  const bp=K*P,ust=bp*UST,kN=bp*GN,lo=pt[3]*P,hi=pt[4]*P,tg=val('tgt')===''?0:(met?num('tgt'):num('tgt')/UST),Pt=tg>0?tg/K:0;
+  LAST={met,p,n,pk,P,Php,pt,K,kov:kov>0,bp,ust,kN,lo,hi,tg,Pt,mbl:mbl(bp)};
+  const C=[['info',`Estimate from K = ${K} t/kW. ${pt[3]!==pt[4]?`The usual range for this propulsion type (${pt[3]}–${pt[4]}) gives ${f(lo,1)} to ${f(hi,1)} t.`:''} A certified value needs a witnessed bollard pull trial.`]];
+  if(val('basis')==='int')C.push(['warn','The power entered is an intermittent rating. Sustained bollard pull is set by the continuous rating; expect 5 to 15 % less than shown.']);
+  if(kov>0&&(kov<0.008||kov>0.02))C.push(['warn',`K = ${kov} t/kW is outside the 0.008–0.020 range seen in practice. Check the override.`]);
+  else if(kov>0)C.push(['ok',`Using the override K = ${kov} t/kW in place of the ${pt[2]} preset.`]);
+  if(tg>0)C.push([bp>=tg?'ok':'bad',bp>=tg?`Meets the ${f(met?tg:tg*UST,1)} ${met?'t':'US tons'} wanted, with ${f((bp/tg-1)*100,0)} % in hand.`:`Short of the ${f(met?tg:tg*UST,1)} ${met?'t':'US tons'} wanted. About ${fi(met?Pt:Pt/HPK)} ${met?'kW':'HP'} total (${fi((met?Pt:Pt/HPK)/n)} per engine) is needed at this K.`]);
+  if(!(P>0))C.push(['bad','Enter the engine power.']);
+  const st=C.some(c=>c[0]==='bad')?'bad':C.some(c=>c[0]==='warn')?'warn':'ok';
+  setResult(st,met?`${f(bp,1)} t  ·  ${f(ust,1)} US tons`:`${f(ust,1)} US tons  ·  ${f(bp,1)} t`,`${n} × ${fi(p)} ${met?'kW':'HP'} = ${fi(Php)} HP (${fi(P)} kW) · ${pt[1]} · thrust ${f(kN,1)} kN`,st==='bad'?'SHORT':'ESTIMATE');
+  kpis([['Bollard pull',`${f(ust,1)} US tons`,'short tons'],['Bollard pull',`${f(bp,1)} t`,'metric tonnes'],['Effective thrust',`${f(kN,1)} kN`,`${fi(kN*224.809)} lbf`],['Total power',`${fi(Php)} HP`,`${fi(P)} kW`],['K-factor used',`${K} t/kW`,kov>0?'override':pt[1].split(' (')[0]],['Pull per 100 HP',`${f(bp/Php*100,2)} t`,`${f(kN*224.809/Php,1)} lbf/HP`]]);
+  flags(C);
+  calcTbl('qTbl',['Power',['Power per engine','',fi(met?pk:p),met?'kW':'HP',met?`${fi(pk/HPK)} HP`:`× 0.7457 = ${f(pk,1)} kW`],['Number of engines','n',String(n),'',''],['Total installed power','P',f(P,1),'kW',`${fi(Php)} HP`,'hl'],'Bollard pull',
+   ['K-factor','K',String(K),'t/kW',kov>0?'override':pt[1]],['Bollard pull','BP',f(bp,1),'t','K × P','hl'],['Bollard pull','',f(ust,1),'US tons','× 1.10231'],['Effective thrust','T',f(kN,1),'kN','× 9.80665'],['Range for this propulsion type','',`${f(lo,1)} – ${f(hi,1)}`,'t',`K ${pt[3]} – ${pt[4]}`],'Towing gear (indicative)',
+   ['Towline minimum breaking load','MBL',f(mbl(bp),0),'t',bp<=40?'3.0 × BP':bp<=90?'(3.8 − BP/50) × BP':'2.0 × BP'],...(tg>0?['Target',['Power needed for the target','',fi(Pt),'kW',`${fi(Pt/HPK)} HP total`]]:[])]);
+  $('pTbl').innerHTML=`<thead><tr><th>Propulsion</th><th class="n">K preset</th><th>K range (t/kW)</th><th class="n">Pull (t)</th><th class="n">US tons</th><th class="n">kN</th><th class="n">Range (t)</th></tr></thead><tbody>${PT.map(x=>`<tr class="pick ${x===pt?'hl':''}" data-p="${x[0]}"><td>${esc(x[1])}</td><td class="n">${x[2]}</td><td class="mono">${x[3]}${x[3]!==x[4]?' – '+x[4]:''}</td><td class="n">${f(x[2]*P,1)}</td><td class="n">${f(x[2]*P*UST,1)}</td><td class="n">${f(x[2]*P*GN,0)}</td><td class="n">${f(x[3]*P,1)} – ${f(x[4]*P,1)}</td></tr>`).join('')}</tbody>`;
+  meter('cmp',PT.map(x=>[x[1].split(' (')[0].split(' / ')[0],x[2]*P,`${f(x[2]*P,1)} t`,x===pt?'var(--copper)':'var(--steel)']));
+ },
+ summary(){const R=LAST;return [`${R.n} × ${fi(R.p)} ${R.met?'kW':'HP'} = ${fi(R.Php)} HP (${fi(R.P)} kW) · ${R.pt[1]} · K ${R.K} t/kW`,`Bollard pull ${f(R.bp,1)} t = ${f(R.ust,1)} US tons = ${f(R.kN,1)} kN (estimate)`]}
+};
+$('pTbl').addEventListener('click',e=>{const tr=e.target.closest('[data-p]');if(!tr)return;setv('prop',tr.dataset.p);render()});
+fig('trial',(W,H)=>{const R=LAST;if(!R)return'';
+  const wl=H*0.6,qx=W-70,L=Math.min(210,W*0.36),xs=Math.max(70,W*0.2),xb=xs-0,hx=xs+L*0.42; // tug: stern at right (towing aft), bow at left
+  let o=arrowDefs+Rc(0,0,W,H,'fill="var(--sky)"')+Rc(0,wl,W,H-wl,'fill="var(--sea)"')+Rc(0,wl+26,W,H-wl-26,'fill="var(--sea-2)" opacity=".4"');
+  o+=`<defs>${hatch('hq','var(--bed-2)',7,45,.9)}</defs>`+Rc(qx,wl-34,W-qx,H-wl+34,'fill="var(--bed)"')+Rc(qx,wl-34,W-qx,H-wl+34,'fill="url(#hq)" opacity=".6"')+Ln(qx,wl-34,W,wl-34,'stroke="var(--bed-2)" stroke-width="2"')+Ln(qx,wl-34,qx,H,'stroke="var(--bed-2)" stroke-width="2"');
+  o+=Pa(`M${n1(qx+22)},${n1(wl-34)} v-16 h-5 v-6 h22 v6 h-5 v16z`,'fill="var(--hull-2)"')+T(qx+28,wl-62,'bollard','text-anchor="middle"');
+  const x0=xb,x1=xb+L,dk=wl-18; // bow x0 (left), stern x1 (right)
+  o+=Pg([[x0-14,dk-10],[x0+L*0.22,dk],[x1,dk],[x1,wl+16],[x0+L*0.12,wl+18],[x0-2,wl+2]],'fill="var(--hull)" stroke="var(--hull-2)" stroke-width="1.2"')+Rc(x0+L*0.2,dk-30,L*0.3,30,'fill="var(--paper)" stroke="var(--hull-2)"')+Rc(x0+L*0.24,dk-52,L*0.2,22,'fill="var(--paper)" stroke="var(--hull-2)"')+Rc(x0+L*0.27,dk-46,L*0.14,9,'fill="var(--sea-2)"')+Rc(x0+L*0.52,dk-40,L*0.07,40,'fill="var(--copper)" stroke="var(--hull-2)"')+Ln(x0+L*0.34,dk-52,x0+L*0.34,dk-78,'stroke="var(--hull-2)" stroke-width="2"');
+  o+=Rc(x0-16,wl,L+20,6,'fill="var(--sea)" opacity=".7"');
+  // towing hook + line + load cell
+  const tx=x0+L*0.66,ty=dk-6,bx=qx+22,by=wl-48,mx=(tx+bx)/2,my=(ty+by)/2+ (R.bp>0?4:18);
+  o+=Rc(tx-5,dk-10,10,10,'fill="var(--hull-2)"')+Pa(`M${n1(tx)},${n1(ty)} Q${n1(mx)},${n1(my+6)} ${n1(bx)},${n1(by)}`,'stroke="var(--copper)" stroke-width="3" fill="none"');
+  o+=Rc(mx-13,my-6,26,14,'fill="var(--paper)" stroke="var(--ink)" rx="3"')+T(mx,my+4,'LC','text-anchor="middle" class="dimt"')+tag(mx,my-16,`${f(R.met?R.bp:R.ust,1)} ${R.met?'t':'US tons'}`)+T(mx,my+24,'load cell','text-anchor="middle"');
+  // propulsion and wash (propeller under the stern, wash goes aft = right, tug pulls left)
+  const px=x1-L*0.12,py=wl+30,nz=R.pt[0]!=='open';
+  o+=Ln(px-L*0.18,py,px,py,'stroke="var(--hull-2)" stroke-width="3"')+(R.pt[0]==='azi'||R.pt[0]==='trac'?Rc(px-5,wl+16,10,14,'fill="var(--hull-2)"'):'')+`<ellipse cx="${n1(px)}" cy="${n1(py)}" rx="4" ry="13" fill="var(--deck)" stroke="var(--hull-2)"/>`+(nz?Rc(px-9,py-16,18,5,'fill="var(--steel)"')+Rc(px-9,py+11,18,5,'fill="var(--steel)"'):'');
+  const wn=clamp(Math.round(R.bp/12)+2,2,6);for(let i=0;i<wn;i++){const yy=py-12+i*24/(wn-1||1);o+=Ln(px+12,yy,Math.min(qx-8,px+60+R.bp*0.8),yy+(i-(wn-1)/2)*3,'stroke="var(--air)" stroke-width="2" stroke-dasharray="6 5" class="flow"')}
+  // thrust arrow
+  const al=clamp(30+R.bp*1.1,40,x0-20>40?Math.min(140,x0-14):40);o+=Ln(x0-20,wl-44,x0-20-al+0,wl-44,'stroke="var(--copper)" stroke-width="5" marker-end="url(#ahc)"')+T(Math.max(6,x0-22-al),wl-74,`thrust ${f(R.kN,0)} kN`,'class="dimt"');
+  o+=T(x0+L*0.45,H-14,`${R.n} × ${fi(R.p)} ${R.met?'kW':'HP'} · ${R.pt[1].split(' (')[0]}`,'text-anchor="middle" class="lbl"');
+  o+=T(10,18,'Zero speed, engines at continuous rating, line steady','');
+  return o});
+let CH=null;
+fig('chart',(W,H)=>{const R=LAST;if(!R)return'';const pu=R.met?1:1/HPK,xmaxk=Math.max(6000,Math.ceil(R.P*1.3/2000)*2000),ymax=Math.ceil(0.016*xmaxk/20)*20;
+  const ax=axes(W,H,{x0:0,x1:xmaxk*pu,y0:0,y1:ymax,xl:`Total power (${R.met?'kW':'HP'})`,yl:'Bollard pull (t)'});CH={ax,pu,xmaxk};
+  let o=ax.s+Pg([[ax.X(0),ax.Y(0)],[ax.X(xmaxk*pu),ax.Y(R.pt[4]*xmaxk)],[ax.X(xmaxk*pu),ax.Y(R.pt[3]*xmaxk)]],'fill="var(--sel)" stroke="var(--ok)" stroke-width=".8"');
+  PT.forEach(x=>{const on=x===R.pt;o+=Ln(ax.X(0),ax.Y(0),ax.X(xmaxk*pu),ax.Y(x[2]*xmaxk),`stroke="${on?'var(--ok)':'var(--ink-2)'}" stroke-width="${on?2:.9}" ${on?'':'stroke-dasharray="4 4"'}`)});PT.forEach((x,i)=>{const fr=[0.5,0.86,0.74,0.98][i];o+=tag(ax.X(xmaxk*pu*fr)-2,ax.Y(x[2]*xmaxk*fr)+4,['open','nozzle','azimuth','tractor'][i],'end')});
+  const px=ax.X(clamp(R.P,0,xmaxk)*pu),py=ax.Y(clamp(R.bp,0,ymax));
+  o+=Ln(px,py,px,H-ax.mb,'stroke="var(--copper)" stroke-dasharray="3 3"')+Ln(ax.ml,py,px,py,'stroke="var(--copper)" stroke-dasharray="3 3"')+Ci(px,py,7,'fill="var(--copper)" stroke="var(--paper)" stroke-width="2" class="grab"')+tag(clamp(px-36,ax.ml+40,W-50),clamp(py-14,ax.mt+12,H),`${f(R.bp,1)} t`);
+  if(R.tg>0)o+=Ln(ax.ml,ax.Y(R.tg),W-ax.mr,ax.Y(R.tg),'stroke="var(--bad)" stroke-dasharray="6 3"')+T(ax.ml+6,ax.Y(R.tg)-5,'wanted','style="fill:var(--bad)"');
+  return o});
+drag('chart',(x,y,ph)=>{if(!CH||ph==='up')return;const R=LAST;const tot=clamp(CH.ax.xi(x),50,CH.xmaxk*CH.pu);setv('pwr',Math.round(tot/R.n/10)*10);render()});
+/* ---------- shared sheet behaviour ---------- */
+const TBF=['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const today=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
+const TBD={t_co:'',t_rev:'0',t_date:today,t_status:'For review',t_disc:APP.disc||'Marine'};
+const IDS=Object.keys(APP.ex);
+function save(){const o=store.get(APP.key)||{};[...TBF,...IDS].forEach(id=>{const el=$(id);if(el)o[id]=el.value});if(APP.getState)o.state=APP.getState();store.set(APP.key,o)}
+function load(){const o=store.get(APP.key)||{};if(o.t_co===String.fromCharCode(83,65,83,69,67))o.t_co='';TBF.forEach(id=>{$(id).value=o[id]!=null?o[id]:(TBD[id]||'')});IDS.forEach(id=>{const el=$(id);if(!el)return;el.value=o[id]!=null?o[id]:APP.ex[id];if(el.tagName==='SELECT'&&el.selectedIndex<0)el.value=APP.ex[id]});if(o.logo){$('logo').src=o.logo;$('logo').hidden=false;$('lgRm').hidden=false}if(APP.setState)APP.setState(o.state)}
+function applyWhen(){document.querySelectorAll('[data-when]').forEach(el=>{const [k,v]=el.dataset.when.split(':');el.hidden=!v.split(',').includes(val(k))})}
+function syncCtl(){document.querySelectorAll('[data-set]').forEach(b=>{const [k,v]=b.dataset.set.split(':');b.setAttribute('aria-pressed',String(val(k)===v||(parseFloat(val(k))===parseFloat(v)&&!isNaN(parseFloat(v)))))});document.querySelectorAll('[data-bind]').forEach(r=>{if(document.activeElement!==r)r.value=val(r.dataset.bind)})}
+function footer(){$('footDoc').textContent=[val('t_doc'),val('t_rev')&&('Rev '+val('t_rev')),val('t_date')].filter(Boolean).join(' · ')}
+function render(){applyWhen();try{APP.render()}catch(e){console.error(e)}syncCtl();redraw();save();footer()}
+const onEdit=e=>{const el=e.target;if(el.closest('[data-row]')||el.dataset.bind)return;if(IDS.includes(el.id)){if(APP.onField)APP.onField(el.id);render()}else if(TBF.includes(el.id)){save();footer()}};
+document.querySelector('.sheet').addEventListener('input',onEdit);
+document.querySelector('.sheet').addEventListener('change',e=>{if(e.target.tagName==='SELECT')onEdit(e)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;const [k,v]=b.dataset.set.split(':');$(k).value=v;if(APP.onField)APP.onField(k);render()});
+document.querySelectorAll('[data-bind]').forEach(r=>r.addEventListener('input',()=>{$(r.dataset.bind).value=r.value;if(APP.onField)APP.onField(r.dataset.bind);render()}));
+$('btnReset').addEventListener('click',()=>{IDS.forEach(id=>{$(id).value=APP.ex[id]});if(APP.reset)APP.reset();render();toast('Example restored. Title block kept.')});
+$('btnPdf').addEventListener('click',()=>{toast('Opening the print dialog — choose “Save as PDF”. If nothing opens, download the HTML file and print it from your browser.');try{window.print()}catch(e){}});
+$('btnCopy').addEventListener('click',async()=>{const head=`${document.querySelector('h1').textContent} — ${val('t_proj')} ${val('t_doc')} Rev ${val('t_rev')}`.replace(/\s+/g,' ').trim();let lines=[];try{lines=APP.summary()}catch(e){}
+  try{await navigator.clipboard.writeText([head,...lines].join('\n'));toast('Summary copied.')}catch(e){toast('Copy was blocked by the browser.')}});
+$('lgUp').addEventListener('click',()=>$('lgFile').click());
+$('lgFile').addEventListener('change',e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{$('logo').src=rd.result;$('logo').hidden=false;$('lgRm').hidden=false;const o=store.get(APP.key)||{};store.set(APP.key,{...o,logo:rd.result})};rd.readAsDataURL(fl)});
+$('lgRm').addEventListener('click',()=>{$('logo').hidden=true;$('logo').removeAttribute('src');$('lgRm').hidden=true;const o=store.get(APP.key)||{};delete o.logo;store.set(APP.key,o)});
+const setTheme=m=>{if(m==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',m);document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===m)));try{localStorage.setItem('marine_calc_theme',m)}catch(e){};setTimeout(redraw,30)};
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeSet)));
+try{const tm=localStorage.getItem('marine_calc_theme');if(tm)setTheme(tm)}catch(e){}
+if(APP.std)$('stdTbl').innerHTML=`<thead><tr><th>Reference</th><th>Title</th><th>Used for</th></tr></thead><tbody>${APP.std.map(s=>`<tr><td class="sym">${esc(s[0])}</td><td>${esc(s[1])}</td><td class="src">${esc(s[2])}</td></tr>`).join('')}</tbody>`;
+load();if(APP.init)APP.init();render();
+window.addEventListener('beforeprint',redraw);
+
+}
+</script>
+<script id="iph-naval-marine-integration">
+(function(){
+ try{document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme||'light';}catch(e){}
+ const logo=document.querySelector('.tb-co img.logo');
+ if(logo&&!logo.getAttribute('src')){logo.src='../assets/4.png';logo.alt='InhinyeroPH';logo.hidden=false;}
+ document.querySelectorAll('.bar-left a[href="index.html"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+   event.preventDefault();
+   try{parent.location.hash='calculators';}catch(e){location.hash='calculators';}
+  });
+ });
+})();
+</script>
+</body>
+</html>

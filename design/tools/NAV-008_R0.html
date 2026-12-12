@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="naval-marine" lang="en">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ship Engine Room Ventilation</title>
+
+
+<style>
+/* VOICE: engineering calculation sheet, same family as the LV Cable Sizing tool.
+   IDEA: a marine calc sheet with the vessel drawn live on the drafting table.
+   PICTURE: interactive elevation / plan / chart sized from the inputs.
+   COLOUR & TYPE: navy section bands, copper accent, green/amber/red checks; Archivo / IBM Plex.
+   LAYOUT: toolbar, title block, inputs, drawing, result, calculation, method & basis. */
+:root{
+  --ground:#FFFFFF; --paper:#ffffff; --ink:#16202c; --ink-2:#56606e; --rule:#cfd5de; --field:#FFFFFF;
+  --navy:#16243a; --navy-ink:#ffffff; --copper:#9e2a2b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46; --air:#2f6fb0; --hot:#d9480f;
+  --sea:#a9cde9; --sea-2:#6b9fcc; --deep:#2d5d8f; --hull:#34495e; --hull-2:#22303f; --deck:#c9a66b;
+  --bed:#c4b28a; --bed-2:#96835d; --sky:#eaf1f8; --steel:#4f6378;
+  --lred:#d92d20; --lgrn:#12a150; --lyel:#e8a800; --lwht:#fff6cf; --night:#0b1626;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --air:#6ea8e6; --hot:#ff8a4c;
+  --sea:#2b5f8e; --sea-2:#1f4a73; --deep:#163453; --hull:#8fa6bd; --hull-2:#6b7f95; --deck:#8a6f43;
+  --bed:#6a5c40; --bed-2:#4e432e; --sky:#1a2533; --steel:#8fa6bd; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --air:#6ea8e6; --hot:#ff8a4c;
+  --sea:#2b5f8e; --sea-2:#1f4a73; --deep:#163453; --hull:#8fa6bd; --hull-2:#6b7f95; --deck:#8a6f43;
+  --bed:#6a5c40; --bed-2:#4e432e; --sky:#1a2533; --steel:#8fa6bd; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding:20px max(16px,env(safe-area-inset-left,0px)) 48px;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:14px}
+.mono,td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0;flex:1 1 320px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible,svg:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:0}
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:20% 1fr 1fr 27%;border:1.5px solid var(--ink)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{max-width:100%;max-height:72px;object-fit:contain}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;display:flex;align-items:center;min-width:0}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:last-of-type,.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+section{display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.groups.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;min-width:0;align-content:start}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f input::placeholder{color:var(--copper);opacity:.85}
+.src{color:var(--ink-2);font-size:11px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+td.sym{font-family:var(--f-mono);color:var(--copper);white-space:nowrap}
+tr.grp td{background:var(--field);font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+tr.hl td{background:var(--sel);font-weight:600}
+tr.pick{cursor:pointer}
+tr.dimrow td{color:var(--ink-2);opacity:.6}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.bad{background:var(--bad-bg);color:var(--bad)}.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.na{background:var(--field);color:var(--ink-2)}
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--ok);background:var(--ok-bg);font-size:12px}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.flags li.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.panel{border:1px solid var(--rule);display:grid;grid-template-rows:auto 1fr auto;min-width:0;background:var(--paper)}
+.ph{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--rule)}
+.ph b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.ph .btns button,.ph .seg button{padding:4px 10px;font-size:11.5px}
+.ph input[type=range]{accent-color:var(--copper);width:140px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:var(--f-body);fill:var(--ink-2);font-size:11px}
+svg .mono{font-family:var(--f-mono)}
+svg .dim{stroke:var(--ink-2);stroke-width:1;fill:none}
+svg .dimt{fill:var(--ink);font:600 11px var(--f-mono)}
+svg .lbl{fill:var(--ink);font-weight:600}
+svg .wht{fill:#fff}
+svg .grab{cursor:grab}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--ink-2);padding:6px 10px;border-top:1px solid var(--rule)}
+.legend i{display:inline-block;width:12px;height:10px;vertical-align:middle;margin-right:4px;border:1px solid var(--rule)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto;white-space:pre}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.wide2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.result{border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.result.warnr{border-color:var(--warn);background:var(--warn-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg);white-space:nowrap}
+.result.fail .stamp{color:var(--bad)}.result.warnr .stamp{color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 18px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .v.bad{color:var(--bad)}.kpi .v.warn{color:var(--warn)}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.meter{display:grid;gap:4px}
+.meter .row{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:8px;align-items:center;font-size:11.5px}
+.meter .trk{height:12px;background:var(--field);border:1px solid var(--rule);position:relative;overflow:hidden}
+.meter .trk i{position:absolute;inset:0 auto 0 0;background:var(--copper);transition:width .35s}
+.meter .row span:last-child{font-family:var(--f-mono);text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{padding:4px 10px;font:600 11.5px var(--f-mono);border-radius:14px}
+.chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.rtbl input,.rtbl select{width:100%;min-width:52px;font:500 12px var(--f-mono);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:4px 6px;text-align:right}
+.rtbl input.d,.rtbl select{font-family:var(--f-body);text-align:left;min-width:110px}
+.rtbl td{vertical-align:middle}
+.rtbl td.act button{padding:2px 8px;font-size:11px}
+.rbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.flow{animation:dash 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.15}}
+@media (max-width:760px){.groups,.groups.g2{grid-template-columns:minmax(0,1fr)}.two,.wide2{grid-template-columns:minmax(0,1fr)}.meter .row{grid-template-columns:100px minmax(0,1fr) 92px}}
+@media (max-width:620px){
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}
+  .sheet{padding:14px 12px 18px}.sig{grid-template-columns:1fr}.sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{--ground:#fff;--paper:#fff;--ink:#16202c;--ink-2:#56606e;--rule:#cfd5de;--field:#FFFFFF;--navy:#16243a;--copper:#9e2a2b;--copper-soft:#FFFFFF;--ok:#1d7a46;--ok-bg:#dff3e7;--warn:#9a6200;--warn-bg:#fdf0d2;--bad:#b42a2a;--bad-bg:#fbe1df;--sel:#e5f4ea;--air:#2f6fb0;--hot:#d9480f;--sea:#a9cde9;--sea-2:#6b9fcc;--deep:#2d5d8f;--hull:#34495e;--hull-2:#22303f;--deck:#c9a66b;--bed:#c4b28a;--bed-2:#96835d;--sky:#eaf1f8;--steel:#4f6378;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;background:#fff;font-size:8.6pt}
+  .wrap{max-width:none;gap:0}
+  .noprint,.screen-only{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:8px}
+  section,fieldset,.result,.tb,tr,.panel,.sig{break-inside:avoid}
+  .f input,.f select,.rtbl input,.rtbl select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.4pt}
+  .f label{font-size:7.4pt}
+  ::placeholder{color:var(--ink)!important}
+  table{font-size:7.8pt}td,th{padding:2px 5px}
+  .sh{padding:3px 8px}.sh b{font-size:10pt}.sh span{font-size:7.5pt}
+  h1{font-size:13.5pt}.desig{font-size:16pt}.kpi .v{font-size:11.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .groups{grid-template-columns:repeat(3,1fr);gap:6px}.groups.g2{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1fr}.wide2{grid-template-columns:1.6fr 1fr}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}.flags li{padding:2px 6px;font-size:7.2pt}
+  .flow,.anim{animation:none!important}
+}
+
+</style>
+<link rel="stylesheet" media="screen" href="../assets/72.css">
+<style id="iph-naval-marine-palette">
+@media screen {
+html:root[data-iph-sheet] {
+ --ground:var(--ds-paper);--paper:var(--ds-surface);--ink:var(--ds-ink);--ink-2:var(--ds-secondary);
+ --rule:#c3baa2;--field:var(--ds-field);--navy:#16243a;--navy-ink:#f6eed6;
+ --copper:#9e2a2b;--copper-soft:#FFFFFF;--sel:rgba(0,113,227,.12);--sel-line:#897e68;
+}
+html:root[data-iph-sheet][data-theme="dark"] {
+ --ground:#16243a;--paper:#203149;--ink:#f6eed6;--ink-2:#d7d8cf;--rule:#52657b;--field:#23354b;
+ --navy:#2b4059;--copper:#efaaa2;--copper-soft:#2b4059;--sel:#2b4059;--sel-line:#c3baa2;
+}
+html[data-iph-sheet] .tb-co .logo {background:transparent}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint">Engine power, type, heat loss and temperature rise · combustion air, heat-evacuation air and total ventilation. Inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnCopy" type="button" title="Copy the result summary as text">Copy summary</button>
+      <button id="btnPdf" class="pri" type="button">Export to PDF</button>
+    </div>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" id="logo" alt="Company logo" hidden><input id="t_co" aria-label="Company"><div class="logo-ctl noprint"><button type="button" id="lgUp">Upload logo</button><button type="button" id="lgRm" hidden>Remove logo</button><input type="file" id="lgFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · HVAC · machinery spaces</div>
+        <h1>Ship Engine Room Ventilation — ISO 8861 Airflow</h1>
+        <div class="src">ISO 8861 · q_c = P·m_ad/ρ · q_h = Φ/(ρ·c·ΔT) − 0.4·q_c · Q = max(q_c + q_h, 1.5·q_c)</div>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-M-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Inputs</b><span>Machinery, heat and design temperature rise — every field can be changed</span></div>
+      <div class="tblwrap"><table class="rtbl" id="mTbl"></table></div>
+      <div class="rbar noprint"><button type="button" id="addRow">+ Add engine</button><span class="src">Main and auxiliary diesel engines running together at the design condition. Heat loss is the heat radiated to the engine room as a percentage of shaft power.</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Design basis</legend>
+            <div class="f wide"><label for="units">Units</label><select id="units"><option value="met">Metric — kW, °C, m³/s</option><option value="imp">Imperial — HP, °F, CFM</option></select></div>
+            <div class="f wide"><label for="dt">Allowable temperature rise (<span data-u="t">°C</span>)</label><input id="dt" type="number" step="0.5" min="1"></div>
+            <div class="f wide"><div class="chips noprint"><button type="button" data-set="dt:12.5" id="isoChip">ISO basis 12.5 K</button></div></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Other sources (optional)</legend>
+            <div class="f wide"><label for="phio">Other heat to the room (kW) — boilers, generators, pipes, electrical</label><input id="phio" type="number" step="1" min="0"></div>
+            <div class="f wide"><label for="qb">Boiler combustion air (<span data-u="q">m³/s</span>)</label><input id="qb" type="number" step="0.05" min="0"></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Fans &amp; openings (optional)</legend>
+            <div class="f"><label for="nf">Supply fans running</label><input id="nf" type="number" step="1" min="1"></div>
+            <div class="f"><label for="vel">Air velocity (<span data-u="v">m/s</span>)</label><input id="vel" type="number" step="0.5" min="0.5"></div>
+            <div class="f wide"><label for="vol">Engine room volume (<span data-u="vol">m³</span>) — for air changes</label><input id="vol" type="number" step="10" min="0"></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Airflow picture</b><span>Section through the engine room · drag the point on the chart or use the slider to change the temperature rise</span></div>
+      <div class="wide2">
+        <div class="panel">
+          <div class="ph"><b>Engine room section</b><span class="btns noprint"><label class="src" for="rgT">ΔT</label><input type="range" id="rgT" data-bind="dt" min="5" max="25" step="0.5" aria-label="Temperature rise"></span></div>
+          <div class="fig" style="min-height:360px"><svg id="sect" role="img" aria-label="Section through the engine room showing supply air, combustion air and heated exhaust air"></svg></div>
+          <div class="legend"><span><i style="background:var(--air)"></i>Supply air</span><span><i style="background:var(--copper)"></i>Combustion air and exhaust gas</span><span><i style="background:var(--hot)"></i>Heated air leaving</span></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><b>Airflow against temperature rise</b><span class="src noprint">drag the point</span></div>
+          <div class="fig" style="min-height:360px"><svg id="chart" role="img" aria-label="Chart of required airflow against allowable temperature rise"></svg></div>
+          <div class="legend"><span><i style="background:var(--air)"></i>Check A: q_c + q_h</span><span><i style="background:transparent;border:1.5px dashed var(--bad)"></i>Check B: 1.5 q_c</span><span><i style="background:var(--copper)"></i>Design point</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Result</b><span>Required engine room ventilation</span></div>
+      <div class="result" id="res">
+        <div class="res-head">
+          <div><div class="res-label">Required engine room ventilation Q</div><div class="desig" id="desig"></div></div>
+          <div class="stamp" id="stamp">—</div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+      </div>
+      <ul class="flags" id="flags"></ul>
+      <div class="meter" id="cmp" aria-label="Airflow build-up"></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>4 · Calculation</b><span>Step by step</span></div>
+      <div class="tblwrap"><table id="qTbl"></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>5 · Machinery breakdown</b><span>Combustion air and heat emission by engine</span></div>
+      <div class="tblwrap"><table id="bTbl"></table></div>
+    </section>
+    <div class="sig"><div>Prepared</div><div>Checked</div><div>Approved</div></div>
+    <div class="foot"><span id="footDoc"></span><span>Design conditions 35 °C, 70 % RH, 101.3 kPa. Use engine maker heat-balance data where available.</span></div>
+    <section class="screen-only">
+      <div class="sh"><b>6 · Method &amp; basis</b><span>Formulas and constants used on this sheet</span></div>
+      <div class="formula"><span>Combustion air     q_c = Σ (P × m_ad / ρ) + q_b            m_ad = 0.0020 kg/(kW·s) four-stroke, 0.0023 two-stroke</span><span>Heat emission      Φ = Σ (P × heat loss % / 100) + Φ_other                                   kW</span><span>Gross heat-removal airflow = Φ / (ρ × c × ΔT)</span><span>Heat evacuation    q_h = Φ / (ρ × c × ΔT) − 0.4 × q_c(engines) − q_b        not less than 0</span><span>Check A            Q1 = q_c + q_h</span><span>Check B            Q2 = 1.5 × q_c</span><span>Required airflow   Q = max(Q1, Q2)</span><span>Constants          ρ = 1.13 kg/m³ (35 °C, 70 % RH, 101.3 kPa)     c = 1.01 kJ/(kg·K)     ΔT basis 12.5 K</span><span>Conversions        1 HP = 0.745699872 kW     ΔT(K) = ΔT(°F) × 5/9     1 m³/s = 2,118.88 CFM = 3,600 m³/h</span></div>
+      <ul class="notes">
+        <li><b>Two jobs for the air:</b> feed the engines (q<sub>c</sub>) and carry away the heat that machinery gives off to the room (q<sub>h</sub>). The 0.4 × q<sub>c</sub> credit recognises that part of the combustion air also removes heat on its way to the engines.</li>
+        <li><b>Check B</b> is a floor of one and a half times the combustion air. It governs when heat emission is small, which happens when q<sub>h</sub> is under half of q<sub>c</sub>.</li>
+        <li><b>Temperature rise:</b> ISO 8861 is based on 12.5 K above a 35 °C ambient. A larger rise gives less air and a hotter engine room; the sheet flags it and still calculates.</li>
+        <li><b>Heat loss percentage:</b> use the engine maker's heat-balance figure for radiation and convection. Without it, a few percent of shaft power is typical for modern engines, with smaller engines higher. ISO 8861 also gives a formula for use when maker's data is missing.</li>
+        <li><b>Simplified against the full standard:</b> ISO 8861 lists separate terms for propulsion engines, generator engines, boilers, steam and condensate pipes, generators, electrical installations, exhaust pipes, hot tanks and other components. Enter the engines row by row and put everything else in "other heat" and "boiler combustion air".</li>
+        <li><b>Fans and openings</b> are simple divisions of Q by fan count and by air velocity. Fan static pressure, duct losses and the split between supply and exhaust still need a duct calculation.</li>
+      </ul>
+      <div class="nb-head">References</div><div class="tblwrap"><table id="stdTbl"></table></div>
+    </section>
+  </article>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const fi=x=>Number.isFinite(x)?Math.round(x).toLocaleString('en-US'):'–';
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{$('toast').textContent=t;clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').textContent='',4000)};
+const num=id=>{const el=$(id);if(!el)return 0;const v=parseFloat(el.value);if(Number.isFinite(v))return v;const p=parseFloat(el.placeholder);return Number.isFinite(p)?p:0};
+const val=id=>{const el=$(id);return el?el.value:''};
+const setv=(id,v)=>{const el=$(id);if(el)el.value=v};
+const rnd=(x,d=2)=>{const k=Math.pow(10,d);return Math.round(x*k)/k};
+const DRAWS=[];
+function fig(id,fn){const s=$(id);const d=()=>{const W=s.clientWidth,H=s.clientHeight;if(W<10||H<10)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);try{s.innerHTML=fn(W,H,s)}catch(e){console.error(e)}};DRAWS.push(d);const ro=new ResizeObserver(d);ro.observe(s);return d}
+const redraw=()=>DRAWS.forEach(d=>d());
+const n1=v=>Number(v).toFixed(1);
+const T=(x,y,t,a='')=>`<text x="${n1(x)}" y="${n1(y)}" ${a}>${esc(t)}</text>`;
+const Ln=(x1,y1,x2,y2,a='')=>`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" ${a}/>`;
+const pts=p=>p.map(q=>n1(q[0])+','+n1(q[1])).join(' ');
+const Pg=(p,a='')=>`<polygon points="${pts(p)}" ${a}/>`;
+const Pl=(p,a='')=>`<polyline points="${pts(p)}" fill="none" ${a}/>`;
+const Rc=(x,y,w,h,a='')=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0,w))}" height="${n1(Math.max(0,h))}" ${a}/>`;
+const Ci=(x,y,r,a='')=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(Math.max(0,r))}" ${a}/>`;
+const Pa=(d,a='')=>`<path d="${d}" ${a}/>`;
+const tag=(x,y,t,anchor='middle')=>{const w=String(t).length*6.7+8;const x0=anchor==='middle'?x-w/2:anchor==='end'?x-w:x;return `<rect x="${n1(x0)}" y="${n1(y-11)}" width="${n1(w)}" height="15" rx="2" fill="var(--paper)" opacity=".92"/>`+T(anchor==='middle'?x:anchor==='end'?x-4:x+4,y,t,`class="dimt" text-anchor="${anchor}"`)};
+const arrowDefs=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-2)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--copper)"/></marker><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--air)"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--hot)"/></marker></defs>`;
+const dimH=(x1,x2,y,t)=>Ln(x1,y,x2,y,'class="dim" marker-start="url(#ah)" marker-end="url(#ah)"')+Ln(x1,y-6,x1,y+6,'class="dim"')+Ln(x2,y-6,x2,y+6,'class="dim"')+tag((x1+x2)/2,y+4,t);
+const dimV=(x,y1,y2,t,anchor='middle')=>Ln(x,y1,x,y2,'class="dim" marker-start="url(#ah)" marker-end="url(#ah)"')+Ln(x-6,y1,x+6,y1,'class="dim"')+Ln(x-6,y2,x+6,y2,'class="dim"')+tag(anchor==='middle'?x:anchor==='end'?x-8:x+8,(y1+y2)/2+4,t,anchor);
+const hatch=(id,col,sp=7,ang=45,w=1)=>`<pattern id="${id}" patternUnits="userSpaceOnUse" width="${sp}" height="${sp}" patternTransform="rotate(${ang})"><line x1="0" y1="0" x2="0" y2="${sp}" stroke="${col}" stroke-width="${w}"/></pattern>`;
+const fmtT=v=>Math.abs(v)>=1000?Math.round(v).toLocaleString('en-US'):String(+v.toFixed(3));
+function ticks(a,b,n=5){const span=b-a;if(!(span>0))return[a];const st0=Math.pow(10,Math.floor(Math.log10(span/n)));const e=span/n/st0;const st=st0*(e>=5?10:e>=2?5:e>=1?2:1);const out=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9;v+=st)out.push(+v.toFixed(10));return out}
+function axes(W,H,o){const ml=o.ml??48,mr=o.mr??24,mt=o.mt??14,mb=o.mb??36;const X=x=>ml+(x-o.x0)/(o.x1-o.x0)*(W-ml-mr),Y=y=>H-mb-(y-o.y0)/(o.y1-o.y0)*(H-mt-mb);let s='';
+ ticks(o.x0,o.x1,o.nx||6).forEach(v=>{s+=Ln(X(v),mt,X(v),H-mb,'stroke="var(--rule)" stroke-width=".6"')+T(X(v),H-mb+14,fmtT(v),'text-anchor="middle" class="mono"')});
+ ticks(o.y0,o.y1,o.ny||5).forEach(v=>{s+=Ln(ml,Y(v),W-mr,Y(v),'stroke="var(--rule)" stroke-width=".6"')+T(ml-6,Y(v)+4,fmtT(v),'text-anchor="end" class="mono"')});
+ s+=Ln(ml,H-mb,W-mr,H-mb,'stroke="var(--ink)"')+Ln(ml,mt,ml,H-mb,'stroke="var(--ink)"');
+ if(o.xl)s+=T((ml+W-mr)/2,H-5,o.xl,'text-anchor="middle"');
+ if(o.yl)s+=`<text transform="translate(12,${n1((mt+H-mb)/2)}) rotate(-90)" text-anchor="middle">${esc(o.yl)}</text>`;
+ return{s,X,Y,xi:px=>o.x0+(px-ml)/(W-ml-mr)*(o.x1-o.x0),yi:py=>o.y0+(H-mb-py)/(H-mt-mb)*(o.y1-o.y0),ml,mr,mt,mb,W,H}}
+const curve=(ax,fn,a,b,n=60)=>{const p=[];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;const y=fn(x);if(Number.isFinite(y))p.push([ax.X(x),ax.Y(y)])}return p};
+function drag(id,fn){const s=$(id);let on=false;const p=e=>{const r=s.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ s.addEventListener('pointerdown',e=>{const q=p(e);if(fn(q[0],q[1],'down')===false)return;on=true;try{s.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ s.addEventListener('pointermove',e=>{if(!on)return;const q=p(e);fn(q[0],q[1],'move')});
+ const up=()=>{if(on){on=false;fn(0,0,'up')}};s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);s.style.touchAction='none';s.style.cursor='crosshair'}
+function calcTbl(id,rows){$(id).innerHTML=`<thead><tr><th>Item</th><th>Symbol</th><th class="n">Value</th><th>Unit</th><th>Basis</th></tr></thead><tbody>${rows.map(r=>typeof r==='string'?`<tr class="grp"><td colspan="5">${esc(r)}</td></tr>`:`<tr class="${r[5]||''}"><td>${esc(r[0])}</td><td class="sym">${esc(r[1]||'')}</td><td class="n">${esc(r[2])}</td><td>${esc(r[3]||'')}</td><td class="src">${esc(r[4]||'')}</td></tr>`).join('')}</tbody>`}
+function kpis(list){$('kpis').innerHTML=list.map(k=>`<div class="kpi"><span class="k">${esc(k[0])}</span><span class="v ${k[3]||''}">${esc(k[1])}</span><span class="s">${esc(k[2]||'')}</span></div>`).join('')}
+function flags(list){$('flags').innerHTML=list.map(l=>`<li class="${l[0]}">${esc(l[1])}</li>`).join('')}
+function setResult(state,desig,small,stamp){$('res').className='result'+(state==='bad'?' fail':state==='warn'?' warnr':'');$('desig').innerHTML=esc(desig)+(small?`<small>${esc(small)}</small>`:'');$('stamp').textContent=stamp||(state==='bad'?'FAIL':state==='warn'?'CHECK':'PASS')}
+function meter(id,rows){const mx=Math.max(1e-9,...rows.map(r=>r[1]));$(id).innerHTML=rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><span class="trk"><i style="width:${clamp(r[1]/mx*100,0,100).toFixed(1)}%;background:${r[3]||'var(--copper)'}"></i></span><span>${esc(r[2])}</span></div>`).join('')}
+const worst=list=>list.some(c=>c[0]==='bad')?'bad':list.some(c=>c[0]==='warn')?'warn':'ok';
+const chip=(c,t)=>`<span class="chip ${c}">${esc(t||(c==='ok'?'OK':c==='bad'?'FAIL':c==='warn'?'CHECK':'–'))}</span>`;
+let LAST=null;
+
+/* ---------- calculator ---------- */
+const RHO=1.13,CP=1.01,HPK=0.745699872,CFM=2118.880003,MAD={'4':0.0020,'2':0.0023};
+const DEF=()=>[{tag:'Main engine',st:'4',p:1000,hl:5}];
+const APP={
+ key:'mar_erv_v1',disc:'HVAC',u:'met',rows:DEF(),
+ ex:{units:'met',dt:12,phio:0,qb:0,nf:2,vel:6,vol:''},
+ std:[['ISO 8861','Shipbuilding — engine-room ventilation in diesel-engined ships — design requirements and basis of calculations','Method, constants and design conditions'],['ISO 7547','Ships and marine technology — air-conditioning and ventilation of accommodation spaces','Related design conditions'],['SOLAS II-1 Reg. 35','Ventilating systems in machinery spaces','Adequate air supply in all weather'],['Class rules','Machinery space ventilation','Fan redundancy, closing appliances, fire dampers'],['Reference page','calcengineer.com — ship engine room ventilation','Inputs, outputs and worked example']],
+ getState(){return{rows:this.rows}},setState(s){this.rows=s&&Array.isArray(s.rows)&&s.rows.length?s.rows:DEF()},
+ onField(id){if(id==='units'){const nu=val('units');if(nu!==this.u){const m=nu==='met';this.rows.forEach(r=>r.p=rnd(m?r.p*HPK:r.p/HPK,m?0:2));setv('dt',rnd(m?num('dt')*5/9:num('dt')*9/5,1));setv('qb',rnd(m?num('qb')/CFM:num('qb')*CFM,m?3:0));setv('vel',rnd(m?num('vel')/196.85:num('vel')*196.85,m?1:0));if(val('vol')!=='')setv('vol',rnd(m?num('vol')/35.3147:num('vol')*35.3147,0));this.u=nu;this.drawRows()}}},
+ init(){this.u=val('units');this.drawRows()},reset(){this.u='met';this.rows=DEF();this.drawRows()},
+ drawRows(){const imp=val('units')==='imp';$('mTbl').innerHTML=`<thead><tr><th>Engine</th><th>Type</th><th class="n">Power (${imp?'HP':'kW'})</th><th class="n">Heat loss (%)</th><th class="noprint"></th></tr></thead><tbody>${this.rows.map((r,i)=>`<tr data-row="${i}"><td><input class="d" data-k="tag" value="${esc(r.tag)}" aria-label="Engine name"></td><td><select data-k="st" aria-label="Engine type"><option value="4" ${r.st==='4'?'selected':''}>Four-stroke diesel — 0.0020 kg/(kW·s)</option><option value="2" ${r.st==='2'?'selected':''}>Two-stroke diesel — 0.0023 kg/(kW·s)</option></select></td><td><input type="number" data-k="p" value="${r.p}" min="0" step="10" aria-label="Power"></td><td><input type="number" data-k="hl" value="${r.hl}" min="0" step="0.5" aria-label="Heat loss percent"></td><td class="act noprint">${this.rows.length>1?`<button type="button" data-del="${i}" aria-label="Remove engine">Remove</button>`:''}</td></tr>`).join('')}</tbody>`},
+ render(){
+  const imp=val('units')==='imp',FU=imp?'CFM':'m³/s',fq=q=>imp?fi(q*CFM):f(q,4),fq2=q=>imp?fi(q*CFM):f(q,2);
+  document.querySelectorAll('[data-u="t"]').forEach(e=>e.textContent=imp?'°F':'°C');document.querySelectorAll('[data-u="q"]').forEach(e=>e.textContent=FU);document.querySelectorAll('[data-u="v"]').forEach(e=>e.textContent=imp?'ft/min':'m/s');document.querySelectorAll('[data-u="vol"]').forEach(e=>e.textContent=imp?'ft³':'m³');
+  $('isoChip').dataset.set=imp?'dt:22.5':'dt:12.5';$('isoChip').textContent=imp?'ISO basis 22.5 °F':'ISO basis 12.5 K';$('rgT').min=imp?9:5;$('rgT').max=imp?45:25;
+  const dTin=Math.max(0.1,num('dt')),dT=imp?dTin*5/9:dTin,phio=Math.max(0,num('phio')),qb=Math.max(0,imp?num('qb')/CFM:num('qb')),nf=Math.max(1,Math.round(num('nf'))),vel=Math.max(0.1,imp?num('vel')/196.85:num('vel')),vol=val('vol')===''?0:(imp?num('vol')/35.3147:num('vol'));
+  const M=this.rows.map(r=>{const P=Math.max(0,(+r.p||0))*(imp?HPK:1),qc=P*MAD[r.st]/RHO,phi=P*Math.max(0,+r.hl||0)/100;return{...r,P,qc,phi}});
+  const Pt=M.reduce((a,m)=>a+m.P,0),qce=M.reduce((a,m)=>a+m.qc,0),qc=qce+qb,phie=M.reduce((a,m)=>a+m.phi,0),phi=phie+phio;
+  const gross=phi/(RHO*CP*dT),qh=Math.max(0,gross-0.4*qce-qb),Q1=qc+qh,Q2=1.5*qc,Q=Math.max(Q1,Q2),govA=Q1>=Q2;
+  const perFan=Q/nf,area=Q/vel,ach=vol>0?Q*3600/vol:0;
+  LAST={imp,FU,dT,dTin,phio,qb,nf,vel,vol,M,Pt,qce,qc,phie,phi,gross,qh,Q1,Q2,Q,govA,perFan,area,ach,fq,fq2};
+  const C=[];
+  if(!(Pt>0))C.push(['bad','Enter the engine power.']);
+  C.push(['ok',govA?`Check A governs: combustion air plus heat-evacuation air (${fq2(Q1)} ${FU}) is more than 1.5 × combustion air (${fq2(Q2)} ${FU}).`:`Check B governs: heat emission is low, so the 1.5 × combustion-air floor (${fq2(Q2)} ${FU}) is more than q_c + q_h (${fq2(Q1)} ${FU}).`]);
+  if(dT>12.5+1e-6)C.push(['warn',`A ${f(dT,1)} K rise is above the 12.5 K ISO design basis. With 35 °C outside air the engine room would reach about ${f(35+dT,0)} °C. Check equipment ratings and class requirements.`]);
+  else if(dT<12.5-1e-6)C.push(['info',`A ${f(dT,1)} K rise is tighter than the 12.5 K ISO basis, so it asks for more air. At 12.5 K the requirement would be ${fq2(Math.max(qc+Math.max(0,phi/(RHO*CP*12.5)-0.4*qce-qb),Q2))} ${FU}.`]);
+  if(M.some(m=>m.hl>12))C.push(['warn','A heat loss above about 12 % of shaft power is unusual for radiation to the room. Check that it is not the total heat rejected to cooling water and exhaust.']);
+  C.push(['info',`${nf} supply fan${nf>1?'s':''} at ${fq2(perFan)} ${FU} each (${fi(perFan*3600)} m³/h). Free opening area about ${imp?f(area*10.7639,1)+' ft²':f(area,2)+' m²'} at ${imp?fi(vel*196.85)+' ft/min':f(vel,1)+' m/s'}.${ach>0?` About ${f(ach,0)} air changes an hour.`:''}`]);
+  const st=worst(C);
+  setResult(st,imp?`${fi(Q*CFM)} CFM  ·  ${f(Q,2)} m³/s`:`${f(Q,4)} m³/s  ·  ${fi(Q*3600)} m³/h`,`${fi(Pt)} kW installed · heat to room ${f(phi,1)} kW · ΔT ${f(dT,1)} K · ${govA?'Check A':'Check B'} governs${imp?'':` · ${fi(Q*CFM)} CFM`}`,st==='bad'?'INPUT':st==='warn'?'CHECK ΔT':govA?'CHECK A':'CHECK B');
+  kpis([['Combustion air q_c',`${fq(qc)}`,FU],['Gross heat-removal',`${fq(gross)}`,FU],['Heat evacuation q_h',`${fq(qh)}`,FU],['Check A · q_c + q_h',`${fq(Q1)}`,FU+(govA?' · governs':'')],['Check B · 1.5 q_c',`${fq(Q2)}`,FU+(govA?'':' · governs')],['Required Q',`${fq(Q)}`,FU]]);
+  flags(C);
+  meter('cmp',[['Combustion air q_c',qc,`${fq2(qc)} ${FU}`,'var(--copper)'],['Gross heat-removal',gross,`${fq2(gross)} ${FU}`,'var(--steel)'],['Heat evacuation q_h',qh,`${fq2(qh)} ${FU}`,'var(--hot)'],['Check A · q_c + q_h',Q1,`${fq2(Q1)} ${FU}`,'var(--air)'],['Check B · 1.5 q_c',Q2,`${fq2(Q2)} ${FU}`,'var(--bad)'],['Required Q',Q,`${fq2(Q)} ${FU}`,'var(--ok)']]);
+  calcTbl('qTbl',['Combustion air',['Installed engine power','P',f(Pt,1),'kW',imp?`${f(Pt/HPK,1)} HP × 0.745699872`:`${M.length} engine${M.length>1?'s':''}`],['Engine combustion air','',f(qce,4),'m³/s','Σ P × m_ad / ρ'],['Boiler combustion air','q_b',f(qb,4),'m³/s','entered'],['Combustion air','q_c',f(qc,4),'m³/s','engines + boilers','hl'],'Heat evacuation',
+   ['Heat from engines','',f(phie,2),'kW','Σ P × heat loss %'],['Other heat','',f(phio,2),'kW','entered'],['Heat emission','Φ',f(phi,2),'kW',''],['Temperature rise','ΔT',f(dT,2),'K',imp?`${f(dTin,1)} °F × 5/9`:'entered'],['Gross heat-removal airflow','',f(gross,4),'m³/s','Φ / (1.13 × 1.01 × ΔT)'],['Credit for combustion air','',f(0.4*qce+qb,4),'m³/s','0.4 × q_c(engines) + q_b'],['Heat-evacuation airflow','q_h',f(qh,4),'m³/s','not less than 0','hl'],'Required airflow',
+   ['Check A','Q1',f(Q1,4),'m³/s','q_c + q_h'],['Check B','Q2',f(Q2,4),'m³/s','1.5 × q_c'],['Required ventilation','Q',f(Q,4),'m³/s',govA?'Check A governs':'Check B governs','hl'],['Required ventilation','',fi(Q*CFM),'CFM','× 2,118.88'],['Required ventilation','',fi(Q*3600),'m³/h','× 3,600'],['Mass flow','',f(Q*RHO,2),'kg/s','Q × ρ'],'Fans and openings',
+   ['Duty per supply fan','',f(perFan,3),'m³/s',`Q / ${nf}`],['Free opening area','',f(area,2),'m²',`Q / ${f(vel,1)} m/s`],...(vol>0?[['Air changes','',f(ach,1),'per hour','Q × 3,600 / volume']]:[])]);
+  $('bTbl').innerHTML=`<thead><tr><th>Engine</th><th>Type</th><th class="n">Power (kW)</th><th class="n">m_ad kg/(kW·s)</th><th class="n">q_c (m³/s)</th><th class="n">Heat loss %</th><th class="n">Φ (kW)</th></tr></thead><tbody>${M.map(m=>`<tr><td>${esc(m.tag)}</td><td>${m.st==='2'?'Two-stroke':'Four-stroke'}</td><td class="n">${f(m.P,1)}</td><td class="n">${MAD[m.st].toFixed(4)}</td><td class="n">${f(m.qc,4)}</td><td class="n">${f(+m.hl||0,1)}</td><td class="n">${f(m.phi,2)}</td></tr>`).join('')}${qb>0||phio>0?`<tr><td>Boilers and other sources</td><td>–</td><td class="n">–</td><td class="n">–</td><td class="n">${f(qb,4)}</td><td class="n">–</td><td class="n">${f(phio,2)}</td></tr>`:''}<tr class="tot"><td colspan="2">Total</td><td class="n">${f(Pt,1)}</td><td></td><td class="n">${f(qc,4)}</td><td></td><td class="n">${f(phi,2)}</td></tr></tbody>`;
+ },
+ summary(){const R=LAST;return [`${fi(R.Pt)} kW installed · heat to room ${f(R.phi,1)} kW · ΔT ${f(R.dT,1)} K`,`q_c ${f(R.qc,4)} m³/s · gross ${f(R.gross,4)} · q_h ${f(R.qh,4)} · Check A ${f(R.Q1,4)} · Check B ${f(R.Q2,4)}`,`Required Q = ${f(R.Q,4)} m³/s = ${fi(R.Q*CFM)} CFM = ${fi(R.Q*3600)} m³/h (${R.govA?'Check A':'Check B'} governs)`]}
+};
+$('mTbl').addEventListener('input',e=>{const tr=e.target.closest('[data-row]');if(!tr)return;const r=APP.rows[+tr.dataset.row],k=e.target.dataset.k;r[k]=k==='tag'||k==='st'?e.target.value:parseFloat(e.target.value)||0;render()});
+$('mTbl').addEventListener('change',e=>{if(e.target.tagName==='SELECT'){const tr=e.target.closest('[data-row]');APP.rows[+tr.dataset.row].st=e.target.value;render()}});
+$('mTbl').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;APP.rows.splice(+b.dataset.del,1);APP.drawRows();render()});
+$('addRow').addEventListener('click',()=>{if(APP.rows.length>=8)return;APP.rows.push({tag:'Generator engine '+APP.rows.length,st:'4',p:val('units')==='imp'?400:300,hl:6});APP.drawRows();render()});
+fig('sect',(W,H)=>{const R=LAST;if(!R)return'';
+  const wl=H*0.52,dk=H*0.3,keel=H-30,xl=W*0.08,xr=W*0.92,tt=keel-22; // hull section
+  const hp=`M${n1(xl)},${n1(dk)} L${n1(xl)},${n1(keel-26)} Q${n1(xl)},${n1(keel)} ${n1(xl+30)},${n1(keel)} L${n1(xr-30)},${n1(keel)} Q${n1(xr)},${n1(keel)} ${n1(xr)},${n1(keel-26)} L${n1(xr)},${n1(dk)}`;
+  let o=arrowDefs+`<defs><marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--copper)"/></marker></defs>`+Rc(0,0,W,H,'fill="var(--sky)"')+Rc(0,wl,W,H-wl,'fill="var(--sea)"');
+  o+=Pa(hp+' Z','fill="var(--paper)"')+Pa(hp+' Z',`fill="var(--hot)" opacity="${clamp((R.dT-5)/40,0.03,0.4).toFixed(2)}"`);
+  o+=Rc(xl,tt,xr-xl,keel-tt,'fill="var(--field)" stroke="var(--rule)"')+T((xl+xr)/2,keel-7,'double bottom','text-anchor="middle"');
+  // funnel / casing
+  const fx=W*0.62,fw=Math.min(70,W*0.13),ft=22;
+  o+=Rc(fx,ft,fw,dk-ft,'fill="var(--paper)" stroke="var(--hull)" stroke-width="3"')+Rc(fx+fw*0.36,ft-10,fw*0.28,dk-ft+10+ (tt-dk)*0.38,'fill="var(--steel)" opacity=".85"');
+  // supply fan + trunk
+  const sx=W*0.2,sw=Math.min(54,W*0.1);
+  o+=Rc(sx,dk-44,sw,44,'fill="var(--paper)" stroke="var(--hull)" stroke-width="3"')+Pa(`M${n1(sx-12)},${n1(dk-44)} Q${n1(sx+sw/2)},${n1(dk-70)} ${n1(sx+sw+12)},${n1(dk-44)}Z`,'fill="var(--hull)"');
+  o+=`<g class="anim" style="transform-origin:${n1(sx+sw/2)}px ${n1(dk-20)}px;animation:spin 1.6s linear infinite"><path d="M${n1(sx+sw/2-sw*0.38)},${n1(dk-20)} h${n1(sw*0.76)} M${n1(sx+sw/2)},${n1(dk-20-sw*0.3)} v${n1(sw*0.6)}" stroke="var(--air)" stroke-width="4" stroke-linecap="round"/></g>`+Ci(sx+sw/2,dk-20,3.5,'fill="var(--hull)"');
+  // deck and hull outline
+  o+=Ln(xl,dk,sx,dk,'stroke="var(--hull)" stroke-width="5"')+Ln(sx+sw,dk,fx,dk,'stroke="var(--hull)" stroke-width="5"')+Ln(fx+fw,dk,xr,dk,'stroke="var(--hull)" stroke-width="5"')+Pa(hp,'fill="none" stroke="var(--hull)" stroke-width="5" stroke-linejoin="round"');
+  o+=Ln(0,wl,xl-3,wl,'stroke="var(--deep)"')+Ln(xr+3,wl,W,wl,'stroke="var(--deep)"');
+  // engines
+  const n=Math.min(R.M.length,3),ew=Math.min((xr-xl)*0.5/n,150),eh=Math.min((tt-dk)*0.42,80),e0=W*0.38;
+  for(let i=0;i<n;i++){const ex=e0+i*(ew+10),ey=tt-eh;o+=Rc(ex,ey,ew,eh,'fill="var(--steel)" stroke="var(--hull-2)" rx="3"')+Rc(ex+6,ey-10,ew-12,10,'fill="var(--hull)"')+Array.from({length:Math.max(3,Math.floor(ew/22))},(_,k)=>Rc(ex+10+k*((ew-20)/Math.max(3,Math.floor(ew/22))),ey+8,6,eh*0.4,'fill="var(--hull-2)" opacity=".5"')).join('')+T(ex+ew/2,ey+eh-8,ew>70?R.M[i].tag.slice(0,Math.floor(ew/7)):'M'+(i+1),'text-anchor="middle" class="wht" style="fill:#fff;font-weight:600"')}
+  const ex1=e0+n*(ew+10)-10,ey=tt-eh;
+  // flows
+  const wS=clamp(3+R.Q*0.9,3,12),wC=clamp(2+R.qc*1.2,2,9),wH=clamp(2+R.qh*1.2,0,10);
+  o+=Ln(sx+sw/2,dk-76,sx+sw/2,dk-52,`stroke="var(--air)" stroke-width="${n1(wS)}" marker-end="url(#aha)"`);
+  o+=Pa(`M${n1(sx+sw/2)},${n1(dk+6)} L${n1(sx+sw/2)},${n1(tt-eh*0.5)} L${n1(e0-14)},${n1(tt-eh*0.5)}`,`stroke="var(--air)" stroke-width="${n1(wS*0.7)}" fill="none" stroke-dasharray="8 6" class="flow" marker-end="url(#aha)"`);
+  o+=Pa(`M${n1(e0+ew*0.5)},${n1(ey-12)} L${n1(e0+ew*0.5)},${n1(ey-34)} L${n1(fx+fw*0.5)},${n1(ey-34)} L${n1(fx+fw*0.5)},${n1(ft-14)}`,`stroke="var(--copper)" stroke-width="${n1(wC)}" fill="none" stroke-dasharray="7 5" class="flow" marker-end="url(#ahk)"`);
+  if(R.qh>0||true)o+=Pa(`M${n1(ex1+18)},${n1(tt-eh*0.5)} Q${n1(xr-30)},${n1(tt-eh)} ${n1(xr-34)},${n1(dk+36)} Q${n1(xr-38)},${n1(dk+12)} ${n1(fx+fw*0.84)},${n1(dk+10)} L${n1(fx+fw*0.84)},${n1(ft+4)}`,`stroke="var(--hot)" stroke-width="${n1(Math.max(2,wH))}" fill="none" stroke-dasharray="8 6" class="flow" marker-end="url(#ahh)"`);
+  // labels
+  o+=tag(sx+sw/2,dk-84,`supply Q ${R.fq2(R.Q)} ${R.FU}`)+T(sx+sw/2,dk-100,'35 °C outside','text-anchor="middle"');
+  o+=tag(Math.min(W-90,fx+fw*0.5),ft-22>12?ft-8:12,`exhaust gas`,'middle');
+  o+=tag(xl+10,tt-eh*0.5-18,`to engines q_c ${R.fq2(R.qc)}`,'start');
+  o+=tag(xr-8,dk+26,`heated air q_h ${R.fq2(R.qh)}`,'end');
+  o+=T(sx+sw+16,dk+20,`engine room about ${f(35+R.dT,1)} °C (ΔT ${f(R.dT,1)} K)`,'class="lbl"');
+  o+=T(xr-10,tt-8,`heat to room ${f(R.phi,1)} kW`,'text-anchor="end" class="lbl" style="fill:var(--hot)"');
+  if(R.M.length>3)o+=T(xr-10,tt-24,`+ ${R.M.length-3} more engine${R.M.length>4?'s':''}`,'text-anchor="end"');
+  return o});
+let CH=null;
+fig('chart',(W,H)=>{const R=LAST;if(!R)return'';const tu=R.imp?9/5:1,fu=R.imp?CFM:1,t0=5,t1=25;
+  const QA=t=>R.qc+Math.max(0,R.phi/(RHO*CP*t)-0.4*R.qce-R.qb),ymax=Math.max(QA(t0),R.Q2,R.Q)*1.12*fu||1;
+  const ax=axes(W,H,{x0:t0*tu,x1:t1*tu,y0:0,y1:ymax,xl:`Allowable temperature rise (${R.imp?'°F':'K'})`,yl:`Airflow (${R.FU})`,ml:R.imp?62:48});CH={ax,tu};
+  let o=ax.s+Rc(ax.X(12.5*tu),ax.mt,ax.X(t1*tu)-ax.X(12.5*tu),H-ax.mt-ax.mb,'fill="var(--warn-bg)" opacity=".55"')+T(ax.X(12.5*tu)+6,ax.mt+13,'above ISO basis','style="fill:var(--warn)"');
+  o+=Ln(ax.X(12.5*tu),ax.mt,ax.X(12.5*tu),H-ax.mb,'stroke="var(--warn)" stroke-dasharray="4 3"');
+  o+=Pl(curve(ax,x=>Math.max(QA(x/tu),R.Q2)*fu,t0*tu,t1*tu,80),'stroke="var(--ok)" stroke-width="5" opacity=".35"')+Pl(curve(ax,x=>QA(x/tu)*fu,t0*tu,t1*tu,80),'stroke="var(--air)" stroke-width="2"');
+  o+=Ln(ax.ml,ax.Y(R.Q2*fu),W-ax.mr,ax.Y(R.Q2*fu),'stroke="var(--bad)" stroke-width="1.4" stroke-dasharray="6 3"')+T(W-ax.mr-4,ax.Y(R.Q2*fu)+13,'1.5 q_c','text-anchor="end"')+Ln(ax.ml,ax.Y(R.qc*fu),W-ax.mr,ax.Y(R.qc*fu),'stroke="var(--copper)" stroke-width="1" stroke-dasharray="2 4"')+T(W-ax.mr-4,ax.Y(R.qc*fu)+13,'q_c','text-anchor="end"');
+  const px=ax.X(clamp(R.dT,t0,t1)*tu),py=ax.Y(R.Q*fu);
+  o+=Ln(px,py,px,H-ax.mb,'stroke="var(--copper)" stroke-dasharray="3 3"')+Ln(ax.ml,py,px,py,'stroke="var(--copper)" stroke-dasharray="3 3"')+Ci(px,py,7,'fill="var(--copper)" stroke="var(--paper)" stroke-width="2" class="grab"')+tag(clamp(px+50,ax.ml+60,W-60),clamp(py-14,ax.mt+26,H),`${R.fq2(R.Q)} ${R.FU}`);
+  return o});
+drag('chart',(x,y,ph)=>{if(!CH||ph==='up')return;const t=clamp(CH.ax.xi(x),5*CH.tu,25*CH.tu);setv('dt',Math.round(t*2)/2);render()});
+/* ---------- shared sheet behaviour ---------- */
+const TBF=['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const today=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
+const TBD={t_co:'',t_rev:'0',t_date:today,t_status:'For review',t_disc:APP.disc||'Marine'};
+const IDS=Object.keys(APP.ex);
+function save(){const o=store.get(APP.key)||{};[...TBF,...IDS].forEach(id=>{const el=$(id);if(el)o[id]=el.value});if(APP.getState)o.state=APP.getState();store.set(APP.key,o)}
+function load(){const o=store.get(APP.key)||{};if(o.t_co===String.fromCharCode(83,65,83,69,67))o.t_co='';TBF.forEach(id=>{$(id).value=o[id]!=null?o[id]:(TBD[id]||'')});IDS.forEach(id=>{const el=$(id);if(!el)return;el.value=o[id]!=null?o[id]:APP.ex[id];if(el.tagName==='SELECT'&&el.selectedIndex<0)el.value=APP.ex[id]});if(o.logo){$('logo').src=o.logo;$('logo').hidden=false;$('lgRm').hidden=false}if(APP.setState)APP.setState(o.state)}
+function applyWhen(){document.querySelectorAll('[data-when]').forEach(el=>{const [k,v]=el.dataset.when.split(':');el.hidden=!v.split(',').includes(val(k))})}
+function syncCtl(){document.querySelectorAll('[data-set]').forEach(b=>{const [k,v]=b.dataset.set.split(':');b.setAttribute('aria-pressed',String(val(k)===v||(parseFloat(val(k))===parseFloat(v)&&!isNaN(parseFloat(v)))))});document.querySelectorAll('[data-bind]').forEach(r=>{if(document.activeElement!==r)r.value=val(r.dataset.bind)})}
+function footer(){$('footDoc').textContent=[val('t_doc'),val('t_rev')&&('Rev '+val('t_rev')),val('t_date')].filter(Boolean).join(' · ')}
+function render(){applyWhen();try{APP.render()}catch(e){console.error(e)}syncCtl();redraw();save();footer()}
+const onEdit=e=>{const el=e.target;if(el.closest('[data-row]')||el.dataset.bind)return;if(IDS.includes(el.id)){if(APP.onField)APP.onField(el.id);render()}else if(TBF.includes(el.id)){save();footer()}};
+document.querySelector('.sheet').addEventListener('input',onEdit);
+document.querySelector('.sheet').addEventListener('change',e=>{if(e.target.tagName==='SELECT')onEdit(e)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;const [k,v]=b.dataset.set.split(':');$(k).value=v;if(APP.onField)APP.onField(k);render()});
+document.querySelectorAll('[data-bind]').forEach(r=>r.addEventListener('input',()=>{$(r.dataset.bind).value=r.value;if(APP.onField)APP.onField(r.dataset.bind);render()}));
+$('btnReset').addEventListener('click',()=>{IDS.forEach(id=>{$(id).value=APP.ex[id]});if(APP.reset)APP.reset();render();toast('Example restored. Title block kept.')});
+$('btnPdf').addEventListener('click',()=>{toast('Opening the print dialog — choose “Save as PDF”. If nothing opens, download the HTML file and print it from your browser.');try{window.print()}catch(e){}});
+$('btnCopy').addEventListener('click',async()=>{const head=`${document.querySelector('h1').textContent} — ${val('t_proj')} ${val('t_doc')} Rev ${val('t_rev')}`.replace(/\s+/g,' ').trim();let lines=[];try{lines=APP.summary()}catch(e){}
+  try{await navigator.clipboard.writeText([head,...lines].join('\n'));toast('Summary copied.')}catch(e){toast('Copy was blocked by the browser.')}});
+$('lgUp').addEventListener('click',()=>$('lgFile').click());
+$('lgFile').addEventListener('change',e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{$('logo').src=rd.result;$('logo').hidden=false;$('lgRm').hidden=false;const o=store.get(APP.key)||{};store.set(APP.key,{...o,logo:rd.result})};rd.readAsDataURL(fl)});
+$('lgRm').addEventListener('click',()=>{$('logo').hidden=true;$('logo').removeAttribute('src');$('lgRm').hidden=true;const o=store.get(APP.key)||{};delete o.logo;store.set(APP.key,o)});
+const setTheme=m=>{if(m==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',m);document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===m)));try{localStorage.setItem('marine_calc_theme',m)}catch(e){};setTimeout(redraw,30)};
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeSet)));
+try{const tm=localStorage.getItem('marine_calc_theme');if(tm)setTheme(tm)}catch(e){}
+if(APP.std)$('stdTbl').innerHTML=`<thead><tr><th>Reference</th><th>Title</th><th>Used for</th></tr></thead><tbody>${APP.std.map(s=>`<tr><td class="sym">${esc(s[0])}</td><td>${esc(s[1])}</td><td class="src">${esc(s[2])}</td></tr>`).join('')}</tbody>`;
+load();if(APP.init)APP.init();render();
+window.addEventListener('beforeprint',redraw);
+
+}
+</script>
+<script id="iph-naval-marine-integration">
+(function(){
+ try{document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme||'light';}catch(e){}
+ const logo=document.querySelector('.tb-co img.logo');
+ if(logo&&!logo.getAttribute('src')){logo.src='../assets/4.png';logo.alt='InhinyeroPH';logo.hidden=false;}
+ document.querySelectorAll('.bar-left a[href="index.html"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+   event.preventDefault();
+   try{parent.location.hash='calculators';}catch(e){location.hash='calculators';}
+  });
+ });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,802 @@
+<!doctype html>
+<html data-iph-layout="tool" data-iph-sheet="aeronautical" lang="en" data-theme="light">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V-n Diagram (Flight & Gust Envelope) — InhinyeroPH Aero</title>
+
+<style>
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#202A33; --ink-2:#586571; --rule:#E1E5E9; --field:#FFFFFF;
+  --navy:#16243a; --navy-ink:#FFFFFF; --accent:#9e2a2b; --accent-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+:root[data-theme="dark"]{
+  --ground:#192128; --paper:#202A33; --ink:#F4F6F8; --ink-2:#BCC5CC; --rule:#495865; --field:#28333D;
+  --navy:#12171B; --navy-ink:#FFFFFF; --accent:#efaaa2; --accent-soft:#15312F;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding:18px 16px 48px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:14px}
+.mono,.num,td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* Top toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar-left{display:flex;align-items:center;gap:8px}
+.bar-left a{font:600 12px var(--f-body);color:var(--accent);text-decoration:none;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--paper)}
+.bar-left a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+button{font:600 12px var(--f-body);border-radius:6px;padding:7px 11px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sw{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.sw-l{color:var(--ink-2);opacity:.65;cursor:pointer;user-select:none}
+.sw-l.on{color:var(--ink);opacity:1}
+button.sw-t{position:relative;width:40px;height:22px;padding:0;border-radius:11px;border:0;background:var(--navy);flex:none}
+button.sw-t::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+button.sw-t[aria-checked="true"]::after{transform:translateX(18px)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:18px}
+
+/* A4 Sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);border-top:3px solid var(--accent);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px 12px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:64px;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:3px}
+.tb-co input{border:0;background:transparent;width:100%;text-align:center;font:800 17px var(--f-mono);letter-spacing:.03em;color:var(--ink);padding:0}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.logo-ctl button{padding:2px 7px;font-size:10px}
+.tb-main{grid-column:span 2;padding:12px 16px;border-right:1px solid var(--ink);display:grid;gap:4px;align-content:center;min-width:0}
+.eyebrow{font:700 10.5px var(--f-body);letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+h1{font:800 22px/1.12 var(--f-display);font-stretch:82%;margin:0;letter-spacing:.005em}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:4px 8px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:last-of-type,.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 11.5px var(--f-mono);color:var(--ink)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--navy);color:var(--navy-ink);padding:6px 11px;border-left:5px solid var(--accent)}
+.sh b{font:700 14.5px var(--f-display);font-stretch:86%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+/* Inputs */
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+fieldset{border:1px solid var(--rule);margin:0;padding:9px 11px 11px;display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;min-width:0;align-content:start}
+legend{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding:0 5px}
+.f{display:grid;gap:3px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500;display:flex;justify-content:space-between;gap:6px}
+.f label .val-badge{font-family:var(--f-mono);color:var(--accent);font-weight:600}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f input[type=range]{padding:0;accent-color:var(--accent);cursor:pointer}
+
+/* SVG Stage */
+.svg-box{background:var(--field);border:1px solid var(--rule);border-radius:6px;padding:10px;display:grid;gap:8px}
+.svg-box svg{width:100%;height:auto;display:block;border-radius:4px}
+.svg-controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-top:4px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--ink-2)}
+.svg-controls label{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.svg-controls input[type=range]{width:140px;accent-color:var(--accent)}
+
+/* Result card */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--accent-soft)}
+.result.warn{border-color:var(--warn);background:var(--warn-bg)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:11px 14px 9px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 22px/1.12 var(--f-display);font-stretch:82%;color:var(--ink)}
+.desig small{display:block;font:500 12px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 15px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:4px 11px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.warn .stamp{color:var(--warn)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:600 16px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.kpi .v.ok{color:var(--ok)}.kpi .v.warn{color:var(--warn)}.kpi .v.bad{color:var(--bad)}
+.kpi .s{font-size:10.5px;color:var(--ink-2)}
+
+/* Tables & Notes */
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:9px 11px;border:1px solid var(--rule);border-left:3px solid var(--accent);display:grid;gap:4px;overflow-x:auto}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:660px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}
+  .tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}
+  .sheet{padding:14px 12px 18px}
+}
+@page{size:A4 portrait;margin:9mm 10mm}
+@media print{
+  :root:root{--ground:#fff;--paper:#fff;--ink:#16202c;--ink-2:#56606e;--rule:#cfd5de;--field:#FFFFFF;--navy:#16243a;--accent:#9e2a2b;--accent-soft:#FFFFFF;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;background:#fff;font-size:9pt}
+  .bar,.noprint,.logo-ctl,.svg-controls{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:10px}
+  section,fieldset,.result,.tb,.svg-box{break-inside:avoid}
+}
+</style>
+<link rel="stylesheet" media="screen" href="../assets/72.css">
+<style id="iph-aeronautical-palette">
+@media screen {
+html:root[data-iph-sheet] {
+ --ground:var(--ds-paper);--paper:var(--ds-surface);--ink:var(--ds-ink);--ink-2:var(--ds-secondary);
+ --rule:#c3baa2;--field:var(--ds-field);--navy:#16243a;--navy-ink:#f6eed6;
+ --accent:#9e2a2b;--accent-soft:#FFFFFF;
+}
+html:root[data-iph-sheet][data-theme="dark"] {
+ --ground:#16243a;--paper:#203149;--ink:#f6eed6;--ink-2:#d7d8cf;--rule:#52657b;--field:#23354b;
+ --navy:#2b4059;--accent:#efaaa2;--accent-soft:#2b4059;
+}
+html[data-iph-sheet] .tb-co .logo {background:transparent}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="bar-left">
+      <a href="index.html">← All Aero Tools</a>
+      <span class="chip ok">Phase 2 · Flight Mechanics</span>
+    </div>
+    <div class="btns">
+      <button id="btnPrint" type="button">Print / PDF</button>
+      <button id="btnOpen" type="button">Open JSON</button>
+      <button id="btnSave" class="pri" type="button">Save JSON</button>
+      <button id="btnCsv" type="button">Export CSV</button>
+      <button id="btnReset" type="button">Reset</button>
+      <div class="sw" role="group" aria-label="Theme">
+        <span class="sw-l" data-thset="dark">Dark</span>
+        <button type="button" class="sw-t" id="thSw" role="switch" aria-checked="true" aria-label="Light theme"></button>
+        <span class="sw-l" data-thset="light">Light</span>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="projFile" accept=".json,application/json" hidden>
+  <input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet">
+    <header class="tb">
+      <div class="tb-co">
+        <img id="logoImg" class="logo" alt="Logo" hidden>
+        <input id="t_co" value="InhinyeroPH" aria-label="Company">
+        <div class="logo-ctl noprint">
+          <button type="button" id="btnLogoUp">Upload logo</button>
+          <button type="button" id="btnLogoRm" hidden>Reset</button>
+        </div>
+      </div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Structural Load Factors & Gust Envelope</div>
+        <h1>V-n Diagram (Flight & Gust Envelope)</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="AERO-2026-01"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" value="CALC-AE-006"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev" value="A"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" value="Issued for Review"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep" value="Aero Eng."></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc" value="Aeronautical"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Design Inputs</b><span>Parameters &amp; operating conditions</span></div>
+      
+<div class="groups">
+  <fieldset>
+    <legend>Certification &amp; Wing Loading</legend>
+    <div class="f wide">
+      <label for="cat">FAR Certification Category</label>
+      <select id="cat">
+        <option value="far23_n">FAR 23 Normal (+3.8g / -1.52g)</option>
+        <option value="far23_u">FAR 23 Utility (+4.4g / -1.76g)</option>
+        <option value="far23_a">FAR 23 Acrobatic (+6.0g / -3.0g)</option>
+        <option value="far25">FAR 25 Transport (+2.5g / -1.0g)</option>
+      </select>
+    </div>
+    <div class="f"><label for="wt">Gross Weight W (lb)</label><input id="wt" type="number" step="100"></div>
+    <div class="f"><label for="area">Wing Area S (ft²)</label><input id="area" type="number" step="10"></div>
+    <div class="f"><label for="clpos">CL_max Positive</label><input id="clpos" type="number" step="0.1"></div>
+    <div class="f"><label for="clneg">CL_max Negative</label><input id="clneg" type="number" step="0.1"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Design Airspeeds (EAS, kt) &amp; Gusts</legend>
+    <div class="f"><label for="vc">Design Cruise Vc (kt)</label><input id="vc" type="number" step="5"></div>
+    <div class="f"><label for="vd">Design Dive Vd (kt)</label><input id="vd" type="number" step="5"></div>
+    <div class="f"><label for="cla">Lift-Curve Slope CLα (/rad)</label><input id="cla" type="number" step="0.2"></div>
+    <div class="f"><label for="mac">Mean Chord c̄ (ft)</label><input id="mac" type="number" step="0.5"></div>
+    <div class="f"><label for="uc">Cruise Gust Ude (ft/s)</label><input id="uc" type="number" step="5"></div>
+    <div class="f"><label for="ud">Dive Gust Ude (ft/s)</label><input id="ud" type="number" step="5"></div>
+  </fieldset>
+</div>
+
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Interactive Engineering Graphic</b><span id="svgSub">Live parametric SVG diagram</span></div>
+      <div class="svg-box">
+        
+<svg id="vnSvg" viewBox="0 0 800 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="V-n Flight Envelope">
+  <rect x="0" y="0" width="800" height="325" fill="var(--paper)"/>
+  <g id="vnGrid"></g>
+  <path id="vnPoly" fill="rgba(1,156,149,0.16)" stroke="#9e2a2b" stroke-width="2.6"/>
+  <g id="vnGusts"></g>
+  <g id="vnLabels"></g>
+  <line x1="65" y1="20" x2="65" y2="280" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="65" y1="280" x2="575" y2="280" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="320" y="310" text-anchor="middle" font-size="11" font-family="IBM Plex Sans" font-weight="600" fill="var(--ink)">Equivalent Airspeed — EAS (kt)</text>
+  <text x="18" y="150" text-anchor="middle" font-size="11" font-family="IBM Plex Sans" font-weight="600" fill="var(--ink)" transform="rotate(-90 18 150)">Load Factor (n, g)</text>
+  <rect x="592" y="20" width="194" height="260" rx="6" fill="var(--field)" stroke="var(--rule)"/>
+  <text x="606" y="42" font-size="11" font-family="Archivo" font-weight="800" fill="var(--accent)" letter-spacing="1">V-n CRITICAL SPEEDS</text>
+  <g id="vnHud" font-family="IBM Plex Mono" font-size="11" fill="var(--ink)"></g>
+</svg>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Calculation Results &amp; Breakdown</b><span id="resSub">Real-time evaluation</span></div>
+      <div id="resultBox"></div>
+      <div class="tblwrap"><table id="resTbl"></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>4 · Method, Equations &amp; Engineering Notes</b><span>Standards &amp; assumptions</span></div>
+      <div class="formula" id="formulaBox"></div>
+      <ul class="notes">
+<li><b>Maneuvering Speed ($V_A$):</b> $V_A = V_{S1}\sqrt{n_{\max}}$. Below $V_A$, the wing stalls aerodynamically before reaching the structural limit load factor $n_{\max}$.</li>
+<li><b>FAR 23 / 25 Gust Load Factor:</b> $n_{\text{gust}} = 1 \pm \frac{K_g U_{de} V C_{L\alpha}}{498 (W/S)}$ (with $V$ in kt EAS, $U_{de}$ in ft/s, $W/S$ in psf), where mass ratio $\mu_g = \frac{2(W/S)}{\rho \bar{c} C_{L\alpha} g}$ and $K_g = \frac{0.88\mu_g}{5.3 + \mu_g}$.</li>
+<li><b>Ultimate Load Factor:</b> Structural ultimate strength requires $1.5 \times$ limit load factor without failure (FAR 23.303 / 25.303).</li>
+</ul>
+    </section>
+
+    <div class="foot">
+      <span id="footDoc"></span>
+      <span>InhinyeroPH · Aeronautical Engineering Toolbox</span>
+    </div>
+  </article>
+</div>
+<script>
+
+const $ = id => document.getElementById(id);
+const fmt = (v, d=2) => (v==null || !isFinite(v)) ? '—' : Number(v).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const today = new Date().toISOString().slice(0,10);
+
+let toastTimer;
+function toast(msg){
+  const el = $('toast'); if(!el) return;
+  el.textContent = msg; clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ el.textContent=''; }, 2600);
+}
+
+// Theme toggle
+function applyTheme(m){
+  document.documentElement.setAttribute('data-theme', m);
+  const sw = $('thSw');
+  if(sw) sw.setAttribute('aria-checked', String(m==='light'));
+  document.querySelectorAll('[data-thset]').forEach(e=>e.classList.toggle('on', e.dataset.thset===m));
+  try{ localStorage.setItem('inhinyero-aero-theme', m); }catch(e){}
+}
+function initCommon(appId, defaults, onCalc){
+  // Theme
+  let savedTheme = 'light';
+  try{ savedTheme = localStorage.getItem('inhinyero-aero-theme') || 'light'; }catch(e){}
+  applyTheme(savedTheme);
+  $('thSw').onclick = () => applyTheme($('thSw').getAttribute('aria-checked')==='true' ? 'dark' : 'light');
+  document.querySelectorAll('[data-thset]').forEach(e => e.onclick = () => applyTheme(e.dataset.thset));
+
+  // Logo upload
+  const LS_LOGO = 'inhinyero-aero-logo';
+  function setLogo(src){
+    const img = $('logoImg'), txt = $('t_co'), rm = $('btnLogoRm');
+    if(src){ img.src = src; img.hidden = false; txt.hidden = true; rm.hidden = false; }
+    else { img.hidden = true; txt.hidden = false; rm.hidden = true; }
+  }
+  try{ const l = localStorage.getItem(LS_LOGO); if(l) setLogo(l); }catch(e){}
+  $('btnLogoUp').onclick = () => $('logoFile').click();
+  $('btnLogoRm').onclick = () => { try{localStorage.removeItem(LS_LOGO);}catch(e){} setLogo(null); toast('Logo reset'); };
+  $('logoFile').onchange = e => {
+    const f = e.target.files && e.target.files[0]; e.target.value=''; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { setLogo(rd.result); try{localStorage.setItem(LS_LOGO, rd.result);}catch(ex){} toast('Logo updated'); };
+    rd.readAsDataURL(f);
+  };
+
+  // Load saved inputs or defaults
+  const LS_KEY = 'inhinyero-aero-' + appId;
+  const allIds = Object.keys(defaults);
+  function applyObj(obj){
+    allIds.forEach(k => { const el = $(k); if(el && obj[k] != null) el.value = obj[k]; });
+  }
+  function readObj(){
+    const o = {}; allIds.forEach(k => { const el = $(k); if(el) o[k] = el.value; }); return o;
+  }
+  let initial = {...defaults};
+  try{ const sv = JSON.parse(localStorage.getItem(LS_KEY)); if(sv) initial = {...initial, ...sv}; }catch(e){}
+  if(!initial.t_date) initial.t_date = today;
+  applyObj(initial);
+
+  function update(){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(readObj())); }catch(e){}
+    const fdoc = $('footDoc');
+    if(fdoc) fdoc.textContent = [$('t_doc').value, $('t_rev').value && ('Rev. '+$('t_rev').value), $('t_date').value].filter(Boolean).join(' · ') || appId;
+    onCalc();
+  }
+  document.addEventListener('input', e => { if(allIds.includes(e.target.id)) update(); });
+  document.addEventListener('change', e => { if(allIds.includes(e.target.id)) update(); });
+
+  $('btnPrint').onclick = () => window.print();
+  $('btnReset').onclick = () => { applyObj({...defaults, t_date: today}); update(); toast('Defaults restored'); };
+  $('btnSave').onclick = () => {
+    const data = {app: appId, saved: new Date().toISOString(), values: readObj()};
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = ($('t_doc').value || appId).replace(/[^\w.-]+/g,'_') + '.json';
+    a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    toast('Project JSON saved');
+  };
+  $('btnOpen').onclick = () => $('projFile').click();
+  $('projFile').onchange = e => {
+    const f = e.target.files && e.target.files[0]; e.target.value=''; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const d = JSON.parse(rd.result);
+        if(d && d.values){ applyObj(d.values); update(); toast('Project loaded'); }
+        else toast('Invalid project file');
+      }catch(ex){ toast('Could not read JSON file'); }
+    };
+    rd.readAsText(f);
+  };
+  $('btnCsv').onclick = () => {
+    if(!window.__csvRows || !window.__csvRows.length){ toast('No table data to export'); return; }
+    const escCsv = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
+    const csv = '\uFEFF' + window.__csvRows.map(r => r.map(escCsv).join(',')).join('\r\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = ($('t_doc').value || appId).replace(/[^\w.-]+/g,'_') + '.csv';
+    a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    toast('CSV exported');
+  };
+
+  update();
+}
+
+
+const CATS = {
+  far23_n:{npos:3.8, nneg:-1.52, name:'FAR 23 Normal'},
+  far23_u:{npos:4.4, nneg:-1.76, name:'FAR 23 Utility'},
+  far23_a:{npos:6.0, nneg:-3.0,  name:'FAR 23 Acrobatic'},
+  far25:  {npos:2.5, nneg:-1.0,  name:'FAR 25 Transport'}
+};
+const DEFAULTS = {
+  t_proj:'AERO-2026-01', t_doc:'CALC-AE-006', t_rev:'A', t_date:today, t_status:'Issued for Review',
+  t_prep:'Aero Eng.', t_chk:'', t_appr:'', t_disc:'Aeronautical', t_co:'InhinyeroPH',
+  cat:'far23_n', wt:'2550', area:'174', clpos:'1.6', clneg:'1.1',
+  vc:'130', vd:'165', cla:'4.8', mac:'4.9', uc:'50', ud:'25'
+};
+
+function calc(){
+  const g = id => parseFloat($(id).value)||0;
+  const c = CATS[$('cat').value] || CATS.far23_n;
+  const W = Math.max(200, g('wt')), S = Math.max(20, g('area')), WS = W / S;
+  const clp = Math.max(0.5, g('clpos')), cln = Math.max(0.4, g('clneg'));
+  const Vc = Math.max(50, g('vc')), Vd = Math.max(Vc+10, g('vd'));
+  const cla = Math.max(2, g('cla')), mac = Math.max(1, g('mac'));
+  const Uc = Math.max(0, g('uc')), Ud = Math.max(0, g('ud'));
+
+  const rho0 = 0.0023769, kt2fps = 1.68781;
+  const Vs1 = Math.sqrt(2*WS / (rho0 * clp)) / kt2fps;
+  const Vs_neg = Math.sqrt(2*WS / (rho0 * cln)) / kt2fps;
+  const Va = Vs1 * Math.sqrt(c.npos);
+  const Vg_neg = Vs_neg * Math.sqrt(Math.abs(c.nneg));
+
+  const mu_g = (2 * WS) / (rho0 * mac * cla * 32.174);
+  const Kg = (0.88 * mu_g) / (5.3 + mu_g);
+  const dnc = (Kg * Uc * Vc * cla) / (498 * WS);
+  const dnd = (Kg * Ud * Vd * cla) / (498 * WS);
+  const nGustPosC = 1 + dnc, nGustNegC = 1 - dnc;
+  const nGustPosD = 1 + dnd, nGustNegD = 1 - dnd;
+  const maxEnvN = Math.max(c.npos, nGustPosC, nGustPosD);
+  const gustCritical = nGustPosC > c.npos || nGustPosD > c.npos;
+
+  $('resultBox').innerHTML = `
+    <div class="result ${gustCritical?'warn':''}">
+      <div class="res-head">
+        <div>
+          <div class="res-label">${c.name} · Wing Loading W/S = ${fmt(WS,1)} psf</div>
+          <div class="desig">Vs1 = ${fmt(Vs1,1)} kt · Va = ${fmt(Va,1)} kt · Max Limit = +${fmt(maxEnvN,2)}g
+            <small>Gust Factor Kg = ${fmt(Kg,3)} (μg = ${fmt(mu_g,1)}) · ${gustCritical?'Gust load exceeds maneuver limit at Vc!':'Maneuver envelope governs positive limit.'}</small>
+          </div>
+        </div>
+        <div class="stamp">${gustCritical?'GUST CRITICAL':'MANEUVER GOV'}</div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="k">1g Stall (Vs1)</span><span class="v">${fmt(Vs1,1)} kt</span><span class="s">EAS</span></div>
+        <div class="kpi"><span class="k">Maneuvering (Va)</span><span class="v ok">${fmt(Va,1)} kt</span><span class="s">@ +${c.npos}g</span></div>
+        <div class="kpi"><span class="k">Cruise Gust (+n)</span><span class="v ${nGustPosC>c.npos?'warn':''}">+${fmt(nGustPosC,2)}g</span><span class="s">-${fmt(Math.abs(nGustNegC),2)}g @ Vc</span></div>
+        <div class="kpi"><span class="k">Ultimate Load</span><span class="v">+${fmt(maxEnvN*1.5,2)}g</span><span class="s">1.5 × Limit</span></div>
+        <div class="kpi"><span class="k">Dive Speed (Vd)</span><span class="v">${fmt(Vd,0)} kt</span><span class="s">Gust +${fmt(nGustPosD,2)}g</span></div>
+      </div>
+    </div>`;
+
+  const rows = [
+    ['1g Positive Stall (Vs1)', fmt(Vs1,1)+' kt EAS', '+1.00 g'],
+    ['Design Maneuvering (Va)', fmt(Va,1)+' kt EAS', `+${fmt(c.npos,2)} g`],
+    ['Negative Limit Corner (Vg)', fmt(Vg_neg,1)+' kt EAS', `${fmt(c.nneg,2)} g`],
+    ['Design Cruise (Vc)', fmt(Vc,0)+' kt EAS', `Gust: +${fmt(nGustPosC,2)}g / ${fmt(nGustNegC,2)}g`],
+    ['Design Dive (Vd)', fmt(Vd,0)+' kt EAS', `Gust: +${fmt(nGustPosD,2)}g / ${fmt(nGustNegD,2)}g`],
+    ['Structural Ultimate (+ / -)', `+${fmt(maxEnvN*1.5,2)} g`, `${fmt(Math.min(c.nneg,nGustNegC)*1.5,2)} g`]
+  ];
+  $('resTbl').innerHTML = `<thead><tr><th>V-n Envelope Point</th><th class="n">Airspeed / Limit</th><th>Load Factor</th></tr></thead><tbody>` +
+    rows.map((r,i)=>`<tr class="${i===1?'hl':''}"><td>${r[0]}</td><td class="n mono">${r[1]}</td><td class="mono">${r[2]}</td></tr>`).join('') + `</tbody>`;
+  window.__csvRows = [['Point','Airspeed_Limit','Load_Factor'], ...rows];
+
+  $('formulaBox').innerHTML = [
+    `Vs1 = √(2·(W/S) / (ρ0·CLmax)) = ${fmt(Vs1,1)} kt   |   Va = Vs1·√(n_max) = ${fmt(Va,1)} kt`,
+    `μg = 2(W/S)/(ρ0·c̄·CLα·g) = ${fmt(mu_g,2)}   |   Kg = 0.88·μg/(5.3+μg) = ${fmt(Kg,3)}`,
+    `n_gust(Vc) = 1 ± (Kg·Uc·Vc·CLα)/(498·W/S) = 1 ± ${fmt(dnc,2)}g`
+  ].map(s=>`<div>${s}</div>`).join('');
+
+  // Draw V-n SVG
+  const vMax = Vd * 1.12;
+  const nMax = Math.ceil(Math.max(maxEnvN, c.npos) + 1);
+  const nMin = Math.floor(Math.min(c.nneg, nGustNegC) - 1);
+  const X = v => 65 + (v / vMax) * 510;
+  const Y = n => 280 - ((n - nMin) / (nMax - nMin)) * 260;
+
+  let grid = '';
+  for(let n=nMin; n<=nMax; n++){
+    const y = Y(n);
+    grid += `<line x1="65" y1="${y}" x2="575" y2="${y}" stroke="${n===0?'var(--ink-2)':'var(--rule)'}" stroke-width="${n===0?1.2:0.8}"/>`;
+    grid += `<text x="58" y="${y+3}" text-anchor="end" font-size="9.5" font-family="IBM Plex Mono" fill="var(--ink-2)">${n}g</text>`;
+  }
+  for(let i=0;i<=5;i++){
+    const v = vMax*i/5, x = X(v);
+    grid += `<line x1="${x}" y1="20" x2="${x}" y2="280" stroke="var(--rule)" stroke-width="0.8"/>`;
+    grid += `<text x="${x}" y="294" text-anchor="middle" font-size="9.5" font-family="IBM Plex Mono" fill="var(--ink-2)">${Math.round(v)}</text>`;
+  }
+  $('vnGrid').innerHTML = grid;
+
+  // Build maneuver polygon path
+  let dPath = `M ${X(0).toFixed(1)} ${Y(0).toFixed(1)} `;
+  for(let i=1;i<=20;i++){
+    const v = Va * i / 20;
+    const n = Math.min(c.npos, Math.pow(v/Vs1, 2));
+    dPath += `L ${X(v).toFixed(1)} ${Y(n).toFixed(1)} `;
+  }
+  dPath += `L ${X(Vd).toFixed(1)} ${Y(c.npos).toFixed(1)} L ${X(Vd).toFixed(1)} ${Y(0).toFixed(1)} L ${X(Vc).toFixed(1)} ${Y(c.nneg).toFixed(1)} `;
+  for(let i=15;i>=0;i--){
+    const v = Vg_neg * i / 15;
+    const n = -Math.min(Math.abs(c.nneg), Math.pow(v/Vs_neg, 2));
+    dPath += `L ${X(v).toFixed(1)} ${Y(n).toFixed(1)} `;
+  }
+  dPath += 'Z';
+  $('vnPoly').setAttribute('d', dPath);
+
+  $('vnGusts').innerHTML = `
+    <line x1="${X(0)}" y1="${Y(1)}" x2="${X(Vc)}" y2="${Y(nGustPosC)}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <line x1="${X(Vc)}" y1="${Y(nGustPosC)}" x2="${X(Vd)}" y2="${Y(nGustPosD)}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <line x1="${X(0)}" y1="${Y(1)}" x2="${X(Vc)}" y2="${Y(nGustNegC)}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <line x1="${X(Vc)}" y1="${Y(nGustNegC)}" x2="${X(Vd)}" y2="${Y(nGustNegD)}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+  `;
+
+  $('vnLabels').innerHTML = `
+    <circle cx="${X(Va)}" cy="${Y(c.npos)}" r="4.5" fill="#9e2a2b" stroke="#fff" stroke-width="1.5"/>
+    <text x="${X(Va)}" y="${Y(c.npos)-8}" text-anchor="middle" font-size="10" font-family="IBM Plex Mono" font-weight="700" fill="#9e2a2b">Va (${fmt(Va,0)})</text>
+    <circle cx="${X(Vc)}" cy="${Y(nGustPosC)}" r="4" fill="#d97706"/>
+    <text x="${X(Vc)}" y="${Y(nGustPosC)-7}" text-anchor="middle" font-size="9.5" font-family="IBM Plex Mono" font-weight="700" fill="#d97706">Gust Vc (+${fmt(nGustPosC,1)}g)</text>
+    <circle cx="${X(Vd)}" cy="${Y(c.npos)}" r="4" fill="#b42a2a"/>
+    <text x="${X(Vd)-4}" y="${Y(c.npos)+14}" text-anchor="end" font-size="10" font-family="IBM Plex Mono" font-weight="700" fill="#b42a2a">Vd (${fmt(Vd,0)})</text>
+  `;
+
+  $('vnHud').innerHTML = `
+    <text x="606" y="68" fill="var(--ink-2)" font-size="9.5">CATEGORY</text>
+    <text x="606" y="83" font-weight="700">${c.name}</text>
+    <text x="606" y="108" fill="var(--ink-2)" font-size="9.5">LIMIT LOADS</text>
+    <text x="606" y="123" font-weight="600">+${c.npos}g / ${c.nneg}g</text>
+    <text x="606" y="148" fill="var(--ink-2)" font-size="9.5">KEY SPEEDS (EAS)</text>
+    <text x="606" y="164">Vs1 = ${fmt(Vs1,1)} kt</text>
+    <text x="606" y="179" fill="var(--accent)" font-weight="600">Va  = ${fmt(Va,1)} kt</text>
+    <text x="606" y="194">Vc  = ${fmt(Vc,0)} kt</text>
+    <text x="606" y="209">Vd  = ${fmt(Vd,0)} kt</text>
+    <text x="606" y="236" fill="#d97706" font-size="9.5" font-weight="700">GUST ENVELOPE</text>
+    <text x="606" y="252" fill="#d97706">+${fmt(nGustPosC,2)}g / ${fmt(nGustNegC,2)}g</text>
+  `;
+}
+
+initCommon('vn-diagram', DEFAULTS, calc);
+
+</script>
+<script id="iph-aeronautical-integration">
+(function(){
+ try{document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme||'light';}catch(e){}
+ const logo=document.querySelector('.tb-co img.logo');
+ if(logo&&!logo.getAttribute('src')){logo.src='../assets/4.png';logo.alt='InhinyeroPH';logo.hidden=false;}
+ document.querySelectorAll('.bar-left a[href="index.html"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+   event.preventDefault();
+   try{parent.location.hash='calculators';}catch(e){location.hash='calculators';}
+  });
+ });
+})();
+</script>
+</body>
+</html>

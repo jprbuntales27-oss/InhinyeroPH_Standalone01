@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-iph><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>Concrete Column Calculator | Engineering Tools</title>
+<style>
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. */
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#DCE8F8;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#15312F;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#344B70; --copper-soft:#1B3550;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#18364F; --sel-line:#5fd18e; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding:20px 16px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:0}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#FFFFFF;font-size:11px;text-align:center}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.pg{display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-meta .v span{font-size:12px}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+
+section{display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0;align-content:start}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.selhint{font-size:11.5px;color:var(--ink-2)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+.src{color:var(--ink-2);font-size:11px}
+tr.fail td{background:var(--bad-bg)}
+tr.fail td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+tr.gov td{background:var(--sel)}
+tr.gov td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+td.bad{color:var(--bad);font-weight:700}
+#lcTbl td{padding:3px 4px;vertical-align:middle}
+#lcTbl input{width:100%;min-width:64px;font:500 12.5px var(--f-mono);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:4px 6px;text-align:right}
+#lcTbl td.ix{font:600 12px var(--f-mono);color:var(--ink-2);width:28px}
+#lcTbl td.act{width:40px;text-align:right}
+td .del{padding:2px 8px;font-size:11px}
+.lcbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.lcbar button{padding:4px 10px;font-size:11.5px}
+
+/* result */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .v.bad{color:var(--bad)}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+
+section>*,.pg>*,.fig>*{min-width:0}
+.figs{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:12px;align-items:start}
+.fig{border:1px solid var(--rule);padding:8px 10px;display:grid;gap:4px;min-width:0}
+.fig .cap{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.fig svg{display:block;width:100%;height:auto}
+.fig .src{line-height:1.35}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto;white-space:pre;margin:0}
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.empty{padding:18px;border:1.5px dashed var(--rule);color:var(--ink-2);text-align:center;font-size:12.5px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:620px){
+  .groups,.figs{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  .desig{font-size:20px}
+}
+
+/* ---------- PRINT: A4, colour exact, light tokens forced ---------- */
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+    --navy:#344B70; --copper:#344B70; --copper-soft:#DCE8F8;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#FFFFFF}
+  .wrap{max-width:none;gap:0}
+  .bar,.tabs,.toast,.noprint,td .del,.screen-only{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:7px}
+  .pg{gap:7px}
+  .pb{break-before:page}
+  .res-label{display:none!important}
+  section{gap:4px}
+  section,fieldset,.result,.tb,tr,.fig{break-inside:avoid}
+  .groups{grid-template-columns:1fr 1fr;gap:6px}
+  .gcol{gap:6px}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.6pt;line-height:1.25}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  #lcTbl input{background:transparent;border:0;padding:0;font-size:8.4pt}
+  #lcTbl td{padding:2px 5px}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:2px 5px}
+  th{font-size:7pt}
+  .src{font-size:7.4pt}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input,.tb-co .co{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  .tb-main{padding:6px 12px;gap:2px}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input,.tb-f span{font-size:8.6pt}
+  .res-head{padding:5px 12px 4px}
+  .desig{font-size:17pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .v{font-size:11.5pt}
+  .kpi .s{font-size:7pt}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .flags{gap:3px}
+  .flags li{padding:2px 6px;font-size:7.4pt;line-height:1.3}
+  .notes{font-size:8.5pt;gap:3px}
+  .formula{font-size:7.4pt;padding:5px 8px;gap:1px}
+  .fig .cap{font-size:7.5pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+</style>
+<link rel="stylesheet" href="../assets/3.css">
+<link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" href="../assets/1.css">
+<script>window.IPH_TOOL={"id":"concrete-column","name":"Concrete Column Calculator","categoryName":"Structural"};</script>
+<script src="../assets/6.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/5.js"></script>
+<script src="../assets/14.js"></script>
+<script src="../assets/17.js"></script>
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a>
+    <div class="iph-tool-label">Concrete Column Calculator</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details></div></div>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint">Fill in the column; the sheet re-checks as you type. Inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg sc-unit-controls" role="group" aria-label="Worksheet units"><button type="button" data-struct-unit="us" aria-pressed="true" title="in., psi, kips, kip-ft">US customary</button><button type="button" data-struct-unit="si" aria-pressed="false" title="mm, MPa, kN, kN·m">SI</button></div>
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnPdf" class="pri" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCalc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tabLog" aria-selected="false">Calc log</button>
+    <button type="button" role="tab" id="tabVer" aria-selected="false">Verification <span class="cnt" id="verCount"></span></button>
+    <button type="button" role="tab" id="scStructTabDb" aria-controls="scStructDb" aria-selected="false">Database</button>
+    <button type="button" role="tab" id="scStructTabMto" aria-controls="scStructMto" aria-selected="false">MTO</button>
+  </div>
+  <p class="sc-unit-basis">SI units apply to input fields and the results tables. Diagrams, calculation logs, and verification examples use the original US customary units.</p>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+   <div class="pg" id="p1">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Reinforced concrete column · ACI 318-19</div>
+        <h1>Concrete Column Calculation</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-C-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Issued for</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Column data</b><span>Design inputs · in., psi, kips, kip-ft</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Column</legend>
+            <div class="f wide"><label for="tag">Column mark</label><input id="tag" placeholder="e.g. C1, grid B-3" maxlength="60"></div>
+            <div class="f wide"><label for="type">Column type</label><select id="type"><option value="rect">Rectangular, tied</option><option value="circ">Circular, tied</option><option value="spiral">Circular, spiral</option></select></div>
+            <div class="f" data-show="rect"><label for="b">Width b (in.)</label><input id="b" type="number" step="1" min="1"></div>
+            <div class="f"><label for="h" id="hLbl">Depth h (in.), plane of bending</label><input id="h" type="number" step="1" min="1"></div>
+            <div class="f"><label for="fc">f′c (psi)</label><input id="fc" type="number" step="500" min="1000"></div>
+            <div class="f"><label for="fy">Rebar grade</label><select id="fy"><option value="40">Grade 40</option><option value="60">Grade 60</option><option value="80">Grade 80</option><option value="100">Grade 100</option></select></div>
+            <div class="f"><label for="cover">Clear cover to ties (in.)</label><input id="cover" type="number" step="0.25" min="0"></div>
+            <div class="f"><label for="agg">Max. aggregate (in.)</label><input id="agg" type="number" step="0.25" min="0"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Reinforcement</legend>
+            <div class="f"><label for="bar">Longitudinal bars</label><select id="bar"></select></div>
+            <div class="f" data-show="circ"><label for="n">Number of bars</label><input id="n" type="number" step="1" min="3"></div>
+            <div class="f" data-show="rect"><label>Bars in total</label><div class="ro" id="nOut"></div></div>
+            <div class="f" data-show="rect"><label for="nb">Bars / face along b</label><input id="nb" type="number" step="1" min="2"></div>
+            <div class="f" data-show="rect"><label for="nh">Bars / face along h</label><input id="nh" type="number" step="1" min="2"></div>
+            <div class="f wide noprint" data-show="rect"><span class="selhint">Bars per face include the corner bars.</span></div>
+            <div class="f"><label for="tie" id="tieLbl">Tie bar</label><select id="tie"><option>#3</option><option>#4</option><option>#5</option></select></div>
+            <div class="f"><label for="s" id="sLbl">Tie spacing (in.)</label><input id="s" type="number" step="0.5" min="0.5"></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Slenderness</legend>
+            <div class="f"><label for="frame">Frame</label><select id="frame"><option value="nonsway">Nonsway (braced)</option><option value="sway">Sway (unbraced)</option></select></div>
+            <div class="f"><label for="lu">Unsupported length lu (ft)</label><input id="lu" type="number" step="0.5" min="0"></div>
+            <div class="f"><label for="k">Effective length factor k</label><input id="k" type="number" step="0.05" min="0"></div>
+            <div class="f"><label for="bdns">βdns (sustained / total axial)</label><input id="bdns" type="number" step="0.05" min="0" max="1"></div>
+            <div class="f wide"><label for="ei">Effective stiffness (EI)eff</label><select id="ei"><option value="b">(0.2EcIg + EsIse) / (1 + βdns)</option><option value="a">0.4EcIg / (1 + βdns)</option></select></div>
+            <div class="f wide" data-show="nonsway"><label for="trans">Transverse load between the supports</label><select id="trans"><option value="no">No · Cm = 0.6 − 0.4(M1/M2)</option><option value="yes">Yes · Cm = 1.0</option></select></div>
+            <div class="f wide" data-show="sway"><label for="dsMode">Sway magnifier δs from</label><select id="dsMode"><option value="q">Stability index Q · δs = 1 / (1 − Q)</option><option value="sum">Storey sums · δs = 1 / (1 − ΣPu / 0.75ΣPc)</option></select></div>
+            <div class="f" data-show="q"><label for="Q">Stability index Q</label><input id="Q" type="number" step="0.01" min="0"></div>
+            <div class="f" data-show="sum"><label for="sumPu">ΣPu of the storey (kips)</label><input id="sumPu" type="number" step="10" min="0"></div>
+            <div class="f" data-show="sum"><label for="sumPc">ΣPc of the storey (kips)</label><input id="sumPc" type="number" step="10" min="0"></div>
+            <div class="f" data-show="sway"><label>Sway magnifier δs</label><div class="ro" id="dsOut"></div></div>
+            <div class="f wide noprint"><span class="selhint">Nonsway columns may use k = 1.0. For sway frames take k from the alignment chart or ACI R6.2.5. lu = 0 skips the slenderness check.</span></div>
+          </fieldset>
+          <fieldset style="grid-template-columns:1fr">
+            <legend>Factored loads</legend>
+            <div class="tblwrap"><table id="lcTbl"></table></div>
+            <div class="lcbar noprint"><button type="button" id="btnAddLc">+ Load case</button><span class="selhint" id="lcHint"></span></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Result</b><span id="resSub">Governing ratio over strength and detailing</span></div>
+      <div id="result"></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Strength with second-order moments</b><span id="strSub"></span></div>
+      <div class="tblwrap"><table id="strTbl"></table></div>
+      <div class="src">Pu in kips; moments in kip-ft. M1st is the larger first-order end moment and φMn the design strength at the same Pu. Ratio = the larger of Mc/φMn and Pu/φPn,max. Mc/M1st may not exceed 1.4 (§6.2.6). Columns within the §6.2.5.1 limit use first-order moments.</div>
+    </section>
+
+    <section>
+      <div class="sh"><b>4 · Reinforcement and detailing</b><span>ACI 318-19 Chapters 10 and 25</span></div>
+      <div class="tblwrap"><table id="detTbl"></table></div>
+    </section>
+   </div>
+
+   <div class="pg pb" id="p2">
+    <section>
+      <div class="sh"><b>5 · Section and interaction diagram</b><span id="figSub"></span></div>
+      <div class="figs">
+        <div class="fig"><div class="cap">Section</div><div id="secFig"></div><div class="src" id="secCap"></div></div>
+        <div class="fig"><div class="cap">P–M interaction</div><div id="pmFig"></div><div class="src">Open circles are the first-order moments and filled circles the magnified moments Mc of each load case. The design curve is cut off at φPn,max.</div></div>
+      </div>
+    </section>
+    <section>
+      <div class="subh"><b>Flags and notes</b><span></span></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+    <div class="foot"><span id="footDoc"></span><span>For preliminary design. Verify results with a licensed engineer.</span></div>
+   </div>
+
+    <section class="screen-only" id="methSec">
+      <div class="sh"><b>6 · Method &amp; basis</b><span>ACI 318-19 Chapters 6, 10, 21, 22 and 25</span></div>
+      <pre class="formula">Po      = 0.85 f′c (Ag − Ast) + fy Ast          φPn,max = φ · 0.80 Po (ties) or φ · 0.85 Po (spiral)
+a       = β1 c    εs = 0.003 (c − d) / c    fs = Es εs, |fs| ≤ fy
+φ       = 0.65 (tied) or 0.75 (spiral) for εt ≤ εty;  0.90 for εt ≥ εty + 0.003;  linear between
+klu/r   ≤ 22 (sway)  or  ≤ 34 + 12 (M1/M2) ≤ 40 (nonsway)  →  slenderness neglected
+(EI)eff = 0.4 Ec Ig / (1 + βdns)  or  (0.2 Ec Ig + Es Ise) / (1 + βdns)      Pc = π² (EI)eff / (k lu)²
+Nonsway : Mc = δ M2,  δ = Cm / (1 − Pu / 0.75 Pc) ≥ 1.0,  M2 ≥ M2,min = Pu (0.6 + 0.03 h)
+Sway    : M = Mns + δs Ms at each end,  δs = 1 / (1 − Q)  or  1 / (1 − ΣPu / 0.75 ΣPc) ≥ 1.0</pre>
+      <div class="nb-head">What it checks</div>
+      <ul class="notes">
+        <li><b>P–M interaction</b> by strain compatibility with the 0.85f′c stress block over a = β1c (β1 = 0.85 up to 4,000 psi, less 0.05 per 1,000 psi, not below 0.65), εcu = 0.003 and Es = 29,000 ksi. Round columns use the circular compression segment. Concrete displaced by bars inside the block is deducted.</li>
+        <li><b>φ</b> from the net tensile strain of the extreme bar layer (Table 21.2.2), and the axial limit φPn,max of Table 22.4.2.1.</li>
+        <li><b>Slenderness</b> klu/r with r = 0.30h (rectangular) or 0.25D (circular) against §6.2.5.1.</li>
+        <li><b>Moment magnification</b> for nonsway columns (§6.6.4.5) with Cm, the minimum moment and Pc, and for sway columns (§6.6.4.6) with δs. The total moment may not exceed 1.4 times the first-order moment (§6.2.6).</li>
+        <li><b>Detailing:</b> ρg from 1 % to 8 %, the minimum number of bars, clear bar spacing, tie size and spacing, and the spiral ratio and clear pitch.</li>
+      </ul>
+      <div class="nb-head">Sign convention</div>
+      <ul class="notes">
+        <li><b>Axial load</b> is positive in compression. <b>End moments</b> are entered as drawn on the moment diagram at the top and bottom of the column: the same sign at both ends is single curvature (M1/M2 negative), opposite signs are double curvature (M1/M2 positive).</li>
+      </ul>
+      <div class="nb-head">Assumptions and limitations</div>
+      <ul class="notes">
+        <li><b>Bending in one plane only.</b> Biaxial bending is not checked. Round columns are analysed with a bar at the extreme fibre.</li>
+        <li><b>Sway frames:</b> one δs and one βdns apply to every load case. Moments between the ends of sway columns (§6.6.4.6.4) are not magnified separately.</li>
+        <li><b>βdns</b> is entered once for all load cases. The Table 6.6.3.1.1(b) stiffness option is not offered.</li>
+        <li><b>Spiral yield strength</b> fyt is taken equal to fy.</li>
+        <li><b>Not covered:</b> column shear, lap splices, beam-column joints, lateral support of every alternate bar by ties (§25.7.2.3), and seismic detailing of Chapter 18.</li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="sheet" id="logSheet" hidden>
+    <div data-hdr="Calculation log · Reinforced concrete column · ACI 318-19|Concrete Column Calculation Log"></div>
+    <section>
+      <div class="sh"><b>Calculation log</b><span id="logSub"></span></div>
+      <div id="logBody"></div>
+    </section>
+    <div class="foot"><span class="footDoc2"></span></div>
+  </article>
+
+  <article class="sheet" id="verSheet" hidden>
+    <div data-hdr="Verification · Engine self-check|Concrete Column Calculator Verification"></div>
+    <section>
+      <div class="sh"><b>Hand-calc verification cases</b><span id="verSub"></span></div>
+      <div class="src">Each case runs the calculation engine with fixed inputs and compares it with the hand-calc values published with the reference calculator (tolerance 0.2 %). They re-run every time this page loads.</div>
+      <div id="verBody"></div>
+    </section>
+    <div class="foot"><span class="footDoc2"></span></div>
+  </article>
+<article class="sheet sc-struct-sheet" id="scStructDb" role="tabpanel" aria-labelledby="scStructTabDb" hidden>
+  <header class="tb">
+    <div class="tb-co"><img class="logo" alt="InhinyeroPH"></div>
+    <div class="tb-main"><div class="eyebrow">Structural · Concrete Design</div><h1>Database</h1></div>
+    <div class="tb-meta"><label>Project No.</label><div class="v"><span data-m="t_proj"></span></div><label>Doc. No.</label><div class="v"><span data-m="t_doc"></span></div><label>Revision</label><div class="v"><span data-m="t_rev"></span></div><label>Date</label><div class="v"><span data-m="t_date"></span></div><label>Issued for</label><div class="v"><span data-m="t_status"></span></div></div>
+    <div class="tb-f"><label>Prepared</label><span data-m="t_prep"></span></div><div class="tb-f"><label>Checked</label><span data-m="t_chk"></span></div><div class="tb-f"><label>Approved</label><span data-m="t_appr"></span></div><div class="tb-f"><label>Discipline</label><span data-m="t_disc"></span></div>
+  </header>
+  <section>
+    <div class="sh"><b>Reinforcing bar reference</b></div>
+    <p class="sc-struct-note">Nominal dimensions and areas from this calculator’s bar database.</p>
+    <div class="tblwrap"><table class="sc-struct-table">
+      <thead><tr><th>Bar size</th><th>Diameter (in)</th><th>Diameter (mm)</th><th>Area (in²)</th><th>Area (mm²)</th></tr></thead>
+      <tbody id="scStructBars"></tbody>
+    </table></div>
+  </section>
+</article>
+<article class="sheet sc-struct-sheet" id="scStructMto" role="tabpanel" aria-labelledby="scStructTabMto" hidden>
+  <header class="tb">
+    <div class="tb-co"><img class="logo" alt="InhinyeroPH"></div>
+    <div class="tb-main"><div class="eyebrow">Structural · Concrete Design</div><h1>Material Take-Off</h1></div>
+    <div class="tb-meta"><label>Project No.</label><div class="v"><span data-m="t_proj"></span></div><label>Doc. No.</label><div class="v"><span data-m="t_doc"></span></div><label>Revision</label><div class="v"><span data-m="t_rev"></span></div><label>Date</label><div class="v"><span data-m="t_date"></span></div><label>Issued for</label><div class="v"><span data-m="t_status"></span></div></div>
+    <div class="tb-f"><label>Prepared</label><span data-m="t_prep"></span></div><div class="tb-f"><label>Checked</label><span data-m="t_chk"></span></div><div class="tb-f"><label>Approved</label><span data-m="t_appr"></span></div><div class="tb-f"><label>Discipline</label><span data-m="t_disc"></span></div>
+  </header>
+  <section>
+    <div class="sh"><b>Concrete</b></div>
+    <div class="sc-mto-dimensions">
+      <label>Number of identical members or runs<input type="number" id="scMtoCount" min="1" step="1" value="1"></label>
+      <label id="scMtoExtentLabel" hidden><span id="scMtoExtentName"></span><input type="number" id="scMtoExtent" min="0" step="any" inputmode="decimal"></label>
+    </div>
+    <p class="sc-struct-note" id="scMtoVolumeBasis"></p>
+    <div class="tblwrap"><table class="sc-struct-table">
+      <thead><tr><th>Item</th><th>Volume (ft³)</th><th>Volume (m³)</th></tr></thead>
+      <tbody id="scMtoConcrete"></tbody>
+    </table></div>
+  </section>
+  <section>
+    <div class="sh"><b>Reinforcing steel</b></div>
+    <p class="sc-struct-note">Enter total piece counts and cut lengths from your bar schedule. Estimated mass uses the nominal bar area and a steel density of 7,850 kg/m³.</p>
+    <div class="tblwrap"><table class="sc-struct-table">
+      <thead><tr><th>Item</th><th>Bar</th><th>Pieces</th><th>Cut length (ft)</th><th>Total length (ft)</th><th>Est. mass (kg)</th></tr></thead>
+      <tbody id="scMtoSteel"></tbody>
+    </table></div>
+    <div class="sc-mto-actions noprint"><button type="button" id="scMtoCsv" data-iph-output-hidden="true">Download MTO CSV</button></div>
+  </section>
+</article>
+</div>
+<input type="file" id="logoFile" accept="image/*" hidden>
+
+<script>
+/* ---------- ENGINE (ACI 318-19, US customary: in., kip, ksi, kip-ft) ---------- */
+const CODE={
+  BARS:{'#3':[0.375,0.11],'#4':[0.5,0.20],'#5':[0.625,0.31],'#6':[0.75,0.44],'#7':[0.875,0.60],'#8':[1.0,0.79],'#9':[1.128,1.00],'#10':[1.27,1.27],'#11':[1.41,1.56],'#14':[1.693,2.25],'#18':[2.257,4.00]},
+  ES:29000, ECU:0.003, PHI_TIED:0.65, PHI_SPIRAL:0.75, PHI_T:0.90, CAP_TIED:0.80, CAP_SPIRAL:0.85,
+  RHO_MIN:0.01, RHO_MAX:0.08, SL_SWAY:22, SL_NS_BASE:34, SL_NS_SLOPE:12, SL_NS_MAX:40, STAB:0.75, SECOND_ORDER_MAX:1.4
+};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function beta1(fcPsi){return clamp(0.85-0.05*(fcPsi-4000)/1000,0.65,0.85)}
+function buildSection(i){
+  const [db,Ab]=CODE.BARS[i.bar], dt=CODE.BARS[i.tie][0], At=CODE.BARS[i.tie][1];
+  const circ=i.type!=='rect', spiral=i.type==='spiral';
+  const fc=i.fc/1000, fy=+i.fy, h=+i.h, b=circ?h:+i.b;
+  const e=i.cover+dt+db/2;               /* bar centre from face */
+  const layers=[], pts=[];
+  if(!circ){
+    const nb=Math.max(2,Math.round(i.nb)), nh=Math.max(2,Math.round(i.nh));
+    const sy=(h-2*e)/(nh-1), sx=(b-2*e)/(nb-1);
+    for(let r=0;r<nh;r++){
+      const d=e+r*sy, edge=(r===0||r===nh-1), n=edge?nb:2;
+      layers.push({d,n,As:n*Ab});
+      if(edge) for(let k=0;k<nb;k++) pts.push([e+k*sx,d]); else {pts.push([e,d]);pts.push([b-e,d]);}
+    }
+  } else {
+    const n=Math.max(3,Math.round(i.n)), R=h/2, Rs=R-e;
+    for(let k=0;k<n;k++){const t=2*Math.PI*k/n; layers.push({d:R-Rs*Math.cos(t),n:1,As:Ab}); pts.push([R+Rs*Math.sin(t),R-Rs*Math.cos(t)]);}
+  }
+  const nBars=layers.reduce((s,l)=>s+l.n,0), Ast=nBars*Ab;
+  const Ag=circ?Math.PI*h*h/4:b*h, Ig=circ?Math.PI*Math.pow(h,4)/64:b*h*h*h/12;
+  const Ise=layers.reduce((s,l)=>s+l.As*(l.d-h/2)*(l.d-h/2),0);
+  const Ec=57*Math.sqrt(i.fc);           /* ksi */
+  const Po=0.85*fc*(Ag-Ast)+fy*Ast, phiC=spiral?CODE.PHI_SPIRAL:CODE.PHI_TIED, cap=spiral?CODE.CAP_SPIRAL:CODE.CAP_TIED;
+  const S={circ,spiral,fc,fy,h,b,db,Ab,dt,At,e,layers,pts,nBars,Ast,Ag,Ig,Ise,Ec,Po,phiC,cap,
+    b1:beta1(i.fc), rho:Ast/Ag, r:circ?0.25*h:0.3*h, phiPnMax:phiC*cap*Po, Pnt:-fy*Ast, phiPnt:-CODE.PHI_T*fy*Ast,
+    dMax:Math.max(...layers.map(l=>l.d)), ety:fy/CODE.ES};
+  S.curve=buildCurve(S);
+  return S;
+}
+/* forces at neutral-axis depth c (in.) */
+function atC(S,c){
+  const h=S.h, a=Math.min(S.b1*c,h); let P,M;
+  if(!S.circ){ P=0.85*S.fc*a*S.b; M=P*(h/2-a/2); }
+  else { const R=h/2;
+    if(a>=h){ P=0.85*S.fc*Math.PI*R*R; M=0; }
+    else { const th=Math.acos(clamp(1-a/R,-1,1)), seg=R*R*(th-Math.sin(th)*Math.cos(th));
+      const yb=seg>0?2*R*Math.pow(Math.sin(th),3)/(3*(th-Math.sin(th)*Math.cos(th))):0;
+      P=0.85*S.fc*seg; M=P*yb; } }
+  for(const l of S.layers){
+    const eps=CODE.ECU*(c-l.d)/c, fs=clamp(CODE.ES*eps,-S.fy,S.fy);
+    const fr=clamp((a-(l.d-S.db/2))/S.db,0,1);          /* share of the bar inside the stress block */
+    const F=l.As*fs-0.85*S.fc*l.As*fr;
+    P+=F; M+=F*(h/2-l.d);
+  }
+  const et=CODE.ECU*(S.dMax-c)/c;
+  const phi=et<=S.ety?S.phiC:et>=S.ety+0.003?CODE.PHI_T:S.phiC+(CODE.PHI_T-S.phiC)*(et-S.ety)/0.003;
+  return {c,a,Pn:P,Mn:M/12,phi,et,phiPn:phi*P,phiMn:phi*M/12};
+}
+function buildCurve(S){
+  const pts=[{c:Infinity,Pn:S.Po,Mn:0,phi:S.phiC,phiPn:S.phiC*S.Po,phiMn:0,et:-CODE.ECU}];
+  const N=360, hi=Math.log(30*S.h), lo=Math.log(0.002*S.h);
+  for(let k=0;k<=N;k++) pts.push(atC(S,Math.exp(hi+(lo-hi)*k/N)));
+  pts.push({c:0,Pn:S.Pnt,Mn:0,phi:CODE.PHI_T,phiPn:S.phiPnt,phiMn:0,et:Infinity});
+  return pts;
+}
+/* design moment strength at factored axial load Pu (kips, compression +). null when Pu is outside the axial range */
+function phiMnAt(S,Pu){
+  if(Pu>S.phiPnMax*(1+1e-9)||Pu<S.phiPnt*(1+1e-9)) return null;
+  const C=S.curve; let best=null;
+  for(let k=0;k<C.length-1;k++){
+    const A=C[k],B=C[k+1], fa=A.phiPn-Pu, fb=B.phiPn-Pu;
+    if(fa*fb>0) continue;
+    let m;
+    if(!isFinite(A.c)||B.c===0||fa===fb){ const t=fa===fb?0:fa/(fa-fb); m=A.phiMn+t*(B.phiMn-A.phiMn); }
+    else { let c1=A.c,c2=B.c,f1=fa;
+      for(let it=0;it<60;it++){const cm=0.5*(c1+c2), fm=atC(S,cm).phiPn-Pu; if(f1*fm<=0){c2=cm}else{c1=cm;f1=fm}}
+      m=atC(S,0.5*(c1+c2)).phiMn; }
+    if(best===null||m<best) best=m;
+  }
+  return best;
+}
+/* stiffness and frame terms shared by all load cases */
+function frameTerms(S,i){
+  const bd=Math.max(0,+i.bdns||0);
+  const EI=(i.ei==='b'?(0.2*S.Ec*S.Ig+CODE.ES*S.Ise):0.4*S.Ec*S.Ig)/(1+bd);
+  const klu=i.k*i.lu*12, Pc=klu>0?Math.PI*Math.PI*EI/(klu*klu):Infinity, sl=klu/S.r;
+  let ds=1, dsOk=true;
+  if(i.frame==='sway'){
+    if(i.dsMode==='q'){ const Q=+i.Q||0; if(Q>=1){dsOk=false} else ds=Math.max(1,1/(1-Q)); }
+    else { const sp=+i.sumPu||0, sc=+i.sumPc||0; if(sc<=0||sp>=CODE.STAB*sc){dsOk=false} else ds=Math.max(1,1/(1-sp/(CODE.STAB*sc))); }
+  }
+  return {EI,klu,Pc,sl,ds,dsOk,bd};
+}
+function analyseCase(S,i,F,lc){
+  const Pu=+lc.P||0, sway=i.frame==='sway';
+  const o={Pu,sway,slender:false,delta:1,Cm:null,Mmin:null,minGov:false,stable:true,notes:[]};
+  const tns=+lc.mt||0, bns=+lc.mb||0, ts=sway?(+lc.st||0):0, bs=sway?(+lc.sb||0):0;
+  const t1=tns+ts, b1=bns+bs;
+  o.M2=Math.max(Math.abs(t1),Math.abs(b1)); o.M1=Math.min(Math.abs(t1),Math.abs(b1));
+  o.ratio12=o.M2>0?-Math.sign(t1*b1)*o.M1/o.M2:-1;      /* negative = single curvature (ACI 318-19) */
+  o.curv=o.M2===0?'no end moment':t1*b1>0?'single':t1*b1<0?'double':'one end zero';
+  o.limit=sway?CODE.SL_SWAY:Math.min(CODE.SL_NS_MAX,CODE.SL_NS_BASE+CODE.SL_NS_SLOPE*o.ratio12);
+  o.sl=F.sl; o.slender=F.klu>0&&F.sl>o.limit;
+  o.M1st=o.M2; o.Mc=o.M2;
+  if(o.slender&&Pu>0){
+    if(!sway){
+      o.Mmin=Pu*(0.6+0.03*S.h)/12; o.minGov=o.Mmin>o.M2;
+      const M2d=Math.max(o.M2,o.Mmin);
+      o.Cm=(i.trans||o.minGov)?1:0.6-0.4*o.ratio12;
+      if(Pu>=CODE.STAB*F.Pc){ o.stable=false; o.delta=Infinity; o.Mc=Infinity; }
+      else { o.delta=Math.max(1,o.Cm/(1-Pu/(CODE.STAB*F.Pc))); o.Mc=o.delta*M2d; }
+      o.M1st=M2d;
+    } else {
+      if(!F.dsOk){ o.stable=false; o.delta=Infinity; o.Mc=Infinity; }
+      else { o.delta=F.ds; o.Mt=tns+F.ds*ts; o.Mb=bns+F.ds*bs; o.Mc=Math.max(Math.abs(o.Mt),Math.abs(o.Mb)); }
+    }
+  }
+  o.r2=o.M1st>0?o.Mc/o.M1st:1; o.r2ok=!o.slender||o.r2<=CODE.SECOND_ORDER_MAX+1e-9;
+  o.phiMn=phiMnAt(S,Pu);
+  o.ratioP=Pu>=0?Pu/S.phiPnMax:Pu/S.phiPnt;
+  o.ratioM=o.phiMn===null?Infinity:o.phiMn>0?o.Mc/o.phiMn:(o.Mc>0?Infinity:0);
+  o.ratio=Math.max(o.ratioP,o.ratioM);
+  o.ok=o.stable&&o.r2ok&&o.ratio<=1+1e-9;
+  return o;
+}
+function detailing(S,i){
+  const rows=[], circ=S.circ;
+  const add=(name,prov,lim,ratio,ok,ref)=>rows.push({name,prov,lim,ratio,ok,ref});
+  const f2=x=>x.toFixed(2);
+  add('Reinforcement ratio, minimum','ρg = '+(100*S.rho).toFixed(2)+' %','≥ 1.0 %',CODE.RHO_MIN/S.rho,S.rho>=CODE.RHO_MIN-1e-12,'§10.6.1.1');
+  add('Reinforcement ratio, maximum','ρg = '+(100*S.rho).toFixed(2)+' %','≤ 8.0 %',S.rho/CODE.RHO_MAX,S.rho<=CODE.RHO_MAX+1e-12,'§10.6.1.1; 4 % is a practical limit at lap splices');
+  const nMin=S.spiral?6:4;
+  add('Number of bars',String(S.nBars),'≥ '+nMin,null,S.nBars>=nMin,'§10.7.3.1');
+  let clr;
+  if(!circ){ const nb=Math.max(2,Math.round(i.nb)), nh=Math.max(2,Math.round(i.nh));
+    clr=Math.min((S.b-2*S.e)/(nb-1),(S.h-2*S.e)/(nh-1))-S.db; }
+  else clr=2*(S.h/2-S.e)*Math.sin(Math.PI/S.nBars)-S.db;
+  const clrMin=Math.max(1.5,1.5*S.db,4/3*i.agg);
+  add('Clear spacing between bars',f2(clr)+' in.','≥ '+f2(clrMin)+' in.',clrMin/clr,clr>=clrMin-1e-9,'max(1.5 in., 1.5db, 4/3·dagg), §25.2.3');
+  S.clr=clr; S.clrMin=clrMin;
+  if(!S.spiral){
+    const big=['#11','#14','#18'].includes(i.bar), need=big?'#4':'#3', needD=CODE.BARS[need][0];
+    add('Tie size',i.tie,'≥ '+need,null,S.dt>=needD-1e-9,'§25.7.2.2');
+    const sMax=Math.min(16*S.db,48*S.dt,circ?S.h:Math.min(S.b,S.h));
+    add('Tie spacing',f2(+i.s)+' in.','≤ '+f2(sMax)+' in.',i.s/sMax,i.s>0&&i.s<=sMax+1e-9,'min(16db, 48dtie, least dimension), §25.7.2.1');
+    S.sMax=sMax;
+  } else {
+    add('Spiral bar size',i.tie,'≥ #3',null,S.dt>=0.375-1e-9,'§25.7.3.2');
+    const Dch=S.h-2*i.cover, Ach=Math.PI*Dch*Dch/4;
+    const ps=4*S.At/(Dch*i.s), req=0.45*(S.Ag/Ach-1)*S.fc/S.fy;
+    add('Spiral ratio','ρs = '+ps.toFixed(5),'≥ '+req.toFixed(5),req/ps,ps>=req-1e-12,'Eq. 25.7.3.3, fyt = fy');
+    const cp=i.s-S.dt, cpMin=Math.max(1,4/3*i.agg);
+    add('Spiral clear pitch, minimum',f2(cp)+' in.','≥ '+f2(cpMin)+' in.',cpMin/cp,cp>=cpMin-1e-9,'§25.7.3.1');
+    add('Spiral clear pitch, maximum',f2(cp)+' in.','≤ 3.00 in.',cp/3,cp<=3+1e-9,'§25.7.3.1');
+    S.ps=ps; S.psReq=req; S.Dch=Dch;
+  }
+  return rows;
+}
+function runAll(i){
+  const S=buildSection(i), F=frameTerms(S,i), det=detailing(S,i);
+  const cases=(i.cases||[]).map(lc=>analyseCase(S,i,F,lc));
+  return {S,F,det,cases};
+}
+
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const LS_IN='cc-column-inputs-v1', LS_TH='cc-column-theme-v1', LS_TAB='cc-column-tab-v1', LS_LOGO='cc-column-logo-v1';
+const today=()=>{const d=new Date(),m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return String(d.getDate()).padStart(2,'0')+'-'+m[d.getMonth()]+'-'+d.getFullYear()};
+const EXAMPLE={t_co:'',t_proj:'',t_doc:'',t_rev:'',t_date:'',t_status:'',t_prep:'',t_chk:'',t_appr:'',t_disc:'',
+  tag:'C1',type:'rect',b:20,h:20,fc:4000,fy:'60',cover:1.5,agg:0.75,bar:'#9',n:8,nb:4,nh:4,tie:'#3',s:16,
+  frame:'nonsway',lu:12,k:1,bdns:0.6,ei:'b',trans:'no',dsMode:'q',Q:0.1,sumPu:3000,sumPc:20000,
+  cases:[{P:400,mt:100,mb:-50,st:0,sb:0},{P:150,mt:180,mb:180,st:0,sb:0}]};
+const FIELDS=Object.keys(EXAMPLE).filter(k=>k!=='cases');
+const NUM=['b','h','fc','cover','agg','n','nb','nh','s','lu','k','bdns','Q','sumPu','sumPc'];
+let cases=[], tab='calc', forceLight=false, lastR=null;
+
+$('bar').innerHTML=['#5','#6','#7','#8','#9','#10','#11','#14','#18'].map(b=>`<option>${b}</option>`).join('');
+
+/* ---------- helpers ---------- */
+const fx=(x,d=1)=>!isFinite(x)?'∞':x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const f3=x=>!isFinite(x)?'∞':x.toFixed(3);
+const chip=(ok,t)=>`<span class="chip ${ok?'ok':'bad'}">${t||(ok?'OK':'Fail')}</span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT; function toast(m){const t=$('toast');t.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>t.textContent='',4000)}
+const isDark=()=>{if(forceLight)return false;const a=document.documentElement.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const PAL={light:{ink:'#344B70',ink2:'#596579',rule:'#E5E7EB',field:'#FFFFFF',navy:'#344B70',copper:'#344B70',paper:'#FFFFFF',bad:'#b42a2a',fill:'#e3e9f1',conc:'#eceff3'},
+           dark:{ink:'#e6ebf2',ink2:'#9aa6b6',rule:'#2f3a48',field:'#1f2935',navy:'#8fb3e6',copper:'#344B70',paper:'#18202b',bad:'#ff8a80',fill:'#22344d',conc:'#232e3b'}};
+
+/* ---------- inputs ---------- */
+function read(){
+  const v={}; FIELDS.forEach(k=>{const el=$(k); if(el) v[k]=el.value});
+  v.cases=cases.map(c=>({...c})); return v;
+}
+function load(v){
+  FIELDS.forEach(k=>{const el=$(k); if(el&&v[k]!==undefined&&v[k]!==null) el.value=v[k]});
+  cases=(Array.isArray(v.cases)&&v.cases.length?v.cases:EXAMPLE.cases).map(c=>({P:+c.P||0,mt:+c.mt||0,mb:+c.mb||0,st:+c.st||0,sb:+c.sb||0}));
+  drawCases();
+}
+function save(){store.set(LS_IN,read())}
+function engineInput(){
+  const v=read(), i={type:v.type,fy:+v.fy,bar:v.bar,tie:v.tie,frame:v.frame,ei:v.ei,trans:v.trans==='yes',dsMode:v.dsMode};
+  NUM.forEach(k=>i[k]=parseFloat(v[k]));
+  i.cases=cases; return i;
+}
+function validate(i){
+  const circ=i.type!=='rect', bad=x=>!(isFinite(x)&&x>0);
+  if(bad(i.h)) return (circ?'Diameter D':'Depth h')+' must be greater than zero.';
+  if(!circ&&bad(i.b)) return 'Width b must be greater than zero.';
+  if(bad(i.fc)) return 'f′c must be greater than zero.';
+  if(!(i.cover>=0)) return 'Clear cover must be zero or more.';
+  if(!(i.agg>=0)) return 'Maximum aggregate size must be zero or more.';
+  if(bad(i.s)) return (i.type==='spiral'?'Spiral pitch':'Tie spacing')+' must be greater than zero.';
+  if(circ){ if(!(i.n>=3)) return 'A round column needs at least 3 bars.'; }
+  else { if(!(i.nb>=2)||!(i.nh>=2)) return 'Each face needs at least 2 bars (the corner bars).'; }
+  if(!(i.lu>=0)||!(i.k>=0)) return 'Unsupported length and k must be zero or more.';
+  if(!(i.bdns>=0)) return 'βdns must be zero or more.';
+  const e=i.cover+CODE.BARS[i.tie][0]+CODE.BARS[i.bar][0]/2;
+  if(e>=Math.min(i.h,circ?i.h:i.b)/2) return 'Cover, tie and bar do not fit inside this section.';
+  return null;
+}
+
+/* ---------- load-case table ---------- */
+function drawCases(){
+  const sway=$('frame').value==='sway';
+  const head=sway?['#','Pu (k)','Mns,top','Mns,bot','Ms,top','Ms,bot','']:['#','Pu (k)','Mtop','Mbot',''];
+  const keys=sway?['P','mt','mb','st','sb']:['P','mt','mb'];
+  $('lcTbl').innerHTML='<thead><tr>'+head.map((h,j)=>`<th class="${j?'n':''}${j===head.length-1?' noprint':''}">${h}</th>`).join('')+'</tr></thead><tbody>'+
+    cases.map((c,r)=>`<tr><td class="ix">${r+1}</td>`+keys.map(k=>`<td><input type="number" step="any" data-r="${r}" data-k="${k}" value="${c[k]}" aria-label="Load case ${r+1} ${k}"></td>`).join('')+
+      `<td class="act noprint"><button type="button" class="del" data-del="${r}" title="Remove load case ${r+1}"${cases.length<2?' disabled':''}>×</button></td></tr>`).join('')+'</tbody>';
+  $('lcHint').textContent=sway?'Mns = nonsway and Ms = sway end moments, kip-ft, signed as drawn on the moment diagram.':'End moments in kip-ft, signed as drawn on the moment diagram: same sign at both ends = single curvature.';
+}
+$('lcTbl').addEventListener('input',e=>{const t=e.target; if(t.dataset.k){cases[+t.dataset.r][t.dataset.k]=parseFloat(t.value)||0; render(); save();}});
+$('lcTbl').addEventListener('click',e=>{const d=e.target.closest('[data-del]'); if(d&&cases.length>1){cases.splice(+d.dataset.del,1); drawCases(); render(); save();}});
+$('btnAddLc').onclick=()=>{cases.push({P:0,mt:0,mb:0,st:0,sb:0}); drawCases(); render(); save(); const ins=$('lcTbl').querySelectorAll('tbody tr:last-child input'); if(ins[0]) ins[0].focus();};
+
+/* ---------- visibility ---------- */
+function vis(){
+  const t=$('type').value, sway=$('frame').value==='sway', q=$('dsMode').value==='q';
+  const on={rect:t==='rect',circ:t!=='rect',nonsway:!sway,sway,q:sway&&q,sum:sway&&!q};
+  document.querySelectorAll('[data-show]').forEach(el=>el.hidden=!on[el.dataset.show]);
+  $('hLbl').textContent=t==='rect'?'Depth h (in.), plane of bending':'Diameter D (in.)';
+  $('tieLbl').textContent=t==='spiral'?'Spiral bar':'Tie bar';
+  $('sLbl').textContent=t==='spiral'?'Spiral pitch (in.)':'Tie spacing (in.)';
+}
+
+/* ---------- figures ---------- */
+function secSvg(S,i){
+  const p=isDark()?PAL.dark:PAL.light, W=S.b, H=S.h, m=Math.max(W,H)*0.2, vb=`${-m} ${-m*1.05} ${W+2*m} ${H+2.1*m}`;
+  const fs=Math.max(W,H)*0.062, sw=Math.max(W,H)*0.008, o=i.cover+S.dt/2;
+  let g='';
+  if(!S.circ){
+    g+=`<rect x="0" y="0" width="${W}" height="${H}" fill="${p.conc}" stroke="${p.ink}" stroke-width="${sw}"/>`;
+    g+=`<rect x="${o}" y="${o}" width="${W-2*o}" height="${H-2*o}" rx="${S.db}" fill="none" stroke="${p.copper}" stroke-width="${Math.max(S.dt,sw*1.5)}"/>`;
+  } else {
+    g+=`<circle cx="${W/2}" cy="${H/2}" r="${H/2}" fill="${p.conc}" stroke="${p.ink}" stroke-width="${sw}"/>`;
+    g+=`<circle cx="${W/2}" cy="${H/2}" r="${H/2-o}" fill="none" stroke="${p.copper}" stroke-width="${Math.max(S.dt,sw*1.5)}"${S.spiral?` stroke-dasharray="${S.dt*3} ${S.dt*1.2}"`:''}/>`;
+  }
+  S.pts.forEach(q=>g+=`<circle cx="${q[0].toFixed(3)}" cy="${q[1].toFixed(3)}" r="${(S.db/2).toFixed(3)}" fill="${p.navy}"/>`);
+  g+=`<line x1="${-m*0.6}" y1="${H/2}" x2="${W+m*0.6}" y2="${H/2}" stroke="${p.bad}" stroke-width="${sw}" stroke-dasharray="${fs*0.5} ${fs*0.35}"/>`;
+  const tx=(x,y,t,a,rot)=>`<text x="${x}" y="${y}" font-size="${fs}" font-family="IBM Plex Sans,Segoe UI,Arial,sans-serif" fill="${p.ink2}" text-anchor="${a||'middle'}"${rot?` transform="rotate(-90 ${x} ${y})"`:''}>${t}</text>`;
+  g+=tx(W/2,-m*0.45,'compression face (+M)');
+  g+=tx(W/2,H+m*0.75,S.circ?`D = ${fx(H,1)} in.`:`b = ${fx(W,1)} in.`);
+  if(!S.circ) g+=tx(-m*0.45,H/2-fs*0.6,`h = ${fx(H,1)} in.`,'middle',true);
+  return `<svg viewBox="${vb}" role="img" aria-label="Column cross-section">${g}</svg>`;
+}
+function niceStep(range,n){const raw=range/n, p=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+function pmSvg(R){
+  const S=R.S, p=isDark()?PAL.dark:PAL.light, C=S.curve;
+  const W=640,H=430,L=62,Rm=16,T=14,B=44;
+  let mMax=Math.max(...C.map(q=>q.Mn)), pMax=S.Po, pMin=S.Pnt;
+  R.cases.forEach(c=>{ if(isFinite(c.Mc)) mMax=Math.max(mMax,c.Mc*1.05); mMax=Math.max(mMax,c.M2*1.05); pMax=Math.max(pMax,c.Pu*1.05); pMin=Math.min(pMin,c.Pu*1.05); });
+  const ms=niceStep(mMax*1.06,8), ps=niceStep(pMax-pMin,7);
+  const m1=Math.ceil(mMax*1.04/ms)*ms, p0=Math.floor(pMin*1.04/ps)*ps, p1=Math.ceil(pMax*1.02/ps)*ps;
+  const X=m=>L+(W-L-Rm)*m/m1, Y=q=>T+(H-T-B)*(p1-q)/(p1-p0);
+  const ft='font-family="IBM Plex Mono,Consolas,monospace"', fb='font-family="IBM Plex Sans,Segoe UI,Arial,sans-serif"';
+  let g=`<rect x="${L}" y="${T}" width="${W-L-Rm}" height="${H-T-B}" fill="${p.paper}" stroke="${p.rule}"/>`;
+  for(let m=0;m<=m1+1e-9;m+=ms){ g+=`<line x1="${X(m)}" y1="${T}" x2="${X(m)}" y2="${H-B}" stroke="${p.rule}" stroke-width="1"/><text x="${X(m)}" y="${H-B+16}" font-size="11.5" ${ft} fill="${p.ink2}" text-anchor="middle">${fx(m,0)}</text>`; }
+  for(let q=p0;q<=p1+1e-9;q+=ps){ g+=`<line x1="${L}" y1="${Y(q)}" x2="${W-Rm}" y2="${Y(q)}" stroke="${p.rule}" stroke-width="1"/><text x="${L-7}" y="${Y(q)+4}" font-size="11.5" ${ft} fill="${p.ink2}" text-anchor="end">${fx(q,0)}</text>`; }
+  g+=`<line x1="${L}" y1="${Y(0)}" x2="${W-Rm}" y2="${Y(0)}" stroke="${p.ink2}" stroke-width="1.4"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="${p.ink2}" stroke-width="1.4"/>`;
+  const nom=C.map(q=>X(q.Mn).toFixed(1)+','+Y(q.Pn).toFixed(1)).join(' ');
+  const des=C.map(q=>X(q.phiMn).toFixed(1)+','+Y(Math.min(q.phiPn,S.phiPnMax)).toFixed(1));
+  g+=`<polygon points="${X(0)},${Y(S.phiPnMax)} ${des.join(' ')}" fill="${p.fill}" stroke="none"/>`;
+  g+=`<polyline points="${nom}" fill="none" stroke="${p.ink2}" stroke-width="1.6" stroke-dasharray="7 5"/>`;
+  g+=`<polyline points="${X(0)},${Y(S.phiPnMax)} ${des.join(' ')}" fill="none" stroke="${p.navy}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  R.cases.forEach((c,k)=>{
+    const col=c.ok?p.copper:p.bad, y=Y(c.Pu), x1=X(Math.min(c.M1st,m1)), x2=X(Math.min(isFinite(c.Mc)?c.Mc:m1,m1));
+    if(Math.abs(x2-x1)>1) g+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="1.4"/><circle cx="${x1}" cy="${y}" r="4.6" fill="${p.paper}" stroke="${col}" stroke-width="1.8"/>`;
+    g+=`<circle cx="${x2}" cy="${y}" r="5.2" fill="${col}"/><text x="${x2+8}" y="${y-7}" font-size="13" font-weight="700" ${fb} fill="${col}">${k+1}</text>`;
+  });
+  g+=`<text x="${(L+W-Rm)/2}" y="${H-8}" font-size="12.5" ${fb} fill="${p.ink}" text-anchor="middle">M (kip-ft)</text>`;
+  g+=`<text x="15" y="${(T+H-B)/2}" font-size="12.5" ${fb} fill="${p.ink}" text-anchor="middle" transform="rotate(-90 15 ${(T+H-B)/2})">P (kips)</text>`;
+  const lx=W-Rm-150, ly=T+10;
+  g+=`<rect x="${lx-8}" y="${ly-4}" width="150" height="42" fill="${p.paper}" stroke="${p.rule}"/>`;
+  g+=`<line x1="${lx}" y1="${ly+8}" x2="${lx+26}" y2="${ly+8}" stroke="${p.navy}" stroke-width="2.6"/><text x="${lx+33}" y="${ly+12}" font-size="11.5" ${fb} fill="${p.ink}">φPn–φMn (design)</text>`;
+  g+=`<line x1="${lx}" y1="${ly+26}" x2="${lx+26}" y2="${ly+26}" stroke="${p.ink2}" stroke-width="1.6" stroke-dasharray="7 5"/><text x="${lx+33}" y="${ly+30}" font-size="11.5" ${fb} fill="${p.ink}">Pn–Mn (nominal)</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="P-M interaction diagram with load cases">${g}</svg>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  vis();
+  const i=engineInput(), err=validate(i);
+  ['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'].forEach(k=>document.querySelectorAll(`[data-m="${k}"]`).forEach(el=>el.textContent=$(k).value));
+  const docTxt=[$('t_doc').value.trim(),$('tag').value.trim()&&('Column '+$('tag').value.trim()),'ACI 318-19'].filter(Boolean).join(' · ');
+  $('footDoc').textContent=docTxt; document.querySelectorAll('.footDoc2').forEach(el=>el.textContent=docTxt);
+  if(err){
+    lastR=null;
+    $('result').innerHTML=`<div class="empty">${esc(err)}</div>`;
+    ['strTbl','detTbl','secFig','pmFig','flags','logBody'].forEach(id=>$(id).innerHTML='');
+    $('nOut').textContent='–'; $('dsOut').textContent='–'; return;
+  }
+  const R=runAll(i), S=R.S, F=R.F; lastR=R;
+  const circ=S.circ, sway=i.frame==='sway';
+  $('nOut').textContent=S.nBars+' bars';
+  $('dsOut').textContent=F.dsOk?F.ds.toFixed(3):'unstable';
+
+  /* governing */
+  const items=[];
+  R.cases.forEach((c,k)=>items.push({r:c.ratio,ok:c.ok,name:'Load case '+(k+1)+(c.ratioM>=c.ratioP?' · moment':' · axial')}));
+  R.det.forEach(d=>items.push({r:d.ratio===null?(d.ok?0:Infinity):d.ratio,ok:d.ok,name:d.name}));
+  const gov=items.reduce((a,b)=>b.r>a.r?b:a,items[0]), allOk=items.every(x=>x.ok);
+  const nFail=items.filter(x=>!x.ok).length;
+  const desig=(circ?`Ø ${fx(S.h,1)} in. ${S.spiral?'spiral':'tied'} column`:`${fx(S.b,1)} × ${fx(S.h,1)} in. tied column`)+` · ${S.nBars} ${i.bar}`;
+  const sl=F.klu>0?F.sl:0;
+  $('result').innerHTML=`<div class="result${allOk?'':' fail'}">
+    <div class="res-head"><div><div class="res-label">Column ${esc($('tag').value.trim()||'')}</div>
+      <div class="desig">${desig}<small>${i.tie} ${S.spiral?'spiral at '+fx(i.s,2)+' in. pitch':'ties at '+fx(i.s,2)+' in.'} · f′c ${fx(i.fc,0)} psi · Grade ${i.fy} · max ratio <b>${f3(gov.r)}</b> (${esc(gov.name)})${allOk?'':' · '+nFail+' check'+(nFail>1?'s':'')+' not met'}</small></div></div>
+      <div class="stamp">${allOk?'ADEQUATE':'NOT ADEQUATE'}</div></div>
+    <div class="kpis">
+      <div class="kpi"><span class="k">φPn,max</span><span class="v">${fx(S.phiPnMax,0)} k</span><span class="s">${S.phiC.toFixed(2)} × ${S.cap.toFixed(2)}Po, Po = ${fx(S.Po,0)} k</span></div>
+      <div class="kpi"><span class="k">φPnt</span><span class="v">${fx(-S.phiPnt,0)} k</span><span class="s">axial tension</span></div>
+      <div class="kpi"><span class="k">ρg</span><span class="v${S.rho<0.01||S.rho>0.08?' bad':''}">${(100*S.rho).toFixed(2)} %</span><span class="s">Ast = ${fx(S.Ast,2)} in²</span></div>
+      <div class="kpi"><span class="k">klu/r</span><span class="v">${fx(sl,1)}</span><span class="s">r = ${fx(S.r,2)} in., k = ${fx(i.k,2)}</span></div>
+      <div class="kpi"><span class="k">(EI)eff</span><span class="v">${fx(F.EI/1e6,2)}</span><span class="s">× 10⁶ kip-in², βdns ${fx(F.bd,2)}</span></div>
+      <div class="kpi"><span class="k">Pc</span><span class="v">${isFinite(F.Pc)?fx(F.Pc,0)+' k':'–'}</span><span class="s">critical buckling load</span></div>
+    </div></div>`;
+
+  /* strength table */
+  $('strSub').textContent='ACI 318-19 · '+(sway?'sway frame, δs = '+(F.dsOk?F.ds.toFixed(3):'unstable'):'nonsway frame');
+  $('strTbl').innerHTML=`<thead><tr><th>#</th><th class="n">Pu</th><th class="n">M1st</th><th class="n">klu/r : limit</th><th class="n">${sway?'δs':'Cm'}</th><th class="n">${sway?'':'δ'}</th><th class="n">Mc</th><th class="n">φMn</th><th class="n">Ratio</th><th class="n">Mc/M1st</th><th>Result</th></tr></thead><tbody>`+
+    R.cases.map((c,k)=>{
+      const slTxt=F.klu>0?`${fx(c.sl,1)} ${c.slender?'&gt;':'≤'} ${fx(c.limit,1)}`:'–';
+      const magn=c.slender&&c.Pu>0;
+      return `<tr class="${c.ok?'':'fail'}"><td class="n" style="text-align:left">${k+1}</td><td class="n">${fx(c.Pu,1)}</td><td class="n">${fx(c.M1st,1)}</td><td class="n">${slTxt}</td>
+      <td class="n">${sway?(magn?f3(c.delta):'1.000'):(c.Cm===null?'–':f3(c.Cm))}</td><td class="n">${sway?'':(magn?f3(c.delta):'1.000')}</td>
+      <td class="n">${fx(c.Mc,1)}</td><td class="n${c.phiMn===null?' bad':''}">${c.phiMn===null?'–':fx(c.phiMn,1)}</td><td class="n${c.ratio>1?' bad':''}">${f3(c.ratio)}</td>
+      <td class="n${c.r2ok?'':' bad'}">${f3(c.r2)}</td><td>${chip(c.ok)}</td></tr>`}).join('')+'</tbody>';
+
+  /* detailing */
+  $('detTbl').innerHTML='<thead><tr><th>Check</th><th class="n">Provided</th><th class="n">Limit</th><th class="n">Ratio</th><th>Result</th><th>Reference</th></tr></thead><tbody>'+
+    R.det.map(d=>`<tr class="${d.ok?'':'fail'}"><td>${d.name}</td><td class="n">${d.prov}</td><td class="n">${d.lim}</td><td class="n">${d.ratio===null?'–':f3(d.ratio)}</td><td>${chip(d.ok)}</td><td class="src">${d.ref}</td></tr>`).join('')+'</tbody>';
+
+  /* figures */
+  $('figSub').textContent=desig;
+  $('secFig').innerHTML=secSvg(S,i);
+  $('secCap').textContent=`Bar centres ${fx(S.e,3)} in. from the face. Bending about the dashed axis.`;
+  $('pmFig').innerHTML=pmSvg(R);
+
+  /* flags */
+  const fl=[];
+  R.cases.forEach((c,k)=>{
+    const n='Load case '+(k+1)+': ';
+    if(!c.stable) fl.push(['bad',n+(sway?'the sway magnifier is not defined (Q ≥ 1 or ΣPu ≥ 0.75ΣPc). The storey is unstable.':`Pu = ${fx(c.Pu,0)} k reaches 0.75Pc = ${fx(0.75*F.Pc,0)} k. The column is unstable; increase the section.`)]);
+    else {
+      if(c.Pu>S.phiPnMax) fl.push(['bad',n+`Pu = ${fx(c.Pu,0)} k exceeds φPn,max = ${fx(S.phiPnMax,0)} k.`]);
+      else if(c.Pu<S.phiPnt) fl.push(['bad',n+`axial tension ${fx(-c.Pu,0)} k exceeds φPnt = ${fx(-S.phiPnt,0)} k.`]);
+      else if(c.ratioM>1) fl.push(['bad',n+`Mc = ${fx(c.Mc,1)} kip-ft exceeds φMn = ${fx(c.phiMn,1)} kip-ft at Pu = ${fx(c.Pu,0)} k.`]);
+      if(!c.r2ok) fl.push(['bad',n+`second-order moment is ${f3(c.r2)} times the first-order moment, above the 1.4 limit of §6.2.6. Stiffen the column or the frame.`]);
+      if(c.minGov) fl.push(['info',n+`the minimum moment M2,min = ${fx(c.Mmin,1)} kip-ft governs, so Cm = 1.0.`]);
+    }
+  });
+  R.det.filter(d=>!d.ok).forEach(d=>fl.push(['bad',`${d.name}: ${d.prov} against ${d.lim} (${d.ref}).`]));
+  if(S.rho>0.04&&S.rho<=0.08) fl.push(['',`ρg = ${(100*S.rho).toFixed(2)} % is above 4 %. Lap splices will be congested; consider mechanical splices or a larger section.`]);
+  if(sway) fl.push(['info','Sway frame: moments between the ends of the column (§6.6.4.6.4) are not magnified separately. Check them where klu/r is high.']);
+  if(+i.fy>80) fl.push(['','Grade 100 longitudinal bars: confirm the application is permitted by Table 20.2.2.4(a).']);
+  fl.push(['info','Uniaxial bending in the plane of h (or D) only. Biaxial bending, column shear, lap splices and beam-column joints are not checked.']);
+  $('flags').innerHTML=fl.map(f=>`<li class="${f[0]}">${f[1]}</li>`).join('');
+
+  renderLog(R,i);
+}
+
+/* ---------- calc log ---------- */
+function renderLog(R,i){
+  const S=R.S,F=R.F,sway=i.frame==='sway', L=[];
+  const P=(a,b)=>L.push(a.padEnd(11)+'= '+b);
+  L.push('SECTION');
+  P('Ag',fx(S.Ag,2)+' in²   Ast = '+fx(S.Ast,2)+' in² ('+S.nBars+' '+i.bar+')   ρg = '+(100*S.rho).toFixed(2)+' %');
+  P('Bar centre',fx(S.e,4)+' in. from the face   layers d = '+[...new Set(S.layers.map(l=>l.d.toFixed(3)))].join(', ')+' in.');
+  P('β1',S.b1.toFixed(3)+'   Ec = 57,000√f′c = '+fx(S.Ec,1)+' ksi   εty = fy/Es = '+S.ety.toFixed(5));
+  P('Po','0.85 × '+fx(S.fc,2)+' × ('+fx(S.Ag,2)+' − '+fx(S.Ast,2)+') + '+i.fy+' × '+fx(S.Ast,2)+' = '+fx(S.Po,2)+' kips');
+  P('φPn,max',S.phiC.toFixed(2)+' × '+S.cap.toFixed(2)+' × Po = '+fx(S.phiPnMax,2)+' kips   φPnt = 0.90 × fy × Ast = '+fx(-S.phiPnt,2)+' kips (tension)');
+  L.push('','SLENDERNESS');
+  P('Ig',fx(S.Ig,1)+' in⁴   Ise = '+fx(S.Ise,2)+' in⁴   r = '+fx(S.r,2)+' in.');
+  P('(EI)eff',(i.ei==='b'?'(0.2EcIg + EsIse)':'0.4EcIg')+' / (1 + '+fx(F.bd,2)+') = '+fx(F.EI,0)+' kip-in²');
+  P('klu',fx(i.k,2)+' × '+fx(i.lu,2)+' × 12 = '+fx(F.klu,1)+' in.   klu/r = '+fx(F.klu>0?F.sl:0,2)+'   Pc = π²EI/(klu)² = '+(isFinite(F.Pc)?fx(F.Pc,2)+' kips':'–'));
+  if(sway) P('δs',F.dsOk?(i.dsMode==='q'?'1 / (1 − '+fx(i.Q,3)+')':'1 / (1 − '+fx(i.sumPu,0)+' / (0.75 × '+fx(i.sumPc,0)+'))')+' = '+F.ds.toFixed(5):'not defined: storey unstable');
+  R.cases.forEach((c,k)=>{
+    L.push('','LOAD CASE '+(k+1)+'   Pu = '+fx(c.Pu,2)+' kips');
+    P('End moments','M2 = '+fx(c.M2,2)+', M1 = '+fx(c.M1,2)+' kip-ft ('+c.curv+(c.M2>0?' curvature':'')+')   M1/M2 = '+c.ratio12.toFixed(3));
+    P('Limit',(sway?'22 (sway)':'min(40, 34 + 12 × '+c.ratio12.toFixed(3)+') = '+fx(c.limit,2))+'   klu/r = '+fx(F.klu>0?c.sl:0,2)+' → '+(c.slender?'slender':'slenderness neglected'));
+    if(c.slender&&c.Pu>0){
+      if(!sway){
+        P('M2,min','Pu (0.6 + 0.03h) / 12 = '+fx(c.Mmin,2)+' kip-ft'+(c.minGov?' > M2 → governs':' ≤ M2'));
+        P('Cm',c.Cm.toFixed(4)+(i.trans?' (transverse load)':c.minGov?' (M2,min governs)':' = 0.6 − 0.4 (M1/M2)'));
+        P('δ',c.stable?'Cm / (1 − '+fx(c.Pu,1)+' / (0.75 × '+fx(F.Pc,1)+')) = '+c.delta.toFixed(5):'Pu ≥ 0.75Pc → unstable');
+        if(c.stable) P('Mc','δ × '+fx(c.M1st,2)+' = '+fx(c.Mc,3)+' kip-ft');
+      } else if(c.stable){
+        P('Top','Mns + δs Ms = '+fx(c.Mt,3)+' kip-ft'); P('Bottom','Mns + δs Ms = '+fx(c.Mb,3)+' kip-ft'); P('Mc',fx(c.Mc,3)+' kip-ft');
+      }
+      P('Mc / M1st',f3(c.r2)+(c.r2ok?' ≤ 1.4':' > 1.4 → not permitted (§6.2.6)'));
+    } else P('Mc',fx(c.Mc,3)+' kip-ft (first-order)');
+    P('φMn',c.phiMn===null?'Pu is outside the axial range φPnt … φPn,max':fx(c.phiMn,3)+' kip-ft at Pu');
+    P('Ratio','max(Mc/φMn = '+f3(c.ratioM)+', '+(c.Pu>=0?'Pu/φPn,max':'Pu/φPnt')+' = '+f3(c.ratioP)+') = '+f3(c.ratio)+' → '+(c.ok?'OK':'NOT OK'));
+  });
+  const pre=document.createElement('pre'); pre.className='formula'; pre.textContent=L.join('\n');
+  $('logBody').replaceChildren(pre);
+  $('logSub').textContent='Units: in., kips, ksi, kip-ft';
+}
+
+/* ---------- verification ---------- */
+const VB={type:'rect',b:20,h:20,fc:4000,fy:60,cover:1.5,agg:0.75,bar:'#9',nb:4,nh:4,n:8,tie:'#3',s:16,frame:'nonsway',lu:12,k:1,bdns:0.6,ei:'b',trans:false,dsMode:'q',Q:0,sumPu:0,sumPc:1,cases:[{P:400,mt:100,mb:-50},{P:150,mt:180,mb:180}]};
+const VERIFY=[
+ {t:'Case 1 · 20 × 20 in. tied, 12 #9, lu = 12 ft nonsway (case 1 double curvature, case 2 single curvature)',i:{},
+  c:R=>[['φPn,max (kips)',1060.3840,R.S.phiPnMax],['Pn at c = 10 in. (kips)',557.6000,atC(R.S,10).Pn],['Mn at c = 10 in. (kip-ft)',587.8220,atC(R.S,10).Mn],['Case 1 moment ratio',0.2630,R.cases[0].ratioM],['Pc (kips)',7024.4386,R.F.Pc],['Case 2 δ',1.0293,R.cases[1].delta],['Case 2 Mc (kip-ft)',185.2752,R.cases[1].Mc],['Case 2 ratio',0.3991,R.cases[1].ratio]]},
+ {t:'Case 2 · 24 in. round spiral column, 8 #8, #3 spiral at 2.5 in., short, Pu = 300 kips, M = 150 kip-ft',i:{type:'spiral',h:24,bar:'#8',n:8,s:2.5,lu:0,cases:[{P:300,mt:150,mb:150}]},
+  c:R=>[['φPn,max (kips)',1208.5953,R.S.phiPnMax],['φMn at 300 kips (kip-ft)',363.1852,R.cases[0].phiMn],['Spiral ρs',0.00838,R.S.ps],['Required ρs',0.00918,R.S.psReq]]},
+ {t:'Case 3 · 20 in. round tied column, 10 #9: interaction point at c = 8 in.',i:{type:'circ',h:20,n:10,lu:0},
+  c:R=>{const q=atC(R.S,8);return [['Pn at c = 8 in. (kips)',192.5880,q.Pn],['Mn at c = 8 in. (kip-ft)',357.2370,q.Mn],['φ at c = 8 in.',0.7764,q.phi]]}},
+ {t:'Case 4 · 16 × 16 in. tied, 8 #8, lu = 15 ft, (EI)eff = 0.4EcIg/(1 + βdns): minimum moment governs',i:{b:16,h:16,bar:'#8',nb:3,nh:3,lu:15,ei:'a',cases:[{P:500,mt:10,mb:5}]},
+  c:R=>[['Pc (kips)',1499.3336,R.F.Pc],['δ',1.8006,R.cases[0].delta],['Mc (kip-ft)',81.0288,R.cases[0].Mc]]},
+ {t:'Case 5 · sway frame, 20 × 20 in., lu = 14 ft, k = 1.5, Q = 0.10',i:{frame:'sway',lu:14,k:1.5,Q:0.10,cases:[{P:300,mt:40,mb:-20,st:120,sb:-110}]},
+  c:R=>[['δs',1.1111,R.F.ds],['Mc (kip-ft)',173.3333,R.cases[0].Mc],['Mc / first-order',1.0833,R.cases[0].r2]]},
+ {t:'Case 6 · sway, δs from ΣPu = 3,000 and ΣPc = 20,000 kips; tie and bar spacing limits',i:{frame:'sway',dsMode:'sum',sumPu:3000,sumPc:20000},
+  c:R=>[['δs',1.2500,R.F.ds],['Tie spacing limit (in.)',18.0000,R.S.sMax],['Clear bar spacing (in.)',3.9127,R.S.clr]]}
+];
+function renderVerify(){
+  let pass=0,total=0,html='';
+  VERIFY.forEach(v=>{
+    let rows=[],ok=true;
+    try{ rows=v.c(runAll({...VB,...v.i})); }catch(e){ rows=[['Engine error',0,NaN]]; }
+    const body=rows.map(r=>{const good=isFinite(r[2])&&Math.abs(r[2]-r[1])<=0.002*Math.max(Math.abs(r[1]),1e-9); total++; if(good)pass++; else ok=false;
+      const d=r[1]<0.1?5:4; return `<tr class="${good?'':'fail'}"><td>${r[0]}</td><td class="n">${r[1].toFixed(d)}</td><td class="n">${isFinite(r[2])?r[2].toFixed(d):'–'}</td><td>${chip(good,good?'Pass':'Fail')}</td></tr>`}).join('');
+    html+=`<div class="subh" style="margin-top:10px"><b>${v.t}</b><span></span>${chip(ok,ok?'Pass':'Fail')}</div><div class="tblwrap"><table><thead><tr><th>Check</th><th class="n">Expected</th><th class="n">Calculated</th><th>Result</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  });
+  $('verBody').innerHTML=html;
+  $('verSub').textContent=pass+' of '+total+' checks pass';
+  $('verCount').textContent=pass===total?'✓':String(total-pass);
+}
+
+/* ---------- mirrored title blocks ---------- */
+document.querySelectorAll('[data-hdr]').forEach(el=>{
+  const [eye,title]=el.dataset.hdr.split('|'), m=(k,c)=>`<span class="${c||''}" data-m="${k}"></span>`;
+  const h=document.createElement('header'); h.className='tb';
+  h.innerHTML=`<div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="t_co"></span></div>
+    <div class="tb-main"><div class="eyebrow">${eye}</div><h1>${title}</h1></div>
+    <div class="tb-meta"><label>Project No.</label><div class="v">${m('t_proj','mono')}</div><label>Doc. No.</label><div class="v">${m('t_doc','mono')}</div><label>Revision</label><div class="v">${m('t_rev','mono')}</div><label>Date</label><div class="v">${m('t_date','mono')}</div><label>Issued for</label><div class="v">${m('t_status')}</div></div>
+    <div class="tb-f"><label>Prepared</label>${m('t_prep')}</div><div class="tb-f"><label>Checked</label>${m('t_chk')}</div><div class="tb-f"><label>Approved</label>${m('t_appr')}</div><div class="tb-f"><label>Discipline</label>${m('t_disc')}</div>`;
+  el.replaceWith(h);
+});
+
+/* ---------- tabs ---------- */
+const TABS={calc:'calcSheet',log:'logSheet',ver:'verSheet',db:'scStructDb',mto:'scStructMto'}, TABBTN={calc:'tabCalc',log:'tabLog',ver:'tabVer',db:'scStructTabDb',mto:'scStructTabMto'};
+function setTab(k){ if(!TABS[k]) k='calc'; tab=k;
+  Object.entries(TABS).forEach(([n,id])=>$(id).hidden=n!==k);
+  Object.entries(TABBTN).forEach(([n,id])=>$(id).setAttribute('aria-selected',String(n===k)));
+  try{localStorage.setItem(LS_TAB,k)}catch(_){}
+}
+Object.entries(TABBTN).forEach(([k,id])=>$(id).onclick=()=>setTab(k));
+
+/* ---------- logo ---------- */
+function applyLogo(url){
+  document.querySelectorAll('.tb-co .logo').forEach(im=>{im.src=url||window.SizeCalcBrand.src;im.alt=url?'Company logo':'Engineering Tools';im.hidden=false});
+  document.querySelectorAll('.co-txt').forEach(el=>el.hidden=!!url);
+  document.querySelectorAll('.lg-rm').forEach(b=>b.hidden=!url);
+  document.querySelectorAll('.lg-up').forEach(b=>b.textContent=url?'Replace logo':'Upload logo');
+}
+document.querySelectorAll('.lg-up').forEach(b=>b.onclick=()=>$('logoFile').click());
+document.querySelectorAll('.lg-rm').forEach(b=>b.onclick=()=>{applyLogo(null);try{localStorage.removeItem(LS_LOGO)}catch(_){ } toast('Logo removed')});
+$('logoFile').addEventListener('change',e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ const img=new Image();
+    img.onload=()=>{ const k=Math.min(1,600/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const url=c.toDataURL('image/png'); applyLogo(url);
+      try{localStorage.setItem(LS_LOGO,url)}catch(_){toast('Logo shown, but this browser could not keep it for next time.');return}
+      toast('Logo added');};
+    img.onerror=()=>toast('That file could not be read as an image. Use PNG, JPG, SVG or WebP.');
+    img.src=rd.result;};
+  rd.readAsDataURL(f);
+});
+applyLogo(null);
+try{const lg=localStorage.getItem(LS_LOGO); if(lg) applyLogo(lg);}catch(_){}
+
+/* ---------- export to PDF ---------- */
+let framed=false;
+async function deliver(blob,name){
+  let dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads'); }catch(_){}
+  if(dl){ try{await dl.save({filename:name,data:blob}); toast('PDF saved');}catch(err){ toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here. Open the downloaded .html file to export.'); } return; }
+  if(!framed){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('PDF downloaded'); return; }
+  toast('PDF export is not available in this view. Open the downloaded .html file to export.');
+}
+const PG={w:210,h:297,m:9,fmt:'a4',o:'portrait'};
+async function capture(el,pg){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96);
+  const sc=Math.min(4,Math.floor(30000/W));
+  return window.html2canvas(el,{scale:sc,backgroundColor:'#FFFFFF',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]),select').forEach((f,index)=>{const reportValue=window.SizeCalcStructuralUnits.reportValue(f,index,'input:not([type=file]):not([type=hidden]),select');const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(reportValue||'');f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#344B70}#lcTbl .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace;text-align:right}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#FFFFFF!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+      doc.querySelectorAll('.fig svg').forEach(g=>{ /* html2canvas mis-sizes inline SVG: hand it an image instead */
+        const vb=(g.getAttribute('viewBox')||'0 0 640 430').split(/\s+/).map(Number), k=1600/vb[2];
+        g.setAttribute('xmlns','http://www.w3.org/2000/svg'); g.setAttribute('width',(vb[2]*k).toFixed(0)); g.setAttribute('height',(vb[3]*k).toFixed(0));
+        const im=doc.createElement('img'); im.alt=''; im.style.cssText='display:block;width:100%;height:auto';
+        im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(g)); g.replaceWith(im); });
+    }});
+}
+function addCanvas(pdf,canvas,pg,first,fit){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, pxPerMm=canvas.width/cw, sliceH=Math.floor(ch*pxPerMm);
+  if(fit&&canvas.height>sliceH&&canvas.height<=sliceH*1.25){
+    const k=sliceH/canvas.height, w=cw*k; if(!first) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(canvas,'PNG',pg.m+(cw-w)/2,pg.m,w,ch,undefined,'FAST'); return; }
+  for(let y=0,n=0;y<canvas.height;y+=sliceH,n++){
+    const h=Math.min(sliceH,canvas.height-y), c=document.createElement('canvas'); c.width=canvas.width; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#FFFFFF'; g.fillRect(0,0,c.width,h); g.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+    if(!(first&&n===0)) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(c,'PNG',pg.m,pg.m,cw,h/pxPerMm,undefined,'FAST');
+  }
+}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function exportPdf(){
+  const btn=$('btnPdf'); if(btn.disabled) return; const lbl=btn.textContent; btn.disabled=true; btn.textContent='Preparing PDF…';
+  try{
+    if(!window.html2canvas||!window.jspdf?.jsPDF){toast('PDF export is unavailable. Use Print to save a PDF.');return;}
+    if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    forceLight=true; render(); await tick();
+    const blocks=tab==='calc'?[$('p1'),$('p2')]:[$(TABS[tab])];
+    const {jsPDF}=window.jspdf, pdf=new jsPDF({orientation:PG.o,unit:'mm',format:PG.fmt,compress:true});
+    for(let n=0;n<blocks.length;n++){ btn.textContent=`Page ${n+1} of ${blocks.length}…`; addCanvas(pdf,await capture(blocks[n],PG),PG,n===0,true); }
+    const base=($('t_doc').value.trim()||'Concrete-Column')+(tab==='db'?'_Database':tab==='mto'?'_MTO':tab==='log'?'_Calc-Log':tab==='ver'?'_Verification':'_'+($('tag').value.trim()||'column'));
+    await deliver(pdf.output('blob'),safeName(base));
+  }catch(err){ toast('The PDF could not be prepared. Try again.'); }
+  finally{ forceLight=false; render(); btn.disabled=false; btn.textContent=lbl; }
+}
+$('btnPdf').onclick=exportPdf;
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+window.addEventListener('beforeprint',()=>{forceLight=true;render()});
+window.addEventListener('afterprint',()=>{forceLight=false;render()});
+
+/* ---------- theme ---------- */
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS_TH,b.dataset.themeSet);render()});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>render())}catch(_){}
+{const th=store.get(LS_TH); if(th&&th!=='auto') applyTheme(th);}
+
+/* ---------- wiring ---------- */
+document.querySelector('#calcSheet').addEventListener('input',e=>{ if(e.target.closest('#lcTbl')) return; render(); save(); });
+$('frame').addEventListener('change',()=>{drawCases();render();save()});
+$('type').addEventListener('change',()=>{ if($('type').value==='spiral'&&parseFloat($('s').value)>4) $('s').value=2.5; render(); save(); });
+$('btnReset').onclick=()=>{const keep={}; ['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'].forEach(k=>keep[k]=$(k).value); load({...EXAMPLE,...keep}); render(); save(); toast('Example values restored')};
+
+load({...EXAMPLE,...(store.get(LS_IN)||{})});
+renderVerify();
+render();
+{let t0='calc'; try{t0=localStorage.getItem(LS_TAB)||'calc'}catch(_){ } setTab(t0);}
+</script>
+<script>
+  
+  window.initSizeCalcStructural("concrete-column",Object.entries(CODE.BARS).map(([name,[diameter,area]])=>[name,diameter,area]),read);
+  window.SizeCalcStructuralUnits.start("concrete-column");
+  </script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body></html>

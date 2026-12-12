@@ -1,0 +1,2142 @@
+<!doctype html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-iph data-theme="light">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script>
+<script>window.IPH_TOOL={"id": "lps", "name": "Lightning Protection Risk Assessment", "slug": "lightning-protection-risk-assessment", "categoryName": "Protection & safety"};</script>
+<script src="../assets/2.js"></script>
+<script src="../assets/6.js"></script>
+<script src="../assets/8.js"></script>
+<script src="../assets/20.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/19.js"></script>
+<script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="../assets/21.js";</script>
+
+<meta charset="utf-8">
+<script id="iph-logo-default" type="application/json">{"filename":"lightning-protection-risk-assessment.html"}</script><script>{const entry=document.getElementById("iph-logo-default");entry.textContent=JSON.stringify({...JSON.parse(entry.textContent),...window.SizeCalcBrand});}</script>
+
+<script id="iph-template" type="text/plain"></script>
+<script id="iph-brand-code">
+/* The embedded image is the starting logo for this calculator. Inside the
+   IPH Electrical Engineering Tools suite the starting logo follows the suite
+   logo; each sheet's own project controls still own an uploaded logo. */
+const IPHBrand = (() => {
+  const defaults = JSON.parse(document.getElementById('iph-logo-default').textContent);
+  const host = (() => { try { return (window.parent !== window && window.parent.IPH_SUITE) || null; } catch (e) { return null; } })();
+  const base = () => { const l = host && host.getLogo(); return l && l.src ? l : defaults; };
+  let currentSource = base().src;
+
+  function use(source) {
+    const start = base().src;
+    currentSource = typeof source === 'string' && source.startsWith('data:image/')
+      ? source : start;
+    document.documentElement.classList.toggle('iph-custom-logo', currentSource !== start);
+    return currentSource;
+  }
+
+  /* Build from the clean worksheet so generated tables and event handlers
+     are created exactly once when a colleague opens the downloaded copy. */
+  async function downloadCopy() {
+    const picture = new Image();
+    picture.src = currentSource;
+    await picture.decode();
+    const settings = JSON.stringify({
+      src: currentSource,
+      width: picture.naturalWidth,
+      height: picture.naturalHeight,
+      filename: defaults.filename
+    });
+    const packed = document.getElementById('iph-template').textContent.trim();
+    if (!packed) throw new Error('no template');
+    const binary = atob(packed);
+    const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
+    let source = new TextDecoder().decode(bytes);
+    function fillScript(id, type, contents) {
+      const open = '<script id="' + id + '" type="' + type + '">';
+      const close = '</' + 'script>';
+      source = source.replace(open + close, () => open + contents + close);
+    }
+    fillScript('iph-logo-default', 'application/json', settings);
+    fillScript('iph-template', 'text/plain', packed);
+    const url = URL.createObjectURL(new Blob([source], {type: 'text/html;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = defaults.filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-iph-choose], [data-iph-copy]');
+    if (!trigger) return;
+    if (trigger.hasAttribute('data-iph-choose')) {
+      document.getElementById(trigger.dataset.iphChoose).click();
+      return;
+    }
+    downloadCopy().catch(() => window.alert('The calculator copy could not be saved. Please try again.'));
+  });
+
+  return Object.freeze({
+    get src() { return base().src; },
+    get ratio() { const l = base(); return l.width / l.height; },
+    get width() { return base().width; },
+    get height() { return base().height; },
+    use
+  });
+})();
+
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>Lightning Protection Risk Assessment | Engineering Tools</title>
+<script id="theme-early">(function(){var t=null;try{t=localStorage.getItem("calc-theme");}catch(e){}if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);})();</script>
+
+<style>
+/* Layout: engineering calculation sheet — title block, project summary register for all buildings,
+   standard-selection tabs (NFPA 780 / IEC 62305-2 / NF C 17-102), shared lightning environment (isokeraunic station database),
+   then one calculation page per building for the selected standard. A4 print-first. */
+:root{
+  --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --rule-strong:#344B70; --panel:#FFFFFF;
+  --input:#F8F7F4; --input-edge:#E5E7EB; --calc:#344B70; --accent:#344B70;
+  --ok:#1f6b3a; --ok-bg:#e3f1e7; --bad:#a3221b; --bad-bg:#f8e3e1; --warn:#8a5a00; --warn-bg:#fbefd6;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Liberation Mono",Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFFFFF;color:var(--ink);font:14px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.sheet{max-width:1040px;margin:0 auto;background:var(--paper);padding:28px 32px 40px;box-shadow:0 1px 3px rgba(23,33,43,.12),0 8px 28px rgba(23,33,43,.08)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h2{font-size:17px;letter-spacing:.02em;text-transform:uppercase;display:flex;gap:10px;align-items:baseline;border-bottom:2px solid var(--rule-strong);padding-bottom:4px;margin:30px 0 12px}
+h2 .no{font-family:var(--f-mono);font-size:14px;color:var(--accent);font-weight:600}
+h3{font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-2);margin:16px 0 8px}
+p{margin:0 0 8px;max-width:76ch}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-2)} .small{font-size:12px}
+
+.toolbar{max-width:1040px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.toolbar .hint{font-size:12px;color:var(--ink-2);max-width:52ch}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button,.filebtn{font:600 13px var(--f-body);border-radius:4px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center}
+button.primary{background:var(--ink);color:var(--paper)}
+button.danger{border-color:var(--bad);color:var(--bad)}
+button.danger.armed{background:var(--bad);color:#FFFFFF}
+button:hover,.filebtn:hover{filter:brightness(.95)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button.link{border:none;background:none;color:var(--calc);padding:0;font-weight:600;text-decoration:underline;font-size:12px}
+.filebtn input{display:none}
+
+/* title block */
+.tb{display:grid;grid-template-columns:1.25fr 2.4fr 1.35fr;border:2px solid var(--rule-strong)}
+.tb>div{padding:10px 12px;min-width:0}
+.tb .co{border-right:1px solid var(--rule-strong);display:flex;flex-direction:column;justify-content:center;gap:2px}
+.tb .co b{font-family:var(--f-display);font-size:22px;letter-spacing:.06em}
+.tb .co span{font-size:11px;line-height:1.3;color:var(--ink-2)}
+.tb .ti{border-right:1px solid var(--rule-strong);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.tb .ti h1{font-size:24px;line-height:1.15}
+.tb .meta{padding:0;display:grid;grid-template-columns:auto 1fr;font-size:12px}
+.tb .meta div{padding:4px 8px;border-bottom:1px solid var(--rule)}
+.tb .meta div:nth-child(odd){color:var(--ink-2);border-right:1px solid var(--rule)}
+.tb .meta div:nth-last-child(-n+2){border-bottom:none}
+.signs{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--rule-strong);border-top:none;font-size:12px}
+.signs div{padding:4px 10px;border-right:1px solid var(--rule)}
+.signs div:last-child{border-right:none}
+.signs small{display:block;color:var(--ink-2);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+[contenteditable]{border-radius:2px}
+[contenteditable]:hover{background:var(--input)}
+
+/* project verdict */
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;margin-top:18px;padding:14px 18px;border:2px solid var(--rule-strong);border-radius:4px;background:var(--panel)}
+.verdict .big{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.02em;line-height:1;grid-row:span 2}
+.verdict .big .r{color:var(--bad)} .verdict .big .o{color:var(--ok)}
+.verdict .line{font-size:13px}
+
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-2)}
+th.r,td.r{text-align:right}
+td.v{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+td.u{white-space:nowrap;color:var(--ink-2)}
+td.sym{font-family:var(--f-mono);white-space:nowrap;width:56px}
+.calc{color:var(--calc);font-weight:600}
+td.in{background:var(--input)}
+td.in input,td.in select{width:100%;border:1px solid var(--input-edge);background:#FFFFFF;font:500 13px var(--f-mono);padding:3px 6px;border-radius:2px;color:var(--ink);text-align:right}
+td.in select,td.in input[type=text]{text-align:left;font-family:var(--f-body)}
+tr.sel td{background:var(--input)!important;font-weight:600}
+#sumTbl td,#sumTbl th{font-size:12px;padding:5px 6px}
+#sumTbl tbody tr:hover td{background:#FFFFFF}
+#sumTbl a{color:var(--ink);text-decoration:none;font-weight:600}
+#sumTbl a:hover{text-decoration:underline}
+#sumTbl tfoot td{background:var(--panel);font-weight:600}
+
+.formula{font-family:var(--f-mono);font-size:12.5px;background:var(--panel);border-left:3px solid var(--calc);padding:8px 12px;margin:6px 0 4px;line-height:1.7;overflow-x:auto;white-space:nowrap}
+.formula .r{color:var(--calc);font-weight:600}
+.formula .ref{float:right;color:var(--ink-2);font-family:var(--f-body);font-size:11px;margin-left:16px}
+
+.env{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+.plot{border:1px solid var(--rule);background:#FFFFFF;margin:0}
+.plot svg{display:block;width:100%;height:auto}
+.plot figcaption{font-size:11px;color:var(--ink-2);padding:6px 10px;border-top:1px solid var(--rule)}
+.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--ink-2);padding:6px 10px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{display:inline-block;border-radius:50%}
+.pill{display:inline-block;font:600 11px var(--f-body);letter-spacing:.04em;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.pill.req{background:var(--bad-bg);color:var(--bad)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.open{background:var(--warn-bg);color:var(--warn)}
+.pill.as{background:var(--panel);color:var(--ink-2)}
+.pill.ex{background:#e8eef6;color:var(--calc)}
+.flag{border:1px solid var(--input-edge);background:var(--warn-bg);padding:8px 12px;font-size:12.5px;border-radius:3px;margin:10px 0}
+.flag b{color:var(--warn)}
+
+/* building summaries */
+.bsums{display:grid;gap:10px}
+.bsum{border:1px solid var(--rule);border-left:4px solid var(--ok);padding:10px 14px;background:#FFFFFF}
+.bsum.req{border-left-color:var(--bad)}
+.bsum .hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.bsum .hd b{font-family:var(--f-display);font-size:15px}
+.bsum .hd .mono{color:var(--accent);font-weight:600;font-size:12px}
+.bsum p{margin:0;font-size:13px;max-width:none}
+
+/* building calc page */
+.bldg{margin-top:36px;border-top:3px double var(--rule-strong);padding-top:14px}
+.bhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.bhead .t{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.bhead .tag{font:600 15px var(--f-mono);color:var(--accent)}
+.bhead h2{border:none;margin:0;padding:0;font-size:20px;text-transform:none;letter-spacing:.01em}
+.bgrid.b2{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start;margin-top:10px}
+.rsfig{margin:0;border:1px solid var(--rule);background:#FFFFFF}
+.rsfig svg{display:block;width:100%;height:auto}
+.rscap{display:flex;flex-direction:column;gap:1px;padding:7px 10px;border-bottom:1px solid var(--rule)}
+.rscap b{font-family:var(--f-display);font-size:13.5px}
+.rscap span{font-size:11px;color:var(--ink-2)}
+.rsleg{display:flex;flex-wrap:wrap;gap:4px 12px;padding:5px 10px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule)}
+.rsleg span{display:inline-flex;align-items:center;gap:5px}
+.rsleg i{display:inline-block;width:16px;height:0;border-top:1.5px dashed}
+.rsleg i.sw{height:9px;border:none;background:#cfe9d6}
+.rsleg i.at{width:3px;height:10px;border:none;background:#344B70}
+.rstbl td,.rstbl th{padding:3px 7px}
+.rs-na{border:1px dashed var(--rule);background:var(--panel);padding:12px 14px;border-radius:4px;font-size:12.5px}
+.rs-na b{font-family:var(--f-display);font-size:14px;color:var(--ink-2)}
+.rs-na p{margin:6px 0 0}
+.bres{border:2px solid var(--ok);border-radius:4px;padding:12px 14px;background:var(--ok-bg)}
+.bres.req{border-color:var(--bad);background:var(--bad-bg)}
+.bres .big{font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--ok);line-height:1.1}
+.bres.req .big{color:var(--bad)}
+.bres dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0 0;font-size:12.5px}
+.bres dt{color:var(--ink-2)} .bres dd{margin:0;font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;color:var(--calc);font-weight:600}
+.remarks{width:100%;min-height:52px;border:1px solid var(--input-edge);background:#FFFFFF;font:13px/1.45 var(--f-body);padding:6px 8px;border-radius:2px;resize:vertical;color:var(--ink)}
+.remarks-print{display:none;font-size:12.5px;white-space:pre-wrap}
+.selp{display:none}
+
+.chart svg{width:100%;height:auto;display:block}
+ol.notes{margin:0;padding-left:20px;font-size:13px}
+ol.notes li{margin-bottom:6px}
+.addbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.foot{margin-top:28px;border-top:1px solid var(--rule);padding-top:8px;font-size:11px;color:var(--ink-2)}
+
+/* standard selection tabs */
+.stdtabs{display:flex;flex-wrap:wrap;align-items:stretch;margin-top:16px;border:2px solid var(--rule-strong)}
+.stdtabs .lab{display:flex;flex-direction:column;justify-content:center;padding:8px 14px;background:var(--ink);color:var(--paper);min-width:150px}
+.stdtabs .lab b{font:600 13px var(--f-display);letter-spacing:.08em;text-transform:uppercase}
+.stdtabs .lab span{font-size:11px;opacity:.75}
+.stdtabs button{flex:1 1 190px;border:none;border-left:1px solid var(--rule-strong);border-radius:0;background:var(--paper);padding:9px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;font:600 15px var(--f-display);letter-spacing:.01em}
+.stdtabs button small{font:400 11px/1.3 var(--f-body);color:var(--ink-2)}
+.stdtabs button[aria-selected="true"]{background:var(--input);box-shadow:inset 0 -4px 0 var(--accent)}
+.stdtabs button[aria-selected="true"]::after{content:"Selected";font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:2px}
+.stdprint{display:none}
+body[data-std="nfpa"] .only-iec,body[data-std="nfpa"] .only-nfc,
+body[data-std="iec"] .only-nfpa,body[data-std="iec"] .only-nfc,
+body[data-std="nfc"] .only-nfpa,body[data-std="nfc"] .only-iec{display:none}
+body[data-std="nfpa"] .not-nfpa{display:none}
+.lines td.in input[type=number].tri{width:31%;display:inline-block;padding:3px 3px}
+.cmp td.sym{width:auto}
+.cmp tr.tot td{background:var(--panel);font-weight:600;border-top:2px solid var(--rule-strong)}
+.cmp tr.na td{color:var(--ink-2);font-style:italic}
+td.v.bad{color:var(--bad);font-weight:600} td.v.good{color:var(--ok);font-weight:600}
+.stack{display:grid;gap:10px}
+#basis p{max-width:none}
+/* company logo in the title block: scaled to fit the cell, never cropped */
+.tb .co{align-items:flex-start}
+.tb .co img{display:block;max-width:100%;max-height:82px;width:auto;height:auto;object-fit:contain;align-self:center}
+[hidden]{display:none!important}
+.logobtns{display:flex;gap:10px;align-items:center;margin-top:6px}
+.tb .co.has-logo .logobtns{align-self:center}
+.filebtn.sm{font-size:11px;padding:3px 9px;font-weight:600}
+.env{margin-bottom:6px;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+#oStnCoord{white-space:normal;font-size:12px}
+.env td.in select{max-width:100%}
+
+@media (max-width:760px){
+  .sheet{padding:18px 16px 28px}
+  .tb{grid-template-columns:1fr}
+  .tb .co,.tb .ti{border-right:none;border-bottom:1px solid var(--rule-strong)}
+  .signs{grid-template-columns:repeat(2,1fr)}
+  .env,.bgrid{grid-template-columns:1fr}
+  .verdict{grid-template-columns:1fr}
+  .verdict .big{grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@page{size:A4 portrait;margin:14mm 12mm 16mm 12mm;
+  @bottom-left{content:"Engineering Tools · Lightning Risk Assessment & Protection – Multiple Buildings";font:8pt "IBM Plex Sans",Arial,sans-serif;color:#4a5866}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "IBM Plex Sans",Arial,sans-serif;color:#4a5866}}
+@media print{
+  html,body{background:#FFFFFF}
+  body{padding:0;font-size:9.5pt}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .toolbar,.noprint,.foot{display:none!important}
+  .sheet{box-shadow:none;max-width:none;padding:0;background:#FFFFFF}
+  h2{margin-top:16px;break-after:avoid} h3{break-after:avoid}
+  table,.formula,.verdict,.plot,.flag,.bsum,.bres,.chart{break-inside:avoid}
+  tr{break-inside:avoid}
+  .tw{overflow:visible}
+  table{font-size:8.5pt}
+  #sumTbl td,#sumTbl th{font-size:7.6pt;padding:3px 4px}
+  .pb,.bldg{break-before:page}
+  .bldg{margin-top:0;border-top:none;padding-top:0}
+  td.in input,td.in select{border:none;background:transparent;padding:0;appearance:none;-webkit-appearance:none}
+  [contenteditable]:hover{background:transparent}
+  .formula{white-space:normal}
+  .remarks{display:none} .remarks-print{display:block}
+  .bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)} .bgrid.b2{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr)}
+  .bldg td.small{font-size:7.2pt} .bldg td{line-height:1.3}
+  .rsfig{break-inside:avoid} .bldg .rstbl td,.bldg .rstbl th{padding:1px 5px} .bldg input[type=text]{display:none} .bldg tr.np-row{display:none} .remwrap.empty{display:none} .bldg p[data-o="sum"]{line-height:1.4} .bldg .pill{font-size:6.8pt;padding:0 6px} .rscap b{font-size:9pt} .rscap span,.rsleg{font-size:7pt}
+  .env{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px}
+  .verdict .big{font-size:20pt}
+  .bldg select{display:none} .selp{display:block}
+  .bldg table{font-size:7.8pt} .bldg th,.bldg td{padding:2px 5px}
+  .bldg h3{margin:5px 0 2px;font-size:8.3pt}
+  .bldg .bhead{row-gap:2px} .bldg .bhead + .bhead{margin-top:0!important} .bldg .eyebrow{font-size:7pt}
+  .rscap{padding:4px 8px} .rsleg{padding:3px 8px}
+  .bldg .formula{font-size:7.6pt;line-height:1.35;padding:2px 8px;margin:2px 0}
+  .bldg .bgrid{gap:12px;margin-top:6px}
+  .bres{padding:8px 10px} .bres .big{font-size:15pt} .bres dl{font-size:8pt;margin-top:6px;gap:1px 10px}
+  .bldg p[data-o="sum"]{font-size:8.5pt!important;margin:0}
+  .bhead h2{font-size:15pt}
+
+  .stdtabs{display:none!important}
+  .tb .co img{max-height:21mm}
+  .stdprint{display:block;margin-top:8px;padding:5px 10px;border:1px solid var(--rule-strong);font-size:9pt;background:var(--panel)}
+  .lines td.in input[type=number].tri{width:30%}
+  .bldg .cmp td,.bldg .cmp th{padding:1.5px 5px}
+  .bldg td.in input[type=number]{font-size:7.8pt}
+  body[data-std="nfpa"] .bldg .formula{line-height:1.25;padding:1px 8px;margin:1px 0}
+  body[data-std="nfpa"] .bldg h3{margin:4px 0 1px}
+  body[data-std="nfpa"] .bldg .bgrid{margin-top:4px}
+  body[data-std="nfpa"] .bldg p[data-o="sum"]{line-height:1.3}
+  body[data-std="nfpa"] .rsfig svg{max-height:33mm}
+  body[data-std="nfpa"] .bldg .bgrid:not(.b2){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  body[data-std="nfpa"] .remarks-print{font-size:8pt}
+  body[data-std="nfpa"] .rsleg{gap:1px 7px;font-size:6.4pt;padding:2px 6px}
+  body[data-std="nfpa"] .bldg th,body[data-std="nfpa"] .bldg td{padding:1.5px 5px}
+  .remarks-print{font-size:8.5pt}
+}
+
+/* IPH Engineering • screen, report preview and print */
+:root {
+  --iph-slate: #344B70;
+  --iph-gold: #344B70;
+  --iph-white: #FFFFFF;
+  --iph-fog: #F8F7F4;
+  --iph-graphite: #344B70;
+  --iph-steel: #657082;
+  --iph-soft: #DCE8F8;
+  --iph-line: #E5E7EB;
+  --iph-page: var(--iph-fog);
+  --iph-surface: var(--iph-white);
+  --iph-field: var(--iph-white);
+  --iph-text: var(--iph-graphite);
+  --iph-muted: var(--iph-steel);
+  --iph-small: #596579;
+  --iph-border: var(--iph-line);
+  --iph-rule: var(--iph-slate);
+  --iph-highlight: var(--iph-soft);
+  --iph-tint: var(--iph-fog);
+  --iph-link: var(--iph-slate);
+}
+@media screen {
+  :root[data-mode="dark"], :root[data-theme="dark"]:not([data-mode="light"]) {
+    --iph-page: #192128;
+    --iph-surface: var(--iph-graphite);
+    --iph-field: #28333D;
+    --iph-text: var(--iph-fog);
+    --iph-muted: #BCC5CC;
+    --iph-small: #CCD3D9;
+    --iph-border: #495865;
+    --iph-rule: var(--iph-steel);
+    --iph-highlight: #1B3550;
+    --iph-tint: #2B3741;
+    --iph-link: var(--iph-soft);
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-mode="light"]) {
+    --iph-page: #192128;
+    --iph-surface: var(--iph-graphite);
+    --iph-field: #28333D;
+    --iph-text: var(--iph-fog);
+    --iph-muted: #BCC5CC;
+    --iph-small: #CCD3D9;
+    --iph-border: #495865;
+    --iph-rule: var(--iph-steel);
+    --iph-highlight: #1B3550;
+    --iph-tint: #2B3741;
+    --iph-link: var(--iph-soft);
+  }
+}
+@media screen {
+  html[data-iph] body { background-color: var(--iph-page); color: var(--iph-text); }
+}
+html[data-iph] :focus-visible { outline-color: var(--iph-gold); }
+html[data-iph] .iph-save-copy {
+  appearance: none; font: inherit; font-size: 10.5px; font-weight: 600;
+  border: 0; background: transparent; color: var(--iph-link);
+  padding: 3px 5px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+html:not(.iph-custom-logo) .iph-save-copy { display: none !important; }
+.iph-logo-edit { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
+html[data-iph] :is(img.logo,#logoImg,#logo-img,.dh-logo img,.iph-top-logo) {
+  object-fit: contain; object-position: center; box-sizing: border-box;
+  background-color: #FFFFFF; margin-inline: auto; border-radius: 3px;
+}
+html[data-iph] :is(.tb-co,#logoCell,.tb-brand,.dh-logo) { align-items: center; }
+html[data-iph] :is(.tb-co,.tb-brand,.dh-logo,#logoCell) .logo-ctl { justify-content: center; }
+html[data-iph] :is(.lg-up,#logo-pick,#logoBtn,#logoUp,.filebtn.iph-pick,[data-act="logoPick"],.dh-up,[data-iph-top-choose]) {
+  color: var(--iph-link); background: var(--iph-surface);
+  border: 1px solid var(--iph-border); border-radius: 5px;
+  font: inherit; font-size: 11px; font-weight: 600; line-height: 1.4; letter-spacing:normal;
+  min-height: 24px; padding: 3px 9px; cursor: pointer; text-transform: none;
+}
+html[data-iph] :is(.lg-up,#logo-pick,#logoBtn,#logoUp,.filebtn.iph-pick,[data-act="logoPick"],.dh-up,[data-iph-top-choose]):hover {
+  border-color: var(--iph-gold); background: var(--iph-highlight);
+}
+html[data-iph] :is(.btn.primary,button.pri,button.primary) {
+  background: var(--iph-gold); border-color: var(--iph-gold); color: var(--iph-graphite);
+}
+@media print {
+  html[data-iph] .iph-save-copy, .iph-logo-edit, .iph-top-brand,
+  .logo-ctl, .logobtns, .tb-acts, #logoBtn, #logoDel, #logoUp, #logoRemove, .dh-up { display: none !important; }
+  html[data-iph] body { background-color: white; }
+  html[data-iph] :is(.sec-head,.card-h,.sh-section,.sec-h) { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+
+html[data-iph] {
+  --accent: var(--iph-gold) !important;
+  --calc: var(--iph-link) !important;
+  --ink: var(--iph-text) !important;
+  --ink-2: var(--iph-muted) !important;
+  --input: var(--iph-field) !important;
+  --input-edge: var(--iph-border) !important;
+  --panel: var(--iph-tint) !important;
+  --paper: var(--iph-surface) !important;
+  --rule: var(--iph-border) !important;
+  --rule-strong: var(--iph-rule) !important;
+}
+html[data-iph] .tb { border-top:3px solid var(--iph-gold); }
+html[data-iph] #logoCell img { width:100%; height:80px; max-height:80px; }
+html[data-iph] .logobtns { flex-wrap:wrap; justify-content:center; }
+html[data-iph] .stdtabs .lab { background:var(--iph-slate); color:white; }
+html[data-iph] .stdtabs button[aria-selected=true] { background:var(--iph-highlight); color:var(--iph-text); }
+html[data-iph] .stdtabs button[aria-selected=true]::after { color:var(--iph-link); }
+html[data-iph] :is(.eyebrow,.bhead .tag,.bsum .hd .mono,h2 .no) { color:var(--iph-link); }
+html[data-iph] td.in input, html[data-iph] td.in select, html[data-iph] .remarks { background:var(--iph-field); }
+html[data-iph] .sheet > h2 { border-left:4px solid var(--iph-gold); background:var(--iph-slate); color:white; padding:6px 10px; }
+html[data-iph] .sheet > h2 .no { color:var(--iph-soft); }
+html[data-iph] .pill.ex { background:var(--iph-highlight); color:var(--iph-link); }
+@media print { html[data-iph] .sheet > h2 { print-color-adjust:exact; } }
+
+</style>
+<link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body data-std="nfpa"><div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a><div class="iph-tool-label">Lightning Protection Risk Assessment</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details><button class="iph-theme" type="button" aria-label="Switch color theme">◐</button></div></div>
+
+<div class="themebar"><button type="button" id="themeToggle" role="switch" aria-checked="true" aria-label="Light mode" title="Switch between dark and light"><span class="tt-l tt-dark" aria-hidden="true">Dark</span><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-l tt-light" aria-hidden="true">Light</span></button></div>
+
+<div class="toolbar">
+  <div class="hint">Pick the calculation standard first, then fill the yellow input cells. Changes save in this browser automatically. Use <b>Export PDF</b> and choose “Save as PDF” (A4); the PDF follows the selected standard.</div>
+  <div class="btns">
+    <button type="button" id="btnAdd">+ Add building</button>
+    <button type="button" id="btnSave" data-iph-output-hidden="true">Save inputs (.json)</button>
+    <label class="filebtn">Load inputs<input type="file" id="fileLoad" accept=".json,application/json"></label>
+    <button type="button" id="btnReset">Reset to sample</button>
+    <button type="button" class="primary" id="btnPrint">Export PDF</button>
+  </div>
+</div>
+
+<main class="sheet" id="sheet">
+
+<header>
+  <div class="tb">
+    <div class="co" id="logoCell">
+      <img id="logoImg" alt="Company logo" hidden>
+      <b id="logoText">InhinyeroPH</b>
+      <div class="logobtns noprint"><button type="button" class="filebtn iph-pick" data-iph-choose="logoFile">Replace Logo</button><input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif" hidden><button type="button" class="link" id="logoClear" hidden>Reset logo</button><button type="button" class="iph-save-copy noprint screen-only" data-iph-copy title="Download a calculator template with this logo. Use the project controls to save your calculation data." data-iph-output-hidden="true">Save logo in HTML</button></div>
+    </div>
+    <div class="ti">
+      <div class="eyebrow" id="eyebrow">Calculation Sheet · Lightning Protection</div>
+      <h1>Lightning Risk Assessment &amp; Protection</h1>
+    </div>
+    <div class="meta">
+      <div>Project No.</div><div contenteditable="true" class="mono" data-f="projNo">PRJ-0001</div>
+      <div>Doc. No.</div><div contenteditable="true" class="mono" data-f="docNo">CALC-E-LPS-002</div>
+      <div>Revision</div><div contenteditable="true" class="mono" data-f="rev">A</div>
+      <div>Date</div><div contenteditable="true" class="mono" data-f="date"></div>
+      <div>Status</div><div contenteditable="true" data-f="status">Issued for Review</div>
+    </div>
+  </div>
+  <div class="signs">
+    <div><small>Prepared</small><span contenteditable="true" data-f="prep">JRB</span></div>
+    <div><small>Checked</small><span contenteditable="true" data-f="chk">&nbsp;</span></div>
+    <div><small>Approved</small><span contenteditable="true" data-f="app">&nbsp;</span></div>
+    <div><small>Discipline</small><span contenteditable="true" data-f="disc">Electrical</span></div>
+  </div>
+</header>
+
+<!-- ============ STANDARD SELECTION ============ -->
+<nav class="stdtabs" role="tablist" aria-label="Calculation standard" id="stdTabs">
+  <div class="lab"><b>Calculation standard</b><span>Select before calculating</span></div>
+  <button type="button" role="tab" data-std="nfpa" aria-selected="true">NFPA 780-2026<small>Annex L.5 simplified risk · N<sub>D</sub> vs N<sub>C</sub></small></button>
+  <button type="button" role="tab" data-std="iec" aria-selected="false">IEC 62305-2:2024<small>Risk R vs R<sub>T</sub> · frequency of damage F vs F<sub>T</sub></small></button>
+  <button type="button" role="tab" data-std="nfc" aria-selected="false">NF C 17-102 ESE<small>Annex A risk R<sub>1</sub> · early streamer emission radius R<sub>p</sub></small></button>
+</nav>
+<div class="stdprint">Calculation standard: <b id="stdName"></b></div>
+
+<!-- ============ PROJECT SUMMARY ============ -->
+<h2><span class="no">S</span>Summary of results — all buildings</h2>
+<div class="tw"><table id="sumTbl">
+  <thead></thead>
+  <tbody></tbody>
+  <tfoot></tfoot>
+</table></div>
+
+<h3 id="chartTitle">Risk ratio by building (log scale)</h3>
+<div class="chart" id="chart"></div>
+
+<!-- ============ 1. BASIS ============ -->
+<h2 class="pb"><span class="no">1</span>Purpose and design basis</h2>
+<div id="basis"></div>
+
+<!-- ============ 2. LIGHTNING ENVIRONMENT ============ -->
+<h2><span class="no">2</span><span id="envTitle">Lightning environment (common to all buildings)</span></h2>
+<div class="env">
+<div class="tw"><table>
+  <tr><th>Parameter</th><th class="r" style="width:112px">Value</th><th style="width:70px">Unit</th></tr>
+  <tr><td>Site latitude (N)</td><td class="v in"><input id="lat" type="number" step="0.0001" inputmode="decimal" aria-label="Site latitude"></td><td class="u">deg</td></tr>
+  <tr><td>Site longitude (E)</td><td class="v in"><input id="lon" type="number" step="0.0001" inputmode="decimal" aria-label="Site longitude"></td><td class="u">deg</td></tr>
+  <tr><td id="lblStn">Station</td><td class="in" colspan="2"><select id="station" aria-label="Isokeraunic station"></select></td></tr>
+  <tr><td>Station coordinates / elevation</td><td class="v" id="oStnCoord" colspan="2" style="text-align:left"></td></tr>
+  <tr><td>Distance site → station</td><td class="v calc" id="oDist"></td><td class="u">km</td></tr>
+  <tr><td id="lblI">Isokeraunic level, I</td><td class="v calc" id="oIstn"></td><td class="u">days/yr</td></tr>
+  <tr><td><label><input type="checkbox" id="ovr"> <span id="lblOvr">Use project-specific I</span></label></td><td class="v in"><input id="Iovr" type="number" step="1" min="0" aria-label="Override isokeraunic level"></td><td class="u">days/yr</td></tr>
+  <tr><td><b>Design isokeraunic level, I</b></td><td class="v calc" id="oI"></td><td class="u">days/yr</td></tr>
+  <tr><td id="lblKg">Flash-density factor k<sub>g</sub></td><td class="v in"><input id="kg" type="number" step="0.01" min="0" aria-label="Flash density factor"></td><td class="u">–</td></tr>
+  <tr><td>Annual ground flash density N<sub>g</sub> = k<sub>g</sub> × I</td><td class="v calc" id="oNg"></td><td class="u">fl/km²/yr</td></tr>
+  <tr class="only-nfpa"><td>Strike-point multiplier k<sub>s</sub> (NFPA 780 L.2.2)</td><td class="v in"><input id="ks" type="number" step="0.1" min="0" aria-label="Strike point multiplier"></td><td class="u">–</td></tr>
+  <tr class="only-nfpa"><td><b>Ground strike-point density N<sub>SG</sub> = k<sub>s</sub> × N<sub>g</sub></b></td><td class="v calc" id="oNSG"></td><td class="u">pts/km²/yr</td></tr>
+  <tr class="only-iec"><td>Strike-point factor k (IEC 62305-2 A.1; k = 2 if the LLS provider gives none)</td><td class="v in"><input id="kI" type="number" step="0.1" min="0" aria-label="IEC strike point factor"></td><td class="u">–</td></tr>
+  <tr class="only-iec"><td><b>Ground strike-point density N<sub>SG</sub> = k × N<sub>G</sub></b></td><td class="v calc" id="oNSGi"></td><td class="u">pts/km²/yr</td></tr>
+  <tr class="not-nfpa"><td>Environment of connected lines, C<sub>E</sub> <span class="only-iec">(IEC 62305-2 Table A.4)</span><span class="only-nfc">(NF C 17-102 Table A.8)</span></td><td class="in" colspan="2"><select id="ce" aria-label="Environmental factor"></select></td></tr>
+  <tr class="only-nfc"><td>Soil resistivity ρ for buried services (Table A.6; 500 Ω·m maximum)</td><td class="v in"><input id="rho" type="number" step="10" min="0" max="500" aria-label="Soil resistivity"></td><td class="u">Ω·m</td></tr>
+  <tr class="only-nfc"><td>Height of aerial service conductors, H<sub>c</sub> (Table A.6)</td><td class="v in"><input id="hc" type="number" step="0.5" min="0" aria-label="Aerial conductor height"></td><td class="u">m</td></tr>
+</table></div>
+<figure class="plot">
+  <div id="keymap"></div>
+  <div class="legend" id="mapLegend"></div>
+  <figcaption id="mapCap"></figcaption>
+</figure>
+</div>
+<div class="formula" id="fNg"></div>
+
+<!-- ============ 3. BUILDINGS ============ -->
+<div id="bldgs"></div>
+<div class="addbar noprint"><button type="button" id="btnAdd2">+ Add building</button></div>
+
+<h2 class="pb"><span class="no" id="nNotes"></span>Assumptions and limitations</h2>
+<ol class="notes" id="notes"></ol>
+
+<h2><span class="no" id="nRefs"></span>References</h2>
+<div class="tw"><table>
+  <thead><tr><th style="width:28px">No.</th><th>Document</th><th>Clause / Table</th><th>Use in this calculation</th></tr></thead>
+  <tbody id="refBody"></tbody>
+</table></div>
+
+<section class="pb">
+  <h2><span class="no">A</span><span id="appxTitle">Isokeraunic levels</span></h2>
+  <p class="small muted" id="appxIntro"></p>
+  <div class="tw"><table id="appxTbl" style="font-size:11.5px">
+    <thead><tr><th>Station</th><th class="r">Lat. N</th><th class="r">Long. E</th><th class="r">Elev. m</th><th class="r">I d/yr</th><th>Station</th><th class="r">Lat. N</th><th class="r">Long. E</th><th class="r">Elev. m</th><th class="r">I d/yr</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+
+<div class="foot" id="foot"></div>
+</main>
+
+<script>
+(function(){
+"use strict";
+/* ---------- isokeraunic level station table ---------- */
+const STN=[
+ ["Abha",18,12,42,29,"2200",101],["Abqaiq",25,56,49,42,"79",20],["Abu Sa'fah",26,54,50,30,"Note 1",25],
+ ["Al-Baha",20,17,41,38,"1651",63],["Al-Jauf",29,56,40,12,"559",12],["Ar'ar",30,54,41,8,"539",15],
+ ["Berri",26,57,49,35,"30",25],["Bisha",19,59,42,37,"1162",31],["Dhahran",26,19,50,8,"89",21],
+ ["Duba",27,19,35,44,"19",5],["E/W Pump Stn No. 3",25,10,47,30,"530",18],["E/W Pump Stn No. 6",24,42,44,58,"771",16],
+ ["E/W Pump Stn No. 10",24,6,41,2,"866",8],["Guriat",31,25,37,17,"504",11],["Hafr Al-Batin",27,53,45,33,"414",22],
+ ["Hail",27,26,41,41,"1001",31],["Haradh",24,4,49,1,"300",16],["Hawtah",22,58,46,54,"635",15],
+ ["Hofuf",25,30,49,34,"160",18],["Jeddah",21,43,39,11,"17",9],["Jizan",16,52,42,35,"7",36],
+ ["Ju'aymah",26,47,49,56,"5",24],["Jubail",27,2,49,32,"6",25],["Khafji",28,24,48,32,"1",20],
+ ["Khamis Mushayt",18,18,42,48,"2051",77],["Khurais",25,5,48,8,"430",17],["Makkah",21,26,39,46,"261",20],
+ ["Manifa",27,36,49,0,"10",20],["Marjan",28,27,49,42,"Note 1",20],["Medina",24,31,39,35,"632",20],
+ ["Najran",17,36,44,25,"1206",13],["Qaisumah",28,20,46,7,"356",20],["Qasim",26,18,43,58,"645",21],
+ ["Qatif",26,30,50,0,"4",24],["Rabigh",22,43,39,1,"5",8],["Rafha",29,37,43,30,"444",13],
+ ["Ras Tanura",26,42,50,5,"2",24],["Riyadh",24,42,46,44,"608",16],["Safaniya",28,0,48,48,"Note 1",20],
+ ["Sharorah",17,28,47,6,"725",11],["Shaybah",22,21,54,3,"70",10],["Shedgum",25,36,49,24,"294",20],
+ ["Tanajib",27,52,48,46,"10",20],["Tabuk",28,22,36,35,"769",14],["Taif",21,29,40,33,"1453",89],
+ ["Turaif",31,41,38,40,"852",12],["Udhailiyah",25,9,49,20,"270",18],["Uthmaniyah",25,13,49,18,"231",18],
+ ["Wadi Al-Dawaser",20,30,45,12,"622",10],["Wajeh",26,12,36,29,"24",5],["Yanbu",24,7,38,3,"10",7]
+].map(r=>({name:r[0],lat:r[1]+r[2]/60,lon:r[3]+r[4]/60,latS:`${r[1]}°${String(r[2]).padStart(2,"0")}'`,lonS:`${r[3]}°${String(r[4]).padStart(2,"0")}'`,elev:r[5],I:r[6]}));
+
+/* ---------- NFPA 780 Annex L tables ---------- */
+const T={
+ CD:[[0.25,"Surrounded by taller structures or trees within 3H"],[0.5,"Surrounded by structures of equal or lesser height within 3H"],[1,"Isolated – no other structures within 3H"],[2,"Isolated structure on a hilltop"]],
+ C2:[[0.5,"Metal structure / metal roof"],[1,"Metal structure / nonmetallic roof"],[2,"Metal structure / combustible roof"],[1,"Nonmetallic structure / metal roof"],[1,"Nonmetallic structure / nonmetallic roof"],[2.5,"Nonmetallic structure / combustible roof"],[2,"Combustible structure / metal roof"],[2.5,"Combustible structure / nonmetallic roof"],[3,"Combustible structure / combustible roof"]],
+ C3:[[0.5,"Low value and nonflammable"],[1,"Standard value and nonflammable"],[2,"High value, moderate flammability"],[3,"Exceptional value, flammable liquids, computer or electronics"],[4,"Exceptional value, irreplaceable cultural items"]],
+ C4:[[0.5,"Unoccupied"],[1,"Normally occupied"],[3,"Difficult to evacuate or risk of panic"]],
+ C5:[[1,"Continuity of services not required, no environmental impact"],[5,"Continuity of facility services required, no environmental impact"],[10,"Consequences to the environment"]]
+};
+const CN={CD:"Location factor",C2:"Structural (construction)",C3:"Structure contents",C4:"Structure occupancy",C5:"Lightning consequence"};
+const CTAB={CD:"L.4.2",C2:"L.5.1.2(a)",C3:"L.5.1.2(b)",C4:"L.5.1.2(c)",C5:"L.5.1.2(d)"};
+
+/* ---------- API RP 2003, 8th Ed. 2015 (R2020), Section 5.4 — [selection, short result, assessment, clause, self-protecting] ---------- */
+const API=[
+ ["Insulating materials – wood, plastic, brick, tile, non-reinforced concrete","Not inherently grounded","Not inherently grounded for lightning; protect against direct strokes with an LPS to NFPA 780.","5.4.1; C.2",0],
+ ["Reinforced concrete or steel frame with nonmetallic cladding","Bond frame to ground","Only metallic structures in contact with the ground are named as inherently grounded; apply NFPA 780 and bond the frame or reinforcement to ground.","5.4.1; C.2",0],
+ ["Metallic structure in contact with the ground, sheet thinner than 5 mm (3/16 in.)","Inherently grounded","Inherently grounded, no extra ground rods needed for lightning; sheet below 5 mm can be punctured, so strike termination devices to NFPA 780 are still needed.","5.4.1; 5.4.3",0],
+ ["Metallic enclosure in contact with the ground, 5 mm (3/16 in.) or thicker, electrically continuous","Self-protecting","Inherently grounded and not punctured by a direct stroke; lightning protection not normally required. Keep all metal parts bonded.","5.4.1; 5.4.3",1]
+];
+const VENT=[
+ ["None","–","No atmospheric process vent at this building.","5.4.6"],
+ ["Atmospheric process vent with possible flammable release","Flashback protection","Consider flashback protection based on a risk assessment; weather covers electrically continuous with the vent pipe; 30 m rolling sphere (NFPA 780 Ch. 7).","5.4.6"]
+];
+
+/* ---------- Standards ---------- */
+const STD={
+ nfpa:{name:"NFPA 780-2026",method:"Annex L.5 simplified risk assessment"},
+ iec:{name:"IEC 62305-2:2024",method:"Risk management — risk R and frequency of damage F"},
+ nfc:{name:"NF C 17-102:2011 (ESE)",method:"Annex A risk analysis and early streamer emission protection radius"}
+};
+const RT=1e-5, RT2=1e-3;
+
+/* ---------- IEC 62305-2:2024 Annexes A, B, C and NF C 17-102:2011 Annex A option tables ----------
+   Two-value rows are [IEC value, NF C value, label]. */
+const O={
+ PS:[[1,"Wood or masonry"],[0.5,"Electrically continuous reinforced concrete or interconnected metal framework"]],
+ SURF:[[1e-2,"Agricultural, concrete (≤ 1 kΩ)"],[1e-3,"Marble, ceramic (1 – 10 kΩ)"],[1e-4,"Gravel, moquette, carpets (10 – 100 kΩ)"],[1e-5,"Asphalt, linoleum, wood (≥ 100 kΩ)"]],
+ PAM:[[1,1,"No protection measures"],[0.1,0.1,"Warning notices"],[0.01,0.01,"Electrical insulation of exposed down conductors"],[0.01,0.01,"Effective soil equipotentialization (meshed earth termination)"],[0.001,0,"Natural LPS – framework used as down-conductor system"],[0,0,"Access (physical) restrictions"]],
+ RF:[[1,1,"Explosion – Zones 0, 20 and solid explosive",1],[0.1,1,"Explosion – Zones 1, 21",1],[1e-3,1,"Explosion – Zones 2, 22",1],[0.1,0.1,"Fire – high",0],[0.01,0.01,"Fire – ordinary",0],[1e-3,1e-3,"Fire – low",0],[0,0,"None",0]],
+ RP:[[1,"No provisions"],[0.5,"Extinguishers, manual alarm, hydrants, fire compartments, escape routes"],[0.2,"Fixed automatic extinguishing or automatic alarm installation"]],
+ LOSS:[["Very high loss or highly critical",0.2,1e-2],["High loss or critical",0.1,1e-3],["Normal loss",0.05,5e-4],["Low loss",0.02,1e-4]],
+ LO:[[0,"Not applicable"],[1,"Applies – failure of internal systems endangers life or environment"]],
+ FT:[[0.1,"Critical internal systems"],[1,"Non-critical internal systems"]],
+ CE:[[1,1,"Rural"],[0.5,0.5,"Suburban"],[0.1,0.1,"Urban"],[0.01,0,"Urban with buildings higher than 20 m"]],
+ CI:[[1,"Aerial"],[0.3,"Buried"],[0.01,"Buried, entirely within a meshed earth termination"]],
+ CT:[[1,"LV power, telecommunication or data line"],[0.2,"HV power line with HV/LV transformer (separate windings)"]],
+ SH:["Unshielded","Shielded – shield not bonded to the equipment bonding bar","Shielded and bonded – 5 < RS ≤ 20 Ω/km","Shielded and bonded – 1 < RS ≤ 5 Ω/km","Shielded and bonded – RS ≤ 1 Ω/km","Lightning protective cable or metallic conduit, bonded","No metallic external line (fibre optic, none or isolating interface)"],
+ UW:[1.5,2.5,4,6],
+ KS3:[[1,1,"Unshielded – no routing precaution (loop ≈ 50 m²)"],[0.5,1,"Unshielded – large loops avoided (loop ≈ 25 m²)"],[0.2,0.2,"Unshielded – conductors in the same conduit (loop ≈ 10 m²)"],[0.01,0.02,"Unshielded – conductors in the same cable (loop ≈ 0.5 m²)"],[1e-4,1e-3,"Shielded cables or metal conduits, bonded at both ends"]],
+ /* [label, P_LPS, rolling sphere r (m), P_EB, mesh (m), down-conductor spacing (m), LPL] */
+ LPS:[["None",1,0,1,0,0,"–"],["Class IV",0.2,60,0.05,20,20,"IV"],["Class III",0.1,45,0.05,15,15,"III"],["Class II",0.05,30,0.02,10,10,"II"],["Class I",0.02,20,0.01,5,10,"I"],
+      ["Class I + framework as natural down conductors",0.01,20,0.01,5,10,"I"],["Class I + metal roof, full roof protection, natural framework",0.001,20,0.01,5,10,"I"]],
+ /* [label, P_SPD IEC (Tables B.7/B.8), P_SPD NF C (Table A.11)] */
+ SPD:[["None",1,1],["LPL III–IV",0.05,0.03],["LPL II",0.02,0.02],["LPL I",0.01,0.01]],
+ /* [label, P_B (Table A.10), r (m), k_i (Table 3), P_SPD of bonding SPDs, radius factor] */
+ ESE:[["None",1,0,0,1,1],["Level IV",0.2,60,0.04,0.03,1],["Level III",0.1,45,0.04,0.03,1],["Level II",0.05,30,0.06,0.02,1],["Level I",0.02,20,0.08,0.01,1],["Level I+",0.01,20,0.08,0.01,1],["Level I++",0.001,20,0.08,0.01,0.6]],
+ HZ:[[1,"No special hazard"],[2,"Low level of panic (≤ 2 floors, ≤ 100 persons)"],[5,"Average level of panic (100 – 1 000 persons)"],[5,"Difficulty of evacuation"],[10,"High level of panic (> 1 000 persons)"],[20,"Hazard for surroundings or environment"],[50,"Contamination of surroundings or environment"]],
+ LF:[[0.1,"Hospitals, hotels, civil buildings"],[0.05,"Industrial, commercial, school"],[0.02,"Public entertainment, churches, museum"],[0.01,"Others"]],
+ R2:[["Not assessed",0,0],["Gas, water",0.1,0.01],["TV, telecommunication, power supply",0.01,0.001]],
+ KM:[[1,"Air"],[0.5,"Concrete, bricks"]]
+};
+const LN=["Power line","Signal / telecom line"];
+/* P_LD: IEC 62305-2:2024 Table B.11 = NF C 17-102 Table A.14; rows 5<RS≤20, 1<RS≤5, RS≤1; columns U_W 1.5, 2.5, 4, 6 kV */
+const PLDT=[[1,0.95,0.9,0.8],[0.8,0.6,0.3,0.1],[0.4,0.2,0.04,0.02]];
+/* P_LI: NF C 17-102 Table A.15; rows no shield, not bonded, 5<RS≤20, 1<RS≤5, RS≤1 */
+const PLIT=[[1,0.4,0.2,0.1],[0.5,0.2,0.1,0.05],[0.15,0.06,0.03,0.02],[0.04,0.02,0.008,0.004],[0.02,0.008,0.004,0.002]];
+/* P_MS from K_MS: NF C 17-102 Table A.12, next higher tabulated value */
+function pmsNFC(k){const t=[[0.15,1],[0.07,0.9],[0.035,0.5],[0.021,0.1],[0.016,0.01],[0.015,0.005],[0.014,0.003],[0.013,0.001]];for(const [th,p] of t){if(k>th)return p;}return 1e-4;}
+
+/* ---------- environment ---------- */
+/* flash-density factor is held per standard: a project input for NFPA 780, the standard's own relation for IEC and NF C */
+const KGK={nfpa:"kg",iec:"kgI",nfc:"kgN"};
+function env(site,std){
+  const stn=STN.find(x=>x.name===site.station)||STN[0];
+  const kg=+site[KGK[std]||"kg"]||0;
+  const I=site.ovr?(+site.Iovr||0):stn.I, Ng=kg*I, kI=+site.kI||0;
+  return {stn,I,kg,Ng,NSG:(+site.ks||0)*Ng,kI,NSGi:kI*Ng,ce:Math.min(3,Math.max(0,+site.ce||0)),rho:Math.min(500,Math.max(0,+site.rho||0)),hc:Math.max(0,+site.hc||0)};
+}
+function geom(b){
+  const L=+b.L||0,W=+b.W||0,H=+b.H||0;
+  return {L,W,H,AD:L*W+6*H*(L+W)+9*Math.PI*H*H,P:2*(L+W),AR:L*W};
+}
+function adjArea(l){const a=+l.aL||0,w=+l.aW||0,h=+l.aH||0;return (a>0&&w>0&&h>0)?a*w+6*h*(a+w)+9*Math.PI*h*h:0;}
+const ix=(arr,v)=>Math.min(arr.length-1,Math.max(0,+v||0));
+/* largest contribution, lines of the same component added together */
+function domOf(rows){const g={};rows.forEach(r=>{const k=r.k.replace(/\d+$/,"");(g[k]=g[k]||{sym:r.sym.replace(/ <span.*$/,""),R:0}).R+=r.R;});return Object.values(g).reduce((a,x)=>x.R>a.R?x:a,{sym:"",R:-1});}
+
+/* ---------- NFPA 780-2026 Annex L.5 ---------- */
+function nfpaCalc(b,E){
+  const g=geom(b), {L,W,H,AD}=g;
+  const v=k=>T[k][+b[k]||0][0];
+  const CD=v("CD"),C2=v("C2"),C3=v("C3"),C4=v("C4"),C5=v("C5");
+  const C=C2*C3*C4*C5, NC=1.5e-3/C, ND=E.NSG*AD*CD*1e-6, ratio=ND/NC;
+  const mand=H>30, req=ND>NC||mand;
+  const sp=parseFloat(b.sp)||6;
+  const AT=2*Math.ceil(L/sp)+2*Math.ceil(W/sp);
+  const P=g.P, DC=P>76?Math.ceil(P/30):2, intReq=Math.max(L,W)>15;
+  const api=API[ix(API,b.api)], vent=VENT[ix(VENT,b.vent)];
+  return {L,W,H,CD,C2,C3,C4,C5,AD,C,NC,ND,ratio,mand,req,sp,AT,P,DC,intReq,AR:g.AR,api,vent,self:!!api[4]};
+}
+
+/* ---------- IEC 62305-2:2024 ---------- */
+function iecBase(b,E){
+  const g=geom(b), CD=T.CD[ix(T.CD,b.CD)][0], ND=E.NSGi*g.AD*CD*1e-6, CE=O.CE[E.ce][0];
+  const lines=(b.lines||[]).map((l,i)=>{
+    const sh=ix(O.SH,l.sh), none=sh===6, uwi=ix(O.UW,l.uw), uw=O.UW[uwi], ci=ix(O.CI,l.ci), CI=O.CI[ci][0], CT=O.CT[ix(O.CT,l.ct)][0];
+    const len=none?0:Math.max(0,+l.len||0), AL=40*len, rI=2000/Math.pow(uw,1.8), AI=2*rI*len;
+    const NL=E.NSGi*AL*CI*CE*CT*1e-6, NI=E.Ng*AI*CI*CE*CT*1e-6;          /* (A.9), (A.11): (1/k)·N_SG = N_G */
+    const ADJ=none?0:adjArea(l), CDJ=T.CD[ix(T.CD,l.cdj==null?2:l.cdj)][0], NDJ=E.NSGi*ADJ*CDJ*CT*1e-6;   /* (A.6) */
+    const CLD=sh>=5?0:1, CLI=sh===0?1:sh===1?(ci===0?0.1:0.3):0, PLD=(sh>=2&&sh<=4)?PLDT[sh-2][uwi]:1;
+    return {name:l.name||LN[i]||("Line "+(i+1)),none,sh,uw,uwi,len,CI,CT,AL,rI,AI,NL,NI,ADJ,CDJ,NDJ,CLD,CLI,PLD,KS3:O.KS3[ix(O.KS3,l.ks3)][0]};
+  });
+  const uwMin=lines.length?Math.min(...lines.map(l=>l.uw)):2.5, rM=350/uwMin;
+  const AM=2*rM*(g.L+g.W)+Math.PI*rM*rM, NM=E.Ng*AM*1e-6;                 /* (A.8), (A.7) */
+  const wm=+b.wm||0, KS1=wm>0?Math.min(1,0.12*wm):1;                      /* (B.8) */
+  return {...g,CD,ND,CE,lines,uwMin,rM,AM,NM,KS1};
+}
+function iecRisk(b,B,lps,spd){
+  const nat=ix(O.PS,b.ps)===1, has=lps>0, okS1=has||nat;                  /* Table 2 footnote h; B.5 NOTE 1 */
+  const PLPS=O.LPS[lps][1], PSPD=O.SPD[spd][1], PEB=Math.min(O.LPS[lps][3],PSPD);
+  const PS=has?1:O.PS[ix(O.PS,b.ps)][0];                                  /* Table B.4 NOTE 1 */
+  const rfo=O.RF[ix(O.RF,b.rf)], rf=rfo[0], ex=!!rfo[3], rp=ex?1:O.RP[ix(O.RP,b.rp)][0];
+  const rtS=O.SURF[ix(O.SURF,b.rts)][0], rtF=O.SURF[ix(O.SURF,b.rtf)][0], rtAT=Math.max(rtS,rtF);
+  const pamSel=O.PAM[ix(O.PAM,b.pam)][0], pam1=okS1?pamSel:1;
+  const tz=b.tz===""||b.tz==null?8760:+b.tz, PP=Math.min(1,Math.max(0,tz/8760));
+  const tr=Math.max(0,+b.troof||0), PPr=Math.min(1,tr/8760), PO=tr>0?1:0;
+  const loss=O.LOSS[ix(O.LOSS,b.loss)], LF=loss[1], LO=(+b.lo?loss[2]:0), LT=1e-2, LD=1e-1;
+  const PeR=ex?rf:1;                                                      /* B.12 NOTE 2 (risk components only) */
+  const PAT=PLPS*pam1*rtAT, PAD=pam1*PO*PLPS, PB=PS*PLPS*rf*rp;           /* (B.2), (B.3), (B.4) */
+  const spd1=okS1?PSPD:1;
+  let qC=1,qM=1;
+  B.lines.forEach(l=>{qC*=1-spd1*l.CLD; qM*=1-PSPD*Math.min(1,Math.pow(B.KS1*l.KS3,2));});   /* (B.5)-(B.7), (10), (11) */
+  const PC=1-qC, PM=1-qM, lf=(PP+1)*LF, lo=PeR*(PP+1)*LO;
+  const rows=[
+    {k:"AT",sym:"R<sub>AT</sub>",what:"Touch and step voltage",src:"S1",N:B.ND,P:PAT,Lx:PP*LT,lt:"P<sub>P</sub>·L<sub>T</sub>"},
+    {k:"AD",sym:"R<sub>AD</sub>",what:"Direct strike to exposed persons",src:"S1",N:B.ND,P:PAD,Lx:PPr*LD,lt:"P<sub>P,roof</sub>·L<sub>D</sub>"},
+    {k:"B",sym:"R<sub>B</sub>",what:"Fire or explosion",src:"S1",N:B.ND,P:PB,Lx:lf,lt:"(P<sub>P</sub>+1)·L<sub>F</sub>"},
+    {k:"C",sym:"R<sub>C</sub>",what:"Failure of internal systems",src:"S1",N:B.ND,P:PC,Lx:lo,lt:"P<sub>e</sub>(P<sub>P</sub>+1)·L<sub>O</sub>",o:1},
+    {k:"M",sym:"R<sub>M</sub>",what:"Failure of internal systems",src:"S2",N:B.NM,P:PM,Lx:lo,lt:"P<sub>e</sub>(P<sub>P</sub>+1)·L<sub>O</sub>",o:1}
+  ];
+  let FW=0,FZ=0;
+  B.lines.forEach((l,i)=>{
+    const Ns=l.NL+l.NDJ, tag=` <span class="muted">(${i===0?"power":"signal"})</span>`;
+    const PU=pamSel*PEB*l.PLD*l.CLD*rtF, PV=PEB*l.PLD*l.CLD*rf*rp, PW=PSPD*l.PLD*l.CLD, PZ=PSPD*l.CLI;   /* (B.10)-(B.13) */
+    rows.push({k:"U"+i,sym:"R<sub>U</sub>"+tag,what:"Touch voltage",src:"S3",N:Ns,P:PU,Lx:PP*LT,lt:"P<sub>P</sub>·L<sub>T</sub>"});
+    rows.push({k:"V"+i,sym:"R<sub>V</sub>"+tag,what:"Fire or explosion",src:"S3",N:Ns,P:PV,Lx:lf,lt:"(P<sub>P</sub>+1)·L<sub>F</sub>"});
+    rows.push({k:"W"+i,sym:"R<sub>W</sub>"+tag,what:"Failure of internal systems",src:"S3",N:Ns,P:PW,Lx:lo,lt:"P<sub>e</sub>(P<sub>P</sub>+1)·L<sub>O</sub>",o:1});
+    rows.push({k:"Z"+i,sym:"R<sub>Z</sub>"+tag,what:"Failure of internal systems",src:"S4",N:l.NI,P:PZ,Lx:lo,lt:"P<sub>e</sub>(P<sub>P</sub>+1)·L<sub>O</sub>",o:1});
+    FW+=Ns*PW; FZ+=l.NI*PZ;
+  });
+  rows.forEach(r=>{r.R=r.N*r.P*r.Lx;});
+  const R=rows.reduce((s,r)=>s+r.R,0), FC=B.ND*PC, FM=B.NM*PM, F=FC+FM+FW+FZ;   /* Table 4, (12) */
+  return {rows,R,F,FC,FM,FW,FZ,PLPS,PSPD,PEB,PS,rf,rp,ex,PP,PPr,PO,LF,LO,LT,LD,PeR,PAT,PAD,PB,PC,PM,rtAT,rtF,pam1,okS1,nat,lps,spd};
+}
+function iecCalc(b,E){
+  const B=iecBase(b,E), mand=false, FT=O.FT[ix(O.FT,b.FT)][0];
+  const R0=iecRisk(b,B,0,0);
+  const autoL=b.lps==null||b.lps==="auto", autoS=b.spd==null||b.spd==="auto";
+  const Ls=autoL?[0,1,2,3,4]:[ix(O.LPS,b.lps)], Ss=autoS?[0,1,2,3]:[ix(O.SPD,b.spd)];
+  let pick=null;
+  for(const l of Ls){for(const s of Ss){if(iecRisk(b,B,l,s).R<=RT){pick=[l,s];break;}} if(pick)break;}
+  if(!pick) pick=[Ls[Ls.length-1],Ss[Ss.length-1]];
+  let [lps,spd]=pick;
+  if(autoL&&mand&&lps===0) lps=1;
+  if(autoS){while(spd<3&&iecRisk(b,B,lps,spd).F>FT) spd++;}
+  const R1=iecRisk(b,B,lps,spd);
+  const sens=[0,1,2,3,4].map(l=>({l,R:iecRisk(b,B,l,spd).R}));
+  const sensF=[0,1,2,3].map(s=>({s,F:iecRisk(b,B,lps,s).F}));
+  const dom=domOf(R0.rows);
+  return {...B,B,R0,R1,lps,spd,autoL,autoS,FT,mand,sens,sensF,dom,
+    reqR:R0.R>RT,reqF:R0.F>FT,req:R0.R>RT||mand,okR:R1.R<=RT,okF:R1.F<=FT,ratio:R0.R/RT};
+}
+/* rolling sphere layout quantities for a class of LPS */
+function iecLayout(b,r){
+  const c=O.LPS[r.lps], rr=c[2], mesh=c[4], dcs=c[5];
+  const hr=Math.max(0,+b.hr||0), sr=Math.max(0.5,+b.sr||5);
+  return {r:rr,mesh,dcs,hr,sr,DC:dcs?Math.max(2,Math.ceil(r.P/dcs)):0,AT:2*Math.ceil(r.L/sr)+2*Math.ceil(r.W/sr),
+    meshL:mesh?Math.ceil(r.L/mesh)+1:0,meshW:mesh?Math.ceil(r.W/mesh)+1:0};
+}
+
+/* ---------- NF C 17-102:2011 Annex A (risk) ---------- */
+function nfcBase(b,E){
+  const g=geom(b), CD=T.CD[ix(T.CD,b.CD)][0], ND=E.Ng*g.AD*CD*1e-6, CE=O.CE[E.ce][1];             /* (A.19) */
+  const AM=g.L*g.W+2*250*(g.L+g.W)+Math.PI*250*250, NM=Math.max(0,E.Ng*(AM-g.AD*CD)*1e-6);        /* (A.21) */
+  const wm=+b.wm||0, KS1=wm>0?Math.min(1,0.12*wm):1, sq=Math.sqrt(E.rho);
+  const lines=(b.lines||[]).map((l,i)=>{
+    const sh=ix(O.SH,l.sh), none=sh===6, uwi=ix(O.UW,l.uw), uw=O.UW[uwi], ci=ix(O.CI,l.ci), CT=O.CT[ix(O.CT,l.ct)][0];
+    const len=none?0:Math.min(1000,Math.max(0,+l.len||0)), Ha=none?0:Math.max(0,+l.aH||0), eff=Math.max(0,len-3*(Ha+g.H));
+    const Al=ci===2?0:ci===1?eff*sq:eff*6*E.hc, Ai=ci===2?0:ci===1?25*len*sq:1000*len;          /* Table A.6 */
+    const NL=E.Ng*Al*CD*CT*1e-6, NI=E.Ng*Ai*CE*CT*1e-6;                                         /* (A.22), (A.23) */
+    const ADJ=none?0:adjArea(l), CDJ=T.CD[ix(T.CD,l.cdj==null?2:l.cdj)][0], NDa=E.Ng*ADJ*CDJ*CT*1e-6;   /* (A.20) */
+    const PLD=none?0:(sh>=2?PLDT[Math.min(sh,4)-2][uwi]:1), PLI=none?0:PLIT[Math.min(sh,4)][uwi];
+    const KS3=O.KS3[ix(O.KS3,l.ks3)][1], KS4=1.5/uw, KMS=KS1*KS3*KS4, PMS=pmsNFC(KMS);          /* (A.25)-(A.27) */
+    return {name:l.name||LN[i]||("Line "+(i+1)),none,sh,uw,len,eff,Al,Ai,NL,NI,ADJ,NDa,PLD,PLI,KS3,KS4,KMS,PMS,CT};
+  });
+  return {...g,CD,ND,CE,AM,NM,KS1,lines};
+}
+function nfcRisk(b,B,lvl,spd){
+  const nat=ix(O.PS,b.ps)===1, has=lvl>0, okS1=has||nat;
+  const PB=O.ESE[lvl][1], PSPD=O.SPD[spd][2], PEB=Math.min(O.ESE[lvl][4],PSPD);
+  const PA=O.PAM[ix(O.PAM,b.pam)][1];
+  const rfo=O.RF[ix(O.RF,b.rf)], rf=rfo[1], ex=!!rfo[3], rp=ex?1:O.RP[ix(O.RP,b.rp)][0];
+  const hz=O.HZ[ix(O.HZ,b.hz)][0], Lf=O.LF[ix(O.LF,b.lf)][0], Lo=+b.lo?(ex?0.1:1e-3):0;
+  const ra=O.SURF[ix(O.SURF,b.rts)][0], ru=O.SURF[ix(O.SURF,b.rtf)][0];
+  const r2=O.R2[ix(O.R2,b.r2)], Lf2=r2[1], Lo2=r2[2];
+  const spd1=okS1?PSPD:1;                                                 /* Table A.11 NOTE 1 */
+  let qC=1,qM=1;
+  B.lines.forEach(l=>{qC*=1-spd1; qM*=1-(spd>0?Math.min(PSPD,l.PMS):l.PMS);});   /* (A.14), (A.15), A.5.4 */
+  const PC=B.lines.length?1-qC:spd1, PM=1-qM;
+  const LA=ra*1e-2, LU=ru*1e-4, LB=rp*hz*rf*Lf, LB2=rp*rf*Lf2;             /* (A.29)-(A.31), (A.34) */
+  const rows=[
+    {k:"A",sym:"R<sub>A</sub>",what:"Touch and step voltage (outside, 3 m)",src:"S1",N:B.ND,P:PA,Lx:LA,L2:0,lt:"r<sub>a</sub>·L<sub>t</sub>"},
+    {k:"B",sym:"R<sub>B</sub>",what:"Physical damage (fire, explosion)",src:"S1",N:B.ND,P:PB,Lx:LB,L2:LB2,lt:"r<sub>p</sub>·h<sub>z</sub>·r<sub>f</sub>·L<sub>f</sub>"},
+    {k:"C",sym:"R<sub>C</sub>",what:"Failure of internal systems",src:"S1",N:B.ND,P:PC,Lx:Lo,L2:Lo2,lt:"L<sub>o</sub>",o:1},
+    {k:"M",sym:"R<sub>M</sub>",what:"Failure of internal systems",src:"S2",N:B.NM,P:PM,Lx:Lo,L2:Lo2,lt:"L<sub>o</sub>",o:1}
+  ];
+  B.lines.forEach((l,i)=>{
+    const Ns=l.NL+l.NDa, tag=` <span class="muted">(${i===0?"power":"signal"})</span>`;
+    const pe=PEB<1?Math.min(PEB,l.PLD):l.PLD, PU=pe*PA, PV=pe;              /* A.5.5, A.5.6 */
+    const PW=spd>0?Math.min(PSPD,l.PLD):l.PLD, PZ=spd>0?Math.min(PSPD,l.PLI):l.PLI;   /* A.5.7, A.5.8 */
+    rows.push({k:"U"+i,sym:"R<sub>U</sub>"+tag,what:"Touch voltage (inside)",src:"S3",N:Ns,P:PU,Lx:LU,L2:0,lt:"r<sub>u</sub>·L<sub>t</sub>"});
+    rows.push({k:"V"+i,sym:"R<sub>V</sub>"+tag,what:"Physical damage (fire, explosion)",src:"S3",N:Ns,P:PV,Lx:LB,L2:LB2,lt:"r<sub>p</sub>·h<sub>z</sub>·r<sub>f</sub>·L<sub>f</sub>"});
+    rows.push({k:"W"+i,sym:"R<sub>W</sub>"+tag,what:"Failure of internal systems",src:"S3",N:Ns,P:PW,Lx:Lo,L2:Lo2,lt:"L<sub>o</sub>",o:1});
+    rows.push({k:"Z"+i,sym:"R<sub>Z</sub>"+tag,what:"Failure of internal systems",src:"S4",N:Math.max(0,l.NI-l.NL),P:PZ,Lx:Lo,L2:Lo2,lt:"L<sub>o</sub>",o:1});
+  });
+  rows.forEach(r=>{r.R=r.N*r.P*r.Lx; r.R2=r.N*r.P*r.L2;});
+  const R=rows.reduce((s,r)=>s+r.R,0), R2=rows.reduce((s,r)=>s+r.R2,0);
+  return {rows,R,R2,r2on:Lf2>0,PA,PB,PC,PM,PSPD,PEB,rf,rp,ex,hz,Lf,Lo,ra,ru,Lf2,Lo2,LA,LU,LB,nat,okS1,lvl,spd};
+}
+function nfcCalc(b,E){
+  const B=nfcBase(b,E), mand=false;
+  const R0=nfcRisk(b,B,0,0), ok=r=>r.R<=RT&&(!r.r2on||r.R2<=RT2);
+  const autoL=b.ese==null||b.ese==="auto", autoS=b.spdn==null||b.spdn==="auto";
+  const Ls=autoL?[0,1,2,3,4,5,6]:[ix(O.ESE,b.ese)], Ss=autoS?[0,1,2,3]:[ix(O.SPD,b.spdn)];
+  let pick=null;
+  for(const l of Ls){for(const s of Ss){if(ok(nfcRisk(b,B,l,s))){pick=[l,s];break;}} if(pick)break;}
+  if(!pick) pick=[Ls[Ls.length-1],Ss[Ss.length-1]];
+  let [lvl,spd]=pick;
+  if(autoL&&mand&&lvl===0) lvl=1;
+  const R1=nfcRisk(b,B,lvl,spd);
+  const sens=[0,1,2,3,4,5,6].map(l=>{const r=nfcRisk(b,B,l,spd);return {l,R:r.R,R2:r.R2};});
+  const dom=domOf(R0.rows);
+  return {...B,B,R0,R1,lvl,spd,autoL,autoS,mand,sens,dom,
+    reqR:!ok(R0),req:!ok(R0)||mand,okR:ok(R1),ratio:R0.R/RT};
+}
+/* ---------- NF C 17-102:2011 5.2.3.2 protection radius ---------- */
+function eseRp(h,r,D){
+  const f=x=>Math.sqrt(Math.max(0,2*r*x-x*x+D*(2*r+D)));
+  return h>=5?f(h):Math.max(0,h)*f(5)/5;             /* Eq. (1) for h ≥ 5 m, Eq. (2) for 2 m ≤ h ≤ 5 m */
+}
+function eseDesign(b,r){
+  const c=O.ESE[r.lvl], rr=c[2], fac=c[5];
+  const D=Math.min(60,Math.max(0,+b.dT||0)), hm=Math.max(0,+b.hm||0), hOK=hm>=2;
+  const Rp=eseRp(hm,rr,D)*fac, Rg=eseRp(hm+r.H,rr,D)*fac;
+  let n=0, Rreq=0;
+  if(Rp>0&&r.W/2<=Rp){for(n=1;n<=60;n++){Rreq=Math.hypot(r.L/(2*n),r.W/2); if(Rreq<=Rp+1e-9)break;} if(n>60)n=0;}
+  if(!n) Rreq=Math.hypot(r.L/2,r.W/2);
+  const xs=Array.from({length:Math.max(n,1)},(_,i)=>r.L*(2*i+1)/(2*Math.max(n,1)));
+  const ndc=2*Math.max(n,1), kc=ndc>=4?0.41:ndc===3?0.6:ndc===2?0.75:1;       /* 5.3.2, Table 5 (type A earthing) */
+  const km=O.KM[ix(O.KM,b.km)][0], ki=c[3];
+  const run=Math.min(r.W,r.L/Math.max(n,1))/2, len=hm+run+r.H, s=ki*kc/km*len;   /* Eq. (3) */
+  return {r:rr,D,hm,hOK,Rp,Rg,n,Rreq,xs,ndc,kc,km,ki,run,len,s,fac,tall:(r.H+hm)>60,nat:ix(O.PS,b.ps)===1};
+}
+/* ---------- sample data ---------- */
+let uid=1; const nid=()=>"b"+(uid++)+"_"+Math.random().toString(36).slice(2,6);
+const LDEF=[{len:1000,ci:1,ct:0,sh:0,uw:1,ks3:2,aL:0,aW:0,aH:0,cdj:2},{len:1000,ci:1,ct:0,sh:0,uw:0,ks3:1,aL:0,aW:0,aH:0,cdj:2}];
+function upB(b){
+  const d={ps:(+b.C2<=2?1:0),rts:0,rtf:0,pam:0,rf:4,rp:1,loss:2,lo:0,tz:(+b.C4===0?500:8760),troof:0,FT:0,wm:0,lps:"auto",spd:"auto",hr:0.5,sr:5,
+           hz:0,lf:1,r2:0,ese:"auto",spdn:"auto",dT:30,hm:5,km:0,sp:"6",remarks:"",api:(+b.C2<=2?2:0),vent:0};
+  for(const k in d) if(b[k]==null) b[k]=d[k];
+  const src=Array.isArray(b.lines)?b.lines:[];
+  b.lines=[0,1].map(i=>({...LDEF[i],...(src[i]||{})}));
+  if(!b.id) b.id=nid();
+  return b;
+}
+function upS(s){
+  s.std=STD[s.std]?s.std:"nfpa"; s.fields=s.fields||{};
+  const sd={kI:2,ce:0,rho:500,hc:6,kgI:0.1,kgN:0.1}; for(const k in sd) if(s.site[k]==null) s.site[k]=sd[k];
+  s.buildings.forEach(upB); return s;
+}
+function sample(std){
+  return upS({
+    std:std||"nfpa", fields:{},
+    site:{lat:27.4708,lon:48.4831,station:"Safaniya",ovr:false,Iovr:21,kg:0.12,kgI:0.1,kgN:0.1,ks:1.7,kI:2,ce:0,rho:500,hc:6},
+    buildings:[
+      {id:nid(),tag:"B-01",name:"Metering Building",use:"Gas metering, SCADA / electronic equipment",dwg:"RA-999974 / RA-999975 / RA-999976 (IFC 16-Jun-2026)",L:15.6,W:9.6,H:6.15,CD:2,C2:4,C3:3,C4:1,C5:1,sp:"6",example:false,
+       remarks:"CD = 1.0 conservative base case pending plot-plan confirmation. Rooftop HVAC/exhaust items to be included in zone-of-protection layout.",
+       ps:0,rf:4,rp:1,loss:1,lo:0,tz:8760,FT:0,lf:1,
+       lines:[{len:1000,ci:1,ct:0,sh:0,uw:1,ks3:2},{len:1000,ci:1,ct:0,sh:0,uw:0,ks3:1}]},
+      {id:nid(),tag:"B-02",name:"Analyzer Shelter",use:"Gas analyzers, instrumentation",dwg:"—",L:6.0,W:3.0,H:3.5,CD:1,C2:0,C3:3,C4:0,C5:1,sp:"6",example:true,remarks:"",
+       ps:1,rf:2,rp:0,loss:0,lo:1,tz:500,FT:0,lf:1,api:2,vent:1,
+       lines:[{len:300,ci:1,ct:0,sh:0,uw:1,ks3:3},{len:300,ci:1,ct:0,sh:2,uw:0,ks3:4}]},
+      {id:nid(),tag:"B-03",name:"Substation / Electrical Building",use:"MV/LV switchgear, UPS, batteries",dwg:"—",L:24.0,W:12.0,H:7.5,CD:2,C2:4,C3:3,C4:0,C5:1,sp:"6",example:true,remarks:"",
+       ps:0,rf:4,rp:1,loss:1,lo:0,tz:500,FT:0,lf:1,
+       lines:[{len:1000,ci:1,ct:1,sh:3,uw:3,ks3:2},{len:1000,ci:1,ct:0,sh:2,uw:0,ks3:2}]},
+      {id:nid(),tag:"B-04",name:"Guard House",use:"Security, office",dwg:"—",L:6.0,W:4.0,H:3.5,CD:1,C2:4,C3:1,C4:1,C5:0,sp:"6",example:true,remarks:"",
+       ps:0,rf:5,rp:1,loss:2,lo:0,tz:8760,FT:1,lf:3,
+       lines:[{len:300,ci:1,ct:0,sh:0,uw:1,ks3:2},{len:300,ci:1,ct:0,sh:0,uw:0,ks3:2}]}
+    ]
+  });
+}
+const WORKBOOK_I=21, KEY="iph-lps-multi-v2", KEY_OLD="iph-lps-multi-v1";
+let S;
+try{const raw=localStorage.getItem(KEY)||localStorage.getItem(KEY_OLD); S=raw?JSON.parse(raw):null;}catch(e){S=null;}
+if(!S||!S.buildings||!S.site) S=sample(); else upS(S);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fx=(v,d=2)=>isFinite(v)?Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):"–";
+function sci(v,d=3){
+  if(!isFinite(v)) return "–"; if(v===0) return "0";
+  const e=Math.floor(Math.log10(Math.abs(v))); const m=v/Math.pow(10,e);
+  if(e>=-1&&e<=3) return fx(v,e>=0?Math.max(2,d-1-e):d-e);
+  return `${m.toFixed(d-1)} × 10<sup>${e}</sup>`;
+}
+/* compact factor: plain for ≥ 0.001, power of ten below */
+const num=v=>!isFinite(v)?"–":v===0?"0":(Math.abs(v)>=0.001&&Math.abs(v)<10000)?String(+v.toPrecision(3)):sci(v);
+const SUP={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+function u(v){ if(v===0) return "0"; if(v>=0.01) return String(+v.toPrecision(3));
+  const e=Math.floor(Math.log10(v)+1e-9), m=+(v/Math.pow(10,e)).toPrecision(2);
+  return (m===1?"":m+"×")+"10"+String(e).split("").map(c=>SUP[c]).join(""); }
+const hav=(a1,o1,a2,o2)=>{const R=6371,r=Math.PI/180;const da=(a2-a1)*r,dl=(o2-o1)*r;const h=Math.sin(da/2)**2+Math.cos(a1*r)*Math.cos(a2*r)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
+const opts=(arr,cur,lab)=>arr.map((r,i)=>`<option value="${i}"${String(cur)===String(i)?" selected":""}>${lab(r,i)}</option>`).join("");
+const optHTML=(k,sel)=>opts(T[k],sel,r=>`${r[0]} — ${r[1]}`);
+const vl=vi=>(r=>`${u(r[vi])} — ${r[vi===0&&r.length===2?1:2]}`);
+const v2=r=>`${u(r[0])} — ${r[1]}`;
+const pill=(c,t)=>`<span class="pill ${c}">${t}</span>`;
+const okp=v=>v?pill("ok","OK"):pill("req","NOT OK");
+const cur=()=>S.std;
+
+/* ---------- building page: shared blocks ---------- */
+function pageHead(b,i,label){
+  return `<div class="bhead">
+    <div class="t"><span class="eyebrow">Section ${3+i} · Building calculation · ${label}</span></div>
+    <div class="btns noprint"><button type="button" data-act="dup" data-b="${b.id}">Duplicate</button><button type="button" class="danger" data-act="del" data-b="${b.id}">Remove</button></div>
+  </div>
+  <div class="bhead" style="margin-top:4px">
+    <div class="t"><span class="tag" data-o="tag"></span><h2 data-o="name"></h2><span data-o="chip"></span></div>
+    <span data-o="pill"></span>
+  </div>`;
+}
+function geoTable(b,extra){
+  const id=b.id;
+  return `<div class="tw"><table>
+    <tr><th>Parameter</th><th class="r" style="width:150px">Value</th><th style="width:60px">Unit</th></tr>
+    <tr class="np-row"><td>Tag</td><td class="in" colspan="2"><input type="text" data-b="${id}" data-k="tag" value="${esc(b.tag)}" aria-label="Building tag"><span class="selp"></span></td></tr>
+    <tr class="np-row"><td>Building name</td><td class="in" colspan="2"><input type="text" data-b="${id}" data-k="name" value="${esc(b.name)}" aria-label="Building name"><span class="selp"></span></td></tr>
+    <tr><td>Use / contents</td><td class="in" colspan="2"><input type="text" data-b="${id}" data-k="use" value="${esc(b.use)}" aria-label="Use"><span class="selp"></span></td></tr>
+    <tr><td>Drawing reference</td><td class="in" colspan="2"><input type="text" data-b="${id}" data-k="dwg" value="${esc(b.dwg)}" aria-label="Drawing reference"><span class="selp"></span></td></tr>
+    <tr><td>Length, L</td><td class="v in"><input type="number" step="0.01" min="0" data-b="${id}" data-k="L" value="${b.L}" aria-label="Length"></td><td class="u">m</td></tr>
+    <tr><td>Width, W</td><td class="v in"><input type="number" step="0.01" min="0" data-b="${id}" data-k="W" value="${b.W}" aria-label="Width"></td><td class="u">m</td></tr>
+    <tr><td>Max. height, H</td><td class="v in"><input type="number" step="0.01" min="0" data-b="${id}" data-k="H" value="${b.H}" aria-label="Height"></td><td class="u">m</td></tr>
+    <tr><td>Roof area / perimeter</td><td class="v calc" data-o="arp"></td><td class="u">m² / m</td></tr>
+    ${extra||""}
+  </table></div>`;
+}
+const selx=(b,k,html,lab)=>`<select data-b="${b.id}" data-k="${k}" aria-label="${lab}">${html}</select><span class="selp"></span>`;
+const rowSel=(b,name,sym,k,html,ref)=>`<tr><td>${name}</td><td class="sym">${sym}</td><td class="in">${selx(b,k,html,name.replace(/<[^>]+>/g,""))}</td><td class="v calc" data-o="v-${k}"></td><td class="small">${ref}</td></tr>`;
+const rowNum=(b,name,sym,k,attrs,ref)=>`<tr><td>${name}</td><td class="sym">${sym}</td><td class="v in"><input type="number" ${attrs} data-b="${b.id}" data-k="${k}" value="${esc(b[k])}" aria-label="${name.replace(/<[^>]+>/g,"")}"></td><td class="v calc" data-o="v-${k}"></td><td class="small">${ref}</td></tr>`;
+const dataHead=`<tr><th>Parameter</th><th>Sym.</th><th>Selection / input</th><th class="r" style="width:86px">Value</th><th style="width:118px">Reference</th></tr>`;
+function linesTable(b,std){
+  const vi=std==="nfc"?1:0, id=b.id;
+  const s=(i,k,html,lab)=>`<td class="in"><select data-b="${id}" data-ln="${i}" data-k="${k}" aria-label="${LN[i]} ${lab}">${html}</select><span class="selp"></span></td>`;
+  const n=(i,k,attrs,lab)=>`<td class="v in"><input type="number" ${attrs} data-b="${id}" data-ln="${i}" data-k="${k}" value="${esc(b.lines[i][k])}" aria-label="${LN[i]} ${lab}"></td>`;
+  const tri=i=>`<td class="in">${["aL","aW","aH"].map(k=>`<input class="tri" type="number" step="0.1" min="0" data-b="${id}" data-ln="${i}" data-k="${k}" value="${esc(b.lines[i][k])}" aria-label="${LN[i]} adjacent structure ${k[1]}">`).join(" ")}</td>`;
+  const row=(name,f,ref)=>`<tr><td>${name}</td>${f(0)}${f(1)}<td class="small">${ref}</td></tr>`;
+  const R=std==="nfc"
+    ?{len:"A.4.4 (≤ 1 000 m)",ci:"Table A.6",ct:"Table A.7",sh:"Tables A.14, A.15",uw:"A.5.4, A.5.5",ks:"Table A.13",adj:"A.4.2.4",cd:"Table A.5"}
+    :{len:"A.4, 8.2 (1 000 m if unknown)",ci:"Table A.2",ct:"Table A.3",sh:"Tables B.9, B.11",uw:"A.3, A.5",ks:"Table B.10",adj:"A.2.5",cd:"Table A.1"};
+  return `<div class="tw"><table class="lines">
+    <tr><th style="width:26%">Parameter</th><th>${LN[0]}</th><th>${LN[1]}</th><th style="width:118px">Reference</th></tr>
+    ${row("Length to first node, L<sub>L</sub> (m)",i=>n(i,"len",'step="10" min="0"',"length"),R.len)}
+    ${row(std==="nfc"?"Routing":"Routing, C<sub>I</sub>",i=>s(i,"ci",opts(O.CI,b.lines[i].ci,std==="nfc"?(r=>r[1]):v2),"routing"),R.ci)}
+    ${row(std==="nfc"?"Line type, C<sub>t</sub>":"Line type, C<sub>T</sub>",i=>s(i,"ct",opts(O.CT,b.lines[i].ct,v2),"line type"),R.ct)}
+    ${row("Shielding and entrance bonding",i=>s(i,"sh",opts(O.SH,b.lines[i].sh,r=>r),"shielding"),R.sh)}
+    ${row("Equipment impulse withstand, U<sub>W</sub>",i=>s(i,"uw",opts(O.UW,b.lines[i].uw,r=>`${r} kV`),"withstand voltage"),R.uw)}
+    ${row("Internal wiring, K<sub>S3</sub>",i=>s(i,"ks3",opts(O.KS3,b.lines[i].ks3,vl(vi)),"internal wiring"),R.ks)}
+    ${row("Structure at far end, L<sub>J</sub> × W<sub>J</sub> × H<sub>J</sub> (m; 0 = none)",tri,R.adj)}
+    ${row("Far-end structure location factor",i=>s(i,"cdj",optHTML("CD",b.lines[i].cdj),"far end location factor"),R.cd)}
+  </table></div>`;
+}
+const tailBlock=b=>`<h3>Building summary</h3>
+  <p data-o="sum" style="max-width:none;font-size:13px"></p>
+  <div class="remwrap" data-o="remwrap"><h3>Remarks</h3>
+  <textarea class="remarks" data-b="${b.id}" data-k="remarks" aria-label="Remarks">${esc(b.remarks)}</textarea>
+  <div class="remarks-print" data-o="remp"></div></div>`;
+
+/* ---------- building pages ---------- */
+function pageNFPA(b,i){
+  const id=b.id;
+  const sel=k=>`<tr><td>${CN[k]}</td><td class="sym">${k==="CD"?"C<sub>D</sub>":"C<sub>"+k[1]+"</sub>"}</td><td class="in"><select data-b="${id}" data-k="${k}" aria-label="${CN[k]}">${optHTML(k,b[k])}</select><span class="selp"></span></td><td class="v calc" data-o="${k}"></td><td class="small">${CTAB[k]}</td></tr>`;
+  return `<section class="bldg" id="sec-${id}" data-id="${id}">
+  ${pageHead(b,i,"NFPA 780-2026 Annex L.5")}
+  <div class="bgrid">
+    <div>${geoTable(b,`<tr><td>Rolling sphere radius, R</td><td class="in" colspan="2"><select data-b="${id}" data-k="R" aria-label="Rolling sphere radius"><option value="46"${(+b.R||46)===46?" selected":""}>46 m — NFPA 780 4.8.3 (general)</option><option value="30"${+b.R===30?" selected":""}>30 m — NFPA 780 Ch. 7 (flammable vapors)</option></select><span class="selp"></span></td></tr>`)}</div>
+    <div class="rs" data-o="rs"></div>
+  </div>
+
+  <h3>Risk coefficients — NFPA 780 Annex L</h3>
+  <div class="tw"><table>
+    <tr><th>Coefficient</th><th>Sym.</th><th>Selection</th><th class="r" style="width:70px">Value</th><th style="width:80px">Table</th></tr>
+    ${["CD","C2","C3","C4","C5"].map(sel).join("")}
+    <tr><td><b>Combined coefficient</b></td><td class="sym">C</td><td class="small">C<sub>2</sub> × C<sub>3</sub> × C<sub>4</sub> × C<sub>5</sub></td><td class="v calc" data-o="C"></td><td></td></tr>
+  </table></div>
+
+  <h3>API RP 2003 — protection of the structure against lightning (Section 5.4)</h3>
+  <div class="tw"><table>
+    <tr><th style="width:10%">Item</th><th style="width:29%">Selection</th><th>Assessment</th><th style="width:64px">Clause</th></tr>
+    <tr><td>Construction</td><td class="in">${selx(b,"api",opts(API,b.api,r=>r[0]),"API RP 2003 construction")}</td><td class="small" data-o="apiT"></td><td class="small" data-o="apiC"></td></tr>
+    <tr><td>Process vents</td><td class="in">${selx(b,"vent",opts(VENT,b.vent,r=>r[0]),"Atmospheric process vents")}</td><td class="small" data-o="ventT"></td><td class="small" data-o="ventC"></td></tr>
+  </table></div>
+
+  <h3>Calculation</h3>
+  <div class="formula" data-o="fAD"></div>
+  <div class="formula" data-o="fNC"></div>
+  <div class="formula" data-o="fND"></div>
+  <div class="formula" data-o="fR"></div>
+
+  <div class="bgrid b2">
+    <div>
+      <h3>Sensitivity to C<sub>D</sub></h3>
+      <div class="tw"><table>
+        <thead><tr><th class="r">C<sub>D</sub></th><th class="r">N<sub>D</sub> /yr</th><th class="r">N<sub>D</sub>/N<sub>C</sub></th><th>Result</th></tr></thead>
+        <tbody data-o="sens"></tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3>LPS layout — quantities and rolling sphere checks</h3>
+      <div class="tw"><table class="rstbl">
+        <tr><th>Item</th><th class="r">Value</th><th>Criterion</th><th></th></tr>
+        <tr><td>Perimeter spacing</td><td class="in"><select data-b="${id}" data-k="sp" aria-label="Perimeter spacing"><option value="6"${b.sp==="6"?" selected":""}>6.0 m</option><option value="7.6"${b.sp==="7.6"?" selected":""}>7.6 m (≥ 600 mm proj.)</option></select><span class="selp"></span></td><td class="small muted">4.6.2</td><td></td></tr>
+        <tr><td>Air terminals (perimeter)</td><td class="v calc" data-o="AT"></td><td class="small muted">2⌈L/s⌉ + 2⌈W/s⌉</td><td></td></tr>
+        <tr><td>Interior roof terminals</td><td class="v calc" data-o="int"></td><td class="small muted">&gt; 15 m (4.6.5.1)</td><td></td></tr>
+        <tr><td>Down conductors (min.)</td><td class="v calc" data-o="DC"></td><td class="small muted">4.9.10</td><td></td></tr>
+        <tbody data-o="rsc"></tbody>
+      </table></div>
+    </div>
+  </div>
+  ${tailBlock(b)}
+</section>`;
+}
+const cmpHead=(a,c)=>`<thead><tr><th>Component</th><th>Cause</th><th>Src.</th><th class="r">N /yr</th><th>Loss factor</th><th class="r">P ${a}</th><th class="r">R ${a}</th><th class="r">P ${c}</th><th class="r">R ${c}</th></tr></thead>`;
+function pageIEC(b,i){
+  const id=b.id;
+  return `<section class="bldg" id="sec-${id}" data-id="${id}">
+  ${pageHead(b,i,"IEC 62305-2:2024")}
+  <div class="bgrid">
+    <div>${geoTable(b)}</div>
+    <div class="rs" data-o="rs"></div>
+  </div>
+
+  <h3>Structure, hazard and loss data — IEC 62305-2:2024 Annexes A, B and C (single risk zone)</h3>
+  <div class="tw"><table>
+    ${dataHead}
+    ${rowSel(b,"Location factor","C<sub>D</sub>","CD",optHTML("CD",b.CD),"Table A.1")}
+    ${rowSel(b,"Type of structure","P<sub>S</sub>","ps",opts(O.PS,b.ps,v2),"Table B.4")}
+    ${rowSel(b,"Soil surface outside (within 3 m)","r<sub>t</sub>","rts",opts(O.SURF,b.rts,v2),"Table B.2")}
+    ${rowSel(b,"Floor surface inside","r<sub>t</sub>","rtf",opts(O.SURF,b.rtf,v2),"Table B.2")}
+    ${rowSel(b,"Protection against touch and step voltage","P<sub>am</sub>","pam",opts(O.PAM,b.pam,vl(0)),"Table B.1")}
+    ${rowSel(b,"Risk of fire or explosion","r<sub>f</sub>","rf",opts(O.RF,b.rf,vl(0)),"Table B.6")}
+    ${rowSel(b,"Provisions against fire","r<sub>p</sub>","rp",opts(O.RP,b.rp,v2),"Table B.5")}
+    ${rowSel(b,"Loss class of structure","L<sub>F</sub>","loss",opts(O.LOSS,b.loss,r=>`${r[0]} — LF = ${u(r[1])}, LO = ${u(r[2])}`),"Table C.2")}
+    ${rowSel(b,"Loss by failure of internal systems","L<sub>O</sub>","lo",opts(O.LO,b.lo,r=>r[1]),"Table 3 notes a, b")}
+    ${rowNum(b,"Presence of persons in the structure, t<sub>z</sub> (h/yr)","P<sub>P</sub>","tz",'step="10" min="0" max="8760"',"B.11, Eq. (B.14)")}
+    ${rowNum(b,"Persons exposed on the roof (h/yr; 0 = none)","P<sub>O</sub>","troof",'step="1" min="0" max="8760"',"B.3, Eq. (B.3)")}
+    ${rowNum(b,"Mesh width of framework or grid-like shield, w<sub>m</sub> (m; 0 = none)","K<sub>S1</sub>","wm",'step="0.5" min="0"',"B.6, Eq. (B.8)")}
+    ${rowSel(b,"Tolerable frequency of damage","F<sub>T</sub>","FT",opts(O.FT,b.FT,r=>`${r[0]} /yr — ${r[1]}`),"9.3 NOTE 1")}
+  </table></div>
+
+  <h3>Connected lines and internal systems</h3>
+  ${linesTable(b,"iec")}
+
+  <h3>Number of dangerous events — Annex A</h3>
+  <div class="formula" data-o="fAD"></div>
+  <div class="formula" data-o="fND"></div>
+  <div class="formula" data-o="fNM"></div>
+  <div class="tw"><table>
+    <thead><tr><th>Line</th><th class="r">A<sub>L</sub> m²</th><th class="r">N<sub>L</sub> /yr</th><th class="r">r<sub>I</sub> m</th><th class="r">A<sub>I</sub> m²</th><th class="r">N<sub>I</sub> /yr</th><th class="r">N<sub>DJ</sub> /yr</th><th class="r">P<sub>LD</sub></th><th class="r">C<sub>LD</sub></th><th class="r">C<sub>LI</sub></th></tr></thead>
+    <tbody data-o="ln"></tbody>
+  </table></div>
+
+  <h3>Protection measures</h3>
+  <div class="tw"><table>
+    <tr><th>Measure</th><th>Selection</th><th>Applied in this calculation</th><th style="width:118px">Reference</th></tr>
+    <tr><td>Class of LPS</td><td class="in">${selx(b,"lps",`<option value="auto"${b.lps==="auto"?" selected":""}>Auto — lowest class giving R ≤ RT</option>`+opts(O.LPS,b.lps,r=>`${r[0]} — PLPS = ${u(r[1])}`),"Class of LPS")}</td><td class="calc" data-o="aLps"></td><td class="small">Table B.3</td></tr>
+    <tr><td>Coordinated SPD system</td><td class="in">${selx(b,"spd",`<option value="auto"${b.spd==="auto"?" selected":""}>Auto — lowest LPL giving R ≤ RT and F ≤ FT</option>`+opts(O.SPD,b.spd,r=>`${r[0]} — PSPD = ${u(r[1])}`),"Coordinated SPD system")}</td><td class="calc" data-o="aSpd"></td><td class="small">Tables B.7, B.8</td></tr>
+    <tr><td>Lightning equipotential bonding SPDs</td><td class="small muted">Follows the class of LPS or the SPD system</td><td class="calc" data-o="aEb"></td><td class="small">Table B.13</td></tr>
+  </table></div>
+
+  <h3>Risk R — components (Table 3)</h3>
+  <div class="tw"><table class="cmp">
+    ${cmpHead("no measures","with measures")}
+    <tbody data-o="cmp"></tbody>
+  </table></div>
+  <div class="formula" data-o="fR"></div>
+
+  <div class="bgrid b2">
+    <div class="stack">
+      <div>
+        <h3>Frequency of damage F (Table 4)</h3>
+        <div class="tw"><table class="cmp">
+          <thead><tr><th>Partial</th><th class="r">No measures</th><th class="r">With measures</th></tr></thead>
+          <tbody data-o="frq"></tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3 data-o="sensT">R by class of LPS</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Class</th><th class="r">R /yr</th><th class="r">R/R<sub>T</sub></th><th></th></tr></thead>
+          <tbody data-o="sens"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <div>
+      <h3>LPS layout — class quantities and rolling sphere checks</h3>
+      <div class="tw"><table class="rstbl">
+        <tr><th>Item</th><th class="r">Value</th><th>Criterion</th><th></th></tr>
+        <tr><td>Air-termination rod height</td><td class="v in"><input type="number" step="0.05" min="0" data-b="${id}" data-k="hr" value="${esc(b.hr)}" aria-label="Rod height"></td><td class="small muted">m above roof (design input)</td><td></td></tr>
+        <tr><td>Rod spacing on perimeter</td><td class="v in"><input type="number" step="0.5" min="0.5" data-b="${id}" data-k="sr" value="${esc(b.sr)}" aria-label="Rod spacing"></td><td class="small muted">m (design input)</td><td></td></tr>
+        <tbody data-o="rsc"></tbody>
+      </table></div>
+    </div>
+  </div>
+  ${tailBlock(b)}
+</section>`;
+}
+function pageNFC(b,i){
+  const id=b.id;
+  return `<section class="bldg" id="sec-${id}" data-id="${id}">
+  ${pageHead(b,i,"NF C 17-102:2011 ESE")}
+  <div class="bgrid">
+    <div>${geoTable(b)}</div>
+    <div class="rs" data-o="rs"></div>
+  </div>
+
+  <h3>Structure, hazard and loss data — NF C 17-102 Annex A (single zone)</h3>
+  <div class="tw"><table>
+    ${dataHead}
+    ${rowSel(b,"Location factor","C<sub>d</sub>","CD",optHTML("CD",b.CD),"Table A.5")}
+    ${rowSel(b,"Structural framework","–","ps",opts(O.PS,b.ps,r=>r[1]),"A.5.3 NOTE 1; 5.6")}
+    ${rowSel(b,"Soil surface outside (within 3 m)","r<sub>a</sub>","rts",opts(O.SURF,b.rts,v2),"Table A.17")}
+    ${rowSel(b,"Floor surface inside","r<sub>u</sub>","rtf",opts(O.SURF,b.rtf,v2),"Table A.17")}
+    ${rowSel(b,"Protection against touch and step voltage","P<sub>A</sub>","pam",opts(O.PAM,b.pam,vl(1)),"Table A.9")}
+    ${rowSel(b,"Risk of fire or explosion","r<sub>f</sub>","rf",opts(O.RF,b.rf,vl(1)),"Table A.19")}
+    ${rowSel(b,"Provisions against fire","r<sub>p</sub>","rp",opts(O.RP,b.rp,v2),"Table A.18")}
+    ${rowSel(b,"Special hazard","h<sub>z</sub>","hz",opts(O.HZ,b.hz,v2),"Table A.20")}
+    ${rowSel(b,"Type of structure for loss of life","L<sub>f</sub>","lf",opts(O.LF,b.lf,v2),"Table A.16")}
+    ${rowSel(b,"Loss by failure of internal systems","L<sub>o</sub>","lo",opts(O.LO,b.lo,r=>r[1]),"Table A.16; (A.1) note 1")}
+    ${rowSel(b,"Service to the public, risk R<sub>2</sub>","L<sub>f</sub>, L<sub>o</sub>","r2",opts(O.R2,b.r2,r=>r[1]?`${r[0]} — Lf = ${u(r[1])}, Lo = ${u(r[2])}`:r[0]),"Table A.21")}
+    ${rowNum(b,"Mesh width of framework or grid-like shield, w (m; 0 = none)","K<sub>S1</sub>","wm",'step="0.5" min="0"',"A.5.4, Eq. (A.26)")}
+  </table></div>
+
+  <h3>Connected services and internal systems</h3>
+  ${linesTable(b,"nfc")}
+
+  <h3>Number of dangerous events — Annex A.4</h3>
+  <div class="formula" data-o="fAD"></div>
+  <div class="formula" data-o="fND"></div>
+  <div class="formula" data-o="fNM"></div>
+  <div class="tw"><table>
+    <thead><tr><th>Service</th><th class="r">A<sub>l</sub> m²</th><th class="r">N<sub>L</sub> /yr</th><th class="r">A<sub>i</sub> m²</th><th class="r">N<sub>I</sub> /yr</th><th class="r">N<sub>Da</sub> /yr</th><th class="r">P<sub>LD</sub></th><th class="r">P<sub>LI</sub></th><th class="r">K<sub>MS</sub></th><th class="r">P<sub>MS</sub></th></tr></thead>
+    <tbody data-o="ln"></tbody>
+  </table></div>
+
+  <h3>Protection measures</h3>
+  <div class="tw"><table>
+    <tr><th>Measure</th><th>Selection</th><th>Applied in this calculation</th><th style="width:118px">Reference</th></tr>
+    <tr><td>ESE system protection level</td><td class="in">${selx(b,"ese",`<option value="auto"${b.ese==="auto"?" selected":""}>Auto — lowest level giving R ≤ RT</option>`+opts(O.ESE,b.ese,r=>`${r[0]} — PB = ${u(r[1])}`),"ESE protection level")}</td><td class="calc" data-o="aLps"></td><td class="small">Table A.10</td></tr>
+    <tr><td>Coordinated SPD protection</td><td class="in">${selx(b,"spdn",`<option value="auto"${b.spdn==="auto"?" selected":""}>Auto — lowest LPL giving R ≤ RT</option>`+opts(O.SPD,b.spdn,r=>`${r[0]} — PSPD = ${u(r[2])}`),"Coordinated SPD protection")}</td><td class="calc" data-o="aSpd"></td><td class="small">Table A.11</td></tr>
+    <tr><td>Equipotential bonding SPDs at service entrance</td><td class="small muted">Follows the ESE level or the SPD protection</td><td class="calc" data-o="aEb"></td><td class="small">A.5.5, A.5.6; 5.5</td></tr>
+  </table></div>
+
+  <h3>Risk R<sub>1</sub> (loss of human life) — components (Table A.4)</h3>
+  <div class="tw"><table class="cmp">
+    ${cmpHead("unprotected","protected")}
+    <tbody data-o="cmp"></tbody>
+  </table></div>
+  <div class="formula" data-o="fR"></div>
+
+  <div class="bgrid b2">
+    <div>
+      <h3 data-o="sensT">R<sub>1</sub> by ESE protection level</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Level</th><th class="r">R<sub>1</sub> /yr</th><th class="r">R<sub>1</sub>/R<sub>T</sub></th><th></th></tr></thead>
+        <tbody data-o="sens"></tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3>ESE system design — NF C 17-102 clauses 5 and 6</h3>
+      <div class="tw"><table class="rstbl">
+        <tr><th>Item</th><th class="r">Value</th><th>Criterion</th><th></th></tr>
+        <tr><td>ESEAT efficiency, ΔT</td><td class="v in"><input type="number" step="1" min="0" max="60" data-b="${id}" data-k="dT" value="${esc(b.dT)}" aria-label="ESEAT efficiency"></td><td class="small muted">µs, from Annex C test; ≤ 60 (5.2.2)</td><td></td></tr>
+        <tr><td>ESEAT tip above roof, h</td><td class="v in"><input type="number" step="0.5" min="0" data-b="${id}" data-k="hm" value="${esc(b.hm)}" aria-label="ESEAT height above roof"></td><td class="small muted">m; ≥ 2 m (5.2.5)</td><td data-o="hOK"></td></tr>
+        <tr><td>Insulation for separation</td><td class="in">${selx(b,"km",opts(O.KM,b.km,v2),"Insulating material")}</td><td class="small muted">k<sub>m</sub>, Table 4</td><td></td></tr>
+        <tbody data-o="rsc"></tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="formula" data-o="fRp"></div>
+  ${tailBlock(b)}
+</section>`;
+}
+function renderBuildings(){
+  const f={nfpa:pageNFPA,iec:pageIEC,nfc:pageNFC}[cur()];
+  $("bldgs").innerHTML=S.buildings.map(f).join("");
+}
+
+/* ---------- rolling sphere elevation along length L (NFPA 780 4.8.3 / IEC 62305-1:2024 Table 4) ---------- */
+function rollingGeom(R,p,sp,r){
+  const L=r.L, W=r.W, H=r.H, tip=H+p;
+  const inset=Math.min(0.3,L/4), run=Math.max(L-2*inset,0.01), nseg=Math.max(1,Math.ceil(run/sp)), s=run/nseg;
+  const xs=Array.from({length:nseg+1},(_,i)=>inset+i*s);
+  const over=tip>R;                         // sphere reaches the wall below the terminal tips
+  const d=over?R:Math.sqrt(Math.max(0,2*R*tip-tip*tip)); // horizontal offset tip -> sphere centre
+  const cxL=over?-R:xs[0]-d, cxR=over?L+R:xs[nseg]+d;
+  const reach=0-cxL;                         // protected distance at ground from wall
+  const sagFace=R-Math.sqrt(Math.max(0,R*R-(s/2)**2));
+  const span=Math.min(L,W), sagRoof=span/2>=R?R:R-Math.sqrt(Math.max(0,R*R-(span/2)**2));
+  return {R,L,W,H,p,tip,xs,s,nseg,over,cxL,cxR,reach,sagFace,sagRoof,span};
+}
+function rollingFig(b,g,cap,sym){
+  const VW=420, mL=8, mR=8;
+  const x0=g.cxL-0.32*g.R, x1=g.cxR+0.32*g.R, k=(VW-mL-mR)/(x1-x0);
+  const yTop=Math.min(2*g.R,Math.max(g.tip*1.9,g.R*0.62)), gb=26;
+  const VH=Math.round(yTop*k)+gb+8;
+  const X=x=>mL+(x-x0)*k, Y=y=>8+(yTop-y)*k, gy=Y(0);
+  const f=v=>v.toFixed(1);
+  const arc=(cx,cy,xa,xb,lower)=>{const pts=[];const n=40;for(let i=0;i<=n;i++){const x=xa+(xb-xa)*i/n;const dy=Math.sqrt(Math.max(0,g.R*g.R-(x-cx)**2));pts.push(`${f(X(x))},${f(Y(lower?cy-dy:cy+dy))}`);}return pts;};
+  let sv=`<defs><clipPath id="clip-${b.id}"><rect x="0" y="0" width="${VW}" height="${f(gy)}"/></clipPath>
+    <pattern id="hat-${b.id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9d0d6" stroke-width="1"/></pattern></defs>`;
+  sv+=`<rect x="0" y="${f(gy)}" width="${VW}" height="${gb-6}" fill="url(#hat-${b.id})"/><line x1="0" x2="${VW}" y1="${f(gy)}" y2="${f(gy)}" stroke="#344B70" stroke-width="1.5"/>`;
+  const yc=g.over?g.R:g.tip;
+  const xcL=g.over?0:g.xs[0], xcR=g.over?g.L:g.xs[g.nseg];
+  const left=arc(g.cxL,g.R,g.cxL,xcL,true), right=arc(g.cxR,g.R,xcR,g.cxR,true);
+  sv+=`<polygon points="${left.join(" ")} ${f(X(0))},${f(Y(Math.min(yc,g.H)))} ${f(X(0))},${f(gy)}" fill="#cfe9d6" stroke="none"/>`;
+  sv+=`<polygon points="${f(X(g.L))},${f(gy)} ${f(X(g.L))},${f(Y(Math.min(yc,g.H)))} ${right.join(" ")}" fill="#cfe9d6" stroke="none"/>`;
+  let band=[]; for(let i=0;i<g.nseg;i++){const cx=(g.xs[i]+g.xs[i+1])/2, cy=g.tip+Math.sqrt(Math.max(0,g.R*g.R-(g.s/2)**2)); band=band.concat(arc(cx,cy,g.xs[i],g.xs[i+1],true));}
+  sv+=`<polygon points="${f(X(g.xs[0]))},${f(Y(g.H))} ${band.join(" ")} ${f(X(g.xs[g.nseg]))},${f(Y(g.H))}" fill="#cfe9d6"/>`;
+  sv+=`<rect x="${f(X(0))}" y="${f(Y(g.H))}" width="${f(g.L*k)}" height="${f(g.H*k)}" fill="#e6eaee" stroke="#344B70" stroke-width="1.3"/>`;
+  sv+=`<g clip-path="url(#clip-${b.id})" fill="none">`;
+  sv+=`<circle cx="${f(X(g.cxL))}" cy="${f(Y(g.R))}" r="${f(g.R*k)}" stroke="#5b7fc0" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+  sv+=`<circle cx="${f(X(g.cxR))}" cy="${f(Y(g.R))}" r="${f(g.R*k)}" stroke="#5b7fc0" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+  for(let i=0;i<g.nseg;i++){const cx=(g.xs[i]+g.xs[i+1])/2, cy=g.tip+Math.sqrt(Math.max(0,g.R*g.R-(g.s/2)**2));
+    sv+=`<circle cx="${f(X(cx))}" cy="${f(Y(cy))}" r="${f(g.R*k)}" stroke="#d0645a" stroke-width="1" stroke-dasharray="4 4"/>`;}
+  const ang=Math.atan2(g.R-yc,g.cxL-xcL), len=g.R*0.55;
+  const rx=xcL+Math.cos(ang)*len, ry=yc+Math.sin(ang)*len;
+  sv+=`<line x1="${f(X(xcL))}" y1="${f(Y(yc))}" x2="${f(X(rx))}" y2="${f(Y(ry))}" stroke="#5b7fc0" stroke-width="1"/>`;
+  sv+=`</g>`;
+  sv+=`<g font-family="IBM Plex Mono,monospace" font-size="10.5" font-weight="600"><rect x="${f(X(rx)-34)}" y="${f(Y(ry)-9)}" width="68" height="16" rx="3" fill="#e8eef6"/><text x="${f(X(rx))}" y="${f(Y(ry)+3)}" text-anchor="middle" fill="#344B70">${sym||"R"} = ${g.R} m</text></g>`;
+  const th=Math.max(g.p*k,7);
+  g.xs.forEach(x=>{sv+=`<line x1="${f(X(x))}" x2="${f(X(x))}" y1="${f(Y(g.H))}" y2="${f(Y(g.H)-th)}" stroke="#344B70" stroke-width="2"/><circle cx="${f(X(x))}" cy="${f(Y(g.H)-th)}" r="2.2" fill="#344B70"/>`;});
+  const Tx=(x,y,t,a="middle",c="#344B70",w=400,fs=10)=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-size="${fs}" font-weight="${w}" fill="${c}" font-family="IBM Plex Sans,Arial,sans-serif" paint-order="stroke" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round">${t}</text>`;
+  sv+=Tx(X(g.L/2),Y(g.H/2)+3.5,`L = ${fx(g.L,1)} m`,"middle","#344B70",600,10);
+  sv+=Tx(X(g.L)+5,Y(g.H)+11,`H = ${fx(g.H,2)} m`,"start","#344B70",400,9.5);
+  sv+=Tx((X(g.cxL)+X(0))/2,gy-5,"Protected zone","middle","#1f6b3a",600,9.5);
+  const dy=gy+12;
+  sv+=`<line x1="${f(X(g.cxL))}" x2="${f(X(0))}" y1="${f(dy)}" y2="${f(dy)}" stroke="#1f6b3a" stroke-width="1"/><line x1="${f(X(g.cxL))}" x2="${f(X(g.cxL))}" y1="${f(dy-4)}" y2="${f(dy+4)}" stroke="#1f6b3a"/><line x1="${f(X(0))}" x2="${f(X(0))}" y1="${f(dy-4)}" y2="${f(dy+4)}" stroke="#1f6b3a"/>`;
+  sv+=`<circle cx="${f(X(g.cxL))}" cy="${f(gy)}" r="3" fill="#1f6b3a"/><circle cx="${f(X(g.cxR))}" cy="${f(gy)}" r="3" fill="#1f6b3a"/>`;
+  sv+=Tx((X(g.cxL)+X(0))/2,dy+11,`${fx(g.reach,1)} m`,"middle","#1f6b3a",600,9.5);
+  sv+=Tx(VW-mR-2,gy+16,"Ground level","end","#4a5866",400,9);
+  return `<figure class="rsfig"><figcaption class="rscap"><b>Zone of protection — rolling sphere method</b><span>${cap}</span></figcaption>
+    <svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Rolling sphere elevation for ${esc(b.name)}">${sv}</svg>
+    <div class="rsleg"><span><i style="border-color:#5b7fc0"></i>Side sphere</span><span><i style="border-color:#d0645a"></i>Roof sphere</span><span><i class="sw"></i>Protected zone</span><span><i class="at"></i>Air terminal (not to scale)</span></div></figure>`;
+}
+const chkRows=rows=>rows.map(x=>`<tr><td>${x[0]}</td><td class="v">${x[1]}</td><td class="small muted">${x[2]}</td><td>${x[3]||""}</td></tr>`).join("");
+const naBox=(t,p)=>`<div class="rs-na"><b>${t}</b><p>${p}</p></div>`;
+
+function rollingNFPA(b,r){
+  const R=+b.R||46, p=r.sp>6?0.6:0.254, g=rollingGeom(R,p,r.sp,r);
+  if(!r.req) return {checks:`<tr><td colspan="4" class="small muted">Rolling sphere checks not applicable (LPS optional).</td></tr>`,
+    fig:naBox("Rolling sphere check — not applicable",`The simplified risk assessment gives N<sub>D</sub>/N<sub>C</sub> = ${fx(r.ratio,2)} ≤ 1, so no LPS is required and no zone of protection is set out. If an LPS is provided (see L.5.3 note), lay it out with a ${g.R} m rolling sphere.`)};
+  const sagOK=g.sagFace<=g.p, roofOK=g.sagRoof<=g.p;
+  return {fig:rollingFig(b,g,`Elevation along L · R = ${g.R} m · ${g.nseg+1} terminals on this face`),checks:chkRows([
+    [`Sphere radius, R`,`${g.R} m`,g.R===46?"NFPA 780 4.8.3":"NFPA 780 Ch. 7",""],
+    [`Terminal projection, p`,`${fx(g.p,3)} m`,g.p>0.3?"≥ 600 mm":"≥ 254 mm (4.5.2.1)",""],
+    [`Terminals on L face`,`${g.nseg+1} @ ${fx(g.s,2)} m`,`≤ ${r.sp} m`,""],
+    [`Sag between terminals`,`${fx(g.sagFace,3)} m`,`≤ p`,okp(sagOK)],
+    [`Sag across roof (${fx(g.span,1)} m)`,`${fx(g.sagRoof,3)} m`,`≤ p`,roofOK?okp(true):pill("open","INTERIOR")],
+    [`Height vs radius`,`${fx(g.H,2)} / ${g.R} m`,g.over?"H > R: wall exposed":"H ≤ R",okp(!g.over)],
+    [`Ground reach from wall`,`${fx(g.reach,1)} m`,`√(2Rh−h²)`,""]])};
+}
+function rollingIEC(b,r){
+  const opt=r.lps===0, cls=opt?1:r.lps, rr={...r,lps:cls};
+  const y=iecLayout(b,rr), c=O.LPS[cls], g=rollingGeom(y.r,y.hr,y.sr,r);
+  const sagOK=g.sagFace<=g.p, roofOK=g.sagRoof<=g.p;
+  return {fig:rollingFig(b,g,`Elevation along L · LPL ${c[6]} · r = ${y.r} m · ${g.nseg+1} rods on this face${opt?" · LPS not required by R, shown for Class IV":""}`,"r"),checks:chkRows([
+    [`Class of LPS`,`${c[0].split(" + ")[0].replace("Class ","")} (LPL ${c[6]})`,opt?"not required by R (7.3)":"IEC 62305-1 8.2",opt?pill("as","OPTIONAL"):""],
+    [`Rolling sphere radius, r`,`${y.r} m`,"IEC 62305-1 Table 4",""],
+    [`Air-termination mesh`,`${y.mesh} × ${y.mesh} m`,"IEC 62305-3 (verify)",""],
+    [`Roof mesh conductors`,`${y.meshL} + ${y.meshW}`,"across L + across W",""],
+    [`Down conductors`,`${y.DC} @ ≤ ${y.dcs} m`,"IEC 62305-3 (verify)",""],
+    [`Rods on perimeter`,`${y.AT} pcs`,"2⌈L/s⌉ + 2⌈W/s⌉",""],
+    [`Sag between rods (${fx(g.s,2)} m)`,`${fx(g.sagFace,3)} m`,"≤ rod height",okp(sagOK)],
+    [`Sag across roof (${fx(g.span,1)} m)`,`${fx(g.sagRoof,3)} m`,"≤ rod height",roofOK?okp(true):pill("open","MESH / RODS")],
+    [`Height vs radius`,`${fx(g.H,2)} / ${g.R} m`,g.over?"H > r: wall exposed":"H ≤ r",okp(!g.over)],
+    [`Ground reach from wall`,`${fx(g.reach,1)} m`,"√(2rh−h²)",""]])};
+}
+/* ---------- ESE protected area, plan at roof level (NF C 17-102 5.2.3) ---------- */
+function eseFig(b,r,d,opt){
+  const VW=420, m=8, n=Math.max(d.n,1), f=v=>v.toFixed(1);
+  const Rb=Math.max(d.Rp,d.Rg,Math.hypot(r.L,r.W)/2)*1.08;
+  const x0=d.xs[0]-Rb, x1=d.xs[n-1]+Rb, k=(VW-2*m)/(x1-x0);
+  const hh=Rb, VH=Math.round(2*hh*k)+16;            /* full protected area, no crop */
+  const X=x=>m+(x-x0)*k, Y=y=>8+(hh-(y-r.W/2))*k, cy=Y(r.W/2);
+  const Tx=(x,y,t,a="middle",c="#344B70",w=400,fs=10)=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-size="${fs}" font-weight="${w}" fill="${c}" font-family="IBM Plex Sans,Arial,sans-serif" paint-order="stroke" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round">${t}</text>`;
+  let sv=`<defs><clipPath id="clip-${b.id}"><rect x="0" y="0" width="${VW}" height="${VH}"/></clipPath></defs><g clip-path="url(#clip-${b.id})">`;
+  d.xs.forEach(x=>{sv+=`<circle cx="${f(X(x))}" cy="${f(cy)}" r="${f(d.Rg*k)}" fill="none" stroke="#5b7fc0" stroke-width="1.1" stroke-dasharray="5 4"/>`;});
+  d.xs.forEach(x=>{sv+=`<circle cx="${f(X(x))}" cy="${f(cy)}" r="${f(d.Rp*k)}" fill="#cfe9d6" fill-opacity=".75" stroke="#1f6b3a" stroke-width="1.2"/>`;});
+  sv+=`<rect x="${f(X(0))}" y="${f(Y(r.W))}" width="${f(r.L*k)}" height="${f(r.W*k)}" fill="#e6eaee" stroke="#344B70" stroke-width="1.3"/>`;
+  sv+=`<line x1="${f(X(d.xs[0]))}" y1="${f(cy)}" x2="${f(X(0))}" y2="${f(Y(0))}" stroke="#a3221b" stroke-width="1.1" stroke-dasharray="3 3"/>`;
+  const xe=d.xs[n-1];
+  sv+=`<line x1="${f(X(xe))}" y1="${f(cy)}" x2="${f(X(xe+d.Rp))}" y2="${f(cy)}" stroke="#1f6b3a" stroke-width="1"/>`;
+  d.xs.forEach(x=>{sv+=`<circle cx="${f(X(x))}" cy="${f(cy)}" r="3.6" fill="#344B70" stroke="#FFFFFF" stroke-width="1"/>`;});
+  sv+=`</g>`;
+  sv+=Tx(X(xe+Math.max(r.L/(2*n),d.Rp*0.55)),cy-5,`R<tspan font-size="7.5" baseline-shift="sub">p</tspan> = ${fx(d.Rp,1)} m`,"middle","#1f6b3a",600,10);
+  sv+=Tx(X(0)-4,Y(0)+11,`R<tspan font-size="7.5" baseline-shift="sub">req</tspan> = ${fx(d.Rreq,1)} m`,"end","#a3221b",600,9.5);
+  sv+=Tx(X(r.L/2),Y(r.W)-5,`${fx(r.L,1)} × ${fx(r.W,1)} m roof`,"middle","#344B70",600,9.5);
+  return `<figure class="rsfig"><figcaption class="rscap"><b>Protected area — early streamer emission air terminal</b><span>Plan at roof level · ${O.ESE[r.lvl][0]} · ΔT = ${fx(d.D,0)} µs · h = ${fx(d.hm,1)} m · ${n} ESEAT${opt?" · ESE system not required by R₁, shown for Level IV":""}</span></figcaption>
+    <svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="ESE protection radius plan for ${esc(b.name)}">${sv}</svg>
+    <div class="rsleg"><span><i class="sw"></i><em style="font-style:normal">R<sub>p</sub> at roof level</em></span><span><i style="border-color:#5b7fc0"></i><em style="font-style:normal">R<sub>p</sub> at ground level</em></span><span><i style="border-color:#a3221b"></i>Farthest roof corner</span><span><i class="at" style="width:8px;height:8px;border-radius:50%"></i>ESEAT</span></div></figure>`;
+}
+const eseLvl=r=>r.lvl>0?r.lvl:1;      /* design level: Level IV shown when the risk analysis asks for none */
+function eseBlock(b,r){
+  const opt=r.lvl===0, lvl=eseLvl(r), rr={...r,lvl};
+  const d=eseDesign(b,rr), c=O.ESE[lvl], insp=lvl>=3?["1","2"]:["2","4"];
+  const cov=d.n>0&&d.Rreq<=d.Rp+1e-9;
+  return {d,opt,fig:eseFig(b,rr,d,opt),checks:chkRows([
+    [`Protection level`,c[0].replace("Level ",""),opt?"not required by R<sub>1</sub> (A.2.4)":`r = ${d.r} m (5.2.3.2)`,opt?pill("as","OPTIONAL"):""],
+    [`Δ = ΔT × 10<sup>6</sup>`,`${fx(d.D,0)} m`,"≤ 60 m",okp((+b.dT||0)<=60)],
+    [`R<sub>p</sub> at roof level (h = ${fx(d.hm,1)} m)`,`${fx(d.Rp,1)} m`,(d.hm>=5?"Eq. (1)":"Eq. (2)")+(d.fac<1?" × 0.6":""),""],
+    [`Required radius, farthest corner`,`${fx(d.Rreq,1)} m`,"≤ R<sub>p</sub>",okp(cov)],
+    [`Number of ESEAT`,d.n?`${d.n} pcs`:"–",d.n?"on roof centreline":"single row cannot cover",d.n?"":pill("req","REVISE")],
+    [`R<sub>p</sub> at ground level (h = ${fx(d.hm+r.H,1)} m)`,`${fx(d.Rg,1)} m`,(d.hm+r.H>=5?"Eq. (1)":"Eq. (2)")+(d.fac<1?" × 0.6":""),""],
+    [`Down conductors`,`${d.ndc} pcs`,"2 per ESEAT (5.3.2)",""],
+    [`Separation distance, s`,d.nat?"not required":`${fx(d.s,2)} m`,d.nat?"continuous metal / RC frame (5.6)":`k<sub>i</sub> ${d.ki} · k<sub>c</sub> ${d.kc} / k<sub>m</sub> ${d.km} · l ${fx(d.len,1)} m`,""],
+    [`Earth terminations`,`${d.ndc} pcs`,"1 per down conductor, &lt; 10 Ω (6.1)",""],
+    [`Inspection, visual / complete`,`${insp[0]} / ${insp[1]} yr`,"Table 7",""],
+    ...(d.tall?[[`Height of tip above ground`,`${fx(d.hm+r.H,1)} m`,"&gt; 60 m: 5.2.3.4 applies",pill("open","CHECK")]]:[])])};
+}
+
+/* ---------- key map: Saudi Arabia, stations, site and distance ---------- */
+/* Schematic outline of the Kingdom (longitude E, latitude N), for location only */
+const KSA=[[42.779,16.348],[42.649,16.775],[42.348,17.076],[42.271,17.475],[41.754,17.833],[41.221,18.672],[40.939,19.486],[40.248,20.175],[39.802,20.339],[39.139,21.292],[39.024,21.987],[39.066,22.58],[38.493,23.688],[38.024,24.079],[37.484,24.285],[37.155,24.859],[37.209,25.085],[36.932,25.603],[36.64,25.826],[36.249,26.57],[35.64,27.377],[35.13,28.063],[34.632,28.059],[34.788,28.607],[34.832,28.957],[34.956,29.357],[36.069,29.197],[36.501,29.505],[36.741,29.865],[37.504,30.004],[37.668,30.339],[37.999,30.509],[37.002,31.508],[39.005,32.01],[39.195,32.161],[40.4,31.89],[41.89,31.19],[44.709,29.179],[46.569,29.099],[47.46,29.003],[47.709,28.526],[48.416,28.552],[48.808,27.69],[49.3,27.461],[49.471,27.11],[50.152,26.69],[50.213,26.277],[50.113,25.944],[50.24,25.608],[50.527,25.328],[50.661,25],[50.81,24.755],[51.112,24.556],[51.39,24.627],[51.58,24.245],[51.618,24.014],[52.001,23.001],[55.007,22.497],[55.208,22.708],[55.667,22],[54.999,20],[52,19],[49.117,18.617],[48.183,18.167],[47.467,17.117],[47,16.95],[46.75,17.283],[46.367,17.233],[45.4,17.333],[45.216,17.433],[44.063,17.41],[43.791,17.32],[43.381,17.58],[43.116,16.53]];
+function keyMap(E,lat,lon,dist,tfml){
+  const W=520,pad={l:30,r:10,t:10,b:22},lo0=34,lo1=56.5,la0=15.5,la1=33,kx=Math.cos(24*Math.PI/180);
+  const sc=(W-pad.l-pad.r)/((lo1-lo0)*kx), H=Math.round((la1-la0)*sc)+pad.t+pad.b;
+  const X=o=>pad.l+(o-lo0)*kx*sc, Y=a=>pad.t+(la1-a)*sc, f=v=>v.toFixed(1);
+  const FS='font-family="IBM Plex Sans,Arial,sans-serif"', FM='font-family="IBM Plex Mono,monospace"', HALO='paint-order="stroke" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"';
+  const ok=isFinite(lat)&&isFinite(lon), inMap=ok&&lat>la0&&lat<la1&&lon>lo0&&lon<lo1;
+  let g=`<rect x="${pad.l}" y="${pad.t}" width="${W-pad.l-pad.r}" height="${H-pad.t-pad.b}" fill="#eef3f7"/>`;
+  for(let o=35;o<=55;o+=5){g+=`<line x1="${f(X(o))}" x2="${f(X(o))}" y1="${pad.t}" y2="${H-pad.b}" stroke="#dbe2e8"/><text x="${f(X(o))}" y="${H-7}" font-size="10" text-anchor="middle" fill="#4a5866" ${FM}>${o}°E</text>`;}
+  for(let a=20;a<=30;a+=5){g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${f(Y(a))}" y2="${f(Y(a))}" stroke="#dbe2e8"/><text x="${pad.l-4}" y="${f(Y(a)+3)}" font-size="10" text-anchor="end" fill="#4a5866" ${FM}>${a}°N</text>`;}
+  g+=`<polygon points="${KSA.map(p=>f(X(p[0]))+","+f(Y(p[1]))).join(" ")}" fill="#fbfaf4" stroke="#4a5866" stroke-width="1.3" stroke-linejoin="round"/>`;
+  g+=`<text x="${f(X(44.6))}" y="${f(Y(22.4))}" font-size="12" letter-spacing="3" text-anchor="middle" fill="#9aa5ae" font-weight="600" ${FS}>SAUDI ARABIA</text>`;
+  g+=`<rect x="${pad.l}" y="${pad.t}" width="${W-pad.l-pad.r}" height="${H-pad.t-pad.b}" fill="none" stroke="#c9d0d6"/>`;
+  STN.forEach(s=>{if(s.name!==E.stn.name)g+=`<circle cx="${f(X(s.lon))}" cy="${f(Y(s.lat))}" r="2.4" fill="#7f8c98" stroke="#FFFFFF" stroke-width=".7"><title>${s.name}: I = ${s.I}</title></circle>`;});
+  const sx=X(E.stn.lon), sy=Y(E.stn.lat), px=X(lon), py=Y(lat), west=!inMap||lon<=E.stn.lon, north=!inMap||lat>E.stn.lat;
+  if(inMap) g+=`<line x1="${f(px)}" y1="${f(py)}" x2="${f(sx)}" y2="${f(sy)}" stroke="#a3221b" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+  g+=`<circle cx="${f(sx)}" cy="${f(sy)}" r="5" fill="#344B70" stroke="#FFFFFF" stroke-width="1.3"/>`;
+  g+=`<text x="${f(sx+(west?9:-9))}" y="${f(sy+(north?13:-7))}" font-size="11" font-weight="600" text-anchor="${west?"start":"end"}" fill="#8a5000" ${FS} ${HALO}>${esc(E.stn.name)} · I = ${E.stn.I}</text>`;
+  if(inMap){
+    g+=`<path d="M${f(px)} ${f(py-6.5)} L${f(px+5.5)} ${f(py)} L${f(px)} ${f(py+6.5)} L${f(px-5.5)} ${f(py)} Z" fill="#344B70" stroke="#FFFFFF" stroke-width="1.2"/>`;
+    g+=`<text x="${f(px+(west?-9:9))}" y="${f(py+(north?-7:13))}" font-size="11" font-weight="600" text-anchor="${west?"end":"start"}" fill="#344B70" ${FS} ${HALO}>Site ${fx(lat,4)}° N, ${fx(lon,4)}° E</text>`;
+    if(Math.hypot(px-sx,py-sy)>70) g+=`<text x="${f((px+sx)/2)}" y="${f((py+sy)/2-5)}" font-size="10.5" font-weight="600" text-anchor="middle" fill="#a3221b" ${FM} ${HALO}>${fx(dist,1)} km</text>`;
+    /* detail inset: site to station, true scale in km */
+    const ix0=34, iw=128, ih=104, iy0=H-pad.b-6-ih, r=Math.PI/180, lm=(lat+E.stn.lat)/2, om=(lon+E.stn.lon)/2;
+    const kmx=o=>(o-om)*111.32*Math.cos(lm*r), kmy=a=>(a-lm)*110.57;
+    const spx=Math.max(Math.abs(kmx(lon)-kmx(E.stn.lon)),1), spy=Math.max(Math.abs(kmy(lat)-kmy(E.stn.lat)),1);
+    const s=Math.min((iw-56)/spx,(ih-68)/spy), cx=ix0+iw/2, cy=iy0+ih/2-1;
+    const IX=o=>cx+kmx(o)*s, IY=a=>cy-kmy(a)*s, ax=IX(lon), ay=IY(lat), bx=IX(E.stn.lon), by=IY(E.stn.lat);
+    const nice=[1,2,5,10,20,25,50,100,200,250,500,1000].reduce((p,c)=>c*s<=44?c:p,0.5), bar=nice*s;
+    g+=`<rect x="${ix0}" y="${iy0}" width="${iw}" height="${ih}" rx="3" fill="#FFFFFF" stroke="#344B70" stroke-width="1"/>`;
+    g+=`<text x="${ix0+6}" y="${iy0+12}" font-size="8.5" font-weight="600" letter-spacing=".8" fill="#4a5866" ${FS}>SITE TO STATION</text>`;
+    g+=`<line x1="${f(ax)}" y1="${f(ay)}" x2="${f(bx)}" y2="${f(by)}" stroke="#a3221b" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    g+=`<circle cx="${f(bx)}" cy="${f(by)}" r="4.2" fill="#344B70" stroke="#FFFFFF" stroke-width="1"/>`;
+    g+=`<path d="M${f(ax)} ${f(ay-5.5)} L${f(ax+4.7)} ${f(ay)} L${f(ax)} ${f(ay+5.5)} L${f(ax-4.7)} ${f(ay)} Z" fill="#344B70" stroke="#FFFFFF" stroke-width="1"/>`;
+    const up=ay<by;
+    g+=`<text x="${f(ax)}" y="${f(ay+(up?-9:15))}" font-size="9.5" font-weight="600" text-anchor="middle" fill="#344B70" ${FS} ${HALO}>Site</text>`;
+    g+=`<text x="${f(bx)}" y="${f(by+(up?15:-9))}" font-size="9.5" font-weight="600" text-anchor="middle" fill="#8a5000" ${FS} ${HALO}>${esc(E.stn.name.length>14?E.stn.name.slice(0,13)+"…":E.stn.name)}</text>`;
+    g+=`<text x="${f((ax+bx)/2)}" y="${f((ay+by)/2+3.5)}" font-size="10.5" font-weight="600" text-anchor="middle" fill="#a3221b" ${FM} ${HALO}>${fx(dist,1)} km</text>`;
+    g+=`<line x1="${ix0+8}" x2="${f(ix0+8+bar)}" y1="${iy0+ih-8}" y2="${iy0+ih-8}" stroke="#344B70" stroke-width="1.5"/><line x1="${ix0+8}" x2="${ix0+8}" y1="${iy0+ih-11}" y2="${iy0+ih-5}" stroke="#344B70"/><line x1="${f(ix0+8+bar)}" x2="${f(ix0+8+bar)}" y1="${iy0+ih-11}" y2="${iy0+ih-5}" stroke="#344B70"/>`;
+    g+=`<text x="${f(ix0+13+bar)}" y="${iy0+ih-5}" font-size="8.5" fill="#344B70" ${FM}>${nice} km</text>`;
+  }
+  /* north arrow */
+  g+=`<g transform="translate(${W-pad.r-18},${pad.t+26})"><path d="M0 -14 L5 4 L0 0 L-5 4 Z" fill="#344B70"/><text x="0" y="16" font-size="9.5" font-weight="600" text-anchor="middle" fill="#344B70" ${FS}>N</text></g>`;
+  $("keymap").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Key map of Saudi Arabia with the selected station and the site">${g}</svg>`;
+  $("mapLegend").innerHTML=`<span><i style="width:10px;height:10px;background:#344B70"></i>Selected station</span><span><i style="width:9px;height:9px;background:#344B70;border-radius:0;transform:rotate(45deg)"></i>Site</span><span><i style="width:6px;height:6px;background:#7f8c98"></i>Other stations</span><span><i style="width:16px;height:0;border-top:1.5px dashed #a3221b;border-radius:0"></i>Distance</span>`;
+  $("mapCap").innerHTML=ok?`Key map, Kingdom of Saudi Arabia (schematic outline). Site ${fx(lat,4)}° N, ${fx(lon,4)}° E to ${esc(E.stn.name)} (${E.stn.latS} N, ${E.stn.lonS} E): <b>${fx(dist,1)} km</b>.${inMap?"":" Site coordinates are outside the map."}`:`Key map, Kingdom of Saudi Arabia (schematic outline). Enter the site latitude and longitude to plot the site.`;
+}
+
+/* ---------- ratio chart ---------- */
+function chart(rows,lab){
+  const n=rows.length; if(!n){$("chart").innerHTML="";return;}
+  const W=900,rowH=26,top=26,left=230,right=60,H=top+n*rowH+28;
+  const lo=-2,hi=3; const x=v=>left+(Math.log10(Math.min(Math.max(v,10**lo),10**hi))-lo)/(hi-lo)*(W-left-right);
+  let g="";
+  for(let e=lo;e<=hi;e++){const xx=x(10**e);g+=`<line x1="${xx}" x2="${xx}" y1="${top-6}" y2="${top+n*rowH}" stroke="${e===0?"#a3221b":"#e3e7ea"}" stroke-width="${e===0?1.5:1}" ${e===0?'stroke-dasharray="4 3"':""}/><text x="${xx}" y="${top+n*rowH+16}" font-size="11" text-anchor="middle" fill="#4a5866" font-family="IBM Plex Mono,monospace">${10**e>=1?(10**e).toLocaleString("en-US"):10**e}</text>`;}
+  g+=`<text x="${x(1)+5}" y="${top-10}" font-size="11" fill="#a3221b" font-weight="600" font-family="IBM Plex Sans,Arial">${lab}</text>`;
+  rows.forEach(({b,ratio,bad},i)=>{
+    const yy=top+i*rowH, x0=x(10**lo), x1=x(ratio);
+    g+=`<text x="${left-10}" y="${yy+rowH/2+4}" font-size="12" text-anchor="end" fill="#344B70" font-family="IBM Plex Sans,Arial"><tspan font-family="IBM Plex Mono,monospace" fill="#344B70" font-weight="600">${esc(b.tag)}</tspan>  ${esc(b.name.length>24?b.name.slice(0,23)+"…":b.name)}</text>`;
+    g+=`<rect x="${x0}" y="${yy+6}" width="${Math.max(1,x1-x0)}" height="${rowH-12}" rx="2" fill="${bad?"#c4421f":"#3d8a57"}"/>`;
+    g+=`<text x="${x1+6}" y="${yy+rowH/2+4}" font-size="11.5" fill="${bad?"#a3221b":"#1f6b3a"}" font-weight="600" font-family="IBM Plex Mono,monospace">${fx(ratio,ratio>=100?0:2)}</text>`;
+  });
+  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Risk ratio by building">${g}</svg>`;
+}
+
+/* ---------- per-standard building fill ---------- */
+const sub=(s,x)=>`${s}<tspan font-size="8" baseline-shift="sub">${x}</tspan>`;
+function common(sec,b,r){
+  const o=k=>sec.querySelector(`[data-o="${k}"]`);
+  o("tag").textContent=b.tag; o("name").textContent=b.name||"(unnamed)";
+  o("chip").innerHTML=b.example?pill("ex","EXAMPLE – replace with project data"):"";
+  o("arp").textContent=`${fx(r.AR)} / ${fx(r.P)}`;
+  o("remp").textContent=b.remarks||"—"; o("remwrap").classList.toggle("empty",!(b.remarks||"").trim());
+  return o;
+}
+function syncPrint(sec){
+  sec.querySelectorAll("select").forEach(s=>{const n=s.nextElementSibling;if(n&&n.classList.contains("selp")){const op=s.options[s.selectedIndex];n.textContent=op?op.textContent:"";}});
+  sec.querySelectorAll('input[type=text]').forEach(i=>{const n=i.nextElementSibling;if(n&&n.classList.contains("selp"))n.textContent=i.value||"—";});
+}
+function fillNFPA(sec,b,r,E){
+  const o=common(sec,b,r);
+  o("pill").innerHTML=(r.self?pill("as","API RP 2003: SELF-PROTECTING")+" ":"")+(r.req?pill("req","LPS REQUIRED"):pill("ok","LPS OPTIONAL"));
+  o("apiT").textContent=r.api[2]; o("apiC").textContent=r.api[3]; o("ventT").textContent=r.vent[2]; o("ventC").textContent=r.vent[3];
+  const RS=rollingNFPA(b,r); o("rs").innerHTML=RS.fig; o("rsc").innerHTML=RS.checks;
+  ["CD","C2","C3","C4","C5"].forEach(k=>{o(k).textContent=fx(r[k],2);}); o("C").textContent=fx(r.C,2);
+  o("fAD").innerHTML=`<span class="ref">L.4.1.1</span>A<sub>D</sub> = L·W + 6H(L + W) + 9πH² = ${fx(r.L)}×${fx(r.W)} + 6×${fx(r.H)}×(${fx(r.L)} + ${fx(r.W)}) + 9π×${fx(r.H)}² = <span class="r">${fx(r.AD)} m²</span>`;
+  o("fNC").innerHTML=`<span class="ref">L.5.1.1</span>N<sub>C</sub> = 1.5×10<sup>−3</sup> / C = 1.5×10<sup>−3</sup> / (${fx(r.C2,1)}×${fx(r.C3,1)}×${fx(r.C4,1)}×${fx(r.C5,1)}) = <span class="r">${sci(r.NC)} /yr</span>`;
+  o("fND").innerHTML=`<span class="ref">L.3</span>N<sub>D</sub> = N<sub>SG</sub> × A<sub>D</sub> × C<sub>D</sub> × 10<sup>−6</sup> = ${fx(E.NSG,3)} × ${fx(r.AD)} × ${fx(r.CD,2)} × 10<sup>−6</sup> = <span class="r">${sci(r.ND)} /yr</span>`;
+  o("fR").innerHTML=`<span class="ref">L.5.2.1</span>N<sub>D</sub> / N<sub>C</sub> = <span class="r">${fx(r.ratio,2)}</span> → N<sub>D</sub> ${r.ND>r.NC?"&gt;":"≤"} N<sub>C</sub> : <span class="r">${r.ND>r.NC?"LPS RECOMMENDED":"LPS OPTIONAL"}</span>${r.mand?" · H &gt; 30 m: LPS required (project criterion)":""}`;
+  o("sens").innerHTML=T.CD.map(([cd])=>{const n=E.NSG*r.AD*cd*1e-6,rr=n/r.NC;return `<tr class="${cd===r.CD?"sel":""}"><td class="v">${fx(cd,2)}</td><td class="v">${sci(n)}</td><td class="v">${fx(rr,2)}</td><td>${n>r.NC?pill("req","RECOMMENDED"):pill("ok","OPTIONAL")}</td></tr>`;}).join("");
+  o("AT").textContent=`${r.AT} pcs`;
+  o("int").textContent=r.intReq?"Required":"No";
+  o("DC").textContent=`${r.DC} pcs`;
+  o("sum").innerHTML=sumNFPA(b,r);
+}
+function cmpBody(A,C,loOn,naTxt,totSym,extra){
+  const row=(a,c)=>`<tr><td class="sym">${a.sym}</td><td class="small">${a.what}</td><td class="small">${a.src}</td><td class="v">${sci(a.N)}</td><td class="small" style="white-space:nowrap">${a.lt} = ${num(a.Lx)}</td><td class="v">${num(a.P)}</td><td class="v">${sci(a.R)}</td><td class="v">${num(c.P)}</td><td class="v calc">${sci(c.R)}</td></tr>`;
+  let h="";
+  A.rows.forEach((a,i)=>{ if(a.o&&!loOn) return; h+=row(a,C.rows[i]); });
+  if(!loOn) h+=`<tr class="na"><td colspan="9" class="small">${naTxt}</td></tr>`;
+  h+=`<tr class="tot"><td class="sym">${totSym}</td><td colspan="5">Sum of components</td><td class="v ${A.R>RT?"bad":"good"}">${sci(A.R)}</td><td></td><td class="v ${C.R>RT?"bad":"good"}">${sci(C.R)}</td></tr>`;
+  h+=`<tr><td class="sym">R<sub>T</sub></td><td colspan="5">Tolerable risk</td><td class="v">1.00 × 10<sup>−5</sup></td><td></td><td class="v">1.00 × 10<sup>−5</sup></td></tr>`;
+  return h+(extra||"");
+}
+function fillIEC(sec,b,r,E){
+  const o=common(sec,b,r), A=r.R0, C=r.R1, lc=O.LPS[r.lps], sc=O.SPD[r.spd];
+  o("pill").innerHTML=iecPill(r);
+  const RS=rollingIEC(b,r); o("rs").innerHTML=RS.fig; o("rsc").innerHTML=RS.checks;
+  const set=(k,h)=>{const e=o("v-"+k); if(e) e.innerHTML=h;};
+  set("CD",fx(r.CD,2)); set("ps",num(A.PS)); set("rts",num(O.SURF[ix(O.SURF,b.rts)][0])); set("rtf",num(A.rtF));
+  set("pam",num(O.PAM[ix(O.PAM,b.pam)][0])); set("rf",num(A.rf)); set("rp",num(A.rp)+(A.ex?" *":""));
+  set("loss",num(A.LF)); set("lo",num(A.LO)); set("tz",num(A.PP)); set("troof",A.PO?num(A.PPr):"0");
+  set("wm",num(r.KS1)); set("FT",`${r.FT} /yr`);
+  o("fAD").innerHTML=`<span class="ref">Eq. (A.3)</span>A<sub>D</sub> = L·W + 2(3H)(L + W) + π(3H)² = ${fx(r.L)}×${fx(r.W)} + 6×${fx(r.H)}×(${fx(r.L)} + ${fx(r.W)}) + 9π×${fx(r.H)}² = <span class="r">${fx(r.AD)} m²</span>`;
+  o("fND").innerHTML=`<span class="ref">Eq. (A.5)</span>N<sub>D</sub> = N<sub>SG</sub> × A<sub>D</sub> × C<sub>D</sub> × 10<sup>−6</sup> = ${fx(E.NSGi,3)} × ${fx(r.AD)} × ${fx(r.CD,2)} × 10<sup>−6</sup> = <span class="r">${sci(r.ND)} /yr</span>`;
+  o("fNM").innerHTML=`<span class="ref">Eq. (A.7), (A.8)</span>r<sub>M</sub> = 350 / U<sub>W</sub> = 350 / ${r.uwMin} = ${fx(r.rM,0)} m · A<sub>M</sub> = 2r<sub>M</sub>(L + W) + πr<sub>M</sub>² = ${fx(r.AM,0)} m² · N<sub>M</sub> = (1/k) N<sub>SG</sub> A<sub>M</sub> × 10<sup>−6</sup> = <span class="r">${sci(r.NM)} /yr</span>`;
+  o("ln").innerHTML=r.lines.map(l=>l.none?`<tr><td>${l.name}</td><td colspan="9" class="small muted">No metallic external line — N<sub>L</sub> = N<sub>I</sub> = 0, C<sub>LD</sub> = C<sub>LI</sub> = 0; internal system U<sub>W</sub> = ${l.uw} kV, K<sub>S3</sub> = ${num(l.KS3)} still counted in P<sub>M</sub>.</td></tr>`
+    :`<tr><td>${l.name}</td><td class="v">${fx(l.AL,0)}</td><td class="v">${sci(l.NL)}</td><td class="v">${fx(l.rI,0)}</td><td class="v">${fx(l.AI,0)}</td><td class="v">${sci(l.NI)}</td><td class="v">${sci(l.NDJ)}</td><td class="v">${num(l.PLD)}</td><td class="v">${l.CLD}</td><td class="v">${num(l.CLI)}</td></tr>`).join("");
+  o("aLps").innerHTML=`${lc[0]} · P<sub>LPS</sub> = ${num(lc[1])}${r.autoL?" (auto)":""}`;
+  o("aSpd").innerHTML=`${sc[0]} · P<sub>SPD</sub> = ${num(sc[1])}${r.autoS?" (auto)":""}${(r.spd>0&&!C.okS1)?" · not effective for S1 without LPS":""}`;
+  o("aEb").innerHTML=`P<sub>EB</sub> = ${num(C.PEB)}${C.PEB<1?"":" (no SPD)"}`;
+  o("cmp").innerHTML=cmpBody(A,C,A.LO>0,"R<sub>C</sub>, R<sub>M</sub>, R<sub>W</sub>, R<sub>Z</sub> not applicable — L<sub>O</sub> = 0: failure of internal systems does not endanger life or the environment (Table 3, footnotes a and b).","R");
+  o("fR").innerHTML=`<span class="ref">7.3</span>R / R<sub>T</sub> = ${sci(A.R)} / 10<sup>−5</sup> = <span class="r">${fx(r.ratio,2)}</span> → R ${A.R>RT?"&gt;":"≤"} R<sub>T</sub> : <span class="r">${A.R>RT?"PROTECTION NECESSARY":"PROTECTION NOT NECESSARY"}</span> · with measures R = ${sci(C.R)} /yr : <span class="r">${C.R<=RT?"R ≤ R<sub>T</sub>":"R &gt; R<sub>T</sub> — ADD MEASURES"}</span>`;
+  const fr=(s,t,a,c)=>`<tr><td class="sym">${s}</td><td class="v">${sci(a)}</td><td class="v calc">${sci(c)}</td></tr>`;
+  o("frq").innerHTML=fr("F<sub>C</sub> (S1)","",A.FC,C.FC)+fr("F<sub>M</sub> (S2)","",A.FM,C.FM)+fr("F<sub>W</sub> (S3)","",A.FW,C.FW)+fr("F<sub>Z</sub> (S4)","",A.FZ,C.FZ)
+    +`<tr class="tot"><td class="sym">F</td><td class="v ${A.F>r.FT?"bad":"good"}">${sci(A.F)}</td><td class="v ${C.F>r.FT?"bad":"good"}">${sci(C.F)}</td></tr><tr><td class="sym">F<sub>T</sub></td><td class="v">${r.FT}</td><td class="v">${r.FT}</td></tr>`;
+  o("sens").innerHTML=r.sens.map(s=>`<tr class="${s.l===Math.min(r.lps,4)?"sel":""}"><td>${O.LPS[s.l][0]}</td><td class="v">${sci(s.R)}</td><td class="v">${fx(s.R/RT,2)}</td><td>${s.R>RT?pill("req","R &gt; R<sub>T</sub>"):pill("ok","R ≤ R<sub>T</sub>")}</td></tr>`).join("");
+  o("sensT").innerHTML=`R by class of LPS${r.spd>0?` (with SPD ${O.SPD[r.spd][0]})`:""}`;
+  o("sum").innerHTML=sumIEC(b,r);
+}
+function fillNFC(sec,b,r,E){
+  const o=common(sec,b,r), A=r.R0, C=r.R1, lc=O.ESE[r.lvl], sc=O.SPD[r.spd];
+  o("pill").innerHTML=nfcPill(r);
+  const RS=eseBlock(b,r); o("rs").innerHTML=RS.fig; o("rsc").innerHTML=RS.checks;
+  o("hOK").innerHTML=okp((+b.hm||0)>=2);
+  const set=(k,h)=>{const e=o("v-"+k); if(e) e.innerHTML=h;};
+  set("CD",fx(r.CD,2)); set("ps",A.nat?"natural":"–"); set("rts",num(A.ra)); set("rtf",num(A.ru)); set("pam",num(A.PA));
+  set("rf",num(A.rf)); set("rp",num(A.rp)+(A.ex?" *":"")); set("hz",num(A.hz)); set("lf",num(A.Lf)); set("lo",num(A.Lo));
+  set("r2",A.r2on?`${num(A.Lf2)}, ${num(A.Lo2)}`:"–"); set("wm",num(r.KS1));
+  o("fAD").innerHTML=`<span class="ref">Eq. (A.17)</span>A<sub>d</sub> = L·W + 6H(L + W) + 9πH² = ${fx(r.L)}×${fx(r.W)} + 6×${fx(r.H)}×(${fx(r.L)} + ${fx(r.W)}) + 9π×${fx(r.H)}² = <span class="r">${fx(r.AD)} m²</span>`;
+  o("fND").innerHTML=`<span class="ref">Eq. (A.19)</span>N<sub>D</sub> = N<sub>g</sub> × A<sub>d</sub> × C<sub>d</sub> × 10<sup>−6</sup> = ${fx(E.Ng,3)} × ${fx(r.AD)} × ${fx(r.CD,2)} × 10<sup>−6</sup> = <span class="r">${sci(r.ND)} /yr</span>`;
+  o("fNM").innerHTML=`<span class="ref">Eq. (A.21)</span>A<sub>m</sub> (250 m around the perimeter) = ${fx(r.AM,0)} m² · N<sub>M</sub> = N<sub>g</sub> × (A<sub>m</sub> − A<sub>d</sub>C<sub>d</sub>) × 10<sup>−6</sup> = <span class="r">${sci(r.NM)} /yr</span>`;
+  o("ln").innerHTML=r.lines.map(l=>l.none?`<tr><td>${l.name}</td><td colspan="5" class="small muted">No metallic external service — N<sub>L</sub> = N<sub>I</sub> = 0</td><td class="v">–</td><td class="v">–</td><td class="v">${num(l.KMS)}</td><td class="v">${num(l.PMS)}</td></tr>`
+    :`<tr><td>${l.name}</td><td class="v">${fx(l.Al,0)}</td><td class="v">${sci(l.NL)}</td><td class="v">${fx(l.Ai,0)}</td><td class="v">${sci(l.NI)}</td><td class="v">${sci(l.NDa)}</td><td class="v">${num(l.PLD)}</td><td class="v">${num(l.PLI)}</td><td class="v">${num(l.KMS)}</td><td class="v">${num(l.PMS)}</td></tr>`).join("");
+  o("aLps").innerHTML=`${lc[0]} · P<sub>B</sub> = ${num(lc[1])}${r.autoL?" (auto)":""}${r.lvl===5?" · needs natural down conductors (5.2.3.5)":r.lvl===6?" · R<sub>p</sub> reduced 40 % (5.2.3.5)":""}`;
+  o("aSpd").innerHTML=`${sc[0]} · P<sub>SPD</sub> = ${num(sc[2])}${r.autoS?" (auto)":""}${(r.spd>0&&!C.okS1)?" · not effective for P<sub>C</sub> without ESE system":""}`;
+  o("aEb").innerHTML=C.PEB<1?`P<sub>SPD</sub> = ${num(C.PEB)}`:"None";
+  const r2=A.r2on?`<tr class="tot"><td class="sym">R<sub>2</sub></td><td colspan="5">Loss of service to the public = R<sub>B</sub> + R<sub>C</sub> + R<sub>M</sub> + R<sub>V</sub> + R<sub>W</sub> + R<sub>Z</sub> (A.2), tolerable 10<sup>−3</sup></td><td class="v ${A.R2>RT2?"bad":"good"}">${sci(A.R2)}</td><td></td><td class="v ${C.R2>RT2?"bad":"good"}">${sci(C.R2)}</td></tr>`:"";
+  o("cmp").innerHTML=cmpBody(A,C,A.Lo>0,"R<sub>C</sub>, R<sub>M</sub>, R<sub>W</sub>, R<sub>Z</sub> not in R<sub>1</sub> — only for structures with risk of explosion, hospitals or where failure of internal systems immediately endangers life (Eq. (A.1), note 1).","R<sub>1</sub>",r2);
+  o("fR").innerHTML=`<span class="ref">A.2.4</span>R<sub>1</sub> / R<sub>T</sub> = ${sci(A.R)} / 10<sup>−5</sup> = <span class="r">${fx(r.ratio,2)}</span> → R<sub>1</sub> ${A.R>RT?"&gt;":"≤"} R<sub>T</sub> : <span class="r">${r.reqR?"PROTECTION NECESSARY":"PROTECTION NOT NECESSARY"}</span> · protected R<sub>1</sub> = ${sci(C.R)} /yr : <span class="r">${r.okR?"R ≤ R<sub>T</sub>":"R &gt; R<sub>T</sub> — ADD MEASURES"}</span>`;
+  o("sens").innerHTML=r.sens.map(s=>`<tr class="${s.l===r.lvl?"sel":""}"><td>${O.ESE[s.l][0]}</td><td class="v">${sci(s.R)}</td><td class="v">${fx(s.R/RT,2)}</td><td>${s.R>RT?pill("req","R &gt; R<sub>T</sub>"):pill("ok","R ≤ R<sub>T</sub>")}</td></tr>`).join("");
+  const d=RS.d;
+  o("fRp").innerHTML=`<span class="ref">5.2.3.2, Eq. (${d.hm>=5?"1":"2"})</span>`+(d.hm>=5
+    ?`R<sub>p</sub>(h) = √(2rh − h² + Δ(2r + Δ)) = √(2×${d.r}×${fx(d.hm,1)} − ${fx(d.hm,1)}² + ${fx(d.D,0)}×(2×${d.r} + ${fx(d.D,0)}))${d.fac<1?" × 0.6":""} = <span class="r">${fx(d.Rp,2)} m</span>`
+    :`R<sub>p</sub>(h) = h × R<sub>p</sub>(5) / 5 = ${fx(d.hm,1)} × ${fx(eseRp(5,d.r,d.D),2)} / 5${d.fac<1?" × 0.6":""} = <span class="r">${fx(d.Rp,2)} m</span>`)
+    +` ${d.Rp+1e-9>=d.Rreq?"≥":"&lt;"} R<sub>req</sub> = √((L/2n)² + (W/2)²) = ${fx(d.Rreq,2)} m with n = ${Math.max(d.n,1)}${RS.opt?" · Level IV, optional":""}`;
+  o("sensT").innerHTML=`R<sub>1</sub> by ESE protection level${r.spd>0?` (with SPD ${O.SPD[r.spd][0]})`:""}`;
+  o("sum").innerHTML=sumNFC(b,r);
+}
+const resPill=(ok,main,spd)=>!ok?pill("req","R &gt; R<sub>T</sub>"):main?pill("req","REQUIRED"):spd?pill("open","SPD ONLY"):pill("ok","NOT REQUIRED");
+const iecPill=r=>!r.okR?pill("req","R &gt; R<sub>T</sub> — ADD MEASURES"):r.lps>0?pill("req",`LPS ${O.LPS[r.lps][0].split(" + ")[0].toUpperCase()} REQUIRED`):r.spd>0?pill("open",`SPD ${O.SPD[r.spd][0]} REQUIRED`):pill("ok","NOT REQUIRED");
+const nfcPill=r=>!r.okR?pill("req","R &gt; R<sub>T</sub> — ADD MEASURES"):r.lvl>0?pill("req",`ESE ${O.ESE[r.lvl][0].toUpperCase()} REQUIRED`):r.spd>0?pill("open",`SPD ${O.SPD[r.spd][0]} REQUIRED`):pill("ok","NOT REQUIRED");
+
+/* ---------- building summaries ---------- */
+function sumNFPA(b,r){
+  const head=`${esc(b.name)} (${fx(r.L,1)} m × ${fx(r.W,1)} m, H = ${fx(r.H,2)} m) has an equivalent collection area of ${fx(r.AD,0)} m². With C<sub>D</sub> = ${fx(r.CD,2)} and C = ${fx(r.C,2)}, the expected strike frequency N<sub>D</sub> = ${sci(r.ND)} /yr against a tolerable N<sub>C</sub> = ${sci(r.NC)} /yr (ratio ${fx(r.ratio,2)}).`;
+  let act;
+  if(r.req){
+    act=` <b>An LPS is required${r.mand&&!(r.ND>r.NC)?" (height &gt; 30 m, project criterion)":""}.</b> Provide about ${r.AT} perimeter air terminals at ≤ ${r.sp} m spacing${r.intReq?", interior roof strike termination at ≤ 15 m intervals (roof dimension "+fx(Math.max(r.L,r.W),1)+" m &gt; 15 m)":""}, at least ${r.DC} widely separated down conductors, bonding to the building ground system, and coordinated power and signal SPDs.`;
+  } else {
+    act=` <b>The simplified assessment does not require an LPS.</b> Because the site is a natural gas facility (NFPA 780 L.5.3 critical facility), either confirm with a detailed L.6 assessment or provide an LPS for consistency with the adjacent protected buildings.`;
+  }
+  const ap=["structure of insulating materials, not inherently grounded — protect with an LPS to NFPA 780 (5.4.1)",
+    "frame or reinforcement to be bonded to the ground system, NFPA 780 applies (5.4.1)",
+    "inherently grounded, but sheet below 5 mm still needs strike termination devices (5.4.1, 5.4.3)",
+    "self-protecting metal enclosure of 5 mm or more — the shell serves as strike termination and separate air terminals are not needed (5.4.3)"][API.indexOf(r.api)];
+  const api=` <b>API RP 2003:</b> ${ap}${r.vent!==VENT[0]?"; process vent to be assessed for flashback protection (5.4.6)":""}; bonding and surge protective devices cover indirect lightning currents (C.2).`;
+  return head+act+api;
+}
+const share=(d,R)=>R>0?` The largest contribution is ${d.sym} (${fx(100*d.R/R,0)} %).`:"";
+function sumIEC(b,r){
+  const A=r.R0, C=r.R1, y=r.lps>0?iecLayout(b,r):null;
+  let t=`${esc(b.name)} (${fx(r.L,1)} m × ${fx(r.W,1)} m, H = ${fx(r.H,2)} m) has a collection area A<sub>D</sub> = ${fx(r.AD,0)} m² and N<sub>D</sub> = ${sci(r.ND)} dangerous events per year. Without protection measures the risk is R = ${sci(A.R)} /yr against R<sub>T</sub> = 10<sup>−5</sup> /yr (ratio ${fx(r.ratio,2)}).${share(r.dom,A.R)} The frequency of damage to internal systems is F = ${sci(A.F)} /yr against F<sub>T</sub> = ${r.FT} /yr.`;
+  if(!r.okR) t+=` <b>R remains above R<sub>T</sub> with ${O.LPS[r.lps][0]} and SPD ${O.SPD[r.spd][0]} (R = ${sci(C.R)} /yr).</b> Add measures that act on the dominant component: fire provisions (r<sub>p</sub>), touch and step voltage measures (P<sub>am</sub>), shielding or routing of internal lines, a higher class of LPS with natural components, or partition the structure into risk zones (8.3).`;
+  else if(r.lps>0) t+=` <b>Protection is necessary: provide an LPS ${O.LPS[r.lps][0]}</b> (rolling sphere r = ${y.r} m, ${y.mesh} × ${y.mesh} m mesh, at least ${y.DC} down conductors) with lightning equipotential bonding SPDs at the line entrances${r.spd>0?` and a coordinated SPD system to ${O.SPD[r.spd][0]}`:""}. With these measures R = ${sci(C.R)} /yr ≤ R<sub>T</sub> and F = ${sci(C.F)} /yr ${C.F<=r.FT?"≤":"&gt;"} F<sub>T</sub>.`;
+  else if(r.spd>0) t+=` <b>An LPS is not necessary for R; a coordinated SPD system to ${O.SPD[r.spd][0]} is required</b> ${r.reqR?"to bring R and F within the tolerable values":"to bring F within F<sub>T</sub>"}. With it R = ${sci(C.R)} /yr and F = ${sci(C.F)} /yr ${C.F<=r.FT?"≤":"&gt;"} F<sub>T</sub>.`;
+  else t+=` <b>Protection is not necessary: R ≤ R<sub>T</sub> and F ≤ F<sub>T</sub> without measures.</b> Lightning protection can still be provided where the owner wants to reduce loss or unavailability further (7.3 NOTE 3).`;
+  if(r.okR&&r.lps===0){const y4=iecLayout(b,{...r,lps:1}); t+=` If an LPS is provided anyway, Class IV needs a 60 m rolling sphere, ${y4.mesh} × ${y4.mesh} m mesh and at least ${y4.DC} down conductors.`;}
+  if(r.okR&&C.F>r.FT) t+=` <b>F stays above F<sub>T</sub></b>; add shielding or routing precautions for internal lines, or bond line shields at the entrance.`;
+  return t;
+}
+function sumNFC(b,r){
+  const A=r.R0, C=r.R1, d=eseDesign(b,{...r,lvl:eseLvl(r)});
+  const dTxt=d.n?`${d.n} ESEAT with ΔT = ${fx(d.D,0)} µs, tip ${fx(d.hm,1)} m above the roof, R<sub>p</sub> = ${fx(d.Rp,1)} m against ${fx(d.Rreq,1)} m required, ${d.ndc} down conductors each with its own earth termination below 10 Ω`:"";
+  let t=`${esc(b.name)} (${fx(r.L,1)} m × ${fx(r.W,1)} m, H = ${fx(r.H,2)} m) has a collection area A<sub>d</sub> = ${fx(r.AD,0)} m² and N<sub>D</sub> = ${sci(r.ND)} dangerous events per year. Unprotected, the risk of loss of human life is R<sub>1</sub> = ${sci(A.R)} /yr against R<sub>T</sub> = 10<sup>−5</sup> /yr (ratio ${fx(r.ratio,2)}).${share(r.dom,A.R)}${A.r2on?` The risk of loss of service to the public is R<sub>2</sub> = ${sci(A.R2)} /yr against 10<sup>−3</sup> /yr.`:""}`;
+  if(!r.okR) t+=` <b>The risk remains above the tolerable value with ${O.ESE[r.lvl][0]} and SPD ${O.SPD[r.spd][0]} (R<sub>1</sub> = ${sci(C.R)} /yr).</b> The simplified method does not apply to structures with a risk of explosion (A.4.1); a detailed study with shielding, routing and zoning measures is needed, and 7.2 applies to flammable and explosive areas.`;
+  else if(r.lvl>0) t+=` <b>Protection is necessary: provide an ESE system to protection ${O.ESE[r.lvl][0]}</b>${d.n?` — ${dTxt}`:" — the selected terminal does not cover the roof; revise ΔT, height or number of terminals"}${r.spd>0?`, and coordinated SPD protection to ${O.SPD[r.spd][0]}`:""}. Protected R<sub>1</sub> = ${sci(C.R)} /yr ≤ R<sub>T</sub>.`;
+  else if(r.spd>0) t+=` <b>An ESE system is not necessary; surge protection to ${O.SPD[r.spd][0]} at the service entrances is required</b> (the risk comes from the connected services, R<sub>B</sub> ≤ R<sub>T</sub>; Figure A.1). Protected R<sub>1</sub> = ${sci(C.R)} /yr ≤ R<sub>T</sub>.`;
+  else t+=` <b>Protection is not necessary: R<sub>1</sub> ≤ R<sub>T</sub> unprotected.</b> Protection may still be adopted for reasons other than the calculated risk (4.1 NOTE 1).`;
+  if(r.okR&&r.lvl===0&&d.n) t+=` If an ESE system is provided anyway, Level IV needs ${dTxt}.`;
+  return t;
+}
+
+/* ---------- static blocks per standard ---------- */
+function basisHTML(std){
+  const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`, tbl=r=>`<div class="tw"><table><tr><th style="width:30%">Item</th><th>Basis</th></tr>${r}</table></div>`;
+  const envTxt=`All buildings share one lightning environment: the isokeraunic level of the selected station in the database of Appendix A.`;
+  if(std==="iec") return `<p>This sheet determines the need for lightning protection of each building on the site by the risk management method of <b>IEC 62305-2:2024</b> (Edition 3.0). For each building it evaluates the risk R (loss due to injury to human beings L<sub>1</sub> and physical damage L<sub>2</sub>) against the tolerable risk R<sub>T</sub>, and the frequency of damage F to internal systems (loss L<sub>3</sub>) against F<sub>T</sub>, then selects the class of LPS and the coordinated SPD system that bring both within the tolerable values. ${envTxt} Lightning protection levels and rolling sphere radii follow <b>IEC 62305-1:2024</b>.</p>`
+    +tbl(row("Risk management standard","IEC 62305-2:2024, Clauses 5 to 9; Annexes A (events), B (probabilities), C (losses)")
+      +row("General principles","IEC 62305-1:2024, Clause 6 (need for protection), 8.2 (LPL), Tables 3 to 5")
+      +row("Lightning data","Isokeraunic level T<sub>d</sub> from the station database (Appendix A); N<sub>G</sub> = k<sub>g</sub> × T<sub>d</sub> (project input); N<sub>SG</sub> = k × N<sub>G</sub> (IEC 62305-2 Eq. (A.1))")
+      +row("Decision rule, risk","R &gt; R<sub>T</sub> → protection measures necessary; R<sub>T</sub> = 10<sup>−5</sup> /yr (7.3 NOTE 1)")
+      +row("Decision rule, frequency of damage","F &gt; F<sub>T</sub> → protection of internal systems; F<sub>T</sub> = 0.1 /yr critical, 1 /yr non-critical (9.3 NOTE 1)")
+      +row("Zoning","Each building treated as a single risk zone Z<sub>S</sub> (8.5.2)"));
+  if(std==="nfc") return `<p>This sheet determines the need for lightning protection of each building on the site by the risk analysis of <b>NF C 17-102:2011</b>, Annex A (normative), and sizes an early streamer emission (ESE) lightning protection system for the resulting protection level: number and height of early streamer emission air terminals (ESEAT), protection radius R<sub>p</sub>, down conductors, separation distance and earth terminations. ${envTxt}</p>`
+    +tbl(row("Design standard","NF C 17-102, September 2011 — Early streamer emission lightning protection systems")
+      +row("Need for protection","Clause 4.1 and Annex A: risk R<sub>1</sub> (loss of human life) against R<sub>T</sub> = 10<sup>−5</sup> /yr; R<sub>2</sub> (service to the public) against 10<sup>−3</sup> /yr where selected (Table A.3)")
+      +row("Lightning data","Isokeraunic level T<sub>d</sub> from the station database (Appendix A); N<sub>g</sub> ≈ 0.1 T<sub>d</sub> (A.4.1, Eq. (A.16))")
+      +row("Protection radius","R<sub>p</sub>(h) = √(2rh − h² + Δ(2r + Δ)) for h ≥ 5 m; R<sub>p</sub> = h × R<sub>p</sub>(5)/5 for 2 m ≤ h ≤ 5 m (5.2.3.2); r = 20, 30, 45, 60 m for levels I to IV; Δ = ΔT × 10<sup>6</sup>, ΔT ≤ 60 µs")
+      +row("Decision rule","R &gt; R<sub>T</sub> → protection measures necessary (A.2.4)")
+      +row("Zoning","Each building treated as a single zone Z<sub>S</sub> (A.3.8.1.1)"));
+  return `<p>This sheet determines whether a Lightning Protection System (LPS) is required for each building on the site, using the NFPA 780-2026 Annex L.5 simplified risk assessment. All buildings share one lightning environment: the isokeraunic level from the station table in Appendix A of this sheet, converted to ground flash density with the flash-density factor k<sub>g</sub> entered as a project input. Each building has its own geometry and risk coefficients. Preliminary strike-termination and down-conductor quantities follow NFPA 780 Chapter 4. Because the site is a hydrocarbon facility, each building is also classed under <b>API RP 2003</b> Section 5.4.</p>`
+    +tbl(row("LPS design standard","NFPA 780-2026 (API RP 2003 for hydrocarbon facilities)")
+      +row("Lightning data","Station table, Appendix A of this sheet – isokeraunic levels (thunderstorm days per year)")
+      +row("Assessment method","NFPA 780 Annex L.5 simplified risk assessment (screening), per building")
+      +row("Decision rule","N<sub>D</sub> &gt; N<sub>C</sub> → LPS recommended (L.5.2.1). Height &gt; 30 m → LPS required (project criterion).")
+      +row("Hydrocarbon facility provisions","API RP 2003, 8th Edition, September 2015 (reaffirmed March 2020), Section 5 and Annex C"));
+}
+function refsHTML(std){
+  const a=[];
+  if(std==="nfpa") a.push(["NFPA 780, 2026 Edition","4.5.2.1, 4.6.2, 4.6.5.1, 4.8.3, 4.9.10; Ch. 7; Annex L","Risk assessment, strike termination, zone of protection, down conductors"],
+    ["API RP 2003, Protection Against Ignitions Arising Out of Static, Lightning, and Stray Currents, 8th Edition, September 2015 (reaffirmed March 2020)","3.1.2; 5.1, 5.4.1, 5.4.2.1, 5.4.3, 5.4.6, 5.5; Annex C","Inherent grounding, self-protecting metal thickness, process vents, bonding, surge protection"]);
+  if(std==="iec") a.push(["IEC 62305-2:2024 (Ed. 3.0), Protection against lightning – Part 2: Risk management","Clauses 5–9; Tables 1–4; Annex A (Tables A.1–A.4); Annex B (Tables B.1–B.13); Annex C (Tables C.1, C.2)","Risk R, frequency of damage F, dangerous events, probabilities, losses"],
+    ["IEC 62305-1:2024 (Ed. 3.0), Protection against lightning – Part 1: General principles","6.2, 6.3, 8.2; Tables 3, 4, 5","Need for protection, LPL, rolling sphere radius"],
+    ["IEC 62305-3:2024, Part 3: Physical damage to structures and life hazard","Class of LPS: mesh size, down-conductor spacing","Layout quantities — document not available to this calculation, values to be verified"],
+    ["IEC 62305-4:2024, Part 4: Electrical and electronic systems within structures","Coordinated SPD system, SPM","Referenced for SPD selection"]);
+  if(std==="nfc") a.push(["NF C 17-102, September 2011, Early streamer emission lightning protection systems","4.1; 5.2.2, 5.2.3, 5.2.5; 5.3.2; 5.6 (Tables 3–5); 6.1–6.5; 7.2; Table 7; Annex A (Tables A.3–A.21)","Risk analysis, protection radius, down conductors, separation distance, earthing"]);
+  if(std!=="nfpa") a.push(["Isokeraunic level database (Appendix A of this sheet)","51 stations, thunderstorm days per year","Isokeraunic level T<sub>d</sub> of the selected station"]);
+  a.push(["Architectural drawings (per building, see each calculation page)","Floor / roof plans, elevations","L, W, H inputs"]);
+  return a.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+}
+
+/* ---------- recompute everything ---------- */
+function update(){
+  const std=cur(), E=env(S.site,std), s=S.site, tfml=std==="nfpa";
+  const lat=+s.lat, lon=+s.lon;
+  document.body.dataset.std=std;
+  document.querySelectorAll("#stdTabs button").forEach(t=>t.setAttribute("aria-selected",t.dataset.std===std?"true":"false"));
+  $("stdName").textContent=`${STD[std].name} — ${STD[std].method}`;
+  $("eyebrow").textContent=`Calculation Sheet · Lightning Protection · ${STD[std].name}`;
+  document.title=`Lightning Risk Assessment & Protection — ${STD[std].name}`;
+  /* environment outputs */
+  $("oStnCoord").innerHTML=`${E.stn.latS} N, ${E.stn.lonS} E · Elev. ${E.stn.elev}${E.stn.elev==="Note 1"?" (offshore)":" m"}`;
+  const dist=hav(lat,lon,E.stn.lat,E.stn.lon);
+  $("oDist").textContent=fx(dist,1); $("oIstn").textContent=E.stn.I; $("oI").textContent=E.I;
+  $("Iovr").disabled=!s.ovr;
+  keyMap(E,lat,lon,dist,tfml);
+  $("oNg").textContent=fx(E.Ng,3); $("oNSG").textContent=fx(E.NSG,3); $("oNSGi").textContent=fx(E.NSGi,3);
+  $("envTitle").textContent="Lightning environment (common to all buildings)";
+  $("lblStn").textContent="Station (Appendix A)";
+  $("lblI").innerHTML=tfml?"Isokeraunic level, I (Table 1)":"Isokeraunic level, I = T<sub>d</sub> (database)";
+  $("lblOvr").textContent="Use project-specific I";
+  $("lblKg").innerHTML=tfml?"Flash-density factor k<sub>g</sub>, N<sub>g</sub> = k<sub>g</sub> × I (project input)":std==="iec"?"Flash-density factor k<sub>g</sub>, N<sub>G</sub> ≈ k<sub>g</sub> × T<sub>d</sub> (project input)":"Flash-density factor k<sub>g</sub>, N<sub>g</sub> ≈ 0.1 T<sub>d</sub> (A.4.1, Eq. (A.16))";
+  $("appxTitle").textContent="Isokeraunic level database";
+  $("appxIntro").textContent="Isokeraunic level (thunderstorm days per year) by station, 51 stations in the Kingdom of Saudi Arabia. Elevation “Note 1” = offshore. Selected station highlighted.";
+  $("fNg").innerHTML=std==="nfpa"
+    ?`<span class="ref">NFPA 780 L.2.2</span>N<sub>g</sub> = ${fx(+s.kg)} × ${E.I} = <span class="r">${fx(E.Ng,3)} flashes/km²/yr</span> &nbsp;·&nbsp; N<sub>SG</sub> = ${fx(+s.ks,1)} × ${fx(E.Ng,3)} = <span class="r">${fx(E.NSG,3)} strike points/km²/yr</span>`
+    :std==="iec"
+    ?`<span class="ref">IEC 62305-2:2024 Eq. (A.1)</span>N<sub>G</sub> = ${fx(E.kg)} × ${E.I} = <span class="r">${fx(E.Ng,3)} flashes/km²/yr</span> &nbsp;·&nbsp; N<sub>SG</sub> = k × N<sub>G</sub> = ${fx(E.kI,1)} × ${fx(E.Ng,3)} = <span class="r">${fx(E.NSGi,3)} strike points/km²/yr</span>`
+    :`<span class="ref">NF C 17-102 A.4.1, Eq. (A.16)</span>N<sub>g</sub> = ${fx(E.kg)} × ${E.I} = <span class="r">${fx(E.Ng,3)} flashes/km²/yr</span> &nbsp;·&nbsp; used directly in N<sub>D</sub>, N<sub>M</sub>, N<sub>L</sub>, N<sub>I</sub> (Eq. (A.19)–(A.23))`;
+  const near=STN.map(x=>({...x,d:hav(lat,lon,x.lat,x.lon)})).sort((a,b)=>a.d-b.d).slice(0,5);
+
+  /* buildings */
+  const calc={nfpa:nfpaCalc,iec:iecCalc,nfc:nfcCalc}[std], fill={nfpa:fillNFPA,iec:fillIEC,nfc:fillNFC}[std];
+  const rows=S.buildings.map(b=>({b,r:calc(b,E)}));
+  rows.forEach(({b,r})=>{const sec=$("sec-"+b.id); if(!sec) return; fill(sec,b,r,E); syncPrint(sec);});
+
+  /* summary table */
+  const th=(t,c)=>`<th${c?' class="r"':""}>${t}</th>`;
+  const tagc=b=>`<td class="mono" style="color:var(--accent);font-weight:600;white-space:nowrap">${esc(b.tag)}</td><td><a href="#sec-${b.id}">${esc(b.name)}</a>${b.example?" "+pill("ex","EX"):""}</td>`;
+  let head, body, foot, nReq;
+  if(std==="nfpa"){
+    head=th("Tag")+th("Building")+th("L × W × H (m)",1)+th("A<sub>D</sub> m²",1)+th("C<sub>D</sub>",1)+th("C",1)+th("N<sub>D</sub> /yr",1)+th("N<sub>C</sub> /yr",1)+th("N<sub>D</sub>/N<sub>C</sub>",1)+th("API RP 2003")+th("Result");
+    body=rows.map(({b,r})=>`<tr>${tagc(b)}<td class="v">${fx(r.L,1)} × ${fx(r.W,1)} × ${fx(r.H,2)}</td><td class="v">${fx(r.AD,0)}</td><td class="v">${fx(r.CD,2)}</td><td class="v">${fx(r.C,2)}</td><td class="v">${sci(r.ND)}</td><td class="v">${sci(r.NC)}</td><td class="v calc">${fx(r.ratio,2)}</td><td class="small">${r.api[1]}${r.vent!==VENT[0]?"; vent "+r.vent[1].toLowerCase():""}</td><td>${r.req?pill("req","REQUIRED"):pill("ok","OPTIONAL")}</td></tr>`).join("");
+    nReq=rows.filter(x=>x.r.req).length;
+    foot=`Total — ${rows.length} building${rows.length===1?"":"s"}: ${nReq} require LPS, ${rows.length-nReq} optional`;
+    chart(rows.map(({b,r})=>({b,ratio:r.ratio,bad:r.req})),`${sub("N","D")} = ${sub("N","C")} (ratio 1)`);
+    $("chartTitle").innerHTML="Risk ratio N<sub>D</sub> / N<sub>C</sub> by building (log scale)";
+  } else if(std==="iec"){
+    head=th("Tag")+th("Building")+th("L × W × H (m)",1)+th("A<sub>D</sub> m²",1)+th("N<sub>D</sub> /yr",1)+th("R /yr, no measures",1)+th("R/R<sub>T</sub>",1)+th("F /yr",1)+th("F<sub>T</sub>",1)+th("Measures")+th("R /yr, with",1)+th("Result");
+    body=rows.map(({b,r})=>`<tr>${tagc(b)}<td class="v">${fx(r.L,1)} × ${fx(r.W,1)} × ${fx(r.H,2)}</td><td class="v">${fx(r.AD,0)}</td><td class="v">${sci(r.ND)}</td><td class="v">${sci(r.R0.R)}</td><td class="v calc">${fx(r.ratio,2)}</td><td class="v">${sci(r.R0.F)}</td><td class="v">${r.FT}</td><td class="small">${r.lps>0?"LPS "+O.LPS[r.lps][0].split(" + ")[0]:"No LPS"}${r.spd>0?" + SPD "+O.SPD[r.spd][0]:""}</td><td class="v calc">${sci(r.R1.R)}</td><td>${resPill(r.okR,r.lps>0,r.spd>0)}</td></tr>`).join("");
+    const nL=rows.filter(x=>x.r.lps>0).length, nS=rows.filter(x=>x.r.lps===0&&x.r.spd>0).length, nX=rows.filter(x=>!x.r.okR).length;
+    foot=`Total — ${rows.length} building${rows.length===1?"":"s"}: ${nL} with LPS, ${nS} with SPD system only, ${rows.length-nL-nS} without measures${nX?`; ${nX} still above R<sub>T</sub>`:""}`;
+    chart(rows.map(({b,r})=>({b,ratio:r.ratio,bad:r.reqR})),`R = ${sub("R","T")} (ratio 1)`);
+    $("chartTitle").innerHTML="Risk ratio R / R<sub>T</sub> by building, without protection measures (log scale)";
+  } else {
+    head=th("Tag")+th("Building")+th("L × W × H (m)",1)+th("A<sub>d</sub> m²",1)+th("N<sub>D</sub> /yr",1)+th("R<sub>1</sub> /yr, unprotected",1)+th("R<sub>1</sub>/R<sub>T</sub>",1)+th("Level")+th("ESEAT")+th("R<sub>p</sub> / req. m",1)+th("R<sub>1</sub> /yr, protected",1)+th("Result");
+    body=rows.map(({b,r})=>{const d=eseDesign(b,{...r,lvl:eseLvl(r)});return `<tr>${tagc(b)}<td class="v">${fx(r.L,1)} × ${fx(r.W,1)} × ${fx(r.H,2)}</td><td class="v">${fx(r.AD,0)}</td><td class="v">${sci(r.ND)}</td><td class="v">${sci(r.R0.R)}</td><td class="v calc">${fx(r.ratio,2)}</td><td class="small">${r.lvl>0?O.ESE[r.lvl][0].replace("Level ",""):"IV (optional)"}${r.spd>0?" + SPD "+O.SPD[r.spd][0].replace("LPL ",""):""}</td><td class="small">${Math.max(d.n,1)} × ΔT ${fx(d.D,0)} µs, h ${fx(d.hm,1)} m</td><td class="v">${fx(d.Rp,1)} / ${fx(d.Rreq,1)}</td><td class="v calc">${sci(r.R1.R)}</td><td>${resPill(r.okR,r.lvl>0,r.spd>0)}</td></tr>`;}).join("");
+    const nL=rows.filter(x=>x.r.lvl>0).length, nS=rows.filter(x=>x.r.lvl===0&&x.r.spd>0).length, nX=rows.filter(x=>!x.r.okR).length;
+    foot=`Total — ${rows.length} building${rows.length===1?"":"s"}: ${nL} with ESE system, ${nS} with surge protection only, ${rows.length-nL-nS} without measures${nX?`; ${nX} still above R<sub>T</sub>`:""}`;
+    chart(rows.map(({b,r})=>({b,ratio:r.ratio,bad:r.reqR})),`${sub("R","1")} = ${sub("R","T")} (ratio 1)`);
+    $("chartTitle").innerHTML="Risk ratio R<sub>1</sub> / R<sub>T</sub> by building, unprotected (log scale)";
+  }
+  $("sumTbl").querySelector("thead").innerHTML=`<tr>${head}</tr>`;
+  $("sumTbl").querySelector("tbody").innerHTML=body;
+  $("sumTbl").querySelector("tfoot").innerHTML=`<tr><td colspan="12">${foot}</td></tr>`;
+
+  /* section numbering after buildings */
+  const n0=3+S.buildings.length; $("nNotes").textContent=n0; $("nRefs").textContent=n0+1;
+  $("basis").innerHTML=basisHTML(std); $("refBody").innerHTML=refsHTML(std);
+
+  const nEx=S.buildings.some(b=>b.example)?[`Buildings marked EXAMPLE (${S.buildings.filter(b=>b.example).map(b=>esc(b.tag)).join(", ")}) carry illustrative dimensions and coefficients only. Replace them with project data or remove them before issue.`]:[];
+  const nearTxt=near.slice(0,3).map(x=>`${x.name} ${fx(x.d,0)} km (I = ${x.I})`).join("; ");
+  const nCommon=[
+   `Isokeraunic level (thunderstorm days per year) from the station database in Appendix A. The site is not a listed station; ${s.ovr?`a project-specific value I = ${E.I} is used`:`${E.stn.name} (I = ${E.stn.I}) is used`}. Nearest stations: ${nearTxt}.`,
+   `Site coordinates default to Nairiyah town (≈ 27.47° N, 48.48° E) and shall be replaced with the plant plot-plan coordinates.`,
+   ...nEx];
+  let notes;
+  if(std==="nfpa") notes=[...nCommon,
+   `Location factors C<sub>D</sub> are per building. Where surrounding structures within 3H are not confirmed from the plot plan, C<sub>D</sub> = 1.0 is the conservative base case. Each building page gives the C<sub>D</sub> sensitivity.`,
+   `N<sub>g</sub> = ${fx(+s.kg)} × I, with k<sub>g</sub> a project input; N<sub>SG</sub> = ${fx(+s.ks,1)} × N<sub>g</sub> per the workbook basis for NFPA 780-2026 L.2.2. Both factors are editable.`,
+   `Air-terminal and down-conductor counts are screening values. Rooftop equipment, parapets and final elevations shall be included in the zone-of-protection (46 m rolling sphere) layout.`,
+   `NFPA 780 Annex L.5 is a simplified screening method. L.5.3 identifies energy facilities (including natural gas facilities) as critical facilities that should have an LPS or a detailed L.6 assessment. Annex L is informative.`,
+   `API RP 2003 (8th Edition, September 2015, reaffirmed March 2020) is applied because the site is a hydrocarbon facility. It sets no risk formula of its own: Section 5.4 classes each structure by construction (inherently grounded, self-protecting at 5 mm (3/16 in.) metal or more, or needing an LPS) and Annex C.2 refers the installation and zone of protection of conventional systems to NFPA 780. The construction class and process-vent entries on each building page are defaults to be confirmed.`,
+   `API RP 2003 5.1 states that lightning behaviour is statistical and that even with all known precautions protection against direct strokes cannot be absolutely assured. Its Annex C gives no zone-of-protection criteria for charge-transfer or early streamer emission systems and refers them to the manufacturers; they are not used in this tab.`];
+  else if(std==="iec") notes=[...nCommon,
+   `IEC 62305-2:2024 A.1 takes N<sub>SG</sub> from lightning location system data to IEC 62858 and gives no relation to thunderstorm days. No such data is in the project basis, so N<sub>G</sub> is estimated from the isokeraunic level as N<sub>G</sub> = ${fx(E.kg)} × T<sub>d</sub> — a project input, defaulted to the 0.1 relation of the withdrawn 2010 edition — and N<sub>SG</sub> = k × N<sub>G</sub> with k = ${fx(E.kI,1)} (A.1 NOTE 1: k = 2 where the provider gives no factor). N<sub>M</sub> and N<sub>I</sub> use (1/k) N<sub>SG</sub> = N<sub>G</sub>. Replace with lightning location system data where available.`,
+   `Every building-page input for this standard other than L, W, H and C<sub>D</sub> — structure type, surfaces, fire or explosion risk, fire provisions, loss class, presence of persons, line lengths, routing, shielding, withstand voltages and internal wiring — is a default placed by this sheet and shall be confirmed against the project documents before issue.`,
+   `Each building is one risk zone (8.5.2), so the highest value of each parameter applies to the whole building: r<sub>t</sub> for R<sub>AT</sub> is the higher of the soil and floor values. Partitioning into risk zones (8.3) gives lower, more specific results.`,
+   `Each line is one section between the building and the first node; 1 000 m is used where the length is not known (8.2). Flashes to the structure at the far end (N<sub>DJ</sub>) are counted only where its dimensions are entered. The power and signal systems are combined by Eq. (10), (11), (14) and (15).`,
+   `Fixed values: P<sub>TWS</sub> = 1 (no thunderstorm warning system); P<sub>e</sub> = 1 for F, and P<sub>e</sub> = r<sub>f</sub> for risk components in explosion zones (B.12 NOTE 2); K<sub>S2</sub> = 1; L<sub>T</sub> = 10<sup>−2</sup>, L<sub>D</sub> = 10<sup>−1</sup>; L<sub>F</sub> and L<sub>O</sub> at the highest value of Table C.2 for the loss class, with L<sub>F1</sub> = L<sub>F2</sub> (C.2 NOTE 3). Losses to the surroundings L<sub>E</sub> (Annex E) are not included; for a gas facility they shall be assessed where a fire or explosion can reach beyond the building.`,
+   `R<sub>C</sub>, R<sub>M</sub>, R<sub>W</sub> and R<sub>Z</sub> enter R only where “loss by failure of internal systems” is set to apply (Table 3, footnotes a and b). In explosion zones r<sub>p</sub> = 1 (marked *).`,
+   `Effect of measures: for flashes to the structure, P<sub>am</sub> and the coordinated SPD system are credited only with an LPS or a continuous metal or reinforced concrete framework (Table 2 footnote h, B.5 NOTE 1); with an LPS, P<sub>S</sub> = 1 and the LPS acts through P<sub>LPS</sub> (Table B.4 NOTE 1). P<sub>EB</sub> is taken from the class of LPS, or from the LPL of the coordinated SPD system where that is lower — an assumption of this sheet.`,
+   `“Auto” selects the lowest class of LPS (IV to I) and the lowest SPD level that give R ≤ R<sub>T</sub>, then raises the SPD level until F ≤ F<sub>T</sub>. R<sub>T</sub> = 10<sup>−5</sup> /yr is the representative value of 7.3 NOTE 1; the tolerable risk is the responsibility of the authority having jurisdiction (IEC 62305-1, 6.2).`,
+   `Rolling sphere radii are from IEC 62305-1:2024 Table 4. Mesh size and down-conductor spacing are the customary IEC 62305-3 class values; IEC 62305-3:2024 was not available to this calculation and those two values shall be verified. Rod, mesh and down-conductor counts are screening quantities; rooftop equipment and parapets shall be included in the final layout.`];
+  else notes=[...nCommon,
+   `NF C 17-102 Annex A uses the ground flash density N<sub>g</sub> directly. No flash density map is in the project basis, so N<sub>g</sub> = ${fx(E.kg)} × T<sub>d</sub> from the isokeraunic level (A.4.1, Eq. (A.16): N<sub>g</sub> ≈ 0.1 T<sub>d</sub>).`,
+   `Every building-page input for this standard other than L, W, H and C<sub>d</sub> — surfaces, fire or explosion risk, fire provisions, special hazard, structure type, service lengths, routing, shielding, withstand voltages, internal wiring, ΔT and mast height — is a default placed by this sheet and shall be confirmed against the project documents and the selected terminal's test report before issue.`,
+   `Each building is a single zone (A.3.8.1.1). Typical mean losses of Table A.16 are used: L<sub>t</sub> = 10<sup>−2</sup> outside and 10<sup>−4</sup> inside; L<sub>o</sub> = 10<sup>−1</sup> for a risk of explosion, 10<sup>−3</sup> otherwise where it applies. Only R<sub>1</sub> is assessed, and R<sub>2</sub> where a service to the public is selected; R<sub>3</sub> and R<sub>4</sub> are not assessed.`,
+   `Explosion zones selected under “risk of fire or explosion” are all taken as r<sub>f</sub> = 1 (Table A.19) with r<sub>p</sub> = 1 (marked *). A.4.1 limits the simplified method to structures without a risk of explosion or environmental risk; for those buildings the result indicates the need for a detailed study, and 7.2 applies.`,
+   `Services: one section per service, length capped at 1 000 m; buried collection areas use ρ = ${fx(E.rho,0)} Ω·m (500 Ω·m maximum), aerial ones H<sub>c</sub> = ${fx(E.hc,1)} m; the service location factor is taken equal to the building's C<sub>d</sub>. P<sub>MS</sub> is the next higher tabulated value of Table A.12. “Lightning protective cable or metallic conduit” is treated as a bonded shield with R<sub>S</sub> ≤ 1 Ω/km.`,
+   `Effect of measures: P<sub>B</sub> by ESE system level (Table A.10); coordinated SPD protection reduces P<sub>C</sub> only with an ESE system or a natural framework (Table A.11 NOTE 1). Equipotential bonding SPDs at the service entrance are taken at the ESE level, or at the LPL of the coordinated SPD protection where that is lower — an assumption of this sheet.`,
+   `ESE design assumes terminals on the roof centreline at equal spacing, each covering its bay to the farthest roof corner at roof level; h is the tip height above the roof plane. Two down conductors per terminal and earthing type A are assumed for k<sub>c</sub>; l is the mast height plus the roof run to the nearest facade plus the building height. Final positions shall clear rooftop equipment by 2 m (5.2.5).`,
+   `ΔT is the efficiency proved by the Annex C evaluation test of the terminal actually supplied; it is capped at 60 µs. NF C 17-102 states that it has no equivalent IEC or CENELEC document.`];
+  $("notes").innerHTML=notes.map(n=>`<li>${n}</li>`).join("");
+  $("foot").textContent=`Engineering Tools · Basis: ${std==="nfpa"?"NFPA 780-2026 Annex L.5 · API RP 2003 (2015, R2020)":std==="iec"?"IEC 62305-2:2024 · IEC 62305-1:2024":"NF C 17-102:2011"}`;
+
+  /* appendix */
+  const half=Math.ceil(STN.length/2);let h="";
+  const cell=x=>{const k=x.name===E.stn.name;const st=k?' style="background:var(--input);font-weight:600"':"";return `<td${st}>${x.name}</td><td class="v"${st}>${x.latS}</td><td class="v"${st}>${x.lonS}</td><td class="v"${st}>${x.elev}</td><td class="v"${st}><b>${x.I}</b></td>`;};
+  for(let i=0;i<half;i++){h+=`<tr>${cell(STN[i])}${STN[i+half]?cell(STN[i+half]):'<td colspan="5"></td>'}</tr>`;}
+  $("appxTbl").querySelector("tbody").innerHTML=h;
+  persist();
+}
+
+/* ---------- site inputs ---------- */
+$("station").innerHTML=STN.map(x=>`<option value="${x.name}">${x.name} — I = ${x.I}</option>`).join("");
+function loadSite(){
+  const s=S.site;["lat","lon","Iovr","ks","kI","rho","hc"].forEach(k=>$(k).value=s[k]);$("kg").value=s[KGK[cur()]];$("station").value=s.station;$("ovr").checked=!!s.ovr;
+  $("ce").innerHTML=opts(O.CE,s.ce,vl(cur()==="nfc"?1:0));
+  document.querySelectorAll("[data-f]").forEach(el=>{const k=el.dataset.f;if(S.fields&&S.fields[k]!=null)el.textContent=S.fields[k];});
+  const d=document.querySelector('[data-f="date"]'); if(!d.textContent.trim()) d.textContent=new Date().toISOString().slice(0,10);
+}
+/* ---------- company logo (title block) ---------- */
+
+function showLogo() {
+  const image = IPHBrand.use(S.logo);
+  const logo = $("logoImg");
+  logo.src = image;
+  logo.hidden = false;
+  $("logoText").hidden = true;
+  $("logoClear").hidden = image === IPHBrand.src;
+  $("logoCell").classList.add("has-logo");
+}
+function setLogo(file){
+  if(!file||!/^image\//.test(file.type)) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    
+    const im=new Image();
+    im.onload=()=>{                      /* downscale so the saved inputs stay small; aspect ratio kept */
+      const k=Math.min(1,720/im.naturalWidth,360/im.naturalHeight), c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(im.naturalWidth*k)); c.height=Math.max(1,Math.round(im.naturalHeight*k));
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      S.logo=c.toDataURL("image/png"); showLogo(); persist();
+    };
+    im.src=rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+function fullRender(){loadSite();showLogo();renderBuildings();update();}
+
+const NUMK=new Set(["CD","C2","C3","C4","C5","R","api","vent","ps","rts","rtf","pam","rf","rp","loss","lo","FT","hz","lf","r2","km","ci","ct","sh","uw","ks3","cdj"]);
+document.addEventListener("input",e=>{
+  const t=e.target, d=t.dataset;
+  if(d&&d.b&&d.k){
+    const b=S.buildings.find(x=>x.id===d.b); if(!b) return;
+    const k=d.k, tgt=d.ln!=null?b.lines[+d.ln]:b;
+    tgt[k]=NUMK.has(k)?+t.value:t.value;
+    if(d.ln==null&&["name","tag","L","W","H"].includes(k)) b.example=false;
+    update(); return;
+  }
+  if(t.id==="kg"){S.site[KGK[cur()]]=t.value;update();}
+  else if(["lat","lon","Iovr","ks","kI","rho","hc"].includes(t.id)){S.site[t.id]=t.value;update();}
+  else if(t.id==="station"){S.site.station=t.value;update();}
+  else if(t.id==="ce"){S.site.ce=+t.value;update();}
+  else if(t.id==="ovr"){S.site.ovr=t.checked;update();}
+});
+document.addEventListener("change",e=>{const t=e.target;if(t.tagName==="SELECT"||t.type==="checkbox")t.dispatchEvent(new Event("input",{bubbles:true}));});
+document.addEventListener("blur",e=>{const t=e.target;if(t.dataset&&t.dataset.f){S.fields=S.fields||{};S.fields[t.dataset.f]=t.textContent;persist();}},true);
+
+function addBuilding(from){
+  const n=S.buildings.length+1;
+  const b=from?upB({...JSON.parse(JSON.stringify(from)),id:nid(),tag:from.tag+"-copy",name:from.name+" (copy)",example:false}):
+    upB({id:nid(),tag:"B-"+String(n).padStart(2,"0"),name:"New Building",use:"",dwg:"",L:10,W:6,H:4,CD:2,C2:4,C3:1,C4:1,C5:1,sp:"6",example:false,remarks:""});
+  if(from){const i=S.buildings.findIndex(x=>x.id===from.id);S.buildings.splice(i+1,0,b);}else S.buildings.push(b);
+  renderBuildings();update();
+  const sec=$("sec-"+b.id); if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.addEventListener("click",e=>{
+  const tab=e.target.closest("#stdTabs button[data-std]");
+  if(tab){ if(S.std!==tab.dataset.std){S.std=tab.dataset.std;fullRender();} return; }
+  const a=e.target.closest("[data-act]"); if(!a) return;
+  const b=S.buildings.find(x=>x.id===a.dataset.b); if(!b) return;
+  if(a.dataset.act==="dup") addBuilding(b);
+  if(a.dataset.act==="del"){
+    if(!a.classList.contains("armed")){a.classList.add("armed");a.textContent="Confirm remove";setTimeout(()=>{a.classList.remove("armed");a.textContent="Remove";},3500);return;}
+    S.buildings=S.buildings.filter(x=>x.id!==b.id);renderBuildings();update();
+  }
+});
+$("btnAdd").addEventListener("click",()=>addBuilding());
+$("btnAdd2").addEventListener("click",()=>addBuilding());
+$("btnPrint").addEventListener("click",()=>window.print());
+$("btnReset").addEventListener("click",e=>{
+  const btn=e.currentTarget;
+  if(!btn.classList.contains("armed")){btn.classList.add("armed","danger");btn.textContent="Confirm reset";setTimeout(()=>{btn.classList.remove("armed","danger");btn.textContent="Reset to sample";},3500);return;}
+  btn.classList.remove("armed","danger");btn.textContent="Reset to sample";
+  const lg=S.logo; S=sample(S.std); if(lg) S.logo=lg; fullRender();
+});
+$("logoFile").addEventListener("change",e=>{setLogo(e.target.files[0]);e.target.value="";});
+$("logoClear").addEventListener("click",()=>{delete S.logo;showLogo();persist();});
+$("btnSave").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=`LPS_inputs_${(S.fields&&S.fields.docNo)||"CALC"}.json`.replace(/[^\w.\-]+/g,"_");
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+});
+$("fileLoad").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader(); rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d.buildings||!d.site)throw 0;S=upS(d);fullRender();}catch(err){alert("This file is not a saved LPS input file.");}e.target.value="";};
+  rd.readAsText(f);
+});
+
+fullRender();
+})();
+</script>
+<style id="theme-toggle-css">
+/* ---------- DARK / LIGHT switch, top right ---------- */
+:root{--tt-on:#344B70;--tt-off:#657082;--tt-track:#344B70;--tt-knob:#FFFFFF}
+:root[data-theme="dark"]{--tt-on:#F4F6F8;--tt-off:#98989D;--tt-track:#F4F6F8;--tt-knob:#1A1E21}
+.themebar{display:flex;justify-content:flex-end;align-items:center}
+#themeToggle{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:9px;cursor:pointer;padding:4px 2px;border-radius:999px;
+  font:700 11px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#themeToggle:hover{filter:none}
+#themeToggle .tt-l{color:var(--tt-off);transition:color .18s ease}
+#themeToggle .tt-track{position:relative;flex:none;width:46px;height:24px;border-radius:999px;background:var(--tt-track);transition:background .18s ease}
+#themeToggle .tt-knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--tt-knob);transition:transform .2s ease,background .18s ease}
+#themeToggle[aria-checked="true"] .tt-knob{transform:translateX(22px)}
+#themeToggle[aria-checked="true"] .tt-light,#themeToggle[aria-checked="false"] .tt-dark{color:var(--tt-on)}
+#themeToggle:focus-visible{outline:2px solid #344B70;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#themeToggle .tt-l,#themeToggle .tt-track,#themeToggle .tt-knob{transition:none}}
+@media print{.themebar,#themeToggle{display:none!important}}
+.themebar{max-width:1040px;margin:0 auto 10px}
+
+/* ---------- dark mode: parts the colour variables do not reach (screen only; print stays light) ---------- */
+@media screen{
+:root[data-theme="dark"]{color-scheme:dark;--ok:#52C893;--ok-bg:#14301F;--bad:#FF7B6E;--bad-bg:#3A1E1B;--warn:#E5A645;--warn-bg:#33270F}
+:root[data-theme="dark"] body{background:#000000}
+:root[data-theme="light"] body{background:#FFFFFF}
+:root[data-theme="dark"] .sheet{box-shadow:none}
+:root[data-theme="dark"] td.in input,:root[data-theme="dark"] td.in select,:root[data-theme="dark"] .remarks{background:#28333D;color:var(--ink);border-color:var(--input-edge)}
+:root[data-theme="dark"] #sumTbl tbody tr:hover td{background:#1A1E21}
+:root[data-theme="dark"] .pill.ex{background:#1B3550;color:#E2F4F2}
+:root[data-theme="dark"] .bsum{background:var(--paper)}
+:root[data-theme="dark"] .flag{border-color:#6A5C24}
+/* drawings, the key map and the chart stay on white paper so their line work reads the same as in print */
+:root[data-theme="dark"] .plot,:root[data-theme="dark"] .rsfig,:root[data-theme="dark"] .chart{background:#FFFFFF;color:#1A1E21;--ink:#1A1E21;--ink-2:#555555;--rule:#E1E5E9}
+:root[data-theme="dark"] .chart{border-radius:4px;padding:8px 6px}
+}
+</style>
+<script id="theme-toggle-js">
+/* Theme switch: knob right = light, knob left = dark. The choice is kept in this browser. */
+(function(){
+  var KEY="calc-theme", root=document.documentElement, btn=document.getElementById("themeToggle");
+  if(!btn) return;
+  var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+  function saved(){try{var v=localStorage.getItem(KEY);return v==="dark"||v==="light"?v:null;}catch(e){return null;}}
+  function apply(t){root.setAttribute("data-theme",t);btn.setAttribute("aria-checked",t==="light"?"true":"false");}
+  apply(root.getAttribute("data-theme")==="dark"?"dark":"light");
+  btn.addEventListener("click",function(){
+    var t=root.getAttribute("data-theme")==="dark"?"light":"dark";
+    apply(t);try{localStorage.setItem(KEY,t);}catch(e){}
+  });
+  if(mq&&mq.addEventListener) mq.addEventListener("change",function(e){if(!saved()) apply(e.matches?"dark":"light");});
+})();
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body>
+</html>

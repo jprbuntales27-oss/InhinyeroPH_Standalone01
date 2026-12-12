@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-theme="light">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script>
+<script>window.IPH_TOOL={"id": "sheath", "name": "Cable Sheath Voltage", "slug": "cable-sheath-voltage", "categoryName": "Cables & containment"};</script>
+<script src="../assets/2.js"></script>
+<script src="../assets/6.js"></script>
+<script src="../assets/8.js"></script>
+<script src="../assets/20.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/19.js"></script>
+<script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="../assets/21.js";</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>Cable Sheath Voltage | Engineering Tools</title>
+
+
+<style>
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. */
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#b5652b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#b5652b;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#e08a4c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#18364F; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#e08a4c; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-foot{display:contents}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+fieldset{align-content:start}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+.fv{display:inline-block;min-width:46px;text-align:right;padding:1px 6px;border-radius:3px}
+.fv.lo{background:var(--warn-bg);color:var(--warn)}
+.fv.hi{background:var(--ok-bg);color:var(--ok)}
+.src{color:var(--ink-2);font-size:11px}
+
+/* result */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.fails{display:flex;flex-wrap:wrap;gap:3px}
+#schedTbl td:first-child,#schedTbl td:nth-child(5),#schedTbl td:nth-child(4){white-space:nowrap}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+.ins-tag{display:inline-block;font:700 10.5px var(--f-body);letter-spacing:.05em;color:#FFFFFF;padding:2px 7px;border-radius:3px}
+
+/* size table */
+#sizeTbl tr.sel td{background:var(--sel);font-weight:600}
+#sizeTbl tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+#sizeTbl tr.na td{color:var(--ink-2)}
+#sizeTbl td.bad{color:var(--bad);font-weight:600}
+#sizeTbl td.ok{color:var(--ok)}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.signoff{display:grid;gap:6px}
+.f .ro .nx{font:500 11px var(--f-body);color:var(--ink-2);margin-left:8px}
+.lnkbtn{border:0;background:none;padding:0;font-size:11.5px;color:var(--copper);text-decoration:underline;cursor:pointer}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.selbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:end}
+.selbar .f{min-width:200px}
+.selhint{font-size:12px;color:var(--ink-2);padding-bottom:6px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.subh button{padding:3px 10px;font-size:11px}
+#sizeTbl tr.xtra{display:none}
+#sizeTbl.all tr.xtra{display:table-row}
+.peline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:6px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.peline .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.peline .pe-f{font-size:12px}
+.peline .pe-sel{font:700 15px var(--f-display);font-stretch:85%;color:var(--ink)}
+.peline .pe-man{font-size:11px;color:var(--copper);font-weight:600}
+.peline .pe-sel.bad{color:var(--bad)}
+.kpi .v.bad{color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.chain .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-right:4px}
+.chain .lk{display:grid;padding:3px 9px;border-radius:4px;border:1px solid var(--rule);min-width:0}
+.chain .lk small{font-size:9.5px;color:var(--ink-2);white-space:nowrap}
+.chain .lk b{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums}
+.chain .lk.ok{background:var(--ok-bg);border-color:transparent}.chain .lk.ok b{color:var(--ok)}
+.chain .lk.bad{background:var(--bad-bg);border-color:transparent}.chain .lk.bad b{color:var(--bad)}
+.chain .lk.warn{background:var(--warn-bg);border-color:transparent}.chain .lk.warn b{color:var(--warn)}
+.chain i{font-style:normal;font:700 15px var(--f-mono);color:var(--ink-2)}
+.chain .chip{margin-left:auto}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#FFFFFF;font-size:11px;text-align:center}
+.wrap.wide{max-width:1400px}
+.tagrow{display:flex;gap:6px;min-width:0}
+.tagrow select{flex:1 1 120px;min-width:0}
+.tagedit{display:flex;gap:6px;margin-top:6px;min-width:0}
+.tagedit input{flex:1 1 120px;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--copper);border-radius:4px;padding:5px 7px}
+.tagedit button{padding:4px 10px;white-space:nowrap}
+.tagmsg{font-size:11.5px;color:var(--bad);margin-top:3px}
+.tagrow button{padding:4px 10px;white-space:nowrap}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+.tb-meta .v span{font-size:12px}
+#schedTbl{font-size:11.5px}
+#schedTbl th{white-space:normal;vertical-align:bottom;font-size:10px}
+#schedTbl td{vertical-align:top}
+#schedTbl th,#schedTbl td{border:1px solid var(--rule)}
+#schedTbl thead th{border-bottom:1.5px solid var(--ink);background:var(--field)}
+#schedTbl th.grp{border-bottom:1px solid var(--rule)}
+#schedTbl td.n,#schedTbl td.nw{white-space:nowrap}
+#schedTbl td .src{white-space:normal}
+#schedTbl .fx{display:block;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+#schedTbl .fx.lo{color:var(--warn)}
+#schedTbl td .src{display:block;font-size:10px;line-height:1.25}
+#schedTbl tr.cur td{background:var(--sel)}
+#schedTbl th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+button.lnk{border:0;background:none;padding:0;font:700 12px var(--f-body);color:var(--navy);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+:root[data-theme="dark"] button.lnk{color:var(--copper)}
+.sched-notes{display:grid;gap:4px}
+.defs{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:12px}
+.defs dt{font:700 12px var(--f-mono);color:var(--copper)}
+.defs dd{margin:0;color:var(--ink-2)}
+ol.notes{padding-left:20px}
+#schedTbl .cable{font-weight:700;white-space:nowrap}
+#schedTbl tr.fail td{background:var(--bad-bg)}
+#schedTbl tr.fail td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+#schedTbl .cable.bad,#schedTbl td.badc .fx{color:var(--bad);font-weight:700}
+#schedTbl .lim{display:block;font-size:10px;white-space:nowrap}
+#schedTbl .lim.ok{color:var(--ok)}#schedTbl .lim.bad{color:var(--bad);font-weight:700}
+#schedTbl td.act{white-space:nowrap}
+#schedTbl td.act button{padding:3px 9px;font-size:11px}
+#schedTbl td.act button.ed{border-color:var(--navy);color:var(--navy)}
+:root[data-theme="dark"] #schedTbl td.act button.ed{color:var(--ink)}
+.dbbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.dbbar .f{min-width:150px;flex:1 1 150px}
+.dbbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dbadd{border:1.5px solid var(--copper);border-radius:6px;padding:10px 12px;display:grid;gap:8px;background:var(--copper-soft)}
+.dbform{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 10px}
+.dbgrp-h{font:700 13px var(--f-display);font-stretch:85%;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin:6px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dbsec-h{font:700 15px var(--f-display);font-stretch:85%;text-transform:uppercase;color:var(--copper);border-bottom:2px solid var(--copper);padding-bottom:2px;margin-top:8px}
+table.dbt{font-size:11.5px}
+table.dbt td,table.dbt th{padding:3px 6px}
+table.dbt th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+table.dbt td input{width:68px;font:500 11.5px var(--f-mono);padding:2px 4px;border:1px solid var(--copper);border-radius:3px;background:var(--paper);color:var(--ink)}
+table.dbt tr.ed td{background:var(--warn-bg)}
+table.dbt tr.ad td{background:var(--sel)}
+table.dbt tr.editing td{background:var(--copper-soft)}
+table.dbt td.act{white-space:nowrap}
+table.dbt td.act button{padding:2px 8px;font-size:11px}
+.mto td,.mto th{white-space:nowrap}
+.mto td.desc{white-space:normal;min-width:220px}
+.mto td.mto-sub{font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--copper);padding-top:10px}
+.ins-tag.pe-tag{background:#2e8b3e}
+.mto tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
+.mto tr.fail td{background:var(--bad-bg)}
+.bkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 16px;align-items:start}
+.chip.nv{background:var(--navy);color:var(--navy-ink)}
+.empty{padding:18px;border:1.5px dashed var(--rule);color:var(--ink-2);text-align:center;font-size:12.5px}
+td .del{padding:2px 8px;font-size:11px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:620px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  fieldset{grid-template-columns:1fr 1fr}
+  .desig{font-size:20px}
+  .sig{grid-template-columns:1fr}
+  .sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+/* ---------- PRINT: A4, colour exact, light tokens forced ---------- */
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+    --navy:#344B70; --copper:#b5652b; --copper-soft:#FFFFFF;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#b5652b; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#FFFFFF}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,td .del,th.del{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:10px}
+  .pb{break-before:page}
+  .res-label,#szSub,#schedSub,.sched-nh,.sched-nl{display:none!important}
+  .peline{padding:2px 8px;gap:2px 8px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .peline .src{font-size:6.8pt}
+  #calcSheet.sheet{gap:5px}
+  #calcSheet section{gap:3px}
+  .kpi{padding:2px 8px}
+  .res-head{padding:5px 12px 4px}
+  fieldset{padding:2px 8px 4px}
+  .peline .pe-f{font-size:7.8pt}
+  .peline .pe-sel{font-size:9.5pt}
+  .peline .lbl{font-size:6.5pt}
+  table.dbt{font-size:8pt}
+  table.dbt td,table.dbt th{padding:2px 4px}
+  table.dbt tr.ed td,table.dbt tr.ad td{background:transparent}
+  .dbgrp-h{font-size:9pt;break-after:avoid}
+  table.dbt{break-inside:auto}
+  table.dbt tr{break-inside:avoid}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  .chain{padding:3px 8px;gap:3px 6px}
+  .chain .lk{padding:1px 6px}
+  .chain .lk small{font-size:6.5pt}
+  .chain .lk b{font-size:8.5pt}
+  .chain .lbl{font-size:6.5pt}
+  .tb-co .co{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  #schedTbl .lim{font-size:7pt}
+  .tb-f span{font-size:8.6pt}
+  #schedTbl{font-size:6.6pt;table-layout:auto}
+  #schedTbl th{font-size:5.8pt;padding:2px 2px;letter-spacing:0}
+  #schedTbl td{padding:2px 2px}
+  #schedTbl td .src,#schedTbl .lim{font-size:5.5pt}
+  #schedTbl .ins-tag{font-size:5.6pt;padding:0 3px}
+  #schedSheet .tblwrap,#mtoSheet .tblwrap{overflow:visible}
+  table.mto{font-size:7.5pt}
+  table.mto td,table.mto th{padding:2px 4px}
+  .defs{font-size:7pt}.defs dt{font-size:7pt}
+  table.dbt{font-size:7pt}
+  .defs{font-size:8.5pt}.defs dt{font-size:8.5pt}
+  #schedTbl tr.cur td{background:transparent}
+  button.lnk{font-size:7pt;color:var(--ink);text-decoration:none}
+  #sizeTbl tr.xtra,#sizeTbl.all tr.xtra{display:none!important}
+  #sizeTbl{font-size:7.8pt}
+  .subh b{font-size:7.8pt}
+  .subh span{font-size:7.5pt}
+  .notes{font-size:8.5pt;gap:3px}
+  .nb-head{font-size:8pt}
+  .screen-only{display:none!important}
+  section,fieldset,.result,.tb,tr,.sig{break-inside:avoid}
+  #calcSheet section.selsec{break-inside:auto}
+  #calcSheet section.selsec .flags li,#calcSheet section.selsec .tblwrap{break-inside:avoid}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:1px 0;appearance:none;-webkit-appearance:none;font-size:9pt}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:3px 5px}
+  .groups{grid-template-columns:1fr 1fr;gap:8px}
+  fieldset{padding:5px 8px 7px;gap:3px 8px}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  .f input,.f select{font-size:8.6pt;padding:0}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .groups{gap:6px}
+  .gcol{gap:6px}
+  section{gap:6px}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input{font-size:15pt}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input{font-size:8.6pt}
+  .res-head{padding:8px 12px 6px}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:5px 8px}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}
+  .flags li{padding:2px 6px;font-size:7.2pt;line-height:1.3}
+  .print-note{font-size:7pt!important}
+  .f input,.f select{line-height:1.25}
+  #schedTbl td{font-size:8.5pt}
+  .desig{font-size:17pt}
+  .kpi .v{font-size:12pt}
+  .sh{padding:4px 8px}
+  .sh b{font-size:11pt}
+  .formula{font-size:7.6pt;padding:5px 8px;gap:1px}
+  .sig div{padding:4px 8px 18px;font-size:7pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  .sheet{gap:7px}
+  section{gap:4px}
+  td,th{padding:2px 5px}
+  #drTbl{font-size:7.9pt}
+  #drTbl td,#drTbl th{white-space:nowrap}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .tb-main{padding:6px 12px;gap:2px}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .s{font-size:7pt}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .res-label{font-size:7pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+
+/* ---------- shared additions ---------- */
+.legend-note{margin:0;font-size:11.5px;color:var(--ink-2)}
+.result.info{border-color:var(--navy);background:var(--field)}
+.result.info .stamp{color:var(--ink-2)}
+.result.warn{border-color:var(--warn);background:var(--warn-bg)}
+.result.warn .stamp{color:var(--warn)}
+.fig{border:1px solid var(--rule);background:var(--paper);padding:8px}
+.fig svg{display:block;width:100%;height:auto}
+.fig text{font-family:var(--f-body);fill:var(--ink)}
+.fig .mut{fill:var(--ink-2)}
+.figcap{font-size:11px;color:var(--ink-2);margin-top:4px}
+td.ok,span.ok{color:var(--ok);font-weight:600}td.bad,span.bad{color:var(--bad);font-weight:600}
+tr.sel td{background:var(--sel);font-weight:600}
+tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+tr.failrow td{background:var(--bad-bg)}
+td input,td select{font:500 12px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:3px 5px;min-width:0;width:100%}
+td input[type=number]{font-family:var(--f-mono)}
+td.act{white-space:nowrap;width:1%}
+td.act button{padding:3px 9px;font-size:11px}
+.rowbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rowbtns button{padding:4px 10px;font-size:11.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+@media print{.legend-note,.figcap{font-size:7.5pt}.two{gap:8px}td input,td select{border:0;background:transparent;padding:0;font-size:8.3pt;appearance:none;-webkit-appearance:none}tr.sel td{font-weight:600}}
+
+
+#lay svg{touch-action:none;user-select:none}
+#lay [data-c]{cursor:grab}#lay [data-c]:active{cursor:grabbing}
+#routeFig .fig,#allFig .fig{margin-bottom:8px}.lbd{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lbd .fig b{display:block;font:700 12px var(--f-display);text-transform:uppercase;color:var(--copper);margin-bottom:4px}
+#lbTbl td:first-child,#lbTbl td:nth-child(4),#lbTbl td:nth-child(6){white-space:nowrap}
+#mtoTbl td.desc{white-space:normal;min-width:240px}#mtoTbl td{vertical-align:top}#mtoTbl tr.grp td{font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--copper);padding-top:10px}
+@media (max-width:700px){.lbd{grid-template-columns:1fr}}
+@media print{#routeFig .fig{break-inside:avoid;margin-bottom:4px;padding:4px}.lbd{gap:6px}}
+#refFigs svg{max-width:560px;margin:0 auto}
+#phTbl td,#cmpTbl td{white-space:nowrap}#phTbl th,#cmpTbl th{white-space:normal;vertical-align:bottom}
+.ph{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.xy{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 8px;align-items:center;grid-column:1/-1}
+.xy span{font-size:11px;color:var(--ink-2);font-weight:500}
+.xy input{width:100%;min-width:0;font:500 12.5px var(--f-mono);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:4px 6px}
+.eqrow{display:flex;gap:6px}.eqrow input{flex:1;min-width:0}.eqrow button{padding:4px 10px}
+@media print{.xy input{border:0;background:transparent;padding:0;font-size:8.6pt}.xy{gap:1px 8px}}
+
+</style>
+<style id="sizecalc-theme-match">@media screen{html:root{--ground:#FFFFFF;--paper:#FFFFFF;--ink:#344B70;--ink-2:#596579;--rule:#E5E7EB;--field:#FFFFFF;--navy:#344B70;--copper:#344B70;--copper-soft:#DCE8F8;--f-display:"Segoe UI",system-ui,sans-serif;--f-body:"Segoe UI",system-ui,sans-serif;--f-mono:Consolas,monospace;color-scheme:light}html:root[data-theme="dark"]{--ground:#121618;--paper:#1A1F22;--ink:#F1F4F5;--ink-2:#C2CBD0;--rule:#2F383D;--field:#242B2F;--navy:#242B2F;--copper:#2BB8AF;--copper-soft:#12302F;color-scheme:dark}body{background:var(--ground);color:var(--ink)}.wrap{max-width:1280px}.sheet{border-radius:12px;box-shadow:0 8px 24px #00000012}.sh{border-radius:6px}.f input,.f select,button{border-radius:8px}.bar.noprint,.tabs.noprint,.sizecalc-tool-header{display:none!important}fieldset{border-radius:10px}.tb{border-radius:8px;overflow:hidden}h1{font-stretch:normal}} </style><link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a><div class="iph-tool-label">Cable Sheath Voltage</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details><button class="iph-theme" type="button" aria-label="Switch color theme">◐</button></div></div>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint"></div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnPdf" class="pri" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View"><button type="button" role="tab" id="tab_calc" aria-selected="true">Calculation sheet</button><button type="button" role="tab" id="tab_lb" aria-selected="false">Link box schematic</button><button type="button" role="tab" id="tab_mto" aria-selected="false">MTO</button><button type="button" role="tab" id="tab_ref" aria-selected="false">Bonding methods</button></div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+<!--title:Cable Sheath Voltage-->
+<!--tab:calc:Calculation sheet-->
+<!--tab:lb:Link box schematic-->
+<!--tab:mto:MTO-->
+<!--tab:ref:Bonding methods-->
+
+  <article class="sheet" id="calcSheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main"><div class="eyebrow">Calculation sheet · Induced sheath voltage of single-core cables</div><h1>Cable Sheath Voltage</h1></div>
+      <div class="tb-meta"><label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div><label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-E-xxx-xxx"></div><label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div><label for="t_date">Date</label><div class="v"><input id="t_date"></div><label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div></div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div><div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div><div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div><div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+    <section>
+      <div class="sh"><b>1 · Circuit data</b><span>Design inputs</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset><legend>Circuit</legend>
+            <div class="f wide"><label for="tag">Circuit / feeder</label><input id="tag" data-f placeholder="e.g. 132 kV feeder to SS-2"></div>
+            <div class="f"><label for="kv">Voltage class</label><select id="kv" data-f></select></div>
+            <div class="f"><label for="csa">Conductor size</label><select id="csa" data-f></select></div>
+            <div class="f"><label for="cur">Conductor current (A rms)</label><input id="cur" data-f type="number" step="1" min="0"></div>
+            <div class="f"><label for="len">Circuit length (m)</label><input id="len" data-f type="number" step="1" min="0"></div>
+            <div class="f"><label for="hz">System frequency</label><select id="hz" data-f><option value="50">50 Hz</option><option value="60">60 Hz</option></select></div>
+            <div class="f"><label for="ifk">Three-phase fault current (kA)</label><input id="ifk" data-f type="number" step="0.1" min="0"></div>
+          </fieldset>
+          <fieldset><legend>Cable &amp; sheath</legend>
+            <div class="f"><label for="od">Cable overall diameter (mm)</label><input id="od" data-f type="number" step="0.1" min="1"></div>
+            <div class="f"><label for="ds">Sheath mean diameter (mm)</label><input id="ds" data-f type="number" step="0.1" min="1"></div>
+            <div class="f"><label for="smat">Sheath / screen material</label><select id="smat" data-f><option value="cu">Copper wire screen</option><option value="al">Aluminium</option><option value="pb">Lead</option></select></div>
+            <div class="f"><label for="sa">Sheath cross-section (mm²)</label><input id="sa" data-f type="number" step="1" min="1"></div>
+            <div class="f"><label for="st">Sheath temperature (°C)</label><input id="st" data-f type="number" step="1"></div>
+            <div class="f"><label>Sheath resistance R<sub>s</sub></label><div class="ro" id="rsOut"></div></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset><legend>Formation</legend>
+            <div class="f wide"><label for="form">Cable layout</label><select id="form" data-f><option value="tt">Trefoil, touching</option><option value="tg">Trefoil, one-diameter gap</option><option value="ft">Flat, touching</option><option value="fg">Flat, one-diameter gap</option><option value="cu">Custom (drag the cables or type positions)</option></select></div>
+            <div class="f wide noprint"><label for="eq">Set equal spacing, centre to centre (mm)</label><div class="eqrow"><input id="eq" type="number" step="1" min="1" placeholder="e.g. 250"><button type="button" id="btnEq">Apply</button></div></div>
+            <div class="xy"><span></span><span>x (mm)</span><span>y (mm)</span>
+              <span><i class="ph" style="background:#C62828"></i>Phase A</span><input id="ax" data-f type="number" step="1" aria-label="Phase A x"><input id="ay" data-f type="number" step="1" aria-label="Phase A y">
+              <span><i class="ph" style="background:#F9A825"></i>Phase B</span><input id="bx" data-f type="number" step="1" aria-label="Phase B x"><input id="by" data-f type="number" step="1" aria-label="Phase B y">
+              <span><i class="ph" style="background:#1565C0"></i>Phase C</span><input id="cx" data-f type="number" step="1" aria-label="Phase C x"><input id="cy" data-f type="number" step="1" aria-label="Phase C y"></div>
+          </fieldset>
+          <fieldset><legend>Sheath bonding</legend>
+            <div class="f wide"><label for="bond">Bonding arrangement</label><select id="bond" data-f><option value="sp">Single-point bonding (one end earthed, SVLs at the free end)</option><option value="so">Solid bonding (both ends earthed)</option><option value="xb">Cross-bonding (3 minor sections per major section)</option></select></div>
+            <div class="f wide" data-xb><label for="xbt">Cross-bonding type</label><select id="xbt" data-f><option value="sec">Sectionalised · sheaths earthed at every major section end</option><option value="con">Continuous · sheaths earthed at the two route ends only</option></select></div>
+            <div class="f" data-xb><label for="nmaj">Major sections</label><input id="nmaj" data-f type="number" step="1" min="1"></div>
+            <div class="f" data-xb><label for="tr">Cables transposed at joints</label><select id="tr" data-f><option value="0">No</option><option value="1">Yes</option></select></div>
+            <div class="f wide" data-xb><label>Minor section lengths (m), blank = equal</label><div class="eqrow"><input id="l1" data-f type="number" min="0" placeholder="equal" aria-label="Minor section 1 length"><input id="l2" data-f type="number" min="0" placeholder="equal" aria-label="Minor section 2 length"><input id="l3" data-f type="number" min="0" placeholder="equal" aria-label="Minor section 3 length"></div></div>
+            <div class="f wide noprint" data-xb><div class="rowbtns"><button type="button" id="btnSize" class="pri">Size major sections for the limit</button><span class="src" id="sizeHint"></span></div></div>
+            <div class="f"><label for="vlim">Standing voltage limit (V)</label><input id="vlim" data-f type="number" step="1" min="1"></div>
+            <div class="f"><label for="rho">Earth resistivity (Ω·m)</label><input id="rho" data-f type="number" step="1" min="1"></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="sh"><b>2 · Formation and bonding diagram</b><span id="figSub"></span></div>
+      <div class="two">
+        <div class="fig"><div id="lay"></div><div class="figcap" id="layCap"></div></div>
+        <div class="fig"><div id="bd"></div><div class="figcap" id="bdCap"></div></div>
+      </div>
+    </section>
+    <section>
+      <div class="sh"><b>3 · Induced sheath voltage</b><span id="phSub"></span></div>
+      <div class="tblwrap"><table id="phTbl"></table></div>
+      <div id="xbBox"><div class="subh"><b>Cross-bonding section and link box schedule</b><span id="xbSub"></span></div><div class="tblwrap"><table id="xbTbl"></table></div></div>
+      <div class="subh"><b>Bonding methods compared</b><span>Same cable, formation and current</span></div>
+      <div class="tblwrap"><table id="cmpTbl"></table></div>
+    </section>
+    <section class="selsec">
+      <div class="sh"><b>4 · Result</b><span id="resSub"></span></div>
+      <div id="result"></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+    <div class="signoff"><div class="foot"><span class="footDoc"></span></div></div>
+    <section class="screen-only">
+      <div class="sh"><b>5 · Method &amp; basis</b><span>IEC 60287-1-1 · IEEE 575 · CIGRE TB 283</span></div>
+      <div class="formula">
+        <div>Induced gradient on sheath k: E<sub>k</sub> = jω · (μ₀/2π) · Σ<sub>j</sub> I<sub>j</sub> · ln(1 / d<sub>kj</sub>)  [V/m], with d<sub>kk</sub> = r<sub>m</sub> and balanced currents I<sub>A</sub>, I<sub>B</sub>, I<sub>C</sub></div>
+        <div>Trefoil: |E| = ω · 2·10⁻⁷ · I · ln(S / r<sub>m</sub>);  GMD = ∛(S<sub>AB</sub> · S<sub>BC</sub> · S<sub>AC</sub>)</div>
+        <div>Single-point: V = |E| · L at the free end.  Cross-bonded: V ≈ |E|<sub>max</sub> · (longest minor section) at the cross-bonding joints</div>
+        <div>Solid: [Z<sub>s</sub>] · [I<sub>s</sub>] = −[Z<sub>m</sub>] · [I<sub>c</sub>], Z<sub>kk</sub> = R<sub>s</sub> + R<sub>e</sub> + jω(μ₀/2π)·ln(D<sub>e</sub>/r<sub>m</sub>), Z<sub>kj</sub> = R<sub>e</sub> + jω(μ₀/2π)·ln(D<sub>e</sub>/d<sub>kj</sub>)</div>
+        <div>R<sub>e</sub> = π² · f · 10⁻⁷ Ω/m;  D<sub>e</sub> = 658 · √(ρ / f) m;  R<sub>s</sub> = ρ<sub>20</sub> / A · [1 + α · (θ − 20)];  sheath loss = I<sub>s</sub>² · R<sub>s</sub></div>
+        <div>Cross-bonding residual: E<sub>res</sub> = l₁·E<sub>A</sub> + l₂·E<sub>B</sub> + l₃·E<sub>C</sub> (and cyclic);  I<sub>circ</sub> ≈ |E<sub>res</sub>| / [(l₁+l₂+l₃) · |R<sub>s</sub> + jω(μ₀/2π)·ln(GMD/r<sub>m</sub>)|]</div>
+      </div>
+      <ul class="notes">
+        <li><b>Validity:</b> balanced three-phase load, one circuit of three single-core cables, no parallel circuits or other metallic conductors nearby. The sheath is represented by its mean radius.</li>
+        <li><b>Standing voltage limit:</b> set by the network owner; 65 V is common where link boxes may be touched, and higher values are accepted by some utilities where terminations are shrouded. Enter the project value.</li>
+        <li><b>Solid bonding:</b> circulating currents are solved with Carson earth-return terms and ideal (zero-resistance) earthing at both ends, which gives the highest circulating current.</li>
+        <li><b>Cross-bonding:</b> with equal minor sections the induced voltages cancel in trefoil. In flat formation without transposition a residual remains; the circulating current shown for it is an estimate using the sheath loop impedance.</li>
+        <li><b>Fault condition:</b> sheath voltage under a symmetrical three-phase through-fault is the standing voltage scaled by I<sub>f</sub>/I. Single-phase earth faults, which often govern SVL duty for single-point bonded cables, depend on the earth continuity conductor and return path and are not covered. SVL energy rating must be checked against fault current and clearance time.</li>
+        <li><b>Link boxes:</b> LB1 earthing link box with solid links, LB2 cross-bonding link box, LB3 link box with sheath voltage limiters, following the naming of the EcoVoltec reference tool for ENA Engineering Recommendation C55. Confirm the types against the project specification.</li>
+        <li><b>Data check:</b> the single-point and trefoil results reproduce the EcoVoltec cable sheath voltage calculator. Verify against IEC 60287-1-1 and the cable manufacturer's data before use in a deliverable.</li>
+      </ul>
+    </section>
+  </article>
+  <article class="sheet" id="lbSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main"><div class="eyebrow">Schematic diagram · Sheath bonding and link boxes</div><h1>Link Box Schematic Diagram</h1></div>
+      <div class="tb-meta"><label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div><label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div><label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div><label>Date</label><div class="v"><span class="mono" data-m="date"></span></div><label>Status</label><div class="v"><span class="" data-m="status"></span></div></div>
+      <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div><div class="tb-f"><label>Checked</label><span data-m="chk"></span></div><div class="tb-f"><label>Approved</label><span data-m="appr"></span></div><div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+    <section>
+      <div class="sh"><b>1 · Complete route bonding schematic</b><span id="rtSub"></span></div>
+      <div id="allFig"></div>
+      <p class="legend-note" id="allCap" style="font-weight:600;color:var(--ink)"></p>
+      <p class="legend-note">Each horizontal line is one cable; the colour follows the sheath circuit, so a colour change at a link box shows the cross-connection. ELB = earthing link box (LB1), CLB = cross-bonding link box with SVLs (LB2), SLB = SVL link box (LB3), JB = joint bay. Chainage in metres from Termination 1. Not to scale.</p>
+    </section>
+    <section id="detSec">
+      <div class="sh"><b>2 · Detail by major section</b><span>Enlarged, one major section per row</span></div>
+      <div id="routeFig"></div>
+    </section>
+    <section>
+      <div class="sh"><b>3 · Link box schedule</b><span id="lbSub"></span></div>
+      <div class="tblwrap"><table id="lbTbl"></table></div>
+    </section>
+    <section>
+      <div class="sh"><b>4 · Link box internal connections</b><span>Typical, three-phase boxes</span></div>
+      <div class="lbd" id="lbDet"></div>
+    </section>
+    <div class="foot"><span class="footDoc"></span></div>
+  </article>
+
+  <article class="sheet" id="mtoSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main"><div class="eyebrow">Material take-off · Sheath bonding system</div><h1>Sheath Bonding MTO</h1></div>
+      <div class="tb-meta"><label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div><label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div><label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div><label>Date</label><div class="v"><span class="mono" data-m="date"></span></div><label>Status</label><div class="v"><span class="" data-m="status"></span></div></div>
+      <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div><div class="tb-f"><label>Checked</label><span data-m="chk"></span></div><div class="tb-f"><label>Approved</label><span data-m="appr"></span></div><div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+    <section>
+      <div class="sh"><b>Material take-off</b><span id="mtoSub"></span></div>
+      <div class="dbbar">
+        <div class="f"><label for="drum">Maximum drum length (m)</label><input id="drum" data-f type="number" step="10" min="0"></div>
+        <div class="f"><label for="lead">Bonding lead length per run (m)</label><input id="lead" data-f type="number" step="1" min="0"></div>
+        <div class="f"><label for="lsz">Bonding lead size (mm²)</label><input id="lsz" data-f type="number" step="1" min="1"></div>
+        <div class="f"><label for="spare">Cable laying allowance (%)</label><input id="spare" data-f type="number" step="0.5" min="0"></div>
+      </div>
+      <div class="tblwrap"><table class="mto" id="mtoTbl"></table></div>
+      <ol class="notes">
+        <li>Quantities are net for one three-phase circuit and exclude spares, except the cable laying allowance shown.</li>
+        <li>Bonding lead size and SVL rating must be confirmed by the sheath fault-current and overvoltage study; the size shown is the value entered above.</li>
+        <li>Cross-bonding joints are sheath-sectionalising (insulated) joints with a coaxial bonding lead to the link box. Joints at earthed positions use single-core bonding leads.</li>
+        <li>Link boxes at the terminations are earthed to the substation grid; intermediate link boxes need a local earth electrode with a resistance agreed with the network owner.</li>
+      </ol>
+    </section>
+    <div class="foot"><span class="footDoc"></span></div>
+  </article>
+
+  <article class="sheet" id="refSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main"><div class="eyebrow">Reference · Special bonding of single-core cables</div><h1>Sheath Bonding Methods</h1></div>
+      <div class="tb-meta"><label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div><label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div><label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div><label>Date</label><div class="v"><span class="mono" data-m="date"></span></div><label>Status</label><div class="v"><span class="" data-m="status"></span></div></div>
+      <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div><div class="tb-f"><label>Checked</label><span data-m="chk"></span></div><div class="tb-f"><label>Approved</label><span data-m="appr"></span></div><div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+    <section>
+      <div class="sh"><b>Bonding arrangements</b><span>Schematics for this circuit</span></div>
+      <div id="refFigs" style="display:grid;gap:12px"></div>
+    </section>
+    <section>
+      <div class="sh"><b>Selection guide</b><span>Indicative</span></div>
+      <div class="tblwrap"><table class="dbt"><thead><tr><th>Method</th><th>Standing voltage</th><th>Circulating current</th><th>Typical use</th><th>Link boxes</th></tr></thead><tbody>
+        <tr><td>Solid bonding</td><td>None at the ends</td><td>Yes, causes sheath loss and derating</td><td>MV cables, short HV runs, trefoil with small sheaths</td><td>LB1 at both ends</td></tr>
+        <tr><td>Single-point bonding</td><td>Rises with length to the free end</td><td>None</td><td>Short routes, usually under about 1 km; needs an earth continuity conductor</td><td>LB1 at the earthed end, LB3 with SVLs at the free end</td></tr>
+        <tr><td>Cross-bonding</td><td>Limited to one minor section</td><td>Near zero when sections are balanced</td><td>Long HV and EHV routes with joints</td><td>LB2 with SVLs at cross-bonding joints, LB1 at major section ends</td></tr></tbody></table></div>
+    </section>
+    <section>
+      <div class="sh"><b>Bonding variants</b><span>After the ELEK sheath bonding design guide</span></div>
+      <div class="tblwrap"><table class="dbt"><thead><tr><th>Variant</th><th>Arrangement</th><th>When it is used</th></tr></thead><tbody>
+        <tr><td>Sectionalised cross-bonding</td><td>Major sections in series; sheaths solidly bonded and earthed where major sections meet and at the circuit ends, cross-bonded through SVLs at the minor section joints.</td><td>Usual choice for long HV routes. Modelled by this sheet.</td></tr>
+        <tr><td>Continuous cross-bonding</td><td>Sheaths cross-bonded at every minor section joint and earthed only at the two ends of the route.</td><td>Where the number of minor sections is not a multiple of three, or intermediate earths are impractical.</td></tr>
+        <tr><td>Direct cross-bonding</td><td>Sheaths transposed at the joints without link boxes or SVLs.</td><td>Fewer accessories, but disconnection for testing and fault location is harder.</td></tr>
+        <tr><td>Short-line cross-bonding</td><td>Two minor sections with one cross-bond through SVLs at the mid-point.</td><td>Short circuits where three sections are not possible; lowers circulating current compared with solid bonding.</td></tr>
+        <tr><td>Multiple single-point bonding</td><td>Each section earthed to the earth continuity conductor at one end and through SVLs at the other.</td><td>Long routes where cross-bonding is not practical.</td></tr>
+        <tr><td>Impedance bonding</td><td>Reactors, resistors or sheath bonding transformers in the sheath circuit.</td><td>Not for general use; only where cross-bonding cannot be balanced.</td></tr></tbody></table></div>
+      <div class="nb-head">Design notes</div>
+      <ul class="notes">
+        <li><b>Standing voltage limit:</b> set nationally or by the utility; values in use range from about 35 V to 400 V. Enter the project value on the calculation sheet.</li>
+        <li><b>Solid bonding:</b> circulating current can approach the conductor current in widely spaced large cables. Use two independent bonding leads at each bonding point.</li>
+        <li><b>Single-point bonding:</b> lay an earth continuity conductor alongside unless both ends share one earthing system, and transpose it at mid-route. The free end of the sheath must stay insulated for the life of the cable.</li>
+        <li><b>Cross-bonding:</b> needs at least three minor sections per major section, as equal in length as the route allows. The sheaths carry the fault return current, so no separate earth continuity conductor is needed. Transposing the cables at the joints improves the balance in flat formation.</li>
+        <li><b>SVLs:</b> fit them wherever the expected surge exceeds 75 % of the impulse level of the sheath insulation. They are normally star-connected at cross-bonding joints; delta connection (as in tunnels with short leads) needs a higher rating.</li>
+        <li><b>Faults:</b> bonding leads must carry the fault current. In a cross-bonded circuit, two-phase and three-phase faults give the highest sheath-to-earth voltages; where the cable is a section within an overhead line, single-phase faults govern.</li>
+        <li><b>Rating:</b> the bonding arrangement is the second largest influence on current rating after the external thermal resistance. Single-point and cross-bonded sheaths still have eddy-current loss.</li>
+      </ul>
+      <p class="legend-note">Source: ELEK, "Sheath Bonding Design Guide for HV Cables" (elek.com). Summarised; confirm against the project specification and IEEE 575 or CIGRE guidance.</p>
+    </section>
+    <div class="foot"><span class="footDoc"></span></div>
+  </article>
+
+</div>
+<style id="pageStyle"></style>
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+<script>
+/* ---------- shared helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const num=x=>{const n=parseFloat(x);return isFinite(n)?n:NaN};
+const fx=(v,d=2)=>isFinite(v)?Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const sg=(v,n=3)=>{if(!isFinite(v))return '–';if(v===0)return '0';const a=Math.abs(v);const d=Math.max(0,n-1-Math.floor(Math.log10(a)));return fx(v,Math.min(d,8))};
+const chip=(cls,t)=>`<span class="chip ${cls}">${esc(t)}</span>`;
+const kpi=(k,v,s,bad)=>`<div class="kpi"><span class="k">${k}</span><span class="v${bad?' bad':''}">${v}</span>${s?`<span class="s">${s}</span>`:''}</div>`;
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const META=['t_proj','t_co','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const EX_META={t_proj:'',t_co:'',t_doc:'',t_rev:'A',t_date:today,t_status:'Issued for Review',t_prep:'JRB',t_chk:'',t_appr:'',t_disc:'Electrical'};
+let framed=false;
+let V={}, tab='calc';
+let tt; function toast(t){$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2600)}
+function flagList(id,arr){$(id).innerHTML=arr.map(f=>`<li class="${f[0]==='i'?'info':''}">${f[1]}</li>`).join('')}
+
+const CFG={key:'iph-csv',title:'Cable sheath voltage',file:'Cable-Sheath-Voltage',tabs:{calc:'calcSheet',lb:'lbSheet',mto:'mtoSheet',ref:'refSheet'},land:['lb'],
+  hints:{calc:'Set the formation (drag the cables in the figure or pick a layout) and the bonding; results update as you type. Inputs are kept in this browser.',lb:'Route schematic with every link box tagged, a link box schedule and typical internal connections. Prints A4 landscape.',mto:'Material take-off for the sheath bonding system, from the selected bonding arrangement.',ref:'The three bonding arrangements drawn for this circuit, with a selection guide.'}};
+const EX={tag:'132 kV feeder to SS-2',kv:'132',csa:'630',cur:'800',len:'6700',hz:'60',ifk:'31.5',od:'85',ds:'76',smat:'cu',sa:'95',st:'70',form:'fg',ax:'-170',ay:'0',bx:'0',by:'0',cx:'170',cy:'0',bond:'xb',xbt:'sec',nmaj:'5',tr:'0',l1:'',l2:'',l3:'',vlim:'65',rho:'100',drum:'500',lead:'10',lsz:'240',spare:'3'};
+const PH=[['A','#C62828','ax','ay'],['B','#F9A825','bx','by'],['C','#1565C0','cx','cy']];
+const MAT={cu:[1.7241e-8,0.00393],al:[2.8264e-8,0.00403],pb:[21.4e-8,0.004]};
+const SVLR=[1,2,3,4,5,6,8,10,12];
+const K=2e-7;
+const c={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},abs:a=>Math.hypot(a[0],a[1]),sc:(a,k)=>[a[0]*k,a[1]*k]};
+function solve3(A,b){ A=A.map(r=>r.map(x=>x.slice())); b=b.map(x=>x.slice());
+  for(let i=0;i<3;i++){ let p=i; for(let r=i+1;r<3;r++)if(c.abs(A[r][i])>c.abs(A[p][i]))p=r; [A[i],A[p]]=[A[p],A[i]]; [b[i],b[p]]=[b[p],b[i]];
+    for(let r=i+1;r<3;r++){const f=c.div(A[r][i],A[i][i]); for(let k=i;k<3;k++)A[r][k]=c.sub(A[r][k],c.mul(f,A[i][k])); b[r]=c.sub(b[r],c.mul(f,b[i]));} }
+  const x=[]; for(let i=2;i>=0;i--){let s=b[i]; for(let k=i+1;k<3;k++)s=c.sub(s,c.mul(A[i][k],x[k])); x[i]=c.div(s,A[i][i]);} return x; }
+const preset=(f,od)=>{const s=(f[1]==='g'?2:1)*od; return f[0]==='t'?tre(s):flat(s)};
+const tre=s=>{const h=s*Math.sqrt(3)/2;return [[0,-2*h/3],[-s/2,h/3],[s/2,h/3]]};
+const flat=s=>[[-s,0],[0,0],[s,0]];
+function setPos(p){PH.forEach((q,i)=>{$(q[2]).value=String(Math.round(p[i][0]*10)/10);$(q[3]).value=String(Math.round(p[i][1]*10)/10)})}
+function calc(v){
+  const I=num(v.cur),L=num(v.len),f=num(v.hz),od=num(v.od),rm=num(v.ds)/2,If=num(v.ifk)*1000,lim=num(v.vlim),rho=num(v.rho),w=2*Math.PI*f;
+  const P=PH.map(q=>[num(v[q[2]]),num(v[q[3]])]); const d=(i,j)=>Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);
+  const o={P,od,rm,I,L,lim,sab:d(0,1),sbc:d(1,2),sac:d(0,2)};
+  o.ok=I>0&&L>0&&od>0&&rm>0&&P.every(p=>isFinite(p[0])&&isFinite(p[1]))&&Math.min(o.sab,o.sbc,o.sac)>rm&&lim>0; if(!o.ok)return o;
+  o.gmd=Math.cbrt(o.sab*o.sbc*o.sac);
+  const a=2*Math.PI/3, Ic=[[I,0],[I*Math.cos(-a),I*Math.sin(-a)],[I*Math.cos(a),I*Math.sin(a)]];
+  const dist=(k,j)=>k===j?rm:d(k,j);
+  o.Ec=[0,1,2].map(k=>{let s=[0,0]; for(let j=0;j<3;j++)s=c.add(s,c.sc(Ic[j],Math.log(1/dist(k,j)))); return c.mul([0,w*K],s)});
+  o.E=o.Ec.map(c.abs); o.Emax=Math.max(...o.E); o.kf=If>0?If/I:NaN;
+  const m=MAT[v.smat], A=num(v.sa); o.Rs=A>0?m[0]/(A*1e-6)*(1+m[1]*(num(v.st)-20)):NaN;
+  /* solid bonding: circulating currents */
+  if(isFinite(o.Rs)&&rho>0){ const Re=Math.PI*Math.PI*f*1e-7, De=658*Math.sqrt(rho/f)*1000;
+    const Z=(k,j,s)=>[(k===j&&s?o.Rs:0)+Re,w*K*Math.log(De/dist(k,j))];
+    const Zs=[0,1,2].map(k=>[0,1,2].map(j=>Z(k,j,true))), rhs=[0,1,2].map(k=>{let s=[0,0]; for(let j=0;j<3;j++)s=c.add(s,c.mul(Z(k,j,false),Ic[j])); return c.sc(s,-1)});
+    o.Is=solve3(Zs,rhs).map(c.abs); o.IsMax=Math.max(...o.Is); o.loss=o.Is.reduce((s,x)=>s+x*x*o.Rs,0); }
+  /* cross-bonding */
+  const n=Math.max(1,Math.round(num(v.nmaj))||1), ls=[num(v.l1),num(v.l2),num(v.l3)], custom=ls.every(x=>x>0);
+  o.nmaj=n; o.ls=custom?ls:[L/(3*n),L/(3*n),L/(3*n)]; o.custom=custom; o.lmax=Math.max(...o.ls); o.imb=(o.lmax-Math.min(...o.ls))/o.lmax;
+  const tr=v.tr==='1', Em=tr?(()=>{const e=o.Emax; return [[e,0],[e*Math.cos(-a),e*Math.sin(-a)],[e*Math.cos(a),e*Math.sin(a)]]})():o.Ec;
+  o.Eres=Math.max(...[0,1,2].map(s=>c.abs([0,1,2].reduce((acc,i)=>c.add(acc,c.sc(Em[(i+s)%3],o.ls[i])),[0,0]))));
+  o.Ixb=isFinite(o.Rs)?o.Eres/((o.ls[0]+o.ls[1]+o.ls[2])*Math.hypot(o.Rs,w*K*Math.log(o.gmd/rm))):NaN;
+  const ns=o.custom?1:n, con=v.xbt==='con'; o.xb={major:ns,minor:3*ns,joints:3*ns-1,xbox:con?3*ns-1:2*ns,ebox:con?2:ns+1,svl:3*(con?3*ns-1:2*ns),con};
+  o.M={sp:{n:'Single-point bonding',V:o.Emax*L,Ic:0,loss:0},so:{n:'Solid bonding',V:0,Ic:o.IsMax,loss:o.loss},xb:{n:'Cross-bonding',V:o.Emax*o.lmax,Ic:o.Ixb,loss:3*o.Ixb*o.Ixb*o.Rs}};
+  Object.values(o.M).forEach(x=>{x.Vf=x.V*o.kf; x.ok=x.V<=lim+1e-9});
+  o.nNeed=Math.max(1,Math.ceil(o.Emax*L/(3*lim)-1e-9));
+  o.rec=isFinite(o.IsMax)&&o.IsMax/I<=0.05?'so':o.M.sp.ok?'sp':'xb';
+  return o;
+}
+let view=null, drag=null;
+function layFig(v,o,W=340,H=230){
+  const R=o.od/2, xs=o.P.map(p=>p[0]), ys=o.P.map(p=>p[1]);
+  if(!drag||!view){const x0=Math.min(...xs)-R,x1=Math.max(...xs)+R,y0=Math.min(...ys)-R,y1=Math.max(...ys)+R, pad=46, s=Math.min((W-2*pad)/Math.max(x1-x0,1),(H-2*pad)/Math.max(y1-y0,1)); view={s,ox:W/2-(x0+x1)/2*s,oy:H/2-(y0+y1)/2*s+4};}
+  const X=x=>view.ox+x*view.s, Y=y=>view.oy+y*view.s, s=view.s, cr=Math.sqrt(num(v.csa)/Math.PI)*1.12;
+  let g=''; const dim=(i,j,val,col)=>{const [x1,y1]=[X(o.P[i][0]),Y(o.P[i][1])],[x2,y2]=[X(o.P[j][0]),Y(o.P[j][1])], mx=(x1+x2)/2,my=(y1+y2)/2, dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1; let nx=-dy/l,ny=dx/l; const k3=3-i-j, cr3=(X(o.P[k3][0])-x1)*dy-(Y(o.P[k3][1])-y1)*dx; if(Math.abs(cr3)<l*4){ if((ny>0)!==(i+j!==2)){nx=-nx;ny=-ny} } else if(((X(o.P[k3][0])-mx)*nx+(Y(o.P[k3][1])-my)*ny)>0){nx=-nx;ny=-ny} const off=R*s+13;
+    g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="1" stroke-dasharray="4 3"/><text x="${mx+nx*off}" y="${my+ny*off+3}" font-size="9.5" text-anchor="middle" style="fill:${col};font-weight:600">${fx(val,0)} mm</text>`};
+  dim(0,1,o.sab,'#8a5a2b'); dim(1,2,o.sbc,'#2c7a4b'); dim(0,2,o.sac,'#5b4b9a');
+  PH.forEach((q,i)=>{const x=X(o.P[i][0]),y=Y(o.P[i][1]);
+    g+=`<g data-c="${i}" tabindex="0" role="img" aria-label="Phase ${q[0]} cable, drag to move"><circle cx="${x}" cy="${y}" r="${Math.max(6,R*s)}" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${Math.max(4,o.rm*s)}" fill="none" stroke="${q[1]}" stroke-width="2.2"/><circle cx="${x}" cy="${y}" r="${Math.max(2.5,Math.min(cr,o.rm*0.7)*s)}" fill="${q[1]}"/><text x="${x}" y="${y+3.5}" font-size="10" text-anchor="middle" style="fill:#FFFFFF;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:2px">${q[0]}</text></g>`});
+  return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Cable formation cross-section">${g}<text x="6" y="12" font-size="9" class="mut">Cross-section · sheath shown as coloured ring</text></svg>`;
+}
+function earth(x,y){return `<path d="M${x} ${y}v8M${x-9} ${y+8}h18M${x-6} ${y+12}h12M${x-3} ${y+16}h6" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`}
+function svl(x,y){return `<rect x="${x-5}" y="${y}" width="10" height="16" fill="var(--paper)" stroke="var(--bad)" stroke-width="1.3"/><path d="M${x} ${y+3}v5M${x-3} ${y+8}h6l-3 5z" fill="var(--bad)" stroke="var(--bad)" stroke-width="1"/>`}
+function bondFig(type,o,W=340,H=230){
+  const x0=44,x1=296,ys=[40,62,84],col=PH.map(q=>q[1]),m=o.M[type]; let g='';
+  const bus=(x,lbl,withSvl)=>{ let s=`<line x1="${x}" y1="${ys[0]}" x2="${x}" y2="${withSvl?ys[2]:ys[2]+14}" stroke="var(--ink)" stroke-width="1.5"/>`; ys.forEach((y,i)=>s+=`<circle cx="${x}" cy="${y}" r="2.6" fill="${col[i]}"/>`);
+    if(withSvl){s+=`<line x1="${x}" y1="${ys[2]}" x2="${x}" y2="${ys[2]+6}" stroke="var(--ink)" stroke-width="1.5"/>`+svl(x,ys[2]+6)+`<line x1="${x}" y1="${ys[2]+22}" x2="${x}" y2="${ys[2]+26}" stroke="var(--ink)" stroke-width="1.5"/>`+earth(x,ys[2]+26)} else s+=earth(x,ys[2]+14);
+    return s+`<text x="${x}" y="${ys[0]-10}" font-size="9.5" text-anchor="middle" style="font-weight:700">${lbl}</text>`};
+  const base=H-22, ph=62, top=base-ph; let prof='';
+  if(type==='so'){ ys.forEach((y,i)=>g+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${col[i]}" stroke-width="3"/>`); g+=bus(x0,'LB1')+bus(x1,'LB1'); prof=`M${x0} ${base}H${x1}`; }
+  else if(type==='sp'){ ys.forEach((y,i)=>g+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${col[i]}" stroke-width="3"/>`); g+=bus(x0,'LB1')+bus(x1,'LB3 · SVLs',true)+`<line x1="${x0}" y1="${ys[2]+40}" x2="${x1}" y2="${ys[2]+40}" stroke="var(--ink-2)" stroke-width="1.3" stroke-dasharray="6 3"/><text x="${(x0+x1)/2}" y="${ys[2]+36}" font-size="8.5" text-anchor="middle" class="mut">Earth continuity conductor</text>`; prof=`M${x0} ${base}L${x1} ${top}`; }
+  else { const tot=o.ls[0]+o.ls[1]+o.ls[2], xa=x0+(x1-x0)*o.ls[0]/tot, xb=x0+(x1-x0)*(o.ls[0]+o.ls[1])/tot, w=9, seg=[[x0,xa-w],[xa+w,xb-w],[xb+w,x1]];
+    seg.forEach(([a,b],k)=>ys.forEach((y,i)=>g+=`<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="${col[(i+k)%3]}" stroke-width="3"/>`));
+    [xa,xb].forEach((x,k)=>{ [0,1,2].forEach(i=>g+=`<line x1="${x-w}" y1="${ys[i]}" x2="${x+w}" y2="${ys[(i+2)%3]}" stroke="${col[(i+k)%3]}" stroke-width="1.6"/>`); g+=`<rect x="${x-w-3}" y="${ys[0]-7}" width="${2*w+6}" height="${ys[2]-ys[0]+14}" fill="none" stroke="var(--ink)" stroke-width="1.1" rx="2"/><line x1="${x}" y1="${ys[2]+7}" x2="${x}" y2="${ys[2]+10}" stroke="var(--ink)" stroke-width="1.3"/>`+svl(x,ys[2]+10)+`<line x1="${x}" y1="${ys[2]+26}" x2="${x}" y2="${ys[2]+28}" stroke="var(--ink)"/>`+earth(x,ys[2]+28)+`<text x="${x}" y="${ys[0]-12}" font-size="9.5" text-anchor="middle" style="font-weight:700">LB2 · SVLs</text>`});
+    g+=bus(x0,'LB1')+bus(x1,'LB1'); seg.forEach(([a,b],k)=>g+=`<text x="${(a+b)/2}" y="${ys[2]+16}" font-size="8.5" text-anchor="middle" class="mut">${fx(o.ls[k],0)} m</text>`);
+    const yv=k=>base-ph*o.ls[k]/o.lmax; prof=`M${x0} ${base}L${xa} ${yv(0)}Q${(xa+xb)/2} ${(yv(0)+yv(2))/2+ph*0.14} ${xb} ${yv(2)}L${x1} ${base}`; }
+  g+=`<line x1="${x0}" y1="${base}" x2="${x1}" y2="${base}" stroke="var(--ink)"/><line x1="${x0}" y1="${base}" x2="${x0}" y2="${top-6}" stroke="var(--ink)"/><path d="${prof}" fill="none" stroke="var(--copper)" stroke-width="2.2"/>`+
+    `<text x="${x0-4}" y="${top-8}" font-size="8.5" text-anchor="end" class="mut">V</text><text x="${x1}" y="${base+12}" font-size="8.5" text-anchor="end" class="mut">distance along route · ${fx(type==='xb'?o.ls[0]+o.ls[1]+o.ls[2]:o.L,0)} m${type==='xb'&&!o.custom&&o.nmaj>1?' (one of '+o.nmaj+' major sections)':''}</text>`+
+    `<text x="${x0+6}" y="${top-8}" font-size="9.5" style="font-weight:600;fill:var(--copper)">Sheath voltage to earth${type==='so'?' ≈ 0 V':' · max '+fx(m.V,1)+' V'}</text>`;
+  if(type!=='so'){const ly=base-ph*Math.min(1,o.lim/m.V); if(o.lim<m.V)g+=`<line x1="${x0}" y1="${ly}" x2="${x1}" y2="${ly}" stroke="var(--bad)" stroke-dasharray="5 3"/><text x="${x1}" y="${ly-3}" font-size="8.5" text-anchor="end" style="fill:var(--bad)">limit ${fx(o.lim,0)} V</text>`}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${m.n} schematic with sheath voltage profile">${g}</svg>`;
+}
+const p2=n=>String(n).padStart(2,'0');
+function route(v,o){
+  const xb=v.bond==='xb', L=xb&&o.custom?o.ls[0]+o.ls[1]+o.ls[2]:o.L, drum=num(v.drum); let e=0,x=0,sv=0,j=0; const rows=[], all=[];
+  const mk=(ch,t,term)=>{const n={ch,t,term:term||''}; if(t==='E')n.tag='ELB-'+p2(++e); if(t==='X')n.tag='CLB-'+p2(++x); if(t==='S')n.tag='SLB-'+p2(++sv); if(!term)n.jb='JB-'+p2(++j); all.push(n); return n};
+  if(xb){ const N=o.xb.major, con=o.xb.con; let ch=0, rot=0; const ns=[mk(0,'E','Termination 1')];
+    for(let m=0;m<N;m++)for(let i=0;i<3;i++){ch+=o.ls[i]; const last=m===N-1&&i===2; ns.push(mk(ch,last?'E':i===2?(con?'X':'E'):'X',last?'Termination 2':''))}
+    for(let m=0;m<N;m++){const nd=ns.slice(3*m,3*m+4); rows.push({label:'Major section '+(m+1),nodes:nd,rot:con?rot:0}); if(con)rot+=nd.slice(0,3).filter(n=>n.t==='X').length; }
+  } else { const nd=drum>0?Math.max(1,Math.ceil(L/drum-1e-9)):1, ns=[mk(0,'E','Termination 1')]; for(let k=1;k<nd;k++)ns.push(mk(L*k/nd,'J')); ns.push(mk(L,v.bond==='sp'?'S':'E','Termination 2')); rows.push({label:o.M[v.bond].n,nodes:ns,rot:0}); }
+  const extra=xb&&drum>0?o.xb.major*o.ls.reduce((s,l)=>s+Math.max(0,Math.ceil(l/drum-1e-9)-1),0):0;
+  return {rows,all,L,e,x,sv,bays:j,extra,jStraight:xb?extra:all.filter(n=>n.t==='J').length,jIns:xb?x:0,jEarth:xb?all.filter(n=>n.t==='E'&&!n.term).length:0};
+}
+function routeRow(r,sp){
+  const W=1000,H=194,x0=96,x1=930,ys=[68,86,104],col=PH.map(q=>q[1]),a=r.nodes[0].ch,b=r.nodes[r.nodes.length-1].ch,X=ch=>x0+(x1-x0)*(ch-a)/((b-a)||1); let g='',rot=r.rot;
+  g+=`<text x="8" y="16" font-size="13" style="font-weight:700">${r.label}</text>`+PH.map((q,i)=>`<text x="${x0-14}" y="${ys[i]+4}" font-size="11" text-anchor="end" class="mut">${q[0]}</text>`).join('');
+  r.nodes.forEach((n,k)=>{const x=X(n.ch), w=12;
+    if(k<r.nodes.length-1){const nx=X(r.nodes[k+1].ch), rr=rot+(n.t==='X'?1:0), g0=n.t==='X'?w:0, g1=r.nodes[k+1].t==='X'?w:0; ys.forEach((y,i)=>g+=`<line x1="${x+g0}" y1="${y}" x2="${nx-g1}" y2="${y}" stroke="${col[(i+rr)%3]}" stroke-width="4"/>`); g+=`<text x="${(x+nx)/2}" y="${ys[2]+18}" font-size="10.5" text-anchor="middle" class="mut">${fx(r.nodes[k+1].ch-n.ch,0)} m</text>`}
+    if(n.t==='X'){[0,1,2].forEach(i=>g+=`<line x1="${x-w}" y1="${ys[i]}" x2="${x+w}" y2="${ys[(i+2)%3]}" stroke="${col[(i+rot)%3]}" stroke-width="2"/>`); g+=`<rect x="${x-w-4}" y="${ys[0]-9}" width="${2*w+8}" height="${ys[2]-ys[0]+18}" fill="none" stroke="var(--ink)" stroke-width="1.3" rx="2"/><line x1="${x}" y1="${ys[2]+9}" x2="${x}" y2="${ys[2]+24}" stroke="var(--ink)" stroke-width="1.5"/>`+svl(x,ys[2]+24)+`<line x1="${x}" y1="${ys[2]+40}" x2="${x}" y2="${ys[2]+44}" stroke="var(--ink)" stroke-width="1.5"/>`+earth(x,ys[2]+44); rot++}
+    else if(n.t==='J'){ys.forEach(y=>g+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>`)}
+    else {g+=`<line x1="${x}" y1="${ys[0]}" x2="${x}" y2="${ys[2]+24}" stroke="var(--ink)" stroke-width="1.8"/>`+ys.map((y,i)=>`<circle cx="${x}" cy="${y}" r="3.4" fill="var(--ink)"/>`).join('')+(n.t==='S'?svl(x,ys[2]+24)+`<line x1="${x}" y1="${ys[2]+40}" x2="${x}" y2="${ys[2]+44}" stroke="var(--ink)" stroke-width="1.5"/>`+earth(x,ys[2]+44):`<line x1="${x}" y1="${ys[2]+24}" x2="${x}" y2="${ys[2]+44}" stroke="var(--ink)" stroke-width="1.8"/>`+earth(x,ys[2]+44))}
+    const anc=k===0?'start':k===r.nodes.length-1?'end':'middle', tx=k===0?x-10:k===r.nodes.length-1?x+10:x;
+    g+=`<text x="${tx}" y="${ys[0]-26}" font-size="11.5" text-anchor="${anc}" style="font-weight:700">${n.tag||n.jb||''}</text><text x="${tx}" y="${ys[0]-14}" font-size="10" text-anchor="${anc}" class="mut">${n.term||(n.tag?n.jb:'straight joint')}</text><text x="${tx}" y="${H-4}" font-size="10" text-anchor="${anc}" class="mut">Ch ${fx(n.ch,0)}</text>`});
+  if(sp)g+=`<line x1="${x0}" y1="${ys[2]+34}" x2="${x1-30}" y2="${ys[2]+34}" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="7 4"/><text x="${(x0+x1)/2}" y="${ys[2]+48}" font-size="10.5" text-anchor="middle" class="mut">Earth continuity conductor, transposed at mid-route</text>`;
+  return `<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${r.label} bonding schematic">${g}</svg></div>`;
+}
+function overall(R,v,o){
+  const xb=v.bond==='xb', per=xb?5:1, out=[];
+  for(let c=0;c<R.rows.length;c+=per){
+    const rows=R.rows.slice(c,c+per), nodes=[]; rows.forEach((r,i)=>r.nodes.forEach((n,k)=>{if(i===0||k>0)nodes.push(n)}));
+    const W=1100,H=262,x0=44,x1=1056,ys=[112,128,144],col=PH.map(q=>q[1]),a=nodes[0].ch,b=nodes[nodes.length-1].ch,X=ch=>x0+(x1-x0)*(ch-a)/((b-a)||1); let g='',rot=rows[0].rot;
+    g+=PH.map((q,i)=>`<text x="${x0-12}" y="${ys[i]+4}" font-size="10" text-anchor="end" class="mut">${q[0]}</text>`).join('');
+    if(xb)rows.forEach((r,i)=>{const xa=X(r.nodes[0].ch),xe=X(r.nodes[3].ch),m=c+i+1; g+=`<path d="M${xa+3} 40v-10H${xe-3}v10" fill="none" stroke="var(--navy)" stroke-width="1.6"/><rect x="${(xa+xe)/2-74}" y="18" width="148" height="20" fill="var(--paper)"/><text x="${(xa+xe)/2}" y="28" font-size="11.5" text-anchor="middle" style="font-weight:700;fill:var(--navy)">MAJOR SECTION ${m}</text><text x="${(xa+xe)/2}" y="41" font-size="9.5" text-anchor="middle" class="mut">${fx(r.nodes[3].ch-r.nodes[0].ch,0)} m</text>`;
+      for(let k=0;k<3;k++){const p=X(r.nodes[k].ch),q=X(r.nodes[k+1].ch); g+=`<text x="${(p+q)/2}" y="62" font-size="9.5" text-anchor="middle" style="font-weight:600">Minor ${m}.${k+1}</text><text x="${(p+q)/2}" y="74" font-size="9" text-anchor="middle" class="mut">${fx(r.nodes[k+1].ch-r.nodes[k].ch,0)} m</text><line x1="${p+4}" y1="80" x2="${q-4}" y2="80" stroke="var(--rule)" stroke-width="1.2"/>`}});
+    else for(let k=0;k<nodes.length-1;k++){const p=X(nodes[k].ch),q=X(nodes[k+1].ch); g+=`<text x="${(p+q)/2}" y="74" font-size="9" text-anchor="middle" class="mut">${fx(nodes[k+1].ch-nodes[k].ch,0)} m</text>`}
+    nodes.forEach((n,k)=>{const x=X(n.ch),w=9; if(n.t==='E'&&!o.xb.con)rot=xb?0:rot;
+      if(k<nodes.length-1){const nx=X(nodes[k+1].ch),rr=rot+(n.t==='X'?1:0),g0=n.t==='X'?w:0,g1=nodes[k+1].t==='X'?w:0; ys.forEach((y,i)=>g+=`<line x1="${x+g0}" y1="${y}" x2="${nx-g1}" y2="${y}" stroke="${col[(i+rr)%3]}" stroke-width="3.5"/>`)}
+      if(n.t==='X'){[0,1,2].forEach(i=>g+=`<line x1="${x-w}" y1="${ys[i]}" x2="${x+w}" y2="${ys[(i+2)%3]}" stroke="${col[(i+rot)%3]}" stroke-width="1.8"/>`); g+=`<rect x="${x-w-3}" y="${ys[0]-8}" width="${2*w+6}" height="${ys[2]-ys[0]+16}" fill="none" stroke="var(--ink)" stroke-width="1.2" rx="2"/><line x1="${x}" y1="${ys[2]+8}" x2="${x}" y2="${ys[2]+16}" stroke="var(--ink)" stroke-width="1.4"/>`+svl(x,ys[2]+16)+`<line x1="${x}" y1="${ys[2]+32}" x2="${x}" y2="${ys[2]+36}" stroke="var(--ink)" stroke-width="1.4"/>`+earth(x,ys[2]+36); rot++}
+      else if(n.t==='J'){ys.forEach(y=>g+=`<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.1"/>`)}
+      else {g+=`<line x1="${x}" y1="${ys[0]}" x2="${x}" y2="${ys[2]+16}" stroke="var(--ink)" stroke-width="1.8"/>`+ys.map(y=>`<circle cx="${x}" cy="${y}" r="3" fill="var(--ink)"/>`).join('')+(n.t==='S'?svl(x,ys[2]+16)+`<line x1="${x}" y1="${ys[2]+32}" x2="${x}" y2="${ys[2]+36}" stroke="var(--ink)" stroke-width="1.4"/>`:`<line x1="${x}" y1="${ys[2]+16}" x2="${x}" y2="${ys[2]+36}" stroke="var(--ink)" stroke-width="1.8"/>`)+earth(x,ys[2]+36)}
+      const anc=k===0?'start':k===nodes.length-1?'end':'middle', tx=k===0?x-12:k===nodes.length-1?x+12:x, yb=ys[2]+68;
+      g+=`<text x="${tx}" y="${ys[0]-14}" font-size="9.5" text-anchor="${anc}" style="font-weight:700">${n.tag||''}</text><text x="${tx}" y="${yb}" font-size="9" text-anchor="${anc}" style="font-weight:600">${n.term||n.jb||''}</text><text x="${tx}" y="${yb+12}" font-size="9" text-anchor="${anc}" class="mut">Ch ${fx(n.ch,0)}</text>`});
+    if(v.bond==='sp')g+=`<line x1="${x0}" y1="${ys[2]+28}" x2="${x1-24}" y2="${ys[2]+28}" stroke="var(--ink-2)" stroke-width="1.4" stroke-dasharray="7 4"/>`;
+    g+=`<text x="${x0-12}" y="250" font-size="9.5" class="mut">${nodes[0].term||'continued'} · Ch ${fx(a,0)} m</text><text x="${x1+12}" y="250" font-size="9.5" text-anchor="end" class="mut">${nodes[nodes.length-1].term||'continues'} · Ch ${fx(b,0)} m</text>`;
+    out.push(`<div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Complete route bonding schematic, chainage ${fx(a,0)} to ${fx(b,0)} m">${g}</svg></div>`);
+  }
+  return out.join('');
+}
+function lbDetail(t){
+  const col=PH.map(q=>q[1]), xs=[70,150,230]; let g=`<rect x="30" y="34" width="240" height="150" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`;
+  const lead=(x,i,lbl)=>`<line x1="${x}" y1="8" x2="${x}" y2="52" stroke="${col[i]}" stroke-width="3.5"/><circle cx="${x}" cy="52" r="4" fill="${col[i]}"/><text x="${x}" y="${6}" font-size="9" text-anchor="middle" class="mut"></text><text x="${x+7}" y="22" font-size="9.5">${lbl}</text>`;
+  const bar=y=>`<rect x="52" y="${y}" width="196" height="7" fill="var(--ink-2)"/><line x1="150" y1="${y+7}" x2="150" y2="192" stroke="var(--ink)" stroke-width="2"/>`+earth(150,192);
+  if(t==='E'){ xs.forEach((x,i)=>g+=lead(x,i,'Sheath '+PH[i][0])+`<rect x="${x-5}" y="62" width="10" height="58" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/><circle cx="${x}" cy="68" r="2" fill="var(--ink)"/><circle cx="${x}" cy="114" r="2" fill="var(--ink)"/><line x1="${x}" y1="56" x2="${x}" y2="62" stroke="var(--ink)" stroke-width="1.6"/><line x1="${x}" y1="120" x2="${x}" y2="140" stroke="var(--ink)" stroke-width="1.6"/>`); g+=bar(140)+`<text x="110" y="160" font-size="9" text-anchor="middle" class="mut">removable links above</text><text x="248" y="160" font-size="9" text-anchor="end" class="mut">earth bar</text>`; }
+  else if(t==='X'){ const y1=60,y2=104; xs.forEach((x,i)=>{g+=`<line x1="${x-8}" y1="8" x2="${x-8}" y2="${y1}" stroke="${col[i]}" stroke-width="3"/><line x1="${x+8}" y1="8" x2="${x+8}" y2="${y2}" stroke="${col[i]}" stroke-width="3" stroke-dasharray="5 2"/><circle cx="${x-8}" cy="${y1}" r="3.6" fill="${col[i]}"/><circle cx="${x+8}" cy="${y2}" r="3.6" fill="${col[i]}"/><text x="${x}" y="28" font-size="9" text-anchor="middle" style="paint-order:stroke;stroke:var(--paper);stroke-width:3px">${PH[i][0]}</text>`;
+      const j=(i+1)%3; g+=`<line x1="${x-8}" y1="${y1}" x2="${xs[j]+8}" y2="${y2}" stroke="var(--ink)" stroke-width="2"/>`; g+=`<line x1="${x+8}" y1="${y2}" x2="${x+8}" y2="122" stroke="var(--ink)" stroke-width="1.3"/>`+svl(x+8,122)+`<line x1="${x+8}" y1="138" x2="${x+8}" y2="150" stroke="var(--ink)" stroke-width="1.3"/>`}); g+=bar(150); }
+  else { xs.forEach((x,i)=>g+=lead(x,i,'Sheath '+PH[i][0])+`<line x1="${x}" y1="56" x2="${x}" y2="84" stroke="var(--ink)" stroke-width="1.6"/>`+svl(x,84)+`<line x1="${x}" y1="100" x2="${x}" y2="140" stroke="var(--ink)" stroke-width="1.6"/>`); g+=bar(140); }
+  const ttl={E:'LB1 · Earthing link box',X:'LB2 · Cross-bonding link box with SVLs',S:'LB3 · SVL link box (single-point free end)'}[t], cap={E:'Three single-core bonding leads, removable links to a common earth bar. Links are opened for sheath testing.',X:'One coaxial bonding lead per joint: solid line is the inner conductor (sheath on side 1), dashed line the outer conductor (sheath on side 2). Links connect the inner conductor of each phase to the outer conductor of the next phase; three SVLs in star to earth.',S:'Three single-core bonding leads, each to earth through an SVL. The earth continuity conductor is bonded to the earth bar.'}[t];
+  return `<div class="fig"><b>${ttl}</b><svg viewBox="0 0 300 215" role="img" aria-label="${ttl}">${g}</svg><div class="figcap">${cap}</div></div>`;
+}
+function renderLb(v,o,ur){
+  const R=route(v,o), sp=v.bond==='sp';
+  $('rtSub').textContent=`${o.M[v.bond].n}${v.bond==='xb'?(o.xb.con?' · continuous':' · sectionalised'):''} · ${v.kv} kV · 1 × ${v.csa} mm² · route ${fx(R.L,0)} m`;
+  $('allFig').innerHTML=overall(R,v,o);
+  $('allCap').textContent=(v.bond==='xb'?`${o.xb.major} major section${o.xb.major>1?'s':''} · ${o.xb.minor} minor sections · `:'')+`${R.e} earthing link box${R.e===1?'':'es'} (ELB)`+(R.x?` · ${R.x} cross-bonding link boxes (CLB)`:'')+(R.sv?` · ${R.sv} SVL link box (SLB)`:'')+` · ${R.bays} joint bays (JB) · ${3*(R.x+R.sv)} SVLs · 6 terminations. Quantities match the MTO sheet.`;
+  $('detSec').hidden=v.bond!=='xb';
+  $('routeFig').innerHTML=R.rows.map(r=>routeRow(r,sp)).join('');
+  const boxes=R.all.filter(n=>n.tag), nm={E:'Earthing link box (LB1)',X:'Cross-bonding link box with SVLs (LB2)',S:'SVL link box (LB3)'};
+  $('lbSub').textContent=`${boxes.length} link boxes · ${R.bays} joint bays`;
+  $('lbTbl').innerHTML='<thead><tr><th>Tag</th><th>Type</th><th>Location</th><th class="n">Chainage (m)</th><th>Sheath connection</th><th class="n">SVLs</th><th>Bonding lead</th><th>Earth</th></tr></thead><tbody>'+boxes.map(n=>`<tr><td class="mono"><b>${n.tag}</b></td><td>${nm[n.t]}</td><td>${n.term||n.jb}</td><td class="n">${fx(n.ch,0)}</td><td>${n.t==='E'?'Sheaths bonded together and earthed':n.t==='X'?'Sheaths cross-connected A→B, B→C, C→A':'Sheaths to earth through SVLs (open point)'}</td><td class="n">${n.t==='E'?'–':'3'+(ur?' × '+ur+' kV':'')}</td><td>${n.t==='X'?'3 × coaxial':'3 × single-core'} ${esc(v.lsz)} mm²</td><td>${n.term?'Substation earth grid':'Local earth electrode'}</td></tr>`).join('')+'</tbody>';
+  $('lbDet').innerHTML=lbDetail('E')+lbDetail('X')+lbDetail('S');
+  /* MTO */
+  const lead=num(v.lead)||0, al=num(v.spare)||0, cab=3*R.L*(1+al/100), nE=R.e, nX=R.x, nS=R.sv, inter=boxes.filter(n=>!n.term).length, svls=3*(nX+nS), rows=[];
+  const G=t=>rows.push({g:t}), I=(d,u,q,r)=>{if(q>0)rows.push({d,u,q,r})};
+  G('Cable and accessories');
+  I(`HV power cable, ${v.kv} kV, single-core ${v.csa} mm², XLPE, ${({cu:'copper wire screen',al:'aluminium sheath',pb:'lead sheath'})[v.smat]} ${esc(v.sa)} mm², insulated outer sheath`,'m',Math.ceil(cab),`3 × ${fx(R.L,0)} m route${al?' + '+fx(al,1)+' % laying allowance':''}`);
+  I(`Cable termination, ${v.kv} kV, single-core, with insulated sheath connection`,'no.',6,'3 at each end');
+  I(`Sheath-sectionalising (insulated) joint, ${v.kv} kV, single-core, for cross-bonding`,'no.',3*R.jIns,`${R.jIns} joint bays at cross-bonding link boxes`);
+  I(`Straight-through joint, ${v.kv} kV, single-core, with sheath earthing connection`,'no.',3*R.jEarth,`${R.jEarth} joint bays at intermediate earthing link boxes`);
+  I(`Straight-through joint, ${v.kv} kV, single-core, sheath continuous`,'no.',3*R.jStraight,v.bond==='xb'?`Extra joints where a minor section exceeds the ${fx(num(v.drum),0)} m drum length`:`${R.jStraight} joint bays from the ${fx(num(v.drum),0)} m drum length`);
+  G('Link boxes and SVLs');
+  I('Earthing link box, three-phase, removable links, IP68 (LB1)','no.',nE,boxes.filter(n=>n.t==='E').map(n=>n.tag).join(', '));
+  I('Cross-bonding link box, three-phase, with 3 SVLs, IP68 (LB2)','no.',nX,nX?`CLB-01 to CLB-${p2(nX)}`:'');
+  I('SVL link box, three-phase, with 3 SVLs, IP68 (LB3)','no.',nS,'Free end of the single-point bonded section');
+  I(`Sheath voltage limiter, metal-oxide${ur?', rated voltage at least '+ur+' kV':''}`,'no.',svls,'3 per link box, included above if supplied with the box');
+  G('Bonding and earthing');
+  I(`Coaxial bonding lead, ${esc(v.lsz)}/${esc(v.lsz)} mm² copper, joint to cross-bonding link box`,'m',Math.ceil(3*nX*lead),`${3*nX} runs × ${fx(lead,0)} m`);
+  I(`Single-core bonding lead, ${esc(v.lsz)} mm² copper, insulated, sheath to link box`,'m',Math.ceil(3*(nE+nS)*lead),`${3*(nE+nS)} runs × ${fx(lead,0)} m`);
+  I(`Earthing conductor, ${esc(v.lsz)} mm² copper, link box earth bar to earth`,'m',Math.ceil((nE+nX+nS)*lead),`${nE+nX+nS} link boxes × ${fx(lead,0)} m`);
+  I('Earth electrode set (rods, pit and clamps) at intermediate link box','set',inter,'One per link box outside the substations');
+  if(sp)I('Earth continuity conductor, insulated copper, laid with the cables and transposed at mid-route','m',Math.ceil(R.L*(1+al/100)),'Size from the earth-fault current study');
+  I('Cable lugs and bonding connection kit','set',3*(nE+nX+nS),'One per bonding lead run');
+  G('Civil');
+  I('Joint bay','no.',R.bays+(v.bond==='xb'?R.extra/1:0),'One per set of three joints');
+  I('Link box pit or above-ground pillar with lockable cover','no.',inter,'At each intermediate link box');
+  let k=0; $('mtoSub').textContent=`${o.M[v.bond].n} · ${v.kv} kV · 1 × ${v.csa} mm² · route ${fx(R.L,0)} m`;
+  $('mtoTbl').innerHTML='<thead><tr><th>Item</th><th>Description</th><th>Unit</th><th class="n">Quantity</th><th>Basis</th></tr></thead><tbody>'+rows.map(r=>r.g?`<tr class="grp"><td colspan="5">${r.g}</td></tr>`:`<tr><td class="mono">${++k}</td><td class="desc">${r.d}</td><td>${r.u}</td><td class="n">${fx(r.q,0)}</td><td class="desc">${r.r}</td></tr>`).join('')+'</tbody>';
+}
+function render(){
+  const v=V,o=calc(v); document.querySelectorAll('[data-xb]').forEach(e=>e.hidden=v.bond!=='xb');
+  $('rsOut').textContent=o.ok&&isFinite(o.Rs)?fx(o.Rs*1000,3)+' Ω/km':'–';
+  if(!o.ok){$('lay').innerHTML='';$('bd').innerHTML='';$('layCap').textContent='';$('bdCap').textContent='';$('phTbl').innerHTML='';$('cmpTbl').innerHTML='';$('refFigs').innerHTML='';$('routeFig').innerHTML='';$('allFig').innerHTML='';$('lbTbl').innerHTML='';$('mtoTbl').innerHTML='';$('figSub').textContent='';$('phSub').textContent='';
+    $('result').innerHTML='<div class="empty">Enter the current, length, cable diameters and cable positions. Each spacing must be larger than the sheath mean radius.</div>';flagList('flags',[]);return}
+  const m=o.M[v.bond];
+  $('lay').innerHTML=layFig(v,o); $('layCap').textContent=`S_AB ${fx(o.sab,1)} mm · S_BC ${fx(o.sbc,1)} mm · S_AC ${fx(o.sac,1)} mm · GMD ${fx(o.gmd,1)} mm. Drag a cable to move it.`;
+  $('bd').innerHTML=bondFig(v.bond,o); $('bdCap').textContent={sp:'Single-point bonding: sheaths earthed at one end, SVLs at the free end, earth continuity conductor alongside.',so:'Solid bonding: sheaths bonded and earthed at both ends.',xb:'Cross-bonding: sheaths cross-connected at each joint through SVL link boxes, earthed at the ends of the major section.'}[v.bond];
+  $('figSub').textContent=`${v.kv} kV · 1 × ${v.csa} mm² · ${{tt:'trefoil, touching',tg:'trefoil, one-diameter gap',ft:'flat, touching',fg:'flat, one-diameter gap',cu:'custom formation'}[v.form]}`;
+  $('phSub').textContent=`${m.n} · I = ${fx(o.I,0)} A · r_m = ${fx(o.rm,1)} mm · ${v.hz} Hz`;
+  const Lsel=v.bond==='sp'?o.L:v.bond==='xb'?o.lmax:0;
+  $('phTbl').innerHTML=`<thead><tr><th>Phase</th><th class="n">Induced gradient (V/km)</th><th class="n">Standing voltage (V)</th><th class="n">Under 3-phase fault (V)</th><th class="n">Solid-bonded circulating current (A)</th><th>Limit ${fx(o.lim,0)} V</th></tr></thead><tbody>`+
+    PH.map((q,i)=>{const vv=o.E[i]*Lsel; return `<tr><td><i class="ph" style="background:${q[1]}"></i>${q[0]}</td><td class="n">${fx(o.E[i]*1000,2)}</td><td class="n">${v.bond==='so'?'≈ 0':fx(vv,1)}</td><td class="n">${v.bond==='so'?'≈ 0':fx(vv*o.kf,0)}</td><td class="n">${o.Is?fx(o.Is[i],1)+' <span class="src">'+fx(o.Is[i]/o.I*100,1)+' %</span>':'–'}</td><td>${v.bond==='so'?chip('na','n/a'):chip(vv<=o.lim?'ok':'bad',vv<=o.lim?'Within':'Exceeds')}</td></tr>`}).join('')+'</tbody>';
+  $('cmpTbl').innerHTML='<thead><tr><th>Method</th><th class="n">Max standing voltage (V)</th><th class="n">Under 3-phase fault (V)</th><th class="n">Circulating current (A)</th><th class="n">Sheath loss, 3 cables (W/m)</th><th>Standing voltage</th></tr></thead><tbody>'+
+    Object.entries(o.M).map(([k,x])=>`<tr class="${k===v.bond?'sel':''}"><td>${x.n}${k==='xb'?` <span class="src">${o.custom?'custom sections':o.nmaj+' major × 3 minor'}</span>`:''}${k===o.rec?' '+chip('nv','Suggested'):''}</td><td class="n">${k==='so'?'≈ 0':fx(x.V,1)}</td><td class="n">${k==='so'?'≈ 0':fx(x.Vf,0)}</td><td class="n">${isFinite(x.Ic)?fx(x.Ic,1)+(x.Ic?` <span class="src">${fx(x.Ic/o.I*100,1)} %</span>`:''):'–'}</td><td class="n">${isFinite(x.loss)?fx(x.loss,2):'–'}</td><td>${chip(x.ok?'ok':'bad',x.ok?'Within':'Exceeds')}</td></tr>`).join('')+'</tbody>';
+  $('xbBox').hidden=v.bond!=='xb'; $('sizeHint').textContent=`Minimum for ${fx(o.lim,0)} V: ${o.nNeed} major section${o.nNeed>1?'s':''}`;
+  if(v.bond==='xb'){const x=o.xb, tot=o.custom?o.ls[0]+o.ls[1]+o.ls[2]:o.L;
+    $('xbSub').textContent=`${x.con?'Continuous':'Sectionalised'} cross-bonding · route ${fx(tot,0)} m`;
+    $('xbTbl').innerHTML='<thead><tr><th>Item</th><th class="n">Quantity</th><th>Basis</th></tr></thead><tbody>'+[
+      ['Major sections',x.major,`${fx(tot/x.major,0)} m each`],['Minor sections',x.minor,o.custom?o.ls.map(l=>fx(l,0)).join(' / ')+' m':`${fx(o.lmax,1)} m each, limit allows ${fx(o.lim/o.Emax,0)} m`],
+      ['Joint bays (sets of three joints)',x.joints,'one between consecutive minor sections'],
+      ['Cross-bonding link boxes with SVLs (LB2)',x.xbox,x.con?'at every joint bay':'two per major section, at the minor section joints'],
+      ['Earthing link boxes (LB1)',x.ebox,x.con?'at the two terminations':`2 at the terminations${x.major>1?' + '+(x.major-1)+' at joints between major sections':''}`],
+      ['Sheath voltage limiters',x.svl,'three per cross-bonding link box, star-connected'],
+      ['Standing voltage at cross-bonding joints',fx(o.M.xb.V,1)+' V',`limit ${fx(o.lim,0)} V · ${o.M.xb.ok?'within':'exceeds'}`]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td></tr>`).join('')+'</tbody>';}
+  const svlV=m.Vf, ur=SVLR.find(x=>x*1000>=svlV), ok=m.ok;
+  const lb={so:'LB1 at both ends',sp:'LB1 at the earthed end, LB3 with SVLs at the free end',xb:'LB2 with SVLs at each cross-bonding joint, LB1 at major section ends'}[v.bond];
+  renderLb(v,o,v.bond==='so'||!isFinite(svlV)?0:ur);
+  $('resSub').textContent=v.tag||'';
+  $('result').innerHTML=`<div class="result ${ok?'':'fail'}"><div class="res-head"><div><div class="res-label">Maximum sheath standing voltage</div><div class="desig">${v.bond==='so'?'≈ 0 V · sheaths earthed at both ends':fx(m.V,1)+' V '+(ok?'≤':'>')+' '+fx(o.lim,0)+' V limit'}<small>${m.n} · ${lb}</small></div></div><div class="stamp">${v.bond==='so'?'NO STANDING VOLTAGE':ok?'WITHIN LIMIT':'EXCEEDS LIMIT'}</div></div><div class="kpis">`+
+    kpi('Max gradient',fx(o.Emax*1000,1)+' V/km','at '+fx(o.I,0)+' A')+kpi('GMD',fx(o.gmd,1)+' mm','M = '+fx(K*Math.log(o.gmd/o.rm)*1e6,3)+' µH/m')+
+    kpi('Standing voltage',v.bond==='so'?'≈ 0 V':fx(m.V,1)+' V','limit '+fx(o.lim,0)+' V',!ok)+kpi('Fault voltage',v.bond==='so'||!isFinite(svlV)?'–':fx(svlV/1000,2)+' kV',isFinite(o.kf)?'at '+fx(num(v.ifk),1)+' kA, 3-phase':'enter fault current')+
+    kpi('SVL rated voltage',v.bond==='so'||!isFinite(svlV)?'–':ur?'≥ '+ur+' kV':'> 12 kV',v.bond==='so'?'not required':'power-frequency, 3-phase fault')+kpi('Circulating current',isFinite(m.Ic)?fx(m.Ic,1)+' A':'–',isFinite(m.Ic)?fx(m.Ic/o.I*100,1)+' % of I':'')+'</div></div>';
+  const F=[];
+  if(Math.min(o.sab,o.sbc,o.sac)<o.od-0.5)F.push(['w','Two cables overlap: a centre spacing is smaller than the cable overall diameter. Move the cables apart.']);
+  if(v.bond==='sp'&&!ok)F.push(['w',`Standing voltage at the free end is ${fx(m.V,1)} V. Single-point bonding stays within ${fx(o.lim,0)} V up to about ${fx(o.lim/o.Emax,0)} m at this current; use cross-bonding, or mid-point bonding for up to ${fx(2*o.lim/o.Emax,0)} m.`]);
+  if(v.bond==='xb'&&!ok)F.push(['w',`Standing voltage at the cross-bonding joints is ${fx(m.V,1)} V. Use at least ${o.nNeed} major section${o.nNeed>1?'s':''} (minor sections of ${fx(o.L/(3*o.nNeed),0)} m or less) to stay within ${fx(o.lim,0)} V.`]);
+  if(v.bond==='xb'&&o.imb>0.2)F.push(['w',`Minor section lengths differ by ${fx(o.imb*100,0)} %. Residual sheath EMF is ${fx(o.Eres,1)} V; equalise the section lengths.`]);
+  if(v.bond==='xb'&&o.Eres>0.5)F.push(['i',`Residual EMF around each sheath circuit is ${fx(o.Eres,1)} V per major section, giving an estimated circulating current of ${fx(o.Ixb,1)} A (${fx(o.Ixb/o.I*100,1)} % of I).`+(v.tr==='0'&&v.form[0]!=='t'?' Transposing the cables at each joint removes the part caused by the flat formation.':'')]);
+  if(v.bond==='so'&&o.IsMax/o.I>0.3)F.push(['w',`Sheath circulating current reaches ${fx(o.IsMax/o.I*100,0)} % of the conductor current (${fx(o.loss,1)} W/m in the three sheaths). This reduces ampacity noticeably; consider single-point or cross-bonding.`]);
+  else if(v.bond==='so')F.push(['i',`Sheath circulating current is ${fx(o.IsMax,1)} A (${fx(o.IsMax/o.I*100,1)} % of I), dissipating ${fx(o.loss,2)} W/m in the three sheaths. Include this loss in the cable rating.`]);
+  if(v.bond!=='so'&&isFinite(svlV))F.push(['i',`SVLs must withstand ${fx(svlV/1000,2)} kV power-frequency voltage during a three-phase through-fault of ${fx(num(v.ifk),1)} kA. Check single-phase earth-fault duty and energy rating separately.`]);
+  if(v.bond!==o.rec)F.push(['i',`Indicative suggestion for this circuit: ${o.M[o.rec].n.toLowerCase()}${o.rec==='xb'?` with ${Math.max(o.nNeed,1)} major section${o.nNeed>1?'s':''}`:''}${o.rec==='so'?' (circulating current is 5 % of I or less)':o.rec==='sp'?' (free-end voltage is within the limit and there is no circulating current)':' (single-point voltage would exceed the limit)'}.`]);
+  if(v.bond==='xb'&&ok)F.push(['i',`${fx(o.custom?o.ls[0]+o.ls[1]+o.ls[2]:o.L,0)} m route: ${o.xb.major} major section${o.xb.major>1?'s':''}, ${o.xb.minor} minor sections, ${o.xb.xbox} cross-bonding link boxes with SVLs and ${o.xb.ebox} earthing link boxes.`+(o.nmaj>o.nNeed&&!o.custom?` The limit could be met with ${o.nNeed} major section${o.nNeed>1?'s':''}.`:'')]);
+  if(v.form[0]==='f'||v.form==='cu')F.push(['i',`Sheath voltages differ between phases: ${PH.map((q,i)=>q[0]+' '+fx(o.E[i]*1000,1)).join(', ')} V/km. The highest value governs.`]);
+  flagList('flags',F);
+  $('refFigs').innerHTML=['so','sp','xb'].map(k=>`<div class="fig">${bondFig(k,o)}<div class="figcap"><b>${o.M[k].n}.</b> Max standing voltage ${k==='so'?'≈ 0':fx(o.M[k].V,1)} V${isFinite(o.M[k].Ic)?', circulating current '+fx(o.M[k].Ic,1)+' A':''}.</div></div>`).join('');
+}
+function afterLoad(){
+  $('kv').innerHTML=[11,13.8,33,34.5,66,69,110,115,132,220,230,380,400].map(x=>`<option value="${x}">${x} kV</option>`).join('');
+  $('csa').innerHTML=[95,120,150,185,240,300,400,500,630,800,1000,1200,1600,2000,2500].map(x=>`<option value="${x}">${x} mm²</option>`).join(''); loadAll(V); view=null;
+}
+document.addEventListener('input',e=>{const id=e.target.id; if((id==='form'||id==='od')&&$('form').value!=='cu'&&num($('od').value)>0){setPos(preset($('form').value,num($('od').value)));view=null} if(['ax','ay','bx','by','cx','cy'].includes(id)){$('form').value='cu';view=null}},true);
+$('btnSize').onclick=()=>{const o=calc(V); if(!o.ok){toast('Enter the circuit data first');return} $('nmaj').value=String(o.nNeed); ['l1','l2','l3'].forEach(i=>$(i).value=''); update(); toast(o.nNeed+' major section'+(o.nNeed>1?'s':'')+' set')};
+$('btnEq').onclick=()=>{const s=num($('eq').value); if(!(s>0)){toast('Enter a spacing in mm');return} const f=$('form').value; let p;
+  if(f[0]==='t')p=tre(s); else if(f[0]==='f')p=flat(s); else {const o=calc(V); if(!o.ok){toast('Set valid cable positions first');return} const k=s/o.gmd, cxm=(o.P[0][0]+o.P[1][0]+o.P[2][0])/3, cym=(o.P[0][1]+o.P[1][1]+o.P[2][1])/3; p=o.P.map(q=>[(q[0]-cxm)*k,(q[1]-cym)*k])}
+  setPos(p); $('form').value='cu'; view=null; update(); toast('Spacing applied')};
+{ const el=$('lay'); const pt=e=>{const svg=el.querySelector('svg'),r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return [(e.clientX-r.left)/r.width*vb.width,(e.clientY-r.top)/r.height*vb.height]};
+  el.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-c]'); if(!g||!view)return; const i=+g.dataset.c,p=pt(e); drag={i,dx:p[0]-(view.ox+num(V[PH[i][2]])*view.s),dy:p[1]-(view.oy+num(V[PH[i][3]])*view.s)}; try{el.setPointerCapture(e.pointerId)}catch(_){ } e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(!drag)return; const p=pt(e),q=PH[drag.i]; $(q[2]).value=String(Math.round((p[0]-drag.dx-view.ox)/view.s)); $(q[3]).value=String(Math.round((p[1]-drag.dy-view.oy)/view.s)); $('form').value='cu'; update()});
+  const end=()=>{if(drag){drag=null;view=null;update()}}; el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  el.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-c]'); const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]; if(!g||!d)return; e.preventDefault(); const i=+g.dataset.c,q=PH[i],st=e.shiftKey?1:10; $(q[2]).value=String(num(V[q[2]])+d[0]*st); $(q[3]).value=String(num(V[q[3]])+d[1]*st); $('form').value='cu'; view=null; update(); const n=el.querySelector(`[data-c="${i}"]`); if(n)n.focus()});
+}
+
+/* ---------- state, tabs, title block ---------- */
+const LS=CFG.key+'-';
+function readAll(){document.querySelectorAll('[data-f]').forEach(e=>{V[e.id]=e.value})}
+function loadAll(v){document.querySelectorAll('[data-f]').forEach(e=>{if(v[e.id]!=null)e.value=v[e.id]})}
+function syncMeta(){
+  document.querySelectorAll('[data-m]').forEach(e=>e.textContent=$('t_'+e.dataset.m).value);
+  const fd=[$('t_doc').value,$('t_rev').value&&('Rev. '+$('t_rev').value),$('t_date').value].filter(Boolean).join(' · ')||CFG.title;
+  document.querySelectorAll('.footDoc').forEach(e=>e.textContent=fd);
+}
+function saveAll(){store.set(LS+'state',V);const mt={};META.forEach(k=>mt[k]=$(k).value);store.set(LS+'meta',mt)}
+function update(){readAll();syncMeta();try{render()}catch(err){console.error(err);toast('Check the inputs: a value could not be calculated.')}saveAll()}
+document.addEventListener('input',e=>{if(e.target.matches('[data-f],.tb input'))update()});
+document.addEventListener('change',e=>{if(e.target.matches('[data-f],.tb input'))update()});
+function setTab(tb){
+  if(!CFG.tabs[tb]) tb='calc'; tab=tb;
+  Object.entries(CFG.tabs).forEach(([k,id])=>{$(id).hidden=k!==tb;$('tab_'+k).setAttribute('aria-selected',String(k===tb))});
+  const land=(CFG.land||[]).includes(tb);
+  document.querySelector('.wrap').classList.toggle('wide',land);
+  $('pageStyle').textContent=land?'@page{size:A4 landscape;margin:8mm}':'';
+  $('hint').textContent=CFG.hints[tb]+(framed?' To print, open the downloaded .html file and press Print.':'');
+  try{localStorage.setItem(LS+'tab',tb)}catch(e){}
+  try{render()}catch(e){}
+}
+Object.keys(CFG.tabs).forEach(k=>$('tab_'+k).onclick=()=>setTab(k));
+
+/* ---------- logo (kept in this browser) ---------- */
+const LS_LOGO=LS+'logo';
+function applyLogo(src){
+  document.querySelectorAll('img.logo').forEach(i=>{i.src=src||window.SizeCalcBrand.src; i.hidden=false;});
+  document.querySelectorAll('.co-txt').forEach(e=>e.hidden=!!src);
+  document.querySelectorAll('.lg-rm').forEach(b=>b.hidden=!src);
+  document.querySelectorAll('.lg-up').forEach(b=>b.textContent=src?'Change logo':'Upload logo');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.lg-up')) $('logoFile').click();
+  if(e.target.closest('.lg-rm')){try{localStorage.removeItem(LS_LOGO)}catch(_){} applyLogo(null); toast('Engineering Tools logo restored');}
+});
+$('logoFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{const img=new Image();img.onload=()=>{
+      const k=Math.min(1,900/img.width,360/img.height), c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const url=c.toDataURL('image/png'); applyLogo(url);
+      try{localStorage.setItem(LS_LOGO,url)}catch(_){toast('Logo shown, but this browser could not keep it for next time.');return}
+      toast('Logo added');};
+    img.onerror=()=>toast('That file could not be read as an image. Use PNG, JPG, SVG or WebP.');
+    img.src=rd.result;};
+  rd.readAsDataURL(f);
+});
+applyLogo(null);
+try{const lg=localStorage.getItem(LS_LOGO); if(lg) applyLogo(lg); else if(window.parent!==window && window.parent.IPH_SUITE && window.parent.IPH_SUITE.getLogo) {const logo=window.parent.IPH_SUITE.getLogo(); if(logo&&logo.src)applyLogo(logo.src);}}catch(_){}
+
+/* ---------- export to PDF ---------- */
+const LIBS=['../assets/22.js','../assets/23.js'];
+function loadScript(u){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src===u))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+async function deliver(blob,name){
+  let dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads'); }catch(_){}
+  if(dl){ try{await dl.save({filename:name,data:blob}); toast('PDF saved');}catch(err){ toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here. Open the downloaded .html file to export.'); } return; }
+  if(!framed){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('PDF downloaded'); return; }
+  toast('PDF export is not available in this view. Open the downloaded .html file to export.');
+}
+const PGP={w:210,h:297,m:9,fmt:'a4',o:'portrait'}, PGL={w:297,h:210,m:8,fmt:'a4',o:'landscape'};
+async function capture(el,pg){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96);
+  const sc=Math.min(4,Math.floor(30000/W));
+  return window.html2canvas(el,{scale:sc,backgroundColor:'#FFFFFF',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(f.value||'');f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#344B70}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}td .pdfv{display:inline}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#FFFFFF!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+    }});
+}
+function addCanvas(pdf,canvas,pg,first,fit){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, pxPerMm=canvas.width/cw, sliceH=Math.floor(ch*pxPerMm);
+  if(fit&&canvas.height>sliceH&&canvas.height<=sliceH*1.25){
+    const k=sliceH/canvas.height, w=cw*k; if(!first) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(canvas,'PNG',pg.m+(cw-w)/2,pg.m,w,ch,undefined,'FAST'); return; }
+  for(let y=0,i=0;y<canvas.height;y+=sliceH,i++){
+    const h=Math.min(sliceH,canvas.height-y), c=document.createElement('canvas'); c.width=canvas.width; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#FFFFFF'; g.fillRect(0,0,c.width,h); g.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+    if(!(first&&i===0)) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(c,'PNG',pg.m,pg.m,cw,h/pxPerMm,undefined,'FAST');
+  }
+}
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function exportPdf(){
+  const btn=$('btnPdf'); if(btn.disabled) return; const lbl=btn.textContent; btn.disabled=true; btn.textContent='Preparing PDF…';
+  try{ await Promise.all(LIBS.map(loadScript)); if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    const pg=(CFG.land||[]).includes(tab)?PGL:PGP, canvas=await capture($(CFG.tabs[tab]),pg);
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:pg.o,unit:'mm',format:pg.fmt,compress:true});
+    addCanvas(pdf,canvas,pg,true,tab==='calc');
+    await deliver(pdf.output('blob'),safeName((($('t_doc').value||'').trim()||CFG.file)+(tab==='calc'?'':'_'+tab)));
+  }catch(err){ toast('PDF export needs an internet connection to load its tools. Try again when online.'); }
+  finally{ btn.disabled=false; btn.textContent=lbl; }
+}
+$('btnPdf').onclick=exportPdf;
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS+'theme',b.dataset.themeSet)});
+{const th=store.get(LS+'theme'); if(th&&th!=='auto') applyTheme(th);}
+const clone=o=>JSON.parse(JSON.stringify(o));
+$('btnReset').onclick=()=>{V=clone(EX);loadAll(V);if(typeof afterLoad==='function')afterLoad();update();toast('Example values restored')};
+{
+  const mt={...EX_META,...(store.get(LS+'meta')||{})}; META.forEach(k=>$(k).value=mt[k]==null?'':mt[k]);
+  const sv=store.get(LS+'state'); V={...clone(EX),...(sv&&typeof sv==='object'?sv:{})};
+  loadAll(V); if(typeof afterLoad==='function')afterLoad();
+  let tb0='calc'; try{tb0=localStorage.getItem(LS+'tab')||'calc'}catch(e){}
+  readAll(); syncMeta(); setTab(tb0); saveAll();
+}
+
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body>
+</html>

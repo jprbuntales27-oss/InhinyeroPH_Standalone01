@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en"><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script>
+<script>window.IPH_TOOL={"id": "vfd", "name": "LV & MV VFD Sizing", "slug": "vfd-sizing", "categoryName": "Equipment & motors"};</script>
+<script src="../assets/2.js"></script>
+<script src="../assets/6.js"></script>
+<script src="../assets/8.js"></script>
+<script src="../assets/20.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/19.js"></script>
+<script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="../assets/21.js";</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+<link rel="icon" type="image/png" href="../assets/4.png"><title>LV &amp; MV VFD Sizing | Engineering Tools</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+
+<style>
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. */
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#b5652b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#b5652b;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#e08a4c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#18364F; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#e08a4c; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-foot{display:contents}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+fieldset{align-content:start}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+.fv{display:inline-block;min-width:46px;text-align:right;padding:1px 6px;border-radius:3px}
+.fv.lo{background:var(--warn-bg);color:var(--warn)}
+.fv.hi{background:var(--ok-bg);color:var(--ok)}
+.src{color:var(--ink-2);font-size:11px}
+
+/* result */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.fails{display:flex;flex-wrap:wrap;gap:3px}
+#schedTbl td:first-child,#schedTbl td:nth-child(5),#schedTbl td:nth-child(4){white-space:nowrap}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+.ins-tag{display:inline-block;font:700 10.5px var(--f-body);letter-spacing:.05em;color:#FFFFFF;padding:2px 7px;border-radius:3px}
+
+/* size table */
+#sizeTbl tr.sel td{background:var(--sel);font-weight:600}
+#sizeTbl tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+#sizeTbl tr.na td{color:var(--ink-2)}
+#sizeTbl td.bad{color:var(--bad);font-weight:600}
+#sizeTbl td.ok{color:var(--ok)}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.signoff{display:grid;gap:6px}
+.f .ro .nx{font:500 11px var(--f-body);color:var(--ink-2);margin-left:8px}
+.lnkbtn{border:0;background:none;padding:0;font-size:11.5px;color:var(--copper);text-decoration:underline;cursor:pointer}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.selbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:end}
+.selbar .f{min-width:200px}
+.selhint{font-size:12px;color:var(--ink-2);padding-bottom:6px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.subh button{padding:3px 10px;font-size:11px}
+#sizeTbl tr.xtra{display:none}
+#sizeTbl.all tr.xtra{display:table-row}
+.peline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:6px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.peline .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.peline .pe-f{font-size:12px}
+.peline .pe-sel{font:700 15px var(--f-display);font-stretch:85%;color:var(--ink)}
+.peline .pe-man{font-size:11px;color:var(--copper);font-weight:600}
+.peline .pe-sel.bad{color:var(--bad)}
+.kpi .v.bad{color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.chain .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-right:4px}
+.chain .lk{display:grid;padding:3px 9px;border-radius:4px;border:1px solid var(--rule);min-width:0}
+.chain .lk small{font-size:9.5px;color:var(--ink-2);white-space:nowrap}
+.chain .lk b{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums}
+.chain .lk.ok{background:var(--ok-bg);border-color:transparent}.chain .lk.ok b{color:var(--ok)}
+.chain .lk.bad{background:var(--bad-bg);border-color:transparent}.chain .lk.bad b{color:var(--bad)}
+.chain .lk.warn{background:var(--warn-bg);border-color:transparent}.chain .lk.warn b{color:var(--warn)}
+.chain i{font-style:normal;font:700 15px var(--f-mono);color:var(--ink-2)}
+.chain .chip{margin-left:auto}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#FFFFFF;font-size:11px;text-align:center}
+.wrap.wide{max-width:1400px}
+.tagrow{display:flex;gap:6px;min-width:0}
+.tagrow select{flex:1 1 120px;min-width:0}
+.tagedit{display:flex;gap:6px;margin-top:6px;min-width:0}
+.tagedit input{flex:1 1 120px;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--copper);border-radius:4px;padding:5px 7px}
+.tagedit button{padding:4px 10px;white-space:nowrap}
+.tagmsg{font-size:11.5px;color:var(--bad);margin-top:3px}
+.tagrow button{padding:4px 10px;white-space:nowrap}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+.tb-meta .v span{font-size:12px}
+#schedTbl{font-size:11.5px}
+#schedTbl th{white-space:normal;vertical-align:bottom;font-size:10px}
+#schedTbl td{vertical-align:top}
+#schedTbl th,#schedTbl td{border:1px solid var(--rule)}
+#schedTbl thead th{border-bottom:1.5px solid var(--ink);background:var(--field)}
+#schedTbl th.grp{border-bottom:1px solid var(--rule)}
+#schedTbl td.n,#schedTbl td.nw{white-space:nowrap}
+#schedTbl td .src{white-space:normal}
+#schedTbl .fx{display:block;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+#schedTbl .fx.lo{color:var(--warn)}
+#schedTbl td .src{display:block;font-size:10px;line-height:1.25}
+#schedTbl tr.cur td{background:var(--sel)}
+#schedTbl th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+button.lnk{border:0;background:none;padding:0;font:700 12px var(--f-body);color:var(--navy);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+:root[data-theme="dark"] button.lnk{color:var(--copper)}
+.sched-notes{display:grid;gap:4px}
+.defs{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:12px}
+.defs dt{font:700 12px var(--f-mono);color:var(--copper)}
+.defs dd{margin:0;color:var(--ink-2)}
+ol.notes{padding-left:20px}
+#schedTbl .cable{font-weight:700;white-space:nowrap}
+#schedTbl tr.fail td{background:var(--bad-bg)}
+#schedTbl tr.fail td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+#schedTbl .cable.bad,#schedTbl td.badc .fx{color:var(--bad);font-weight:700}
+#schedTbl .lim{display:block;font-size:10px;white-space:nowrap}
+#schedTbl .lim.ok{color:var(--ok)}#schedTbl .lim.bad{color:var(--bad);font-weight:700}
+#schedTbl td.act{white-space:nowrap}
+#schedTbl td.act button{padding:3px 9px;font-size:11px}
+#schedTbl td.act button.ed{border-color:var(--navy);color:var(--navy)}
+:root[data-theme="dark"] #schedTbl td.act button.ed{color:var(--ink)}
+.dbbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.dbbar .f{min-width:150px;flex:1 1 150px}
+.dbbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dbadd{border:1.5px solid var(--copper);border-radius:6px;padding:10px 12px;display:grid;gap:8px;background:var(--copper-soft)}
+.dbform{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 10px}
+.dbgrp-h{font:700 13px var(--f-display);font-stretch:85%;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin:6px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dbsec-h{font:700 15px var(--f-display);font-stretch:85%;text-transform:uppercase;color:var(--copper);border-bottom:2px solid var(--copper);padding-bottom:2px;margin-top:8px}
+table.dbt{font-size:11.5px}
+table.dbt td,table.dbt th{padding:3px 6px}
+table.dbt th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+table.dbt td input{width:68px;font:500 11.5px var(--f-mono);padding:2px 4px;border:1px solid var(--copper);border-radius:3px;background:var(--paper);color:var(--ink)}
+table.dbt tr.ed td{background:var(--warn-bg)}
+table.dbt tr.ad td{background:var(--sel)}
+table.dbt tr.editing td{background:var(--copper-soft)}
+table.dbt td.act{white-space:nowrap}
+table.dbt td.act button{padding:2px 8px;font-size:11px}
+.mto td,.mto th{white-space:nowrap}
+.mto td.desc{white-space:normal;min-width:220px}
+.mto td.mto-sub{font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--copper);padding-top:10px}
+.ins-tag.pe-tag{background:#2e8b3e}
+.mto tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
+.mto tr.fail td{background:var(--bad-bg)}
+.bkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 16px;align-items:start}
+.chip.nv{background:var(--navy);color:var(--navy-ink)}
+.empty{padding:18px;border:1.5px dashed var(--rule);color:var(--ink-2);text-align:center;font-size:12.5px}
+td .del{padding:2px 8px;font-size:11px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:620px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  fieldset{grid-template-columns:1fr 1fr}
+  .desig{font-size:20px}
+  .sig{grid-template-columns:1fr}
+  .sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+/* ---------- PRINT: A4, colour exact, light tokens forced ---------- */
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+    --navy:#344B70; --copper:#b5652b; --copper-soft:#FFFFFF;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#b5652b; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#FFFFFF}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,td .del,th.del{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:10px}
+  .pb{break-before:page}
+  .res-label,#szSub,#schedSub,.sched-nh,.sched-nl{display:none!important}
+  .peline{padding:2px 8px;gap:2px 8px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .peline .src{font-size:6.8pt}
+  #calcSheet.sheet{gap:5px}
+  #calcSheet section{gap:3px}
+  .kpi{padding:2px 8px}
+  .res-head{padding:5px 12px 4px}
+  fieldset{padding:2px 8px 4px}
+  .peline .pe-f{font-size:7.8pt}
+  .peline .pe-sel{font-size:9.5pt}
+  .peline .lbl{font-size:6.5pt}
+  table.dbt{font-size:8pt}
+  table.dbt td,table.dbt th{padding:2px 4px}
+  table.dbt tr.ed td,table.dbt tr.ad td{background:transparent}
+  .dbgrp-h{font-size:9pt;break-after:avoid}
+  table.dbt{break-inside:auto}
+  table.dbt tr{break-inside:avoid}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  .chain{padding:3px 8px;gap:3px 6px}
+  .chain .lk{padding:1px 6px}
+  .chain .lk small{font-size:6.5pt}
+  .chain .lk b{font-size:8.5pt}
+  .chain .lbl{font-size:6.5pt}
+  .tb-co .co{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  #schedTbl .lim{font-size:7pt}
+  .tb-f span{font-size:8.6pt}
+  #schedTbl{font-size:6.6pt;table-layout:auto}
+  #schedTbl th{font-size:5.8pt;padding:2px 2px;letter-spacing:0}
+  #schedTbl td{padding:2px 2px}
+  #schedTbl td .src,#schedTbl .lim{font-size:5.5pt}
+  #schedTbl .ins-tag{font-size:5.6pt;padding:0 3px}
+  #schedSheet .tblwrap,#mtoSheet .tblwrap{overflow:visible}
+  table.mto{font-size:7.5pt}
+  table.mto td,table.mto th{padding:2px 4px}
+  .defs{font-size:7pt}.defs dt{font-size:7pt}
+  table.dbt{font-size:7pt}
+  .defs{font-size:8.5pt}.defs dt{font-size:8.5pt}
+  #schedTbl tr.cur td{background:transparent}
+  button.lnk{font-size:7pt;color:var(--ink);text-decoration:none}
+  #sizeTbl tr.xtra,#sizeTbl.all tr.xtra{display:none!important}
+  #sizeTbl{font-size:7.8pt}
+  .subh b{font-size:7.8pt}
+  .subh span{font-size:7.5pt}
+  .notes{font-size:8.5pt;gap:3px}
+  .nb-head{font-size:8pt}
+  .screen-only{display:none!important}
+  section,fieldset,.result,.tb,tr,.sig{break-inside:avoid}
+  #calcSheet section.selsec{break-inside:auto}
+  #calcSheet section.selsec .flags li,#calcSheet section.selsec .tblwrap{break-inside:avoid}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:1px 0;appearance:none;-webkit-appearance:none;font-size:9pt}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:3px 5px}
+  .groups{grid-template-columns:1fr 1fr;gap:8px}
+  fieldset{padding:5px 8px 7px;gap:3px 8px}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  .f input,.f select{font-size:8.6pt;padding:0}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .groups{gap:6px}
+  .gcol{gap:6px}
+  section{gap:6px}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input{font-size:15pt}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input{font-size:8.6pt}
+  .res-head{padding:8px 12px 6px}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:5px 8px}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}
+  .flags li{padding:2px 6px;font-size:7.2pt;line-height:1.3}
+  .print-note{font-size:7pt!important}
+  .f input,.f select{line-height:1.25}
+  #schedTbl td{font-size:8.5pt}
+  .desig{font-size:17pt}
+  .kpi .v{font-size:12pt}
+  .sh{padding:4px 8px}
+  .sh b{font-size:11pt}
+  .formula{font-size:7.6pt;padding:5px 8px;gap:1px}
+  .sig div{padding:4px 8px 18px;font-size:7pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  .sheet{gap:7px}
+  section{gap:4px}
+  td,th{padding:2px 5px}
+  #drTbl{font-size:7.9pt}
+  #drTbl td,#drTbl th{white-space:nowrap}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .tb-main{padding:6px 12px;gap:2px}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .s{font-size:7pt}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .res-label{font-size:7pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+
+.result.warn{border-color:var(--warn);background:var(--warn-bg)}
+.result.warn .stamp{color:var(--warn)}
+.legend-note{margin:4px 0 0;font-size:11.5px;color:var(--ink-2)}
+#refBody{display:grid;gap:8px}
+#hTbl td:first-child,#cTbl td:first-child,#drTbl td:first-child{font-weight:500}
+@media print{#hTbl,#cTbl{font-size:7.6pt}#hTbl td,#hTbl th,#cTbl td,#cTbl th,#drTbl td,#drTbl th,#sizeTbl td,#sizeTbl th{padding:1px 5px}#calcSheet.sheet{display:block}#calcSheet.sheet>*+*{margin-top:3px}#calcSheet .sh{padding:2px 8px}#calcSheet .res-head{padding:4px 12px 3px}#calcSheet .chain{padding:2px 8px}tr.px{display:none!important}#calcSheet td,#calcSheet th{line-height:1.2}#calcSheet .flags li{line-height:1.2}.kpi .s{white-space:nowrap}.fv{padding:0 6px}.chip{padding:1px 5px;font-size:6.4pt}.subh{padding-bottom:1px}#calcSheet .foot{padding-top:2px}}
+</style>
+<style id="suite-css">@media screen{html:root{--ground:#FFFFFF;--paper:#FFFFFF;--ink:#344B70;--ink-2:#596579;--rule:#E5E7EB;--field:#FFFFFF;--navy:#344B70;--copper:#344B70;--copper-soft:#DCE8F8;--f-display:"Segoe UI",system-ui,sans-serif;--f-body:"Segoe UI",system-ui,sans-serif;--f-mono:Consolas,monospace;color-scheme:light}html:root[data-theme="dark"]{--ground:#121618;--paper:#1A1F22;--ink:#F1F4F5;--ink-2:#C2CBD0;--rule:#2F383D;--field:#242B2F;--navy:#242B2F;--copper:#2BB8AF;--copper-soft:#12302F;color-scheme:dark}body{background:var(--ground);color:var(--ink)}.wrap{max-width:1280px}.sheet{border-radius:12px;box-shadow:0 8px 24px #00000012}.sh{border-radius:6px}.f input,.f select,button{border-radius:8px}.bar.noprint,.tabs.noprint,.sizecalc-tool-header{display:none!important}fieldset{border-radius:10px}.tb{border-radius:8px;overflow:hidden}h1{font-stretch:normal}} </style><link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a><div class="iph-tool-label">LV &amp; MV VFD Sizing</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details><button class="iph-theme" type="button" aria-label="Switch color theme">◐</button></div></div>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint"></div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnPdf" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnAllPdf" class="pri" type="button" title="VFD schedule, then every drive's calculation sheet">Export full report</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCalc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tabSched" aria-selected="false">VFD schedule <span class="cnt" id="schedCount"></span></button>
+    <button type="button" role="tab" id="tabRef" aria-selected="false">Reference data</button>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · VFD sizing</div>
+        <h1>LV &amp; MV VFD Sizing Calculation</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-E-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Drive data</b><span>Design inputs</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Drive</legend>
+            <div class="f wide"><label for="tagSel">VFD tag</label>
+              <div class="tagrow"><input id="tag" type="hidden"><select id="tagSel" aria-label="VFD tag"></select><button type="button" id="btnRen" class="noprint">Rename</button><button type="button" id="btnNew" class="noprint">+ New</button></div>
+              <div class="tagedit noprint" id="tagEd" hidden><input id="tagEdit" aria-label="VFD tag name" maxlength="40"><button type="button" id="tagOk" class="pri">Add</button><button type="button" id="tagCancel">Cancel</button></div>
+              <div class="tagmsg noprint" id="tagMsg" hidden></div>
+            </div>
+            <div class="f wide"><label for="src">Fed from</label><input id="src" placeholder="e.g. SWGR-01 / MCC-01"></div>
+            <div class="f wide"><label for="desc">Driven equipment</label><input id="desc" placeholder="e.g. P-101A cooling water pump"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Voltage class &amp; motor</legend>
+            <div class="f"><label for="vclass">Voltage class</label><select id="vclass"><option value="LV">Low voltage</option><option value="MV">Medium voltage</option></select></div>
+            <div class="f"><label for="kv">System voltage (kV)</label><select id="kv"></select></div>
+            <div class="f"><label for="kw">Motor power (kW)</label><input id="kw" type="number" step="any" min="0"></div>
+            <div class="f"><label for="fla">Nameplate FLA (A)</label><input id="fla" type="number" step="any" min="0" placeholder="blank = estimate"></div>
+            <div class="f"><label for="eff">Motor efficiency</label><input id="eff" type="number" step="0.001" min="0.5" max="1"></div>
+            <div class="f"><label for="pf">Motor power factor</label><input id="pf" type="number" step="0.01" min="0.3" max="1"></div>
+            <div class="f wide"><label>Motor current used</label><div class="ro" id="flaOut" aria-live="polite"></div></div>
+          </fieldset>
+          <fieldset>
+            <legend>Load &amp; drive duty</legend>
+            <div class="f wide"><label for="ltype">Load type</label><select id="ltype"><option value="VT">Variable torque (pumps, fans)</option><option value="CT">Constant torque (conveyors, extruders, mixers, compressors)</option><option value="CP">Constant power (winders, some machine tools)</option></select></div>
+            <div class="f"><label for="duty">Drive duty rating</label><select id="duty"><option value="ND">Normal (ND)</option><option value="HD">Heavy (HD)</option></select></div>
+            <div class="f"><label>Drive overload</label><div class="ro" id="olOut"></div></div>
+            <div class="f"><label for="olreq">Required overload (%)</label><input id="olreq" type="number" step="5" min="100"></div>
+            <div class="f"><label for="olt">Overload duration (s)</label><input id="olt" type="number" step="5" min="0"></div>
+            <div class="f"><label for="margin">Design margin (%)</label><input id="margin" type="number" step="1" min="0"></div>
+            <div class="f"><label for="nmin">Min. operating speed (%)</label><input id="nmin" type="number" step="5" min="0" max="100"></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Site derating</legend>
+            <div class="f"><label for="alt">Altitude (m)</label><input id="alt" type="number" step="50" min="0"></div>
+            <div class="f"><label for="ta">Ambient temp. (°C)</label><input id="ta" type="number" step="1"></div>
+            <div class="f"><label for="tr">Drive rated at (°C)</label><select id="tr"><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option></select></div>
+            <div class="f"><label for="tder">Derating (% per °C)</label><input id="tder" type="number" step="0.1" min="0"></div>
+            <div class="f" data-show="lv"><label for="fsw">Carrier frequency</label><select id="fsw"><option value="2">2 kHz</option><option value="4">4 kHz (base)</option><option value="8">8 kHz</option><option value="12">12 kHz</option><option value="16">16 kHz</option></select></div>
+            <div class="f" data-show="lv"><label for="kfo">Carrier factor override</label><input id="kfo" type="number" step="0.01" min="0.3" max="1" placeholder="manufacturer value"></div>
+            <div class="f"><label for="effd">Drive efficiency</label><input id="effd" type="number" step="0.001" min="0.8" max="1"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Harmonics · IEEE 519-2022</legend>
+            <div class="f"><label for="vpcc">PCC voltage (kV)</label><input id="vpcc" type="number" step="any" min="0"></div>
+            <div class="f"><label for="isc">I<sub>SC</sub> at PCC (kA)</label><input id="isc" type="number" step="any" min="0" placeholder="blank = not assessed"></div>
+            <div class="f wide"><label for="il">Demand load current I<sub>L</sub> at PCC (A)</label><input id="il" type="number" step="any" min="0" placeholder="blank = this drive only"></div>
+            <div class="f wide"><label for="mit">Harmonic mitigation</label><select id="mit"></select></div>
+          </fieldset>
+          <fieldset>
+            <legend>Motor cable</legend>
+            <div class="f"><label for="len">Cable length (m)</label><input id="len" type="number" step="5" min="0"></div>
+            <div class="f"><label for="invd">Inverter-duty motor?</label><select id="invd"><option value="yes">Yes · MG1 Pt. 31</option><option value="no">No · standard</option></select></div>
+            <div class="f" data-show="lv"><label for="trise">Output rise time (µs)</label><input id="trise" type="number" step="0.05" min="0.02"></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Derating factors</b><span id="drSub"></span></div>
+      <div class="tblwrap"><table id="drTbl"></table></div>
+    </section>
+
+    <section class="selsec">
+      <div class="sh"><b>3 · Selected drive</b><span id="resSub">Smallest standard rating meeting all checks</span></div>
+      <div class="selbar noprint">
+        <div class="f"><label for="dsel">Drive rating</label><select id="dsel"></select></div>
+        <span class="selhint" id="selHint"></span>
+      </div>
+      <div id="result"></div>
+      <div class="subh"><b>Rating selection summary</b><span id="szSub"></span><button type="button" id="btnAll" class="noprint">Show all ratings</button></div>
+      <div class="tblwrap"><table id="sizeTbl"></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>4 · Harmonics at the PCC</b><span>IEEE 519-2022 screening</span></div>
+      <div class="tblwrap"><table id="hTbl"></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>5 · Motor cable &amp; output filter</b><span>Reflected-wave voltage stress</span></div>
+      <div class="tblwrap"><table id="cTbl"></table></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <div class="signoff"><div class="foot"><span id="footDoc"></span><span>Screening calculation. Confirm the final selection against the drive manufacturer's rating tables.</span></div></div>
+
+    <section class="screen-only" id="methSec">
+      <div class="sh"><b>6 · Method &amp; basis</b><span>Not included in the PDF</span></div>
+      <div class="formula" id="formula"></div>
+      <div class="nb-head">Sizing basis</div>
+      <ul class="notes">
+        <li><b>Size on current, not kW.</b> The drive must carry the motor full-load current continuously after site derating, and the application overload within its overload rating. Motor FLA is the nameplate value; if left blank it is estimated as P / (√3 · V · η · cos φ).</li>
+        <li><b>Duty rating:</b> Normal duty allows 110 % of rated current for 60 s; heavy duty allows 150 % for 60 s. Variable-torque loads are normally sized on normal duty because torque falls with the square of speed. Constant-torque and constant-power loads usually need heavy duty.</li>
+        <li><b>Overload longer than 60 s</b> is treated as continuous, so the drive's derated continuous current must cover it. This is conservative.</li>
+        <li><b>Design margin</b> is applied to both the continuous and the overload current.</li>
+        <li><b>Standard ratings:</b> LV drive ratings follow the preferred motor kW series with typical 4-pole motor currents at 400 V, scaled inversely with voltage. MV ratings use I = P / (√3 · V · 0.835). These are generic guide currents; every manufacturer's frame currents differ, so check the final frame in the supplier's table.</li>
+        <li><b>Heavy-duty frames:</b> a heavy-duty rating at a given kW is usually the same hardware as the next larger normal-duty frame.</li>
+      </ul>
+      <div class="nb-head">Derating</div>
+      <ul class="notes">
+        <li><b>Altitude:</b> 1 % per 100 m above 1000 m, the usual manufacturer rule (IEC 61800-2 service conditions end at 1000 m). Above 4000 m consult the manufacturer; MV drives also need insulation clearance checks above 1000 m.</li>
+        <li><b>Ambient:</b> a percentage per °C above the drive's rated ambient. Defaults are 1.0 % per °C for LV and 1.5 % per °C for MV; replace with the manufacturer's value. No credit is taken below rated ambient.</li>
+        <li><b>Carrier frequency (LV only):</b> indicative factors 1.00 up to 4 kHz, 0.90 at 8 kHz, 0.80 at 12 kHz, 0.70 at 16 kHz. Actual factors depend on frame size; enter the manufacturer's factor in the override field. MV drives run at a fixed, topology-dependent switching frequency, so no carrier factor is applied.</li>
+      </ul>
+      <div class="nb-head">Harmonics</div>
+      <ul class="notes">
+        <li><b>Current distortion:</b> the typical TDD figure for the chosen rectifier or filter is taken as the drive's current THD. With I<sub>L</sub> blank the drive is treated as the only load at the PCC; when you enter the installation's maximum demand load current, TDD = THD<sub>i</sub> × I<sub>1,drive</sub> / I<sub>L</sub>.</li>
+        <li><b>Limit:</b> IEEE 519-2022 current distortion table for the PCC voltage, selected by I<sub>SC</sub> / I<sub>L</sub>.</li>
+        <li><b>Voltage distortion</b> is a rough estimate for multi-pulse diode rectifiers only: THD<sub>v</sub> ≈ THD<sub>i</sub> × (I<sub>1</sub> / I<sub>SC</sub>) × h, with h the dominant harmonic order (6, 12 or 18). It is not estimated for filters or active front ends.</li>
+        <li><b>Screening only.</b> IEEE 519 applies to the whole installation at the PCC, including individual harmonic limits. Confirm with a harmonic study.</li>
+      </ul>
+      <div class="nb-head">Motor cable</div>
+      <ul class="notes">
+        <li><b>Reflected wave (LV):</b> DC bus ≈ 1.35 × V<sub>LL</sub>. Critical cable length l<sub>c</sub> = t<sub>r</sub> × 150 m/µs ÷ 2. Peak terminal voltage ≈ V<sub>dc</sub> × (1 + 0.9 × min(1, L / l<sub>c</sub>)).</li>
+        <li><b>Motor withstand:</b> inverter-duty motors per NEMA MG1 Part 31: 3.1 × rated voltage up to 600 V, 2.04 × rated voltage above 600 V. Standard motors up to 600 V: 1000 V peak (NEMA MG1 Part 30). IEC motors: check against IEC TS 60034-25 instead.</li>
+        <li><b>Filter guide:</b> dV/dt filter when the estimated peak exceeds the motor withstand, or beyond 150 m; sine filter beyond 300 m. Drive manufacturers also set a maximum motor cable length per frame.</li>
+        <li><b>MV drives:</b> output voltage stress depends on topology (cascaded H-bridge, NPC, and so on), so no peak is estimated. Agree motor insulation, cable length and output filter with the drive and motor manufacturers.</li>
+        <li><b>Not covered:</b> input protection and cable sizing, braking, bypass, enclosure and cooling design, EMC, torsional analysis.</li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="sheet" id="schedSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">VFD schedule · LV &amp; MV drives</div>
+        <h1>VFD Sizing Summary Sheet</h1>
+      </div>
+      <div class="tb-meta">
+        <label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div>
+        <label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div>
+        <label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div>
+        <label>Date</label><div class="v"><span class="mono" data-m="date"></span></div>
+        <label>Status</label><div class="v"><span data-m="status"></span></div>
+      </div>
+      <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div>
+      <div class="tb-f"><label>Checked</label><span data-m="chk"></span></div>
+      <div class="tb-f"><label>Approved</label><span data-m="appr"></span></div>
+      <div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+    <section>
+      <div class="sh"><b>VFD schedule</b><span id="schedSub"></span></div>
+      <div class="tblwrap"><table id="schedTbl"></table></div>
+      <div class="sched-notes">
+        <div class="nb-head sched-nh">Notes</div>
+        <ol class="notes sched-nl">
+          <li>k total = k altitude × k ambient × k carrier. Required drive current is the governing continuous or overload demand divided by k total.</li>
+          <li>Drive rated current is a generic guide value for the standard kW rating at the system voltage. Confirm the frame against the manufacturer's current table.</li>
+          <li>TDD is a screening figure from typical rectifier data, compared with the IEEE 519-2022 limit for the PCC. A dash means no short-circuit current was entered.</li>
+          <li>Rows highlighted red have no rating that meets the criteria, or a manually chosen rating that is too small.</li>
+        </ol>
+      </div>
+      <div class="foot"><span class="footDocX"></span></div>
+    </section>
+  </article>
+
+  <article class="sheet" id="refSheet" hidden>
+    <div class="sh"><b>Reference data</b><span id="refSub"></span></div>
+    <div id="refBody"></div>
+  </article>
+</div>
+<style id="pageStyle"></style>
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+
+<script>
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+               set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const num=x=>{const n=parseFloat(x);return isFinite(n)?n:NaN};
+const fmt=(x,d=1)=>isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const amp=x=>!isFinite(x)?'—':x>=100?fmt(x,0):x>=10?fmt(x,1):fmt(x,2);
+
+/* ---------- reference data ---------- */
+const LVV=[0.208,0.22,0.23,0.24,0.38,0.4,0.415,0.44,0.46,0.48,0.575,0.6,0.69];
+const MVV=[2.3,2.4,3.3,4.16,6,6.6,10,11,13.8];
+/* preferred kW series with typical 4-pole motor current at 400 V (guide values) */
+const LVS=[[0.37,1.1],[0.55,1.5],[0.75,1.9],[1.1,2.7],[1.5,3.6],[2.2,4.9],[3,6.5],[4,8.5],[5.5,11.5],[7.5,15.5],[11,22],[15,29],[18.5,35],[22,41],[30,55],[37,66],[45,80],[55,97],[75,132],[90,160],[110,195],[132,230],[160,280],[200,350],[250,430],[315,540],[355,610],[400,690],[500,850],[560,950],[630,1060],[710,1190],[800,1346],[900,1518],[1000,1673]];
+const MVKW=[200,250,315,355,400,450,500,560,630,710,800,900,1000,1120,1250,1400,1600,1800,2000,2240,2500,2800,3150,3550,4000,4500,5000,5600,6300,7100,8000,9000,10000,11200,12500,14000,16000,18000,20000];
+const MV_EP=0.835;
+const FSW={2:1,4:1,8:0.9,12:0.8,16:0.7};
+const MIT=[
+ {id:'6p',  lab:'6-pulse diode rectifier, no reactor',tdd:35,dpf:0.95,h:6},
+ {id:'6p3', lab:'6-pulse + 3% AC line reactor',tdd:30,dpf:0.96,h:6},
+ {id:'6p5', lab:'6-pulse + 5% AC line reactor',tdd:28,dpf:0.96,h:6},
+ {id:'6pdc',lab:'6-pulse + DC link choke',tdd:30,dpf:0.96,h:6},
+ {id:'12p', lab:'12-pulse rectifier (phase-shifting transformer)',tdd:12,dpf:0.97,h:12},
+ {id:'18p', lab:'18-pulse rectifier',tdd:7,dpf:0.97,h:18},
+ {id:'24p', lab:'24-pulse or higher rectifier (MV multi-winding transformer)',tdd:4,dpf:0.97,h:24},
+ {id:'pf',  lab:'Tuned passive harmonic filter',tdd:8,dpf:0.98,h:0},
+ {id:'afe', lab:'Active front end (AFE) / active filter',tdd:4,dpf:1,h:0}];
+const TDDLIM=[
+ {max:69, lab:'120 V to 69 kV', b:[[20,5],[50,8],[100,12],[1000,15],[Infinity,20]]},
+ {max:161,lab:'Above 69 kV to 161 kV', b:[[20,2.5],[50,4],[100,6],[1000,7.5],[Infinity,10]]},
+ {max:Infinity,lab:'Above 161 kV', b:[[25,1.5],[50,2.5],[Infinity,3.75]]}];
+const VLIM=[{max:1,lab:'V ≤ 1.0 kV',ind:5,thd:8},{max:69,lab:'1 kV < V ≤ 69 kV',ind:3,thd:5},{max:161,lab:'69 kV < V ≤ 161 kV',ind:1.5,thd:2.5},{max:Infinity,lab:'V > 161 kV',ind:1,thd:1.5}];
+const LOAD={VT:'Variable torque',CT:'Constant torque',CP:'Constant power'};
+
+function series(v){
+  const kV=num(v.kv);
+  return v.vclass==='MV' ? MVKW.map(k=>({kw:k,I:k/(Math.sqrt(3)*kV*MV_EP)}))
+                         : LVS.map(([k,i])=>({kw:k,I:i*0.4/kV}));
+}
+
+/* ---------- calculation (pure: values in, results out) ---------- */
+function calc(v){
+  const mv=v.vclass==='MV', kV=num(v.kv), P=num(v.kw);
+  const eff=num(v.eff)>0?num(v.eff):0.95, pf=num(v.pf)>0?num(v.pf):0.86;
+  const flaEst=P>0&&kV>0?P/(Math.sqrt(3)*kV*eff*pf):NaN;
+  const flaGiven=num(v.fla)>0, fla=flaGiven?num(v.fla):flaEst;
+  const olD=v.duty==='HD'?150:110;
+  const olR=num(v.olreq)>=100?num(v.olreq):100, olT=num(v.olt)>=0?num(v.olt):60;
+  const m=(num(v.margin)>0?num(v.margin):0)/100;
+  /* derating */
+  const alt=num(v.alt)>0?num(v.alt):0, ta=isFinite(num(v.ta))?num(v.ta):40, tr=num(v.tr)||40;
+  const dT=num(v.tder)>=0?num(v.tder):(mv?1.5:1);
+  const kalt=alt>1000?Math.max(0,1-0.01*(alt-1000)/100):1;
+  const ktemp=ta>tr?Math.max(0,1-dT/100*(ta-tr)):1;
+  const kfoOn=!mv&&num(v.kfo)>0&&num(v.kfo)<=1;
+  const kfsw=mv?1:kfoOn?num(v.kfo):(FSW[v.fsw]??1);
+  const k=kalt*ktemp*kfsw;
+  /* demand */
+  const Icont=fla*(1+m), Iol=fla*olR/100*(1+m), long=olT>60&&olR>100;
+  const needOl=long?Iol:Iol/(olD/100);
+  const need=Math.max(Icont,needOl), gov=needOl>Icont?(long?'overload held longer than 60 s':'overload'):'continuous';
+  const Ireq=k>0?need/k:NaN;
+  const rows=series(v).map(r=>{const Id=r.I*k, cOk=Id>=Icont-1e-9, oOk=(long?Id:Id*olD/100)>=Iol-1e-9;
+    return {...r,Id,cOk,oOk,ok:cOk&&oOk,util:Id>0?Icont/Id*100:NaN,olCap:Id*olD/100};});
+  const valid=P>0&&kV>0&&fla>0&&k>0;
+  const auto=valid?rows.find(r=>r.ok):null;
+  const manual=v.dsel&&v.dsel!=='auto'?rows.find(r=>String(r.kw)===String(v.dsel)):null;
+  const pick=manual||auto, driveOk=!!(pick&&pick.ok&&valid);
+  /* input side */
+  const effd=num(v.effd)>0&&num(v.effd)<=1?num(v.effd):(mv?0.965:0.97);
+  const mit=MIT.find(x=>x.id===v.mit)||MIT[1], thd=mit.tdd/100;
+  const Pin=P/(eff*effd), I1=Pin/(Math.sqrt(3)*kV*mit.dpf), Irms=I1*Math.sqrt(1+thd*thd);
+  const loss=P/eff*(1/effd-1), kvaOut=pick?Math.sqrt(3)*kV*pick.I:NaN;
+  /* harmonics */
+  const vp=num(v.vpcc)>0?num(v.vpcc):kV, isc=num(v.isc);
+  const I1p=I1*kV/vp, ilGiven=num(v.il)>0, ilLow=ilGiven&&num(v.il)<I1p*0.999;
+  const IL=ilGiven&&!ilLow?num(v.il):I1p;
+  const H={on:isc>0&&valid,vp,isc,I1p,IL,ilGiven,ilLow,mit};
+  if(H.on){
+    H.ratio=isc*1000/IL;
+    const tb=TDDLIM.find(t=>vp<=t.max); H.band=tb.lab; H.lim=tb.b.find(b=>H.ratio<b[0])[1];
+    H.tdd=mit.tdd*I1p/IL; H.ok=H.tdd<=H.lim+1e-9;
+    const vl=VLIM.find(t=>vp<=t.max); H.vband=vl.lab; H.vlim=vl.thd;
+    H.thdv=mit.h?mit.tdd*(I1p/(isc*1000))*mit.h:NaN; H.vok=isFinite(H.thdv)?H.thdv<=vl.thd:null;
+  }
+  /* motor cable */
+  const L=num(v.len)>0?num(v.len):0, invd=v.invd!=='no', C={L,invd,mv};
+  if(!mv){
+    C.tr=num(v.trise)>0?num(v.trise):0.1; C.lc=C.tr*150/2; C.vdc=1.35*kV*1000;
+    C.vpk=C.vdc*(1+0.9*Math.min(1,L/C.lc));
+    C.vlim=invd?(kV<=0.6?3.1:2.04)*kV*1000:(kV<=0.6?1000:null);
+    C.limSrc=invd?(kV<=0.6?'NEMA MG1 Pt. 31 · 3.1 × rated V':'NEMA MG1 Pt. 31 · 2.04 × rated V'):(kV<=0.6?'NEMA MG1 Pt. 30 · 1000 V':'Standard motor above 600 V: no general limit');
+    C.over=C.vlim==null?true:C.vpk>C.vlim;
+    C.filter=L>300?'Sine-wave filter':C.over?'dV/dt filter':L>150?'dV/dt filter':'None required';
+    C.why=L>300?'cable longer than 300 m':C.over?(C.vlim==null?'standard motor on a supply above 600 V':'estimated peak exceeds motor withstand'):L>150?'cable longer than 150 m':'estimated peak within motor withstand';
+  } else {
+    C.filter=invd?'Per drive topology':'Sine-wave filter or manufacturer review';
+    C.why=invd?'agree with drive and motor manufacturers':'standard-insulation motor on an MV drive';
+  }
+  /* flags */
+  const F=[], w=t=>F.push({t}), i=t=>F.push({t,info:true});
+  if(!valid) w('Enter motor power, system voltage and a motor current to size the drive.');
+  if(valid&&!auto) w(mv?'No standard MV rating covers this demand. Review the voltage level or the derating conditions.':'No standard LV rating covers this demand. Consider a medium-voltage drive or parallel power modules.');
+  if(manual&&!manual.ok) w(`The manually selected ${manual.kw} kW rating does not meet the criteria.${auto?` The smallest suitable rating is ${auto.kw} kW.`:''}`);
+  if(!flaGiven&&valid) i(`Motor FLA is estimated from kW, efficiency and power factor (${amp(flaEst)} A). Use the nameplate value for the final selection.`);
+  if(flaGiven&&isFinite(flaEst)&&(fla>flaEst*1.25||fla<flaEst*0.8)) w(`Nameplate FLA (${amp(fla)} A) differs from the kW-based estimate (${amp(flaEst)} A) by more than 20 %. Check the voltage, kW and FLA entries.`);
+  if(v.ltype!=='VT'&&v.duty==='ND') w(`${LOAD[v.ltype]} loads normally need a heavy-duty rating. Normal duty offers only 110 % for 60 s.`);
+  if(v.ltype==='VT'&&v.duty==='HD') i('Variable-torque loads are normally sized on normal duty; heavy duty gives a larger drive than needed.');
+  if(long) w(`The ${fmt(olR,0)} % overload lasts ${fmt(olT,0)} s, beyond the 60 s overload window, so it is treated as continuous current.`);
+  if(alt>4000) w('Altitude is above 4000 m. Consult the manufacturer; the linear derating rule no longer applies.');
+  else if(alt>1000&&mv) i('Above 1000 m, MV drives also need insulation and clearance derating. Confirm with the manufacturer.');
+  if(ta>tr+10) w(`Ambient ${fmt(ta,0)} °C is more than 10 °C above the drive's rated ambient. Most drives are not rated to run there; provide cooling or an air-conditioned room.`);
+  if(!mv&&!kfoOn&&P>90&&(+v.fsw)>8) w('Carrier frequencies above 8 kHz are often not available on drives larger than about 90 kW. Check the manufacturer data.');
+  if(!mv&&kV<=0.24&&P>110) w('Drives above about 110 kW are uncommon at 208 to 240 V. Check availability or use a higher voltage.');
+  if(mv&&P>0&&P<200) w('Motors below about 200 kW are unusual at medium voltage. Check the voltage class.');
+  if(!mv&&P>=630) i('At this power an MV drive is often more economical than LV. Compare both options.');
+  if(pick&&P>0&&pick.kw>=P*2) i(`The drive rating (${pick.kw} kW) is at least twice the motor power. Check motor overload protection settings and the drive's minimum motor current.`);
+  if(v.ltype==='CT'&&num(v.nmin)<50) w(`Constant-torque operation down to ${fmt(num(v.nmin)||0,0)} % speed: a self-ventilated motor loses cooling at low speed. Specify forced ventilation or derate the motor.`);
+  if(v.ltype==='CP') i('Constant-power loads run in field weakening above base speed. Check the motor breakdown torque at maximum speed.');
+  if(H.on&&!H.ok) w(`Estimated TDD ${fmt(H.tdd,1)} % exceeds the IEEE 519 limit of ${fmt(H.lim,1)} %. Select a lower-distortion front end or add filtering.`);
+  if(H.on&&H.vok===false) w(`Estimated voltage THD ${fmt(H.thdv,1)} % exceeds the ${fmt(H.vlim,1)} % limit at the PCC.`);
+  if(H.ilLow) w('The entered load current I_L is lower than this drive\'s own input current, so the drive current is used instead.');
+  if(!(isc>0)) i('Enter the short-circuit current at the PCC to screen harmonics against IEEE 519.');
+  if(!mv&&C.filter!=='None required') w(`${C.filter} recommended at the drive output: ${C.why}.`);
+  if(mv&&!invd) w('Standard-insulation motor on an MV drive: a sine-wave output filter or a manufacturer insulation review is normally required.');
+  if(mv&&L>200) w('Motor cable longer than 200 m on an MV drive: confirm the permitted length and any output filter with the drive manufacturer.');
+  if(P>=100) i('Motors of about 100 kW and above: specify an insulated non-drive-end bearing or shaft grounding against bearing currents (IEC TS 60034-25).');
+  i('Use symmetrical shielded VFD cable for the motor circuit and observe the drive manufacturer\'s maximum cable length.');
+  const status=!driveOk?'fail':(F.some(f=>!f.info)?'warn':'ok');
+  return {mv,kV,P,eff,pf,fla,flaEst,flaGiven,olD,olR,olT,m,alt,ta,tr,dT,kalt,ktemp,kfsw,kfoOn,k,Icont,Iol,long,need,gov,Ireq,rows,auto,manual,pick,driveOk,valid,
+          effd,mit,Pin,I1,Irms,loss,kvaOut,H,C,F,status};
+}
+/* ---------- state ---------- */
+const today=new Date().toISOString().slice(0,10);
+const PROJ=['t_proj','t_co','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const CIRC=['tag','src','desc','vclass','kv','kw','fla','eff','pf','ltype','duty','olreq','olt','margin','nmin','alt','ta','tr','tder','fsw','kfo','effd','vpcc','isc','il','mit','len','invd','trise','dsel'];
+const FIELDS=[...PROJ,...CIRC];
+const EXAMPLE={t_proj:'',t_co:'',t_doc:'',t_rev:'A',t_date:today,t_status:'Issued for Review',t_prep:'JRB',t_chk:'',t_appr:'',t_disc:'Electrical',
+  tag:'VFD-101A',src:'MCC-01',desc:'P-101A cooling water pump',vclass:'LV',kv:'0.48',kw:'110',fla:'165',eff:'0.95',pf:'0.86',ltype:'VT',duty:'ND',olreq:'110',olt:'60',margin:'10',nmin:'30',
+  alt:'0',ta:'45',tr:'40',tder:'1',fsw:'4',kfo:'',effd:'0.97',vpcc:'13.8',isc:'25',il:'250',mit:'6p3',len:'80',invd:'yes',trise:'0.1',dsel:'auto'};
+const LS_IN='vfd-sizing-inputs-v1', LS_C='vfd-sizing-drives-v1', LS_TH='vfd-sizing-theme-v1', LS_TAB='vfd-sizing-tab';
+const pickK=(o,keys)=>{const r={};keys.forEach(k=>{if(o&&o[k]!=null)r[k]=o[k]});return r};
+const uid=()=>Math.random().toString(36).slice(2,10);
+let circuits=[], curId=null, tab='calc', showAll=false, last=null;
+const curC=()=>circuits.find(c=>c.id===curId);
+const vals=()=>Object.fromEntries(CIRC.map(f=>[f,$(f).value]));
+
+function fillSel(id,items,keep){const el=$(id),old=keep??el.value;el.innerHTML=items.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');if(items.some(([v])=>String(v)===String(old)))el.value=old;}
+function refreshOptions(){
+  const mv=$('vclass').value==='MV';
+  fillSel('kv',(mv?MVV:LVV).map(x=>[String(x),String(x)]));
+  fillSel('mit',MIT.map(x=>[x.id,`${x.lab} · ~${x.tdd}% TDD`]));
+  document.querySelectorAll('[data-show="lv"]').forEach(e=>e.hidden=mv);
+}
+function refreshDsel(){
+  const v=vals();
+  fillSel('dsel',[['auto','Auto (smallest suitable)'],...series(v).map(r=>[String(r.kw),`${r.kw} kW · ${amp(r.I)} A`])]);
+}
+function load(o){FIELDS.forEach(f=>{if(o[f]==null)return; if(f==='vclass'){$(f).value=o[f];refreshOptions();return} if(f==='dsel')return; $(f).value=o[f]});
+  refreshOptions(); if(o.kv!=null)$('kv').value=o.kv; if(o.mit!=null)$('mit').value=o.mit; refreshDsel(); $('dsel').value=o.dsel||'auto'; if(!$('dsel').value)$('dsel').value='auto';}
+function save(){
+  store.set(LS_IN,Object.fromEntries(PROJ.map(f=>[f,$(f).value])));
+  const c=curC(); if(c) c.v=vals();
+  store.set(LS_C,{cur:curId,list:circuits.map(c=>({id:c.id,v:c.v}))});
+}
+
+/* ---------- render ---------- */
+const chip=(ok,t,f)=>`<span class="chip ${ok===null?'na':ok?'ok':'bad'}">${ok===null?(t||'n/a'):ok?(t||'OK'):(f||'Fail')}</span>`;
+function designation(r,v){return r.pick?`${r.pick.kw} kW ${v.duty} VFD · ${v.kv} kV · ${amp(r.pick.I)} A`:'No suitable rating';}
+function render(){
+  const v=vals(), r=calc(v); last=r;
+  $('flaOut').innerHTML=r.fla>0?`${amp(r.fla)} A<span class="nx">${r.flaGiven?`nameplate · estimate ${amp(r.flaEst)} A`:'estimated from kW, η, cos φ'}</span>`:'—';
+  $('olOut').innerHTML=`${r.olD} %<span class="nx">for 60 s</span>`;
+  /* 2 derating */
+  const fv=x=>`<span class="fv ${x<1?'lo':'hi'}">${fmt(x,3)}</span>`;
+  $('drSub').textContent=`k total = ${fmt(r.k,3)}`;
+  $('drTbl').innerHTML=`<thead><tr><th>Factor</th><th>Condition</th><th class="n">Value</th><th>Basis</th></tr></thead><tbody>
+    <tr><td>Altitude, k<sub>alt</sub></td><td>${fmt(r.alt,0)} m above sea level</td><td class="n">${fv(r.kalt)}</td><td class="src">1 % per 100 m above 1000 m</td></tr>
+    <tr><td>Ambient temperature, k<sub>temp</sub></td><td>${fmt(r.ta,0)} °C site · drive rated at ${fmt(r.tr,0)} °C</td><td class="n">${fv(r.ktemp)}</td><td class="src">${fmt(r.dT,1)} % per °C above rated ambient</td></tr>
+    <tr><td>Carrier frequency, k<sub>fsw</sub></td><td>${r.mv?'Fixed by MV drive topology':`${v.fsw} kHz`}</td><td class="n">${fv(r.kfsw)}</td><td class="src">${r.mv?'Not applied to MV drives':r.kfoOn?'Manufacturer value entered':'Indicative; base rating at 4 kHz'}</td></tr>
+    <tr class="tot"><td>Total derating, k</td><td>k<sub>alt</sub> × k<sub>temp</sub> × k<sub>fsw</sub></td><td class="n">${fv(r.k)}</td><td></td></tr></tbody>`;
+  /* 3 result */
+  const st=r.status, p=r.pick;
+  $('selHint').textContent=r.manual?`Manual selection. Auto would pick ${r.auto?r.auto.kw+' kW':'none'}.`:'Auto selects the smallest rating that passes both checks.';
+  const lk=(s,b,c)=>`<span class="lk ${c||''}"><small>${s}</small><b>${b}</b></span>`;
+  $('result').innerHTML=`<div class="result ${st==='fail'?'fail':st==='warn'?'warn':''}">
+    <div class="res-head"><div><div class="res-label">Selected drive</div><div class="desig">${esc(designation(r,v))}<small>${esc(LOAD[v.ltype])} load · ${v.duty==='HD'?'heavy':'normal'} duty, ${r.olD} % for 60 s · sized on ${esc(r.gov)} current</small></div></div>
+      <div class="stamp">${st==='fail'?'NOT MET':st==='warn'?'REVIEW':'ADEQUATE'}</div></div>
+    <div class="kpis">
+      <div class="kpi"><span class="k">Required current</span><span class="v">${amp(r.Ireq)} A</span><span class="s">demand ÷ k</span></div>
+      <div class="kpi"><span class="k">Rated current</span><span class="v${p&&!p.ok?' bad':''}">${p?amp(p.I):'—'} A</span><span class="s">derated ${p?amp(p.Id):'—'} A</span></div>
+      <div class="kpi"><span class="k">Utilisation</span><span class="v${p&&!p.cOk?' bad':''}">${p?fmt(p.util,0):'—'} %</span><span class="s">design ÷ derated</span></div>
+      <div class="kpi"><span class="k">Drive output</span><span class="v">${isFinite(r.kvaOut)?fmt(r.kvaOut,0):'—'} kVA</span><span class="s">√3 · V · I</span></div>
+      <div class="kpi"><span class="k">Input current</span><span class="v">${amp(r.Irms)} A</span><span class="s">rms, motor at full load</span></div>
+      <div class="kpi"><span class="k">Drive heat loss</span><span class="v">${isFinite(r.loss)?fmt(r.loss,1):'—'} kW</span><span class="s">η drive ${fmt(r.effd*100,1)} %</span></div>
+    </div>
+    <div class="chain"><span class="lbl">Sizing chain</span>
+      ${lk('Motor FLA',amp(r.fla)+' A')}<i>→</i>${lk(`Design current, +${fmt(r.m*100,0)} %`,amp(r.Icont)+' A')}<i>→</i>${lk(`Overload ${fmt(r.olR,0)} % · ${fmt(r.olT,0)} s`,amp(r.Iol)+' A')}<i>→</i>${lk('Required rated',amp(r.Ireq)+' A')}<i>≤</i>${lk('Drive rated',p?amp(p.I)+' A':'—',p?(p.ok?'ok':'bad'):'bad')}
+      ${chip(r.driveOk,'Continuous and overload met','Not met')}</div>
+  </div>`;
+  /* size table */
+  const idx=p?r.rows.indexOf(p):Math.max(0,r.rows.findIndex(x=>x.I>=r.Ireq));
+  $('szSub').textContent=`Continuous: derated current ≥ ${amp(r.Icont)} A · Overload: ${r.long?'derated current':`derated × ${r.olD} %`} ≥ ${amp(r.Iol)} A`;
+  $('sizeTbl').className=showAll?'all':''; $('btnAll').textContent=showAll?'Show nearby ratings':'Show all ratings';
+  $('sizeTbl').innerHTML=`<thead><tr><th class="n">Rating kW</th><th class="n">Rated current A</th><th class="n">Derated A</th><th class="n">Utilisation %</th><th class="n">Overload capacity A</th><th>Continuous</th><th>Overload</th><th>Result</th></tr></thead><tbody>`+
+    r.rows.map((x,j)=>`<tr class="${x===p?'sel':''}${Math.abs(j-idx)>3?' xtra':''}${Math.abs(j-idx)>1?' px':''}"><td class="n">${x.kw}</td><td class="n">${amp(x.I)}</td><td class="n">${amp(x.Id)}</td><td class="n ${x.cOk?'':'bad'}">${fmt(x.util,0)}</td><td class="n">${amp(r.long?x.Id:x.olCap)}</td><td>${chip(x.cOk)}</td><td>${chip(x.oOk)}</td><td>${x===p?'<span class="chip nv">Selected</span>':x.ok?'<span class="chip ok">Suitable</span>':'<span class="chip bad">Too small</span>'}</td></tr>`).join('')+'</tbody>';
+  /* 4 harmonics */
+  const H=r.H;
+  $('hTbl').innerHTML=`<thead><tr><th>Item</th><th class="n">Value</th><th>Basis</th><th>Check</th></tr></thead><tbody>
+    <tr class="px"><td>Front end</td><td class="n">~${H.mit.tdd} %</td><td class="src">${esc(H.mit.lab)} · typical current THD</td><td></td></tr>
+    <tr><td>Drive fundamental input current at PCC</td><td class="n">${amp(H.I1p)} A</td><td class="src">referred to ${fmt(H.vp,2)} kV · displacement PF ${fmt(H.mit.dpf,2)}</td><td></td></tr>
+    <tr class="px"><td>Max. demand load current I<sub>L</sub></td><td class="n">${amp(H.IL)} A</td><td class="src">${H.ilGiven&&!H.ilLow?'entered for the installation':'this drive only'}</td><td></td></tr>
+    <tr><td>I<sub>SC</sub> / I<sub>L</sub></td><td class="n">${H.on?fmt(H.ratio,H.ratio<100?1:0):'—'}</td><td class="src">${H.on?`I SC ${fmt(H.isc,1)} kA`:'short-circuit current not entered'}</td><td></td></tr>
+    <tr><td>Estimated TDD</td><td class="n">${H.on?fmt(H.tdd,1)+' %':'—'}</td><td class="src">${H.on?`limit ${fmt(H.lim,1)} % · IEEE 519-2022, ${esc(H.band)}`:'not assessed'}</td><td>${H.on?chip(H.ok,'Within limit','Exceeds limit'):chip(null,'Not assessed')}</td></tr>
+    <tr><td>Estimated voltage THD at PCC</td><td class="n">${H.on&&isFinite(H.thdv)?fmt(H.thdv,2)+' %':'—'}</td><td class="src">${H.on?`limit ${fmt(H.vlim,1)} % · ${esc(H.vband)}${isFinite(H.thdv)?'':' · not estimated for this front end'}`:'not assessed'}</td><td>${H.on&&H.vok!==null?chip(H.vok,'Within limit','Exceeds limit'):chip(null,'Not assessed')}</td></tr></tbody>`;
+  /* 5 cable */
+  const C=r.C;
+  $('cTbl').innerHTML=`<thead><tr><th>Item</th><th class="n">Value</th><th>Basis</th><th>Check</th></tr></thead><tbody>
+    <tr class="px"><td>Motor cable length</td><td class="n">${fmt(C.L,0)} m</td><td class="src">${C.invd?'inverter-duty motor':'standard motor'}</td><td></td></tr>`+
+    (r.mv?`<tr><td>Peak voltage at motor terminals</td><td class="n">—</td><td class="src">depends on MV drive topology; not estimated</td><td>${chip(null,'By manufacturer')}</td></tr>`:
+    `<tr class="px"><td>DC bus voltage</td><td class="n">${fmt(C.vdc,0)} V</td><td class="src">1.35 × V<sub>LL</sub></td><td></td></tr>
+    <tr><td>Critical cable length</td><td class="n">${fmt(C.lc,1)} m</td><td class="src">rise time ${fmt(C.tr,2)} µs × 150 m/µs ÷ 2</td><td></td></tr>
+    <tr><td>Estimated peak at motor terminals</td><td class="n">${fmt(C.vpk,0)} V</td><td class="src">withstand ${C.vlim==null?'—':fmt(C.vlim,0)+' V'} · ${esc(C.limSrc)}</td><td>${chip(!C.over,'Within withstand','Exceeds withstand')}</td></tr>`)+
+    `<tr class="tot"><td>Output filter</td><td class="n">${esc(C.filter)}</td><td class="src">${esc(C.why)}</td><td></td></tr></tbody>`;
+  $('flags').innerHTML=r.F.map(f=>`<li class="${f.info?'info':''}">${esc(f.t)}</li>`).join('');
+  $('footDoc').textContent=[$('t_doc').value,$('t_rev').value&&'Rev. '+$('t_rev').value,$('tag').value].filter(Boolean).join(' · ');
+  $('formula').innerHTML=[
+    `I design = FLA × (1 + margin) = ${amp(r.fla)} × ${fmt(1+r.m,2)} = ${amp(r.Icont)} A`,
+    `I overload = I design × ${fmt(r.olR,0)} % = ${amp(r.Iol)} A for ${fmt(r.olT,0)} s`,
+    `k = k alt × k temp × k fsw = ${fmt(r.kalt,3)} × ${fmt(r.ktemp,3)} × ${fmt(r.kfsw,3)} = ${fmt(r.k,3)}`,
+    `I required = max(I design, I overload ÷ ${r.long?'1.00 (held > 60 s)':fmt(r.olD/100,2)}) ÷ k = ${amp(r.need)} ÷ ${fmt(r.k,3)} = ${amp(r.Ireq)} A`,
+    `Select the smallest standard rating with I rated ≥ I required${p?`: ${p.kw} kW, ${amp(p.I)} A`:''}`,
+    `I input = P ÷ (η motor × η drive) ÷ (√3 × V × DPF) × √(1 + THD²) = ${amp(r.Irms)} A`].map(x=>`<span>${esc(x)}</span>`).join('');
+  const c=curC(); if(c){c.v=v; c.row=buildRow(v,r);}
+  renderTagSel(); renderSched();
+}
+function buildRow(v,r){const p=r.pick,H=r.H;return {tag:v.tag,from:v.src,to:v.desc,cls:v.vclass,kv:v.kv,kw:v.kw,fla:amp(r.fla),est:!r.flaGiven,load:v.ltype,duty:v.duty,ol:`${fmt(r.olR,0)} % / ${fmt(r.olT,0)} s`,
+  kalt:r.kalt,ktemp:r.ktemp,kfsw:r.kfsw,k:r.k,ireq:amp(r.Ireq),drive:p?`${p.kw} kW`:'—',irat:p?amp(p.I):'—',util:p?fmt(p.util,0):'—',iin:amp(r.Irms),loss:isFinite(r.loss)?fmt(r.loss,1):'—',
+  tdd:H.on?fmt(H.tdd,1):'—',lim:H.on?fmt(H.lim,1):'',hok:H.on?H.ok:null,mit:H.mit.lab.split(' (')[0],len:fmt(r.C.L,0),filter:r.C.filter,pass:r.driveOk,status:r.status};}
+function renderTagSel(){const el=$('tagSel');el.innerHTML=circuits.map(c=>`<option value="${c.id}">${esc((c.id===curId?$('tag').value:c.v.tag)||'(no tag)')}</option>`).join('');el.value=curId;}
+function renderSched(){
+  const rows=circuits.filter(c=>c.row);
+  $('schedCount').textContent=circuits.length;
+  $('schedSub').textContent=`${rows.length} drive${rows.length!==1?'s':''} · select a tag to open its calculation`;
+  const fx=x=>`<td class="n"><span class="fx${x<1?' lo':''}">${fmt(x,3)}</span></td>`;
+  $('schedTbl').innerHTML=`<thead><tr><th rowspan="2">Tag</th><th rowspan="2">Fed from</th><th rowspan="2">Driven equipment</th><th rowspan="2" class="n">Voltage kV</th><th rowspan="2" class="n">Motor kW</th><th rowspan="2" class="n">FLA A</th><th rowspan="2">Load / duty</th><th rowspan="2">Overload</th><th colspan="4" class="grp">Derating factors</th><th rowspan="2" class="n">Required A</th><th rowspan="2">Drive rating</th><th rowspan="2" class="n">Rated A</th><th rowspan="2" class="n">Util. %</th><th rowspan="2" class="n">Input A</th><th rowspan="2" class="n">Loss kW</th><th rowspan="2">Front end</th><th rowspan="2" class="n">TDD %</th><th rowspan="2" class="n">Cable m</th><th rowspan="2">Output filter</th><th rowspan="2">Status</th><th rowspan="2" class="noprint">Actions</th></tr>
+    <tr><th class="n">k alt</th><th class="n">k temp</th><th class="n">k fsw</th><th class="n">k total</th></tr></thead><tbody>`+
+    rows.map(c=>{const s=c.row;return `<tr class="${!s.pass?'fail':c.id===curId?'cur':''}"><td><button type="button" class="lnk" data-open="${c.id}">${esc(s.tag||'(no tag)')}</button></td><td>${esc(s.from||'—')}</td><td>${esc(s.to||'—')}</td><td class="n">${esc(s.kv)}<span class="src">${esc(s.cls)}</span></td><td class="n">${esc(s.kw||'—')}</td><td class="n">${s.fla}${s.est?'<span class="src">estimated</span>':''}</td><td class="nw">${s.load} / ${s.duty}</td><td class="nw">${s.ol}</td>${fx(s.kalt)}${fx(s.ktemp)}${fx(s.kfsw)}${fx(s.k)}<td class="n">${s.ireq}</td><td><span class="cable${s.pass?'':' bad'}">${esc(s.drive)}</span></td><td class="n">${s.irat}</td><td class="n">${s.util}</td><td class="n">${s.iin}</td><td class="n">${s.loss}</td><td>${esc(s.mit)}</td><td class="n${s.hok===false?' badc':''}"><span class="fx">${s.tdd}</span>${s.lim?`<span class="lim ${s.hok?'ok':'bad'}">${s.hok?'✓':'✗'} ≤ ${s.lim}</span>`:''}</td><td class="n">${s.len}</td><td>${esc(s.filter)}</td><td><span class="chip ${s.status==='ok'?'ok':s.status==='warn'?'warn':'bad'}">${s.status==='ok'?'Adequate':s.status==='warn'?'Review':'Not met'}</span></td><td class="act noprint"><button type="button" class="ed" data-open="${c.id}">Edit</button> <button type="button" data-del="${c.id}">Remove</button></td></tr>`}).join('')+'</tbody>';
+  document.querySelectorAll('[data-m]').forEach(e=>e.textContent=$('t_'+e.dataset.m).value);
+  document.querySelectorAll('.footDocX').forEach(e=>e.textContent=[$('t_doc').value,$('t_rev').value&&'Rev. '+$('t_rev').value].filter(Boolean).join(' · '));
+}
+function renderRef(){
+  const v=vals(), s=series(v), half=Math.ceil(s.length/2);
+  $('refSub').textContent='Data behind the calculation. Generic guide values; manufacturer data governs.';
+  const t=(h,rows)=>`<div class="tblwrap"><table class="dbt"><thead><tr>${h.map(x=>`<th${x[1]?' class="n"':''}>${x[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${h[i][1]?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const ser=a=>t([['Rating kW',1],[`Guide current at ${esc(v.kv)} kV, A`,1],['Output kVA',1]],a.map(r=>[r.kw,amp(r.I),fmt(Math.sqrt(3)*num(v.kv)*r.I,0)]));
+  $('refBody').innerHTML=`
+   <div class="dbsec-h">Standard drive ratings · ${v.vclass==='MV'?'medium voltage':'low voltage'} at ${esc(v.kv)} kV</div>
+   <p class="legend-note">${v.vclass==='MV'?'I = P ÷ (√3 × V × 0.835), a typical MV motor efficiency × power factor.':'Typical 4-pole motor currents at 400 V for the preferred kW series, scaled by 0.4 ÷ V.'} The table follows the voltage of the drive open on the calculation sheet.</p>
+   <div class="bkgrid" style="grid-template-columns:1fr 1fr">${ser(s.slice(0,half))}${ser(s.slice(half))}</div>
+   <div class="dbsec-h">Derating</div>
+   ${t([['Factor'],['Rule'],['Source']],[['Altitude','1.00 up to 1000 m, then −1 % per 100 m, up to 4000 m','Common manufacturer rule'],['Ambient','−1.0 % per °C (LV) or −1.5 % per °C (MV) above rated ambient; editable','Common manufacturer rule'],['Carrier 2 kHz / 4 kHz','1.00','Base rating'],['Carrier 8 kHz','0.90','Indicative'],['Carrier 12 kHz','0.80','Indicative'],['Carrier 16 kHz','0.70','Indicative']])}
+   <div class="dbsec-h">Harmonic mitigation · typical figures for screening</div>
+   ${t([['Front end'],['Typical TDD %',1],['Displacement PF',1],['Dominant order h',1]],MIT.map(m=>[esc(m.lab),m.tdd,fmt(m.dpf,2),m.h||'—']))}
+   <div class="dbsec-h">IEEE 519-2022 · current distortion (TDD) limits, %</div>
+   ${t([['PCC voltage'],['I SC / I L'],['TDD limit %',1]],TDDLIM.flatMap(g=>g.b.map((b,i)=>[i?'':g.lab,(i?`${g.b[i-1][0]} to < ${b[0]===Infinity?'':b[0]}`:`< ${b[0]}`).replace(/ to < $/,' and above'),fmt(b[1],2)])))}
+   <div class="dbsec-h">IEEE 519-2022 · voltage distortion limits, %</div>
+   ${t([['Bus voltage at PCC'],['Individual harmonic %',1],['Total THD %',1]],VLIM.map(x=>[x.lab,fmt(x.ind,1),fmt(x.thd,1)]))}
+   <div class="dbsec-h">Motor voltage withstand</div>
+   ${t([['Motor'],['Rated voltage'],['Peak withstand'],['Minimum rise time']],[['Standard · NEMA MG1 Part 30','≤ 600 V','1000 V','2 µs'],['Inverter duty · NEMA MG1 Part 31','≤ 600 V','3.1 × rated voltage','0.1 µs'],['Inverter duty · NEMA MG1 Part 31','> 600 V','2.04 × rated voltage','1 µs']])}
+   <p class="legend-note">Check these limits against the current editions of the standards before use in a deliverable.</p>`;
+}
+
+/* ---------- drives (tags) ---------- */
+function openCircuit(id){const c=circuits.find(x=>x.id===id);if(!c)return;curId=id;load({...pickK(EXAMPLE,CIRC),...c.v});render();save();}
+function newCircuit(tag){const base={...(curC()?curC().v:pickK(EXAMPLE,CIRC)),tag,src:'',desc:'',dsel:'auto'};const c={id:uid(),v:base,row:null};circuits.push(c);curId=c.id;load(base);render();save();setTab('calc');toast(`${tag} added with the current settings. Enter its motor data.`);}
+let tagMode=null;
+function openTagEd(mode){tagMode=mode;$('tagEd').hidden=false;$('tagMsg').hidden=true;$('tagOk').textContent=mode==='new'?'Add':'Save';$('tagEdit').placeholder=mode==='new'?'New VFD tag, e.g. VFD-102':'VFD tag';$('tagEdit').value=mode==='rename'?$('tag').value:'';$('tagEdit').focus();$('tagEdit').select();}
+function closeTagEd(){tagMode=null;$('tagEd').hidden=true;$('tagMsg').hidden=true}
+function commitTag(){
+  const v=$('tagEdit').value.trim(), msg=m=>{$('tagMsg').textContent=m;$('tagMsg').hidden=false};
+  if(!v) return msg('Enter a tag.');
+  const clash=circuits.some(c=>(tagMode==='rename'?c.id!==curId:true)&&((c.id===curId?$('tag').value:c.v.tag)||'').trim().toLowerCase()===v.toLowerCase());
+  if(clash) return msg(`${v} is already in the schedule. Pick it from the list or use another tag.`);
+  const mode=tagMode; closeTagEd();
+  if(mode==='new') newCircuit(v); else {$('tag').value=v;render();save();toast(`Renamed to ${v}`);}
+}
+function removeCircuit(id){
+  const i=circuits.findIndex(c=>c.id===id); if(i<0)return; const [c]=circuits.splice(i,1);
+  if(!circuits.length) circuits.push({id:uid(),v:pickK(EXAMPLE,CIRC),row:null});
+  if(id===curId){curId=circuits[Math.max(0,i-1)].id;load({...pickK(EXAMPLE,CIRC),...curC().v});}
+  render();save();toast(`Removed ${c.v.tag||'untitled drive'}`);
+}
+function refreshAllRows(){circuits.forEach(c=>{const v={...pickK(EXAMPLE,CIRC),...c.v};c.row=buildRow(v,calc(v));});}
+
+/* ---------- tabs ---------- */
+const TABS={calc:'calcSheet',sched:'schedSheet',ref:'refSheet'}, TABBTN={calc:'tabCalc',sched:'tabSched',ref:'tabRef'};
+function setTab(tb){
+  if(!TABS[tb]) tb='calc'; tab=tb;
+  Object.entries(TABS).forEach(([k,id])=>{$(id).hidden=k!==tb;$(TABBTN[k]).setAttribute('aria-selected',String(k===tb));});
+  document.querySelector('.wrap').classList.toggle('wide',tb==='sched');
+  $('btnReset').hidden=tb!=='calc';
+  $('pageStyle').textContent=tb==='sched'?'@page{size:A4 landscape;margin:8mm}':'';
+  const pr=framed?' To print, open the downloaded .html file and press Print.':'';
+  $('hint').textContent={ref:'Rating series, derating rules and limits used by every calculation.',sched:'Sizing summary for all drives. Prints A4 landscape.',calc:'Fill in the drive; the sheet re-sizes as you type. Inputs are kept in this browser.'}[tb]+pr;
+  if(tb==='ref') renderRef();
+  try{localStorage.setItem(LS_TAB,tb)}catch(e){}
+}
+
+/* ---------- events ---------- */
+function onChange(e){
+  const id=e.target.id;
+  if(id==='vclass'){const mv=$('vclass').value==='MV';refreshOptions();$('kv').value=mv?'4.16':'0.48';$('mit').value=mv?'18p':'6p3';$('tder').value=mv?'1.5':'1';$('effd').value=mv?'0.965':'0.97';$('fla').value='';$('dsel').value='auto';refreshDsel();toast(mv?'Medium voltage: voltage, front end and drive defaults updated.':'Low voltage: voltage, front end and drive defaults updated.');}
+  if(id==='kv'){const keep=$('dsel').value;refreshDsel();$('dsel').value=keep;if(!$('dsel').value)$('dsel').value='auto';}
+  if(id==='ltype'&&e.type==='change'){const vt=$('ltype').value==='VT';$('duty').value=vt?'ND':'HD';$('olreq').value=vt?'110':'150';toast(vt?'Variable torque: normal duty, 110 % overload set.':'Heavy duty and 150 % overload set for this load type.');}
+  render(); save();
+}
+let tt; function toast(t){$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3200)}
+document.addEventListener('input',e=>{if(FIELDS.includes(e.target.id))onChange(e)});
+document.addEventListener('change',e=>{if(FIELDS.includes(e.target.id))onChange(e)});
+/* ---------- logo (kept in this browser) ---------- */
+const LS_LOGO='vfd-sizing-logo-v1';
+function applyLogo(src){
+  document.querySelectorAll('img.logo').forEach(i=>{i.src=src||window.SizeCalcBrand.src; i.hidden=false;});
+  document.querySelectorAll('.co-txt').forEach(e=>e.hidden=!!src);
+  document.querySelectorAll('.lg-rm').forEach(b=>b.hidden=!src);
+  document.querySelectorAll('.lg-up').forEach(b=>b.textContent=src?'Change logo':'Upload logo');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.lg-up')) $('logoFile').click();
+  if(e.target.closest('.lg-rm')){try{localStorage.removeItem(LS_LOGO)}catch(_){} applyLogo(null); toast('Engineering Tools logo restored');}
+});
+$('logoFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{const img=new Image();img.onload=()=>{
+      const k=Math.min(1,900/img.width,360/img.height), c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const url=c.toDataURL('image/png'); applyLogo(url);
+      try{localStorage.setItem(LS_LOGO,url)}catch(_){toast('Logo shown, but this browser could not keep it for next time.');return}
+      toast('Logo added');};
+    img.onerror=()=>toast('That file could not be read as an image. Use PNG, JPG, SVG or WebP.');
+    img.src=rd.result;};
+  rd.readAsDataURL(f);
+});
+applyLogo(null);
+try{const lg=localStorage.getItem(LS_LOGO); if(lg) applyLogo(lg);}catch(_){}
+
+/* ---------- export to PDF ---------- */
+const LIBS=['../assets/22.js','../assets/23.js'];
+function loadScript(u){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src===u))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+async function deliver(blob,name){
+  let dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads'); }catch(_){}
+  if(dl){ try{await dl.save({filename:name,data:blob}); toast('PDF saved');}catch(err){ toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here. Open the downloaded .html file to export.'); } return; }
+  if(!framed){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('PDF downloaded'); return; }
+  toast('PDF export is not available in this view. Open the downloaded .html file to export.');
+}
+const PG={calc:{w:210,h:297,m:9,fmt:'a4',o:'portrait'},sched:{w:297,h:210,m:8,fmt:'a4',o:'landscape'}};PG.db={w:210,h:297,m:9,fmt:'a4',o:'portrait'};PG.ref=PG.db;
+async function capture(el,pg){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96);
+  const sc=Math.min(4,Math.floor(30000/W)); /* ~400 dpi on A4, ~300 dpi on A3 */
+  return window.html2canvas(el,{scale:sc,backgroundColor:'#FFFFFF',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(f.value||'');f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#344B70}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}.tagrow .pdfv{flex:1}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#FFFFFF!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+    }});
+}
+function addCanvas(pdf,canvas,pg,first,fit){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, pxPerMm=canvas.width/cw, sliceH=Math.floor(ch*pxPerMm);
+  if(fit&&canvas.height>sliceH&&canvas.height<=sliceH*1.25){ /* slightly too tall: scale onto one page */
+    const k=sliceH/canvas.height, w=cw*k; if(!first) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(canvas,'PNG',pg.m+(cw-w)/2,pg.m,w,ch,undefined,'FAST'); return; }
+  for(let y=0,i=0;y<canvas.height;y+=sliceH,i++){
+    const h=Math.min(sliceH,canvas.height-y), c=document.createElement('canvas'); c.width=canvas.width; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#FFFFFF'; g.fillRect(0,0,c.width,h); g.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+    if(!(first&&i===0)) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(c,'PNG',pg.m,pg.m,cw,h/pxPerMm,undefined,'FAST');
+  }
+}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const docBase=fb=>(($('t_doc').value||'').trim()||fb);
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function runExport(btn,job){
+  if(btn.disabled) return; const lbl=btn.textContent; document.querySelectorAll('#btnPdf,#btnAllPdf').forEach(b=>b.disabled=true); btn.textContent='Preparing PDF…';
+  try{ await Promise.all(LIBS.map(loadScript)); if(document.fonts&&document.fonts.ready) await document.fonts.ready; await job(m=>btn.textContent=m); }
+  catch(err){ toast('PDF export needs an internet connection to load its tools. Try again when online.'); }
+  finally{ document.querySelectorAll('#btnPdf,#btnAllPdf').forEach(b=>b.disabled=false); btn.textContent=lbl; }
+}
+function exportPdf(){
+  return runExport($('btnPdf'),async()=>{
+    const pg=PG[tab]||PG.calc, canvas=await capture($(TABS[tab]),pg);
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:pg.o,unit:'mm',format:pg.fmt,compress:true});
+    addCanvas(pdf,canvas,pg,true,tab==='calc');
+    await deliver(pdf.output('blob'),safeName(tab==='ref'?docBase('VFD-Reference-Data'):tab==='sched'?docBase('VFD-Sizing-Summary'):docBase('VFD-Sizing')+'_'+((($('tag').value||'').trim())||'drive')));
+  });
+}
+function exportAll(){
+  return runExport($('btnAllPdf'),async prog=>{
+    const keepId=curId, keepTab=tab, keepAll=showAll; showAll=false;
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+    try{
+      const total=circuits.length+1;
+      prog(`Page 1 of ${total}…`); setTab('sched'); render(); await tick();
+      addCanvas(pdf,await capture($('schedSheet'),PG.sched),PG.sched,true);
+      setTab('calc');
+      for(let i=0;i<circuits.length;i++){
+        prog(`Page ${i+2} of ${total}…`); openCircuit(circuits[i].id); await tick();
+        addCanvas(pdf,await capture($('calcSheet'),PG.calc),PG.calc,false,true);
+      }
+    } finally { showAll=keepAll; openCircuit(keepId); setTab(keepTab); }
+    await deliver(pdf.output('blob'),safeName(docBase('VFD-Sizing')+'_Full-Report'));
+  });
+}
+$('btnPdf').onclick=exportPdf;
+$('btnAllPdf').onclick=exportAll;
+$('btnAll').onclick=()=>{showAll=!showAll;render()};
+$('btnReset').onclick=()=>{load({...pickK(EXAMPLE,CIRC),tag:$('tag').value});render();save();toast('Example values restored for this drive')};
+$('schedTbl').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){removeCircuit(d.dataset.del);return}const o=e.target.closest('[data-open]');if(o){openCircuit(o.dataset.open);setTab('calc')}});
+$('tagSel').addEventListener('change',e=>{closeTagEd();openCircuit(e.target.value)});
+$('btnNew').onclick=()=>openTagEd('new');
+$('btnRen').onclick=()=>openTagEd('rename');
+$('tagOk').onclick=commitTag; $('tagCancel').onclick=closeTagEd;
+$('tagEdit').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commitTag()} if(e.key==='Escape'){e.preventDefault();closeTagEd()}});
+Object.entries(TABBTN).forEach(([k,id])=>$(id).onclick=()=>setTab(k));
+let framed=false;
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS_TH,b.dataset.themeSet)});
+{const th=store.get(LS_TH); if(th&&th!=='auto') applyTheme(th);}
+{
+  const old=store.get(LS_IN)||{}, saved=store.get(LS_C);
+  load({...EXAMPLE,...old});
+  if(saved&&Array.isArray(saved.list)&&saved.list.length){
+    circuits=saved.list.filter(c=>c&&c.id&&c.v).map(c=>({id:c.id,v:c.v,row:null}));
+  }
+  if(circuits.length){ curId=circuits.some(c=>c.id===saved.cur)?saved.cur:circuits[0].id; load({...pickK(EXAMPLE,CIRC),...curC().v}); }
+  else { circuits=[{id:uid(),v:pickK(EXAMPLE,CIRC),row:null}]; curId=circuits[0].id; }
+  refreshAllRows(); render(); save();
+  let tb0='calc'; try{tb0=localStorage.getItem(LS_TAB)||'calc'}catch(e){}
+  setTab(tb0);
+}
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body></html>

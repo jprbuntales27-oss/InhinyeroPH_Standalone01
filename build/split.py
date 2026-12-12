@@ -34,6 +34,70 @@ RETIRE_OLD_TOOLS = True
 OLD_TOOL_PAGES = "SizeCalc/tools/"
 VENDOR_SRC = HERE / "vendor-src" / "node_modules"
 
+# The upgraded Engineering Tools (2026-12-12): one page per tool in design/tools/<Tool ID>_R<rev>.html, listed in the
+# Master Catalog (design/engineering-tools.xlsx). Every tool the sheet marks "Available" and that has a page joins the
+# Engineering Tools list (sizeCalcTools); "Coming Soon" tools are left out. The pages are written to /tp/<Tool ID>-<hash>.html,
+# which the Worker serves only to members whose plan opens the tool (src/worker.js, serveToolPage; plans from
+# src/tool-plans.json, written by build/tool_plans.py from the same sheet).
+ROOT = HERE.parent
+TOOL_SHEET = ROOT / "design" / "engineering-tools.xlsx"
+TOOL_DIR = ROOT / "design" / "tools"
+TOOL_PLANS = ROOT / "dist" / "src" / "tool-plans.json"
+TOOL_PAGE_DIR = "tp"
+# The sheet's Discipline -> the Engineering Tools page's discipline id (sc35Definitions in the site script).
+TOOL_DISCIPLINES = {
+    "Data Center Engineering": "data-center", "Architectural Engineering": "architectural", "HVAC Engineering": "hvac",
+    "Metallurgical Engineering": "metallurgical", "Sanitary Engineering": "sanitary",
+    "Naval Architecture & Marine Engineering": "naval-marine", "Agricultural & Biosystems Engineering": "agri-biosystems",
+    "Building Management Systems": "bms", "Electronics & Communications Engineering": "communication",
+    "Aeronautical Engineering": "aeronautical", "Chemical Engineering": "chemical", "Manufacturing Engineering": "manufacturing",
+    "Mining Engineering": "mining", "Geodetic Engineering": "geodetic", "Plumbing Engineering": "plumbing",
+    "Construction & Estimating": "construction", "Piping Engineering": "piping", "Process Engineering": "process",
+    "Cathodic Protection Engineering": "cathodic", "Civil & Structural Engineering": "civil", "Electrical Engineering": "electrical",
+    "Instrumentation & Control Engineering": "instrumentation", "Mechanical Engineering": "mechanical",
+    "General Engineering": "general",
+}
+_TOOL_ASSET_REF = re.compile(r"\.\./assets/(\d+)\.(?:css|js|png)")
+
+
+def new_tools():
+    """(sizeCalcTools entries, {page path: page html}) for the upgraded tools."""
+    from xlsx_read import rows_with_heading
+    _, head, rows = rows_with_heading(TOOL_SHEET, "Tool ID")
+    if not head:
+        sys.exit(f"{TOOL_SHEET.name}: no tab has a 'Tool ID' heading")
+    plans = json.loads(TOOL_PLANS.read_text(encoding="utf-8"))
+    files = {}
+    for f in TOOL_DIR.glob("*.html"):
+        m = re.fullmatch(r"([A-Z]+-\d{3})_R(\d+)\.html", f.name)
+        if m and (m.group(1) not in files or int(m.group(2)) > files[m.group(1)][0]):
+            files[m.group(1)] = (int(m.group(2)), f)
+    tools, pages, missing = [], {}, []
+    for r in rows:
+        tid = r.get("Tool ID", "")
+        if not tid or r.get("Status", "").lower() != "available":
+            continue
+        if tid not in files:
+            missing.append(tid)
+            continue
+        disc = r.get("Discipline", "")
+        if disc not in TOOL_DISCIPLINES:
+            sys.exit(f"{tid}: discipline '{disc}' is not on the Engineering Tools page (TOOL_DISCIPLINES in split.py)")
+        if tid not in plans:
+            sys.exit(f"{tid}: not in {TOOL_PLANS.name}; run build/tool_plans.py after changing the sheet")
+        cat = r.get("Category / Site Subcategory", "") or "Other tools"
+        std = r.get("Key Standard / Reference", "")
+        path = f"{OLD_TOOL_PAGES}{tid}.html"
+        tools.append({"id": tid, "name": r.get("Tool / Calculator Name", tid), "desc": r.get("Description / What It Does", ""),
+                      "tags": [std] if std else [], "discipline": TOOL_DISCIPLINES[disc], "disciplineName": disc,
+                      "category": re.sub(r"[^a-z0-9]+", "-", cat.lower()).strip("-"), "categoryName": cat,
+                      "plan": plans[tid], "url": path})
+        html = files[tid][1].read_text(encoding="utf-8").replace("\r\n", "\n")
+        pages[path] = _TOOL_ASSET_REF.sub(lambda m: f"__IPH_ASSET_{m.group(1)}__", html)
+    if missing:
+        sys.exit(f"{len(missing)} Available tools have no page in {TOOL_DIR}: {', '.join(missing[:10])}")
+    return tools, pages
+
 # Frame documents for a page that is still downloading, or that failed to download. They use the site's standard
 # loading state (blue-on-grey ring, 13px grey text) and empty-state card (white, 16px corners, outline button).
 # In the loader their "</" is written "<\/" so they can sit inside its <script>.
@@ -161,6 +225,7 @@ def main(src, out):
         shutil.rmtree(child) if child.is_dir() else child.unlink()
     (out / "assets").mkdir()
     (out / "pages").mkdir()
+    (out / TOOL_PAGE_DIR).mkdir()
 
     # --- assets ---------------------------------------------------------------------------------
     for old, new in CALLER_PATCHES_ASSET31:
@@ -177,15 +242,22 @@ def main(src, out):
         else:
             assets[aid][1] = replace_once(text, old, new, f"asset {aid}")
 
+    tool_pages = set()
     if RETIRE_OLD_TOOLS:
         a31 = assets["31"][1]
         i = a31.index("sizeCalcTools=[") + len("sizeCalcTools=")
         old, n = json.JSONDecoder().raw_decode(a31[i:])
-        assets["31"][1] = a31[:i] + "[]" + a31[i + n:]
         dropped = [k for k in pages if k.startswith(OLD_TOOL_PAGES)]
         if len(dropped) != len(old):
             sys.exit(f"retire tools: {len(old)} tools but {len(dropped)} tool pages")
+        for k in dropped:
+            del pages[k]
         print(f"retired tools: {len(old)} tools and their pages left out")
+        tools, new_pages = new_tools()
+        assets["31"][1] = a31[:i] + json.dumps(tools, ensure_ascii=False, separators=(",", ":")) + a31[i + n:]
+        pages.update(new_pages)
+        tool_pages = set(new_pages)
+        print(f"engineering tools: {len(tools)} tools from {TOOL_SHEET.name}")
 
     asset_url = {}
 
@@ -216,11 +288,10 @@ def main(src, out):
         pages[path] = replace_once(pages[path], old, new, path)
     page_url = {}
     for path, body in pages.items():
-        if RETIRE_OLD_TOOLS and path.startswith(OLD_TOOL_PAGES):
-            continue
         body = recolor(vendorize(route_frame(MARKER.sub(lambda mm: asset_url[mm.group(1)], body))))
         data = body.encode("utf-8")
-        name = f"pages/{h(data)}.html"
+        # Tool pages carry their Tool ID in the name, for the Worker's plan check.
+        name = (f"{TOOL_PAGE_DIR}/{Path(path).stem}-{h(data)}.html" if path in tool_pages else f"pages/{h(data)}.html")
         (out / name).write_bytes(data)
         page_url[path] = "/" + name
 
@@ -322,7 +393,7 @@ def write_tools_manifest(out):
         if i < 0:
             continue
         tools, _ = json.JSONDecoder().raw_decode(s[i + len("sizeCalcTools="):])
-        keep = ("id", "name", "desc", "discipline", "disciplineName", "category", "categoryName")
+        keep = ("id", "name", "desc", "discipline", "disciplineName", "category", "categoryName", "plan")
         data = {"tools": [{k: t.get(k, "") for k in keep} for t in tools if t.get("id")]}
         (out / "tools-manifest.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"tools-manifest.json: {len(data['tools'])} tools")

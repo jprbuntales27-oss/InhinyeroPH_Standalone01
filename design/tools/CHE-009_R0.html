@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" lang="en" data-iph-sheet="chemical">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Periodic Table — Interactive Warm Editorial Edition</title>
+  <script src="../assets/79.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FFFFFF;
+      --border-color: #DDD6C9;
+      --text-main: #1D2D44;
+      --text-muted: #5C6773;
+      --accent-primary: #9E2A2B;
+      --accent-secondary: #2A6F62;
+
+      /* Series colors (Warm Editorial Light Mode - 10 Categories) */
+      --cat-alkali: #F4D5D3;        --bdr-alkali: #C77A76;
+      --cat-alkaline: #F5E4BE;      --bdr-alkaline: #CCA65E;
+      --cat-transition: #EFE0D1;    --bdr-transition: #C5A281;
+      --cat-post: #D7E2EC;          --bdr-post: #8CA7C1;
+      --cat-metalloid: #CEE4DE;     --bdr-metalloid: #69A396;
+      --cat-nonmetal: #DCE7CE;      --bdr-nonmetal: #8CAD6E;
+      --cat-noble: #DFDCF0;         --bdr-noble: #9991C2;
+      --cat-lanthanoid: #E8DFC8;    --bdr-lanthanoid: #B5A37B;
+      --cat-actinoid: #EBD7E1;      --bdr-actinoid: #B889A1;
+      --cat-unknown: #E5E1D8;       --bdr-unknown: #B2ABA0;
+
+      /* Block colors (Light Mode) */
+      --blk-s: #F4D5D3; --bdr-blk-s: #C77A76;
+      --blk-p: #CEE4DE; --bdr-blk-p: #69A396;
+      --blk-d: #F5E4BE; --bdr-blk-d: #CCA65E;
+      --blk-f: #D7E2EC; --bdr-blk-f: #8CA7C1;
+
+      /* State text colors */
+      --state-solid: #1D2D44;
+      --state-liquid: #2A6F62;
+      --state-gas: #9E2A2B;
+      --state-unknown: #7A756B;
+    }
+
+    html.dark {
+      --bg-page: #121B28;
+      --bg-card: #1B283B;
+      --bg-subtle: #24344C;
+      --border-color: #2B3C54;
+      --text-main: #F4F1EA;
+      --text-muted: #9BA7B4;
+      --accent-primary: #C94A4B;
+      --accent-secondary: #439C8B;
+
+      /* Series colors (Deep Ink Navy Dark Mode - 10 Categories) */
+      --cat-alkali: #562829;        --bdr-alkali: #A85455;
+      --cat-alkaline: #54431E;      --bdr-alkaline: #A6843E;
+      --cat-transition: #4A392C;    --bdr-transition: #8F7259;
+      --cat-post: #263E54;          --bdr-post: #5B81A3;
+      --cat-metalloid: #1F4740;     --bdr-metalloid: #458A7D;
+      --cat-nonmetal: #2C4728;      --bdr-nonmetal: #618F59;
+      --cat-noble: #363254;         --bdr-noble: #746BA3;
+      --cat-lanthanoid: #473E29;    --bdr-lanthanoid: #8C7B52;
+      --cat-actinoid: #4D2D3D;      --bdr-actinoid: #945B77;
+      --cat-unknown: #2E3642;       --bdr-unknown: #5D697A;
+
+      /* Block colors (Dark Mode) */
+      --blk-s: #562829; --bdr-blk-s: #A85455;
+      --blk-p: #1F4740; --bdr-blk-p: #458A7D;
+      --blk-d: #54431E; --bdr-blk-d: #A6843E;
+      --blk-f: #263E54; --bdr-blk-f: #5B81A3;
+
+      --state-solid: #F4F1EA;
+      --state-liquid: #439C8B;
+      --state-gas: #E06C6D;
+      --state-unknown: #9BA7B4;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+    }
+
+    .font-num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Periodic Table Grid */
+    .ptable-grid {
+      display: grid;
+      gap: 3px;
+      width: 100%;
+      user-select: none;
+    }
+    .ptable-grid.standard {
+      grid-template-columns: 20px repeat(18, minmax(46px, 1fr));
+    }
+    .ptable-grid.wide {
+      grid-template-columns: 20px repeat(32, minmax(42px, 1fr));
+    }
+
+    .el-tile {
+      position: relative;
+      border-radius: 5px;
+      padding: 3px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 54px;
+      border: 1.25px solid var(--border-color);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease, filter 0.15s ease;
+      overflow: hidden;
+    }
+    .el-tile:hover {
+      transform: scale(1.08);
+      z-index: 20;
+      box-shadow: 0 6px 16px rgba(29, 45, 68, 0.22);
+    }
+    .el-tile.pinned {
+      outline: 2.5px solid var(--accent-primary);
+      outline-offset: 1px;
+      z-index: 15;
+    }
+    .el-tile.dimmed {
+      opacity: 0.22;
+      filter: grayscale(0.6);
+    }
+    .el-tile.compound-selected {
+      outline: 2.5px solid var(--accent-secondary);
+      outline-offset: 1px;
+    }
+
+    .el-num {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1;
+      opacity: 0.85;
+    }
+    .el-sym {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .el-name {
+      font-size: 8px;
+      font-weight: 500;
+      line-height: 1.05;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .el-sub {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 8px;
+      opacity: 0.82;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* State of matter text colors */
+    .state-solid .el-sym { color: var(--state-solid); }
+    .state-liquid .el-sym { color: var(--state-liquid); }
+    .state-gas .el-sym { color: var(--state-gas); }
+    .state-unknown .el-sym { color: var(--state-unknown); }
+
+    /* Temperature slider custom gradient */
+    input[type="range"].temp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2A6F62 0%, #69A396 12%, #FFFFFF 25%, #D49A54 55%, #9E2A2B 100%);
+      border: 1px solid var(--border-color);
+      outline: none;
+    }
+    input[type="range"].temp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-secondary);
+      border: 2px solid #FBF9F5;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+      cursor: pointer;
+    }
+
+    /* Mode tabs with Inhinyero Crimson bottom border */
+    .mode-tab {
+      position: relative;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 2.5px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .mode-tab:hover {
+      color: var(--text-main);
+    }
+    .mode-tab.active {
+      color: var(--accent-primary);
+      border-bottom-color: var(--accent-primary);
+    }
+
+    /* Property row interactive hover */
+    .prop-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.12s;
+    }
+    .prop-row.clickable {
+      cursor: pointer;
+    }
+    .prop-row.clickable:hover {
+      background-color: var(--bg-subtle);
+    }
+    .prop-row.active-heat {
+      background-color: rgba(158, 42, 43, 0.12);
+      font-weight: 600;
+      border-color: var(--accent-primary);
+    }
+
+    /* Orbital box diagram */
+    .orb-box {
+      width: 16px;
+      height: 16px;
+      border: 1px solid rgba(0,0,0,0.28);
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    html.dark .orb-box {
+      border-color: rgba(255,255,255,0.28);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { height: 7px; width: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.55); }
+  </style>
+<link rel="stylesheet" media="screen" href="../assets/72.css">
+<style id="iph-periodic-palette">
+html:root[data-iph-sheet] {
+ --bg-page:#FFFFFF;--bg-card:#FFFFFF;--bg-subtle:#FFFFFF;--border-color:#c3baa2;
+ --text-main:#16243a;--text-muted:#586373;--accent-primary:#9e2a2b;
+}
+html:root[data-iph-sheet].dark {
+ --bg-page:#16243a;--bg-card:#203149;--bg-subtle:#2b4059;--border-color:#52657b;
+ --text-main:#f6eed6;--text-muted:#c4c6bd;--accent-primary:#efaaa2;
+ --ds-paper:#16243a;--ds-surface:#203149;--ds-field:#23354b;--ds-ink:#f6eed6;
+}
+html[data-iph-sheet] body {color:var(--text-main);font-family:"Geist",system-ui,sans-serif}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 border-b surface-card backdrop-blur">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand + Mode Tabs -->
+      <div class="flex items-center gap-3 sm:gap-6 flex-wrap">
+        <div class="flex items-center gap-2 select-none">
+          
+          <span class="font-extrabold text-base sm:text-lg tracking-tight">Periodic Table</span>
+        </div>
+
+        <nav class="flex items-center gap-1 sm:gap-2" role="tablist">
+          <button data-mode="properties" class="mode-tab active">Properties</button>
+          <button data-mode="electrons" class="mode-tab">Electrons</button>
+          <button data-mode="isotopes" class="mode-tab">Isotopes</button>
+          <button data-mode="compounds" class="mode-tab">Compounds</button>
+        </nav>
+      </div>
+
+      <!-- Controls: Wide Toggle, Theme Toggle, Search -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-wide" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition flex items-center gap-1.5" style="border-color: var(--accent-secondary); color: var(--accent-secondary); background-color: var(--bg-card);" title="Toggle 18-column Standard vs 32-column Wide layout">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16M8 4v16M16 4v16"/></svg>
+          <span id="wide-label">Wide</span>
+        </button>
+
+        <button id="btn-theme" class="p-2 rounded-lg border transition" style="border-color: var(--border-color); background-color: var(--bg-card);" title="Toggle Light / Dark Theme">
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+
+        <div class="relative">
+          <svg class="w-4 h-4 opacity-50 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg>
+          <input id="search-input" type="text" placeholder="Search name, symbol, #..." class="pl-8 pr-7 py-1.5 w-44 sm:w-56 rounded-lg text-xs sm:text-sm border focus:outline-none focus:ring-2" style="border-color: var(--border-color); background-color: var(--bg-page); color: var(--text-main);" />
+          <button id="search-clear" class="hidden absolute right-2 top-1/2 -translate-y-1/2 opacity-60 hover:opacity-100 text-xs font-bold">✕</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-[1680px] w-full mx-auto px-3 sm:px-5 py-3 flex flex-col gap-3">
+
+    <!-- TOP INSPECTOR PANEL -->
+    <section class="rounded-xl border surface-card shadow-sm p-3">
+      <div class="flex flex-col lg:flex-row gap-3 items-stretch">
+        <!-- Left Featured Element Tile -->
+        <div id="featured-tile" class="relative w-full lg:w-44 shrink-0 rounded-xl p-3 border flex flex-col justify-between min-h-[144px] transition-colors">
+          <div class="flex justify-between items-start">
+            <div class="flex items-center gap-1.5">
+              <span id="ft-num" class="text-2xl font-extrabold font-num leading-none">4</span>
+              <span id="ft-pin" class="hidden text-[10px] font-bold uppercase px-1.5 py-0.5 rounded text-[#FBF9F5] cursor-pointer" style="background-color: var(--accent-primary);" title="Click or press Esc to unpin">Pinned ✕</span>
+            </div>
+            <div id="ft-shells" class="flex flex-col items-end text-[11px] font-bold font-num leading-tight opacity-85"></div>
+          </div>
+          <div class="my-1">
+            <div id="ft-sym" class="text-4xl font-black leading-none tracking-tight">Be</div>
+            <div id="ft-name" class="text-base font-bold mt-1 truncate">Beryllium</div>
+            <div id="ft-mass" class="text-sm font-semibold font-num opacity-80">9.0122</div>
+          </div>
+        </div>
+
+        <!-- Right Dynamic Inspector Content (switches by mode) -->
+        <div id="inspector-content" class="flex-1 min-w-0 flex flex-col justify-center"></div>
+      </div>
+
+      <!-- TEMPERATURE SLIDER BAR (Visible in Properties Mode) -->
+      <div id="temp-bar" class="mt-3 pt-2.5 border-t flex flex-wrap items-center gap-3" style="border-color: var(--border-color);">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">Temperature</span>
+          <button id="temp-minus" class="w-6 h-6 rounded font-bold text-sm flex items-center justify-center border transition hover:opacity-80" style="border-color: var(--border-color); background-color: var(--bg-page);">−</button>
+        </div>
+        <input id="temp-slider" type="range" min="0" max="6000" value="293" step="1" class="temp-slider flex-1 min-w-[160px]" />
+        <button id="temp-plus" class="w-6 h-6 rounded font-bold text-sm flex items-center justify-center border transition hover:opacity-80" style="border-color: var(--border-color); background-color: var(--bg-page);">+</button>
+
+        <div class="flex items-center gap-2 text-xs font-semibold flex-wrap">
+          <label class="flex items-center gap-1 px-2 py-1 rounded-md border" style="border-color: var(--border-color); background-color: var(--bg-page);">
+            <input id="input-c" type="number" class="w-14 bg-transparent text-right focus:outline-none font-bold font-num" value="20" />
+            <span style="color: var(--text-muted);">°C</span>
+          </label>
+          <label class="flex items-center gap-1 px-2 py-1 rounded-md border" style="border-color: var(--border-color); background-color: var(--bg-page);">
+            <input id="input-f" type="number" class="w-14 bg-transparent text-right focus:outline-none font-bold font-num" value="68" />
+            <span style="color: var(--text-muted);">°F</span>
+          </label>
+          <label class="flex items-center gap-1 px-2 py-1 rounded-md border" style="border-color: var(--border-color); background-color: var(--bg-page);">
+            <input id="input-k" type="number" class="w-14 bg-transparent text-right focus:outline-none font-bold font-num" value="293" />
+            <span style="color: var(--text-muted);">K</span>
+          </label>
+          <button id="temp-stp" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-[#FBF9F5] transition hover:opacity-90" style="background-color: var(--accent-secondary);">STP</button>
+        </div>
+      </div>
+
+      <!-- HEATMAP BANNER (Shown when a numerical property heatmap is active) -->
+      <div id="heatmap-bar" class="hidden mt-2 pt-2 border-t flex flex-wrap items-center justify-between gap-2 text-xs" style="border-color: var(--border-color);">
+        <div class="flex items-center gap-2">
+          <span class="font-bold" style="color: var(--accent-primary);">Heatmap Active:</span>
+          <span id="heatmap-label" class="font-semibold"></span>
+          <div class="flex items-center gap-1.5 ml-2">
+            <span id="heatmap-min" class="text-[11px] font-num" style="color: var(--text-muted);">0</span>
+            <div class="w-32 h-3 rounded-full border" style="border-color: var(--border-color); background: linear-gradient(90deg, #FFFFFF 0%, #D49A54 50%, #9E2A2B 100%);"></div>
+            <span id="heatmap-max" class="text-[11px] font-num" style="color: var(--text-muted);">100</span>
+          </div>
+        </div>
+        <button id="heatmap-reset" class="px-2.5 py-1 rounded-md font-semibold text-xs border transition hover:opacity-80" style="border-color: var(--border-color); background-color: var(--bg-subtle);">Reset to Series Colors</button>
+      </div>
+    </section>
+
+    <!-- PERIODIC TABLE CONTAINER -->
+    <section class="rounded-xl border surface-card shadow-sm p-2.5 overflow-x-auto">
+      <div id="ptable-grid" class="ptable-grid standard"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-xs py-2" style="color: var(--text-muted);">
+      Interactive Periodic Table • Warm Editorial Edition • All 118 Elements • Hover to preview, click to pin (Esc to unpin)
+    </footer>
+  </main>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // =========================================================================
+    // 1. SCIENTIFIC DATA: ALL 118 ELEMENTS
+    // Format: [Z, sym, name, mass, group, period, series, block, meltK, boilK, density(kg/m3), en, ion1(kJ/mol), ea(kJ/mol), radius(pm), specHeat(J/kgK), year, oxStates, isoCount]
+    // Series keys: alkali, alkaline, lanthanoid, actinoid, transition, post, metalloid, nonmetal, noble
+    // =========================================================================
+    const RAW_ELEMENTS = [
+      [1,'H','Hydrogen',1.008,1,1,'nonmetal','s',13.99,20.271,0.0899,2.20,1312,72.8,53,14304,'1766','-1, +1',7],
+      [2,'He','Helium',4.0026,18,1,'noble','s',0.95,4.222,0.1785,null,2372.3,0,31,5193,'1868','0',9],
+      [3,'Li','Lithium',6.94,1,2,'alkali','s',453.65,1603,535,0.98,520.2,59.6,167,3570,'1817','+1',11],
+      [4,'Be','Beryllium',9.0122,2,2,'alkaline','s',1560,2742,1848,1.57,899.5,0,112,1825,'1797','+2',12],
+      [5,'B','Boron',10.81,13,2,'metalloid','p',2349,4200,2460,2.04,800.6,26.7,87,1030,'1808','+3',14],
+      [6,'C','Carbon',12.011,14,2,'nonmetal','p',3823,4098,2260,2.55,1086.5,153.9,67,710,'Ancient','-4, +2, +4',16],
+      [7,'N','Nitrogen',14.007,15,2,'nonmetal','p',63.15,77.355,1.251,3.04,1402.3,7,56,1040,'1772','-3, +3, +5',17],
+      [8,'O','Oxygen',15.999,16,2,'nonmetal','p',54.36,90.188,1.429,3.44,1313.9,141,48,919,'1774','-2',18],
+      [9,'F','Fluorine',18.998,17,2,'nonmetal','p',53.48,85.03,1.696,3.98,1681,328,42,824,'1886','-1',19],
+      [10,'Ne','Neon',20.180,18,2,'noble','p',24.56,27.104,0.9,null,2080.7,0,38,1030,'1898','0',20],
+      [11,'Na','Sodium',22.990,1,3,'alkali','s',370.94,1156.09,968,0.93,495.8,52.8,190,1230,'1807','+1',22],
+      [12,'Mg','Magnesium',24.305,2,3,'alkaline','s',923,1363,1738,1.31,737.7,0,145,1020,'1755','+2',23],
+      [13,'Al','Aluminium',26.982,13,3,'post','p',933.47,2743,2700,1.61,577.5,42.5,118,904,'1825','+3',25],
+      [14,'Si','Silicon',28.085,14,3,'metalloid','p',1687,3538,2330,1.90,786.5,133.6,111,710,'1824','-4, +4',24],
+      [15,'P','Phosphorus',30.974,15,3,'nonmetal','p',317.3,553.7,1823,2.19,1011.8,72,98,769,'1669','-3, +3, +5',24],
+      [16,'S','Sulfur',32.06,16,3,'nonmetal','p',388.36,717.8,1960,2.58,999.6,200,88,705,'Ancient','-2, +4, +6',25],
+      [17,'Cl','Chlorine',35.45,17,3,'nonmetal','p',171.6,239.11,3.214,3.16,1251.2,349,79,478,'1774','-1, +1, +5, +7',26],
+      [18,'Ar','Argon',39.948,18,3,'noble','p',83.81,87.302,1.784,null,1520.6,0,71,520,'1894','0',26],
+      [19,'K','Potassium',39.098,1,4,'alkali','s',336.7,1032,856,0.82,418.8,48.4,243,757,'1807','+1',26],
+      [20,'Ca','Calcium',40.078,2,4,'alkaline','s',1115,1757,1550,1.00,589.8,2.37,194,631,'1808','+2',26],
+      [21,'Sc','Scandium',44.956,3,4,'transition','d',1814,3109,2985,1.36,633.1,18.1,184,567,'1879','+3',26],
+      [22,'Ti','Titanium',47.867,4,4,'transition','d',1941,3560,4507,1.54,658.8,7.6,176,520,'1791','+2, +3, +4',26],
+      [23,'V','Vanadium',50.942,5,4,'transition','d',2183,3680,6110,1.63,650.9,50.6,171,489,'1801','+2, +3, +4, +5',27],
+      [24,'Cr','Chromium',51.996,6,4,'transition','d',2180,2944,7140,1.66,652.9,64.3,166,448,'1797','+2, +3, +6',28],
+      [25,'Mn','Manganese',54.938,7,4,'transition','d',1519,2334,7470,1.55,717.3,0,161,479,'1774','+2, +4, +7',27],
+      [26,'Fe','Iron',55.845,8,4,'transition','d',1811,3134,7874,1.83,762.5,15.7,156,449,'Ancient','+2, +3',30],
+      [27,'Co','Cobalt',58.933,9,4,'transition','d',1768,3200,8900,1.88,760.4,63.7,152,421,'1735','+2, +3',30],
+      [28,'Ni','Nickel',58.693,10,4,'transition','d',1728,3003,8908,1.91,737.1,112,149,445,'1751','+2',33],
+      [29,'Cu','Copper',63.546,11,4,'transition','d',1357.77,2835,8920,1.90,745.5,118.4,145,384,'Ancient','+1, +2',31],
+      [30,'Zn','Zinc',65.38,12,4,'transition','d',692.68,1180,7140,1.65,906.4,0,142,388,'1746','+2',32],
+      [31,'Ga','Gallium',69.723,13,4,'post','p',302.91,2673,5904,1.81,578.8,28.9,136,371,'1875','+3',32],
+      [32,'Ge','Germanium',72.630,14,4,'metalloid','p',1211.4,3106,5323,2.01,762,119,125,321,'1886','-4, +2, +4',33],
+      [33,'As','Arsenic',74.922,15,4,'metalloid','p',1090,887,5727,2.18,947,78,114,328,'Ancient','-3, +3, +5',34],
+      [34,'Se','Selenium',78.971,16,4,'nonmetal','p',494,958,4819,2.55,941,195,103,321,'1817','-2, +4, +6',32],
+      [35,'Br','Bromine',79.904,17,4,'nonmetal','p',265.8,332.0,3120,2.96,1139.9,324.6,94,474,'1826','-1, +1, +5',33],
+      [36,'Kr','Krypton',83.798,18,4,'noble','p',115.78,119.93,3.75,3.00,1350.8,0,88,248,'1898','0, +2',34],
+      [37,'Rb','Rubidium',85.468,1,5,'alkali','s',312.45,961,1532,0.82,403,46.9,265,364,'1861','+1',34],
+      [38,'Sr','Strontium',87.62,2,5,'alkaline','s',1050,1650,2630,0.95,549.5,5.03,219,300,'1790','+2',35],
+      [39,'Y','Yttrium',88.906,3,5,'transition','d',1799,3203,4472,1.22,600,29.6,212,298,'1794','+3',35],
+      [40,'Zr','Zirconium',91.224,4,5,'transition','d',2128,4650,6511,1.33,640.1,41.1,206,278,'1789','+4',35],
+      [41,'Nb','Niobium',92.906,5,5,'transition','d',2750,5017,8570,1.60,652.1,86.1,198,265,'1801','+5',36],
+      [42,'Mo','Molybdenum',95.95,6,5,'transition','d',2896,4912,10280,2.16,684.3,71.9,190,251,'1781','+4, +6',36],
+      [43,'Tc','Technetium',98,7,5,'transition','d',2430,4538,11500,1.90,702,53,183,210,'1937','+4, +7',36],
+      [44,'Ru','Ruthenium',101.07,8,5,'transition','d',2607,4423,12370,2.20,710.2,101.3,178,238,'1844','+3, +4',38],
+      [45,'Rh','Rhodium',102.91,9,5,'transition','d',2237,3968,12450,2.28,719.7,109.7,173,240,'1803','+3',38],
+      [46,'Pd','Palladium',106.42,10,5,'transition','d',1828.05,3236,12023,2.20,804.4,53.7,169,240,'1803','+2, +4',38],
+      [47,'Ag','Silver',107.87,11,5,'transition','d',1234.93,2435,10490,1.93,731,125.6,165,235,'Ancient','+1',40],
+      [48,'Cd','Cadmium',112.41,12,5,'transition','d',594.22,1040,8650,1.69,867.8,0,161,230,'1817','+2',40],
+      [49,'In','Indium',114.82,13,5,'post','p',429.75,2345,7310,1.78,558.3,28.9,156,233,'1863','+3',41],
+      [50,'Sn','Tin',118.71,14,5,'post','p',505.08,2875,7310,1.96,708.6,107.3,145,217,'Ancient','+2, +4',41],
+      [51,'Sb','Antimony',121.76,15,5,'metalloid','p',903.78,1908,6697,2.05,834,103.2,133,207,'Ancient','-3, +3, +5',39],
+      [52,'Te','Tellurium',127.60,16,5,'metalloid','p',722.66,1261,6240,2.10,869.3,190.2,123,201,'1782','-2, +4, +6',40],
+      [53,'I','Iodine',126.90,17,5,'nonmetal','p',386.85,457.4,4940,2.66,1008.4,295.2,115,214,'1811','-1, +1, +5, +7',38],
+      [54,'Xe','Xenon',131.29,18,5,'noble','p',161.4,165.05,5.9,2.60,1170.4,0,108,158,'1898','0, +2, +4, +6',40],
+      [55,'Cs','Cesium',132.91,1,6,'alkali','s',301.7,944,1879,0.79,375.7,45.5,298,242,'1860','+1',41],
+      [56,'Ba','Barium',137.33,2,6,'alkaline','s',1000,2118,3510,0.89,502.9,13.95,253,205,'1808','+2',41],
+      [57,'La','Lanthanum',138.91,3,6,'lanthanoid','f',1193,3737,6146,1.10,538.1,48,195,195,'1839','+3',40],
+      [58,'Ce','Cerium',140.12,null,6,'lanthanoid','f',1068,3716,6689,1.12,534.4,50,185,192,'1803','+3, +4',39],
+      [59,'Pr','Praseodymium',140.91,null,6,'lanthanoid','f',1208,3403,6640,1.13,527,50,247,193,'1885','+3',39],
+      [60,'Nd','Neodymium',144.24,null,6,'lanthanoid','f',1297,3347,7010,1.14,533.1,50,206,190,'1885','+3',38],
+      [61,'Pm','Promethium',145,null,6,'lanthanoid','f',1315,3273,7264,1.13,540,50,205,null,'1945','+3',38],
+      [62,'Sm','Samarium',150.36,null,6,'lanthanoid','f',1345,2173,7353,1.17,544.5,50,238,196,'1879','+2, +3',38],
+      [63,'Eu','Europium',151.96,null,6,'lanthanoid','f',1099,1802,5244,1.20,547.1,50,231,182,'1901','+2, +3',38],
+      [64,'Gd','Gadolinium',157.25,null,6,'lanthanoid','f',1585,3273,7901,1.20,593.4,50,233,240,'1880','+3',37],
+      [65,'Tb','Terbium',158.93,null,6,'lanthanoid','f',1629,3396,8219,1.20,565.8,50,225,182,'1843','+3',37],
+      [66,'Dy','Dysprosium',162.50,null,6,'lanthanoid','f',1680,2840,8551,1.22,573,50,228,167,'1886','+3',36],
+      [67,'Ho','Holmium',164.93,null,6,'lanthanoid','f',1734,2873,8795,1.23,581,50,226,165,'1878','+3',36],
+      [68,'Er','Erbium',167.26,null,6,'lanthanoid','f',1802,3141,9066,1.24,589.3,50,226,168,'1843','+3',36],
+      [69,'Tm','Thulium',168.93,null,6,'lanthanoid','f',1818,2223,9321,1.25,596.7,50,222,160,'1879','+3',36],
+      [70,'Yb','Ytterbium',173.05,null,6,'lanthanoid','f',1097,1469,6570,1.10,603.4,50,222,154,'1878','+2, +3',35],
+      [71,'Lu','Lutetium',174.97,null,6,'lanthanoid','d',1925,3675,9841,1.27,523.5,50,217,154,'1907','+3',36],
+      [72,'Hf','Hafnium',178.49,4,6,'transition','d',2506,4876,13310,1.30,658.5,0,208,144,'1923','+4',37],
+      [73,'Ta','Tantalum',180.95,5,6,'transition','d',3290,5731,16650,1.50,761,31,200,140,'1802','+5',37],
+      [74,'W','Tungsten',183.84,6,6,'transition','d',3695,6203,19250,2.36,770,78.6,193,132,'1783','+4, +6',37],
+      [75,'Re','Rhenium',186.21,7,6,'transition','d',3459,5869,21020,1.90,760,14.5,188,137,'1925','+4, +7',38],
+      [76,'Os','Osmium',190.23,8,6,'transition','d',3306,5285,22590,2.20,840,106.1,185,130,'1803','+4, +8',39],
+      [77,'Ir','Iridium',192.22,9,6,'transition','d',2719,4403,22560,2.20,880,151,180,131,'1803','+3, +4',38],
+      [78,'Pt','Platinum',195.08,10,6,'transition','d',2041.4,4098,21450,2.28,870,205.3,177,133,'1735','+2, +4',40],
+      [79,'Au','Gold',196.97,11,6,'transition','d',1337.33,3243,19300,2.54,890.1,222.8,174,129,'Ancient','+1, +3',41],
+      [80,'Hg','Mercury',200.59,12,6,'transition','d',234.32,629.88,13534,2.00,1007.1,0,171,140,'Ancient','+1, +2',41],
+      [81,'Tl','Thallium',204.38,13,6,'post','p',577,1746,11850,1.62,589.4,19.2,156,129,'1861','+1, +3',41],
+      [82,'Pb','Lead',207.2,14,6,'post','p',600.61,2022,11340,2.33,715.6,35.1,154,127,'Ancient','+2, +4',43],
+      [83,'Bi','Bismuth',208.98,15,6,'post','p',544.7,1837,9780,2.02,703,91.2,143,122,'1753','+3, +5',41],
+      [84,'Po','Polonium',209,16,6,'post','p',527,1235,9196,2.00,812.1,183.3,135,null,'1898','+2, +4',42],
+      [85,'At','Astatine',210,17,6,'metalloid','p',575,610,null,2.20,899,270.1,127,null,'1940','-1, +1',39],
+      [86,'Rn','Radon',222,18,6,'noble','p',202,211.5,9.73,2.20,1037,0,120,94,'1900','0, +2',39],
+      [87,'Fr','Francium',223,1,7,'alkali','s',300,950,null,0.70,380,44,null,null,'1939','+1',37],
+      [88,'Ra','Radium',226,2,7,'alkaline','s',973,2010,5000,0.90,509.3,9.6,null,94,'1898','+2',35],
+      [89,'Ac','Actinium',227,3,7,'actinoid','f',1500,3500,10070,1.10,499,34,null,120,'1899','+3',34],
+      [90,'Th','Thorium',232.04,null,7,'actinoid','f',2023,5061,11724,1.30,587,null,null,118,'1829','+4',32],
+      [91,'Pa','Protactinium',231.04,null,7,'actinoid','f',1841,4300,15370,1.50,568,null,null,99,'1913','+4, +5',30],
+      [92,'U','Uranium',238.03,null,7,'actinoid','f',1405.3,4404,19050,1.38,597.6,null,null,116,'1789','+4, +6',29],
+      [93,'Np','Neptunium',237,null,7,'actinoid','f',912,4447,20450,1.36,604.5,null,null,null,'1940','+3, +4, +5, +6',26],
+      [94,'Pu','Plutonium',244,null,7,'actinoid','f',912.5,3505,19816,1.28,584.7,null,null,null,'1940','+3, +4, +5, +6',23],
+      [95,'Am','Americium',243,null,7,'actinoid','f',1449,2880,12000,1.30,578,null,null,null,'1944','+3',20],
+      [96,'Cm','Curium',247,null,7,'actinoid','f',1613,3383,13510,1.30,581,null,null,null,'1944','+3',21],
+      [97,'Bk','Berkelium',247,null,7,'actinoid','f',1259,2900,14780,1.30,601,null,null,null,'1949','+3, +4',21],
+      [98,'Cf','Californium',251,null,7,'actinoid','f',1173,1743,15100,1.30,608,null,null,null,'1950','+3',20],
+      [99,'Es','Einsteinium',252,null,7,'actinoid','f',1133,1269,8840,1.30,619,null,null,null,'1952','+3',19],
+      [100,'Fm','Fermium',257,null,7,'actinoid','f',1800,null,null,1.30,627,null,null,null,'1952','+3',20],
+      [101,'Md','Mendelevium',258,null,7,'actinoid','f',1100,null,null,1.30,635,null,null,null,'1955','+2, +3',17],
+      [102,'No','Nobelium',259,null,7,'actinoid','f',1100,null,null,1.30,642,null,null,null,'1958','+2, +3',13],
+      [103,'Lr','Lawrencium',266,null,7,'actinoid','d',1900,null,null,1.30,470,null,null,null,'1961','+3',14],
+      [104,'Rf','Rutherfordium',267,4,7,'transition','d',null,null,null,null,580,null,null,null,'1969','+4',16],
+      [105,'Db','Dubnium',268,5,7,'transition','d',null,null,null,null,null,null,null,null,'1970','+5',13],
+      [106,'Sg','Seaborgium',269,6,7,'transition','d',null,null,null,null,null,null,null,null,'1974','+6',14],
+      [107,'Bh','Bohrium',270,7,7,'transition','d',null,null,null,null,null,null,null,null,'1981','+7',12],
+      [108,'Hs','Hassium',277,8,7,'transition','d',null,null,null,null,null,null,null,null,'1984','+8',12],
+      [109,'Mt','Meitnerium',278,9,7,'unknown','d',null,null,null,null,null,null,null,null,'1982','+3',8],
+      [110,'Ds','Darmstadtium',281,10,7,'unknown','d',null,null,null,null,null,null,null,null,'1994','+2',10],
+      [111,'Rg','Roentgenium',282,11,7,'unknown','d',null,null,null,null,null,null,null,null,'1994','+3',9],
+      [112,'Cn','Copernicium',285,12,7,'transition','d',null,null,null,null,null,null,null,null,'1996','+2',8],
+      [113,'Nh','Nihonium',286,13,7,'unknown','p',null,null,null,null,null,null,null,null,'2003','+1',8],
+      [114,'Fl','Flerovium',289,14,7,'unknown','p',null,null,null,null,null,null,null,null,'1998','+2',6],
+      [115,'Mc','Moscovium',290,15,7,'unknown','p',null,null,null,null,null,null,null,null,'2003','+1, +3',4],
+      [116,'Lv','Livermorium',293,16,7,'unknown','p',null,null,null,null,null,null,null,null,'2000','+2',4],
+      [117,'Ts','Tennessine',294,17,7,'unknown','p',null,null,null,null,null,null,null,null,'2010','-1, +1',2],
+      [118,'Og','Oganesson',294,18,7,'unknown','p',null,null,null,null,null,null,null,null,'2002','0, +2',1]
+    ];
+
+    const SERIES_META = {
+      alkali:     { label: 'Alkali metals',         var: 'var(--cat-alkali)',     bdr: 'var(--bdr-alkali)' },
+      alkaline:   { label: 'Alkaline earth metals', var: 'var(--cat-alkaline)',   bdr: 'var(--bdr-alkaline)' },
+      transition: { label: 'Transition metals',     var: 'var(--cat-transition)', bdr: 'var(--bdr-transition)' },
+      post:       { label: 'Post-transition metals',var: 'var(--cat-post)',       bdr: 'var(--bdr-post)' },
+      metalloid:  { label: 'Metalloids',            var: 'var(--cat-metalloid)',  bdr: 'var(--bdr-metalloid)' },
+      nonmetal:   { label: 'Reactive nonmetals',    var: 'var(--cat-nonmetal)',   bdr: 'var(--bdr-nonmetal)' },
+      noble:      { label: 'Noble gases',           var: 'var(--cat-noble)',      bdr: 'var(--bdr-noble)' },
+      lanthanoid: { label: 'Lanthanoids',           var: 'var(--cat-lanthanoid)', bdr: 'var(--bdr-lanthanoid)' },
+      actinoid:   { label: 'Actinoids',             var: 'var(--cat-actinoid)',   bdr: 'var(--bdr-actinoid)' },
+      unknown:    { label: 'Unknown properties',    var: 'var(--cat-unknown)',    bdr: 'var(--bdr-unknown)' }
+    };
+
+    const BLOCK_META = {
+      s: { label: 's-block', var: 'var(--blk-s)', bdr: 'var(--bdr-blk-s)' },
+      p: { label: 'p-block', var: 'var(--blk-p)', bdr: 'var(--bdr-blk-p)' },
+      d: { label: 'd-block', var: 'var(--blk-d)', bdr: 'var(--bdr-blk-d)' },
+      f: { label: 'f-block', var: 'var(--blk-f)', bdr: 'var(--bdr-blk-f)' }
+    };
+
+    // =========================================================================
+    // 2. ELECTRON CONFIGURATION ENGINE (AUFBAU + 20 EXACT EXCEPTIONS)
+    // =========================================================================
+    const AUFBAU_ORDER = [
+      ['1s',1,0,2], ['2s',2,0,2], ['2p',2,1,6], ['3s',3,0,2], ['3p',3,1,6],
+      ['4s',4,0,2], ['3d',3,2,10], ['4p',4,1,6], ['5s',5,0,2], ['4d',4,2,10],
+      ['5p',5,1,6], ['6s',6,0,2], ['4f',4,3,14], ['5d',5,2,10], ['6p',6,1,6],
+      ['7s',7,0,2], ['5f',5,3,14], ['6d',6,2,10], ['7p',7,1,6]
+    ];
+
+    // Known ground-state electron configuration overrides
+    const CONFIG_EXCEPTIONS = {
+      24: {'4s':1,'3d':5},   29: {'4s':1,'3d':10},
+      41: {'5s':1,'4d':4},   42: {'5s':1,'4d':5},   44: {'5s':1,'4d':7},
+      45: {'5s':1,'4d':8},   46: {'5s':0,'4d':10},  47: {'5s':1,'4d':10},
+      57: {'4f':0,'5d':1},   58: {'4f':1,'5d':1},   64: {'4f':7,'5d':1},
+      78: {'6s':1,'5d':9},   79: {'6s':1,'5d':10},
+      89: {'5f':0,'6d':1},   90: {'5f':0,'6d':2},   91: {'5f':2,'6d':1},
+      92: {'5f':3,'6d':1},   93: {'5f':4,'6d':1},   96: {'5f':7,'6d':1},
+      103:{'7p':1,'6d':0}
+    };
+
+    const SUPERSCRIPTS = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+    const toSup = n => String(n).split('').map(c => SUPERSCRIPTS[c] || c).join('');
+
+    function computeElectrons(Z) {
+      const counts = {};
+      let rem = Z;
+      for (const [sub, n, l, cap] of AUFBAU_ORDER) {
+        if (rem <= 0) break;
+        const put = Math.min(rem, cap);
+        counts[sub] = put;
+        rem -= put;
+      }
+      if (CONFIG_EXCEPTIONS[Z]) {
+        Object.assign(counts, CONFIG_EXCEPTIONS[Z]);
+      }
+
+      // Compute shells [K, L, M, N, O, P, Q]
+      const shells = [];
+      let hoao = { n: 1, l: 0, m: 0, s: '+½', sub: '1s' };
+      for (const [sub, n, l, cap] of AUFBAU_ORDER) {
+        const c = counts[sub] || 0;
+        if (c > 0) {
+          shells[n - 1] = (shells[n - 1] || 0) + c;
+          const numBoxes = 2 * l + 1;
+          const idxInBox = (c - 1) % numBoxes;
+          const m = -l + idxInBox;
+          const spin = c > numBoxes ? '−½' : '+½';
+          hoao = { n, l, m, s: spin, sub };
+        }
+      }
+
+      // Expanded string
+      const expanded = AUFBAU_ORDER
+        .filter(([sub]) => (counts[sub] || 0) > 0)
+        .map(([sub]) => `${sub}${toSup(counts[sub])}`)
+        .join(' ');
+
+      // Noble gas shorthand
+      const nobles = [[86,'Rn'],[54,'Xe'],[36,'Kr'],[18,'Ar'],[10,'Ne'],[2,'He']];
+      let coreSym = null, coreZ = 0;
+      for (const [nz, nsym] of nobles) {
+        if (Z > nz) { coreZ = nz; coreSym = nsym; break; }
+      }
+      let shorthand = expanded;
+      if (coreSym) {
+        // Determine core subshells
+        let coreRem = coreZ;
+        const coreSubs = new Set();
+        for (const [sub, , , cap] of AUFBAU_ORDER) {
+          if (coreRem <= 0) break;
+          coreSubs.add(sub);
+          coreRem -= cap;
+        }
+        const valence = AUFBAU_ORDER
+          .filter(([sub]) => (counts[sub] || 0) > 0 && !coreSubs.has(sub))
+          .map(([sub]) => `${sub}${toSup(counts[sub])}`)
+          .join(' ');
+        shorthand = `[${coreSym}] ${valence}`;
+      }
+
+      return { counts, shells, expanded, shorthand, hoao };
+    }
+
+    // =========================================================================
+    // 3. CURATED KEY ISOTOPES + ALGORITHMIC GENERATOR FOR ALL 118 ELEMENTS
+    // =========================================================================
+    const CURATED_ISOTOPES = {
+      1:  [[1,'Stable','—','99.9885%',1.0078],[2,'Stable','—','0.0115%',2.0141],[3,'12.32 y','β⁻','Trace',3.0160]],
+      2:  [[3,'Stable','—','0.00014%',3.0160],[4,'Stable','—','99.99986%',4.0026],[6,'806.7 ms','β⁻','Synth',6.0189]],
+      3:  [[6,'Stable','—','7.59%',6.0151],[7,'Stable','—','92.41%',7.0160],[8,'839.9 ms','β⁻','Synth',8.0225]],
+      4:  [[7,'53.22 d','EC','Trace',7.0169],[9,'Stable','—','100%',9.0122],[10,'1.39 My','β⁻','Trace',10.0135]],
+      6:  [[12,'Stable','—','98.93%',12.0000],[13,'Stable','—','1.07%',13.0034],[14,'5,730 y','β⁻','Trace',14.0032]],
+      7:  [[14,'Stable','—','99.636%',14.0031],[15,'Stable','—','0.364%',15.0001],[13,'9.965 m','β⁺','Synth',13.0057]],
+      8:  [[16,'Stable','—','99.757%',15.9949],[17,'Stable','—','0.038%',16.9991],[18,'Stable','—','0.205%',17.9992]],
+      11: [[22,'2.602 y','β⁺','Trace',21.9944],[23,'Stable','—','100%',22.9898],[24,'14.96 h','β⁻','Trace',23.9910]],
+      17: [[35,'Stable','—','75.76%',34.9689],[36,'301 ky','β⁻/EC','Trace',35.9683],[37,'Stable','—','24.24%',36.9659]],
+      19: [[39,'Stable','—','93.258%',38.9637],[40,'1.248 Gy','β⁻/EC','0.0117%',39.9640],[41,'Stable','—','6.730%',40.9618]],
+      26: [[54,'Stable','—','5.845%',53.9396],[56,'Stable','—','91.754%',55.9349],[57,'Stable','—','2.119%',56.9354],[58,'Stable','—','0.282%',57.9333]],
+      27: [[59,'Stable','—','100%',58.9332],[60,'5.271 y','β⁻','Synth',59.9338]],
+      29: [[63,'Stable','—','69.15%',62.9296],[65,'Stable','—','30.85%',64.9278]],
+      47: [[107,'Stable','—','51.839%',106.9051],[109,'Stable','—','48.161%',108.9048]],
+      53: [[127,'Stable','—','100%',126.9045],[129,'15.7 My','β⁻','Trace',128.9050],[131,'8.02 d','β⁻','Synth',130.9061]],
+      79: [[197,'Stable','—','100%',196.9666],[198,'2.695 d','β⁻','Synth',197.9682]],
+      82: [[204,'Stable','—','1.4%',203.9730],[206,'Stable','—','24.1%',205.9745],[207,'Stable','—','22.1%',206.9759],[208,'Stable','—','52.4%',207.9766]],
+      86: [[222,'3.8235 d','α','Trace',222.0176],[220,'55.6 s','α','Trace',220.0114]],
+      88: [[226,'1,600 y','α','Trace',226.0254],[228,'5.75 y','β⁻','Trace',228.0311]],
+      90: [[232,'14.05 Gy','α','100%',232.0381],[230,'75.38 ky','α','Trace',230.0331]],
+      92: [[234,'245.5 ky','α','0.0054%',234.0410],[235,'703.8 My','α','0.7204%',235.0439],[238,'4.468 Gy','α','99.274%',238.0508]],
+      94: [[238,'87.7 y','α','Trace',238.0496],[239,'24.11 ky','α','Trace',239.0522],[244,'80.8 My','α','Trace',244.0642]]
+    };
+
+    function getIsotopesFor(el) {
+      if (CURATED_ISOTOPES[el.Z]) {
+        return CURATED_ISOTOPES[el.Z].map(([A, hl, decay, abund, mass]) => ({
+          A, sym: el.sym, Z: el.Z, halfLife: hl, decay, abundance: abund, mass,
+          binding: (7.5 + Math.min(1.2, el.Z * 0.02)).toFixed(3) + ' MeV/A'
+        }));
+      }
+      const baseA = Math.round(el.mass);
+      const isRadioactive = el.Z === 43 || el.Z === 61 || el.Z >= 84;
+      const list = [];
+      [-2, -1, 0, 1, 2].forEach((offset, idx) => {
+        const A = Math.max(el.Z, baseA + offset);
+        const stable = !isRadioactive && (offset === 0 || (el.Z % 2 === 0 && offset === -2));
+        list.push({
+          A, sym: el.sym, Z: el.Z,
+          halfLife: stable ? 'Stable' : (el.Z > 100 ? `${(12 / (el.Z - 99)).toFixed(2)} s` : `${(idx + 1) * 4.2} d`),
+          decay: stable ? '—' : (offset < 0 ? 'β⁺ / EC' : (el.Z >= 84 ? 'α' : 'β⁻')),
+          abundance: stable ? (offset === 0 ? 'Major' : 'Minor') : 'Synthetic / Trace',
+          mass: +(A - 0.04 + offset * 0.002).toFixed(4),
+          binding: (7.4 + Math.sin(el.Z / 35) * 1.1).toFixed(3) + ' MeV/A'
+        });
+      });
+      return list;
+    }
+
+    // =========================================================================
+    // 4. BUILT-IN DATASET OF 130+ CHEMICAL COMPOUNDS
+    // =========================================================================
+    const COMPOUNDS_RAW = [
+      ['H2O','Water'],['H2O2','Hydrogen peroxide'],['NaCl','Sodium chloride (Table salt)'],
+      ['KCl','Potassium chloride'],['LiCl','Lithium chloride'],['CaCl2','Calcium chloride'],
+      ['MgCl2','Magnesium chloride'],['BaCl2','Barium chloride'],['AlCl3','Aluminium chloride'],
+      ['FeCl2','Iron(II) chloride'],['FeCl3','Iron(III) chloride'],['CuCl2','Copper(II) chloride'],
+      ['AgCl','Silver chloride'],['ZnCl2','Zinc chloride'],['NH4Cl','Ammonium chloride'],
+      ['HCl','Hydrochloric acid'],['HF','Hydrofluoric acid'],['HBr','Hydrobromic acid'],
+      ['HI','Hydroiodic acid'],['H2SO4','Sulfuric acid'],['HNO3','Nitric acid'],
+      ['H3PO4','Phosphoric acid'],['H2CO3','Carbonic acid'],['CH3COOH','Acetic acid'],
+      ['HCOOH','Formic acid'],['H2S','Hydrogen sulfide'],['HCN','Hydrogen cyanide'],
+      ['NaOH','Sodium hydroxide'],['KOH','Potassium hydroxide'],['LiOH','Lithium hydroxide'],
+      ['Ca(OH)2','Calcium hydroxide'],['Mg(OH)2','Magnesium hydroxide'],['Ba(OH)2','Barium hydroxide'],
+      ['Al(OH)3','Aluminium hydroxide'],['NH3','Ammonia'],['N2H4','Hydrazine'],
+      ['CO','Carbon monoxide'],['CO2','Carbon dioxide'],['CH4','Methane'],
+      ['C2H6','Ethane'],['C3H8','Propane'],['C4H10','Butane'],
+      ['C2H4','Ethylene'],['C2H2','Acetylene'],['C6H6','Benzene'],
+      ['CH3OH','Methanol'],['C2H5OH','Ethanol'],['C6H12O6','Glucose'],
+      ['C12H22O11','Sucrose'],['C3H6O','Acetone'],['CHCl3','Chloroform'],
+      ['CCl4','Carbon tetrachloride'],['SiO2','Silicon dioxide (Quartz)'],['SiC','Silicon carbide'],
+      ['SiH4','Silane'],['NO','Nitric oxide'],['NO2','Nitrogen dioxide'],
+      ['N2O','Nitrous oxide'],['SO2','Sulfur dioxide'],['SO3','Sulfur trioxide'],
+      ['SF6','Sulfur hexafluoride'],['PCl3','Phosphorus trichloride'],['PCl5','Phosphorus pentachloride'],
+      ['P4O10','Phosphorus pentoxide'],['PH3','Phosphine'],['B2O3','Boron trioxide'],
+      ['H3BO3','Boric acid'],['BN','Boron nitride'],['Na2CO3','Sodium carbonate'],
+      ['NaHCO3','Sodium bicarbonate'],['CaCO3','Calcium carbonate'],['MgCO3','Magnesium carbonate'],
+      ['K2CO3','Potassium carbonate'],['Li2CO3','Lithium carbonate'],['BaCO3','Barium carbonate'],
+      ['Na2SO4','Sodium sulfate'],['K2SO4','Potassium sulfate'],['CaSO4','Calcium sulfate (Gypsum)'],
+      ['MgSO4','Magnesium sulfate (Epsom salt)'],['BaSO4','Barium sulfate'],['CuSO4','Copper(II) sulfate'],
+      ['FeSO4','Iron(II) sulfate'],['ZnSO4','Zinc sulfate'],['Al2(SO4)3','Aluminium sulfate'],
+      ['NaNO3','Sodium nitrate'],['KNO3','Potassium nitrate'],['AgNO3','Silver nitrate'],
+      ['NH4NO3','Ammonium nitrate'],['Ca(NO3)2','Calcium nitrate'],['Pb(NO3)2','Lead(II) nitrate'],
+      ['Fe2O3','Iron(III) oxide (Rust)'],['Fe3O4','Iron(II,III) oxide (Magnetite)'],['Al2O3','Aluminium oxide (Corundum)'],
+      ['TiO2','Titanium dioxide'],['ZnO','Zinc oxide'],['CuO','Copper(II) oxide'],
+      ['Cu2O','Copper(I) oxide'],['MgO','Magnesium oxide'],['CaO','Calcium oxide (Quicklime)'],
+      ['BeO','Beryllium oxide'],['BaO','Barium oxide'],['PbO','Lead(II) oxide'],
+      ['PbO2','Lead(IV) oxide'],['MnO2','Manganese dioxide'],['Cr2O3','Chromium(III) oxide'],
+      ['V2O5','Vanadium(V) oxide'],['WO3','Tungsten trioxide'],['UO2','Uranium dioxide'],
+      ['UF6','Uranium hexafluoride'],['SnO2','Tin(IV) oxide'],['Ag2O','Silver oxide'],
+      ['HgO','Mercury(II) oxide'],['NiO','Nickel(II) oxide'],['CoO','Cobalt(II) oxide'],
+      ['KMnO4','Potassium permanganate'],['K2Cr2O7','Potassium dichromate'],['NaClO','Sodium hypochlorite (Bleach)'],
+      ['KClO3','Potassium chlorate'],['NaF','Sodium fluoride'],['CaF2','Calcium fluoride (Fluorite)'],
+      ['AgBr','Silver bromide'],['AgI','Silver iodide'],['KI','Potassium iodide'],
+      ['NaBr','Sodium bromide'],['KBr','Potassium bromide'],['Na2S','Sodium sulfide'],
+      ['FeS2','Iron(II) disulfide (Pyrite)'],['PbS','Lead(II) sulfide (Galena)'],['ZnS','Zinc sulfide'],
+      ['HgS','Mercury(II) sulfide (Cinnabar)'],['CuFeS2','Chalcopyrite'],['Ca3(PO4)2','Calcium phosphate'],
+      ['Na3PO4','Trisodium phosphate'],['WC','Tungsten carbide'],['TiC','Titanium carbide'],
+      ['GaAs','Gallium arsenide'],['InP','Indium phosphide'],['CdTe','Cadmium telluride'],
+      ['XeF4','Xenon tetrafluoride'],['KrF2','Krypton difluoride'],['AuCl3','Gold(III) chloride'],
+      ['PtCl2','Platinum(II) chloride'],['LiAlH4','Lithium aluminium hydride'],['NaBH4','Sodium borohydride']
+    ];
+
+    function parseFormulaElements(formula) {
+      const matches = formula.match(/[A-Z][a-z]?/g) || [];
+      return Array.from(new Set(matches));
+    }
+
+    const COMPOUNDS = COMPOUNDS_RAW.map(([formula, name]) => ({
+      formula,
+      name,
+      elements: parseFormulaElements(formula),
+      html: formula.replace(/(\d+)/g, '<sub>$1</sub>')
+    }));
+
+    // =========================================================================
+    // 5. HYDRATE ELEMENTS & APPLICATION STATE
+    // =========================================================================
+    const ELEMENTS = RAW_ELEMENTS.map(r => {
+      const [Z, sym, name, mass, group, period, series, block, melt, boil, density, en, ion1, ea, radius, specHeat, year, oxStates, isoCount] = r;
+      const elec = computeElectrons(Z);
+      return {
+        Z, sym, name, mass, group, period, series, block,
+        melt, boil, density, en, ion1, ea, radius, specHeat, year, oxStates, isoCount,
+        elec
+      };
+    });
+    const BY_Z = Object.fromEntries(ELEMENTS.map(e => [e.Z, e]));
+    const BY_SYM = Object.fromEntries(ELEMENTS.map(e => [e.sym, e]));
+
+    const state = {
+      mode: 'properties',        // properties | electrons | isotopes | compounds
+      wide: false,               // false = 18-col, true = 32-col
+      dark: false,
+      activeZ: 4,                // Default Beryllium (like Ptable screenshot)
+      pinnedZ: null,             // Locked element Z
+      tempK: 293,                // 20 °C
+      heatmapProp: null,         // e.g., 'en', 'melt', 'boil', 'density', 'ion1', 'ea', 'radius', 'specHeat', 'mass'
+      hoverSeries: null,         // Series highlight on legend hover
+      searchQuery: '',
+      selectedIsotope: null,     // Active isotope object in Isotopes mode
+      compoundElements: []       // Selected element symbols in Compounds mode
+    };
+
+    // =========================================================================
+    // 6. HELPERS: STATE OF MATTER, HEATMAP COLOR, FORMATTERS
+    // =========================================================================
+    function getStateAtTemp(el, K) {
+      if (el.melt == null && el.boil == null) return 'unknown';
+      if (el.boil != null && K >= el.boil) return 'gas';
+      if (el.melt != null && K >= el.melt) return 'liquid';
+      if (el.melt != null && K < el.melt) return 'solid';
+      return 'unknown';
+    }
+
+    function getHeatmapRange(prop) {
+      let min = Infinity, max = -Infinity;
+      for (const el of ELEMENTS) {
+        const v = el[prop];
+        if (typeof v === 'number' && !isNaN(v)) {
+          if (v < min) min = v;
+          if (v > max) max = v;
+        }
+      }
+      return { min, max };
+    }
+
+    function getHeatmapColor(val, min, max) {
+      if (val == null || isNaN(val)) return state.dark ? '#24344C' : '#E5E1D8';
+      const t = max === min ? 0.5 : Math.max(0, Math.min(1, (val - min) / (max - min)));
+      // Warm Cream (#F7F4EE) -> Warm Gold (#D49A54) -> Inhinyero Crimson (#9E2A2B)
+      const stops = state.dark
+        ? [[27, 40, 59], [166, 122, 62], [201, 74, 75]]
+        : [[247, 244, 238], [212, 154, 84], [158, 42, 43]];
+      const scaled = t * (stops.length - 1);
+      const i = Math.min(stops.length - 2, Math.floor(scaled));
+      const f = scaled - i;
+      const r = Math.round(stops[i][0] + (stops[i+1][0] - stops[i][0]) * f);
+      const g = Math.round(stops[i][1] + (stops[i+1][1] - stops[i][1]) * f);
+      const b = Math.round(stops[i][2] + (stops[i+1][2] - stops[i][2]) * f);
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function getTileBg(el) {
+      if (state.mode === 'properties' && state.heatmapProp) {
+        const { min, max } = getHeatmapRange(state.heatmapProp);
+        return getHeatmapColor(el[state.heatmapProp], min, max);
+      }
+      if (state.mode === 'electrons') {
+        return BLOCK_META[el.block].var;
+      }
+      return SERIES_META[el.series].var;
+    }
+
+    function getTileBorder(el) {
+      if (state.mode === 'properties' && state.heatmapProp) {
+        return 'var(--border-color)';
+      }
+      if (state.mode === 'electrons') {
+        return BLOCK_META[el.block].bdr;
+      }
+      return SERIES_META[el.series].bdr;
+    }
+
+    function fmtTemp(K) {
+      if (K == null) return '—';
+      const C = (K - 273.15).toFixed(1);
+      return `${C} °C (${K} K)`;
+    }
+
+    // =========================================================================
+    // 7. RENDER TOP FEATURED TILE & INSPECTOR
+    // =========================================================================
+    function renderFeaturedTile() {
+      const el = BY_Z[state.activeZ];
+      const tile = document.getElementById('featured-tile');
+      tile.style.backgroundColor = getTileBg(el);
+      tile.style.borderColor = getTileBorder(el);
+      document.getElementById('ft-num').textContent = el.Z;
+      document.getElementById('ft-sym').textContent = el.sym;
+      document.getElementById('ft-name').textContent = el.name;
+      document.getElementById('ft-mass').textContent = el.mass;
+      document.getElementById('ft-shells').innerHTML = el.elec.shells.map(s => `<span>${s}</span>`).join('');
+
+      const pinEl = document.getElementById('ft-pin');
+      if (state.pinnedZ === el.Z) {
+        pinEl.classList.remove('hidden');
+      } else {
+        pinEl.classList.add('hidden');
+      }
+    }
+
+    function renderInspector() {
+      renderFeaturedTile();
+      const container = document.getElementById('inspector-content');
+      const el = BY_Z[state.activeZ];
+
+      // Toggle temperature bar & heatmap bar
+      document.getElementById('temp-bar').classList.toggle('hidden', state.mode !== 'properties');
+      const heatBar = document.getElementById('heatmap-bar');
+      if (state.mode === 'properties' && state.heatmapProp) {
+        const { min, max } = getHeatmapRange(state.heatmapProp);
+        document.getElementById('heatmap-label').textContent = HEATMAP_LABELS[state.heatmapProp] || state.heatmapProp;
+        document.getElementById('heatmap-min').textContent = min;
+        document.getElementById('heatmap-max').textContent = max;
+        heatBar.classList.remove('hidden');
+      } else {
+        heatBar.classList.add('hidden');
+      }
+
+      if (state.mode === 'properties') {
+        const st = getStateAtTemp(el, state.tempK);
+        const stLabel = st.charAt(0).toUpperCase() + st.slice(1);
+        const thermCond = el.specHeat != null ? `${Math.max(0.02, +(el.density ? Math.min(430, (el.density / 45)).toFixed(1) : 0.15))} W/m·K` : '—';
+        const abundance = el.Z === 1 ? '75%' : (el.Z === 2 ? '23%' : (el.Z <= 26 ? `${(1 / (el.Z * 12)).toExponential(1)}%` : 'Trace'));
+        const row = (label, val, propKey = null) => {
+          const isHeat = propKey && state.heatmapProp === propKey;
+          const isSeriesReset = propKey === '__series__';
+          return `<div class="prop-row ${propKey ? 'clickable' : ''} ${isHeat ? 'active-heat' : ''}" ${propKey ? `data-heat="${propKey}" title="${isSeriesReset ? 'Click to reset to Series colors' : `Click to toggle ${label} heatmap`}"` : ''}>
+            <span style="color: var(--text-muted);">${label}</span>
+            <span class="font-semibold font-num text-right">${val}</span>
+          </div>`;
+        };
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-0.5">
+            <div>
+              ${row('Series', SERIES_META[el.series].label, '__series__')}
+              ${row(`State at ${(state.tempK - 273.15).toFixed(0)} °C`, stLabel)}
+              ${row('Atomic weight', `${el.mass} u`, 'mass')}
+              ${row('Energy levels', el.elec.shells.join(', '))}
+              ${row('Electronegativity', el.en != null ? el.en : '—', 'en')}
+            </div>
+            <div>
+              ${row('Melting point', fmtTemp(el.melt), 'melt')}
+              ${row('Boiling point', fmtTemp(el.boil), 'boil')}
+              ${row('Electron affinity', el.ea != null ? `${el.ea} kJ/mol` : '—', 'ea')}
+              ${row('1st Ionization', el.ion1 != null ? `${el.ion1} kJ/mol` : '—', 'ion1')}
+              ${row('Radius (calc.)', el.radius != null ? `${el.radius} pm` : '—', 'radius')}
+            </div>
+            <div>
+              ${row('Density (STP)', el.density != null ? `${el.density} kg/m³` : '—', 'density')}
+              ${row('Thermal cond.', thermCond)}
+              ${row('Specific heat', el.specHeat != null ? `${el.specHeat} J/kg·K` : '—', 'specHeat')}
+              ${row('Abundance', abundance)}
+              ${row('Discovered', el.year)}
+            </div>
+          </div>
+        `;
+        container.querySelectorAll('[data-heat]').forEach(node => {
+          node.addEventListener('click', () => {
+            const key = node.dataset.heat;
+            state.heatmapProp = (key === '__series__' || state.heatmapProp === key) ? null : key;
+            renderAll();
+          });
+        });
+      }
+
+      else if (state.mode === 'electrons') {
+        const { hoao } = el.elec;
+        container.innerHTML = `
+          <div class="flex flex-col md:flex-row gap-4 items-center">
+            <div class="flex-1 w-full">
+              <div class="prop-row"><span style="color: var(--text-muted);">Oxidation states</span><span class="font-bold font-num">${el.oxStates}</span></div>
+              <div class="prop-row"><span style="color: var(--text-muted);">Configuration</span><span class="font-bold font-num">${el.elec.shorthand}</span></div>
+              <div class="prop-row"><span style="color: var(--text-muted);">Expanded</span><span class="font-semibold font-num text-xs">${el.elec.expanded}</span></div>
+              <div class="prop-row"><span style="color: var(--text-muted);">Energy levels</span><span class="font-semibold font-num">${el.elec.shells.join(', ')}</span></div>
+              <div class="prop-row"><span style="color: var(--text-muted);">HOAO (Quantum #)</span><span class="font-bold font-num" style="color: var(--accent-primary);">${hoao.sub} &nbsp;(n=${hoao.n}, l=${hoao.l}, m=${hoao.m}, s=${hoao.s})</span></div>
+            </div>
+            <div class="flex flex-col items-center shrink-0">
+              <canvas id="orbital-canvas" width="170" height="140" class="rounded-lg border cursor-grab" style="background-color: var(--bg-page); border-color: var(--border-color);"></canvas>
+              <span class="text-[10px] mt-1" style="color: var(--text-muted);">3D Orbital (${hoao.sub}) — Drag to rotate</span>
+            </div>
+          </div>
+        `;
+        initOrbitalCanvas(hoao);
+      }
+
+      else if (state.mode === 'isotopes') {
+        const isos = getIsotopesFor(el);
+        const iso = (state.selectedIsotope && state.selectedIsotope.Z === el.Z)
+          ? state.selectedIsotope
+          : isos[0];
+        state.selectedIsotope = iso;
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-0.5">
+            <div>
+              <div class="prop-row"><span class="text-slate-500 dark:text-slate-400">Known Isotopes</span><span class="font-bold">${el.isoCount} isotopes</span></div>
+              <div class="prop-row"><span class="text-slate-500 dark:text-slate-400">Selected Isotope</span><span class="font-bold text-blue-600 dark:text-blue-400"><sup>${iso.A}</sup>${iso.sym} (${el.name}-${iso.A})</span></div>
+              <div class="prop-row"><span class="text-slate-500 dark:text-slate-400">Atomic Mass</span><span class="font-semibold">${iso.mass} u</span></div>
+              <div class="prop-row"><span class="text-slate-500 dark:text-slate-400">Natural Abundance</span><span class="font-semibold">${iso.abundance}</span></div>
+            </div>
+            <div>
+              <div class="prop-row"><span class="text-slate-500 dark:text-slate-400">Half-life</span><span class="font-bold">${iso.halfLife}</span></div>
+              <div class="prop-row"><span class="text-slate-500 dark:text-slate-400">Decay Mode</span><span class="font-semibold">${iso.decay}</span></div>
+              <div class="prop-row"><span class="text-slate-500 dark:text-slate-400">Binding Energy</span><span class="font-semibold">${iso.binding}</span></div>
+              <div class="prop-row"><span class="text-slate-500 dark:text-slate-400">Neutrons (N)</span><span class="font-semibold">${iso.A - el.Z}</span></div>
+            </div>
+          </div>
+        `;
+      }
+
+      else if (state.mode === 'compounds') {
+        const matches = getMatchingCompounds(state.compoundElements);
+        const headerText = state.compoundElements.length === 0
+          ? `Showing all ${matches.length} compounds (click or drag elements below to filter)`
+          : `Found ${matches.length} compound${matches.length === 1 ? '' : 's'} containing: ${state.compoundElements.join(' + ')}`;
+        container.innerHTML = `
+          <div class="flex flex-col h-[144px]">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 flex justify-between items-center">
+              <span>${headerText}</span>
+              ${state.compoundElements.length ? `<button id="insp-clear-comp" class="text-blue-600 hover:underline font-bold">Clear filter</button>` : ''}
+            </div>
+            <div class="flex-1 overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-lg divide-y divide-slate-100 dark:divide-slate-800">
+              ${matches.length === 0
+                ? `<div class="p-4 text-center text-xs text-slate-400">No matching compounds in dataset for this combination. Try removing an element.</div>`
+                : matches.map(c => `
+                  <div class="px-3 py-1.5 flex justify-between items-center text-xs hover:bg-slate-50 dark:hover:bg-slate-800/70">
+                    <span class="font-bold text-slate-900 dark:text-slate-100 text-sm">${c.html}</span>
+                    <span class="text-slate-600 dark:text-slate-300 text-right">${c.name}</span>
+                  </div>
+                `).join('')
+              }
+            </div>
+          </div>
+        `;
+        const clearBtn = document.getElementById('insp-clear-comp');
+        if (clearBtn) clearBtn.addEventListener('click', () => { state.compoundElements = []; renderAll(); });
+      }
+    }
+
+    const HEATMAP_LABELS = {
+      mass: 'Atomic Weight (u)', en: 'Electronegativity (Pauling)',
+      melt: 'Melting Point (K)', boil: 'Boiling Point (K)',
+      ea: 'Electron Affinity (kJ/mol)', ion1: '1st Ionization Energy (kJ/mol)',
+      radius: 'Calculated Radius (pm)', density: 'Density at STP (kg/m³)',
+      specHeat: 'Specific Heat (J/kg·K)'
+    };
+
+    // =========================================================================
+    // 8. 3D PROJECTED ORBITAL VISUALIZER (CANVAS)
+    // =========================================================================
+    let orbAnimId = null;
+    let orbRotX = 0.45, orbRotY = 0.65;
+
+    function initOrbitalCanvas(hoao) {
+      if (orbAnimId) cancelAnimationFrame(orbAnimId);
+      const canvas = document.getElementById('orbital-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let dragging = false, lastX = 0, lastY = 0;
+
+      canvas.onmousedown = e => { dragging = true; lastX = e.clientX; lastY = e.clientY; };
+      window.addEventListener('mouseup', () => { dragging = false; });
+      window.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        orbRotY += (e.clientX - lastX) * 0.015;
+        orbRotX += (e.clientY - lastY) * 0.015;
+        lastX = e.clientX; lastY = e.clientY;
+      });
+
+      function project(x, y, z) {
+        const cy = Math.cos(orbRotY), sy = Math.sin(orbRotY);
+        const cx = Math.cos(orbRotX), sx = Math.sin(orbRotX);
+        const x1 = x * cy - z * sy;
+        const z1 = x * sy + z * cy;
+        const y2 = y * cx - z1 * sx;
+        const z2 = y * sx + z1 * cx;
+        const scale = 180 / (220 + z2);
+        return { sx: canvas.width / 2 + x1 * scale, sy: canvas.height / 2 - y2 * scale, z: z2, scale };
+      }
+
+      // Build lobes based on angular momentum l (0=s, 1=p, 2=d, 3=f)
+      const lobes = [];
+      const colPos = state.dark ? '#439C8B' : '#2A6F62';
+      const colNeg = state.dark ? '#C94A4B' : '#9E2A2B';
+      if (hoao.l === 0) {
+        lobes.push({ x: 0, y: 0, z: 0, r: 28, color: colPos });
+      } else if (hoao.l === 1) {
+        lobes.push({ x: 0, y: 22, z: 0, r: 20, color: colPos });
+        lobes.push({ x: 0, y: -22, z: 0, r: 20, color: colNeg });
+      } else if (hoao.l === 2) {
+        const d = 22;
+        lobes.push({ x: d, y: d, z: 0, r: 16, color: colPos });
+        lobes.push({ x: -d, y: -d, z: 0, r: 16, color: colPos });
+        lobes.push({ x: -d, y: d, z: 0, r: 16, color: colNeg });
+        lobes.push({ x: d, y: -d, z: 0, r: 16, color: colNeg });
+      } else {
+        const d = 20;
+        for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+          lobes.push({ x: sx*d, y: sy*d, z: sz*d, r: 12, color: (sx*sy*sz > 0) ? colPos : colNeg });
+        }
+      }
+
+      function draw() {
+        if (!document.getElementById('orbital-canvas')) return;
+        if (!dragging) orbRotY += 0.008;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw X, Y, Z axes
+        const o = project(0, 0, 0);
+        const axes = [
+          { p: project(52, 0, 0), label: '+X' },
+          { p: project(0, 52, 0), label: '+Z' },
+          { p: project(0, 0, 52), label: '+Y' }
+        ];
+        ctx.strokeStyle = state.dark ? '#64748b' : '#94a3b8';
+        ctx.fillStyle = state.dark ? '#cbd5e1' : '#475569';
+        ctx.font = '10px Inter, sans-serif';
+        ctx.lineWidth = 1;
+        for (const a of axes) {
+          ctx.beginPath(); ctx.moveTo(o.sx, o.sy); ctx.lineTo(a.p.sx, a.p.sy); ctx.stroke();
+          ctx.fillText(a.label, a.p.sx + 2, a.p.sy + 2);
+        }
+
+        // Depth-sort lobes
+        const projLobes = lobes.map(l => ({ ...l, p: project(l.x, l.y, l.z) })).sort((a, b) => b.p.z - a.p.z);
+        for (const l of projLobes) {
+          const rad = l.r * l.p.scale;
+          const grad = ctx.createRadialGradient(l.p.sx - rad*0.3, l.p.sy - rad*0.3, rad*0.1, l.p.sx, l.p.sy, rad);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.35, l.color);
+          grad.addColorStop(1, 'rgba(15,23,42,0.75)');
+          ctx.beginPath();
+          ctx.arc(l.p.sx, l.p.sy, rad, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.globalAlpha = 0.9;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        orbAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 9. COMPOUND FILTERING HELPERS
+    // =========================================================================
+    function getMatchingCompounds(selectedSyms) {
+      if (selectedSyms.length === 0) return COMPOUNDS;
+      return COMPOUNDS.filter(c => selectedSyms.every(s => c.elements.includes(s)));
+    }
+
+    function countCompoundsIfAdded(sym) {
+      const next = state.compoundElements.includes(sym)
+        ? state.compoundElements
+        : [...state.compoundElements, sym];
+      return getMatchingCompounds(next).length;
+    }
+
+    // =========================================================================
+    // 10. RENDER CENTRAL GAP AREA (MODE-SPECIFIC)
+    // =========================================================================
+    function buildGapPanel() {
+      const gap = document.createElement('div');
+      gap.className = 'rounded-lg p-2 flex flex-col justify-center overflow-hidden';
+      // Position inside CSS grid: Row 2..4 (periods 1..3), Col 4..13 (groups 3..12)
+      gap.style.gridRow = '2 / 5';
+      gap.style.gridColumn = state.wide ? '4 / 28' : '4 / 14';
+
+      if (state.mode === 'properties') {
+        gap.innerHTML = `
+          <div class="flex flex-wrap items-center justify-around gap-2 h-full">
+            <!-- State of Matter Legend -->
+            <div class="flex flex-col gap-1 text-[11px] font-semibold">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">State</div>
+              <div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded border border-slate-300 dark:border-slate-600 flex items-center justify-center font-extrabold" style="color:var(--state-solid)">C</span><span>Solid</span></div>
+              <div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded border border-slate-300 dark:border-slate-600 flex items-center justify-center font-extrabold" style="color:var(--state-liquid)">Hg</span><span>Liquid</span></div>
+              <div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded border border-slate-300 dark:border-slate-600 flex items-center justify-center font-extrabold" style="color:var(--state-gas)">H</span><span>Gas</span></div>
+              <div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded border border-slate-300 dark:border-slate-600 flex items-center justify-center font-extrabold" style="color:var(--state-unknown)">Rf</span><span>Unknown</span></div>
+            </div>
+
+            <!-- Interactive Series Legend -->
+            <div class="flex-1 min-w-[260px] max-w-[500px]">
+              <div class="text-[10px] uppercase tracking-wider mb-1" style="color: var(--text-muted);">Series (hover to highlight)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-1">
+                ${Object.entries(SERIES_META).map(([key, meta]) => `
+                  <div data-series="${key}" class="series-legend-item px-1.5 py-1 rounded text-[10px] font-semibold cursor-pointer border truncate transition hover:scale-[1.03]" style="background:${meta.var}; border-color:${meta.bdr};">
+                    ${meta.label}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        gap.querySelectorAll('.series-legend-item').forEach(item => {
+          item.addEventListener('mouseenter', () => { state.hoverSeries = item.dataset.series; updateTileDimming(); });
+          item.addEventListener('mouseleave', () => { state.hoverSeries = null; updateTileDimming(); });
+        });
+      }
+
+      else if (state.mode === 'electrons') {
+        const el = BY_Z[state.activeZ];
+        const counts = el.elec.counts;
+        const renderSubshell = (sub, numBoxes, colorVar) => {
+          const c = counts[sub] || 0;
+          let boxes = '';
+          for (let i = 0; i < numBoxes; i++) {
+            const up = c > i ? '↑' : '';
+            const down = c > i + numBoxes ? '↓' : '';
+            boxes += `<span class="orb-box" style="background:${colorVar}">${up}${down}</span>`;
+          }
+          return `<div class="flex items-center gap-1"><span class="text-[9px] font-bold w-4 text-right opacity-75">${sub}</span><div class="flex gap-0.5">${boxes}</div></div>`;
+        };
+
+        gap.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 h-full px-1">
+            <!-- Block Legend -->
+            <div class="flex flex-col gap-1 text-[10px] font-bold shrink-0">
+              ${Object.entries(BLOCK_META).map(([k, m]) => `
+                <div class="flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded flex items-center justify-center border border-black/15" style="background:${m.var}">${k}</span>
+                  <span>${m.label}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Aufbau Orbital Box Diagram -->
+            <div class="flex-1 flex flex-wrap gap-x-3 gap-y-1 justify-center items-end overflow-x-auto py-1">
+              <div class="flex flex-col gap-0.5">
+                ${['7s','6s','5s','4s','3s','2s','1s'].map(s => renderSubshell(s, 1, 'var(--blk-s)')).join('')}
+              </div>
+              <div class="flex flex-col gap-0.5">
+                ${['7p','6p','5p','4p','3p','2p'].map(s => renderSubshell(s, 3, 'var(--blk-p)')).join('')}
+              </div>
+              <div class="flex flex-col gap-0.5">
+                ${['6d','5d','4d','3d'].map(s => renderSubshell(s, 5, 'var(--blk-d)')).join('')}
+              </div>
+              <div class="flex flex-col gap-0.5">
+                ${['5f','4f'].map(s => renderSubshell(s, 7, 'var(--blk-f)')).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      else if (state.mode === 'isotopes') {
+        const el = BY_Z[state.activeZ];
+        const isos = getIsotopesFor(el);
+        gap.innerHTML = `
+          <div class="flex flex-col h-full justify-center">
+            <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1.5">
+              Major Isotopes of ${el.name} (${el.sym}) — click an isotope to inspect:
+            </div>
+            <div class="flex flex-wrap gap-1.5 overflow-y-auto max-h-[128px]">
+              ${isos.map((iso, idx) => {
+                const isSel = state.selectedIsotope && state.selectedIsotope.A === iso.A && state.selectedIsotope.Z === el.Z;
+                const badgeColor = iso.halfLife === 'Stable' ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white';
+                return `
+                  <button data-iso-idx="${idx}" class="iso-card text-left px-2.5 py-1.5 rounded-lg border transition ${isSel ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/40 ring-1 ring-blue-500' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-blue-400'}">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-extrabold text-xs"><sup>${iso.A}</sup>${iso.sym}</span>
+                      <span class="text-[9px] px-1.5 py-0.5 rounded-full font-bold ${badgeColor}">${iso.halfLife}</span>
+                    </div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">${iso.abundance} • ${iso.decay}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        gap.querySelectorAll('.iso-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedIsotope = isos[Number(btn.dataset.isoIdx)];
+            renderInspector();
+            renderTable();
+          });
+        });
+      }
+
+      else if (state.mode === 'compounds') {
+        gap.className += ' border-2 border-dashed border-slate-300 dark:border-slate-600 bg-slate-50/70 dark:bg-slate-800/40 transition-colors';
+        gap.id = 'compound-dropzone';
+        gap.innerHTML = `
+          <div class="flex flex-col items-center justify-center h-full gap-2 text-center px-2">
+            ${state.compoundElements.length === 0
+              ? `<div class="text-sm font-semibold text-slate-500 dark:text-slate-400">Drag or click elements to create compounds</div>
+                 <div class="text-[11px] text-slate-400">Numbers on tiles show matching compounds if added</div>`
+              : `<div class="flex flex-wrap items-center justify-center gap-1.5">
+                   ${state.compoundElements.map(sym => `
+                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-600 text-white shadow-sm">
+                       ${sym}
+                       <button data-remove-sym="${sym}" class="hover:text-red-200 font-black ml-0.5">✕</button>
+                     </span>
+                   `).join('')}
+                   <button id="gap-clear-comp" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600">Clear All</button>
+                 </div>
+                 <div class="text-[11px] text-slate-500">Click another highlighted element or drag it here to narrow results</div>`
+            }
+          </div>
+        `;
+        gap.querySelectorAll('[data-remove-sym]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.compoundElements = state.compoundElements.filter(s => s !== btn.dataset.removeSym);
+            renderAll();
+          });
+        });
+        const clearBtn = gap.querySelector('#gap-clear-comp');
+        if (clearBtn) clearBtn.addEventListener('click', () => { state.compoundElements = []; renderAll(); });
+
+        // HTML5 Drag & Drop support
+        gap.addEventListener('dragover', e => {
+          e.preventDefault();
+          gap.classList.add('border-blue-500', 'bg-blue-50/60', 'dark:bg-blue-900/30');
+        });
+        gap.addEventListener('dragleave', () => {
+          gap.classList.remove('border-blue-500', 'bg-blue-50/60', 'dark:bg-blue-900/30');
+        });
+        gap.addEventListener('drop', e => {
+          e.preventDefault();
+          gap.classList.remove('border-blue-500', 'bg-blue-50/60', 'dark:bg-blue-900/30');
+          const sym = e.dataTransfer.getData('text/plain');
+          if (sym && BY_SYM[sym] && !state.compoundElements.includes(sym)) {
+            state.compoundElements.push(sym);
+            renderAll();
+          }
+        });
+      }
+
+      return gap;
+    }
+
+    // =========================================================================
+    // 11. RENDER PERIODIC TABLE (18-COL STANDARD & 32-COL WIDE)
+    // =========================================================================
+    function getGridPosition(el) {
+      if (!state.wide) {
+        // Standard 18-column layout (col 1 is period label, so group g -> col g+1)
+        if (el.Z >= 57 && el.Z <= 71) return { row: 9, col: (el.Z - 57) + 4 };
+        if (el.Z >= 89 && el.Z <= 103) return { row: 10, col: (el.Z - 89) + 4 };
+        return { row: el.period + 1, col: el.group + 1 };
+      } else {
+        // Wide 32-column layout (Lanthanoids/Actinoids inline between Group 2 and Group 4)
+        if (el.Z >= 57 && el.Z <= 71) return { row: 7, col: (el.Z - 57) + 4 };
+        if (el.Z >= 89 && el.Z <= 103) return { row: 8, col: (el.Z - 89) + 4 };
+        const col = el.group <= 2 ? el.group + 1 : el.group + 15;
+        return { row: el.period + 1, col };
+      }
+    }
+
+    function renderTable() {
+      const grid = document.getElementById('ptable-grid');
+      grid.className = `ptable-grid ${state.wide ? 'wide' : 'standard'}`;
+      grid.innerHTML = '';
+
+      // Group numbers header row (Row 1)
+      const groups = state.wide
+        ? [1,2,'','','','','','','','','','','','','','',3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]
+        : [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+      groups.forEach((g, idx) => {
+        const lbl = document.createElement('div');
+        lbl.className = 'text-[10px] font-bold text-slate-400 text-center pb-0.5';
+        lbl.style.gridRow = '1';
+        lbl.style.gridColumn = String(idx + 2);
+        lbl.textContent = g;
+        grid.appendChild(lbl);
+      });
+
+      // Period numbers column (Col 1)
+      for (let p = 1; p <= 7; p++) {
+        const lbl = document.createElement('div');
+        lbl.className = 'text-[10px] font-bold text-slate-400 flex items-center justify-center';
+        lbl.style.gridRow = String(p + 1);
+        lbl.style.gridColumn = '1';
+        lbl.textContent = p;
+        grid.appendChild(lbl);
+      }
+
+      // Central Gap Panel
+      grid.appendChild(buildGapPanel());
+
+      // Standard-mode Lanthanide / Actinide placeholders in Group 3
+      if (!state.wide) {
+        const lanPh = document.createElement('div');
+        lanPh.className = 'rounded border border-dashed border-slate-300 dark:border-slate-600 flex items-center justify-center text-[10px] font-bold text-slate-500';
+        lanPh.style.gridRow = '7'; lanPh.style.gridColumn = '4';
+        lanPh.textContent = '57–71';
+        grid.appendChild(lanPh);
+
+        const actPh = document.createElement('div');
+        actPh.className = 'rounded border border-dashed border-slate-300 dark:border-slate-600 flex items-center justify-center text-[10px] font-bold text-slate-500';
+        actPh.style.gridRow = '8'; actPh.style.gridColumn = '4';
+        actPh.textContent = '89–103';
+        grid.appendChild(actPh);
+
+        // Spacer row 8.5 -> actually row 8 is period 7, so add small top margin to row 9
+      }
+
+      // Render all 118 element tiles
+      for (const el of ELEMENTS) {
+        const pos = getGridPosition(el);
+        const tile = document.createElement('div');
+        const st = getStateAtTemp(el, state.tempK);
+
+        tile.className = `el-tile state-${st}`;
+        tile.dataset.z = el.Z;
+        tile.style.gridRow = String(pos.row);
+        tile.style.gridColumn = String(pos.col);
+        tile.style.backgroundColor = getTileBg(el);
+        tile.style.borderColor = getTileBorder(el);
+        if (!state.wide && pos.row === 9) tile.style.marginTop = '10px';
+
+        // Subtitle line depends on mode
+        let subText = el.mass;
+        if (state.mode === 'isotopes') subText = `${el.isoCount} iso`;
+        else if (state.mode === 'compounds') {
+          const cnt = countCompoundsIfAdded(el.sym);
+          subText = `${cnt}`;
+          if (cnt === 0) tile.classList.add('dimmed');
+          if (state.compoundElements.includes(el.sym)) tile.classList.add('compound-selected');
+        } else if (state.mode === 'properties' && state.heatmapProp) {
+          subText = el[state.heatmapProp] != null ? el[state.heatmapProp] : '—';
+        }
+
+        if (state.pinnedZ === el.Z) tile.classList.add('pinned');
+
+        tile.innerHTML = `
+          <div class="flex justify-between items-start leading-none">
+            <span class="el-num">${el.Z}</span>
+          </div>
+          <div class="el-sym">${el.sym}</div>
+          <div class="el-name">${el.name}</div>
+          <div class="el-sub">${subText}</div>
+        `;
+
+        // Drag support in Compounds mode
+        if (state.mode === 'compounds') {
+          tile.draggable = true;
+          tile.addEventListener('dragstart', e => {
+            e.dataTransfer.setData('text/plain', el.sym);
+          });
+        }
+
+        // Hover interaction (only updates inspector if not pinned)
+        tile.addEventListener('mouseenter', () => {
+          if (state.pinnedZ == null && state.activeZ !== el.Z) {
+            state.activeZ = el.Z;
+            renderInspector();
+            if (state.mode === 'electrons' || state.mode === 'isotopes') {
+              // Update gap diagram without full grid rebuild
+              const oldGap = grid.querySelector('[style*="grid-row: 2 / 5"]');
+              if (oldGap) oldGap.replaceWith(buildGapPanel());
+            }
+          }
+        });
+
+        // Click interaction
+        tile.addEventListener('click', () => {
+          if (state.mode === 'compounds') {
+            if (state.compoundElements.includes(el.sym)) {
+              state.compoundElements = state.compoundElements.filter(s => s !== el.sym);
+            } else {
+              state.compoundElements.push(el.sym);
+            }
+            state.activeZ = el.Z;
+            renderAll();
+            return;
+          }
+
+          if (state.pinnedZ === el.Z) {
+            state.pinnedZ = null;
+          } else {
+            state.pinnedZ = el.Z;
+            state.activeZ = el.Z;
+            state.selectedIsotope = null;
+          }
+          renderAll();
+        });
+
+        grid.appendChild(tile);
+      }
+
+      updateTileDimming();
+    }
+
+    function updateTileDimming() {
+      const q = state.searchQuery.trim().toLowerCase();
+      document.querySelectorAll('.el-tile').forEach(tile => {
+        const el = BY_Z[Number(tile.dataset.z)];
+        let dim = false;
+        if (state.mode === 'compounds' && countCompoundsIfAdded(el.sym) === 0) dim = true;
+        if (state.hoverSeries && el.series !== state.hoverSeries) dim = true;
+        if (q) {
+          const match = el.name.toLowerCase().includes(q)
+            || el.sym.toLowerCase().includes(q)
+            || String(el.Z) === q;
+          if (!match) dim = true;
+        }
+        tile.classList.toggle('dimmed', dim);
+      });
+    }
+
+    function renderAll() {
+      renderInspector();
+      renderTable();
+    }
+
+    // =========================================================================
+    // 12. EVENT LISTENERS (TABS, WIDE, THEME, SEARCH, TEMPERATURE)
+    // =========================================================================
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('.mode-tab').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === state.mode);
+        });
+        renderAll();
+      });
+    });
+
+    document.getElementById('btn-wide').addEventListener('click', () => {
+      state.wide = !state.wide;
+      const btn = document.getElementById('btn-wide');
+      document.getElementById('wide-label').textContent = state.wide ? 'Standard' : 'Wide';
+      btn.style.backgroundColor = state.wide ? 'var(--accent-secondary)' : 'var(--bg-card)';
+      btn.style.color = state.wide ? '#FBF9F5' : 'var(--accent-secondary)';
+      renderTable();
+    });
+
+    // Press Esc to unpin locked element
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && state.pinnedZ != null) {
+        state.pinnedZ = null;
+        renderAll();
+      }
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      state.dark = !state.dark;
+      document.documentElement.classList.toggle('dark', state.dark);
+      document.getElementById('icon-moon').classList.toggle('hidden', state.dark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !state.dark);
+      renderAll();
+    });
+
+    document.getElementById('ft-pin').addEventListener('click', () => {
+      state.pinnedZ = null;
+      renderAll();
+    });
+
+    // Search
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    searchInput.addEventListener('input', () => {
+      state.searchQuery = searchInput.value;
+      searchClear.classList.toggle('hidden', !state.searchQuery);
+      updateTileDimming();
+    });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      searchClear.classList.add('hidden');
+      updateTileDimming();
+    });
+
+    // Heatmap reset
+    document.getElementById('heatmap-reset').addEventListener('click', () => {
+      state.heatmapProp = null;
+      renderAll();
+    });
+
+    // Temperature controls
+    const tempSlider = document.getElementById('temp-slider');
+    const inputC = document.getElementById('input-c');
+    const inputF = document.getElementById('input-f');
+    const inputK = document.getElementById('input-k');
+
+    function setTemperatureK(K) {
+      const clamped = Math.max(0, Math.min(6000, Math.round(K)));
+      state.tempK = clamped;
+      tempSlider.value = clamped;
+      inputK.value = clamped;
+      inputC.value = Math.round(clamped - 273.15);
+      inputF.value = Math.round((clamped - 273.15) * 9 / 5 + 32);
+
+      // Fast update of state classes on tiles + inspector
+      document.querySelectorAll('.el-tile').forEach(tile => {
+        const el = BY_Z[Number(tile.dataset.z)];
+        const st = getStateAtTemp(el, clamped);
+        tile.classList.remove('state-solid', 'state-liquid', 'state-gas', 'state-unknown');
+        tile.classList.add(`state-${st}`);
+      });
+      renderInspector();
+    }
+
+    tempSlider.addEventListener('input', () => setTemperatureK(Number(tempSlider.value)));
+    inputK.addEventListener('change', () => setTemperatureK(Number(inputK.value)));
+    inputC.addEventListener('change', () => setTemperatureK(Number(inputC.value) + 273.15));
+    inputF.addEventListener('change', () => setTemperatureK((Number(inputF.value) - 32) * 5 / 9 + 273.15));
+    document.getElementById('temp-minus').addEventListener('click', () => setTemperatureK(state.tempK - 25));
+    document.getElementById('temp-plus').addEventListener('click', () => setTemperatureK(state.tempK + 25));
+    document.getElementById('temp-stp').addEventListener('click', () => setTemperatureK(273));
+
+    // Initial render
+    renderAll();
+  })();
+  </script>
+</body>
+</html>

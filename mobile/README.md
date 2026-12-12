@@ -1,4 +1,4 @@
-# InhinyeroPH Android app (Phase 2 of the mobile plan)
+# InhinyeroPH Android app (Phases 2 and 3 of the mobile plan)
 
 A [Capacitor](https://capacitorjs.com) app that opens **https://inhinyeroph.com** full screen. The site's own code runs
 inside it, so every site deploy updates the app at once; only changes in this folder need a new app upload to Google Play.
@@ -37,17 +37,46 @@ npm.cmd run open
 `open` starts Android Studio with the project. Plug in an Android phone with USB debugging on (or start an emulator)
 and press Run. For a test file to install by hand: **Build → Build App Bundle(s) / APK(s) → Build APK(s)**.
 
-## Release to Google Play (later steps)
+## Release to Google Play (Phase 3)
 
-1. **Upload key**: Android Studio → **Build → Generate Signed App Bundle / APK** → create a new key store. Store
-   the `.jks` file and both passwords somewhere safe (a password manager); `.gitignore` keeps them out of git. With
-   Play App Signing, Google holds the final signing key and this one only uploads.
-2. **Verified links**: Play Console → Setup → App signing shows the app's SHA-256 certificate fingerprint. Put it in
-   `https://inhinyeroph.com/.well-known/assetlinks.json` so inhinyeroph.com links open in the app without asking.
-3. **Google Play developer account** (one-time US$25) and the store listing: icon, screenshots, short and full
-   description, privacy policy link (`https://inhinyeroph.com/privacy`), content rating, data safety form.
-4. **Native push alerts** (Firebase Cloud Messaging): web push does not work inside an Android app, so alerts need
-   a Firebase project (`google-services.json`, kept out of git) and a small addition to the Worker.
+Store texts, form answers and the screenshot list: [play-store.md](play-store.md).
+
+1. **Google Play developer account** (one-time US$25) at https://play.google.com/console. A new *personal* account
+   must run a closed test with at least 12 testers for 14 days before it can publish to everyone; an *organization*
+   account (needs a D-U-N-S number) skips that.
+2. **Upload key** (once, and keep it forever: a lost key needs a reset request to Google). Android Studio →
+   **Build → Generate Signed App Bundle / APK → Android App Bundle → Create new…**. Save the `.jks` *outside* this
+   repository (for example `E:\keys\inhinyeroph-upload.jks`), alias `upload`, validity 25+ years, and both passwords
+   in a password manager. Then copy `android/keystore.properties.example` to `android/keystore.properties` and fill it
+   in; `.gitignore` keeps both out of git.
+3. **Firebase for app alerts** (web push does not work inside the app):
+   - https://console.firebase.google.com → Add project (Analytics not needed) → Add app → Android, package
+     `com.inhinyeroph.app` → download `google-services.json` into `android/app/` (kept out of git).
+   - Project settings → Service accounts → **Generate new private key**. Store the JSON file as a Worker secret, from
+     `dist/`: `Get-Content <file>.json -Raw | npx.cmd wrangler secret put FCM_SERVICE_ACCOUNT`, then delete the file.
+   - Apply migration `0037_fcm_tokens.sql` (`npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote`) and deploy
+     the site. In the app, the bell in Connect then asks for notification permission and turns alerts on.
+4. **Build the bundle**: raise `versionCode` in `android/app/build.gradle` for every upload, then in this folder
+   `npm.cmd run bundle` (or Android Studio → Build → Generate Signed App Bundle). The file is
+   `android/app/build/outputs/bundle/release/app-release.aab`.
+5. **Play Console**: create the app, fill in the store listing and the App content forms (answers in play-store.md),
+   upload the `.aab` to a testing track, and keep **Play App Signing** on (Google holds the final signing key).
+6. **Verified links**: Play Console → Test and release → App integrity → App signing shows two SHA-256 fingerprints
+   (app signing key and upload key). Put both, comma-separated, in `ANDROID_CERT_SHA256` in `dist/wrangler.jsonc` and
+   deploy; https://inhinyeroph.com/.well-known/assetlinks.json then lists the app and inhinyeroph.com links open in it
+   without asking.
+
+Most changes need no new upload: the app shows the live site, so a site deploy updates it. Upload a new version only
+after changing this folder (plugins, icons, Android settings).
+
+## App alerts
+
+Connect's bell inside the app registers the phone with Firebase Cloud Messaging (`@capacitor/push-notifications`)
+and saves its token at `/api/push/app` (`fcm_tokens`, migration 0037). The Worker sends every alert that web push gets
+to these tokens too (`sendFcm` in `dist/src/worker.js`, secret `FCM_SERVICE_ACCOUNT`). Android shows the alert while the
+app is closed, with the status-bar icon `android/app/src/main/res/drawable/ic_stat_iph.xml` on the "alerts" channel;
+while the app is open the site's own card and chime show instead. Tapping an alert opens the message or post.
+Signing out or turning the bell off removes the token.
 
 ## Continue with Google in the app
 

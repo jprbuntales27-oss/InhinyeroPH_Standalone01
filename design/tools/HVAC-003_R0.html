@@ -1,0 +1,1043 @@
+<!doctype html>
+<html data-iph-layout="tool" data-iph-sheet="hvac" lang="en"><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chilled Water Pipe Sizer</title>
+
+
+<style>
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. (LV Cable Sizing sheet format) */
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --ground:#FFFFFF; --paper:#ffffff; --ink:#16202c; --ink-2:#56606e; --rule:#cfd5de; --field:#FFFFFF;
+  --navy:#16243a; --navy-ink:#ffffff; --copper:#9e2a2b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46; --cold:#2f6fb0; --cold-bg:#dbe9f7; --hot:#c0492b; --hot-bg:#f9e0d8; --vio:#7b4bb0;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --cold:#6ea8e6; --cold-bg:#1b2c40; --hot:#ff8f6b; --hot-bg:#40221a; --vio:#b592e6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --cold:#6ea8e6; --cold-bg:#1b2c40; --hot:#ff8f6b; --hot-bg:#40221a; --vio:#b592e6; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:14px}
+.wrap.wide{max-width:1400px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0;flex:1 1 260px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:0}
+.catbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--navy);color:var(--navy-ink);padding:8px 12px;border-left:5px solid var(--copper)}
+.catbar .cat{font:600 11.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;opacity:.95}
+.catbar .nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.catbar select{font:600 12.5px var(--f-body);padding:6px 8px;border-radius:5px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;max-width:340px}
+.catbar select option{color:#16202c;background:#fff}
+.catbar a{display:inline-block;font:600 12px var(--f-body);color:#fff;text-decoration:none;padding:6px 10px;border:1px solid rgba(255,255,255,.4);border-radius:5px;background:rgba(255,255,255,.1)}
+.regbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-left:5px solid var(--copper);padding:8px 12px}
+.regbar .lbl{font:700 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.regbar .seg button{padding:7px 11px}
+.regbar .rn{font-size:12px;color:var(--ink-2);flex:1 1 220px;min-width:0}
+.regbar .rn b{color:var(--ink)}
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-meta .v span{font-size:12px}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+.regline{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border:1px solid var(--rule);border-left:5px solid var(--copper);background:var(--field);padding:6px 10px;font-size:12px}
+.regline b.k{font:700 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.regline .c{color:var(--ink-2)}
+section{display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0;align-content:start}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+tr.sub td{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding-top:9px;border-bottom:1px solid var(--copper)}
+tr.sel td{background:var(--sel);font-weight:600}
+tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+tr.cur td{background:var(--sel)}
+tr.clk{cursor:pointer}
+tr.clk:hover td{background:var(--copper-soft)}
+td.bad{color:var(--bad);font-weight:600}td.ok{color:var(--ok)}
+.src{color:var(--ink-2);font-size:11px}
+.rowtbl td{padding:3px 4px}
+.rowtbl input,.rowtbl select{width:100%;min-width:56px;font:500 12px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:4px 6px}
+.rowtbl td.n input{font-family:var(--f-mono);text-align:right}
+.rowtbl .del{padding:2px 8px;font-size:12px}
+.gridtbl td{padding:2px}
+.gridtbl input{width:100%;min-width:44px;font:500 11.5px var(--f-mono);text-align:right;color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:3px;padding:3px 4px}
+.gridtbl th{padding:3px 4px;text-align:center}
+.lnkbtn{border:0;background:none;padding:0;font-size:11.5px;color:var(--copper);text-decoration:underline;cursor:pointer}
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.result.warn{border-color:var(--warn);background:var(--warn-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg);white-space:nowrap}
+.result.fail .stamp{color:var(--bad)}.result.warn .stamp{color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0;align-content:start}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.bad,.chip.fail{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.na,.chip.info{background:var(--field);color:var(--ink-2)}
+.chip.nv{background:var(--navy);color:var(--navy-ink)}
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.flags li.fail{border-left-color:var(--bad);background:var(--bad-bg)}
+.flags li.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#fff;font-size:11px;text-align:center}
+.tagrow{display:flex;gap:6px;min-width:0;flex-wrap:wrap}
+.tagrow select{flex:1 1 120px;min-width:0}
+.tagrow button{padding:4px 10px;white-space:nowrap}
+.tagedit{display:flex;gap:6px;margin-top:6px;min-width:0}
+.tagedit input{flex:1 1 120px;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--copper);border-radius:4px;padding:5px 7px}
+.tagedit button{padding:4px 10px;white-space:nowrap}
+#schedTbl{font-size:11.5px}
+#schedTbl th{white-space:normal;vertical-align:bottom;font-size:10px;border:1px solid var(--rule);border-bottom:1.5px solid var(--ink);background:var(--field)}
+#schedTbl td{border:1px solid var(--rule)}
+#schedTbl tr.fail td{background:var(--bad-bg)}
+#schedTbl td.act{white-space:nowrap}
+#schedTbl td.act button{padding:3px 9px;font-size:11px}
+button.lnk{border:0;background:none;padding:0;font:700 12px var(--f-body);color:var(--navy);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+:root[data-theme="dark"] button.lnk{color:var(--copper)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.lnk{color:var(--copper)}}
+.dbsec-h{font:700 15px var(--f-display);font-stretch:85%;text-transform:uppercase;color:var(--copper);border-bottom:2px solid var(--copper);padding-bottom:2px;margin-top:8px}
+table.dbt{font-size:11.5px}
+table.dbt td,table.dbt th{padding:3px 6px}
+table.dbt ul{margin:0;padding-left:15px}
+.legend-note{font-size:11.5px;color:var(--ink-2);margin:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+/* figures */
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.figp{display:grid;gap:4px;min-width:0;grid-column:1/-1;align-content:start}
+.figp.half{grid-column:auto}
+.figcap{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.figcap b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.figcap span{font-size:11.5px;color:var(--ink-2)}
+svg.fig{width:100%;height:auto;display:block;background:var(--field);border:1px solid var(--rule);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+svg.fig text{font:11px var(--f-body);fill:var(--ink)}
+svg.fig .t2{fill:var(--ink-2)} svg.fig .tm{font-family:var(--f-mono)} svg.fig .tb{font-weight:700} svg.fig .ts{font-size:9.5px} svg.fig .tl{font-size:13px} svg.fig .tx{font-size:16px;font-weight:700}
+svg.fig .tcu{fill:var(--copper)} svg.fig .tok{fill:var(--ok)} svg.fig .tbad{fill:var(--bad)} svg.fig .twarn{fill:var(--warn)} svg.fig .tcold{fill:var(--cold)} svg.fig .thot{fill:var(--hot)} svg.fig .twh{fill:#fff}
+.s-ink{stroke:var(--ink);fill:none}.s-ink2{stroke:var(--ink-2);fill:none}.s-rule{stroke:var(--rule);fill:none}.s-cu{stroke:var(--copper);fill:none}.s-navy{stroke:var(--navy);fill:none}
+.s-ok{stroke:var(--ok);fill:none}.s-bad{stroke:var(--bad);fill:none}.s-warn{stroke:var(--warn);fill:none}.s-cold{stroke:var(--cold);fill:none}.s-hot{stroke:var(--hot);fill:none}.s-vio{stroke:var(--vio);fill:none}.s-no{stroke:none}
+.f-ink{fill:var(--ink)}.f-ink2{fill:var(--ink-2)}.f-paper{fill:var(--paper)}.f-field{fill:var(--field)}.f-rule{fill:var(--rule)}.f-cu{fill:var(--copper)}.f-cus{fill:var(--copper-soft)}.f-navy{fill:var(--navy)}
+.f-ok{fill:var(--ok)}.f-okb{fill:var(--ok-bg)}.f-bad{fill:var(--bad)}.f-badb{fill:var(--bad-bg)}.f-warn{fill:var(--warn)}.f-warnb{fill:var(--warn-bg)}.f-cold{fill:var(--cold)}.f-coldb{fill:var(--cold-bg)}.f-hot{fill:var(--hot)}.f-hotb{fill:var(--hot-bg)}.f-vio{fill:var(--vio)}
+.dash{stroke-dasharray:5 4}.dot{stroke-dasharray:2 3}.w15{stroke-width:1.5}.w2{stroke-width:2}.w3{stroke-width:3}.w4{stroke-width:4}.o5{opacity:.5}.o3{opacity:.3}.o7{opacity:.7}
+.hd{cursor:grab;touch-action:none}.hd:active{cursor:grabbing}
+.hd .ho{fill:var(--copper);opacity:.22}.hd .hi{fill:var(--copper);stroke:#fff;stroke-width:1.5}
+.hd:hover .ho{opacity:.4}
+[data-set],[data-focus]{cursor:pointer}
+.flow{stroke-dasharray:8 6;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 14px}
+.sld{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center;font-size:11px;color:var(--ink-2)}
+.sld input{grid-column:1/-1;width:100%;accent-color:var(--copper)}
+.sld b{font:600 11.5px var(--f-mono);color:var(--copper)}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--paper);font:500 11.5px var(--f-body);padding:5px 8px;border-radius:4px;max-width:260px;white-space:pre-line;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#printAll{display:none}
+@media (max-width:620px){
+  .groups,.figs{grid-template-columns:1fr}.figp.half{grid-column:1/-1}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  .desig{font-size:20px}
+}
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{--ground:#fff;--paper:#fff;--ink:#16202c;--ink-2:#56606e;--rule:#cfd5de;--field:#FFFFFF;--navy:#16243a;--copper:#9e2a2b;--copper-soft:#FFFFFF;
+    --ok:#1d7a46;--ok-bg:#dff3e7;--warn:#9a6200;--warn-bg:#fdf0d2;--bad:#b42a2a;--bad-bg:#fbe1df;--sel:#e5f4ea;--sel-line:#1d7a46;--cold:#2f6fb0;--cold-bg:#dbe9f7;--hot:#c0492b;--hot-bg:#f9e0d8;--vio:#7b4bb0;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#fff}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,.screen-only,#tip{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:7px}
+  .pb{break-before:page}
+  body.pall .wrap>*:not(#printAll){display:none!important}
+  body.pall #printAll{display:grid;gap:0}
+  section,fieldset,.result,.tb,tr,.figp{break-inside:avoid}
+  section{gap:4px}
+  .f input,.f select,.rowtbl input,.rowtbl select,.gridtbl input{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.6pt;line-height:1.25}
+  ::placeholder{color:transparent}
+  table{font-size:8.2pt}
+  td,th{padding:2px 5px}
+  .groups{grid-template-columns:1fr 1fr;gap:6px}.gcol{gap:6px}
+  fieldset{padding:3px 8px 5px;gap:2px 10px}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f.wide:has(table){grid-template-columns:1fr}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  legend{font-size:7.5pt}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-co input,.tb-co .co{font-size:15pt}.tb-co .logo{max-height:17mm}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}.tb-meta label{font-size:7.6pt}.tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}.tb-f label{font-size:6.8pt}.tb-f input,.tb-f span{font-size:8.6pt}
+  .tb-main{padding:6px 12px;gap:2px}
+  .regline{padding:3px 8px;font-size:7.8pt}
+  .res-head{padding:6px 12px 4px}.res-label{display:none}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:3px 8px;gap:0}.kpi .k{font-size:6.6pt}.kpi .s{font-size:7pt}.kpi .v{font-size:11pt}
+  .desig{font-size:15pt}.desig small{font-size:8pt;margin-top:1px}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .sh{padding:3px 8px}.sh b{font-size:10pt}.sh span{font-size:7.5pt}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}.flags li{padding:2px 6px;font-size:7.2pt;line-height:1.3}
+  .formula{font-size:7.4pt;padding:4px 8px;gap:1px}
+  .notes{font-size:7.6pt;gap:2px}.nb-head{font-size:7.6pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  .figs{gap:6px}.figcap b{font-size:7.6pt}.figcap span{font-size:7.4pt}
+  svg.fig{max-height:78mm;margin:0 auto}
+  .figp.half svg.fig{max-height:66mm}
+  #schedTbl{font-size:7.4pt}#schedTbl th{font-size:6.4pt;padding:2px 3px}#schedTbl td{padding:2px 3px}
+  tr.cur td{background:transparent}
+  table.dbt{font-size:7.4pt}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+
+</style><link rel="stylesheet" media="screen" href="../assets/72.css">
+<style id="iph-integrated-discipline-palette">
+@media screen {
+html:root[data-iph-sheet]{
+ --ground:var(--ds-paper);--paper:var(--ds-surface);--ink:var(--ds-ink);--ink-2:var(--ds-secondary);
+ --rule:#c3baa2;--field:var(--ds-field);--navy:#16243a;--navy-ink:#f6eed6;
+ --copper:#9e2a2b;--copper-soft:#FFFFFF;--sel:rgba(0,113,227,.12);--sel-line:#897e68;
+}
+html:root[data-iph-sheet][data-theme="dark"]{
+ --ground:#16243a;--paper:#203149;--ink:#f6eed6;--ink-2:#d7d8cf;--rule:#52657b;--field:#23354b;
+ --navy:#2b4059;--copper:#efaaa2;--copper-soft:#2b4059;--sel:#2b4059;--sel-line:#c3baa2;
+}
+html[data-iph-sheet] .tb-co .logo{background:transparent}
+}
+</style>
+</head><body>
+<div class="wrap" id="wrap">
+  <div class="regbar noprint">
+    <span class="lbl">Regional code selector</span>
+    <div class="seg" id="regSeg" role="group" aria-label="Region"></div>
+    <div class="seg" id="unitSeg" role="group" aria-label="Units"><button type="button" data-um="SI" aria-pressed="false">SI</button><button type="button" data-um="IP" aria-pressed="false">IP</button></div>
+    <span class="rn" id="regName"></span>
+  </div>
+  <div class="bar noprint">
+    <div class="hint" id="hint">Click a bar to force a size, and drag the dashed limit line to change the friction limit. Region changes the pipe series and the default velocity and friction limits. Inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnCopy" type="button">Copy results</button>
+      <button id="btnPdf" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnAllPdf" class="pri" type="button" title="Schedule, then every item's calculation sheet">Export full report</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCalc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tabSched" aria-selected="false">Pipe schedule <span class="cnt" id="schedCount"></span></button>
+    <button type="button" role="tab" id="tabDb" aria-selected="false">Database</button>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main"><div class="eyebrow">Calculation sheet · HVAC · Hydronic piping</div><h1>Chilled Water Pipe Sizer</h1><div class="src">Chilled-water pipe size from flow or load and ΔT: velocity and friction limits by size band, Darcy–Colebrook pressure gradient, regional pipe series</div></div>
+      <div class="tb-meta"><label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div><label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-M-xxx-xxx"></div><label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div><label for="t_date">Date</label><div class="v"><input id="t_date"></div><label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div></div><div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div><div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div><div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div><div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+    <div class="regline" id="regLine"></div>
+    <section><div class="sh"><b>1 · Design inputs</b><span>Design data for the selected tag</span></div><div class="groups" id="inputs"></div></section>
+    <section><div class="sh"><b>2 · Interactive figure</b><span>Click a size bar; drag the friction limit</span></div><div class="figs" id="figs"></div><div class="sliders noprint" id="sliders"></div></section>
+    <section><div class="sh"><b>3 · Results</b><span>Recalculated live</span></div><div id="result"></div><div class="tblwrap"><table id="resTbl"></table></div></section>
+    <section id="chkSec"><div class="sh"><b>4 · Checks and code basis</b><span>Against the active regional basis</span></div><div class="tblwrap"><table id="chkTbl"></table></div><ul class="flags" id="flags"></ul></section>
+    <section><div class="sh"><b>5 · Method and basis</b><span>Equations used on this sheet</span></div><div class="formula" id="formula"></div><ul class="notes" id="mnotes"></ul></section>
+    <div class="foot"><span id="footDoc"></span><span>Design aid. Verify against the governing code edition and manufacturer data before issue.</span></div>
+  </article>
+
+  <article class="sheet" id="schedSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main"><div class="eyebrow">Pipe schedule · HVAC</div><h1>Chilled Water Pipe Sizer — Pipe schedule</h1><div class="src">Chilled-water pipe size from flow or load and ΔT: velocity and friction limits by size band, Darcy–Colebrook pressure gradient, regional pipe series</div></div>
+      <div class="tb-meta"><label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div><label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div><label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div><label>Date</label><div class="v"><span class="mono" data-m="date"></span></div><label>Status</label><div class="v"><span class="mono" data-m="status"></span></div></div><div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div><div class="tb-f"><label>Checked</label><span data-m="chk"></span></div><div class="tb-f"><label>Approved</label><span data-m="appr"></span></div><div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+    <section><div class="sh"><b>Pipe schedule</b><span>One row per tag; click a tag to open its calculation sheet</span></div><div class="tblwrap"><table id="schedTbl"></table></div></section>
+    <div class="foot"><span class="footDocX"></span><span>Design aid. Verify against the governing code edition and manufacturer data before issue.</span></div>
+  </article>
+
+  <article class="sheet" id="dbSheet" hidden><div id="dbBody" style="display:grid;gap:10px"></div></article>
+  <div id="printAll"></div>
+</div>
+<div id="tip" hidden></div>
+<style id="pageStyle"></style>
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+<script>
+const SUITE=[["01_Cooling_Heating_Load_Estimator.html", "Cooling & Heating Load Estimator"], ["02_Psychrometric_Calculator.html", "Interactive Psychrometric Calculator"], ["03_Fresh_Air_Ventilation_Calculator.html", "Fresh Air & Ventilation Calculator"], ["04_Mixed_Air_Calculator.html", "Mixed Air Temperature & Enthalpy Calculator"], ["05_SHR_Coil_Load_Calculator.html", "Sensible Heat Ratio & Coil Load Calculator"], ["06_Equal_Friction_Duct_Sizer.html", "Equal Friction Duct Sizer"], ["07_Duct_Static_Pressure_Fan_Power_Calculator.html", "Duct Static Pressure & Fan Power Calculator"], ["08_Airflow_Velocity_Pitot_Traverse_Calculator.html", "Airflow, Velocity & Pitot Traverse Calculator"], ["09_Diffuser_Grille_Sizing_Throw_Calculator.html", "Diffuser & Grille Sizing / Throw Calculator"], ["10_Kitchen_Exhaust_Makeup_Air_Calculator.html", "Kitchen Exhaust & Make-Up Air Calculator"], ["11_Chilled_Water_Pipe_Sizer.html", "Chilled Water Pipe Sizer"], ["12_Chilled_Water_Flow_Delta-T_Calculator.html", "Chilled Water Flow & Delta-T Calculator"], ["13_Hydronic_Pump_Head_Power_Calculator.html", "Hydronic Pump Head & Power Calculator"], ["14_Expansion_Tank_Sizer.html", "Expansion Tank Sizer"], ["15_Cooling_Tower_Water_Loss_Blowdown_Calculator.html", "Cooling Tower Water Loss & Blowdown Calculator"], ["16_Superheat_Subcooling_Diagnostic_Calculator.html", "Superheat & Subcooling Diagnostic Calculator"], ["17_Refrigerant_PT_Chart_Lookup.html", "Refrigerant P-T Chart Lookup"], ["18_Refrigerant_Piping_Sizer.html", "Refrigerant Piping Sizer"], ["19_HVAC_Electrical_Motor_FLA_Breaker_Calculator.html", "HVAC Electrical & Motor FLA / Breaker Calculator"], ["20_HVAC_Unit_Converter.html", "HVAC Unit Converter"]], SELF=10;
+/* ===== Regional code basis: Philippines, Saudi Arabia, UAE, Qatar, United States, Europe =====
+   cities: [name, cooling DB °C, coincident WB °C, design WB °C (towers), heating DB °C] — indicative, editable in every sheet. */
+const REG={
+PH:{k:'PH',s:'PH',n:'Philippines',units:'SI',hz:60,volts:[230,400,460],v3:230,v1:230,elec:'NEC',nema:true,cur:'PHP',kwh:11.5,m3:45,
+  duct:'mm',tube:'in',pipe:'sch40',amb:40,tmax:35,tcond:50,refr:'R410A',kf:1.25,
+  ind:[24,55],cities:[['Manila (NCR)',35,27,28,21],['Cebu',33,27,28,23],['Davao',34,26.5,27.5,22],['Baguio',26,20,21,10]],
+  head:'PSME Code · NBC PD 1096 · DOE energy guidelines · PEC 2017 · ASHRAE',
+  codes:{gen:['PSME Code (Philippine Mechanical Engineering Code)','National Building Code PD 1096 and IRR','DOE Guidelines for Energy Conserving Design of Buildings','Philippine Green Building Code (referral code to PD 1096)','ASHRAE Handbooks (adopted practice)'],
+   load:['ASHRAE Fundamentals — heat balance / RTS / CLTD','DOE Guidelines — outdoor 35 °C DB / 27 °C WB, indoor 25 °C / 55 % RH basis','Philippine Green Building Code — envelope (OTTV, WWR-SHGC)'],
+   vent:['ASHRAE 62.1 (referenced by PSME Code and the Green Building Code)','NBC PD 1096 Rule VIII — light and ventilation','DOLE OSH Standards Rule 1070 — environmental control'],
+   duct:['SMACNA HVAC Duct Construction Standards','ASHRAE Fundamentals Ch. 21 — duct design','PSME Code'],
+   fan:['ASHRAE 90.1 §6.5.3 fan power limitation (via DOE guidelines)','AMCA 210 fan rating'],
+   tab:['ASHRAE 111 — testing, adjusting and balancing','NEBB / AABC procedural standards'],
+   diff:['ASHRAE 70 — air outlet rating','ASHRAE 55 — thermal comfort','ASHRAE 113 — room air diffusion (ADPI)'],
+   kit:['NFPA 96','Fire Code of the Philippines (RA 9514) IRR','PSME Code — commercial kitchen ventilation'],
+   pipe:['ASME B31.9 Building Services Piping','ASTM A53 / A106 Sch 40 steel pipe','PSME Code'],
+   pump:['Hydraulic Institute / ASHRAE Systems & Equipment','PEC 2017 Art. 4.30 (motors)'],
+   exp:['ASHRAE Systems & Equipment Ch. 13 — hydronic system design','ASME BPVC Sec. VIII Div. 1 (tank)'],
+   ct:['CTI STD-201 / ATC-105 (thermal certification and test)','ASHRAE 188 and Guideline 12 — Legionella','DENR effluent standards (DAO 2016-08) for blowdown'],
+   refr:['ASHRAE 15 and 34','PNS ISO 5149 / PNS ISO 817','DENR Chemical Control Order for ODS (HCFC phase-out); Kigali Amendment — Article 5 Group 1 HFC phase-down'],
+   elec:['Philippine Electrical Code (PEC) 2017 Part 1 — Art. 4.30 motors, Art. 4.40 air-conditioning and refrigerating equipment','PEC Art. 2.40 overcurrent protection; Table 3.10.2.6(B)(16) ampacities','Distribution utility service: 230 V 1φ / 230 V or 400–460 V 3φ, 60 Hz'],
+   eff:['DOE PELP / MEPP — CSPF per PNS ISO 16358-1','Capacity quoted in kJ/h, TR and nominal "HP"']}},
+SA:{k:'SA',s:'KSA',n:'Saudi Arabia',units:'SI',hz:60,volts:[400,230,380,480],v3:400,v1:230,elec:'IEC',nema:false,cur:'SAR',kwh:0.30,m3:6,
+  duct:'mm',tube:'in',pipe:'sch40',amb:50,tmax:46,tcond:60,refr:'R410A',kf:1.25,
+  ind:[24,50],cities:[['Riyadh',44.2,18.7,22,5],['Jeddah',41,24,29.5,16],['Dammam / Dhahran',44,23,30,8],['Abha',31,15,20,5]],
+  head:'SBC 501 · SBC 601/602 · SBC 401 · SASO · Saudi Aramco SAES-K (where applicable)',
+  codes:{gen:['SBC 501 Saudi Mechanical Code (IMC-based)','SBC 601 Energy Conservation, non-residential (ASHRAE 90.1 path) and SBC 602 low-rise residential','SBC 201 General / SBC 801 Fire','SASO and SEEC equipment energy-efficiency regulations','Saudi Aramco SAES-K-001, SAES-K-002, SAES-K-100 and SAES-A-112 site data (Aramco projects)'],
+   load:['ASHRAE Fundamentals — heat balance / RTS','SBC 601 Ch. 5 / SBC 602 — envelope U-values and SHGC','SAES-A-112 meteorological design data (Aramco facilities)'],
+   vent:['SBC 501 Ch. 4 Ventilation (Table 403.3.1.1)','ASHRAE 62.1','SAES-K-001 (Aramco)'],
+   duct:['SBC 501 Ch. 6 Duct systems','SMACNA HVAC Duct Construction Standards','ASHRAE Fundamentals Ch. 21'],
+   fan:['SBC 601 / ASHRAE 90.1 §6.5.3 fan power limitation','AMCA 210 / ISO 5801'],
+   tab:['ASHRAE 111','NEBB / AABC procedural standards'],
+   diff:['ASHRAE 70','ASHRAE 55','ASHRAE 113 (ADPI)'],
+   kit:['SBC 501 Ch. 5 Exhaust systems §507–508','NFPA 96','SBC 801 Saudi Fire Code; Civil Defence requirements'],
+   pipe:['SBC 501 Ch. 12 Hydronic piping','ASME B31.9 (B31.3 in plant areas)','ASTM A53 / A106 Sch 40'],
+   pump:['Hydraulic Institute / ASHRAE','SASO IEC 60034-30-1 (IE3 minimum motor efficiency)','SAES-P-113 (Aramco motors)'],
+   exp:['ASHRAE Systems & Equipment Ch. 13','ASME BPVC Sec. VIII Div. 1'],
+   ct:['CTI STD-201','ASHRAE 188 — Legionella','SBC 601 / ASHRAE 90.1 heat-rejection requirements; NWC discharge regulations'],
+   refr:['SBC 501 Ch. 11 Refrigeration','ASHRAE 15 and 34','SASO 2663 / SASO 2874 MEPS (T1 and T3 ratings); Kigali Amendment — Article 5 Group 2 schedule (confirm national status)'],
+   elec:['SBC 401 Saudi Electrical Code (IEC 60364-based)','SEC distribution: 230/400 V, 60 Hz (legacy 127/220 V)','IEC 60947-2 / -4-1; SASO IEC 60034-30-1','SAES-P-100, SAES-P-104, SAES-P-113 (Aramco)'],
+   eff:['SASO 2663 (small AC, EER at T1 35 °C and T3 46 °C)','SASO 2874 (large AC and chillers)']}},
+AE:{k:'AE',s:'UAE',n:'United Arab Emirates',units:'SI',hz:50,volts:[400,415,230],v3:400,v1:230,elec:'IEC',nema:false,cur:'AED',kwh:0.38,m3:10,
+  duct:'mm',tube:'in',pipe:'sch40',amb:50,tmax:46,tcond:60,refr:'R410A',kf:1.25,
+  ind:[24,50],cities:[['Dubai — cooling load (DM)',46,29,31,12],['Dubai — fresh-air condition (DM)',34,32,32,12],['Abu Dhabi',46,29,31,11],['Al Ain',47,24,27,9]],
+  head:'Dubai Building Code 2021 · Al Sa\'fat / DM Green Building Regulations · Abu Dhabi codes · DEWA regulations · ASHRAE',
+  codes:{gen:['Dubai Building Code (2021) Part H — Indoor environment','Dubai Green Building Regulations & Specifications / Al Sa\'fat','Abu Dhabi International Mechanical / Energy Conservation Codes and Estidama PBRS','ASHRAE 90.1, 62.1, 55 (referenced)'],
+   load:['DM GBR&S 501.03 — outdoor 46 °C DB / 29 °C WB, indoor 24 °C / 50 % ±5 %','ASHRAE Fundamentals heat balance / RTS','Abu Dhabi DoE Cooling Load Manual (Abu Dhabi projects)'],
+   vent:['ASHRAE 62.1 (via Al Sa\'fat / Dubai Building Code)','DM fresh-air design condition 34 °C DB / 32 °C WB','Energy recovery on large treated outdoor-air systems (Al Sa\'fat)'],
+   duct:['BESA DW/144 or SMACNA HVAC Duct Construction Standards','DW/143 / SMACNA leakage testing','ASHRAE Fundamentals Ch. 21'],
+   fan:['ASHRAE 90.1 §6.5.3 fan power limitation (Al Sa\'fat)','ISO 5801 / AMCA 210'],
+   tab:['BSRIA BG 49 / CIBSE Commissioning Code A','NEBB / AABC'],
+   diff:['ASHRAE 70 / ISO 5219','ASHRAE 55','ASHRAE 113 (ADPI)'],
+   kit:['UAE Fire and Life Safety Code of Practice','NFPA 96','BESA DW/172 — kitchen ventilation'],
+   pipe:['ASME B31.9','ASTM A53 Sch 40 / BS EN 10255','District-cooling provider ETS guidelines (Empower, Tabreed, Emicool)'],
+   pump:['Hydraulic Institute / CIBSE','ECAS / MOIAT motor efficiency regulation (IE3)'],
+   exp:['ASHRAE Systems & Equipment Ch. 13 / BS EN 12828','ASME VIII or PED-marked vessel'],
+   ct:['CTI STD-201 / Eurovent','Dubai Municipality Legionella guidelines; ASHRAE 188','Al Sa\'fat — condensate recovery and treated-water make-up'],
+   refr:['ASHRAE 15 and 34 / BS EN 378','MOIAT (ESMA) UAE.S 5010 series — AC energy label','Kigali Amendment — Article 5 Group 2 schedule (confirm national status)'],
+   elec:['DEWA Regulations for Electrical Installations','Abu Dhabi DoE Electricity Wiring Regulations','BS 7671 / IEC 60364','Supply 230/400 V, 50 Hz'],
+   eff:['UAE.S 5010-1 star rating (EER)','Capacity quoted in TR, Btu/h and kW']}},
+QA:{k:'QA',s:'QAT',n:'Qatar',units:'SI',hz:50,volts:[415,400,240],v3:415,v1:240,elec:'IEC',nema:false,cur:'QAR',kwh:0.13,m3:7,
+  duct:'mm',tube:'in',pipe:'sch40',amb:50,tmax:46,tcond:60,refr:'R410A',kf:1.25,
+  ind:[23,50],cities:[['Doha (QCS 2014)',46,30,31,10],['Al Khor',46,30,31,10],['Mesaieed',46,30,31,10]],
+  head:'QCS 2014 Section 22 · Kahramaa regulations · GSAS · QCDD · ASHRAE',
+  codes:{gen:['QCS 2014 Section 22 — Air conditioning, refrigeration and ventilation','Kahramaa Energy and Water Conservation Code','GSAS (Global Sustainability Assessment System)','ASHRAE standards (referenced by QCS)'],
+   load:['QCS 2014 Sec. 22 Part 1 — external 46 °C DB / 30 °C WB, internal 23 ±1 °C / 50 ±5 % RH','ASHRAE Fundamentals heat balance / RTS','Kahramaa conservation code — envelope'],
+   vent:['ASHRAE 62.1 (via QCS 2014 / GSAS)','QCS 2014 Sec. 22 — minimum fresh air'],
+   duct:['QCS 2014 Sec. 22 Part 6 — ductwork','BESA DW/144 or SMACNA','ASHRAE Fundamentals Ch. 21'],
+   fan:['ASHRAE 90.1 §6.5.3 (GSAS energy)','ISO 5801 / AMCA 210'],
+   tab:['QCS 2014 Sec. 22 — testing and commissioning','CIBSE Commissioning Codes / BSRIA BG 49','NEBB / AABC'],
+   diff:['ASHRAE 70 / ISO 5219','ASHRAE 55','ASHRAE 113 (ADPI)'],
+   kit:['QCDD (Civil Defence) fire safety requirements','NFPA 96','BESA DW/172'],
+   pipe:['QCS 2014 Sec. 22 — chilled-water pipework','ASME B31.9','ASTM A53 Sch 40 / BS EN 10255'],
+   pump:['QCS 2014 Sec. 22 — pumps','Hydraulic Institute / CIBSE'],
+   exp:['QCS 2014 Sec. 22; BS EN 12828 / ASHRAE','ASME VIII or PED-marked vessel'],
+   ct:['QCS 2014 Sec. 22 — cooling towers','CTI STD-201','MoPH Legionella guidance; Kahramaa water regulations (TSE make-up)'],
+   refr:['QCS 2014 Sec. 22 — refrigeration; ASHRAE 15 and 34 / BS EN 378','QS / Kahramaa minimum EER for air conditioners','Kigali Amendment — Article 5 Group 2 schedule (confirm national status)'],
+   elec:['Kahramaa Regulations for the Installation of Electrical Wiring, Electrical Equipment and Air Conditioning Equipment','QCS 2014 Section 21 — electrical works','BS 7671 / IEC 60364','Supply 240/415 V, 50 Hz'],
+   eff:['Kahramaa / QS minimum EER (T3 rating)','Capacity quoted in TR, Btu/h and kW']}},
+US:{k:'US',s:'USA',n:'United States',units:'IP',hz:60,volts:[460,208,230,480,575],v3:460,v1:120,elec:'NEC',nema:true,cur:'USD',kwh:0.13,m3:1.5,
+  duct:'in',tube:'in',pipe:'sch40',amb:30,tmax:35,tcond:50,refr:'R454B',kf:1.25,
+  ind:[23.9,50],cities:[['Phoenix AZ',43.4,21,24.5,3.7],['Houston TX',36,25,26.8,-1.6],['Miami FL',33.2,25.3,26.7,8.7],['New York NY',32.1,23.1,24.9,-10.7],['Chicago IL',33.3,23.7,25.5,-18.9]],
+  head:'IMC 2024 · ASHRAE 62.1 / 90.1-2022 · SMACNA · NFPA 70 (NEC) 2023 · NFPA 96',
+  codes:{gen:['International Mechanical Code (IMC) 2024','IECC 2024 / ASHRAE 90.1-2022','ASHRAE Handbooks','State and local amendments'],
+   load:['ASHRAE Fundamentals — heat balance / RTS; ASHRAE 183','ACCA Manual J (residential) / Manual N (commercial)','ASHRAE 90.1-2022 envelope tables'],
+   vent:['ASHRAE 62.1-2022 — Ventilation Rate Procedure','IMC §403','ASHRAE 62.2 (dwellings) / ASHRAE 170 (health care)'],
+   duct:['SMACNA HVAC Duct Construction Standards — Metal and Flexible','ACCA Manual D / ASHRAE Fundamentals Ch. 21','ASHRAE Duct Fitting Database'],
+   fan:['ASHRAE 90.1-2022 §6.5.3.1 fan power limitation','AMCA 210 / AMCA 208 (FEI)','DOE fan and motor rules'],
+   tab:['ASHRAE 111','NEBB Procedural Standards / AABC National Standards / TABB'],
+   diff:['ASHRAE 70','ASHRAE 55','ASHRAE 113 (ADPI)'],
+   kit:['IMC §507–508','NFPA 96','ASHRAE 154; UL 710 listed hoods'],
+   pipe:['ASME B31.9','ASHRAE 90.1 Table 6.5.4.6 — piping flow limits','ASTM A53 Sch 40 / ASTM B88 copper'],
+   pump:['Hydraulic Institute standards; DOE pump energy index (PEI)','NEMA MG 1 Premium motors','ASHRAE 90.1 §6.5.4'],
+   exp:['ASHRAE Systems & Equipment Ch. 13','ASME BPVC Sec. VIII Div. 1'],
+   ct:['CTI STD-201 / ATC-105','ASHRAE 188 and Guideline 12','ASHRAE 90.1 Table 6.8.1-7; ASHRAE 189.1 cycles of concentration'],
+   refr:['ASHRAE 15-2022 and ASHRAE 34','IMC Ch. 11; UL 60335-2-40','EPA AIM Act Technology Transitions (GWP limit 700 for new comfort-cooling systems) — check the current rule'],
+   elec:['NFPA 70 (NEC) 2023 — Art. 430 motors, Art. 440 A/C and refrigerating equipment','NEC 240.6 standard ratings; Table 310.16 ampacities','UL 1995 / UL 60335-2-40 nameplate MCA and MOCP','Utilisation 208Y/120 V, 480Y/277 V, 60 Hz'],
+   eff:['AHRI 210/240 (SEER2, EER2, HSPF2)','AHRI 340/360 (IEER); AHRI 550/590 (chillers)']}},
+EU:{k:'EU',s:'EU',n:'Europe',units:'SI',hz:50,volts:[400,230,690],v3:400,v1:230,elec:'IEC',nema:false,cur:'EUR',kwh:0.22,m3:2.5,
+  duct:'en',tube:'en',pipe:'en',amb:30,tmax:32,tcond:45,refr:'R32',kf:1.25,
+  ind:[26,50],cities:[['Frankfurt',32,20.4,21.6,-9.6],['Madrid',36.8,20,21.5,-3.6],['Athens',36.1,21.4,24.5,1.6],['London',28.3,18.9,20,-3.3],['Stockholm',27,17.8,19,-15]],
+  head:'EN 16798-1/-3 · EN 12831 · EN 1505/1506 · EN 378 · F-gas Reg. (EU) 2024/573 · HD 60364',
+  codes:{gen:['EN 16798-1 and EN 16798-3 (indoor environment and ventilation of non-residential buildings)','EPBD (EU) 2024/1275 and national building regulations','Ecodesign regulations (fans, ventilation units, motors, pumps)','National annexes / CIBSE, VDI, RT guides'],
+   load:['EN 12831-1 — design heat load','EN ISO 52016-1 — cooling load; VDI 2078','National U-value limits (nZEB)'],
+   vent:['EN 16798-1:2019 Method 1 (perceived air quality) — categories I–IV','EN 16798-3:2017 — SFP and air classes','Reg. (EU) 1253/2014 — heat recovery on ventilation units'],
+   duct:['EN 1505 / EN 1506 — duct dimensions','EN 12237 / EN 1507 — strength and leakage classes (ATC)','EN 12599 — handover tests'],
+   fan:['EN 16798-3 SFP categories','Reg. (EU) 327/2011 and 2024/1834 — fan efficiency','Reg. (EU) 1253/2014 — ventilation units'],
+   tab:['EN 12599','EN 16211 — air-flow measurement on site','ISO 3966 / ISO 5801'],
+   diff:['EN 12238 / EN 13182 — air terminal devices','EN ISO 7730 / EN 16798-1 — draught and comfort categories','EN 15726'],
+   kit:['EN 16282 series — commercial kitchen ventilation','VDI 2052','BESA DW/172 (UK)'],
+   pipe:['EN 10255 / EN 10220 steel tube','EN 1057 copper; EN ISO 15874 PP-R','EN 12828 — water-based heating/cooling systems'],
+   pump:['Reg. (EU) 547/2012 (MEI) and 641/2009 (EEI circulators)','Reg. (EU) 2019/1781 — IE3 / IE4 motors','EN ISO 9906'],
+   exp:['EN 12828 Annex D — expansion vessel sizing','EN 13831 — closed expansion vessels','PED 2014/68/EU'],
+   ct:['EN 13741 / EN 14705; Eurovent-CTI certification','VDI 2047-2 / HSE L8 — hygiene and Legionella','National trade-effluent consent for blowdown'],
+   refr:['EN 378-1…4','F-gas Regulation (EU) 2024/573 — placing-on-market bans and service bans','EN 12735-1 copper tube; IEC 60335-2-40'],
+   elec:['HD 60364 / IEC 60364-5-52 (national wiring rules: BS 7671, VDE 0100, NF C 15-100)','EN 60204-1; IEC 60947-2 / -4-1','Reg. (EU) 2019/1781 motors','Supply 230/400 V, 50 Hz'],
+   eff:['EN 14825 — SEER / SCOP (Ecodesign Reg. 206/2012, 2016/2281)','EN 14511 rating conditions; capacity in kW']}}
+};
+const RORDER=['PH','SA','AE','QA','US','EU'];
+const CODECAT={gen:'General',load:'Load calculation',vent:'Ventilation',duct:'Ductwork',fan:'Fans and fan power',tab:'Testing and balancing',diff:'Air distribution',kit:'Kitchen ventilation',pipe:'Piping',pump:'Pumps and motors',exp:'Expansion and pressurisation',ct:'Heat rejection and water',refr:'Refrigerants',elec:'Electrical',eff:'Ratings and units'};
+function guessRegion(){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(z==='Asia/Manila')return'PH';if(z==='Asia/Riyadh')return'SA';if(z==='Asia/Dubai')return'AE';if(z==='Asia/Qatar')return'QA';if(z.startsWith('America/')||z.startsWith('US/')||z.startsWith('Pacific/Honolulu'))return'US';if(z.startsWith('Europe/'))return'EU'}catch(e){}return'PH'}
+
+/* ===== shared helpers: units, psychrometrics, fluids, friction, SVG, plots ===== */
+'use strict';
+const $=id=>document.getElementById(id);
+const QA=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const lerp=(T,x)=>{if(x<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(x<=T[i][0])return T[i-1][1]+(T[i][1]-T[i-1][1])*(x-T[i-1][0])/(T[i][0]-T[i-1][0]);return T[T.length-1][1]};
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const today=()=>new Date().toISOString().slice(0,10);
+let RK='PH', UM='SI';
+const R=()=>REG[RK];
+const ip=()=>UM==='IP';
+/* unit quantities: stored value is always SI */
+const UQ={
+ C:{si:'°C',ip:'°F',di:1,f:x=>x*1.8+32,b:x=>(x-32)/1.8}, K:{si:'K',ip:'°F',di:1,k:1.8},
+ Ls:{si:'L/s',ip:'cfm',k:2.118880}, wLs:{si:'L/s',ip:'gpm',k:15.850323}, m3h:{si:'m³/h',ip:'gpm',k:4.402868}, m3d:{si:'m³/day',ip:'gal/day',k:264.172},
+ Pa:{si:'Pa',ip:'in.wg',k:1/249.089}, kPa:{si:'kPa',ip:'psi',k:0.1450377}, kPag:{si:'kPa(g)',ip:'psig',k:0.1450377}, kPaw:{si:'kPa',ip:'ft wg',k:0.334553},
+ m:{si:'m',ip:'ft',k:3.28084}, mm:{si:'mm',ip:'in',k:1/25.4}, m2:{si:'m²',ip:'ft²',k:10.7639}, ms:{si:'m/s',ip:'fpm',k:196.8504}, wms:{si:'m/s',ip:'ft/s',k:3.28084},
+ kWc:{si:'kW',ip:'TR',k:1/3.516853}, kWh:{si:'kW',ip:'MBH',k:3.412142}, W:{si:'W',ip:'Btu/h',k:3.412142}, kWm:{si:'kW',ip:'hp',k:1/0.7457},
+ gkg:{si:'g/kg',ip:'gr/lb',k:7.0}, kJkg:{si:'kJ/kg',ip:'Btu/lb',f:x=>x/2.326+7.686,b:x=>(x-7.686)*2.326}, dkJkg:{si:'kJ/kg',ip:'Btu/lb',k:1/2.326},
+ Pam:{si:'Pa/m',ip:'in.wg/100 ft',k:0.122360}, wPam:{si:'Pa/m',ip:'ft/100 ft',k:0.0101972},
+ L:{si:'L',ip:'gal',k:0.264172}, Lsm2:{si:'L/s·m²',ip:'cfm/ft²',k:0.196850}, Lsp:{si:'L/s·person',ip:'cfm/person',k:2.118880}, Lsm:{si:'L/s·m',ip:'cfm/ft',k:0.645833},
+ Wm2:{si:'W/m²',ip:'W/ft²',k:0.092903}, Um:{si:'W/m²·K',ip:'Btu/h·ft²·°F',k:0.176110}, kgm3:{si:'kg/m³',ip:'lb/ft³',k:0.062428}, m3kg:{si:'m³/kg',ip:'ft³/lb',k:16.01846},
+ kgh:{si:'kg/h',ip:'lb/h',k:2.204623}, Lh:{si:'L/h',ip:'gal/h',k:0.264172}, m2kW:{si:'m²/kW',ip:'ft²/TR',k:37.8554}
+};
+const cv=(x,u)=>{const q=UQ[u];if(!q||!ip()||x==null)return x;return q.f?q.f(x):x*q.k};
+const ci=(x,u)=>{const q=UQ[u];if(!q||!ip()||x==null)return x;return q.b?q.b(x):x/q.k};
+const ul=u=>{const q=UQ[u];return q?(ip()?q.ip:q.si):(u||'')};
+const nf=(x,d)=>{if(x==null||!isFinite(x))return'—';if(d==null){const a=Math.abs(x);d=a>=100||a===0?0:a>=10?1:a>=1?2:3}return Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+/* decimals d apply to the SI value; IP values use the unit's own setting or automatic precision */
+const dOf=(u,d,toIp)=>{const q=UQ[u];return toIp&&q&&q.ip!==q.si?q.di:d};
+const F=(x,u,d)=>{const s=nf(cv(x,u),dOf(u,d,ip())),l=ul(u);return l?s+' '+l:s};
+const Fn=(x,u,d)=>nf(cv(x,u),dOf(u,d,ip()));
+/* the same quantity in the other unit system, for sub-lines */
+const Fa=(x,u,d)=>{const q=UQ[u];if(!q||x==null||!isFinite(x))return'';const o=ip()?x:(q.f?q.f(x):x*q.k);const l=ip()?q.si:q.ip;return(l===(ip()?q.ip:q.si))?'':nf(o,dOf(u,d,!ip()))+' '+l};
+
+/* ---- psychrometrics (ASHRAE Fundamentals Ch. 1, SI; pressures kPa, W kg/kg) ---- */
+function pws(t){const T=t+273.15;
+  if(t>=0)return Math.exp(-5.8002206e3/T+1.3914993-4.8640239e-2*T+4.1764768e-5*T*T-1.4452093e-8*T*T*T+6.5459673*Math.log(T))/1000;
+  return Math.exp(-5.6745359e3/T+6.3925247-9.677843e-3*T+6.2215701e-7*T*T+2.0747825e-9*T*T*T-9.484024e-13*T*T*T*T+4.1635019*Math.log(T))/1000}
+const patm=z=>101.325*Math.pow(1-2.25577e-5*z,5.2559);
+const Wof=(pw,p)=>0.621945*pw/(p-pw);
+const hof=(t,W)=>1.006*t+W*(2501+1.86*t);
+const tOfHW=(h,W)=>(h-2501*W)/(1.006+1.86*W);
+function tdpOf(pw){let lo=-60,hi=95;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(pws(m)>pw)hi=m;else lo=m}return(lo+hi)/2}
+const WofWb=(t,m,p)=>{const Ws=Wof(pws(m),p);return m>=0?((2501-2.326*m)*Ws-1.006*(t-m))/(2501+1.86*t-4.186*m):((2830-0.24*m)*Ws-1.006*(t-m))/(2830+1.86*t-2.1*m)};
+function twbOf(t,W,p){let lo=-40,hi=t;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(WofWb(t,m,p)>W)hi=m;else lo=m}return(lo+hi)/2}
+function psy(t,by,val,p){p=p||101.325;const ps=pws(t);let W;
+  if(by==='rh')W=Wof(ps*clamp(val,0.1,100)/100,p);else if(by==='wb')W=WofWb(t,Math.min(val,t),p);else if(by==='dp')W=Wof(pws(Math.min(val,t)),p);else W=val/1000;
+  const Ws=Wof(ps,p);W=clamp(W,1e-5,Ws);const pw=p*W/(0.621945+W),v=0.287042*(t+273.15)*(1+1.607858*W)/p;
+  return{t,W,w:W*1000,rh:100*pw/ps,pw,h:hof(t,W),v,rho:(1+W)/v,dp:tdpOf(pw),wb:twbOf(t,W,p),p}}
+const mixBy=(v,pre)=>psy(v[pre+'t'],v[pre+'by'],v[pre+v[pre+'by']],v.__p);
+
+/* ---- fluids and friction ---- */
+const wRho=t=>1000*(1-(t+288.9414)/(508929.2*(t+68.12963))*Math.pow(t-3.9863,2));
+const wMu=t=>2.414e-5*Math.pow(10,247.8/(t+133.15));
+/* ethylene-glycol solution, approximate (mass fraction g %, ASHRAE Fundamentals Ch. 31 trend values) */
+const GLY=[[0,1,4.19],[10,1.35,4.02],[20,1.9,3.84],[30,2.7,3.65],[40,3.9,3.44],[50,5.8,3.22]];
+function fluid(t,g){g=clamp(g||0,0,50);const x=g/100;return{rho:wRho(t)+1000*x*(0.160-0.0009*t+0.000004*t*t),mu:wMu(t)*lerp(GLY.map(r=>[r[0],r[1]]),g),cp:lerp(GLY.map(r=>[r[0],r[2]]),g)}}
+function ffac(Re,rr){if(Re<2300)return 64/Math.max(Re,1);let f=0.25/Math.pow(Math.log10(rr/3.7+5.74/Math.pow(Re,0.9)),2);for(let i=0;i<5;i++)f=1/Math.pow(-2*Math.log10(rr/3.7+2.51/(Re*Math.sqrt(f))),2);return f}
+const AIR={rho:1.204,mu:1.825e-5};
+/* friction gradient Pa/m for flow q (m³/s) in round duct/pipe d (m) */
+function fricPam(q,d,eps,rho,mu){const A=Math.PI*d*d/4,V=q/A,Re=rho*V*d/mu,f=ffac(Re,eps/d);return{V,Re,f,dp:f/d*rho*V*V/2}}
+function solveD(q,target,eps,rho,mu){let lo=0.005,hi=5;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(fricPam(q,m,eps,rho,mu).dp>target)lo=m;else hi=m}return(lo+hi)/2}
+const deRect=(a,b)=>1.30*Math.pow(a*b,0.625)/Math.pow(a+b,0.25);
+/* pipe tables: [label, inside diameter mm] */
+const PIPE={
+ sch40:{n:'Steel ASTM A53 Sch 40 / Std',eps:0.046,t:[['DN15 (½")',15.8],['DN20 (¾")',20.9],['DN25 (1")',26.6],['DN32 (1¼")',35.1],['DN40 (1½")',40.9],['DN50 (2")',52.5],['DN65 (2½")',62.7],['DN80 (3")',77.9],['DN100 (4")',102.3],['DN125 (5")',128.2],['DN150 (6")',154.1],['DN200 (8")',202.7],['DN250 (10")',254.5],['DN300 (12")',303.2],['DN350 (14")',333.3],['DN400 (16")',381.0],['DN450 (18")',428.7],['DN500 (20")',477.8],['DN600 (24")',574.6]]},
+ en:{n:'Steel EN 10255 medium / EN 10220',eps:0.046,t:[['DN15',16.1],['DN20',21.7],['DN25',27.3],['DN32',36.0],['DN40',41.9],['DN50',53.1],['DN65',68.9],['DN80',80.9],['DN100',105.3],['DN125',129.7],['DN150',155.1],['DN200',206.5],['DN250',260.4],['DN300',309.7],['DN350',339.6],['DN400',388.8],['DN500',486.0],['DN600',585.0]]},
+ pe:{n:'HDPE PE100 SDR 11',eps:0.007,t:[20,25,32,40,50,63,75,90,110,125,160,200,250,315,400,500,630].map(o=>['OD '+o,+(o*(1-2/11)).toFixed(1)])}
+};
+const MKW=[0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160,200,250,315,355,400];
+const MHP=[0.5,0.75,1,1.5,2,3,5,7.5,10,15,20,25,30,40,50,60,75,100,125,150,200,250,300,350,400,450,500];
+const IE3=[[0.75,82.5],[1.1,84.1],[1.5,85.3],[2.2,86.7],[3,87.7],[4,88.6],[5.5,89.6],[7.5,90.4],[11,91.4],[15,92.1],[18.5,92.6],[22,93.0],[30,93.6],[37,93.9],[45,94.2],[55,94.6],[75,95.0],[90,95.2],[110,95.4],[132,95.6],[160,95.8],[200,96.0]];
+function motorStd(kW){if(R().nema){const hp=kW/0.7457,s=MHP.find(x=>x>=hp-1e-9)||MHP[MHP.length-1];return{kW:s*0.7457,lab:s+' hp ('+nf(s*0.7457,s<10?2:1)+' kW)'}}const s=MKW.find(x=>x>=kW-1e-9)||MKW[MKW.length-1];return{kW:s,lab:s+' kW ('+nf(s/0.7457,s<7?2:1)+' hp)'}}
+const stdUp=(list,x)=>list.find(s=>s>=x-1e-9)??list[list.length-1];
+
+/* ---- SVG helpers ---- */
+const r1=x=>Math.round(x*10)/10;
+const sv={
+ l:(x1,y1,x2,y2,c='s-ink',x='')=>`<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" class="${c}" ${x}/>`,
+ r:(x,y,w,h,c='s-ink',e='')=>`<rect x="${r1(Math.min(x,x+w))}" y="${r1(Math.min(y,y+h))}" width="${r1(Math.abs(w))}" height="${r1(Math.abs(h))}" class="${c}" ${e}/>`,
+ c:(cx,cy,r,c='s-ink',x='')=>`<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}" class="${c}" ${x}/>`,
+ p:(d,c='s-ink',x='')=>`<path d="${d}" class="${c}" ${x}/>`,
+ t:(x,y,s,c='',a='start',x2='')=>`<text x="${r1(x)}" y="${r1(y)}" class="${c}" text-anchor="${a}" ${x2}>${esc(s)}</text>`,
+ pl:(pts,c='s-ink',x='')=>`<polyline points="${pts.map(p=>r1(p[0])+','+r1(p[1])).join(' ')}" class="${c}" ${x}/>`,
+ pg:(pts,c='s-ink',x='')=>`<polygon points="${pts.map(p=>r1(p[0])+','+r1(p[1])).join(' ')}" class="${c}" ${x}/>`,
+ /* arrow from 1 to 2 */
+ a:(x1,y1,x2,y2,c='s-ink',fc='f-ink',w=1.5)=>{const a=Math.atan2(y2-y1,x2-x1),s=5+w*1.6,bx=x2-s*Math.cos(a),by=y2-s*Math.sin(a),nx=-Math.sin(a)*s*0.45,ny=Math.cos(a)*s*0.45;
+   return`<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(bx)}" y2="${r1(by)}" class="${c}" stroke-width="${w}"/><polygon points="${r1(x2)},${r1(y2)} ${r1(bx+nx)},${r1(by+ny)} ${r1(bx-nx)},${r1(by-ny)}" class="${fc} s-no"/>`},
+ /* dimension line with end ticks and centred label */
+ dim:(x1,y1,x2,y2,s,off=0)=>{const a=Math.atan2(y2-y1,x2-x1),nx=-Math.sin(a),ny=Math.cos(a),mx=(x1+x2)/2+nx*(off-5),my=(y1+y2)/2+ny*(off-5);let rot=a*180/Math.PI;if(rot>90||rot<-90)rot+=180;
+   return sv.l(x1+nx*off,y1+ny*off,x2+nx*off,y2+ny*off,'s-ink2')+sv.l(x1+nx*(off-4),y1+ny*(off-4),x1+nx*(off+4),y1+ny*(off+4),'s-ink2')+sv.l(x2+nx*(off-4),y2+ny*(off-4),x2+nx*(off+4),y2+ny*(off+4),'s-ink2')+`<text x="${r1(mx)}" y="${r1(my)}" class="t2 tm ts" text-anchor="middle" transform="rotate(${r1(rot)} ${r1(mx)} ${r1(my)})">${esc(s)}</text>`},
+ tip:s=>`data-tip="${esc(s)}"`
+};
+function niceTicks(a,b,n=6){const span=b-a;if(!(span>0))return[a];const st0=Math.pow(10,Math.floor(Math.log10(span/n))),e=span/n/st0,st=st0*(e>=5?10:e>=2?5:e>=1?2:1);const o=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+st*1e-6;v+=st)o.push(+v.toPrecision(10));return o}
+function logTicks(a,b){const o=[];for(let e=Math.floor(Math.log10(a));e<=Math.ceil(Math.log10(b));e++)for(const m of[1,2,5]){const v=m*Math.pow(10,e);if(v>=a*0.999&&v<=b*1.001)o.push(v)}return o}
+/* plot frame. o:{x,y,w,h,xr,yr,xu,yu,xl,yl,lx,ly,xt,yt}. Ranges in SI; ticks drawn in display units. */
+function plot(o){const dx=v=>cv(v,o.xu),dy=v=>cv(v,o.yu),x0=dx(o.xr[0]),x1=dx(o.xr[1]),y0=dy(o.yr[0]),y1=dy(o.yr[1]);
+  const fx=v=>o.lx?Math.log(v/x0)/Math.log(x1/x0):(v-x0)/(x1-x0),fy=v=>o.ly?Math.log(v/y0)/Math.log(y1/y0):(v-y0)/(y1-y0);
+  const X=v=>o.x+fx(dx(v))*o.w,Y=v=>o.y+o.h-fy(dy(v))*o.h;
+  const iX=px=>{const f=clamp((px-o.x)/o.w,0,1);return ci(o.lx?x0*Math.pow(x1/x0,f):x0+f*(x1-x0),o.xu)},iY=py=>{const f=clamp((o.y+o.h-py)/o.h,0,1);return ci(o.ly?y0*Math.pow(y1/y0,f):y0+f*(y1-y0),o.yu)};
+  let s=sv.r(o.x,o.y,o.w,o.h,'f-paper s-rule');
+  const xt=o.lx?logTicks(Math.min(x0,x1),Math.max(x0,x1)):niceTicks(Math.min(x0,x1),Math.max(x0,x1),o.nx||7),yt=o.ly?logTicks(Math.min(y0,y1),Math.max(y0,y1)):niceTicks(Math.min(y0,y1),Math.max(y0,y1),o.ny||6);
+  const tdec=(tt,lg,t)=>{if(tt.length>1&&!lg){const st=Math.abs(tt[1]-tt[0]);return st>=1?0:st>=0.1?1:st>=0.01?2:3}return Math.abs(t)<1&&t!==0?(Math.abs(t)<0.1?2:1):0};
+  for(const t of xt){const px=o.x+fx(t)*o.w;s+=sv.l(px,o.y,px,o.y+o.h,'s-rule','stroke-width=".6"')+sv.t(px,o.y+o.h+13,nf(t,tdec(xt,o.lx,t)),'t2 tm ts','middle')}
+  for(const t of yt){const py=o.y+o.h-fy(t)*o.h;s+=sv.l(o.x,py,o.x+o.w,py,'s-rule','stroke-width=".6"')+sv.t(o.x-5,py+3.5,nf(t,tdec(yt,o.ly,t)),'t2 tm ts','end')}
+  if(o.xl)s+=sv.t(o.x+o.w/2,o.y+o.h+28,o.xl+(ul(o.xu)?' ('+ul(o.xu)+')':''),'t2 ts','middle');
+  if(o.yl)s+=`<text x="${o.x-34}" y="${o.y+o.h/2}" class="t2 ts" text-anchor="middle" transform="rotate(-90 ${o.x-34} ${o.y+o.h/2})">${esc(o.yl+(ul(o.yu)?' ('+ul(o.yu)+')':''))}</text>`;
+  const inb=v=>isFinite(v);
+  const path=(pts,c='s-cu w2',x='')=>{const q=pts.filter(p=>inb(p[0])&&inb(p[1])).map(p=>[X(p[0]),clamp(Y(p[1]),o.y-400,o.y+o.h+400)]);return q.length>1?`<polyline points="${q.map(p=>r1(p[0])+','+r1(p[1])).join(' ')}" class="${c}" clip-path="url(#${o.id||'pc'})" ${x}/>`:''};
+  s=`<clipPath id="${o.id||'pc'}"><rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}"/></clipPath>`+s;
+  return{s,X,Y,iX,iY,path,o}}
+/* psychrometric chart frame: saturation curve and RH lines. o:{x,y,w,h,tr,wr,id} */
+function psyChart(p,o){const P=plot({x:o.x,y:o.y,w:o.w,h:o.h,xr:o.tr,yr:o.wr,xu:'C',yu:'gkg',xl:'Dry-bulb temperature',yl:'Humidity ratio',id:o.id,nx:9});
+  let s=P.s;const ts=[];for(let t=o.tr[0];t<=o.tr[1]+1e-9;t+=1)ts.push(t);const wAt=(t,rh)=>Wof(pws(t)*rh/100,p)*1000;
+  for(const rh of[10,20,30,40,50,60,70,80,90]){s+=P.path(ts.map(t=>[t,wAt(t,rh)]),'s-ink2 o5','stroke-width=".7"');let tl=o.tr[1];while(tl>o.tr[0]&&wAt(tl,rh)>o.wr[1]*0.985)tl-=0.5;
+    if(tl>o.tr[0]+6)s+=sv.t(P.X(tl)-3,P.Y(wAt(tl,rh))-2,rh+'%','t2 ts','end')}
+  s+=P.path(ts.map(t=>[t,wAt(t,100)]),'s-ink w2');return{P,s,wAt}}
+const psyPt=(P,st,lab,cls)=>sv.c(P.X(st.t),P.Y(st.w),5,'f-'+cls+' s-no',sv.tip(`${lab}\n${F(st.t,'C',1)} DB · ${F(st.wb,'C',1)} WB · ${nf(st.rh,0)}% RH\n${F(st.w,'gkg',1)} · ${F(st.h,'kJkg',1)} · DP ${F(st.dp,'C',1)}`))+sv.t(P.X(st.t)+8,P.Y(st.w)-7,lab,'tb t'+cls);
+/* state inputs: prefix p → fields pt, pby, prh, pwb, pdp, pw */
+const stFields=(p,name,t,by,val)=>[N(p+'t',name+' dry-bulb','C',t,{min:-10,max:55,step:0.1}),S(p+'by','Second property',[['rh','Relative humidity'],['wb','Wet-bulb'],['dp','Dew point'],['w','Humidity ratio']],by),
+  N(p+'rh',name+' RH','%',by==='rh'?val:50,{min:1,max:100,step:0.5,show:v=>v[p+'by']==='rh'}),N(p+'wb',name+' wet-bulb','C',by==='wb'?val:20,{step:0.1,show:v=>v[p+'by']==='wb'}),N(p+'dp',name+' dew point','C',by==='dp'?val:12,{step:0.1,show:v=>v[p+'by']==='dp'}),N(p+'w',name+' humidity ratio','gkg',by==='w'?val:10,{min:0.1,max:40,step:0.05,show:v=>v[p+'by']==='w'})];
+const stDrag=(P,pre,v,p0)=>pt=>{const t=clamp(P.iX(pt.x),-10,55),w=Math.max(0.1,P.iY(pt.y)),st=psy(t,'w',w,p0),by=v[pre+'by'];return{[pre+'t']:t,[pre+by]:by==='rh'?st.rh:by==='wb'?st.wb:by==='dp'?st.dp:st.w}};
+const stRows=(nm,s)=>[['§',nm],['Dry-bulb',F(s.t,'C',1),''],['Wet-bulb',F(s.wb,'C',1),''],['Dew point',F(s.dp,'C',1),''],['Relative humidity',nf(s.rh,1)+' %',''],['Humidity ratio',F(s.w,'gkg',2),Fa(s.w,'gkg',1)],['Enthalpy',F(s.h,'kJkg',1),Fa(s.h,'kJkg',1)],['Specific volume',F(s.v,'m3kg',3),'per unit dry air'],['Density',F(s.rho,'kgm3',3),'moist air']];
+const cityOpts=R=>R.cities.map((c,i)=>[String(i),c[0]]).concat([['x','Custom']]);
+
+/* ===== sheet engine: items, inputs, region and unit switching, figures with drag handles, schedule, print ===== */
+let TOOL,ALLF=[],FLD={},ST,LSK,PAN=[],DRAG=null,LASTR=null,TAB='calc',TAGMODE=null;
+const V=()=>ST.items[ST.cur];
+const uOf=f=>typeof f.u==='function'?f.u(V()):f.u;
+const N=(id,l,u,d,o)=>Object.assign({id,l,u,d,t:'n'},o||{});
+const S=(id,l,o,d,x)=>Object.assign({id,l,o,d,t:'s'},x||{});
+const T=(id,l,d,x)=>Object.assign({id,l,d,t:'t'},x||{});
+const ROWS=(id,l,cols,d,x)=>Object.assign({id,l,cols,d,t:'rows',w:1},x||{});
+const GRID=(id,l,u,dims,gen,x)=>Object.assign({id,l,u,dims,gen,t:'grid',w:1,d:[]},x||{});
+const worst=a=>a.includes('fail')?'fail':a.includes('warn')?'warn':'ok';
+const optsOf=(f,row)=>typeof f.o==='function'?f.o(R(),V()||{},row):f.o;
+function defVal(f){const d=typeof f.d==='function'?f.d(R()):f.d;return d!=null&&typeof d==='object'?JSON.parse(JSON.stringify(d)):d}
+function defItem(){const v={tag:TOOL.tag0||'ITEM-01',desc:TOOL.desc0||''};for(const f of ALLF)v[f.id]=defVal(f);if(TOOL.onRegion)Object.assign(v,TOOL.onRegion(R(),v,true)||{});fixGrids(v);return v}
+function fixGrids(v){for(const f of ALLF)if(f.t==='grid'){const[nr,nc]=f.dims(v),g=v[f.id];if(!Array.isArray(g)||g.length!==nr||(g[0]||[]).length!==nc)v[f.id]=f.gen(v,nr,nc)}}
+function cleanV(it){const v=Object.assign({},it);for(const f of ALLF)if(f.t==='n'&&(v[f.id]==null||!isFinite(v[f.id])))v[f.id]=+defVal(f)||0;return v}
+const numIn=(x,u)=>{if(x==null||x==='')return'';const y=cv(+x,u);return String(+y.toPrecision(ip()&&UQ[u]?5:7))};
+function load(){ST=LS.get(LSK,null);
+  if(!ST||!Array.isArray(ST.items)||!ST.items.length){ST={items:[defItem()],cur:0};(TOOL.seed||[]).forEach(s=>{const it=Object.assign(defItem(),JSON.parse(JSON.stringify(s)));fixGrids(it);ST.items.push(it)})}
+  const d=defItem();ST.items.forEach(it=>{for(const k in d)if(it[k]===undefined)it[k]=JSON.parse(JSON.stringify(d[k]));fixGrids(it)});ST.cur=clamp(ST.cur|0,0,ST.items.length-1)}
+const save=()=>LS.set(LSK,ST);
+
+/* ---------- inputs ---------- */
+function ctlHtml(f,v){const u=uOf(f),lab=esc(f.l)+(u&&ul(u)?' ('+esc(ul(u))+')':'');
+  if(f.t==='rows'){let h=`<div class="f wide" data-f="${f.id}"><label>${esc(f.l)}</label><div class="tblwrap"><table class="rowtbl"><thead><tr>`+f.cols.map(c=>`<th${c.t==='n'?' class="n"':''}>${esc(c.l)}${c.u&&ul(c.u)?' ('+esc(ul(c.u))+')':''}</th>`).join('')+'<th class="noprint"></th></tr></thead><tbody>';
+    v.forEach((row,i)=>{h+='<tr>'+f.cols.map(c=>{const a=`data-id="${f.id}" data-row="${i}" data-col="${c.id}" aria-label="${esc(c.l)} row ${i+1}"`,x=row[c.id];
+      if(c.t==='s')return`<td><select ${a}>`+optsOf(c,row).map(o=>`<option value="${esc(o[0])}"${String(o[0])===String(x)?' selected':''}>${esc(o[1])}</option>`).join('')+'</select></td>';
+      if(c.t==='n')return`<td class="n"><input type="number" step="any" ${a} value="${numIn(x,c.u)}"></td>`;return`<td><input ${a} value="${esc(x)}"></td>`}).join('')+`<td class="noprint"><button type="button" class="del" data-del="${f.id}" data-row="${i}" title="Delete row">×</button></td></tr>`});
+    return h+`</tbody></table></div><div class="noprint"><button type="button" class="lnkbtn" data-add="${f.id}">+ Add row</button></div></div>`}
+  if(f.t==='grid'){let h=`<div class="f wide" data-f="${f.id}"><label>${lab}</label><div class="tblwrap"><table class="gridtbl"><thead><tr><th></th>`+v[0].map((_,j)=>`<th>${f.ch?f.ch(j):j+1}</th>`).join('')+'</tr></thead><tbody>';
+    v.forEach((row,i)=>{h+=`<tr><th>${f.rh?f.rh(i,V()):i+1}</th>`+row.map((x,j)=>`<td><input type="number" step="any" id="g_${f.id}_${i}_${j}" data-id="${f.id}" data-row="${i}" data-col="${j}" aria-label="Reading ${i+1},${j+1}" value="${numIn(x,u)}"></td>`).join('')+'</tr>'});
+    return h+'</tbody></table></div></div>'}
+  let c;
+  if(f.t==='s')c=`<select id="i_${f.id}" data-id="${f.id}">`+optsOf(f).map(o=>`<option value="${esc(o[0])}"${String(o[0])===String(v)?' selected':''}>${esc(o[1])}</option>`).join('')+'</select>';
+  else if(f.t==='n')c=`<input id="i_${f.id}" data-id="${f.id}" type="number" step="any" value="${numIn(v,u)}">`;
+  else c=`<input id="i_${f.id}" data-id="${f.id}" value="${esc(v)}">`;
+  return`<div class="f${f.w?' wide':''}" data-f="${f.id}"><label for="i_${f.id}">${lab}</label>${c}</div>`}
+function renderInputs(){const it=V(),cols=[[],[]];
+  cols[0].push(`<fieldset><legend>Identification</legend><div class="f wide"><label for="tagSel">${esc(TOOL.item||'Item')} tag</label><div class="tagrow"><select id="tagSel">`+ST.items.map((x,i)=>`<option value="${i}"${i===ST.cur?' selected':''}>${esc(x.tag)}</option>`).join('')+`</select><button type="button" id="btnRen" class="noprint">Rename</button><button type="button" id="btnNew" class="noprint">+ New</button><button type="button" id="btnDel" class="noprint"${ST.items.length<2?' hidden':''}>Delete</button></div><div class="tagedit noprint" id="tagEd" hidden><input id="tagEdit" maxlength="40" aria-label="Tag name"><button type="button" id="tagOk" class="pri">OK</button><button type="button" id="tagCancel">Cancel</button></div></div><div class="f wide"><label for="i_desc">Description</label><input id="i_desc" data-meta="desc" value="${esc(it.desc)}"></div></fieldset>`);
+  TOOL.fields.forEach((g,i)=>{const c=g.col!=null?g.col:(i%2?0:1);cols[c].push(`<fieldset data-g="${i}"><legend>${esc(g.g)}</legend>`+g.f.map(f=>ctlHtml(f,it[f.id])).join('')+'</fieldset>')});
+  $('inputs').innerHTML=`<div class="gcol">${cols[0].join('')}</div><div class="gcol">${cols[1].join('')}</div>`;
+  for(const f of ALLF)if(f.t==='s'){const el=$('i_'+f.id);if(el&&el.value!==String(it[f.id]))it[f.id]=el.value}
+  const sl=TOOL.sliders||[];$('sliders').innerHTML=sl.map(id=>{const f=FLD[id],u=uOf(f);return`<label class="sld"><span>${esc(f.l)}${u&&ul(u)?' ('+esc(ul(u))+')':''}</span><b id="sv_${id}"></b><input type="range" data-sl="${id}" min="${cv(f.min,u)}" max="${cv(f.max,u)}" step="${f.sstep||((cv(f.max,u)-cv(f.min,u))/200)}"></label>`}).join('');
+  syncSliders();applyShow()}
+function syncSliders(){for(const id of TOOL.sliders||[]){const f=FLD[id],el=document.querySelector(`[data-sl="${id}"]`),x=V()[id];if(el&&x!=null){if(document.activeElement!==el)el.value=cv(x,uOf(f));$('sv_'+id).textContent=Fn(x,uOf(f))}}}
+function syncInputs(skip){const it=V();for(const f of ALLF){if(f.t==='rows'||f.t==='grid')continue;const el=$('i_'+f.id);if(!el||el===skip||el===document.activeElement)continue;el.value=f.t==='n'?numIn(it[f.id],uOf(f)):it[f.id]}syncSliders()}
+function applyShow(){const v=V();for(const f of ALLF)if(f.show){const el=document.querySelector(`[data-f="${f.id}"]`);if(el)el.hidden=!f.show(v)}
+  TOOL.fields.forEach((g,i)=>{if(g.show){const el=document.querySelector(`fieldset[data-g="${i}"]`);if(el)el.hidden=!g.show(v)}})}
+function onInput(e){const el=e.target,it=V();
+  if(el.dataset.meta){it[el.dataset.meta]=el.value;render();return}
+  if(el.id==='tagSel'){ST.cur=+el.value;renderInputs();render();return}
+  if(el.dataset.sl){const id=el.dataset.sl,f=FLD[id];it[id]=ci(parseFloat(el.value),uOf(f));const up=TOOL.onField&&TOOL.onField(id,it,R());if(up)Object.assign(it,up);syncInputs();render();return}
+  const id=el.dataset.id;if(!id)return;const f=FLD[id];let rebuild=false;
+  if(f.t==='rows'){const c=f.cols.find(c=>c.id===el.dataset.col),row=it[id][+el.dataset.row];
+    if(c.t==='n'){const x=parseFloat(el.value);row[c.id]=isFinite(x)?ci(x,c.u):0}else row[c.id]=el.value;
+    if(c.t==='s'&&f.onRow){Object.assign(row,f.onRow(row,c.id,R())||{});rebuild=true}}
+  else if(f.t==='grid'){const x=parseFloat(el.value);it[id][+el.dataset.row][+el.dataset.col]=isFinite(x)?ci(x,uOf(f)):0}
+  else if(f.t==='n'){const x=parseFloat(el.value);it[id]=isFinite(x)?ci(x,uOf(f)):null}
+  else it[id]=el.value;
+  const up=TOOL.onField&&TOOL.onField(id,it,R());if(up)Object.assign(it,up);
+  fixGrids(it);
+  if(f.t==='s'||f.rb||rebuild){const fid=el.id;renderInputs();if(fid&&$(fid))$(fid).focus()}else{syncInputs(el);applyShow()}
+  render()}
+function onClick(e){const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]'),it=V();
+  if(a){const f=FLD[a.dataset.add],rows=it[f.id];rows.push(JSON.parse(JSON.stringify(f.nr||rows[rows.length-1]||{})));renderInputs();render();return}
+  if(d){const rows=it[d.dataset.del];if(rows.length>1){rows.splice(+d.dataset.row,1);renderInputs();render()}return}
+  const id=e.target.id;
+  if(id==='btnNew'||id==='btnRen'){TAGMODE=id==='btnNew'?'new':'ren';$('tagEd').hidden=false;const i=$('tagEdit');i.value=TAGMODE==='ren'?it.tag:nextTag(it.tag);i.focus();i.select();return}
+  if(id==='tagCancel'){$('tagEd').hidden=true;return}
+  if(id==='tagOk'){const t=$('tagEdit').value.trim();if(!t)return;if(TAGMODE==='ren')it.tag=t;else{const c=JSON.parse(JSON.stringify(it));c.tag=t;ST.items.push(c);ST.cur=ST.items.length-1}renderInputs();render();return}
+  if(id==='btnDel'&&ST.items.length>1){ST.items.splice(ST.cur,1);ST.cur=Math.max(0,ST.cur-1);renderInputs();render()}}
+function nextTag(t){const m=/^(.*?)(\d+)$/.exec(t);if(!m)return t+'-2';let n=+m[2];for(;;){n++;const c=m[1]+String(n).padStart(m[2].length,'0');if(!ST.items.some(x=>x.tag===c))return c}}
+/* apply {field:value} from a handle, slider or figure click */
+function applyUp(up,rebuild){const it=V();for(const k in up){const f=FLD[k];let x=up[k];if(f&&f.t==='n'&&typeof x==='number'){if(f.min!=null)x=Math.max(f.min,x);if(f.max!=null)x=Math.min(f.max,x);const st=f.step;x=st?Math.round(x/st)*st:+x.toPrecision(4);x=+x.toPrecision(8)}
+    if(f&&(f.t==='s'||f.t==='rows'||f.t==='grid'))rebuild=true;it[k]=x}
+  fixGrids(it);if(rebuild)renderInputs();else{syncInputs();applyShow()}render()}
+
+/* ---------- results ---------- */
+function render(){const it=V(),v=cleanV(it);let r;
+  try{r=TOOL.calc(v,R())}catch(e){console.error(e);r={head:'Check the inputs',sub:String(e&&e.message||e),st:'fail',stamp:'ERROR',kpis:[],rows:[],checks:[],flags:[['fail','The calculation could not run with these inputs.']]}}
+  r.checks=r.checks||[];r.flags=r.flags||[];r.rows=r.rows||[];r.kpis=r.kpis||[];if(!r.st)r.st=worst(r.checks.map(c=>c[3]));
+  r.stamp=r.stamp||({ok:'PASS',warn:'CHECK',fail:'FAIL'}[r.st]);LASTR=r;
+  $('result').innerHTML=`<div class="result${r.st==='fail'?' fail':r.st==='warn'?' warn':''}"><div class="res-head"><div><div class="res-label">${esc(TOOL.resLabel||'Result')} · ${esc(it.tag)}</div><div class="desig">${esc(r.head)}<small>${esc(r.sub||'')}</small></div></div><div class="stamp">${esc(r.stamp)}</div></div><div class="kpis">`+r.kpis.map(k=>`<div class="kpi"><span class="k">${esc(k[0])}</span><span class="v">${esc(k[1])}</span><span class="s">${esc(k[2]||'')}</span></div>`).join('')+'</div></div>';
+  $('resTbl').innerHTML='<thead><tr><th>Quantity</th><th class="n">Value</th><th>Basis / note</th></tr></thead><tbody>'+r.rows.map(x=>x[0]==='§'?`<tr class="sub"><td colspan="3">${esc(x[1])}</td></tr>`:`<tr${x[3]?' class="'+x[3]+'"':''}><td>${esc(x[0])}</td><td class="n">${esc(x[1])}</td><td class="src">${esc(x[2]||'')}</td></tr>`).join('')+'</tbody>';
+  $('chkTbl').innerHTML=r.checks.length?'<thead><tr><th>Check</th><th class="n">Actual</th><th class="n">Criterion</th><th>Status</th></tr></thead><tbody>'+r.checks.map(c=>`<tr><td>${esc(c[0])}</td><td class="n">${esc(c[1])}</td><td class="n">${esc(c[2])}</td><td><span class="chip ${c[3]}">${{ok:'Pass',warn:'Check',fail:'Fail',info:'Info'}[c[3]]}</span></td></tr>`).join('')+'</tbody>':'';
+  $('chkSec').hidden=!r.checks.length&&!r.flags.length;
+  $('flags').innerHTML=r.flags.map(f=>`<li class="${f[0]}">${f[1]}</li>`).join('');
+  try{PAN=TOOL.fig?TOOL.fig(v,r,R()):[]}catch(e){console.error(e);PAN=[]}
+  $('figs').innerHTML=PAN.map((p,i)=>{let s=p.svg;(p.h||[]).forEach((k,j)=>{s+=`<g class="hd noprint" data-h="${j}" data-p="${i}" ${k.tip?sv.tip(k.tip):''}><circle class="ho" cx="${r1(k.x)}" cy="${r1(k.y)}" r="12"/><circle class="hi" cx="${r1(k.x)}" cy="${r1(k.y)}" r="5.5"/></g>`});
+    return`<div class="figp${p.half?' half':''}"><div class="figcap"><b>${esc(p.t)}</b><span>${esc(p.s||'')}</span></div><svg class="fig" viewBox="0 0 ${p.vb[0]} ${p.vb[1]}" data-p="${i}" role="img" aria-label="${esc(p.t)}">${s}</svg></div>`}).join('');
+  const m=TOOL.method?TOOL.method(v,r,R()):{f:[],n:[]};
+  $('formula').innerHTML=(m.f||[]).map(x=>`<div>${esc(x)}</div>`).join('');$('formula').hidden=!(m.f||[]).length;
+  $('mnotes').innerHTML=(m.n||[]).concat(['<b>Regional values</b> (design conditions, code limits, tariffs and standard sizes) are indicative defaults recalled from the listed documents. Confirm every one against the controlled edition and the authority having jurisdiction before issue.']).map(x=>`<li>${x}</li>`).join('');
+  const rg=R();$('regLine').innerHTML=`<b class="k">Code basis</b><b>${esc(rg.n)}</b><span class="c">${esc((TOOL.cats||['gen']).map(c=>rg.codes[c][0]).join(' · '))}</span><span class="c">Units: ${ip()?'IP (US customary)':'SI'} · ${rg.hz} Hz</span>`;
+  $('footDoc').textContent=`${TOOL.title} · ${it.tag} · ${rg.n} basis · ${today()}`;QA('.footDocX').forEach(e=>e.textContent=`${TOOL.title} · ${rg.n} basis · ${today()}`);
+  $('schedCount').textContent=ST.items.length;if(TAB==='sched')renderSched();if(TAB==='db')renderDb();syncSliders();save()}
+function renderSched(){const sc=TOOL.sched;let h='<thead><tr><th>Tag</th><th>Description</th>'+sc.cols.map(c=>`<th class="n">${esc(typeof c==='function'?c():c)}</th>`).join('')+'<th>Status</th><th class="noprint"></th></tr></thead><tbody>';
+  ST.items.forEach((it,i)=>{let r,cells;try{const v=cleanV(it);r=TOOL.calc(v,R());if(!r.st)r.st=worst((r.checks||[]).map(c=>c[3]));cells=sc.row(v,r)}catch(e){r={st:'fail'};cells=sc.cols.map(()=>'—')}
+    h+=`<tr class="${i===ST.cur?'cur':''}${r.st==='fail'?' fail':''}"><td><button type="button" class="lnk" data-go="${i}">${esc(it.tag)}</button></td><td>${esc(it.desc)}</td>`+cells.map(c=>`<td class="n">${esc(c)}</td>`).join('')+`<td><span class="chip ${r.st}">${{ok:'Pass',warn:'Check',fail:'Fail'}[r.st]}</span></td><td class="act noprint"><button type="button" data-go="${i}">Edit</button></td></tr>`});
+  $('schedTbl').innerHTML=h+'</tbody>'}
+function renderDb(){const cats=TOOL.cats||['gen'];let h=`<div class="sh"><b>Codes and reference data</b><span>${esc(TOOL.title)} · active region: ${esc(R().n)}</span></div><div class="dbsec-h">Governing codes and standards by region</div><p class="legend-note">Click a row to switch the whole suite to that region. The active region is highlighted.</p><div class="tblwrap"><table class="dbt"><thead><tr><th>Region</th>`+cats.map(c=>`<th>${esc(CODECAT[c])}</th>`).join('')+'<th>Supply</th></tr></thead><tbody>';
+  for(const k of RORDER){const g=REG[k];h+=`<tr class="clk${k===RK?' sel':''}" data-reg="${k}"><td><b>${esc(g.n)}</b></td>`+cats.map(c=>'<td><ul>'+g.codes[c].map(x=>`<li>${esc(x)}</li>`).join('')+'</ul></td>').join('')+`<td class="n">${g.v1}/${g.v3} V<br>${g.hz} Hz</td></tr>`}
+  h+='</tbody></table></div>';
+  if(TOOL.climate){h+=`<div class="dbsec-h">Outdoor design conditions</div><p class="legend-note">Indicative summer and winter design points per region${TOOL.onCity?'; click a row to apply it to the current item':''}. Project values come from the authority's published data or the ASHRAE climatic design tables.</p><div class="tblwrap"><table class="dbt"><thead><tr><th>Region</th><th>Location</th><th class="n">Cooling DB (${ul('C')})</th><th class="n">Coincident WB (${ul('C')})</th><th class="n">Design WB (${ul('C')})</th><th class="n">Heating DB (${ul('C')})</th></tr></thead><tbody>`;
+    for(const k of RORDER)REG[k].cities.forEach((c,i)=>{h+=`<tr class="${TOOL.onCity?'clk':''}${k===RK?' sel':''}" data-city="${k}:${i}"><td>${esc(REG[k].n)}</td><td>${esc(c[0])}</td><td class="n">${Fn(c[1],'C',1)}</td><td class="n">${Fn(c[2],'C',1)}</td><td class="n">${Fn(c[3],'C',1)}</td><td class="n">${Fn(c[4],'C',1)}</td></tr>`});
+    h+='</tbody></table></div>'}
+  if(TOOL.db)h+=TOOL.db(R(),cleanV(V()),LASTR);$('dbBody').innerHTML=h}
+function setTab(t){TAB=t;$('calcSheet').hidden=t!=='calc';$('schedSheet').hidden=t!=='sched';$('dbSheet').hidden=t!=='db';
+  $('tabCalc').setAttribute('aria-selected',t==='calc');$('tabSched').setAttribute('aria-selected',t==='sched');$('tabDb').setAttribute('aria-selected',t==='db');
+  $('wrap').classList.toggle('wide',t!=='calc');if(t==='sched')renderSched();if(t==='db')renderDb()}
+
+/* ---------- region, units, theme, title block ---------- */
+function paintReg(){QA('#regSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.reg===RK));QA('#unitSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.um===UM));$('regName').innerHTML=`<b>${esc(R().n)}</b> — ${esc(R().head)}`}
+function setRegion(k,keepUnits){if(!REG[k])return;RK=k;LS.set('hvac.region',k);if(!keepUnits){LS.set('hvac.units',null);UM=R().units}
+  if(TOOL.onRegion)ST.items.forEach(it=>{Object.assign(it,TOOL.onRegion(R(),it,false)||{});fixGrids(it)});paintReg();renderInputs();render();toast('Region: '+R().n)}
+function setUnits(u){UM=u;LS.set('hvac.units',u);paintReg();renderInputs();render()}
+let toastT;function toast(s){const t=$('toast');t.textContent=s;clearTimeout(toastT);toastT=setTimeout(()=>t.textContent='',2600)}
+const rawLS=k=>{try{let v=localStorage.getItem(k);if(v&&v[0]==='"')v=JSON.parse(v);return v}catch(e){return null}};
+function setTheme(m){try{localStorage.setItem('scc-sizing-theme-v1',m)}catch(e){}const el=document.documentElement;if(m==='auto')el.removeAttribute('data-theme');else el.setAttribute('data-theme',m);QA('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===m))}
+function paintLogo(){const d=rawLS('scc-sizing-logo-v1');QA('.logo').forEach(i=>{i.hidden=!d;if(d)i.src=d});QA('.co-txt').forEach(e=>e.hidden=!!d);QA('.lg-rm').forEach(b=>b.hidden=!d)}
+const TBF=['co','proj','doc','rev','date','status','prep','chk','appr','disc'];
+function tbLoad(){const d=Object.assign({co:'',proj:'',doc:'',rev:'A',date:today(),status:'Issued for Review',prep:'JRB',chk:'',appr:'',disc:'Mechanical / HVAC'},LS.get('hvac.tb.v1',{}));if(d.co===String.fromCharCode(83,65,83,69,67))d.co='';TBF.forEach(k=>{$('t_'+k).value=d[k]});tbMirror()}
+function tbMirror(){const d={};TBF.forEach(k=>d[k]=$('t_'+k).value);LS.set('hvac.tb.v1',d);QA('[data-m]').forEach(e=>e.textContent=d[e.dataset.m]||'')}
+
+/* ---------- export ---------- */
+function copyResults(){const r=LASTR,it=V();const L=[TOOL.title+' — '+it.tag+(it.desc?' ('+it.desc+')':''),'Region: '+R().n+' · '+(ip()?'IP':'SI')+' units',r.head+(r.sub?' — '+r.sub:''),'Status: '+r.stamp,''];
+  r.kpis.forEach(k=>L.push(k[0]+': '+k[1]+(k[2]?' ('+k[2]+')':'')));L.push('');r.rows.forEach(x=>L.push(x[0]==='§'?'['+x[1]+']':x[0]+': '+x[1]+(x[2]?'  — '+x[2]:'')));if(r.checks.length){L.push('');r.checks.forEach(c=>L.push(c[0]+': '+c[1]+' vs '+c[2]+' → '+c[3].toUpperCase()))}
+  const s=L.join('\n');const done=()=>toast('Results copied');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,()=>fallbackCopy(s,done));else fallbackCopy(s,done)}
+function fallbackCopy(s,done){const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast('Copy failed')}t.remove()}
+function doPrint(all){$('pageStyle').textContent=(TAB==='sched'&&!all)?'@page{size:A4 landscape;margin:9mm 10mm}':'';
+  if(all){const box=$('printAll');box.innerHTML='';const cur=ST.cur;renderSched();const sc=$('schedSheet').cloneNode(true);sc.hidden=false;sc.removeAttribute('id');QA('[id]',sc).forEach(e=>e.removeAttribute('id'));box.appendChild(sc);
+    ST.items.forEach((_,i)=>{ST.cur=i;renderInputs();render();const src=$('calcSheet'),c=src.cloneNode(true);const a=QA('select',src),b=QA('select',c);a.forEach((s,j)=>b[j].selectedIndex=s.selectedIndex);const ai=QA('input',src),bi=QA('input',c);ai.forEach((s,j)=>bi[j].setAttribute('value',s.value));
+      c.hidden=false;c.classList.add('pb');c.removeAttribute('id');QA('[id]',c).forEach(e=>e.removeAttribute('id'));box.appendChild(c)});
+    ST.cur=cur;renderInputs();render();document.body.classList.add('pall')}
+  setTimeout(()=>window.print(),60)}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('pall');$('printAll').innerHTML=''});
+
+/* ---------- figure interaction ---------- */
+function svgPt(svg,e){const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return{x:p.x,y:p.y}}
+function showTip(s,e){const t=$('tip');t.textContent=s;t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;t.style.left=clamp(e.clientX+14,4,window.innerWidth-w-4)+'px';t.style.top=clamp(e.clientY-h-10<4?e.clientY+16:e.clientY-h-10,4,window.innerHeight-h-4)+'px'}
+const hideTip=()=>{$('tip').hidden=true};
+function bindFigs(){const figs=$('figs');
+  figs.addEventListener('pointerdown',e=>{const g=e.target.closest('.hd');if(!g)return;DRAG={p:+g.dataset.p,h:+g.dataset.h};try{figs.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();hideTip()});
+  figs.addEventListener('pointermove',e=>{if(DRAG){const svg=figs.querySelector(`svg[data-p="${DRAG.p}"]`),h=PAN[DRAG.p]&&PAN[DRAG.p].h&&PAN[DRAG.p].h[DRAG.h];if(!svg||!h)return;const up=h.drag(svgPt(svg,e));if(up)applyUp(up,!!h.rb)}
+    else{const t=e.target.closest&&e.target.closest('[data-tip]');if(t)showTip(t.dataset.tip,e);else hideTip()}});
+  const end=()=>{if(DRAG){DRAG=null;save()}};figs.addEventListener('pointerup',end);figs.addEventListener('pointercancel',end);figs.addEventListener('pointerleave',()=>{if(!DRAG)hideTip()});
+  figs.addEventListener('click',e=>{const s=e.target.closest('[data-set]');if(s){applyUp(JSON.parse(s.dataset.set),true);return}const f=e.target.closest('[data-focus]');if(f){const el=$(f.dataset.focus);if(el){el.focus();el.select&&el.select()}}})}
+
+/* ---------- boot ---------- */
+function boot(){ALLF=[];FLD={};TOOL.fields.forEach(g=>g.f.forEach(f=>{ALLF.push(f);FLD[f.id]=f}));LSK='hvac.'+TOOL.key+'.v1';
+  const sr=LS.get('hvac.region',null);RK=REG[sr]?sr:guessRegion();UM=LS.get('hvac.units',null)||R().units;
+  $('regSeg').innerHTML=RORDER.map(k=>`<button type="button" data-reg="${k}" title="${esc(REG[k].n)}" aria-pressed="false">${REG[k].s}</button>`).join('');
+  load();tbLoad();paintLogo();setTheme(rawLS('scc-sizing-theme-v1')||'auto');paintReg();renderInputs();render();
+  const inp=$('inputs');inp.addEventListener('input',onInput);inp.addEventListener('click',onClick);$('sliders').addEventListener('input',onInput);
+  $('tagEdit')&&0;inp.addEventListener('keydown',e=>{if(e.target.id==='tagEdit'&&e.key==='Enter'){e.preventDefault();$('tagOk').click()}});
+  $('regSeg').addEventListener('click',e=>{const b=e.target.closest('[data-reg]');if(b)setRegion(b.dataset.reg)});
+  $('unitSeg').addEventListener('click',e=>{const b=e.target.closest('[data-um]');if(b)setUnits(b.dataset.um)});
+  QA('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeSet)));
+  $('tabCalc').onclick=()=>setTab('calc');$('tabSched').onclick=()=>setTab('sched');$('tabDb').onclick=()=>setTab('db');
+  $('btnReset').onclick=()=>{try{localStorage.removeItem(LSK)}catch(e){}load();renderInputs();render();toast('Example restored')};
+  $('btnCopy').onclick=copyResults;$('btnPdf').onclick=()=>doPrint(false);$('btnAllPdf').onclick=()=>doPrint(true);
+  TBF.forEach(k=>$('t_'+k).addEventListener('input',()=>{tbMirror();render()}));
+  $('schedTbl').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){ST.cur=+b.dataset.go;renderInputs();render();setTab('calc')}});
+  $('dbBody').addEventListener('click',e=>{const c=e.target.closest('[data-city]');if(c&&TOOL.onCity){const[k,i]=c.dataset.city.split(':');if(k!==RK)setRegion(k);applyUp(TOOL.onCity(REG[k].cities[+i],V())||{},true);setTab('calc');return}
+    const s=e.target.closest('[data-setdb]');if(s){applyUp(JSON.parse(s.dataset.setdb),true);setTab('calc');return}
+    const r=e.target.closest('[data-reg]');if(r&&r.dataset.reg!==RK)setRegion(r.dataset.reg)});
+  document.addEventListener('click',e=>{if(e.target.closest('.lg-up'))$('logoFile').click();if(e.target.closest('.lg-rm')){try{localStorage.removeItem('scc-sizing-logo-v1')}catch(_){}paintLogo()}});
+  $('logoFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{localStorage.setItem('scc-sizing-logo-v1',rd.result)}catch(_){toast('Logo too large to keep')}paintLogo()};rd.readAsDataURL(f);e.target.value=''});
+  window.addEventListener('storage',e=>{if(e.key==='hvac.region'||e.key==='hvac.units'){const k=LS.get('hvac.region',RK);UM=LS.get('hvac.units',null)||REG[k].units;if(k!==RK)setRegion(k,true);else{paintReg();renderInputs();render()}}
+    if(e.key==='scc-sizing-logo-v1')paintLogo()});
+  bindFigs();setTab('calc')}
+document.addEventListener('DOMContentLoaded',boot);
+
+/*META{"eyebrow":"Hydronic piping","sub":"Chilled-water pipe size from flow or load and ΔT: velocity and friction limits by size band, Darcy–Colebrook pressure gradient, regional pipe series","hint":"Click a bar to force a size, and drag the dashed limit line to change the friction limit. Region changes the pipe series and the default velocity and friction limits. Inputs are kept in this browser.","sched":"Pipe schedule","figsub":"Click a size bar; drag the friction limit"}META*/
+TOOL={key:'chwpipe',title:'Chilled Water Pipe Sizer',item:'Line',tag0:'CHWS-01',desc0:'Chilled-water supply riser',cats:['pipe','pump'],sliders:['flow'],
+ seed:[{tag:'CHWS-02',desc:'Branch to AHU-03',mode:'load',load:210,dT:5.5,len:35}],
+ fields:[{g:'Duty',col:0,f:[S('mode','Size from',[['flow','Flow rate'],['load','Cooling load and ΔT']],'flow',{w:1}),N('flow','Flow rate','wLs',40,{min:0.05,max:1500,sstep:0.5,show:v=>v.mode==='flow'}),N('load','Cooling load','kWc',900,{min:1,show:v=>v.mode==='load'}),N('dT','Water ΔT','K',5.5,{min:1,max:20,show:v=>v.mode==='load'}),N('tf','Fluid temperature','C',7),N('gly','Ethylene glycol','%',0,{min:0,max:50}),N('len','Pipe length','m',60,{min:0})]},
+  {g:'Pipe and limits',col:1,f:[S('mat','Pipe series',Object.keys(PIPE).map(k=>[k,PIPE[k].n]),'sch40',{w:1}),S('ssel','Size',(R,v)=>[['auto','Automatic']].concat(PIPE[v.mat||'sch40'].t.map((x,i)=>[String(i),x[0]])),'auto'),N('frmax','Friction limit','wPam',400,{min:50,max:1500,step:5}),N('vs','Velocity limit, 50 mm and smaller','wms',1.2,{min:0.3,max:3,step:0.05}),N('vl','Velocity limit, larger sizes','wms',3,{min:0.5,max:5,step:0.05})]}],
+ onRegion(R){const eu=R.k==='EU';return{mat:R.pipe,ssel:'auto',frmax:eu?200:400,vs:eu?1.0:1.2,vl:eu?2.5:3.0}},
+ onField(id){if(id==='mat')return{ssel:'auto'}},
+ calc(v,R){const fl=fluid(v.tf,v.gly),P=PIPE[v.mat],flow=v.mode==='load'?v.load/(fl.rho*fl.cp/1000*v.dT):v.flow,q=flow/1000;
+  const T=P.t.map((x,i)=>{const d=x[1]/1000,f=fricPam(q,d,P.eps/1000,fl.rho,fl.mu),lim=x[1]<=55?v.vs:v.vl;return{i,lab:x[0],id:x[1],V:f.V,dp:f.dp,Re:f.Re,f:f.f,lim,ok:f.V<=lim&&f.dp<=v.frmax}});
+  let s=v.ssel==='auto'?T.find(t=>t.ok):T[+v.ssel];const big=!s;if(!s)s=T[T.length-1];const tot=s.dp*v.len/1000,head=tot*1000/(fl.rho*9.80665);
+  const chk=[['Velocity',F(s.V,'wms',2),'≤ '+F(s.lim,'wms',2),s.V<=s.lim?'ok':'fail'],['Friction gradient',F(s.dp,'wPam',0),'≤ '+F(v.frmax,'wPam',0),s.dp<=v.frmax?'ok':'fail'],['Minimum velocity (air carry-over)',F(s.V,'wms',2),'≥ '+F(0.6,'wms',2)+' preferred',s.V>=0.6?'ok':s.V>=0.3?'warn':'fail']];
+  const fl2=[['info',R.k==='EU'?'European practice (CIBSE Guide C, VDI 2073, EN 12828 systems): 100–200 Pa/m in distribution pipework and about 1 m/s in small bore; larger mains up to 2.5 m/s.':'ASHRAE practice: 100–400 Pa/m (1–4 ft per 100 ft), 1.2 m/s (4 ft/s) at 50 mm and below for noise, up to 3 m/s in larger mains. ASHRAE 90.1 Table 6.5.4.6 gives maximum flow per size by operating hours.']];
+  if(big)fl2.push(['fail','No size in this series meets both limits at this flow: use parallel pipes or a larger series.']);if(v.gly>0)fl2.push(['info',`Glycol ${v.gly} %: density ${nf(fl.rho,0)} kg/m³, viscosity ${nf(fl.mu*1000,2)} mPa·s, cp ${nf(fl.cp,2)} kJ/kg·K (approximate property fit).`]);
+  if(['AE','QA','SA'].includes(R.k))fl2.push(['info','District-cooling and large plant mains in the Gulf are often limited to 2.4–3.0 m/s with erosion and noise in mind; follow the provider\'s ETS guideline where it applies.']);
+  return{head:s.lab+' · '+P.n.split(' ').slice(0,3).join(' '),sub:`${F(flow,'wLs',2)} · ${F(s.V,'wms',2)} · ${F(s.dp,'wPam',0)} · ${F(tot,'kPaw',1)} over ${F(v.len,'m',0)}`,checks:chk,flags:fl2,
+   kpis:[['Size',s.lab,'ID '+F(s.id,'mm',1)],['Flow',F(flow,'wLs',2),Fa(flow,'wLs',1)+' · '+nf(flow*3.6,1)+' m³/h'],['Velocity',F(s.V,'wms',2),Fa(s.V,'wms',2)],['Friction',F(s.dp,'wPam',0),Fa(s.dp,'wPam',2)],['Line loss',F(tot,'kPaw',1),nf(head,2)+' m head']],
+   rows:[['Fluid density / viscosity',`${nf(fl.rho,1)} kg/m³ / ${nf(fl.mu*1000,3)} mPa·s`,`at ${F(v.tf,'C',1)}`],['Reynolds number',nf(s.Re,0),''],['Friction factor',nf(s.f,4),'Colebrook, ε = '+P.eps+' mm'],['Line pressure drop',F(tot,'kPaw',2),'gradient × length (fittings not included)'],['§','All sizes at this flow']].concat(T.filter(t=>Math.abs(t.i-s.i)<=4).map(t=>[t.lab+' (ID '+Fn(t.id,'mm',1)+')',F(t.V,'wms',2),F(t.dp,'wPam',0)+(t.ok?' · meets limits':' · exceeds'),t.i===s.i?'sel':''])),T,s,flow,tot,fl}},
+ fig(v,r){const near=r.T.filter(t=>Math.abs(t.i-r.s.i)<=4),P=plot({x:54,y:14,w:366,h:236,xr:[0.5,near.length+0.5],yr:[10,5000],yu:'wPam',yl:'Friction gradient',ly:1,id:'c11',nx:1});let c=P.s;
+  near.forEach((t,k)=>{const x=P.X(k+1),bw=28,y=P.Y(clamp(t.dp,10,5000));c+=sv.r(x-bw/2,y,bw,P.o.y+P.o.h-y,(t.i===r.s.i?'f-ok':t.ok?'f-okb s-ok':'f-badb s-bad'),`data-set='${JSON.stringify({ssel:String(t.i)})}' `+sv.tip(`${t.lab}\n${F(t.V,'wms',2)} · ${F(t.dp,'wPam',0)}\nClick to select`))+sv.t(x,P.o.y+P.o.h+13,t.lab.replace(/ \(.*/,'').replace('OD ','Ø'),'ts '+(t.i===r.s.i?'tb':'t2'),'middle')+sv.t(x,y-4,Fn(t.V,'wms',1),'tm ts t2','middle')});
+  c+=sv.l(P.o.x,P.Y(v.frmax),P.o.x+P.o.w,P.Y(v.frmax),'s-cu dash w15')+sv.t(P.o.x+P.o.w-4,P.Y(v.frmax)-4,'limit '+F(v.frmax,'wPam',0),'tcu ts','end');
+  const sc=Math.min(1.0,150/r.s.id),rr=r.s.id*sc/2,cx=110,cy=150;let s=sv.c(cx,cy,rr+Math.max(3,rr*0.09),'f-ink2 s-no')+sv.c(cx,cy,rr,'f-coldb s-no')+sv.t(cx,cy+4,r.s.lab.replace(/ \(.*/,''),'tb','middle')+sv.dim(cx-rr,cy+rr+8,cx+rr,cy+rr+8,'ID '+F(r.s.id,'mm',1),14);
+  s+=sv.r(220,128,200,44,'f-coldb s-ink2')+sv.l(226,150,414,150,'s-cold w3 flow',`style="animation-duration:${nf(clamp(1.2/Math.max(r.s.V,0.1),0.25,4),2)}s"`)+sv.t(320,118,'flow → '+F(r.s.V,'wms',2),'tcold tb','middle')+sv.t(320,192,F(r.flow,'wLs',2)+' · '+F(r.s.dp,'wPam',0),'tm ts','middle')+sv.t(320,208,F(r.tot,'kPaw',1)+' over '+F(v.len,'m',0),'tm ts t2','middle')+sv.t(16,22,'Selected pipe, bore to scale'+(sc<1?' (reduced)':''),'t2 ts');
+  return[{t:'Sizes at this flow',s:'Green meets both limits · numbers are velocity',vb:[440,290],half:true,svg:c,h:[{x:P.o.x+24,y:P.Y(v.frmax),tip:'Drag to change the friction limit',drag:p=>({frmax:P.iY(p.y)})}]},{t:'Selected line',s:'Animated at relative velocity',vb:[440,290],half:true,svg:s}]},
+ sched:{cols:['Pipe',()=>'Flow ('+ul('wLs')+')',()=>'ID ('+ul('mm')+')',()=>'Velocity ('+ul('wms')+')',()=>'Friction ('+ul('wPam')+')',()=>'Length ('+ul('m')+')',()=>'Loss ('+ul('kPaw')+')'],row:(v,r)=>[r.s.lab,Fn(r.flow,'wLs',2),Fn(r.s.id,'mm',1),Fn(r.s.V,'wms',2),Fn(r.s.dp,'wPam',0),Fn(v.len,'m',0),Fn(r.tot,'kPaw',1)]},
+ method(){return{f:['V̇ = Q̇ / (ρ·cp·ΔT)','Δp/L = f/D · ρ·V²/2        1/√f = −2·log₁₀( ε/(3.7·D) + 2.51/(Re·√f) )','Selection: smallest size with V ≤ limit for its band and Δp/L ≤ friction limit'],n:['<b>Roughness:</b> 0.046 mm for new commercial steel in a closed, treated system; 0.007 mm for PE. Open or ageing systems need a higher value.','<b>Inside diameters</b> are for Sch 40 / standard-weight steel (ASTM A53), EN 10255 medium and EN 10220 tube, and PE100 SDR 11.']}},
+ db(R,v){const P=PIPE[v.mat];return`<div class="dbsec-h">${P.n} — inside diameters</div><div class="tblwrap"><table class="dbt"><thead><tr><th>Size</th><th class="n">ID (mm)</th><th class="n">ID (in)</th><th class="n">Flow at velocity limit (L/s)</th><th class="n">gpm</th></tr></thead><tbody>`+P.t.map(x=>{const lim=x[1]<=55?v.vs:v.vl,q=Math.PI*x[1]*x[1]/4e6*lim*1000;return`<tr><td>${x[0]}</td><td class="n">${x[1]}</td><td class="n">${nf(x[1]/25.4,3)}</td><td class="n">${nf(q,2)}</td><td class="n">${nf(q*15.85,0)}</td></tr>`}).join('')+'</tbody></table></div>'}};
+
+</script>
+<script id="iph-integrated-discipline-theme">
+(function(){
+ try{document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme||'light';}catch(error){}
+ const logo=document.querySelector('.tb-co img.logo');
+ if(logo&&!logo.getAttribute('src')){logo.src='../assets/4.png';logo.alt='InhinyeroPH';logo.hidden=false;}
+})();
+</script>
+</body></html>

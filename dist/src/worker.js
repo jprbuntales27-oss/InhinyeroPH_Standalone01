@@ -18,6 +18,8 @@ const fail = (status, message) => { throw new HttpError(status, message); };
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/tp/')) return serveToolPage(request, env, url);
+    if (url.pathname === '/.well-known/assetlinks.json') return assetLinks(env);
     if (!url.pathname.startsWith('/api/')) return servePage(request, env, url);
     // env.waitUntil lets deep code (web push after a notification) finish its work after the response is sent.
     env = Object.create(env, { waitUntil: { value: p => ctx.waitUntil(p) } });
@@ -34,6 +36,46 @@ export default {
     ctx.waitUntil(emailSweep(env).catch(e => console.error('email sweep', e)));
   },
 };
+
+// An Engineering Tools page (/tp/<Tool ID>-<hash>.html, written by build/split.py): only for a member whose plan opens
+// the tool (canUseTool, plans from src/tool-plans.json), and only once an admin has made the tool live (admins may open
+// every tool, to try it). Not stored by shared caches, and checked again by the browser on every download, so a plan
+// that ends closes the tool.
+const TOOL_PAGE = /^\/tp\/([A-Z]+-\d{3})-[0-9a-f]{16}\.html$/;
+async function serveToolPage(request, env, url) {
+  const m = TOOL_PAGE.exec(url.pathname);
+  if (!m || !['GET', 'HEAD'].includes(request.method)) return new Response('Not found', { status: 404 });
+  const id = m[1];
+  let user = null, live = false;
+  try {
+    user = await currentUser(request, env);
+    live = !!(await env.DB.prepare('SELECT 1 FROM tool_status WHERE tool_id = ? AND live = 1').bind(id).first());
+  } catch (e) {
+    console.error('tool page', e);
+    return new Response('Please try again.', { status: 503, headers: { 'Cache-Control': 'no-store' } });
+  }
+  const admin = !!user && user.role === 'admin';
+  if (!toolNeed(id)) return new Response('Not found', { status: 404 });
+  if ((!live && !admin) || !canUseTool(user, id)) {
+    return new Response('Your plan does not include this tool.', { status: 403, headers: { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  // Asked for without ".html": the assets answer "x.html" with a redirect to "x" (their default HTML handling).
+  const res = await env.ASSETS.fetch(new Request(new URL(url.pathname.slice(0, -5), url), request));
+  const headers = new Headers(res.headers);
+  headers.set('Cache-Control', 'private, no-cache');
+  return new Response(res.body, { status: res.status, headers });
+}
+
+// Android App Links: lists the Android app's signing certificates, so inhinyeroph.com links open in the app without
+// asking (intent filter with autoVerify in mobile/android/app/src/main/AndroidManifest.xml). ANDROID_CERT_SHA256 in
+// wrangler.jsonc: the SHA-256 fingerprints (AB:CD:…) from Play Console > Test and release > App integrity, comma-separated
+// (the app signing key, plus the upload key so test builds verify too). Without it the file lists no app.
+function assetLinks(env) {
+  const prints = String(env.ANDROID_CERT_SHA256 || '').split(',').map(s => s.trim().toUpperCase()).filter(s => /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(s));
+  const body = prints.length ? [{ relation: ['delegate_permission/common.handle_all_urls'],
+    target: { namespace: 'android_app', package_name: 'com.inhinyeroph.app', sha256_cert_fingerprints: prints } }] : [];
+  return new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=3600' } });
+}
 
 // Files come straight from the assets; the Worker only sees addresses that are not a file. A page address such
 // as /jobs or /post-abc (clean addresses, build/static/route.js) gets the site's index.html; anything else that is
@@ -3621,6 +3663,7 @@ const forgetUser = (env, id) => [
   env.DB.prepare('DELETE FROM dm_thread_pins WHERE user_id = ?').bind(id),
   env.DB.prepare('DELETE FROM dm_reactions WHERE user_id = ?').bind(id),
   env.DB.prepare('DELETE FROM push_subscriptions WHERE user_id = ?').bind(id),
+  env.DB.prepare('DELETE FROM fcm_tokens WHERE user_id = ?').bind(id),
   env.DB.prepare('DELETE FROM profile_sections WHERE user_id = ?').bind(id),
   env.DB.prepare('DELETE FROM recommendations WHERE subject_id = ? OR author_id = ?').bind(id, id),
   env.DB.prepare('DELETE FROM recommendation_requests WHERE subject_id = ? OR author_id = ?').bind(id, id),
@@ -3966,13 +4009,38 @@ async function liveCounts(req, env) {
 // RFC 8291 (aes128gcm payload encryption) and RFC 8292 (VAPID), with WebCrypto only. Keys are Worker secrets:
 // VAPID_PUBLIC_KEY (base64url, 65-byte uncompressed P-256 point), VAPID_PRIVATE_KEY (base64url, 32 bytes) and
 // VAPID_SUBJECT (mailto: or https: contact for push services). Without them, push is off and nothing else changes.
+// The Android app (mobile/) cannot use web push, so its alerts go through Firebase Cloud Messaging instead: the app
+// saves its token at /api/push/app and sendFcm sends the same payload. Secret FCM_SERVICE_ACCOUNT: the Firebase
+// project's service account key (the whole JSON file). Without it, app alerts are off.
 
 const PUSH_MAX_DEVICES = 10;    // per member; the oldest subscription goes first
 const PUSH_MAX_SENDS = 40;      // per event, to stay well inside the Worker's subrequest limit
 const pushReady = env => !!(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY);
+const fcmReady = env => !!env.FCM_SERVICE_ACCOUNT;
 
 async function pushRoute(req, env, path, method) {
-  if (path === '/api/push/key' && method === 'GET') return json({ key: pushReady(env) ? env.VAPID_PUBLIC_KEY : '' });
+  if (path === '/api/push/key' && method === 'GET') return json({ key: pushReady(env) ? env.VAPID_PUBLIC_KEY : '', app: fcmReady(env) });
+  // Android app: remove needs no session (the token is the secret), like /api/push/unsubscribe.
+  if (path === '/api/push/app-remove' && method === 'POST') {
+    const token = String((await readJson(req)).token || '');
+    if (token) await env.DB.prepare('DELETE FROM fcm_tokens WHERE token = ?').bind(token).run();
+    return json({ ok: true });
+  }
+  if (path === '/api/push/app' && method === 'POST') {
+    const user = await requireUser(req, env);
+    if (!fcmReady(env)) fail(503, 'App alerts are not set up on this server yet.');
+    const token = String((await readJson(req)).token || '');
+    if (!/^[\w:.-]{20,4096}$/.test(token)) fail(400, 'The app gave an alert token the site cannot use.');
+    await throttle(env, [[`push-sub:${user.id}`, 30, DAY, 'You have turned alerts on many times today. Please try again tomorrow.']]);
+    await note(env, `push-sub:${user.id}`);
+    await env.DB.batch([
+      env.DB.prepare(`INSERT INTO fcm_tokens (token, user_id, created_at) VALUES (?, ?, ?)
+        ON CONFLICT(token) DO UPDATE SET user_id = excluded.user_id, created_at = excluded.created_at`).bind(token, user.id, Date.now()),
+      env.DB.prepare(`DELETE FROM fcm_tokens WHERE user_id = ?1 AND token NOT IN
+        (SELECT token FROM fcm_tokens WHERE user_id = ?1 ORDER BY created_at DESC LIMIT ${PUSH_MAX_DEVICES})`).bind(user.id),
+    ]);
+    return json({ ok: true });
+  }
   // Unsubscribing needs no session: the endpoint itself is the secret, and a member who logged out must still be able to.
   if (path === '/api/push/unsubscribe' && method === 'POST') {
     const endpoint = String((await readJson(req)).endpoint || '');
@@ -4004,16 +4072,23 @@ async function pushRoute(req, env, path, method) {
 
 // Called right after a notification row is written or updated; the sending runs after the response (env.waitUntil).
 function queuePush(env, userIds, type, actorId, target) {
-  if (!pushReady(env) || !userIds.length) return;
+  if ((!pushReady(env) && !fcmReady(env)) || !userIds.length) return;
   const job = sendNotices(env, [...new Set(userIds)].slice(0, 90), type, actorId, target).catch(e => console.error('push', e));
   if (env.waitUntil) env.waitUntil(job);
 }
 
 async function sendNotices(env, userIds, type, actorId, target) {
   const ph = userIds.map(() => '?').join(',');
-  const subs = (await env.DB.prepare(`SELECT * FROM push_subscriptions WHERE user_id IN (${ph}) ORDER BY created_at DESC LIMIT ${PUSH_MAX_SENDS}`)
-    .bind(...userIds).all()).results;
-  if (!subs.length) return;
+  const none = { results: [] };
+  const [web, app] = await Promise.all([
+    pushReady(env) ? env.DB.prepare(`SELECT * FROM push_subscriptions WHERE user_id IN (${ph}) ORDER BY created_at DESC LIMIT ${PUSH_MAX_SENDS}`).bind(...userIds).all() : none,
+    fcmReady(env) ? env.DB.prepare(`SELECT * FROM fcm_tokens WHERE user_id IN (${ph}) ORDER BY created_at DESC LIMIT ${PUSH_MAX_SENDS}`).bind(...userIds).all() : none,
+  ]);
+  // One shared budget of sends: phones in the app first (up to half), then browsers; app sends also need one
+  // sign-in request to Google.
+  const toks = app.results.slice(0, PUSH_MAX_SENDS / 2);
+  const subs = web.results.slice(0, PUSH_MAX_SENDS - toks.length - (toks.length ? 1 : 0));
+  if (!subs.length && !toks.length) return;
   const [actor, notes] = await Promise.all([
     actorId ? env.DB.prepare('SELECT id, username, role, profile, created_at, google_sub FROM users WHERE id = ?').bind(actorId).first() : null,
     env.DB.prepare(`SELECT id, user_id, text FROM notifications WHERE user_id IN (${ph}) AND type = ? AND actor_id = ? AND target = ?
@@ -4022,10 +4097,10 @@ async function sendNotices(env, userIds, type, actorId, target) {
   const latest = new Map();
   for (const n of notes.results) if (!latest.has(n.user_id)) latest.set(n.user_id, n);
   const person = actor ? dmPerson(actor) : null;
-  await Promise.all(subs.map(s => {
-    const n = latest.get(s.user_id);
-    return n ? sendPush(env, s, pushPayload(n, type, target, person)) : null;
-  }));
+  await Promise.all([
+    ...subs.map(s => { const n = latest.get(s.user_id); return n ? sendPush(env, s, pushPayload(n, type, target, person)) : null; }),
+    ...toks.map(t => { const n = latest.get(t.user_id); return n ? sendFcm(env, t, pushPayload(n, type, target, person)) : null; }),
+  ]);
 }
 
 // "where" of a mention notification, in words: a post, a comment, a forum discussion, a forum reply, or the group's name.
@@ -4079,6 +4154,54 @@ async function sendPush(env, sub, payload) {
     else if (res.ok) { if (!sub.last_ok_at || Date.now() - sub.last_ok_at > DAY) await env.DB.prepare('UPDATE push_subscriptions SET last_ok_at = ? WHERE endpoint = ?').bind(Date.now(), sub.endpoint).run(); }
     else console.warn('push', res.status, new URL(sub.endpoint).host, (await res.text()).slice(0, 200));
   } catch (e) { console.error('push', e); }
+}
+
+// One alert to the Android app through FCM HTTP v1. Firebase shows it while the app is closed (channel "alerts",
+// made by connect.js); tapping it hands data to connect.js (pushNotificationActionPerformed), which opens the item
+// like a web push click. Data values must be strings. A token Firebase no longer knows is forgotten.
+async function sendFcm(env, row, p) {
+  try {
+    const { project, token } = await fcmAccess(env);
+    const data = { id: String(p.id || ''), type: String(p.type || ''), target: String(p.target || ''), actor: p.actor ? JSON.stringify(p.actor) : '' };
+    const res = await fetch(`https://fcm.googleapis.com/v1/projects/${encodeURIComponent(project)}/messages:send`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: { token: row.token, notification: { title: p.title, body: p.body }, data,
+        android: { priority: 'HIGH', ttl: '86400s', notification: { channel_id: 'alerts', tag: 'iph-' + (p.id || p.type), icon: 'ic_stat_iph', color: '#0071e3' } } } }),
+    });
+    if (res.ok) {
+      if (!row.last_ok_at || Date.now() - row.last_ok_at > DAY) await env.DB.prepare('UPDATE fcm_tokens SET last_ok_at = ? WHERE token = ?').bind(Date.now(), row.token).run();
+      return;
+    }
+    const text = (await res.text()).slice(0, 300);
+    if (res.status === 404 || /UNREGISTERED|not a valid FCM registration token/i.test(text)) await env.DB.prepare('DELETE FROM fcm_tokens WHERE token = ?').bind(row.token).run();
+    else console.warn('fcm', res.status, text);
+  } catch (e) { console.error('fcm', e); }
+}
+
+// A Google access token for FCM from the service account key (a signed RS256 JWT traded at Google's token address),
+// reused for about an hour. Sends that start together share one request.
+let fcmToken = null;
+function fcmAccess(env) {
+  const now = Date.now();
+  if (fcmToken && fcmToken.raw === env.FCM_SERVICE_ACCOUNT && fcmToken.until > now) return fcmToken.job;
+  const job = (async () => {
+    const sa = JSON.parse(env.FCM_SERVICE_ACCOUNT);
+    const der = unb64(String(sa.private_key).replace(/-----[^-]+-----/g, '').replace(/\s+/g, ''));
+    const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+    const iat = Math.floor(now / 1000), part = o => b64url(utf8(JSON.stringify(o)));
+    const aud = sa.token_uri || 'https://oauth2.googleapis.com/token';
+    const unsigned = `${part({ alg: 'RS256', typ: 'JWT' })}.${part({ iss: sa.client_email, scope: 'https://www.googleapis.com/auth/firebase.messaging', aud, iat, exp: iat + 3600 })}`;
+    const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, utf8(unsigned));
+    const res = await fetch(aud, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${unsigned}.${b64url(sig)}` }) });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.access_token) throw new Error(`fcm sign-in ${res.status} ${out.error || ''}`);
+    return { project: sa.project_id, token: out.access_token };
+  })();
+  fcmToken = { raw: env.FCM_SERVICE_ACCOUNT, until: now + 50 * 60000, job };
+  job.catch(() => { if (fcmToken && fcmToken.job === job) fcmToken = null; });
+  return job;
 }
 
 const cat = (...parts) => { const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out; };

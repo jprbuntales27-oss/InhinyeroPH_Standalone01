@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="chemical" lang="en"><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shell &amp; Tube Heat Exchanger (LMTD &amp; Area Sizing)</title>
+
+
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+:root{
+  --ground:#FFFFFF; --paper:#ffffff; --ink:#16202c; --ink-2:#56606e; --rule:#cfd5de; --field:#FFFFFF;
+  --navy:#16243a; --navy-ink:#ffffff; --copper:#9e2a2b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.wrap.wide{max-width:1400px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0;flex:1 1 260px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:1.2em}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#fff;font-size:11px;text-align:center}
+
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0;align-content:start}
+fieldset.c3{grid-template-columns:1fr 1fr 1fr}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.f .ro .nx{font:500 11px var(--f-body);color:var(--ink-2);margin-left:8px}
+.tagrow{display:flex;gap:6px;min-width:0}
+.tagrow select{flex:1 1 120px;min-width:0}
+.tagrow button{padding:4px 10px;white-space:nowrap}
+.tagedit{display:flex;gap:6px;margin-top:6px;min-width:0}
+.tagedit input{flex:1 1 120px;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--copper);border-radius:4px;padding:5px 7px}
+.tagedit button{padding:4px 10px;white-space:nowrap}
+.tagmsg{font-size:11.5px;color:var(--bad);margin-top:3px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{padding:5px 6px 3px;display:grid;justify-items:center;gap:1px;min-width:62px;font:500 10px var(--f-body);color:var(--ink-2);background:var(--field)}
+.pick button svg{width:34px;height:26px;display:block}
+.pick button[aria-pressed="true"]{border-color:var(--copper);background:var(--copper-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--copper)}
+.gridin{width:100%;border-collapse:collapse}
+.gridin th{font:600 10px var(--f-body);letter-spacing:.02em;text-transform:none;color:var(--ink-2);padding:2px 3px;border-bottom:1px solid var(--rule);white-space:normal;text-align:left}
+.gridin td{padding:2px 2px;border:0}
+.gridin td:first-child{font:600 11px var(--f-mono);color:var(--ink-2);width:1.4em;vertical-align:middle}
+.gridin input{padding:4px 5px}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+.src{color:var(--ink-2);font-size:11px}
+td.bad{color:var(--bad);font-weight:600}
+td.ok{color:var(--ok)}
+table.hl tr.sel td{background:var(--sel);font-weight:600}
+table.hl td:first-child{border-left:4px solid transparent}
+table.hl tr.sel td:first-child{border-left-color:var(--sel-line)}
+table.hl tbody tr{cursor:pointer}
+table.hl tbody tr:hover td{background:var(--field)}
+table.hl tbody tr.sel:hover td{background:var(--sel)}
+table.bal td:first-child{font-weight:600}
+table.bal td.n{white-space:nowrap}
+
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.result.inc{border-color:var(--warn);background:var(--warn-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg);white-space:nowrap}
+.result.fail .stamp{color:var(--bad)}
+.result.inc .stamp{color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;gap:2px;min-width:0;align-content:start}
+.kpi:nth-child(4n){border-right:0}
+.kpi:nth-last-child(-n+4){border-bottom:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.lc{text-transform:none}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.flags li.good{border-left-color:var(--ok);background:var(--ok-bg)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+#charts{display:grid;gap:18px;min-width:0}
+#work{display:grid;gap:10px;min-width:0}
+.chart{border:1px solid var(--rule);background:var(--paper);padding:6px 8px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:560px;height:auto;touch-action:pan-x}
+#fig [data-hdl]{cursor:grab}
+#fig [data-set]{cursor:pointer}
+#fig.drag svg,#fig.drag [data-hdl]{cursor:grabbing}
+#fig.drag svg{touch-action:none}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px}
+.sl{display:grid;gap:2px;min-width:0}
+.sl label{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--ink-2);font-weight:500}
+.sl label b{font:600 12px var(--f-mono);color:var(--copper)}
+.sl input{width:100%;accent-color:var(--copper);margin:0}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11.5px;color:var(--ink-2)}
+.lg i{display:inline-block;width:22px;height:0;border-top:2.4px solid;vertical-align:middle;margin-right:6px}
+.lg i.d{border-top-style:dashed;border-top-width:1.6px}
+#schedTbl{font-size:11.5px}
+#schedTbl th{white-space:normal;vertical-align:bottom;font-size:10px;background:var(--field)}
+#schedTbl th,#schedTbl td{border:1px solid var(--rule)}
+#schedTbl thead th{border-bottom:1.5px solid var(--ink)}
+#schedTbl td.n,#schedTbl td.nw{white-space:nowrap}
+#schedTbl tr.cur td{background:var(--sel)}
+#schedTbl tr.fail td:first-child{border-left:4px solid var(--bad)}
+#schedTbl td.act{white-space:nowrap}
+#schedTbl td.act button{padding:3px 9px;font-size:11px}
+.dbgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.dbgrid.one{grid-template-columns:1fr}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:620px){
+  .groups,.dbgrid{grid-template-columns:1fr}
+  .sliders{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  .desig{font-size:20px}
+  .kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(2n){border-right:0}.kpi:nth-last-child(-n+4){border-bottom:1px solid var(--rule)}
+}
+
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#fff; --paper:#fff; --ink:#16202c; --ink-2:#56606e; --rule:#cfd5de; --field:#FFFFFF;
+    --navy:#16243a; --copper:#9e2a2b; --copper-soft:#FFFFFF;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#fff}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,.screen-only{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:7px}
+  #charts{gap:7px}
+  section,fieldset,.result,.tb,tr,.chart{break-inside:avoid}
+  section{gap:4px}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.6pt;line-height:1.25}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:2px 5px}
+  .groups{grid-template-columns:1fr 1fr;gap:6px}
+  .gcol{gap:6px}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f.blk{grid-template-columns:1fr}
+  .f label{font-size:7.6pt}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  .f .ro .nx{font-size:7pt;margin-left:4px}
+  .pick button{display:none}.pick button[aria-pressed="true"]{display:grid;border:0;box-shadow:none;background:transparent;padding:0}
+  legend{font-size:7.5pt}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  .tb-main{padding:6px 12px;gap:2px}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input{font-size:8.6pt}
+  .res-head{padding:5px 12px 4px}
+  .res-label{font-size:7pt}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .v{font-size:10.5pt}
+  .kpi .s{font-size:7pt}
+  .desig{font-size:16pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .flags{display:block}
+  .flags li{padding:2px 6px;font-size:7.4pt;line-height:1.3;margin-bottom:3px}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .subh b{font-size:7.8pt}
+  .subh span{font-size:7.5pt}
+  .src,.lg{font-size:7pt}
+  .chip{font-size:6.8pt;padding:1px 5px}
+  .foot{font-size:7.5pt;padding-top:4px}
+  .formula{font-size:7.4pt;padding:4px 8px}
+  .chart{padding:2px 6px;overflow:visible}
+  .chart svg{min-width:0}
+  .tblwrap{overflow:visible}
+  #schedTbl{font-size:7pt}
+  #schedTbl th{font-size:6pt;padding:2px 3px;letter-spacing:0}
+  #schedTbl td{padding:2px 3px}
+  #schedTbl tr.cur td{background:transparent}
+  #dbSheet table{font-size:7.6pt}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+
+</style><link rel="stylesheet" media="screen" href="../assets/72.css">
+<style id="iph-integrated-discipline-palette">
+@media screen {
+html:root[data-iph-sheet]{
+ --ground:var(--ds-paper);--paper:var(--ds-surface);--ink:var(--ds-ink);--ink-2:var(--ds-secondary);
+ --rule:#c3baa2;--field:var(--ds-field);--navy:#16243a;--navy-ink:#f6eed6;
+ --copper:#9e2a2b;--copper-soft:#FFFFFF;--sel:rgba(0,113,227,.12);--sel-line:#897e68;
+}
+html:root[data-iph-sheet][data-theme="dark"]{
+ --ground:#16243a;--paper:#203149;--ink:#f6eed6;--ink-2:#d7d8cf;--rule:#52657b;--field:#23354b;
+ --navy:#2b4059;--copper:#efaaa2;--copper-soft:#2b4059;--sel:#2b4059;--sel-line:#c3baa2;
+}
+html[data-iph-sheet] .tb-co .logo{background:transparent}
+}
+</style>
+</head><body>
+<div class="wrap" id="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint"></div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnCopy" type="button">Copy results</button>
+      <button id="btnPdf" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnAllPdf" class="pri" type="button" title="Register, then every calculation sheet">Export full report</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCalc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tabSched" aria-selected="false"><span id="tabSchedL">Register</span> <span class="cnt" id="schedCount"></span></button>
+    <button type="button" role="tab" id="tabDb" aria-selected="false">Database</button>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="InhinyeroPH" src="../assets/4.png" data-iph-company-logo data-iph-rev16-logo><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Heat transfer · LMTD method / TEMA</div>
+        <h1>Shell &amp; Tube Heat Exchanger (LMTD &amp; Area Sizing)</h1>
+        <div class="src">Heat duty and balancing flow, log-mean temperature difference with multi-pass correction factor F, fouled overall coefficient, required area, tube count, bundle and shell diameter</div>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-P-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b id="secInT"></b><span>Inputs</span></div>
+      <div class="groups" id="groups"></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Result</b><span>Summary</span></div>
+      <div class="result" id="result">
+        <div class="res-head">
+          <div><div class="res-label" id="resLabel"></div><div class="desig" id="desig"></div></div>
+          <div class="stamp" id="stamp"></div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b id="secFigT"></b><span id="secFigS"></span></div>
+      <div class="chart" id="fig"></div>
+      <div class="sliders screen-only" id="sliders"></div>
+      <div class="src screen-only" id="figHint"></div>
+    </section>
+
+    <div id="charts"></div>
+
+    <section>
+      <div class="sh"><b id="secWorkT"></b><span>Step by step</span></div>
+      <div id="work"></div>
+    </section>
+
+    <section>
+      <div class="sh"><b id="secChkT"></b><span>Limits, validity and scope</span></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <section>
+      <div class="sh"><b id="secBasT"></b><span>Equations and references used</span></div>
+      <div class="formula" id="basis"></div>
+      <ol class="notes screen-only" id="notes"></ol>
+    </section>
+
+    <div class="foot"><span id="footNote"></span><span id="footTag"></span></div>
+  </article>
+
+  <article class="sheet" id="schedSheet" hidden>
+    <header class="tb" style="grid-template-columns:1fr">
+      <div class="tb-main" style="grid-column:auto;border-right:0"><div class="eyebrow">Summary · All tags</div><h1 id="schedH"></h1><div class="src" id="schedSub"></div></div>
+    </header>
+    <div class="tblwrap"><table id="schedTbl"><thead></thead><tbody></tbody></table></div>
+    <div class="foot"><span>Open a row to edit it on the calculation sheet.</span><span id="schedFoot"></span></div>
+  </article>
+
+  <article class="sheet" id="dbSheet" hidden>
+    <header class="tb" style="grid-template-columns:1fr">
+      <div class="tb-main" style="grid-column:auto;border-right:0"><div class="eyebrow">Reference data</div><h1 id="dbH"></h1><div class="src" id="dbSub"></div></div>
+    </header>
+    <div class="dbgrid" id="dbgrid"></div>
+    <div class="foot"><span id="dbFoot"></span><span></span></div>
+  </article>
+</div>
+<input type="file" id="logoFile" accept="image/*" hidden>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- format ---------- */
+const fx=(x,d)=>Number.isFinite(x)?x.toFixed(d):'–';
+const fn=(x,d=0)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const sig=(x,n=3)=>{if(!Number.isFinite(x))return '–'; if(x===0)return '0'; const a=Math.abs(x); if(a>=1000) return fn(x,0); const d=Math.max(0,n-1-Math.floor(Math.log10(a))); return String(+x.toFixed(Math.min(d,8)))};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+/* piecewise-linear interpolation on rows sorted by column ix (ascending or descending); returns NaN outside */
+function interp(rows,ix,iy,x){
+  const nn=rows.filter(q=>q[ix]!=null), asc=nn[0][ix]<nn[nn.length-1][ix];
+  for(let i=0;i<rows.length-1;i++){const a=rows[i],b=rows[i+1]; if(a[ix]==null||b[ix]==null||a[iy]==null||b[iy]==null) continue;
+    if((asc&&x>=a[ix]&&x<=b[ix])||(!asc&&x<=a[ix]&&x>=b[ix])) return a[iy]+(b[iy]-a[iy])*(x-a[ix])/(b[ix]-a[ix]);}
+  return NaN;
+}
+const LC=s=>String(s).replace(/µ/g,'<span class="lc">µ</span>');
+const chip=(c,t)=>`<span class="chip ${c}">${LC(t)}</span>`;
+/* ---------- colours for SVG ---------- */
+const LIGHT={paper:'#ffffff',ink:'#16202c',ink2:'#56606e',rule:'#cfd5de',field:'#FFFFFF',navy:'#16243a',copper:'#9e2a2b',soft:'#FFFFFF',ok:'#1d7a46',okbg:'#dff3e7',warn:'#9a6200',warnbg:'#fdf0d2',bad:'#b42a2a',badbg:'#fbe1df',steel:'#8a94a3',steel2:'#c3cad4',cur:'#2f6fb5',teal:'#1f7a7a',violet:'#6b4fa0',olive:'#6f7420',hot:'#d2452f',cold:'#2f6fb5',liq:'#cfe3f5'};
+const DARK={paper:'#18202b',ink:'#e6ebf2',ink2:'#9aa6b6',rule:'#2f3a48',field:'#1f2935',navy:'#7fa5d8',copper:'#efaaa2',soft:'#3a2a1e',ok:'#5fd18e',okbg:'#16351f',warn:'#f0b54a',warnbg:'#3a2c10',bad:'#ff8a80',badbg:'#3d1a1a',steel:'#7d8898',steel2:'#465264',cur:'#6fb0f0',teal:'#5fc9c9',violet:'#b39ddb',olive:'#c9cf6a',hot:'#ff8a6b',cold:'#6fb0f0',liq:'#1d3550'};
+const isDark=()=>{const t=document.documentElement.getAttribute('data-theme');return t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)};
+const pal=()=>isDark()?DARK:LIGHT;
+const FONT='font-family="IBM Plex Sans,Segoe UI,Arial,sans-serif"', MONO='font-family="IBM Plex Mono,Consolas,monospace"';
+const stCol=(st,C)=>st==='ok'?C.ok:st==='fail'?C.bad:C.warn;
+/* ---------- SVG helpers ---------- */
+const T=(x,y,t,a='')=>`<text x="${x}" y="${y}" ${a}>${t}</text>`;
+const svgOpen=(W,H,aria,C)=>`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(aria)}" ${FONT} font-size="11" fill="${C.ink}">`;
+const tip=t=>`<title>${esc(t)}</title>`;
+const setA=o=>` data-set="${esc(JSON.stringify(o))}"`;
+function arrow(x1,y1,x2,y2,col,w=1.6,hs=7){
+  const a=Math.atan2(y2-y1,x2-x1), bx=x2-hs*Math.cos(a), by=y2-hs*Math.sin(a), px=hs*0.45*Math.sin(a), py=-hs*0.45*Math.cos(a);
+  return `<line x1="${x1}" y1="${y1}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${col}" stroke-width="${w}"/><path d="M${x2} ${y2}L${(bx+px).toFixed(1)} ${(by+py).toFixed(1)}L${(bx-px).toFixed(1)} ${(by-py).toFixed(1)}Z" fill="${col}"/>`;
+}
+function dimH(x1,x2,y,label,C,up=true){ const ty=up?y-5:y+13;
+  return `<g stroke="${C.ink2}" stroke-width="1"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><line x1="${x1}" y1="${y-5}" x2="${x1}" y2="${y+5}"/><line x1="${x2}" y1="${y-5}" x2="${x2}" y2="${y+5}"/></g>`+T((x1+x2)/2,ty,label,`text-anchor="middle" font-size="10.5" ${MONO} fill="${C.ink}" stroke="${C.paper}" stroke-width="3" paint-order="stroke"`);
+}
+function dimV(x,y1,y2,label,C,left=true){
+  return `<g stroke="${C.ink2}" stroke-width="1"><line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/><line x1="${x-5}" y1="${y1}" x2="${x+5}" y2="${y1}"/><line x1="${x-5}" y1="${y2}" x2="${x+5}" y2="${y2}"/></g>`+T(left?x-7:x+7,(y1+y2)/2+4,label,`text-anchor="${left?'end':'start'}" font-size="10.5" ${MONO} fill="${C.ink}" stroke="${C.paper}" stroke-width="3" paint-order="stroke"`);
+}
+/* draggable handle: dir 'h' | 'v' | 'x' (both) */
+function hdl(name,x,y,C,dir='h',print=false){
+  if(print) return '';
+  const ar=dir==='h'?`<path d="M${x-6} ${y}l5 -4v8zM${x+6} ${y}l-5 -4v8z" fill="#fff"/>`:dir==='v'?`<path d="M${x} ${y-6}l4 5h-8zM${x} ${y+6}l4 -5h-8z" fill="#fff"/>`:`<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`;
+  return `<g data-hdl="${name}"><circle cx="${x}" cy="${y}" r="17" fill="transparent"/><circle cx="${x}" cy="${y}" r="10" fill="${C.copper}" stroke="${C.paper}" stroke-width="2"/>${ar}</g>`;
+}
+const niceStep=(h,n=5)=>{const raw=h/n,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p};
+/* ---------- generic line chart ---------- */
+const CW=880, CH=300; let CPN=0;
+function lineChart(c,C,print){
+  const x0=64,x1=CW-32,y0=18,y1=CH-44,NP=c.np||160;
+  const tx=c.xlog?Math.log10:(x=>x), ty=c.ylog?Math.log10:(y=>y);
+  const a=tx(c.xmin), b=tx(c.xmax);
+  const X=x=>x0+(tx(x)-a)/(b-a)*(x1-x0), xi=p=>c.xlog?Math.pow(10,a+(b-a)*p):a+(b-a)*p;
+  const S=c.series.map(s=>{ if(s.pts) return {...s,p:s.pts}; const p=[];for(let i=0;i<=NP;i++){const x=xi(i/NP);p.push([x,s.f(x)])}return {...s,p}});
+  const all=[...S.flatMap(s=>s.p.filter(q=>q[0]>=c.xmin-1e-9&&q[0]<=c.xmax+1e-9).map(q=>q[1])),...(c.hl||[]).map(h=>h.y),...(c.marks||[]).map(m=>m.y)].filter(v=>Number.isFinite(v)&&(!c.ylog||v>0));
+  let mx=all.length?Math.max(...all):1, mn=c.zero?0:(all.length?Math.min(...all):0);
+  if(c.ylog){ if(!all.length){mx=10;mn=1} mx=c.ymax!=null?Math.log10(c.ymax):Math.ceil(Math.log10(mx)*2+0.01)/2; mn=c.ymin!=null?Math.log10(c.ymin):Math.floor(Math.log10(mn)*2-0.01)/2; if(!Number.isFinite(mx)||!Number.isFinite(mn)||mx-mn>40){mn=0;mx=1} if(mx<=mn) mx=mn+1; }
+  if(!Number.isFinite(mx)||!Number.isFinite(mn)){mn=0;mx=1}
+  if(!(b>a)||!Number.isFinite(a)||!Number.isFinite(b)||(c.xlog&&b-a>40)) throw new Error('bad x range');
+  else { if(mx<=mn) mx=mn+1; const pd=(mx-mn)*0.08; mx+=pd; if(!c.zero) mn-=pd; if(c.ymax!=null) mx=c.ymax; if(c.ymin!=null) mn=c.ymin; }
+  const Y=v=>y1-(ty(v)-mn)/(mx-mn)*(y1-y0);
+  const cl=v=>clamp(v,y0-2,y1+2), cid='cp'+(++CPN);
+  const path=p=>{let d='',pen=false; p.forEach(q=>{ if(!Number.isFinite(q[1])||(c.ylog&&q[1]<=0)||q[0]<c.xmin-1e-9||q[0]>c.xmax+1e-9){pen=false;return} const yy=clamp(Y(q[1]),y0-3000,y1+3000); d+=(pen?'L':'M')+X(q[0]).toFixed(1)+' '+yy.toFixed(1); pen=true}); return d};
+  let g=`<svg viewBox="0 0 ${CW} ${CH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(c.aria||c.yl)}" ${FONT} font-size="10.5" fill="${C.ink}">`;
+  (c.bands||[]).forEach(bd=>{ const ya=cl(Y(bd.y1)), yb=cl(Y(bd.y0)); g+=`<rect x="${x0}" y="${ya}" width="${x1-x0}" height="${Math.max(0,yb-ya)}" fill="${C[bd.c]}" opacity=".13"/>`});
+  (c.xbands||[]).forEach(bd=>{ const xa=clamp(X(bd.x0),x0,x1), xb=clamp(X(bd.x1),x0,x1); g+=`<rect x="${xa}" y="${y0}" width="${Math.max(0,xb-xa)}" height="${y1-y0}" fill="${C[bd.c]}" opacity=".13"/>`+(bd.label?`<text x="${(xa+xb)/2}" y="${y1-5}" text-anchor="middle" font-size="9.5" fill="${C.ink2}">${esc(bd.label)}</text>`:'')});
+  if(c.ylog){ for(let d=Math.floor(mn);d<=Math.ceil(mx);d++) [1,2,5].forEach(m=>{const v=m*Math.pow(10,d), lv=Math.log10(v); if(lv<mn-1e-9||lv>mx+1e-9) return; const y=Y(v); g+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${m===1?C.rule:C.field}"/>`; if(m>1&&mx-mn>3.2) return; g+=`<text x="${x0-6}" y="${y+3.5}" text-anchor="end" ${MONO} ${m===1?'':`fill="${C.ink2}" font-size="9"`}>${sig(v,2)}</text>`}); }
+  else { const ys=niceStep(mx-mn); for(let t=Math.ceil(mn/ys-1e-9)*ys,n_=0;t<=mx+ys*1e-6&&n_<80;t+=ys,n_++){const y=Y(t); g+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${C.rule}"/><text x="${x0-6}" y="${y+3.5}" text-anchor="end" ${MONO}>${fn(+t.toFixed(8),ys<1?(ys<0.1?(ys<0.01?3:2):1):0)}</text>`} }
+  if(c.xlog){ for(let d=Math.floor(a);d<=Math.ceil(b);d++) [1,2,5].forEach(m=>{const v=m*Math.pow(10,d); if(v<c.xmin*0.999||v>c.xmax*1.001) return; const x=X(v); g+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1+4}" stroke="${m===1?C.rule:C.field}"/>`; if(m>1&&b-a>3.2) return; g+=`<text x="${x}" y="${y1+16}" text-anchor="middle" ${MONO} ${m===1?'':`fill="${C.ink2}" font-size="9"`}>${v>=1e5?(m>1?m+'×':'')+'10^'+d:sig(v,2)}</text>`}); }
+  else { const xs=niceStep(b-a,8); for(let t=Math.ceil(a/xs-1e-9)*xs,n_=0;t<=b+xs*1e-6&&n_<80;t+=xs,n_++){const x=X(t); g+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y1+4}" stroke="${C.ink2}"/><text x="${x}" y="${y1+16}" text-anchor="middle" ${MONO}>${+t.toFixed(8)}</text>`} }
+  g+=`<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="${C.ink}"/><line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="${C.ink}"/>`;
+  g+=`<text x="${(x0+x1)/2}" y="${CH-6}" text-anchor="middle" fill="${C.ink2}">${esc(c.xl)}</text><text transform="translate(13 ${(y0+y1)/2}) rotate(-90)" text-anchor="middle" fill="${C.ink2}">${esc(c.yl)}</text>`;
+  (c.vl||[]).forEach(v=>{ if(!(v.x>=c.xmin&&v.x<=c.xmax)) return; const x=X(v.x); g+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="${C[v.c||'ink2']}" stroke-dasharray="4 3"/><text x="${x>x1-90?x-4:x+4}" y="${y0+9+(v.dy||0)}" text-anchor="${x>x1-90?'end':'start'}" font-size="9.5" fill="${C.ink2}">${esc(v.label||'')}</text>`});
+  (c.hl||[]).forEach(h=>{ if(!Number.isFinite(h.y)||(c.ylog&&h.y<=0)) return; const y=Y(h.y); if(y<y0-1||y>y1+1) return; g+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${C[h.c]}" stroke-width="1.4" stroke-dasharray="6 3"/>`});
+  g+=`<clipPath id="${cid}"><rect x="${x0}" y="${y0-1}" width="${x1-x0+1}" height="${y1-y0+2}"/></clipPath><g clip-path="url(#${cid})">`;
+  S.forEach(s=>g+=`<path d="${path(s.p)}" fill="none" stroke="${C[s.c]}" stroke-width="${s.w||2.4}" stroke-linejoin="round"${s.dash?' stroke-dasharray="6 4"':''}/>`);
+  g+='</g>';
+  (c.marks||[]).forEach(m=>{ if(!Number.isFinite(m.y)||!Number.isFinite(m.x)||m.x<c.xmin||m.x>c.xmax||(c.ylog&&m.y<=0)) return; const x=X(m.x), y=cl(Y(m.y)); g+=`<circle cx="${x}" cy="${y}" r="5" fill="${C.paper}" stroke="${C[m.c]}" stroke-width="2.4"/>`+(m.label?`<text x="${x>x1-110?x-9:x+9}" y="${y-7}" text-anchor="${x>x1-110?'end':'start'}" font-size="10" font-weight="600" stroke="${C.paper}" stroke-width="3" paint-order="stroke">${esc(m.label)}</text>`:'')});
+  if(!print) g+=`<g class="hov"></g>`;
+  return {svg:g+'</svg>', m:{x0,x1,y0,y1,X,Y,xi,c,C,S}};
+}
+function seriesAt(s,x){ if(s.f&&!s.pts) return s.f(x); const p=s.p; for(let i=0;i<p.length-1;i++){ const a=p[i],b=p[i+1]; if((x>=a[0]&&x<=b[0])||(x<=a[0]&&x>=b[0])){ if(b[0]===a[0]) return a[1]; return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]); } } return NaN; }
+
+/* ================= calculator module ================= */
+/* ---------- shared process-engineering helpers ---------- */
+const G0=9.80665, PI=Math.PI, RG=8.314462;
+/* ASME B36.10M: key, label, OD mm, Sch 40 wall, Sch 80 wall */
+const NPS=[['0.5','½',21.3,2.77,3.73],['0.75','¾',26.7,2.87,3.91],['1','1',33.4,3.38,4.55],['1.5','1½',48.3,3.68,5.08],['2','2',60.3,3.91,5.54],['3','3',88.9,5.49,7.62],['4','4',114.3,6.02,8.56],['6','6',168.3,7.11,10.97],['8','8',219.1,8.18,12.70],['10','10',273.0,9.27,15.09],['12','12',323.8,10.31,17.48],['14','14',355.6,11.13,19.05],['16','16',406.4,12.70,21.44],['18','18',457,14.27,23.83],['20','20',508,15.09,26.19],['24','24',610,17.48,30.96]];
+const npsRow=k=>NPS.find(r=>r[0]===String(k));
+const npsID=(k,sch)=>{const r=npsRow(k); return r?+(r[2]-2*r[sch==='80'?4:3]).toFixed(2):NaN};
+const npsOpts=()=>NPS.map(r=>[r[0],'NPS '+r[1]+' ('+r[2]+' mm OD)']);
+/* Darcy friction factor: 64/Re laminar, Colebrook-White turbulent, linear blend 2000-4000 */
+function fric(Re,rr){ if(!(Re>0)) return NaN; if(Re<2000) return 64/Re;
+  const tur=R=>{let f=0.02; for(let i=0;i<40;i++) f=1/Math.pow(-2*Math.log10(rr/3.7+2.51/(R*Math.sqrt(f))),2); return f};
+  if(Re>=4000) return tur(Re); const a=64/2000,b=tur(4000); return a+(b-a)*(Re-2000)/2000; }
+function bisect(f,a,b,n=70){ let fa=f(a),fb=f(b); if(!Number.isFinite(fa)||!Number.isFinite(fb)||fa*fb>0) return NaN; for(let i=0;i<n;i++){const m=(a+b)/2,fm=f(m); if(fa*fm<=0){b=m;fb=fm}else{a=m;fa=fm}} return (a+b)/2; }
+const pws=t=>0.61094*Math.exp(17.625*t/(t+243.04)); /* saturation pressure of water, kPa (Magnus) */
+const okN=(...a)=>a.every(v=>Number.isFinite(v));
+const pos=(...a)=>a.every(v=>Number.isFinite(v)&&v>0);
+/* ---------- drawing helpers ---------- */
+const ln=(x1,y1,x2,y2,col,w=1,ex='')=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${col}" stroke-width="${w}" ${ex}/>`;
+const rc=(x,y,w,h,fill,stroke='none',ex='')=>`<rect x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" width="${Math.max(0,+w).toFixed(1)}" height="${Math.max(0,+h).toFixed(1)}" fill="${fill}" stroke="${stroke}" ${ex}/>`;
+const tx=(x,y,t,C,o={})=>T((+x).toFixed(1),(+y).toFixed(1),t,`text-anchor="${o.a||'start'}" font-size="${o.s||10.5}"${o.b?' font-weight="700"':''} ${o.m?MONO:''} fill="${o.c||C.ink}"`+(o.halo?` stroke="${C.paper}" stroke-width="3" paint-order="stroke"`:''));
+/* animated dots travelling from (x1,y1) to (x2,y2) */
+function dots(x1,y1,x2,y2,n,col,dur,print,r=3){ let g=''; dur=clamp(dur,0.5,14);
+  for(let i=0;i<n;i++){ const p=(i+0.5)/n, b=(-dur*i/n).toFixed(2);
+    g+=`<circle cx="${(print?x1+(x2-x1)*p:x1).toFixed(1)}" cy="${(print?y1+(y2-y1)*p:y1).toFixed(1)}" r="${r}" fill="${col}">`+(print?'':`<animate attributeName="cx" from="${x1}" to="${x2}" dur="${dur.toFixed(2)}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="cy" from="${y1}" to="${y2}" dur="${dur.toFixed(2)}s" begin="${b}s" repeatCount="indefinite"/>`)+'</circle>'; }
+  return g; }
+/* small plot frame for custom figures: returns grid markup and scale functions */
+function frame(x0,y0,x1,y1,xmin,xmax,ymin,ymax,C,o={}){
+  const X=v=>x0+(v-xmin)/(xmax-xmin)*(x1-x0), Y=v=>y1-(v-ymin)/(ymax-ymin)*(y1-y0); let g='';
+  const xs=niceStep(xmax-xmin,o.nx||5), ys=niceStep(ymax-ymin,o.ny||5), dp=s=>s<0.01?3:s<0.1?2:s<1?1:0;
+  for(let t=Math.ceil(xmin/xs-1e-9)*xs,n_=0;t<=xmax+xs*1e-6&&n_<60;t+=xs,n_++) g+=ln(X(t),y0,X(t),y1+4,C.rule)+tx(X(t),y1+15,(+t.toFixed(8)).toFixed(dp(xs)),C,{a:'middle',s:9.5,m:1,c:C.ink2});
+  for(let t=Math.ceil(ymin/ys-1e-9)*ys,n_=0;t<=ymax+ys*1e-6&&n_<60;t+=ys,n_++) g+=ln(x0-4,Y(t),x1,Y(t),C.rule)+tx(x0-7,Y(t)+3.5,(+t.toFixed(8)).toFixed(dp(ys)),C,{a:'end',s:9.5,m:1,c:C.ink2});
+  g+=ln(x0,y0,x0,y1,C.ink)+ln(x0,y1,x1,y1,C.ink);
+  if(o.xl) g+=tx((x0+x1)/2,y1+30,o.xl,C,{a:'middle',s:10,c:C.ink2});
+  if(o.yl) g+=`<text transform="translate(${x0-(o.yo||38)} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle" font-size="10" fill="${C.ink2}">${o.yl}</text>`;
+  return {g,X,Y,ix:px=>xmin+(px-x0)/(x1-x0)*(xmax-xmin),iy:py=>ymin+(y1-py)/(y1-y0)*(ymax-ymin),x0,x1,y0,y1};
+}
+const pathOf=(pts,X,Y)=>pts.filter(p=>okN(p[0],p[1])).map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* 5 · Shell & Tube Heat Exchanger (LMTD & area sizing — TEMA) */
+const USV={ww:['Water – water',800,1500,1100],sw:['Steam – water',1500,4000,2500],low:['Light organics – water',350,900,500],how:['Heavy oil – water',60,300,150],gw:['Gas – water',20,300,100],oo:['Light oil – light oil',100,400,250],hh:['Heavy oil – heavy oil',50,300,120],cw:['Condensing organic vapour – water',700,1000,800],sr:['Steam – light organics (reboiler)',900,1200,1000],custom:['Custom',null]};
+const FOUL=[['Cooling tower water, treated','0.00018 – 0.00035'],['Sea water','0.00009 – 0.00018'],['Boiler feed water','0.00009 – 0.00018'],['Steam, oil-free','0.00009'],['Light hydrocarbon liquids','0.00018'],['Crude oil','0.00035 – 0.0007'],['Heavy fuel oil','0.0009'],['Natural gas','0.00018 – 0.00035'],['Lean amine / glycol','0.00035']];
+const ARR={counter:['Pure counter-current (1 shell, 1 tube pass)',0],co:['Co-current',0],s1:['1 shell pass, 2 or more tube passes (TEMA E)',1],s2:['2 shells in series, 4 or more tube passes',2],s3:['3 shells in series',3]};
+const TC={tri:{1:[0.319,2.142],2:[0.249,2.207],4:[0.175,2.285],6:[0.0743,2.499],8:[0.0365,2.675]},sq:{1:[0.215,2.207],2:[0.156,2.291],4:[0.158,2.263],6:[0.0402,2.617],8:[0.0331,2.643]}};
+const HEAD={fixed:['Fixed tubesheet (BEM)',d=>10+0.01*d],u:['U-tube (BEU)',d=>10+0.01*d],split:['Split-ring floating head (AES)',d=>44+0.027*d],pull:['Pull-through floating head (AET)',d=>86+0.009*d]};
+function Fcorr(R,P,N){ if(!(P>0&&P<1)||!(R>0)) return NaN; let P1; const one=Math.abs(R-1)<1e-6;
+  if(one) P1=P/(N-N*P+P); else { const q=(1-P*R)/(1-P); if(!(q>0)) return NaN; const X=Math.pow(q,1/N); P1=(X-1)/(X-R); }
+  const S=Math.sqrt(R*R+1), a=one?(2-P1*(2-S))/(2-P1*(2+S)):(2-P1*(R+1-S))/(2-P1*(R+1+S)); if(!(a>0)) return NaN;
+  const F=one?S*P1/((1-P1)*Math.log(a)):S*Math.log((1-P1)/(1-P1*R))/((R-1)*Math.log(a)); return F>0&&F<=1.0001?Math.min(F,1):NaN; }
+const M={
+  key:'proc.sthx', file:'Shell_Tube_Heat_Exchanger_LMTD_Area', title:'Shell & Tube Heat Exchanger (LMTD & Area Sizing)',
+  eyebrow:'Calculation sheet · Heat transfer · LMTD method / TEMA', sub:'Heat duty and balancing flow, log-mean temperature difference with multi-pass correction factor F, fouled overall coefficient, required area, tube count, bundle and shell diameter',
+  item:'Exchanger', tag0:'E-101', descL:'Service', descPh:'e.g. Lean oil cooler', disc:'Process',
+  hint:'Drag the copper handles on the temperature profile to move the hot and cold outlet temperatures. Inputs are kept in this browser.',
+  sec1:'Streams, heat transfer and bundle',
+  groups:[[
+    {lg:'Hot stream',f:[{id:'Wh',l:'Flow (kg/h)',t:'n',d:60000,min:0},{id:'cph',l:'Specific heat (kJ/kg·K)',t:'n',d:2.2,min:0},{id:'Thi',l:'Inlet temperature (°C)',t:'n',d:120},{id:'Tho',l:'Outlet temperature (°C)',t:'n',d:60}]},
+    {lg:'Cold stream',f:[{id:'cpc',l:'Specific heat (kJ/kg·K)',t:'n',d:4.18,min:0},{id:'roWc',l:'Flow from heat balance',t:'ro',v:r=>fn(r.Wc,0)+' kg/h'},{id:'tci',l:'Inlet temperature (°C)',t:'n',d:32},{id:'tco',l:'Outlet temperature (°C)',t:'n',d:45}]},
+    {lg:'Arrangement',f:[{id:'arr',l:'Flow arrangement',t:'s',o:Object.entries(ARR).map(([k,v])=>[k,v[0]]),d:'s1',w:1},{id:'tside',l:'Tube-side fluid',t:'s',o:[['cold','Cold stream in tubes'],['hot','Hot stream in tubes']],d:'cold'},{id:'rhot',l:'Tube-side density (kg/m³)',t:'n',d:993,min:0}]}],
+   [{lg:'Heat transfer',f:[{id:'svc',l:'Service (typical U)',t:'s',o:Object.entries(USV).map(([k,v])=>[k,v[0]]),d:'low',w:1,on:v=>USV[v]&&USV[v][3]!=null?{U:USV[v][3]}:null},{id:'U',l:'Clean overall coefficient U (W/m²·K)',t:'n',d:500,min:0,pre:'svc',w:1},
+      {id:'Rfh',l:'Hot-side fouling (m²·K/W)',t:'n',d:0.00018,min:0},{id:'Rfc',l:'Cold-side fouling (m²·K/W)',t:'n',d:0.00035,min:0},{id:'od',l:'Area overdesign (%)',t:'n',d:10,min:0,w:1}]},
+    {lg:'Tube bundle',f:[{id:'dox',l:'Tube outside diameter',t:'s',o:[['15.875','⅝ in (15.88 mm)'],['19.05','¾ in (19.05 mm)'],['25.4','1 in (25.4 mm)'],['31.75','1¼ in (31.75 mm)']],d:'19.05'},{id:'tw',l:'Tube wall (mm)',t:'n',d:2.11,min:0},
+      {id:'Lt',l:'Tube length (m)',t:'n',d:6.096,min:0},{id:'np',l:'Tube passes',t:'s',o:[['1','1'],['2','2'],['4','4'],['6','6'],['8','8']],d:'2'},
+      {id:'lay',l:'Tube layout (pitch 1.25 d<sub>o</sub>)',t:'s',o:[['tri','Triangular 30°'],['sq','Square 90°']],d:'tri'},{id:'hd',l:'Rear head / bundle',t:'s',o:Object.entries(HEAD).map(([k,v])=>[k,v[0]]),d:'split'}]},
+    {lg:'Result',f:[{id:'roQ',l:'Duty',t:'ro',v:r=>fn(r.Q,0)+' kW'},{id:'roF',l:'LMTD × F',t:'ro',v:r=>fx(r.lmtd,1)+' × '+fx(r.F,3)},{id:'roA',l:'Area with overdesign',t:'ro',v:r=>fx(r.Ad,1)+' m²'},{id:'roN',l:'Tubes / shell ID',t:'ro',v:r=>fn(r.Nt,0)+' / '+fn(r.Ds,0)+' mm'}]}]],
+  compute(o){ const Q=o.Wh*o.cph*(o.Thi-o.Tho)/3600, Wc=Q*3600/(o.cpc*(o.tco-o.tci)), co=o.arr==='co', N=(ARR[o.arr]||[0,0])[1];
+    const d1=co?o.Thi-o.tci:o.Thi-o.tco, d2=co?o.Tho-o.tco:o.Tho-o.tci, lmtd=d1>0&&d2>0?(Math.abs(d1-d2)<1e-9?d1:(d1-d2)/Math.log(d1/d2)):NaN;
+    const R=(o.Thi-o.Tho)/(o.tco-o.tci), P=(o.tco-o.tci)/(o.Thi-o.tci), F=N?Fcorr(R,P,N):1, Ud=1/(1/o.U+o.Rfh+o.Rfc), mtd=F*lmtd, A=Q*1000/(Ud*mtd), Ad=A*(1+o.od/100);
+    const dO=parseFloat(o.dox), np=parseInt(o.np,10)||1, a1=PI*dO/1000*o.Lt, Nt=Math.ceil(Ad/a1/np)*np, k=(TC[o.lay]||TC.tri)[np]||TC.tri[2], Db=dO*Math.pow(Nt/k[0],1/k[1]), Ds=Db+(HEAD[o.hd]||HEAD.fixed)[1](Db);
+    const di=dO-2*o.tw, vt=(o.tside==='hot'?o.Wh:Wc)/3600/(o.rhot*(Nt/np)*PI*di*di/4e6), LD=o.Lt*1000/Ds, shells=Math.max(N,1);
+    const temps=o.Thi>o.Tho&&o.tco>o.tci&&o.Thi>o.tci, base=pos(o.Wh,o.cph,o.cpc,o.U,o.Lt,o.rhot)&&di>0&&temps, cross=!co&&o.tco>o.Tho, feas=okN(lmtd,F)&&lmtd>0;
+    const valid=base&&feas&&pos(A,Nt), vbad=vt<0.9||vt>3, state=!base?'inc':!feas?'fail':F<0.75?'fail':(F<0.8||vbad||LD<3||LD>15)?'warn':'ok';
+    return {o,Q,Wc,d1,d2,lmtd,R,P,F,N,Ud,mtd,A,Ad,dO,np,a1,Nt,Db,Ds,di,vt,LD,shells,temps,base,cross,feas,valid,vbad,state,co}; },
+  head(r){ const o=r.o; if(!r.base) return {label:'Exchanger',desig:'Enter the stream data and temperatures',small:'Hot inlet must exceed hot outlet and cold inlet; cold outlet must exceed cold inlet.'};
+    if(!r.feas) return {label:fn(r.Q,0)+' kW',desig:'These temperatures are not achievable in this arrangement',small:r.co?'In co-current flow the cold outlet cannot exceed the hot outlet.':'The temperature cross is too large for the number of shell passes. Add shells in series or use pure counter-current flow.',stamp:'TEMPERATURE CROSS'};
+    return {label:fn(r.Q,0)+' kW · '+(ARR[o.arr]||[''])[0],desig:`${fx(r.Ad,1)} m² · ${fn(r.Nt,0)} tubes · shell ID ${fn(r.Ds,0)} mm`,
+      small:`LMTD ${fx(r.lmtd,1)} K × F ${fx(r.F,3)} = ${fx(r.mtd,1)} K · U fouled ${fx(r.Ud,0)} W/m²·K · cold flow ${fn(r.Wc,0)} kg/h`,stamp:r.F<0.75?'F BELOW 0.75':r.F<0.8?'F LOW':r.vbad?'CHECK TUBE VELOCITY':r.state==='warn'?'CHECK L/D':'SIZED'}; },
+  kpis(r){ const o=r.o; if(!r.valid) return [['Duty',fn(r.Q,0)+' kW',''],['LMTD',fx(r.lmtd,1)+' K',''],['Correction factor F',fx(r.F,3),''],['Area','–','']];
+    return [['Heat duty',fn(r.Q,0)+' kW',fx(r.Q*3412.14/1e6,2)+' MMBtu/h'],['LMTD',fx(r.lmtd,1)+' K','ΔT₁ '+fx(r.d1,1)+' · ΔT₂ '+fx(r.d2,1)],['Correction factor F',fx(r.F,3),chip(r.F<0.75?'bad':r.F<0.8?'warn':'ok','R '+fx(r.R,2)+' · P '+fx(r.P,2))],['Fouled U',fx(r.Ud,0)+' W/m²·K','clean '+sig(o.U,4)],
+      ['Required area',fx(r.A,1)+' m²','with '+sig(o.od,3)+' %: '+fx(r.Ad,1)+' m²'],['Tubes',fn(r.Nt,0),sig(r.dO,4)+' mm × '+sig(o.Lt,4)+' m, '+r.np+' pass'],['Shell inside diameter',fn(r.Ds,0)+' mm',chip(r.LD<3||r.LD>15?'warn':'ok','L/D '+fx(r.LD,1))],['Tube-side velocity',fx(r.vt,2)+' m/s',chip(r.vbad?'warn':'ok','liquid 0.9–3 m/s')]]; },
+  fig:{title:'Exchanger, temperature profile and bundle',sub:'Stream temperatures against duty, with the tube layout drawn to proportion',hint:'Drag the hot-outlet and cold-outlet handles. As the cold outlet approaches or passes the hot outlet, the correction factor F collapses.',
+    sliders:[{f:'U',l:'Clean overall coefficient',min:20,max:4000,log:1,fmt:v=>fn(v,0)+' W/m²·K'},{f:'Wh',l:'Hot flow',min:500,max:2e6,log:1,fmt:v=>fn(v,0)+' kg/h'},{f:'Lt',l:'Tube length',min:1.5,max:9,step:0.1,fmt:v=>fx(v,2)+' m'}],
+    F:null,lo:0,hi:130,
+    draw(r,C,print){ const W=880,H=450,o=r.o; let g=svgOpen(W,H,'Shell and tube exchanger sketch, temperature profile and tube bundle section',C); const col=stCol(r.state,C);
+      g+=tx(14,22,'Exchanger',C,{b:1,s:11.5});
+      /* exchanger body */
+      const sx=150,sy=58,sw=520,sh=76, tf=o.tside==='hot'?C.hot:C.cold, sf=o.tside==='hot'?C.cold:C.hot;
+      g+=rc(sx,sy,sw,sh,C.field,C.ink,'stroke-width="2.2" rx="6"')+rc(sx-58,sy-4,58,sh+8,C.paper,C.ink,'stroke-width="2.2" rx="8"')+rc(sx+sw,sy-4,46,sh+8,C.paper,C.ink,'stroke-width="2.2" rx="14"');
+      for(let i=0;i<6;i++){ const y=sy+10+i*(sh-20)/5; g+=ln(sx,y,sx+sw,y,tf,1.6,'opacity=".8"'); }
+      if(r.np>1) g+=ln(sx-58,sy+sh/2,sx,sy+sh/2,C.ink,2);
+      for(let i=1;i<6;i++){ const x=sx+i*sw/6; g+=ln(x,i%2?sy:sy+sh*0.28,x,i%2?sy+sh*0.72:sy+sh,C.ink2,1.4); }
+      const noz=(x,y,up,c,lab,val,an)=>ln(x,y,x,y+(up?-22:22),c,7)+tx(x+(an==='end'?-8:8),y+(up?-12:20),lab,C,{a:an,s:9.5,c:C.ink2})+tx(x+(an==='end'?-8:8),y+(up?-24:32),val,C,{a:an,s:11,m:1,b:1,c});
+      const tIn=o.tside==='hot'?o.Thi:o.tci, tOut=o.tside==='hot'?o.Tho:o.tco, sIn=o.tside==='hot'?o.tci:o.Thi, sOut=o.tside==='hot'?o.tco:o.Tho;
+      g+=noz(sx-30,sy-4,true,tf,'tube in',fx(tIn,0)+' °C','end')+noz(r.np>1?sx-30:sx+sw+24,sy+sh+4,false,tf,'tube out',fx(tOut,0)+' °C',r.np>1?'end':'start');
+      g+=noz(sx+sw-40,sy,true,sf,'shell in',fx(sIn,0)+' °C','start')+noz(sx+40,sy+sh,false,sf,'shell out',fx(sOut,0)+' °C','start');
+      g+=tx(sx+sw/2,sy+sh+22,r.valid?`${r.shells>1?r.shells+' shells in series · ':''}${fn(r.Nt,0)} tubes · ${r.np} pass${r.np>1?'es':''} · ${fx(r.Ad,1)} m²`:'',C,{a:'middle',s:11,m:1,b:1});
+      g+=tx(820,sy+20,'Duty',C,{a:'end',s:9.5,c:C.ink2})+tx(820,sy+36,fn(r.Q,0)+' kW',C,{a:'end',s:13,m:1,b:1})+tx(820,sy+58,'LMTD × F',C,{a:'end',s:9.5,c:C.ink2})+tx(820,sy+74,okN(r.mtd)?fx(r.mtd,1)+' K':'–',C,{a:'end',s:13,m:1,b:1,c:col});
+      /* temperature profile */
+      g+=tx(14,206,'Temperature against duty',C,{b:1,s:11.5});
+      if(!this.dragging){ const lo=Math.min(o.tci,o.Tho,o.tco,o.Thi), hi=Math.max(o.Thi,o.tco,o.tci,o.Tho), sp=Math.max(hi-lo,5); this.lo=lo-sp*0.12; this.hi=hi+sp*0.12; }
+      const F=frame(70,222,520,400,0,100,this.lo,this.hi,C,{xl:'Heat transferred (%)',yl:'Temperature (°C)',yo:42}); this.F=F; g+=F.g;
+      const cA=r.co?o.tci:o.tco, cB=r.co?o.tco:o.tci;
+      g+=`<path d="M${F.X(0)} ${F.Y(o.Thi)}L${F.X(100)} ${F.Y(o.Tho)}L${F.X(100)} ${F.Y(cB)}L${F.X(0)} ${F.Y(cA)}Z" fill="${col}" opacity=".10"/>`;
+      g+=ln(F.X(0),F.Y(o.Thi),F.X(100),F.Y(o.Tho),C.hot,2.8)+ln(F.X(0),F.Y(cA),F.X(100),F.Y(cB),C.cold,2.8);
+      g+=arrow(F.X(46),F.Y(lerp(o.Thi,o.Tho,0.46)),F.X(54),F.Y(lerp(o.Thi,o.Tho,0.54)),C.hot,2.4,9)+(r.co?arrow(F.X(46),F.Y(lerp(cA,cB,0.46)),F.X(54),F.Y(lerp(cA,cB,0.54)),C.cold,2.4,9):arrow(F.X(54),F.Y(lerp(cA,cB,0.54)),F.X(46),F.Y(lerp(cA,cB,0.46)),C.cold,2.4,9));
+      g+=tx(F.X(0)+6,F.Y(o.Thi)-7,'hot in '+fx(o.Thi,0),C,{s:10,m:1,c:C.hot,halo:1})+tx(F.X(100)-20,F.Y(o.Tho)+16,'hot out '+fx(o.Tho,0),C,{a:'end',s:10,m:1,c:C.hot,halo:1});
+      g+=tx(F.X(0)+(r.co?6:22),F.Y(cA)-8,(r.co?'cold in ':'cold out ')+fx(cA,0),C,{s:10,m:1,c:C.cold,halo:1})+tx(F.X(100)-(r.co?22:6),F.Y(cB)-8,(r.co?'cold out ':'cold in ')+fx(cB,0),C,{a:'end',s:10,m:1,c:C.cold,halo:1});
+      if(r.cross&&!r.co) g+=tx(F.X(50),F.y0+12,'temperature cross: cold outlet above hot outlet',C,{a:'middle',s:10,c:C.bad,b:1,halo:1});
+      g+=hdl('Tho',F.X(100),F.Y(o.Tho),C,'v',print)+hdl('tco',r.co?F.X(100):F.X(0),F.Y(o.tco),C,'v',print);
+      /* bundle section */
+      g+=ln(548,206,548,430,C.rule)+tx(566,206,'Bundle section',C,{b:1,s:11.5});
+      const cx=712,cy=318,rs=92; g+=`<circle cx="${cx}" cy="${cy}" r="${rs}" fill="${C.field}" stroke="${C.ink}" stroke-width="3"/>`;
+      if(r.valid){ const rb=rs*r.Db/r.Ds, pt=1.25*r.dO*rs/(r.Ds/2), big=r.Nt>900, p=big?pt*Math.sqrt(r.Nt/900):pt, rd=Math.max(0.9,(big?p/1.25:r.dO*rs/(r.Ds/2))/2), tri=o.lay!=='sq', dy=tri?p*0.866:p; let n=0, cs='';
+        for(let j=-Math.ceil(rb/dy);j<=Math.ceil(rb/dy);j++){ const y=j*dy, off=tri&&(j&1)?p/2:0; for(let i=-Math.ceil(rb/p)-1;i<=Math.ceil(rb/p)+1;i++){ const x=i*p+off; if(x*x+y*y<=(rb-rd)*(rb-rd)&&n<1400){ if(r.np>1&&Math.abs(y)<p*0.45) continue; cs+=`<circle cx="${(cx+x).toFixed(1)}" cy="${(cy+y).toFixed(1)}" r="${rd.toFixed(2)}"/>`; n++; } } }
+        g+=`<circle cx="${cx}" cy="${cy}" r="${rb.toFixed(1)}" fill="none" stroke="${C.ink2}" stroke-dasharray="4 3"/><g fill="${C.paper}" stroke="${tf}" stroke-width="${rd>2?1.3:0.8}">${cs}</g>`;
+        if(r.np>1) g+=ln(cx-rb,cy,cx+rb,cy,C.ink,1.6);
+        g+=tx(cx,cy+rs+18,`shell ${fn(r.Ds,0)} mm · bundle ${fn(r.Db,0)} mm`,C,{a:'middle',s:10.5,m:1})+tx(cx,cy+rs+33,`${o.lay==='sq'?'square':'triangular'} pitch ${fx(1.25*r.dO,1)} mm`+(big?' · representative tubes shown':''),C,{a:'middle',s:9.5,c:C.ink2}); }
+      return g+'</svg>'; },
+    drag(name,x,y,r){ const o=r.o, t=this.F?this.F.iy(y):NaN; if(!okN(t)) return null; return name==='Tho'?{Tho:+clamp(t,o.tci+0.5,o.Thi-0.5).toFixed(1)}:{tco:+clamp(t,o.tci+0.5,o.Thi-0.5).toFixed(1)}; }
+  },
+  charts(r){ if(!r.base||!okN(r.R,r.P)||!(r.R>0)) return []; const o=r.o, Fx=(N,p)=>{const f=Fcorr(r.R,p,N); return okN(f)&&f>=0.3?f:NaN};
+    const cs=[{title:'Correction factor F against thermal effectiveness P',sub:'At capacity ratio R = '+fx(r.R,2),cfg:{aria:'LMTD correction factor against P',xmin:0,xmax:1,ymin:0.5,ymax:1.02,xl:'P = (t₂ − t₁) / (T₁ − t₁)',yl:'Correction factor F',np:400,
+        series:[{name:'1 shell pass',c:r.N<=1?'copper':'steel',f:p=>Fx(1,p)},{name:'2 shells in series',c:r.N===2?'copper':'teal',dash:r.N!==2,f:p=>Fx(2,p)},{name:'3 shells in series',c:r.N===3?'copper':'violet',dash:r.N!==3,f:p=>Fx(3,p)}],hl:[{y:0.8,c:'warn',label:'F = 0.8 design minimum'},{y:0.75,c:'bad',label:'F = 0.75 limit'}],
+        marks:r.N&&okN(r.F)?[{x:r.P,y:r.F,c:r.F<0.75?'bad':r.F<0.8?'warn':'ok',label:'F '+fx(r.F,3)}]:[],vl:[{x:r.P,label:'P = '+fx(r.P,3)}],xfmt:x=>'P '+fx(x,3),yfmt:y=>fx(y,3)},
+        note:'Each curve drops off a cliff as P rises: a small change in outlet temperature there causes a large change in area. Keep F above 0.8 by adding shells in series.'}];
+    if(r.valid) cs.push({title:'Required area against overall coefficient',sub:'Fouling resistances held constant',cfg:{aria:'Area against clean overall heat transfer coefficient',xmin:Math.max(20,o.U*0.25),xmax:o.U*3,xlog:true,ylog:true,xl:'Clean overall coefficient U (W/m²·K)',yl:'Area with overdesign (m²)',
+        series:[{name:'Area',c:'teal',f:u=>r.Q*1000/((1/(1/u+o.Rfh+o.Rfc))*r.mtd)*(1+o.od/100)}],marks:[{x:o.U,y:r.Ad,c:'ok',label:fx(r.Ad,1)+' m²'}],xfmt:x=>'U '+fn(x,0),yfmt:y=>fx(y,1)+' m²'},
+        note:'At high clean coefficients the fouling resistances dominate and extra U buys little area.'});
+    return cs; },
+  work(r){ if(!r.base) return [{h:'Thermal design',s:'',rows:[['Status','','–','Complete the inputs']]}]; const o=r.o;
+    const a=[{h:'Heat balance and temperature difference',s:(ARR[o.arr]||[''])[0],rows:[
+      ['Duty Q','W<sub>h</sub> · c<sub>p,h</sub> · (T₁ − T₂)',fn(r.Q,1)+' kW',''],['Cold flow','Q / (c<sub>p,c</sub> · (t₂ − t₁))',fn(r.Wc,0)+' kg/h',''],
+      ['Terminal differences',r.co?'T₁ − t₁ ; T₂ − t₂':'T₁ − t₂ ; T₂ − t₁',fx(r.d1,1)+' ; '+fx(r.d2,1)+' K',''],['LMTD','(ΔT₁ − ΔT₂) / ln(ΔT₁/ΔT₂)',fx(r.lmtd,2)+' K',r.co?'Co-current':'Counter-current basis'],
+      ['R ; P','(T₁ − T₂)/(t₂ − t₁) ; (t₂ − t₁)/(T₁ − t₁)',fx(r.R,3)+' ; '+fx(r.P,3),''],['Correction factor F',r.N?'Bowman–Mueller–Nagle, '+r.N+' shell'+(r.N>1?'s':''):'not applicable',fx(r.F,4),chip(!okN(r.F)||r.F<0.75?'bad':r.F<0.8?'warn':'ok',!okN(r.F)?'infeasible':r.F<0.8?'low':'acceptable')],
+      ['Effective mean ΔT','F · LMTD',fx(r.mtd,2)+' K','','tot']]}];
+    if(r.valid) a.push({h:'Area and bundle',s:'Tube count by Kern/Coulson bundle constants',rows:[
+      ['Fouled coefficient U<sub>d</sub>','1 / (1/U + R<sub>f,h</sub> + R<sub>f,c</sub>)',fx(r.Ud,1)+' W/m²·K','Fouling takes '+fx((1-r.Ud/o.U)*100,0)+' % of U'],['Required area A','Q / (U<sub>d</sub> · F · LMTD)',fx(r.A,2)+' m²',''],
+      ['Design area','A · (1 + overdesign)',fx(r.Ad,2)+' m²',sig(o.od,3)+' %','tot'],['Area per tube','π · d<sub>o</sub> · L',fx(r.a1,4)+' m²','d<sub>o</sub> '+sig(r.dO,4)+' mm, L '+sig(o.Lt,4)+' m'],
+      ['Number of tubes','A / (π · d<sub>o</sub> · L), rounded up',fn(r.Nt,0),'Multiple of '+r.np+' passes'+(r.shells>1?'; total across '+r.shells+' shells':'')],['Bundle diameter','d<sub>o</sub> · (N<sub>t</sub>/K₁)<sup>1/n₁</sup>',fn(r.Db,0)+' mm','Per shell if tubes are split equally: '+fn(r.dO*Math.pow(r.Nt/r.shells/((TC[o.lay]||TC.tri)[r.np]||TC.tri[2])[0],1/((TC[o.lay]||TC.tri)[r.np]||TC.tri[2])[1]),0)+' mm'],
+      ['Shell inside diameter','bundle + clearance',fn(r.Ds,0)+' mm',(HEAD[o.hd]||HEAD.fixed)[0]],['Tube-side velocity','W / (ρ · (N<sub>t</sub>/passes) · π d<sub>i</sub>²/4)',fx(r.vt,2)+' m/s','d<sub>i</sub> '+fx(r.di,2)+' mm'],['Length to shell diameter','L / D<sub>s</sub>',fx(r.LD,1),'Typical 5 to 10']]});
+    return a; },
+  flags(r){ const f=[], o=r.o; if(!r.base){ f.push(['','Enter flows, specific heats, temperatures, U and tube data. Hot inlet must exceed hot outlet and cold inlet; cold outlet must exceed cold inlet.']); return f; }
+    if(!r.feas){ f.push(['bad',r.co?'<b>Not achievable in co-current flow:</b> the cold outlet cannot be hotter than the hot outlet.':'<b>Temperature cross too large for this arrangement.</b> The correction factor is undefined. Use more shells in series or pure counter-current flow.']); return f; }
+    if(r.F<0.75) f.push(['bad',`<b>F = ${fx(r.F,3)} is below 0.75.</b> The design sits on the steep part of the F curve and is thermally unstable. Add a shell in series.`]);
+    else if(r.F<0.8) f.push(['',`F = ${fx(r.F,3)} is below the usual 0.8 minimum. Consider another shell in series.`]);
+    else f.push(['good',`<b>Correction factor F = ${fx(r.F,3)}; effective mean temperature difference ${fx(r.mtd,1)} K.</b>`]);
+    if(r.cross&&!r.co&&r.N) f.push(['info','Temperature cross present (cold outlet above hot outlet). A single 1-2 shell handles only a small cross.']);
+    if(r.vt<0.9) f.push(['',`Tube-side velocity ${fx(r.vt,2)} m/s is low for a liquid; fouling rises below about 0.9 m/s. Increase the number of tube passes.`]);
+    if(r.vt>3) f.push(['',`Tube-side velocity ${fx(r.vt,2)} m/s is high for a liquid; check erosion and pressure drop, or reduce the tube passes. (Gases run 10 to 30 m/s.)`]);
+    if(r.LD<3||r.LD>15) f.push(['',`Tube length to shell diameter ratio is ${fx(r.LD,1)}; the economic range is usually 5 to 10.`]);
+    if(r.shells>1) f.push(['info',`The tube count is the total for ${r.shells} shells in series; divide it between the shells.`]);
+    f.push(['info','Preliminary sizing from an assumed overall coefficient. Film coefficients, pressure drops, baffle design and vibration are checked by rating software (HTRI, Aspen EDR) against TEMA.']);
+    return f; },
+  basis:['Q = W · c<sub>p</sub> · ΔT &nbsp;·&nbsp; LMTD = (ΔT₁ − ΔT₂) / ln(ΔT₁/ΔT₂)','F for N shell passes, 2N or more tube passes: Bowman, Mueller and Nagle (1940), via R = (T₁ − T₂)/(t₂ − t₁) and P = (t₂ − t₁)/(T₁ − t₁)','1/U<sub>d</sub> = 1/U<sub>clean</sub> + R<sub>f,hot</sub> + R<sub>f,cold</sub> &nbsp;·&nbsp; A = Q / (U<sub>d</sub> · F · LMTD)','N<sub>t</sub> = A / (π · d<sub>o</sub> · L) &nbsp;·&nbsp; bundle D<sub>b</sub> = d<sub>o</sub> · (N<sub>t</sub> / K₁)<sup>1/n₁</sup> for pitch 1.25 d<sub>o</sub>'],
+  notes:['<b>U values</b> are typical ranges for preliminary sizing; the fouling resistances are added to the clean value entered.','<b>Constant specific heats</b> and no phase change inside the temperature range are assumed. For condensers and vaporisers, zone the duty.','<b>Bundle constants</b> K₁ and n₁ are for 1.25 pitch ratio (Coulson &amp; Richardson, vol. 6). Clearances between bundle and shell are indicative for each rear-head type.','<b>Tube-side velocity</b> uses the density entered for the tube-side fluid.'],
+  sched:{tab:'Exchanger list',title:'Heat Exchanger Sizing Summary',cols:[['Duty (kW)',1],['T hot (°C)'],['T cold (°C)'],['LMTD (K)',1],['F',1],['U<sub>d</sub> (W/m²·K)',1],['Area (m²)',1],['Tubes',1],['Shell ID (mm)',1],['v tube (m/s)',1]],
+    row(r){ if(!r.valid) return Array(10).fill('–'); const o=r.o; return [fn(r.Q,0),fx(o.Thi,0)+' → '+fx(o.Tho,0),fx(o.tci,0)+' → '+fx(o.tco,0),fx(r.lmtd,1),fx(r.F,3),fx(r.Ud,0),'<b>'+fx(r.Ad,1)+'</b>',fn(r.Nt,0),fn(r.Ds,0),fx(r.vt,2)]}},
+  db:{title:'Overall Coefficients, Fouling and Bundle Constants',sub:'Click a service to load its typical overall coefficient',foot:'Overall coefficients after Coulson & Richardson vol. 6 and Perry; fouling resistances after TEMA. Typical values for preliminary sizing only.',tables:[
+    {t:'Typical overall coefficients',s:'Shell and tube, W/m²·K',col:0,cols:[['Service'],['Low',1],['High',1],['Adopted',1]],rows:Object.entries(USV).filter(([k,v])=>v[3]!=null).map(([k,v])=>[k,v[0],v[1],v[2],v[3]]),sel:o=>o.svc,apply:k=>({svc:k,U:USV[k][3]})},
+    {t:'Fouling resistances',s:'m²·K/W',col:1,cols:[['Fluid'],['R<sub>f</sub>',1]],rows:FOUL.map((q,i)=>['f'+i,q[0],q[1]])},
+    {t:'Bundle constants',s:'D<sub>b</sub> = d<sub>o</sub>(N<sub>t</sub>/K₁)<sup>1/n₁</sup>, pitch 1.25 d<sub>o</sub>',col:1,cols:[['Passes'],['Tri K₁',1],['Tri n₁',1],['Sq K₁',1],['Sq n₁',1]],rows:[1,2,4,6,8].map(p=>['p'+p,p,TC.tri[p][0],TC.tri[p][1],TC.sq[p][0],TC.sq[p][1]])}]},
+  copy(r){ if(!r.valid) return ['Inputs incomplete or not feasible']; const o=r.o; return [`Hot ${o.Wh} kg/h, ${o.Thi} to ${o.Tho} C; cold ${fn(r.Wc,0)} kg/h, ${o.tci} to ${o.tco} C`,`Duty ${fn(r.Q,1)} kW; LMTD ${fx(r.lmtd,2)} K; F ${fx(r.F,4)} (R ${fx(r.R,3)}, P ${fx(r.P,3)})`,`U clean ${o.U}, fouled ${fx(r.Ud,1)} W/m2K; area ${fx(r.A,2)} m2; with overdesign ${fx(r.Ad,2)} m2`,`${fn(r.Nt,0)} tubes ${r.dO} mm x ${o.Lt} m, ${r.np} passes; bundle ${fn(r.Db,0)} mm; shell ID ${fn(r.Ds,0)} mm; tube velocity ${fx(r.vt,2)} m/s`]; }
+};
+
+
+/* ================= shell runtime (LV Cable Sizing template) ================= */
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LS_T=M.key+'.title.v1',LS_C=M.key+'.items.v1',LS_TH=M.key+'.theme',LS_TAB=M.key+'.tab',LS_LOGO='iph.worksheet.logo';
+let toastT; function toast(m){const t=$('toast');t.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>t.textContent='',4000)}
+
+/* ---------- fields ---------- */
+const TITLE=['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const FD={}, CIRC=['tag','desc'], TEXT=new Set(['tag','desc']), DEF={};
+M.groups.forEach(col=>col.forEach(fs=>fs.f.forEach(f=>{
+  if(f.t==='ro') return;
+  if(f.t==='grid'){ for(let r=1;r<=f.rows;r++) f.cols.forEach((c,ci)=>{const id=f.id+'_'+c[0]+r; CIRC.push(id); FD[id]={t:'n'}; DEF[id]=(f.d[r-1]||[])[ci]??0}); return; }
+  CIRC.push(f.id); FD[f.id]=f; DEF[f.id]=f.d; if(f.t==='s'||f.t==='x'||f.t==='pick') TEXT.add(f.id);
+})));
+const FIELDS=[...TITLE,...CIRC];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const EXAMPLE={t_co:'',t_proj:'',t_doc:'',t_rev:'A',t_date:today(),t_status:'For review',t_prep:'',t_chk:'',t_appr:'',t_disc:M.disc||'Process',tag:M.tag0,desc:M.desc0||'',...DEF};
+const pickK=(o,ks)=>Object.fromEntries(ks.map(k=>[k,o[k]]));
+function read(ks){const o={};(ks||FIELDS).forEach(k=>{const el=$(k);if(!el)return;o[k]=(TEXT.has(k)||k.startsWith('t_'))?el.value:(el.value===''?0:parseFloat(el.value)||0)});return o}
+function load(o){Object.keys(o).forEach(k=>{const el=$(k);if(el&&o[k]!=null){el.value=o[k]; if(FD[k]&&FD[k].t==='pick') syncPick(k);}})}
+function syncPick(k){document.querySelectorAll(`[data-pick="${k}"] button`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===$(k).value)))}
+const optList=f=>(typeof f.o==='function'?f.o():f.o);
+function fieldHtml(f){
+  const w=f.w?' wide':'';
+  if(f.t==='ro') return `<div class="f${w}" data-f="${f.id}"><label>${f.l}</label><div class="ro" id="${f.id}"></div></div>`;
+  if(f.t==='s') return `<div class="f${w}" data-f="${f.id}"><label for="${f.id}">${f.l}</label><select id="${f.id}">${optList(f).map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select></div>`;
+  if(f.t==='x') return `<div class="f${w}" data-f="${f.id}"><label for="${f.id}">${f.l}</label><input id="${f.id}" placeholder="${esc(f.ph||'')}"></div>`;
+  if(f.t==='pick') return `<div class="f wide blk" data-f="${f.id}"><label>${f.l}</label><input type="hidden" id="${f.id}"><div class="pick" data-pick="${f.id}">${optList(f).map(o=>`<button type="button" data-v="${esc(o[0])}" aria-pressed="false" title="${esc(o[1])}">${o[2]||''}<span>${esc(o[1])}</span></button>`).join('')}</div></div>`;
+  if(f.t==='grid'){ let h=`<div class="f wide blk" data-f="${f.id}"><label>${f.l}</label><table class="gridin"><thead><tr><th></th>${f.cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>`;
+    for(let r=1;r<=f.rows;r++) h+=`<tr><td>${r}</td>${f.cols.map(c=>`<td><input id="${f.id}_${c[0]}${r}" type="number" step="any" aria-label="${esc(c[1])} row ${r}"></td>`).join('')}</tr>`;
+    return h+'</tbody></table></div>'; }
+  return `<div class="f${w}" data-f="${f.id}"><label for="${f.id}">${f.l}</label><input id="${f.id}" type="number" step="${f.step||'any'}"${f.min!=null?` min="${f.min}"`:''}${f.max!=null?` max="${f.max}"`:''}></div>`;
+}
+function buildInputs(){
+  const tagRow=`<div class="f wide"><label for="tagSel">${esc(M.item)} tag</label>
+    <div class="tagrow"><input id="tag" type="hidden"><select id="tagSel" aria-label="${esc(M.item)} tag"></select><button type="button" id="btnRen" class="noprint" title="Rename this tag">Rename</button><button type="button" id="btnNew" class="noprint" title="Add a new ${esc(M.item.toLowerCase())}">+ New</button></div>
+    <div class="tagedit noprint" id="tagEd" hidden><input id="tagEdit" aria-label="Tag name" placeholder="New tag" maxlength="40"><button type="button" id="tagOk" class="pri">Add</button><button type="button" id="tagCancel">Cancel</button></div>
+    <div class="tagmsg noprint" id="tagMsg" hidden></div></div>
+    <div class="f wide"><label for="desc">${esc(M.descL||'Description')}</label><input id="desc" placeholder="${esc(M.descPh||'')}"></div>`;
+  $('groups').innerHTML=M.groups.map((col,ci)=>`<div class="gcol">`+col.map((fs,fi)=>`<fieldset data-fs="${ci}_${fi}"${fs.c3?' class="c3"':''}><legend>${fs.lg}</legend>${ci===0&&fi===0?tagRow:''}${fs.f.map(fieldHtml).join('')}</fieldset>`).join('')+'</div>').join('');
+}
+
+/* ---------- items (tags) ---------- */
+let circuits=[], curId=null, tab='calc', lastR=null;
+const uid=()=>'c'+Math.random().toString(36).slice(2,9);
+const curC=()=>circuits.find(c=>c.id===curId);
+function save(){ const c=curC(); if(c) c.v=read(CIRC); store.set(LS_C,{list:circuits,cur:curId}); store.set(LS_T,read(TITLE)); }
+function fillTags(){ $('tagSel').innerHTML=circuits.map(c=>`<option value="${c.id}">${esc(c.v.tag||'(no tag)')}</option>`).join(''); $('tagSel').value=curId; $('schedCount').textContent=circuits.length; }
+function openCircuit(id){ const c=circuits.find(x=>x.id===id); if(!c) return; const k=curC(); if(k) k.v=read(CIRC); curId=id; load({...pickK(EXAMPLE,CIRC),...c.v}); render(); save(); }
+let tagMode='new';
+function openTagEd(m){ tagMode=m; $('tagEd').hidden=false; $('tagMsg').hidden=true; $('tagOk').textContent=m==='new'?'Add':'Rename'; $('tagEdit').value=m==='new'?'':$('tag').value; $('tagEdit').focus(); }
+function closeTagEd(){ $('tagEd').hidden=true; $('tagMsg').hidden=true; }
+function commitTag(){
+  const name=$('tagEdit').value.trim(); const msg=m=>{$('tagMsg').textContent=m;$('tagMsg').hidden=false};
+  if(!name) return msg('Enter a tag.');
+  if(circuits.some(c=>String(c.v.tag).toLowerCase()===name.toLowerCase()&&(tagMode==='new'||c.id!==curId))) return msg('That tag already exists.');
+  if(tagMode==='new'){ const k=curC(); if(k) k.v=read(CIRC); const v={...read(CIRC),tag:name,desc:''}; const c={id:uid(),v}; circuits.push(c); curId=c.id; load(v); toast(name+' added, copied from the previous '+M.item.toLowerCase()); }
+  else { $('tag').value=name; toast('Renamed to '+name); }
+  closeTagEd(); render(); save();
+}
+function removeCircuit(id){ if(circuits.length<2){toast('The last '+M.item.toLowerCase()+' cannot be removed');return} const c=circuits.find(x=>x.id===id); circuits=circuits.filter(x=>x.id!==id); if(curId===id){curId=circuits[0].id; load({...pickK(EXAMPLE,CIRC),...circuits[0].v});} render(); save(); toast((c&&c.v.tag||M.item)+' removed'); }
+function applyUpd(u){ if(!u) return; load(u); }
+
+/* ---------- render ---------- */
+let CMS=[];
+const stampOf=(r,h)=>h.stamp||(r.state==='ok'?'OK':r.state==='fail'?'NOT OK':r.state==='inc'?'INCOMPLETE':'CHECK');
+function legendHtml(cfg,P){ return cfg.series.filter(s=>s.name).map(s=>`<span><i${s.dash?' class="d"':''} style="border-color:${P[s.c]}"></i>${esc(s.name)}</span>`).join('')+(cfg.hl||[]).filter(h=>h.label).map(h=>`<span><i class="d" style="border-color:${P[h.c]}"></i>${esc(h.label)}</span>`).join(''); }
+function drawAll(doc,r,P,print){
+  const blank=(h,t)=>`<svg viewBox="0 0 880 ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${t}" ${FONT}><text x="440" y="${h/2+4}" text-anchor="middle" font-size="12" fill="${P.ink2}">${t}</text></svg>`, okS=s=>!/NaN|Infinity/.test(s);
+  const f=doc.getElementById('fig'); if(f){ let s=''; try{ s=M.fig.draw(r,P,print) }catch(e){ s='NaN' } f.innerHTML=okS(s)?s:blank(120,'Complete the inputs above to draw this figure'); }
+  const cs=M.charts?M.charts(r):[];
+  cs.forEach((c,i)=>{ const el=doc.getElementById('chart'+i); if(!el) return;
+    if(c.svg){ const t=c.svg(P,print); el.innerHTML=okS(t)?t:blank(80,'Complete the inputs above to plot this chart'); if(!print) CMS[i]=null; }
+    else { let o=null; try{ o=lineChart(c.cfg,P,print) }catch(e){} const good=o&&okS(o.svg); el.innerHTML=good?o.svg:blank(80,'Complete the inputs above to plot this chart'); if(!print) CMS[i]=good?o.m:null; const lg=doc.getElementById('chartLg'+i); if(lg) lg.innerHTML=legendHtml(c.cfg,P); }
+  });
+  return cs;
+}
+let nSec=0;
+function render(){
+  const v=read(CIRC), r=M.compute(v); lastR=r;
+  document.querySelectorAll('fieldset[data-fs]').forEach(e=>{const [ci,fi]=e.dataset.fs.split('_').map(Number), fs=M.groups[ci][fi]; e.hidden=fs.show?!fs.show(v,r):false; fs.f.forEach(f=>{ if(f.show){const d=e.querySelector(`[data-f="${f.id}"]`); if(d) d.hidden=!f.show(v,r)} if(f.t==='ro'){const d=$(f.id); if(d) d.innerHTML=f.v(r)} }); });
+  const h=M.head(r), res=$('result'); res.className='result'+(r.state==='fail'?' fail':r.state==='ok'?'':' inc');
+  $('resLabel').innerHTML=LC(esc((v.tag||M.item)+' · '+h.label)); $('stamp').textContent=stampOf(r,h);
+  $('desig').innerHTML=h.desig+(h.small?`<small>${h.small}</small>`:'');
+  $('kpis').innerHTML=M.kpis(r).map(k=>`<div class="kpi"><span class="k">${LC(k[0])}</span><span class="v">${esc(k[1])}</span><span class="s">${k[2]||''}</span></div>`).join('');
+  /* chart sections */
+  const cs=M.charts?M.charts(r):[];
+  if(nSec!==cs.length){ nSec=cs.length; $('charts').innerHTML=cs.map((c,i)=>`<section><div class="sh"><b id="chT${i}"></b><span id="chS${i}"></span></div><div class="chart" id="chart${i}" data-ch="${i}"></div><div class="lg" id="chartLg${i}"></div><div class="src" id="chN${i}"></div></section>`).join(''); numberSecs(cs.length); }
+  drawAll(document,r,pal(),false);
+  cs.forEach((c,i)=>{ $('chT'+i).textContent=(4+i)+' · '+c.title; $('chS'+i).textContent=c.sub||''; $('chN'+i).innerHTML=c.note||''; $('chartLg'+i).hidden=!!c.svg&&!c.lg; if(c.svg&&c.lg) $('chartLg'+i).innerHTML=c.lg(pal()); });
+  /* sliders */
+  (M.fig.sliders||[]).forEach((s,i)=>{ const e=$('sl'+i), val=v[s.f]; if(!e) return; if(s.rng){const q=s.rng(v,r); e.min=q[0]; e.max=q[1]; e.step=q[2];} const lo=s.log?Math.pow(10,+e.min):+e.min, hi=s.log?Math.pow(10,+e.max):+e.max; e.value=s.log?Math.log10(clamp(val||lo,lo,hi)):clamp(val,lo,hi); $('slv'+i).textContent=s.fmt?s.fmt(val,r):sig(val,3); e.closest('.sl').hidden=s.show?!s.show(v,r):false; });
+  /* working */
+  $('work').innerHTML=M.work(r).map(b=>`<div class="subh"><b>${b.h}</b><span>${b.s||''}</span></div><div class="tblwrap"><table class="bal"><thead><tr>${(b.cols||['Item','Expression','Value','Basis']).map((c,i)=>`<th${i===2&&!b.cols?' class="n"':''}>${c}</th>`).join('')}</tr></thead><tbody>${b.rows.map(w=>b.cols?`<tr class="${w.cls||''}">${w.map(c=>`<td>${c}</td>`).join('')}</tr>`:`<tr class="${w[4]||''}"><td>${w[0]}</td><td class="mono">${w[1]}</td><td class="n">${w[2]}</td><td class="src">${w[3]||''}</td></tr>`).join('')}</tbody></table></div>`).join('');
+  $('flags').innerHTML=M.flags(r).map(f=>`<li class="${f[0]}">${f[1]}</li>`).join('');
+  $('footTag').textContent=(v.tag||'')+' · '+($('t_doc').value||M.title)+' · Rev '+($('t_rev').value||'-');
+  fillTags(); const cc=curC(); if(cc) cc.v=v;
+  if(tab==='sched') renderSched(); if(tab==='db') renderDb(v);
+  return r;
+}
+function numberSecs(n){ $('secWorkT').textContent=(4+n)+' · Working'; $('secChkT').textContent=(5+n)+' · Checks'; $('secBasT').textContent=(6+n)+' · Basis'; }
+function renderSched(){
+  const S=M.sched;
+  $('schedTbl').tHead.innerHTML=`<tr><th>Tag</th><th>${esc(M.descL||'Description')}</th>${S.cols.map(c=>`<th${c[1]?' class="n"':''}>${LC(c[0])}</th>`).join('')}<th>Status</th><th class="noprint"></th></tr>`;
+  $('schedTbl').tBodies[0].innerHTML=circuits.map(c=>{const v={...pickK(EXAMPLE,CIRC),...c.v}, r=M.compute(v), h=M.head(r);
+    const st=chip(r.state==='ok'?'ok':r.state==='fail'?'bad':r.state==='inc'?'na':'warn',esc(stampOf(r,h)));
+    return `<tr class="${c.id===curId?'cur':''}${r.state==='fail'?' fail':''}"><td class="nw"><b>${esc(v.tag)}</b></td><td>${esc(v.desc)}</td>${S.row(r).map((x,i)=>`<td class="${S.cols[i]&&S.cols[i][1]?'n':''}">${x}</td>`).join('')}<td class="nw">${st}</td><td class="act noprint"><button type="button" data-open="${c.id}">Open</button> <button type="button" data-del="${c.id}">Remove</button></td></tr>`}).join('');
+  $('schedSub').textContent=circuits.length+' '+M.item.toLowerCase()+(circuits.length>1?'s':'')+' · '+($('t_proj').value||'Project')+' · '+($('t_doc').value||'');
+  $('schedFoot').textContent='Rev '+($('t_rev').value||'-')+' · '+($('t_date').value||'');
+}
+function renderDb(v){
+  M.db.tables.forEach((t,i)=>{ const sel=t.sel?t.sel(v):null, rows=typeof t.rows==='function'?t.rows(v):t.rows;
+    $('dbT'+i).tBodies[0].innerHTML=rows.map(w=>`<tr data-k="${esc(w[0])}" class="${sel!=null&&String(sel)===String(w[0])?'sel':''}">${w.slice(1).map((c,j)=>`<td class="${t.cols[j]&&t.cols[j][1]?'n':''}">${j===0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`).join(''); });
+}
+function buildDb(){
+  const cols=[[],[]]; M.db.tables.forEach((t,i)=>{ const h=`<section><div class="sh"><b>${t.t}</b><span>${t.s||''}</span></div><div class="tblwrap"><table id="dbT${i}" class="${t.apply?'hl':''}"><thead><tr>${t.cols.map(c=>`<th${c[1]?' class="n"':''}>${LC(c[0])}</th>`).join('')}</tr></thead><tbody></tbody></table></div></section>`; cols[t.col!=null?t.col:i%2].push(h); });
+  const one=M.db.one||!cols[1].length; $('dbgrid').className='dbgrid'+(one?' one':''); $('dbgrid').innerHTML=one?`<div class="gcol">${cols[0].concat(cols[1]).join('')}</div>`:cols.map(c=>`<div class="gcol">${c.join('')}</div>`).join('');
+  M.db.tables.forEach((t,i)=>{ if(!t.apply) return; $('dbT'+i).addEventListener('click',e=>{const tr=e.target.closest('tr[data-k]'); if(!tr) return; applyUpd(t.apply(tr.dataset.k,read(CIRC))); render(); save(); toast(tr.cells[0].textContent+' applied to '+($('tag').value||'this '+M.item.toLowerCase()))}); });
+}
+
+/* ---------- tabs ---------- */
+const TABS={calc:'calcSheet',sched:'schedSheet',db:'dbSheet'}, TABBTN={calc:'tabCalc',sched:'tabSched',db:'tabDb'};
+function setTab(t){ if(!TABS[t]) t='calc'; tab=t; Object.entries(TABS).forEach(([k,id])=>$(id).hidden=k!==t); Object.entries(TABBTN).forEach(([k,id])=>$(id).setAttribute('aria-selected',String(k===t)));
+  $('wrap').classList.toggle('wide',t==='sched'); try{localStorage.setItem(LS_TAB,t)}catch(e){} render(); }
+
+/* ---------- logo ---------- */
+function applyLogo(d){const img=document.querySelector('.tb-co .logo'); img.src=d||'../assets/4.png'; img.hidden=false; img.alt=d?'Company logo':'InhinyeroPH'; $('t_co').hidden=!!d; document.querySelector('.lg-rm').hidden=!d;}
+document.querySelector('.lg-up').onclick=()=>$('logoFile').click();
+document.querySelector('.lg-rm').onclick=()=>{applyLogo('');try{localStorage.removeItem(LS_LOGO)}catch(e){}};
+$('logoFile').addEventListener('change',e=>{const f=e.target.files[0]; if(!f) return; if(f.size>600000){toast('Use a logo image under 600 KB');return}
+  const rd=new FileReader(); rd.onload=()=>{applyLogo(rd.result);try{localStorage.setItem(LS_LOGO,rd.result)}catch(_){}}; rd.readAsDataURL(f);});
+try{const lg=localStorage.getItem(LS_LOGO); if(lg) applyLogo(lg);}catch(_){}
+
+/* ---------- export to PDF ---------- */
+const LIBS=['../assets/22.js','../assets/23.js'];
+function loadScript(u){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src===u))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+async function deliver(blob,name){
+  let dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads'); }catch(_){}
+  if(dl){ try{await dl.save({filename:name,data:blob}); toast('PDF saved');}catch(err){ toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here.'); } return; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('PDF downloaded');
+}
+const PG={calc:{w:210,h:297,m:9,fmt:'a4',o:'portrait'},sched:{w:297,h:210,m:8,fmt:'a4',o:'landscape'},db:{w:210,h:297,m:9,fmt:'a4',o:'portrait'}};
+async function capture(el,pg,r){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96);
+  return window.html2canvas(el,{scale:3,backgroundColor:'#ffffff',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      if(r) drawAll(doc,r,LIGHT,true);
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]):not([type=range]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(f.value||'');f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#16202c}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}.tagrow .pdfv{flex:1}.gridin .pdfv{font:500 8pt "IBM Plex Mono",Consolas,monospace;border-bottom:1px solid #cfd5de}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#fff!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+    }});
+}
+function flow(pdf,canvases,pg,first){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, gap=2.4; let y=0;
+  if(!first){pdf.addPage(pg.fmt,pg.o);}
+  canvases.forEach(c=>{
+    if(!c.width||!c.height) return;
+    const k=c.width/cw; let h=c.height/k;
+    if(h>ch){ if(y>0){pdf.addPage(pg.fmt,pg.o); y=0;}
+      const sliceH=Math.floor(ch*k);
+      for(let sy=0;sy<c.height;sy+=sliceH){const hh=Math.min(sliceH,c.height-sy), t=document.createElement('canvas'); t.width=c.width; t.height=hh; const g=t.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,t.width,hh); g.drawImage(c,0,sy,c.width,hh,0,0,c.width,hh);
+        if(sy>0) pdf.addPage(pg.fmt,pg.o); pdf.addImage(t,'PNG',pg.m,pg.m,cw,hh/k,undefined,'FAST'); y=hh/k+gap;}
+      return; }
+    if(y+h>ch+0.01){pdf.addPage(pg.fmt,pg.o); y=0;}
+    pdf.addImage(c,'PNG',pg.m,pg.m+y,cw,h,undefined,'FAST'); y+=h+gap;
+  });
+}
+function stack(a,b,g){const c=document.createElement('canvas'); c.width=a.width; c.height=a.height+g+b.height; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(a,0,0); x.drawImage(b,0,a.height+g); return c;}
+async function captureBlocks(sheet,pg,r){
+  const vis=el=>!(el.classList.contains('screen-only')||el.classList.contains('noprint')||el.hidden)&&el.offsetHeight>0;
+  const out=[], kids=[...sheet.children].flatMap(el=>el.id==='charts'?[...el.children]:[el]).filter(vis);
+  for(const el of kids){
+    if(el.tagName!=='SECTION'){out.push(await capture(el,pg,r)); continue;}
+    const cs=[]; for(const k of [...el.children].flatMap(x=>x.id==='work'?[...x.children]:[x]).filter(vis)) cs.push(await capture(k,pg,r));
+    if(cs.length>1) cs.splice(0,2,stack(cs[0],cs[1],Math.round(1.4*cs[0].width/(pg.w-2*pg.m))));
+    out.push(...cs);
+  }
+  return out;
+}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const docBase=fb=>(($('t_doc').value||'').trim()||fb);
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function runExport(btn,job){
+  if(btn.disabled) return; const lbl=btn.textContent; document.querySelectorAll('#btnPdf,#btnAllPdf').forEach(b=>b.disabled=true); btn.textContent='Preparing PDF…';
+  try{ await Promise.all(LIBS.map(loadScript)); if(document.fonts&&document.fonts.ready) await document.fonts.ready; await job(m=>btn.textContent=m); }
+  catch(err){ console.error(err); toast('The PDF could not be generated. Try exporting again.'); }
+  finally{ document.querySelectorAll('#btnPdf,#btnAllPdf').forEach(b=>b.disabled=false); btn.textContent=lbl; }
+}
+function exportPdf(){
+  return runExport($('btnPdf'),async()=>{
+    const pg=PG[tab]||PG.calc, r=M.compute(read(CIRC));
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:pg.o,unit:'mm',format:pg.fmt,compress:true});
+    flow(pdf,await captureBlocks($(TABS[tab]),pg,r),pg,true);
+    await deliver(pdf.output('blob'),safeName(tab==='db'?docBase(M.file+'_Database'):tab==='sched'?docBase(M.file+'_Register'):docBase(M.file)+'_'+((($('tag').value||'').trim())||'item')));
+  });
+}
+function exportAll(){
+  return runExport($('btnAllPdf'),async prog=>{
+    const keepId=curId, keepTab=tab;
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+    try{
+      const total=circuits.length+1;
+      prog(`Part 1 of ${total}…`); setTab('sched'); await tick();
+      flow(pdf,await captureBlocks($('schedSheet'),PG.sched),PG.sched,true);
+      setTab('calc');
+      for(let i=0;i<circuits.length;i++){
+        prog(`Part ${i+2} of ${total}…`); openCircuit(circuits[i].id); await tick();
+        flow(pdf,await captureBlocks($('calcSheet'),PG.calc,M.compute(read(CIRC))),PG.calc,false);
+      }
+    } finally { openCircuit(keepId); setTab(keepTab); }
+    await deliver(pdf.output('blob'),safeName(docBase(M.file)+'_Full-Report'));
+  });
+}
+function copyResults(){
+  const v=read(CIRC), r=M.compute(v), h=M.head(r);
+  const t=[M.title+': '+v.tag+(v.desc?' ('+v.desc+')':''),...M.copy(r),'Result: '+stampOf(r,h)].join('\n');
+  try{navigator.clipboard.writeText(t).then(()=>toast('Results copied'),()=>toast('Copy was blocked in this view'))}catch(e){toast('Copy was blocked in this view')}
+}
+
+/* ---------- theme ---------- */
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+}
+
+/* ---------- start ---------- */
+{
+  /* static text */
+  $('hint').textContent=M.hint;
+  $('secInT').textContent='1 · '+M.sec1; $('secFigT').textContent='3 · '+M.fig.title; $('secFigS').textContent=M.fig.sub||'';
+  $('figHint').textContent=M.fig.hint||''; $('figHint').hidden=!M.fig.hint;
+  $('basis').innerHTML=M.basis.map(b=>`<div>${b}</div>`).join(''); $('notes').innerHTML=M.notes.map(b=>`<li>${b}</li>`).join('');
+  $('tabSchedL').textContent=M.sched.tab||'Register'; $('schedH').textContent=M.sched.title; $('dbH').textContent=M.db.title; $('dbSub').textContent=M.db.sub||''; $('dbFoot').textContent=M.db.foot||'';
+  $('footNote').textContent=M.foot||'Calculation aid. Verify table values and correlations against the controlled copy of the governing standard before issue.';
+  buildInputs(); buildDb(); numberSecs(0);
+  $('sliders').innerHTML=(M.fig.sliders||[]).map((s,i)=>`<div class="sl"><label for="sl${i}">${s.l} <b id="slv${i}"></b></label><input id="sl${i}" type="range" min="${s.log?Math.log10(s.min):(s.min??0)}" max="${s.log?Math.log10(s.max):(s.max??100)}" step="${s.log?0.005:s.step}"></div>`).join('');
+  $('sliders').hidden=!(M.fig.sliders||[]).length;
+
+  const savedT=store.get(LS_T)||{}, saved=store.get(LS_C);
+  if(savedT.t_co===String.fromCharCode(83,65,83,69,67))savedT.t_co='';
+  load({...EXAMPLE,...pickK(savedT,TITLE.filter(k=>savedT[k]!=null))});
+  if(saved&&Array.isArray(saved.list)&&saved.list.length&&saved.list.every(c=>c&&c.id&&c.v)){
+    circuits=saved.list; curId=circuits.some(c=>c.id===saved.cur)?saved.cur:circuits[0].id;
+    load({...pickK(EXAMPLE,CIRC),...curC().v});
+  } else { circuits=[{id:uid(),v:pickK(EXAMPLE,CIRC)}]; curId=circuits[0].id; }
+
+  /* events */
+  const changed=(k,noPre)=>{ const f=FD[k]; if(f){ if(f.on) applyUpd(f.on($(k).value,read(CIRC))); if(!noPre&&f.pre&&$(f.pre)&&[...$(f.pre).options].some(o=>o.value==='custom')) $(f.pre).value='custom'; } };
+  FIELDS.forEach(k=>{const el=$(k); if(!el||k==='tag'||el.type==='hidden') return; el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{changed(k);render();save();});});
+  document.querySelectorAll('[data-pick]').forEach(p=>p.addEventListener('click',e=>{const b=e.target.closest('button[data-v]'); if(!b) return; const k=p.dataset.pick; $(k).value=b.dataset.v; syncPick(k); changed(k); render(); save();}));
+  $('btnPdf').onclick=exportPdf; $('btnAllPdf').onclick=exportAll; $('btnCopy').onclick=copyResults;
+  $('btnReset').onclick=()=>{const keep=$('tag').value; load({...pickK(EXAMPLE,CIRC),tag:keep});render();save();toast('Example values restored for this '+M.item.toLowerCase())};
+  $('schedTbl').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){removeCircuit(d.dataset.del);return}const o=e.target.closest('[data-open]');if(o){openCircuit(o.dataset.open);setTab('calc')}});
+  $('tagSel').addEventListener('change',e=>{closeTagEd();openCircuit(e.target.value)});
+  $('btnNew').onclick=()=>openTagEd('new'); $('btnRen').onclick=()=>openTagEd('rename');
+  $('tagOk').onclick=commitTag; $('tagCancel').onclick=closeTagEd;
+  $('tagEdit').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commitTag()} if(e.key==='Escape'){e.preventDefault();closeTagEd()}});
+  Object.entries(TABBTN).forEach(([k,id])=>$(id).onclick=()=>setTab(k));
+  if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+  window.addEventListener('beforeprint',()=>{ if(lastR) drawAll(document,lastR,LIGHT,true) });
+  window.addEventListener('afterprint',()=>render());
+  /* sliders */
+  (M.fig.sliders||[]).forEach((s,i)=>{ const e=$('sl'+i);
+    e.addEventListener('input',()=>{ let x=+e.value; if(s.log) x=+Math.pow(10,x).toPrecision(3); else x=+x.toFixed(6); $(s.f).value=x; changed(s.f); render(); });
+    e.addEventListener('change',()=>{render();save()}); });
+  /* figure: drag handles and click-to-set */
+  { const fig=$('fig'); let on=null, moved=false;
+    const pt=e=>{const svg=fig.querySelector('svg'); if(!svg) return null; const b=svg.getBoundingClientRect(), vb=svg.viewBox.baseVal; return [(e.clientX-b.left)/b.width*vb.width,(e.clientY-b.top)/b.height*vb.height]};
+    fig.addEventListener('pointerdown',e=>{ moved=false; const h=e.target.closest('[data-hdl]'); if(!h||!M.fig.drag) return; on=h.dataset.hdl; moved=false; M.fig.dragging=true; fig.classList.add('drag'); try{fig.setPointerCapture(e.pointerId)}catch(_){} e.preventDefault(); });
+    fig.addEventListener('pointermove',e=>{ if(!on) return; const p=pt(e); if(!p) return; moved=true; const u=M.fig.drag(on,p[0],p[1],lastR); if(u){ load(u); Object.keys(u).forEach(k=>{const f=FD[k]; if(f&&f.pre&&$(f.pre)&&[...$(f.pre).options].some(o=>o.value==='custom')) $(f.pre).value='custom'}); render(); } });
+    const end=()=>{ if(!on) return; on=null; M.fig.dragging=false; fig.classList.remove('drag'); render(); save(); };
+    fig.addEventListener('pointerup',end); fig.addEventListener('pointercancel',end);
+    fig.addEventListener('touchmove',e=>{if(on) e.preventDefault()},{passive:false});
+    fig.addEventListener('click',e=>{ const s=e.target.closest('[data-set]'); if(!s||moved){moved=false;return} try{ const u=JSON.parse(s.dataset.set); load(u); Object.keys(u).forEach(k=>changed(k,true)); render(); save(); }catch(_){} });
+  }
+  /* chart hover */
+  const hover=e=>{ const box=e.target.closest('[data-ch]'); if(!box) return; const m=CMS[+box.dataset.ch], svg=box.querySelector('svg'), hv=svg&&svg.querySelector('.hov'); if(!m||!hv) return;
+    const bb=svg.getBoundingClientRect(), x=(e.clientX-bb.left)/bb.width*CW;
+    if(e.type==='pointerleave'||x<m.x0||x>m.x1){hv.innerHTML='';return}
+    const {c,C}=m, xv=m.xi((x-m.x0)/(m.x1-m.x0)), rows=m.S.filter(s=>s.name).map(s=>({s,y:seriesAt(s,xv)}));
+    const xf=c.xfmt||(v=>sig(v,3)), yf=c.yfmt||(v=>sig(v,3));
+    const bw=c.hw||230, bh=22+rows.length*14, bx=x>m.x1-bw-14?x-bw-10:x+10, by=m.y0+6;
+    hv.innerHTML=`<line x1="${x}" y1="${m.y0}" x2="${x}" y2="${m.y1}" stroke="${C.ink2}" stroke-width="1"/>`+rows.map(q=>Number.isFinite(q.y)?`<circle cx="${x}" cy="${clamp(m.Y(q.y),m.y0,m.y1)}" r="4" fill="${C[q.s.c]}"/>`:'').join('')+
+      `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="${C.paper}" stroke="${C.ink2}"/><text x="${bx+8}" y="${by+15}" font-weight="700">${esc(xf(xv))}</text>`+
+      rows.map((q,i)=>`<text x="${bx+8}" y="${by+29+i*14}" fill="${C[q.s.c]}">${esc(q.s.name)}: ${esc(Number.isFinite(q.y)?(q.s.yfmt||yf)(q.y):'n/a')}</text>`).join('');
+  };
+  $('charts').addEventListener('pointermove',hover); $('charts').addEventListener('pointerout',e=>{const box=e.target.closest('[data-ch]'); if(box&&!box.contains(e.relatedTarget)) box.querySelectorAll('.hov').forEach(h=>h.innerHTML='')});
+  /* theme */
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS_TH,b.dataset.themeSet);render()});
+  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>render())}catch(e){}
+  {const th=store.get(LS_TH); if(th&&th!=='auto') applyTheme(th);}
+  Object.keys(FD).forEach(k=>{ if(FD[k].t==='pick') syncPick(k) });
+  render(); save();
+  let tb0='calc'; try{tb0=localStorage.getItem(LS_TAB)||'calc'}catch(e){}
+  setTab(tb0);
+}
+
+</script>
+<script id="iph-integrated-discipline-theme">
+(function(){
+ try{document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme||'light';}catch(error){}
+ const logo=document.querySelector('.tb-co img.logo');
+ if(logo&&!logo.getAttribute('src')){logo.src='../assets/4.png';logo.alt='InhinyeroPH';logo.hidden=false;}
+})();
+</script>
+</body></html>

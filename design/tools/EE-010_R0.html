@@ -1,0 +1,2039 @@
+<!doctype html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-iph data-theme="light">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script>
+<script>window.IPH_TOOL={"id": "lv", "name": "LV Cable Sizing", "slug": "lv-cable-sizing", "categoryName": "Cables & containment"};</script>
+<script src="../assets/2.js"></script>
+<script src="../assets/6.js"></script>
+<script src="../assets/8.js"></script>
+<script src="../assets/20.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/19.js"></script>
+<script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="../assets/21.js";</script>
+
+<meta charset="utf-8">
+<script id="iph-logo-default" type="application/json">{"filename":"lv-cable-sizing.html"}</script><script>{const entry=document.getElementById("iph-logo-default");entry.textContent=JSON.stringify({...JSON.parse(entry.textContent),...window.SizeCalcBrand});}</script>
+
+<script id="iph-template" type="text/plain"></script>
+<script id="iph-brand-code">
+/* The embedded image is the starting logo for this calculator. Inside the
+   IPH Electrical Engineering Tools suite the starting logo follows the suite
+   logo; each sheet's own project controls still own an uploaded logo. */
+const IPHBrand = (() => {
+  const defaults = JSON.parse(document.getElementById('iph-logo-default').textContent);
+  const host = (() => { try { return (window.parent !== window && window.parent.IPH_SUITE) || null; } catch (e) { return null; } })();
+  const base = () => { const l = host && host.getLogo(); return l && l.src ? l : defaults; };
+  let currentSource = base().src;
+
+  function use(source) {
+    const start = base().src;
+    currentSource = typeof source === 'string' && source.startsWith('data:image/')
+      ? source : start;
+    document.documentElement.classList.toggle('iph-custom-logo', currentSource !== start);
+    return currentSource;
+  }
+
+  /* Build from the clean worksheet so generated tables and event handlers
+     are created exactly once when a colleague opens the downloaded copy. */
+  async function downloadCopy() {
+    const picture = new Image();
+    picture.src = currentSource;
+    await picture.decode();
+    const settings = JSON.stringify({
+      src: currentSource,
+      width: picture.naturalWidth,
+      height: picture.naturalHeight,
+      filename: defaults.filename
+    });
+    const packed = document.getElementById('iph-template').textContent.trim();
+    if (!packed) throw new Error('no template');
+    const binary = atob(packed);
+    const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
+    let source = new TextDecoder().decode(bytes);
+    function fillScript(id, type, contents) {
+      const open = '<script id="' + id + '" type="' + type + '">';
+      const close = '</' + 'script>';
+      source = source.replace(open + close, () => open + contents + close);
+    }
+    fillScript('iph-logo-default', 'application/json', settings);
+    fillScript('iph-template', 'text/plain', packed);
+    const url = URL.createObjectURL(new Blob([source], {type: 'text/html;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = defaults.filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-iph-choose], [data-iph-copy]');
+    if (!trigger) return;
+    if (trigger.hasAttribute('data-iph-choose')) {
+      document.getElementById(trigger.dataset.iphChoose).click();
+      return;
+    }
+    downloadCopy().catch(() => window.alert('The calculator copy could not be saved. Please try again.'));
+  });
+
+  return Object.freeze({
+    get src() { return base().src; },
+    get ratio() { const l = base(); return l.width / l.height; },
+    get width() { return base().width; },
+    get height() { return base().height; },
+    use
+  });
+})();
+
+</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>LV Cable Sizing | Engineering Tools</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<style>
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. */
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#DCE8F8;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#019C95;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#e08a4c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#18364F; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#e08a4c; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;justify-self:end;width:max-content;max-width:calc(100vw - 32px)}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+#tabDb[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 12px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600}
+.sw{display:inline-flex;align-items:center;gap:7px;padding:0 2px;font:700 11.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.sw-l{color:var(--ink-2);opacity:.65;cursor:pointer;user-select:none}
+.sw-l.on{color:var(--ink);opacity:1}
+button.sw-t{position:relative;width:42px;height:24px;padding:0;border-radius:12px;border:0;background:var(--navy);flex:none}
+button.sw-t::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+button.sw-t[aria-checked="true"]::after{transform:translateX(18px)}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-foot{display:contents}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+fieldset{align-content:start}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+.fv{display:inline-block;min-width:46px;text-align:right;padding:1px 6px;border-radius:3px}
+.fv.lo{background:var(--warn-bg);color:var(--warn)}
+.fv.hi{background:var(--ok-bg);color:var(--ok)}
+.src{color:var(--ink-2);font-size:11px}
+
+/* result */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.fails{display:flex;flex-wrap:wrap;gap:3px}
+#schedTbl td:first-child,#schedTbl td:nth-child(5),#schedTbl td:nth-child(4){white-space:nowrap}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+.ins-tag{display:inline-block;font:700 10.5px var(--f-body);letter-spacing:.05em;color:#FFFFFF;padding:2px 7px;border-radius:3px}
+
+/* size table */
+#sizeTbl tr.sel td{background:var(--sel);font-weight:600}
+#sizeTbl tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+#sizeTbl tr.na td{color:var(--ink-2)}
+#sizeTbl td.bad{color:var(--bad);font-weight:600}
+#sizeTbl td.ok{color:var(--ok)}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.signoff{display:grid;gap:6px}
+.f .ro .nx{font:500 11px var(--f-body);color:var(--ink-2);margin-left:8px}
+.lnkbtn{border:0;background:none;padding:0;font-size:11.5px;color:var(--copper);text-decoration:underline;cursor:pointer}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.selbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:end}
+.selbar .f{min-width:200px}
+.selhint{font-size:12px;color:var(--ink-2);padding-bottom:6px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.subh button{padding:3px 10px;font-size:11px}
+#sizeTbl tr.xtra{display:none}
+#sizeTbl.all tr.xtra{display:table-row}
+.peline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:6px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.peline .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.peline .pe-f{font-size:12px}
+.peline .pe-sel{font:700 15px var(--f-display);font-stretch:85%;color:var(--ink)}
+.peline .pe-man{font-size:11px;color:var(--copper);font-weight:600}
+.peline .pe-sel.bad{color:var(--bad)}
+.kpi .v.bad{color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.chain .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-right:4px}
+.chain .lk{display:grid;padding:3px 9px;border-radius:4px;border:1px solid var(--rule);min-width:0}
+.chain .lk small{font-size:9.5px;color:var(--ink-2);white-space:nowrap}
+.chain .lk b{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums}
+.chain .lk.ok{background:var(--ok-bg);border-color:transparent}.chain .lk.ok b{color:var(--ok)}
+.chain .lk.bad{background:var(--bad-bg);border-color:transparent}.chain .lk.bad b{color:var(--bad)}
+.chain .lk.warn{background:var(--warn-bg);border-color:transparent}.chain .lk.warn b{color:var(--warn)}
+.chain i{font-style:normal;font:700 15px var(--f-mono);color:var(--ink-2)}
+.chain .chip{margin-left:auto}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#FFFFFF;font-size:11px;text-align:center}
+.wrap.wide{max-width:1400px}
+.tagrow{display:flex;gap:6px;min-width:0}
+.tagrow select{flex:1 1 120px;min-width:0}
+.tagedit{display:flex;gap:6px;margin-top:6px;min-width:0}
+.tagedit input{flex:1 1 120px;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--copper);border-radius:4px;padding:5px 7px}
+.tagedit button{padding:4px 10px;white-space:nowrap}
+.tagmsg{font-size:11.5px;color:var(--bad);margin-top:3px}
+.tagrow button{padding:4px 10px;white-space:nowrap}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+.tb-meta .v span{font-size:12px}
+#schedTbl{font-size:11.5px}
+#schedTbl th{white-space:normal;vertical-align:bottom;font-size:10px}
+#schedTbl td{vertical-align:top}
+#schedTbl th,#schedTbl td{border:1px solid var(--rule)}
+#schedTbl thead th{border-bottom:1.5px solid var(--ink);background:var(--field)}
+#schedTbl th.grp{border-bottom:1px solid var(--rule)}
+#schedTbl td.n,#schedTbl td.nw{white-space:nowrap}
+#schedTbl td .src{white-space:normal}
+#schedTbl .fx{display:block;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+#schedTbl .fx.lo{color:var(--warn)}
+#schedTbl td .src{display:block;font-size:10px;line-height:1.25}
+#schedTbl tr.cur td{background:var(--sel)}
+#schedTbl th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+button.lnk{border:0;background:none;padding:0;font:700 12px var(--f-body);color:var(--navy);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+:root[data-theme="dark"] button.lnk{color:var(--copper)}
+.sched-notes{display:grid;gap:4px}
+.defs{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:12px}
+.defs dt{font:700 12px var(--f-mono);color:var(--copper)}
+.defs dd{margin:0;color:var(--ink-2)}
+ol.notes{padding-left:20px}
+#schedTbl .cable{font-weight:700;white-space:nowrap}
+#schedTbl tr.fail td{background:var(--bad-bg)}
+#schedTbl tr.fail td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+#schedTbl .cable.bad,#schedTbl td.badc .fx{color:var(--bad);font-weight:700}
+#schedTbl .lim{display:block;font-size:10px;white-space:nowrap}
+#schedTbl .lim.ok{color:var(--ok)}#schedTbl .lim.bad{color:var(--bad);font-weight:700}
+#schedTbl td.act{white-space:nowrap}
+#schedTbl td.act button{padding:3px 9px;font-size:11px}
+#schedTbl td.act button.ed{border-color:var(--navy);color:var(--navy)}
+:root[data-theme="dark"] #schedTbl td.act button.ed{color:var(--ink)}
+.dbbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.dbbar .f{min-width:150px;flex:1 1 150px}
+.dbbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dbadd{border:1.5px solid var(--copper);border-radius:6px;padding:10px 12px;display:grid;gap:8px;background:var(--copper-soft)}
+.dbform{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 10px}
+.dbgrp-h{font:700 13px var(--f-display);font-stretch:85%;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin:6px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dbsec-h{font:700 15px var(--f-display);font-stretch:85%;text-transform:uppercase;color:var(--copper);border-bottom:2px solid var(--copper);padding-bottom:2px;margin-top:8px}
+table.dbt{font-size:11.5px}
+table.dbt td,table.dbt th{padding:3px 6px}
+table.dbt th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+table.dbt td input{width:68px;font:500 11.5px var(--f-mono);padding:2px 4px;border:1px solid var(--copper);border-radius:3px;background:var(--paper);color:var(--ink)}
+table.dbt tr.ed td{background:var(--warn-bg)}
+table.dbt tr.ad td{background:var(--sel)}
+table.dbt tr.editing td{background:var(--copper-soft)}
+table.dbt td.act{white-space:nowrap}
+table.dbt td.act button{padding:2px 8px;font-size:11px}
+.mto td,.mto th{white-space:nowrap}
+.mto td.desc{white-space:normal;min-width:220px}
+.mto td.mto-sub{font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--copper);padding-top:10px}
+.ins-tag.pe-tag{background:#2e8b3e}
+.mto tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
+.mto tr.fail td{background:var(--bad-bg)}
+.bkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 16px;align-items:start}
+.chip.nv{background:var(--navy);color:var(--navy-ink)}
+.empty{padding:18px;border:1.5px dashed var(--rule);color:var(--ink-2);text-align:center;font-size:12.5px}
+td .del{padding:2px 8px;font-size:11px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:620px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  fieldset{grid-template-columns:1fr 1fr}
+  .desig{font-size:20px}
+  .sig{grid-template-columns:1fr}
+  .sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+/* ---------- PRINT: A4, colour exact, light tokens forced ---------- */
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+    --navy:#344B70; --copper:#344B70; --copper-soft:#DCE8F8;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#019C95; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#FFFFFF}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,td .del,th.del{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:10px}
+  .pb{break-before:page}
+  .res-label,#szSub,#schedSub,.sched-nh,.sched-nl{display:none!important}
+  .peline{padding:2px 8px;gap:2px 8px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .peline .src{font-size:6.8pt}
+  #calcSheet.sheet{gap:5px}
+  #calcSheet section{gap:3px}
+  .kpi{padding:2px 8px}
+  .res-head{padding:5px 12px 4px}
+  fieldset{padding:2px 8px 4px}
+  .peline .pe-f{font-size:7.8pt}
+  .peline .pe-sel{font-size:9.5pt}
+  .peline .lbl{font-size:6.5pt}
+  table.dbt{font-size:8pt}
+  table.dbt td,table.dbt th{padding:2px 4px}
+  table.dbt tr.ed td,table.dbt tr.ad td{background:transparent}
+  .dbgrp-h{font-size:9pt;break-after:avoid}
+  table.dbt{break-inside:auto}
+  table.dbt tr{break-inside:avoid}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  .chain{padding:3px 8px;gap:3px 6px}
+  .chain .lk{padding:1px 6px}
+  .chain .lk small{font-size:6.5pt}
+  .chain .lk b{font-size:8.5pt}
+  .chain .lbl{font-size:6.5pt}
+  .tb-co .co{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  #schedTbl .lim{font-size:7pt}
+  .tb-f span{font-size:8.6pt}
+  #schedTbl{font-size:6.6pt;table-layout:auto}
+  #schedTbl th{font-size:5.8pt;padding:2px 2px;letter-spacing:0}
+  #schedTbl td{padding:2px 2px}
+  #schedTbl td .src,#schedTbl .lim{font-size:5.5pt}
+  #schedTbl .ins-tag{font-size:5.6pt;padding:0 3px}
+  #schedSheet .tblwrap,#mtoSheet .tblwrap{overflow:visible}
+  table.mto{font-size:7.5pt}
+  table.mto td,table.mto th{padding:2px 4px}
+  .defs{font-size:7pt}.defs dt{font-size:7pt}
+  table.dbt{font-size:7pt}
+  .defs{font-size:8.5pt}.defs dt{font-size:8.5pt}
+  #schedTbl tr.cur td{background:transparent}
+  button.lnk{font-size:7pt;color:var(--ink);text-decoration:none}
+  #sizeTbl tr.xtra,#sizeTbl.all tr.xtra{display:none!important}
+  #sizeTbl{font-size:7.8pt}
+  .subh b{font-size:7.8pt}
+  .subh span{font-size:7.5pt}
+  .notes{font-size:8.5pt;gap:3px}
+  .nb-head{font-size:8pt}
+  .screen-only{display:none!important}
+  section,fieldset,.result,.tb,tr,.sig{break-inside:avoid}
+  #calcSheet section.selsec{break-inside:auto}
+  #calcSheet section.selsec .flags li,#calcSheet section.selsec .tblwrap{break-inside:avoid}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:1px 0;appearance:none;-webkit-appearance:none;font-size:9pt}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:3px 5px}
+  .groups{grid-template-columns:1fr 1fr;gap:8px}
+  fieldset{padding:5px 8px 7px;gap:3px 8px}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  .f input,.f select{font-size:8.6pt;padding:0}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .groups{gap:6px}
+  .gcol{gap:6px}
+  section{gap:6px}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input{font-size:15pt}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input{font-size:8.6pt}
+  .res-head{padding:8px 12px 6px}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:5px 8px}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}
+  .flags li{padding:2px 6px;font-size:7.2pt;line-height:1.3}
+  .print-note{font-size:7pt!important}
+  .f input,.f select{line-height:1.25}
+  #schedTbl td{font-size:8.5pt}
+  .desig{font-size:17pt}
+  .kpi .v{font-size:12pt}
+  .sh{padding:4px 8px}
+  .sh b{font-size:11pt}
+  .formula{font-size:7.6pt;padding:5px 8px;gap:1px}
+  .sig div{padding:4px 8px 18px;font-size:7pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  .sheet{gap:7px}
+  section{gap:4px}
+  td,th{padding:2px 5px}
+  #drTbl{font-size:7.9pt}
+  #drTbl td,#drTbl th{white-space:nowrap}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .tb-main{padding:6px 12px;gap:2px}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .s{font-size:7pt}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .res-label{font-size:7pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+
+/* IPH Engineering • screen, report preview and print */
+:root {
+  --iph-slate: #344B70;
+  --iph-gold: #344B70;
+  --iph-white: #FFFFFF;
+  --iph-fog: #F8F7F4;
+  --iph-graphite: #344B70;
+  --iph-steel: #657082;
+  --iph-soft: #DCE8F8;
+  --iph-line: #E5E7EB;
+  --iph-page: var(--iph-fog);
+  --iph-surface: var(--iph-white);
+  --iph-field: var(--iph-white);
+  --iph-text: var(--iph-graphite);
+  --iph-muted: var(--iph-steel);
+  --iph-small: #596579;
+  --iph-border: var(--iph-line);
+  --iph-rule: var(--iph-slate);
+  --iph-highlight: var(--iph-soft);
+  --iph-tint: var(--iph-fog);
+  --iph-link: var(--iph-slate);
+}
+@media screen {
+  :root[data-mode="dark"], :root[data-theme="dark"]:not([data-mode="light"]) {
+    --iph-page: #192128;
+    --iph-surface: var(--iph-graphite);
+    --iph-field: #28333D;
+    --iph-text: var(--iph-fog);
+    --iph-muted: #BCC5CC;
+    --iph-small: #CCD3D9;
+    --iph-border: #495865;
+    --iph-rule: var(--iph-steel);
+    --iph-highlight: #1B3550;
+    --iph-tint: #2B3741;
+    --iph-link: var(--iph-soft);
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-mode="light"]) {
+    --iph-page: #192128;
+    --iph-surface: var(--iph-graphite);
+    --iph-field: #28333D;
+    --iph-text: var(--iph-fog);
+    --iph-muted: #BCC5CC;
+    --iph-small: #CCD3D9;
+    --iph-border: #495865;
+    --iph-rule: var(--iph-steel);
+    --iph-highlight: #1B3550;
+    --iph-tint: #2B3741;
+    --iph-link: var(--iph-soft);
+  }
+}
+@media screen {
+  html[data-iph] body { background-color: var(--iph-page); color: var(--iph-text); }
+}
+html[data-iph] :focus-visible { outline-color: var(--iph-gold); }
+html[data-iph] .iph-save-copy {
+  appearance: none; font: inherit; font-size: 10.5px; font-weight: 600;
+  border: 0; background: transparent; color: var(--iph-link);
+  padding: 3px 5px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+html:not(.iph-custom-logo) .iph-save-copy { display: none !important; }
+.iph-logo-edit { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
+html[data-iph] :is(img.logo,#logoImg,#logo-img,.dh-logo img,.iph-top-logo) {
+  object-fit: contain; object-position: center; box-sizing: border-box;
+  background-color: #FFFFFF; margin-inline: auto; border-radius: 3px;
+}
+html[data-iph] :is(.tb-co,#logoCell,.tb-brand,.dh-logo) { align-items: center; }
+html[data-iph] :is(.tb-co,.tb-brand,.dh-logo,#logoCell) .logo-ctl { justify-content: center; }
+html[data-iph] :is(.lg-up,#logo-pick,#logoBtn,#logoUp,.filebtn.iph-pick,[data-act="logoPick"],.dh-up,[data-iph-top-choose]) {
+  color: var(--iph-link); background: var(--iph-surface);
+  border: 1px solid var(--iph-border); border-radius: 5px;
+  font: inherit; font-size: 11px; font-weight: 600; line-height: 1.4; letter-spacing:normal;
+  min-height: 24px; padding: 3px 9px; cursor: pointer; text-transform: none;
+}
+html[data-iph] :is(.lg-up,#logo-pick,#logoBtn,#logoUp,.filebtn.iph-pick,[data-act="logoPick"],.dh-up,[data-iph-top-choose]):hover {
+  border-color: var(--iph-gold); background: var(--iph-highlight);
+}
+html[data-iph] :is(.btn.primary,button.pri,button.primary) {
+  background: var(--iph-gold); border-color: var(--iph-gold); color: var(--iph-graphite);
+}
+@media print {
+  html[data-iph] .iph-save-copy, .iph-logo-edit, .iph-top-brand,
+  .logo-ctl, .logobtns, .tb-acts, #logoBtn, #logoDel, #logoUp, #logoRemove, .dh-up { display: none !important; }
+  html[data-iph] body { background-color: white; }
+  html[data-iph] :is(.sec-head,.card-h,.sh-section,.sec-h) { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+
+html[data-iph] {
+  --copper: var(--iph-gold) !important;
+  --copper-soft: var(--iph-highlight) !important;
+  --field: var(--iph-field) !important;
+  --ground: var(--iph-page) !important;
+  --ink: var(--iph-text) !important;
+  --ink-2: var(--iph-muted) !important;
+  --navy: var(--iph-slate) !important;
+  --navy-ink: var(--iph-white) !important;
+  --paper: var(--iph-surface) !important;
+  --rule: var(--iph-border) !important;
+  --sel: var(--iph-highlight) !important;
+  --sel-line: var(--iph-gold) !important;
+}
+html[data-iph] .tb { border-top: 3px solid var(--iph-gold); }
+html[data-iph] .tb-co .logo { width: 100%; height: 76px; max-height: 76px; }
+html[data-iph] .sh, html[data-iph] .tabs button[aria-selected="true"] {
+  background: var(--iph-slate); color: #FFFFFF; border-color: var(--iph-slate);
+}
+html[data-iph] .sh { border-left-color: var(--iph-gold); }
+html[data-iph] .tabs .cnt { background: var(--iph-gold); color: var(--iph-graphite); }
+html[data-iph] :is(.dbsec-h, .eyebrow, .f .ro, .kpis b, .dbt th.grp) { color: var(--iph-link); }
+html[data-iph] .tb-meta label, html[data-iph] .tb-f label { color: var(--iph-small); }
+html[data-iph] .sh .no { color: var(--iph-soft); }
+@media print { html[data-iph] .sh { print-color-adjust:exact; } }
+
+</style>
+<link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a><div class="iph-tool-label">LV Cable Sizing</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details><button class="iph-theme" type="button" aria-label="Switch color theme">◐</button></div></div>
+
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint" hidden></div>
+    <div class="btns">
+      <button id="btnPdf" type="button" title="Preview and print the tab you are viewing (A4)">Print preview</button>
+      <button id="btnAllPdf" type="button" title="Cable schedule, MTO, then every circuit's calculation sheet as one PDF">Print all</button>
+      <button id="btnOpen" type="button" title="Open a saved project file (.json)">Open project</button>
+      <button id="btnSave" class="pri" type="button" title="Save all circuits, project data and database edits to a file" data-iph-output-hidden="true">Save project</button>
+      <button id="btnCsv" type="button" title="Export the cable schedule as CSV (opens in Excel)" data-iph-output-hidden="true">Export CSV</button>
+      <button id="tabDb" type="button" title="Cable, PE and breaker data used by every calculation">Database</button>
+      <input type="hidden" id="t_std" value="nonsa">
+      <div class="sw" role="group" aria-label="Theme"><span class="sw-l" data-thset="dark">Dark</span><button type="button" class="sw-t" id="thSw" role="switch" aria-checked="true" aria-label="Light theme"></button><span class="sw-l" data-thset="light">Light</span></div>
+    </div>
+  </div>
+  <input type="file" id="projFile" accept=".json,application/json" hidden>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCalc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tabSched" aria-selected="false">Cable schedule <span class="cnt" id="schedCount"></span></button>
+    <button type="button" role="tab" id="tabMto" aria-selected="false">MTO</button>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+    <!-- Title block -->
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Reset logo</button><button type="button" class="iph-save-copy noprint screen-only" data-iph-copy title="Download a calculator template with this logo. Use the project controls to save your calculation data." data-iph-output-hidden="true">Save logo in HTML</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · LV power cable sizing</div>
+        <h1>Low Voltage Cable Sizing Calculation</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="PRJ-xxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-E-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <!-- 1 Inputs -->
+    <section>
+      <div class="sh"><b>1 · Circuit data</b><span>Design inputs</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Circuit</legend>
+            <div class="f wide"><label for="tagSel">Circuit tag</label>
+              <div class="tagrow"><input id="tag" type="hidden"><select id="tagSel" aria-label="Circuit tag" title="Browse circuit tags"></select><button type="button" id="btnRen" class="noprint" title="Rename this circuit tag">Rename</button><button type="button" id="btnNew" class="noprint" title="Add a new circuit tag">+ New</button></div>
+              <div class="tagedit noprint" id="tagEd" hidden><input id="tagEdit" aria-label="Circuit tag name" placeholder="New circuit tag, e.g. P-102" maxlength="40"><button type="button" id="tagOk" class="pri">Add</button><button type="button" id="tagCancel">Cancel</button></div>
+              <div class="tagmsg noprint" id="tagMsg" hidden></div>
+            </div>
+            <div class="f wide"><label for="src">From</label><input id="src" placeholder="e.g. MCC-01"></div>
+            <div class="f wide"><label for="desc">To</label><input id="desc" placeholder="e.g. P-101A"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Cable &amp; route</legend>
+            <div class="f"><label for="ins">Insulation</label><select id="ins"><option value="XLPE">XLPE 90 °C</option><option value="PVC90">PVC 90 °C</option><option value="PVC70">PVC 70 °C</option></select></div>
+            <div class="f"><label for="cores">Cable type</label><select id="cores"><option value="4">4-core</option><option value="3">3-core</option><option value="1">Single-core</option></select></div>
+            <div class="f" data-show="1c"><label for="nc">Cables / circuit</label><select id="nc"><option value="3">3 (L1-L2-L3)</option><option value="4">4 (3L + N)</option><option value="2">2 (L + N)</option></select></div>
+            <div class="f wide"><label for="meth">Installation method</label><select id="meth"></select></div>
+            <div class="f"><label for="len">Route length (m)</label><input id="len" type="number" step="1"></div>
+            <div class="f"><label for="vdlim">VD limit, running (%)</label><input id="vdlim" type="number" step="0.1"></div>
+            <div class="f"><label for="runs">Parallel runs</label><select id="runs"><option value="auto">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+            <div class="f" data-show="auto"><label for="maxs">Largest size per run (mm²)</label><select id="maxs"></select></div>
+          </fieldset>
+          <fieldset data-show="motor">
+            <legend>Motor starting</legend>
+            <div class="f wide"><label for="stmeth">Starting method</label><select id="stmeth"><option value="dol">DOL (direct on line) · 6–8 × FLC</option><option value="sd">Star-delta · 2–3 × FLC</option><option value="at">Auto-transformer (65 %) · 2.7–3.5 × FLC</option><option value="ss">Soft starter · 2–4 × FLC (adjustable)</option><option value="vfd">VFD · 1.0–1.5 × FLC</option></select></div>
+            <div class="f"><label for="stm" id="stmLbl">Starting current (× FLC)</label><input id="stm" type="number" step="0.1"></div>
+            <div class="f"><label for="stpf">Starting power factor</label><input id="stpf" type="number" step="0.01"></div>
+            <div class="f"><label for="stlim">VD limit, starting (%)</label><input id="stlim" type="number" step="0.5"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Short circuit</legend>
+            <div class="f"><label for="ik">Prospective fault Ik (kA)</label><input id="ik" type="number" step="0.1" placeholder="optional"></div>
+            <div class="f"><label for="tk">Clearing time (s)</label><input id="tk" type="number" step="0.01"><input id="tkman" type="hidden" value=""></div>
+            <div class="f"><label for="ief">Earth-fault current I (kA)</label><input id="ief" type="number" step="0.1" placeholder="= Ik"></div>
+            <div class="f"><label for="kpe">PE k factor</label><select id="kpe"><option value="115">115 – PVC</option><option value="143">143 – XLPE</option></select></div>
+            <div class="f wide noprint"><span class="selhint" id="tkHint"></span> <button type="button" id="tkUse" class="noprint lnkbtn" hidden>Use breaker table value</button></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Supply &amp; load</legend>
+            <div class="f"><label for="sys">System</label><select id="sys"><option value="3ph">3-phase AC</option><option value="1ph">1-phase AC</option></select></div>
+            <div class="f"><label for="volt">Voltage (V)</label><input id="volt" type="number" step="1"></div>
+            <div class="f"><label for="ltype">Load type</label><select id="ltype"><option value="lighting">Lighting</option><option value="general">General / feeder</option><option value="hvac">HVAC</option><option value="motor">Motor</option></select></div>
+            <div class="f"><label for="lval" id="lvalLbl">Load (kW)</label><input id="lval" type="number" step="any"><input id="lmode" type="hidden" value="kW"></div>
+            <div class="f"><label for="eff">Efficiency</label><input id="eff" type="number" step="0.01" min="0.1" max="1"></div>
+            <div class="f"><label>Design current Ib (A)</label><div class="ro" id="ibOut" aria-live="polite"></div></div>
+            <div class="f"><label for="pf">Power factor</label><input id="pf" type="number" step="0.01" min="0.1" max="1"></div>
+            <div class="f"><label for="btype">Breaker type</label><select id="btype"><option>MCB</option><option>MCCB</option><option>ACB</option><option>RCCB-RCD</option><option>RCBO</option></select></div>
+            <div class="f spacer" aria-hidden="true"></div>
+            <div class="f"><label for="inom">Breaker rating In (A)</label><select id="inom"></select></div>
+          </fieldset>
+          <fieldset>
+            <legend>Installation conditions</legend>
+            <div class="f wide"><label for="basis">Correction factor basis</label><select id="basis"><option value="iec">IEC 60364-5-52</option><option value="scc">SCC catalogue tables</option></select></div>
+            <div class="f wide" data-show="tmodef"><label for="tmode">Temperature factor</label><select id="tmode"><option value="tfml">Temperature ratio formula</option><option value="table">IEC 60364-5-52</option></select></div>
+            <div class="f wide" data-show="tfml"><label for="loc">Location</label><select id="loc"></select></div>
+            <div class="f" data-show="site"><label for="tsite" id="tsiteLbl">Site temperature (°C)</label><input id="tsite" type="number" step="0.5"></div>
+            <div class="f" data-show="siteair"><label for="sun">Exposed to sun</label><select id="sun"><option value="no">No (shaded)</option><option value="yes">Yes (+8 °C)</option></select></div>
+            <div class="f" data-show="tgtab"><label for="tg">Ground temp. (°C)</label><select id="tg"></select></div>
+            <div class="f" data-show="tatab"><label for="ta">Air temp. (°C)</label><select id="ta"></select></div>
+            <div class="f" data-show="ground"><label for="dep">Burial depth (m)</label><select id="dep"></select></div>
+            <div class="f wide" data-show="ground"><label for="soil">Soil resistivity (K·m/W)</label><select id="soil"></select></div>
+            <div class="f" data-show="grp"><label for="gn" id="gnLbl">Circuits in group</label><select id="gn"></select></div>
+            <div class="f wide" data-show="grparr"><label for="ga">Arrangement</label><select id="ga"></select></div>
+            <div class="f"><label for="frc">Fire-resistant cable</label><select id="frc"><option value="no">No</option><option value="yes">Yes</option></select></div>
+            <div class="f" data-show="fr"><label for="frf">FR factor</label><input id="frf" type="number" step="0.01" min="0.5" max="1"></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 Derating -->
+    <section>
+      <div class="sh"><b>2 · Derating factors</b><span id="drSub">Catalogue correction factors at the selected size</span></div>
+      <div class="tblwrap"><table id="drTbl"></table></div>
+    </section>
+
+    <!-- 3 Result -->
+    <section class="selsec">
+      <div class="sh"><b>3 · Selected cable</b><span id="resSub">Smallest size meeting all checks</span></div>
+      <div class="selbar noprint">
+        <div class="f"><label for="ssel">Cable size</label><select id="ssel"></select></div>
+        <div class="f"><label for="pesel">PE size</label><select id="pesel"><option value="">Auto</option></select></div>
+        <span class="selhint" id="selHint"></span>
+      </div>
+      <div id="result"></div>
+      <div class="subh"><b>Size selection summary</b><span id="szSub"></span><button type="button" id="btnAll" class="noprint">Show all sizes</button></div>
+      <div class="tblwrap"><table id="sizeTbl"></table></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <div class="signoff">
+      <div class="foot"><span id="footDoc"></span></div>
+    </div>
+
+    <!-- 5 Method -->
+    <section class="screen-only" id="methSec">
+      <div class="sh"><b>4 · Method &amp; basis</b><span id="methSub"></span></div>
+      <div class="formula" id="formula"></div>
+      <div class="nb-head">Rating basis</div>
+      <ul class="notes">
+        <li><b>Base ampacity</b> from SCC tables for one 3-phase circuit: ground 35 °C, air 40 °C, burial 0.5 m, soil 1.2 K·m/W, cables in air shaded from solar radiation, single-core flat spacing one cable diameter (IEC 60287 calculation, catalogue guidance values).</li>
+        <li><b>3-core and 4-core</b> cables share the catalogue's 3-core ampacity. The catalogue advises caution for large 4-core cables in air.</li>
+      </ul>
+      
+      
+      <div class="nb-head" data-basis="iec">Correction factors · IEC 60364-5-52</div>
+      <ul class="notes" data-basis="iec">
+        <li><b>Temperature</b> from Table B.52.14 (air) and B.52.15 (ground). PVC 70 °C uses the PVC column; PVC 90 °C and XLPE use the XLPE (90 °C) column, as IEC gives no PVC 90 °C column.</li>
+        <li><b>Soil thermal resistivity</b> from Table B.52.16: column D1 for buried ducts, D2 for direct burial. 0.8 and 1.2 K·m/W are not tabulated and are interpolated.</li>
+        <li><b>Depth of laying</b> from the IEC 60364-5-52 depth table, 0.5–1.5 m.</li>
+        <li><b>Rebasing:</b> IEC factors are referenced to 30 °C air, 20 °C ground, 2.5 K·m/W and 0.7 m, while the SCC ratings sit at 40 °C, 35 °C, 1.2 K·m/W and 0.5 m. Temperature, soil and depth factors are applied as k(site) ÷ k(SCC reference), so SCC conditions give 1.00.</li>
+        <li><b>Grouping</b> from Table B.52.17 (air) and B.52.18 / B.52.19 (buried), 1–20 circuits. Values for 1–9 circuits are as tabulated; 10–20 are interpolated or held at the last value. Grouping is relative to one circuit, as the SCC ratings are, so it is applied without rebasing. Above 6 buried circuits, confirm by IEC 60287 thermal calculation.</li>
+      </ul>
+      <div class="nb-head" data-basis="scc">Correction factors · SCC catalogue</div>
+      <ul class="notes" data-basis="scc">
+        <li><b>All correction factors</b> come from the SCC LV catalogue derating tables (cat. pp. 71–75). They share the catalogue's rating conditions, so they are applied directly with no rebasing.</li>
+        <li><b>Temperature</b>: ground table (p. 71) for direct-buried and ducted cables, air table (p. 72) for cables in air and in pipes. Tables cover XLPE and PVC 90 °C only; PVC 70 °C is calculated as √((70 − θ)/(70 − θ<sub>ref</sub>)).</li>
+        <li><b>Burial depth and soil resistivity</b> (pp. 71–72 direct, p. 74 ducts) vary by conductor size band, so each size in the selection table carries its own factor. The multicore duct factor for 3 m or deeper is printed as 0.81; recheck it before use.</li>
+        <li><b>Grouping:</b> in air, multicore flat (touching to 0.45 m) and single-core circuits (p. 73); in ducts, trefoil single-core or multicore single-way ducts (p. 75), up to 6 circuits. No table exists for direct-buried cables or cables in pipes; use the IEC basis for those routes.</li>
+      </ul>
+      <div class="nb-head">Checks</div>
+      <ul class="notes">
+        <li><b>Resistance</b> is the AC value at maximum conductor temperature (conservative for voltage drop). Single-core trefoil methods use the trefoil AC resistance.</li>
+        <li><b>Selection criteria:</b> base ampacity (n · I₀) ≥ derated ampacity Iz ≥ breaker rating In ≥ design current Ib. Where the total derating factor exceeds 1.00, Iz is limited to the base ampacity. A size fails if the breaker is below Ib or Iz is below the breaker.</li>
+        <li><b>Breaker:</b> ratings are chosen from the standard series 0.5 A to 6300 A. With Auto, the next rating at or above Ib is used.</li>
+        <li><b>Protective conductor (PE):</b> separate single-core Cu/PVC 450/750 V conductor sized by the IEC 60364-5-54 adiabatic method, S<sub>PE</sub> ≥ I · √t / k, for clearing times up to 5 s. k = 115 (copper, PVC) by default; verify k for the actual conductor and temperature limits. The selected size is the next database size at or above S<sub>PE</sub>. Other requirements (mechanical protection minimum sizes, earth loop impedance) are not checked here.</li>
+        <li><b>Short-circuit k</b> (copper): PVC 70 °C 115 (≤300 mm²) / 103; PVC 90 °C 100 / 86; XLPE 143, per IEC 60364-4-43. Parallel runs are checked on total cross-section.</li>
+        <li><b>Not covered:</b> cable OD, duct fill, earth conductor sizing and loop impedance. Confirm construction, armour type and supplier OD before finalising.</li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="sheet" id="schedSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Reset logo</button><button type="button" class="iph-save-copy noprint screen-only" data-iph-copy title="Download a calculator template with this logo. Use the project controls to save your calculation data." data-iph-output-hidden="true">Save logo in HTML</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Cable schedule · LV power cables</div>
+        <h1>Low Voltage Cable Sizing Summary Sheet</h1>
+      </div>
+      <div class="tb-meta">
+        <label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div>
+        <label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div>
+        <label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div>
+        <label>Date</label><div class="v"><span class="mono" data-m="date"></span></div>
+        <label>Status</label><div class="v"><span data-m="status"></span></div>
+      </div>
+      <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div>
+      <div class="tb-f"><label>Checked</label><span data-m="chk"></span></div>
+      <div class="tb-f"><label>Approved</label><span data-m="appr"></span></div>
+      <div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+    <section>
+      <div class="sh"><b>Cable schedule</b><span id="schedSub"></span></div>
+      <div class="tblwrap"><table id="schedTbl"></table></div>
+      <div class="sched-notes">
+        <div class="nb-head sched-nh">Notes</div>
+        <ol class="notes sched-nl">
+          <li>Each derating factor cell shows the applied value, with its setting below. Ffr appears only when a circuit uses fire-resistant cable.</li>
+          <li>Base ampacity is the SCC catalogue rating for the installation method (ground 35 °C, air 40 °C, burial 0.5 m, soil 1.2 K·m/W), multiplied by the number of parallel runs.</li>
+          <li>Selection criteria: base ampacity ≥ derated ampacity Iz ≥ breaker rating In ≥ design current Ib. Running VD, motor starting VD and S min are shown with their limits (✓ met, ✗ not met); S min must not exceed the installed cross-section (runs × size).</li>
+          <li>Rows highlighted red have a cable size that does not meet the criteria; open them with Edit to correct.</li>
+          <li>S min (SC) is the minimum conductor cross-section for short-circuit withstand, S = Ik · √t / k (IEC 60364-4-43).</li>
+          <li>PE conductor: separate single-core Cu/PVC 450/750 V, sized by the adiabatic method S<sub>PE</sub> ≥ I · √t / k (IEC 60364-5-54), with I the earth-fault current (Ik where not given), t the breaker clearing time and k = 115 unless changed. With parallel runs, one PE per run carries its share of the fault current.</li>
+        </ol>
+        <div class="nb-head">Derating factor definitions · F = Ft × Fd × Fs × Fg<span id="defFr"> × Ffr</span></div>
+        <dl class="defs">
+          <dt>Ft</dt><dd>Ambient temperature factor. IEC 60364-5-52 Table B.52.14 (air) / B.52.15 (ground) rebased to the SCC reference.</dd>
+          <dt>Fd</dt><dd>Depth of laying factor for buried cables. IEC 60364-5-52 depth table rebased to 0.5 m, or SCC catalogue burial depth table.</dd>
+          <dt>Fs</dt><dd>Soil thermal resistivity factor for buried cables. IEC 60364-5-52 Table B.52.16 (D1 ducts, D2 direct) rebased to 1.2 K·m/W, or SCC catalogue table.</dd>
+          <dt>Fg</dt><dd>Grouping factor for circuits run together. IEC 60364-5-52 Table B.52.17 (air), B.52.18 (direct buried), B.52.19 (ducts), or SCC catalogue grouping tables.</dd>
+          <dt class="frdef">Ffr</dt><dd class="frdef">Fire-resistant cable factor. As recommended by the cable manufacturer (0.85 unless changed); 1.00 for standard cables.</dd>
+          <dt>F</dt><dd>Total derating factor, the product of the factors that apply. Derated ampacity Iz = base ampacity × F, limited to the base ampacity.</dd>
+        </dl>
+      </div>
+    </section>
+    <div class="foot"><span class="footDocX"></span></div>
+  </article>
+
+  <article class="sheet" id="mtoSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Reset logo</button><button type="button" class="iph-save-copy noprint screen-only" data-iph-copy title="Download a calculator template with this logo. Use the project controls to save your calculation data." data-iph-output-hidden="true">Save logo in HTML</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Material take-off · LV power cables</div>
+        <h1>Low Voltage Cable Material Take-Off</h1>
+      </div>
+      <div class="tb-meta">
+        <label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div>
+        <label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div>
+        <label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div>
+        <label>Date</label><div class="v"><span class="mono" data-m="date"></span></div>
+        <label>Status</label><div class="v"><span data-m="status"></span></div>
+      </div>
+      <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div>
+      <div class="tb-f"><label>Checked</label><span data-m="chk"></span></div>
+      <div class="tb-f"><label>Approved</label><span data-m="appr"></span></div>
+      <div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+    <section>
+      <div class="sh"><b>Cable material take-off</b><span id="mtoSub"></span></div>
+      <div class="dbbar noprint"><div class="f" style="max-width:260px"><label for="t_mtoallow">Allowance (%)</label><input id="t_mtoallow" type="number" step="1" min="0" max="100"></div></div>
+      <div class="tblwrap"><table id="mtoTbl" class="mto"></table></div>
+      <ol class="notes" id="mtoNotes"></ol>
+    </section>
+    <div class="foot"><span class="footDocX"></span></div>
+  </article>
+
+  <article class="sheet" id="dbSheet" hidden>
+    <div class="sh"><b>Cable database</b><span id="dbSub"></span></div>
+    <div class="dbbar noprint">
+      <div class="f"><label for="dbIns">Insulation</label><select id="dbIns"><option value="all">All</option><option value="XLPE">XLPE 90 °C</option><option value="PVC90">PVC 90 °C</option><option value="PVC70">PVC 70 °C</option></select></div>
+      <div class="f"><label for="dbCores">Cores</label><select id="dbCores"><option value="all">All</option><option value="1">Single-core</option><option value="3">3-core</option><option value="4">4-core</option></select></div>
+      <div class="f"><label for="dbArm">Construction</label><select id="dbArm"><option value="all">Unarmoured and armoured</option><option value="U">Unarmoured</option><option value="A">Armoured</option></select></div>
+      <div class="f"><label for="dbGrp">Group by</label><select id="dbGrp"><option value="ins">Insulation, then cores</option><option value="cores">Cores, then insulation</option><option value="arm">Unarmoured / armoured</option></select></div>
+      <div class="dbbtns"><button type="button" id="dbAddBtn" class="pri">+ Add cable</button><button type="button" id="dbReset">Restore catalogue data</button></div>
+    </div>
+    <div class="dbadd noprint" id="dbAdd" hidden>
+      <div class="nb-head">Add cable</div>
+      <div class="dbform" id="dbForm"></div>
+      <div class="dbbtns"><button type="button" id="dbAddOk" class="pri">Add to database</button><button type="button" id="dbAddCancel">Cancel</button><span class="tagmsg" id="dbMsg" hidden></span></div>
+    </div>
+    <div id="dbTables"></div>
+    <div class="dbsec-h">Protective conductor (PE) · Cu/PVC 70 °C 450/750 V</div>
+    <p class="legend-note">Single-core copper conductor, PVC insulated (70 °C), 450/750 V (IEC 60227). Used to select the PE size after the adiabatic calculation.</p>
+    <div class="dbbar noprint">
+      <div class="f"><label for="peS">Size (mm²)</label><input id="peS" inputmode="decimal"></div>
+      <div class="f"><label for="peD">Overall diameter (mm)</label><input id="peD" inputmode="decimal"></div>
+      <div class="f"><label for="peR">Max. DC resistance at 20 °C (Ω/km)</label><input id="peR" inputmode="decimal"></div>
+      <div class="dbbtns"><button type="button" id="peAdd" class="pri">+ Add PE size</button><button type="button" id="peReset">Restore default table</button><span class="tagmsg" id="peMsg" hidden></span></div>
+    </div>
+    <div class="tblwrap"><table class="dbt" id="peTbl"></table></div>
+    <div class="dbsec-h">Breaker data</div>
+    <p class="legend-note">Breaker ratings and clearing times used for breaker selection and the short-circuit check. Edit to match the project's protective devices.</p>
+    <div class="dbbar noprint">
+      <div class="f"><label for="bkT">Type</label><select id="bkT"><option>MCB</option><option>MCCB</option><option>ACB</option><option>RCCB-RCD</option><option>RCBO</option></select></div>
+      <div class="f"><label for="bkA">Rating In (A)</label><input id="bkA" inputmode="decimal"></div>
+      <div class="f"><label for="bkS">Clearing time (s)</label><input id="bkS" inputmode="decimal"></div>
+      <div class="dbbtns"><button type="button" id="bkAdd" class="pri">+ Add breaker</button><button type="button" id="bkReset">Restore default table</button><span class="tagmsg" id="bkMsg" hidden></span></div>
+    </div>
+    <div class="bkgrid" id="bkTables"></div>
+    <p class="legend-note">Ampacity in A for one 3-phase circuit at SCC rating conditions (ground 35 °C, air 40 °C, burial 0.5 m, soil 1.2 K·m/W). R and X in Ω/km, capacitance C in µF/km. Rows marked edited or added are your changes; they are kept in this browser and used in every calculation.</p>
+  </article>
+</div>
+<style id="pageStyle"></style>
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+
+<script>
+const DB = {"cables":[{"c":1,"s":1.5,"ins":"PVC70","rdc":12.1,"rac":14.5,"rt":14.5,"x":0.187,"cap":0.564,"I":[25,24,18,20,18,15]},{"c":1,"s":2.5,"ins":"PVC70","rdc":7.41,"rac":8.87,"rt":8.87,"x":0.1737,"cap":0.667,"I":[33,31,24,27,23,19]},{"c":1,"s":4,"ins":"PVC70","rdc":4.61,"rac":5.52,"rt":5.52,"x":0.1663,"cap":0.661,"I":[42,41,31,36,31,25]},{"c":1,"s":6,"ins":"PVC70","rdc":3.08,"rac":3.69,"rt":3.69,"x":0.155,"cap":0.781,"I":[53,51,39,46,40,32]},{"c":1,"s":10,"ins":"PVC70","rdc":1.83,"rac":2.19,"rt":2.19,"x":0.1428,"cap":0.959,"I":[70,68,52,62,54,43]},{"c":1,"s":16,"ins":"PVC70","rdc":1.15,"rac":1.38,"rt":1.38,"x":0.1324,"cap":1.174,"I":[91,87,67,83,71,56]},{"c":1,"s":25,"ins":"PVC70","rdc":0.727,"rac":0.87,"rt":0.87,"x":0.1287,"cap":1.1795,"I":[116,112,87,109,94,73]},{"c":1,"s":35,"ins":"PVC70","rdc":0.524,"rac":0.627,"rt":0.627,"x":0.1226,"cap":1.362,"I":[140,134,104,135,116,89]},{"c":1,"s":50,"ins":"PVC70","rdc":0.387,"rac":0.463,"rt":0.464,"x":0.1162,"cap":1.363,"I":[166,158,125,164,141,107]},{"c":1,"s":70,"ins":"PVC70","rdc":0.268,"rac":0.321,"rt":0.322,"x":0.1107,"cap":1.587,"I":[204,194,154,208,179,134]},{"c":1,"s":95,"ins":"PVC70","rdc":0.193,"rac":0.232,"rt":0.232,"x":0.1083,"cap":1.669,"I":[245,233,186,259,222,163]},{"c":1,"s":120,"ins":"PVC70","rdc":0.153,"rac":0.184,"rt":0.185,"x":0.104,"cap":1.855,"I":[279,264,212,301,258,188]},{"c":1,"s":150,"ins":"PVC70","rdc":0.124,"rac":0.15,"rt":0.151,"x":0.1036,"cap":1.847,"I":[313,296,238,345,296,213]},{"c":1,"s":185,"ins":"PVC70","rdc":0.0991,"rac":0.12,"rt":0.1215,"x":0.1033,"cap":1.798,"I":[354,334,270,399,343,243]},{"c":1,"s":240,"ins":"PVC70","rdc":0.0754,"rac":0.0922,"rt":0.0941,"x":0.1014,"cap":1.867,"I":[412,385,313,476,407,285]},{"c":1,"s":300,"ins":"PVC70","rdc":0.0601,"rac":0.0743,"rt":0.0767,"x":0.1004,"cap":1.934,"I":[466,433,353,551,469,324]},{"c":1,"s":400,"ins":"PVC70","rdc":0.047,"rac":0.0593,"rt":0.0623,"x":0.0997,"cap":1.955,"I":[531,488,399,642,542,369]},{"c":1,"s":500,"ins":"PVC70","rdc":0.0366,"rac":0.0476,"rt":0.0513,"x":0.0981,"cap":2.068,"I":[603,546,449,747,624,417]},{"c":1,"s":630,"ins":"PVC70","rdc":0.0283,"rac":0.0386,"rt":0.0431,"x":null,"cap":null,"I":[686,609,501,875,717,470]},{"c":1,"s":1.5,"ins":"PVC90","rdc":12.1,"rac":15.43,"rt":15.2,"x":0.187,"cap":0.564,"I":[29,28,21,25,21,18]},{"c":1,"s":2.5,"ins":"PVC90","rdc":7.41,"rac":9.45,"rt":9.3,"x":0.1737,"cap":0.667,"I":[38,37,28,33,27,23]},{"c":1,"s":4,"ins":"PVC90","rdc":4.61,"rac":5.88,"rt":5.88,"x":0.1663,"cap":0.661,"I":[48,47,36,44,37,31]},{"c":1,"s":6,"ins":"PVC90","rdc":3.08,"rac":3.93,"rt":3.93,"x":0.155,"cap":0.781,"I":[61,58,44,56,45,38]},{"c":1,"s":10,"ins":"PVC90","rdc":1.83,"rac":2.33,"rt":2.33,"x":0.1428,"cap":0.959,"I":[81,78,60,77,62,51]},{"c":1,"s":16,"ins":"PVC90","rdc":1.15,"rac":1.47,"rt":1.47,"x":0.1324,"cap":1.174,"I":[105,101,77,102,83,67]},{"c":1,"s":25,"ins":"PVC90","rdc":0.727,"rac":0.927,"rt":0.926,"x":0.1287,"cap":1.1795,"I":[134,128,100,134,109,87]},{"c":1,"s":35,"ins":"PVC90","rdc":0.524,"rac":0.668,"rt":0.668,"x":0.1226,"cap":1.362,"I":[161,154,120,165,133,106]},{"c":1,"s":50,"ins":"PVC90","rdc":0.387,"rac":0.493,"rt":0.493,"x":0.1162,"cap":1.363,"I":[190,183,143,201,163,127]},{"c":1,"s":70,"ins":"PVC90","rdc":0.268,"rac":0.342,"rt":0.342,"x":0.1107,"cap":1.587,"I":[235,224,177,256,206,159]},{"c":1,"s":95,"ins":"PVC90","rdc":0.193,"rac":0.246,"rt":0.247,"x":0.1083,"cap":1.669,"I":[282,267,214,317,256,194]},{"c":1,"s":120,"ins":"PVC90","rdc":0.153,"rac":0.195,"rt":0.196,"x":0.104,"cap":1.855,"I":[322,305,244,369,297,223]},{"c":1,"s":150,"ins":"PVC90","rdc":0.124,"rac":0.158,"rt":0.159,"x":0.1036,"cap":1.847,"I":[360,342,274,422,341,254]},{"c":1,"s":185,"ins":"PVC90","rdc":0.0991,"rac":0.126,"rt":0.127,"x":0.1033,"cap":1.798,"I":[409,385,311,490,394,289]},{"c":1,"s":240,"ins":"PVC90","rdc":0.0754,"rac":0.096,"rt":0.098,"x":0.1014,"cap":1.867,"I":[475,444,361,583,468,340]},{"c":1,"s":300,"ins":"PVC90","rdc":0.0601,"rac":0.077,"rt":0.079,"x":0.1004,"cap":1.934,"I":[537,499,408,675,540,386]},{"c":1,"s":400,"ins":"PVC90","rdc":0.047,"rac":0.06,"rt":0.063,"x":0.0997,"cap":1.955,"I":[613,565,462,788,625,441]},{"c":1,"s":500,"ins":"PVC90","rdc":0.0366,"rac":0.047,"rt":0.05,"x":0.0981,"cap":2.068,"I":[697,633,519,917,719,500]},{"c":1,"s":630,"ins":"PVC90","rdc":0.0283,"rac":0.036,"rt":0.04,"x":null,"cap":null,"I":[795,707,580,1076,827,565]},{"c":1,"s":1.5,"ins":"XLPE","rdc":12.1,"rac":15.4,"rt":15.4,"x":0.1847,"cap":0.191,"I":[31,30,22,27,22,19]},{"c":1,"s":2.5,"ins":"XLPE","rdc":7.41,"rac":9.45,"rt":9.45,"x":0.1715,"cap":0.227,"I":[40,39,29,36,29,24]},{"c":1,"s":4,"ins":"XLPE","rdc":4.61,"rac":5.88,"rt":5.88,"x":0.1593,"cap":0.272,"I":[52,50,38,47,38,32]},{"c":1,"s":6,"ins":"XLPE","rdc":3.08,"rac":3.93,"rt":3.93,"x":0.1485,"cap":0.325,"I":[65,63,47,60,49,40]},{"c":1,"s":10,"ins":"XLPE","rdc":1.83,"rac":2.33,"rt":2.33,"x":0.137,"cap":0.404,"I":[87,83,63,82,66,54]},{"c":1,"s":16,"ins":"XLPE","rdc":1.15,"rac":1.47,"rt":1.47,"x":0.1287,"cap":0.483,"I":[112,107,82,109,88,70]},{"c":1,"s":25,"ins":"XLPE","rdc":0.727,"rac":0.927,"rt":0.927,"x":0.1241,"cap":0.476,"I":[144,137,105,145,116,92]},{"c":1,"s":35,"ins":"XLPE","rdc":0.524,"rac":0.668,"rt":0.669,"x":0.1184,"cap":0.553,"I":[172,165,127,178,143,112]},{"c":1,"s":50,"ins":"XLPE","rdc":0.387,"rac":0.494,"rt":0.494,"x":0.1115,"cap":0.568,"I":[204,195,151,218,175,134]},{"c":1,"s":70,"ins":"XLPE","rdc":0.268,"rac":0.342,"rt":0.343,"x":0.1074,"cap":0.617,"I":[251,238,187,277,222,168]},{"c":1,"s":95,"ins":"XLPE","rdc":0.193,"rac":0.247,"rt":0.248,"x":0.1037,"cap":0.723,"I":[301,286,225,344,274,205]},{"c":1,"s":120,"ins":"XLPE","rdc":0.153,"rac":0.196,"rt":0.197,"x":0.1006,"cap":0.751,"I":[345,327,258,409,326,237]},{"c":1,"s":150,"ins":"XLPE","rdc":0.124,"rac":0.159,"rt":0.16,"x":0.1008,"cap":0.705,"I":[385,363,290,461,367,269]},{"c":1,"s":185,"ins":"XLPE","rdc":0.0991,"rac":0.128,"rt":0.129,"x":0.0996,"cap":0.7,"I":[436,410,330,534,425,308]},{"c":1,"s":240,"ins":"XLPE","rdc":0.0754,"rac":0.098,"rt":0.1,"x":0.0975,"cap":0.747,"I":[507,474,382,638,505,361]},{"c":1,"s":300,"ins":"XLPE","rdc":0.0601,"rac":0.079,"rt":0.0815,"x":0.0961,"cap":0.793,"I":[573,532,431,740,583,411]},{"c":1,"s":400,"ins":"XLPE","rdc":0.047,"rac":0.0629,"rt":0.0661,"x":0.0959,"cap":0.777,"I":[654,600,489,865,676,469]},{"c":1,"s":500,"ins":"XLPE","rdc":0.0366,"rac":0.0504,"rt":0.0543,"x":0.0948,"cap":0.809,"I":[744,673,550,1009,779,533]},{"c":1,"s":630,"ins":"XLPE","rdc":0.0283,"rac":0.0407,"rt":0.0453,"x":0.0938,"cap":0.852,"I":[847,752,615,1184,900,603]},{"c":3,"s":1.5,"ins":"PVC70","rdc":12.1,"rac":14.5,"rt":null,"x":0.1386,"cap":0.564,"I":[21,null,18,16,null,14]},{"c":3,"s":2.5,"ins":"PVC70","rdc":7.41,"rac":8.87,"rt":null,"x":0.1293,"cap":0.667,"I":[27,null,23,22,null,19]},{"c":3,"s":4,"ins":"PVC70","rdc":4.61,"rac":5.52,"rt":null,"x":0.1297,"cap":0.661,"I":[36,36,30,29,29,24]},{"c":3,"s":6,"ins":"PVC70","rdc":3.08,"rac":3.69,"rt":null,"x":0.1218,"cap":0.781,"I":[45,45,37,37,37,31]},{"c":3,"s":10,"ins":"PVC70","rdc":1.83,"rac":2.19,"rt":null,"x":0.1136,"cap":0.959,"I":[60,60,50,50,51,41]},{"c":3,"s":16,"ins":"PVC70","rdc":1.15,"rac":1.38,"rt":null,"x":0.1081,"cap":1.174,"I":[78,78,65,66,66,54]},{"c":3,"s":25,"ins":"PVC70","rdc":0.727,"rac":0.87,"rt":null,"x":0.107,"cap":1.1795,"I":[100,100,83,87,88,70]},{"c":3,"s":35,"ins":"PVC70","rdc":0.524,"rac":0.628,"rt":null,"x":0.1031,"cap":1.362,"I":[125,124,101,106,109,84]},{"c":3,"s":50,"ins":"PVC70","rdc":0.387,"rac":0.464,"rt":null,"x":0.0997,"cap":1.363,"I":[149,147,121,130,133,102]},{"c":3,"s":70,"ins":"PVC70","rdc":0.268,"rac":0.322,"rt":null,"x":0.0961,"cap":1.587,"I":[183,180,148,163,167,126]},{"c":3,"s":95,"ins":"PVC70","rdc":0.193,"rac":0.232,"rt":null,"x":0.0951,"cap":1.669,"I":[219,215,178,201,204,154]},{"c":3,"s":120,"ins":"PVC70","rdc":0.153,"rac":0.185,"rt":null,"x":0.092,"cap":1.855,"I":[249,245,203,233,235,177]},{"c":3,"s":150,"ins":"PVC70","rdc":0.124,"rac":0.151,"rt":null,"x":0.0921,"cap":1.847,"I":[280,273,229,268,268,202]},{"c":3,"s":185,"ins":"PVC70","rdc":0.0991,"rac":0.121,"rt":null,"x":0.0926,"cap":1.798,"I":[315,306,259,308,305,230]},{"c":3,"s":240,"ins":"PVC70","rdc":0.0754,"rac":0.0939,"rt":null,"x":0.0914,"cap":1.867,"I":[364,349,301,364,355,269]},{"c":3,"s":300,"ins":"PVC70","rdc":0.0601,"rac":0.0764,"rt":null,"x":0.0907,"cap":1.934,"I":[409,387,339,417,401,306]},{"c":3,"s":400,"ins":"PVC70","rdc":0.047,"rac":0.0619,"rt":null,"x":0.0906,"cap":1.955,"I":[465,428,386,485,454,352]},{"c":3,"s":500,"ins":"PVC70","rdc":0.0366,"rac":0.0507,"rt":null,"x":0.0896,"cap":2.068,"I":[520,468,441,554,506,406]},{"c":3,"s":1.5,"ins":"PVC90","rdc":12.1,"rac":15.43,"rt":null,"x":0.1386,"cap":0.564,"I":[24,null,20,20,null,17]},{"c":3,"s":2.5,"ins":"PVC90","rdc":7.41,"rac":9.45,"rt":null,"x":0.1293,"cap":0.667,"I":[32,null,27,27,null,22]},{"c":3,"s":4,"ins":"PVC90","rdc":4.61,"rac":5.88,"rt":null,"x":0.1297,"cap":0.661,"I":[41,41,35,36,36,29]},{"c":3,"s":6,"ins":"PVC90","rdc":3.08,"rac":3.93,"rt":null,"x":0.1218,"cap":0.781,"I":[51,51,43,44,44,37]},{"c":3,"s":10,"ins":"PVC90","rdc":1.83,"rac":2.33,"rt":null,"x":0.1136,"cap":0.959,"I":[69,69,57,60,61,49]},{"c":3,"s":16,"ins":"PVC90","rdc":1.15,"rac":1.47,"rt":null,"x":0.1081,"cap":1.174,"I":[90,89,74,81,81,64]},{"c":3,"s":25,"ins":"PVC90","rdc":0.727,"rac":0.926,"rt":null,"x":0.107,"cap":1.1795,"I":[115,119,96,106,113,83]},{"c":3,"s":35,"ins":"PVC90","rdc":0.524,"rac":0.668,"rt":null,"x":0.1031,"cap":1.362,"I":[144,143,116,129,133,100]},{"c":3,"s":50,"ins":"PVC90","rdc":0.387,"rac":0.493,"rt":null,"x":0.0997,"cap":1.363,"I":[172,170,139,159,163,120]},{"c":3,"s":70,"ins":"PVC90","rdc":0.268,"rac":0.342,"rt":null,"x":0.0961,"cap":1.587,"I":[210,207,171,199,203,150]},{"c":3,"s":95,"ins":"PVC90","rdc":0.193,"rac":0.247,"rt":null,"x":0.0951,"cap":1.669,"I":[252,249,205,246,249,183]},{"c":3,"s":120,"ins":"PVC90","rdc":0.153,"rac":0.196,"rt":null,"x":0.092,"cap":1.855,"I":[287,282,234,285,287,210]},{"c":3,"s":150,"ins":"PVC90","rdc":0.124,"rac":0.159,"rt":null,"x":0.0921,"cap":1.847,"I":[323,315,265,328,327,240]},{"c":3,"s":185,"ins":"PVC90","rdc":0.0991,"rac":0.127,"rt":null,"x":0.0926,"cap":1.798,"I":[363,353,299,376,372,273]},{"c":3,"s":240,"ins":"PVC90","rdc":0.0754,"rac":0.098,"rt":null,"x":0.0914,"cap":1.867,"I":[420,404,347,445,433,321]},{"c":3,"s":300,"ins":"PVC90","rdc":0.0601,"rac":0.079,"rt":null,"x":0.0907,"cap":1.934,"I":[473,449,392,510,491,365]},{"c":3,"s":400,"ins":"PVC90","rdc":0.047,"rac":0.063,"rt":null,"x":0.0906,"cap":1.955,"I":[544,504,452,601,565,426]},{"c":3,"s":500,"ins":"PVC90","rdc":0.0366,"rac":0.05,"rt":null,"x":0.0896,"cap":2.068,"I":[610,553,517,687,630,492]},{"c":3,"s":1.5,"ins":"XLPE","rdc":12.1,"rac":15.4,"rt":null,"x":0.1338,"cap":0.191,"I":[27,null,22,22,null,18]},{"c":3,"s":2.5,"ins":"XLPE","rdc":7.41,"rac":9.45,"rt":null,"x":0.125,"cap":0.227,"I":[35,null,29,29,null,24]},{"c":3,"s":4,"ins":"XLPE","rdc":4.61,"rac":5.88,"rt":null,"x":0.1173,"cap":0.272,"I":[45,46,37,38,39,31]},{"c":3,"s":6,"ins":"XLPE","rdc":3.08,"rac":3.93,"rt":null,"x":0.1109,"cap":0.325,"I":[56,57,46,48,50,39]},{"c":3,"s":10,"ins":"XLPE","rdc":1.83,"rac":2.33,"rt":null,"x":0.1044,"cap":0.404,"I":[76,76,62,67,67,52]},{"c":3,"s":16,"ins":"XLPE","rdc":1.15,"rac":1.47,"rt":null,"x":0.1,"cap":0.483,"I":[98,98,80,88,89,68]},{"c":3,"s":25,"ins":"XLPE","rdc":0.727,"rac":0.927,"rt":null,"x":0.1004,"cap":0.476,"I":[128,128,104,118,120,90]},{"c":3,"s":35,"ins":"XLPE","rdc":0.524,"rac":0.669,"rt":null,"x":0.0973,"cap":0.553,"I":[157,158,125,142,149,107]},{"c":3,"s":50,"ins":"XLPE","rdc":0.387,"rac":0.494,"rt":null,"x":0.0934,"cap":0.568,"I":[187,188,149,175,182,129]},{"c":3,"s":70,"ins":"XLPE","rdc":0.268,"rac":0.343,"rt":null,"x":0.0919,"cap":0.617,"I":[229,229,183,220,229,161]},{"c":3,"s":95,"ins":"XLPE","rdc":0.193,"rac":0.248,"rt":null,"x":0.0894,"cap":0.723,"I":[276,274,220,272,280,196]},{"c":3,"s":120,"ins":"XLPE","rdc":0.153,"rac":0.197,"rt":null,"x":0.0878,"cap":0.751,"I":[313,310,251,316,322,226]},{"c":3,"s":150,"ins":"XLPE","rdc":0.124,"rac":0.16,"rt":null,"x":0.0888,"cap":0.705,"I":[350,346,283,363,368,258]},{"c":3,"s":185,"ins":"XLPE","rdc":0.0991,"rac":0.129,"rt":null,"x":0.0889,"cap":0.7,"I":[395,387,321,418,420,295]},{"c":3,"s":240,"ins":"XLPE","rdc":0.0754,"rac":0.0998,"rt":null,"x":0.0874,"cap":0.747,"I":[458,444,372,496,491,346]},{"c":3,"s":300,"ins":"XLPE","rdc":0.0601,"rac":0.0812,"rt":null,"x":0.0865,"cap":0.793,"I":[516,494,420,571,557,394]},{"c":3,"s":400,"ins":"XLPE","rdc":0.047,"rac":0.0656,"rt":null,"x":0.0868,"cap":0.777,"I":[584,549,478,665,635,454]},{"c":3,"s":500,"ins":"XLPE","rdc":0.0366,"rac":0.0536,"rt":null,"x":0.0863,"cap":0.809,"I":[655,597,538,760,705,515]},{"c":4,"s":1.5,"ins":"PVC70","rdc":12.1,"rac":14.5,"rt":null,"x":0.1446,"cap":0.564,"I":[21,null,18,16,null,14]},{"c":4,"s":2.5,"ins":"PVC70","rdc":7.41,"rac":8.87,"rt":null,"x":0.1354,"cap":0.667,"I":[27,null,23,22,null,19]},{"c":4,"s":4,"ins":"PVC70","rdc":4.61,"rac":5.52,"rt":null,"x":0.1358,"cap":0.661,"I":[36,36,30,29,29,24]},{"c":4,"s":6,"ins":"PVC70","rdc":3.08,"rac":3.69,"rt":null,"x":0.1281,"cap":0.781,"I":[45,45,37,37,37,31]},{"c":4,"s":10,"ins":"PVC70","rdc":1.83,"rac":2.19,"rt":null,"x":0.1201,"cap":0.959,"I":[60,60,50,50,51,41]},{"c":4,"s":16,"ins":"PVC70","rdc":1.15,"rac":1.38,"rt":null,"x":0.1147,"cap":1.174,"I":[78,78,65,66,66,54]},{"c":4,"s":25,"ins":"PVC70","rdc":0.727,"rac":0.87,"rt":null,"x":0.1131,"cap":1.1795,"I":[100,100,83,87,88,70]},{"c":4,"s":35,"ins":"PVC70","rdc":0.524,"rac":0.628,"rt":null,"x":0.1097,"cap":1.362,"I":[125,124,101,106,109,84]},{"c":4,"s":50,"ins":"PVC70","rdc":0.387,"rac":0.464,"rt":null,"x":0.1064,"cap":1.363,"I":[149,147,121,130,133,102]},{"c":4,"s":70,"ins":"PVC70","rdc":0.268,"rac":0.322,"rt":null,"x":0.1029,"cap":1.587,"I":[183,180,148,163,167,126]},{"c":4,"s":95,"ins":"PVC70","rdc":0.193,"rac":0.232,"rt":null,"x":0.1019,"cap":1.669,"I":[219,215,178,201,204,154]},{"c":4,"s":120,"ins":"PVC70","rdc":0.153,"rac":0.185,"rt":null,"x":0.0989,"cap":1.855,"I":[249,245,203,233,235,177]},{"c":4,"s":150,"ins":"PVC70","rdc":0.124,"rac":0.151,"rt":null,"x":0.099,"cap":1.847,"I":[280,273,229,268,268,202]},{"c":4,"s":185,"ins":"PVC70","rdc":0.0991,"rac":0.121,"rt":null,"x":0.0995,"cap":1.798,"I":[315,306,259,308,305,230]},{"c":4,"s":240,"ins":"PVC70","rdc":0.0754,"rac":0.0939,"rt":null,"x":0.0983,"cap":1.867,"I":[364,349,301,364,355,269]},{"c":4,"s":300,"ins":"PVC70","rdc":0.0601,"rac":0.0764,"rt":null,"x":0.0976,"cap":1.934,"I":[409,387,339,417,401,306]},{"c":4,"s":400,"ins":"PVC70","rdc":0.047,"rac":0.0619,"rt":null,"x":0.0975,"cap":1.955,"I":[465,428,386,485,454,352]},{"c":4,"s":500,"ins":"PVC70","rdc":0.0366,"rac":0.0507,"rt":null,"x":0.0965,"cap":2.068,"I":[520,468,441,554,506,406]},{"c":4,"s":1.5,"ins":"PVC90","rdc":12.1,"rac":15.43,"rt":null,"x":0.1446,"cap":0.564,"I":[24,null,20,20,null,17]},{"c":4,"s":2.5,"ins":"PVC90","rdc":7.41,"rac":9.45,"rt":null,"x":0.1354,"cap":0.667,"I":[32,null,27,27,null,22]},{"c":4,"s":4,"ins":"PVC90","rdc":4.61,"rac":5.88,"rt":null,"x":0.1358,"cap":0.661,"I":[41,41,35,36,36,29]},{"c":4,"s":6,"ins":"PVC90","rdc":3.08,"rac":3.93,"rt":null,"x":0.1281,"cap":0.781,"I":[51,51,43,44,44,37]},{"c":4,"s":10,"ins":"PVC90","rdc":1.83,"rac":2.33,"rt":null,"x":0.1201,"cap":0.959,"I":[69,69,57,60,61,49]},{"c":4,"s":16,"ins":"PVC90","rdc":1.15,"rac":1.47,"rt":null,"x":0.1147,"cap":1.174,"I":[90,89,74,81,81,64]},{"c":4,"s":25,"ins":"PVC90","rdc":0.727,"rac":0.926,"rt":null,"x":0.1131,"cap":1.1795,"I":[115,119,96,106,113,83]},{"c":4,"s":35,"ins":"PVC90","rdc":0.524,"rac":0.668,"rt":null,"x":0.1097,"cap":1.362,"I":[144,143,116,129,133,100]},{"c":4,"s":50,"ins":"PVC90","rdc":0.387,"rac":0.493,"rt":null,"x":0.1064,"cap":1.363,"I":[172,170,139,159,163,120]},{"c":4,"s":70,"ins":"PVC90","rdc":0.268,"rac":0.342,"rt":null,"x":0.1029,"cap":1.587,"I":[210,207,171,199,203,150]},{"c":4,"s":95,"ins":"PVC90","rdc":0.193,"rac":0.247,"rt":null,"x":0.1019,"cap":1.669,"I":[252,249,205,246,249,183]},{"c":4,"s":120,"ins":"PVC90","rdc":0.153,"rac":0.196,"rt":null,"x":0.0989,"cap":1.855,"I":[287,282,234,285,287,210]},{"c":4,"s":150,"ins":"PVC90","rdc":0.124,"rac":0.159,"rt":null,"x":0.099,"cap":1.847,"I":[323,315,265,328,327,240]},{"c":4,"s":185,"ins":"PVC90","rdc":0.0991,"rac":0.127,"rt":null,"x":0.0995,"cap":1.798,"I":[363,353,299,376,372,273]},{"c":4,"s":240,"ins":"PVC90","rdc":0.0754,"rac":0.098,"rt":null,"x":0.0983,"cap":1.867,"I":[420,404,347,445,433,321]},{"c":4,"s":300,"ins":"PVC90","rdc":0.0601,"rac":0.079,"rt":null,"x":0.0976,"cap":1.934,"I":[473,449,392,510,491,365]},{"c":4,"s":400,"ins":"PVC90","rdc":0.047,"rac":0.063,"rt":null,"x":0.0975,"cap":1.955,"I":[544,504,452,601,565,426]},{"c":4,"s":500,"ins":"PVC90","rdc":0.0366,"rac":0.05,"rt":null,"x":0.0965,"cap":2.068,"I":[610,553,517,687,630,492]},{"c":4,"s":1.5,"ins":"XLPE","rdc":12.1,"rac":15.4,"rt":null,"x":0.1399,"cap":0.191,"I":[27,null,22,22,null,18]},{"c":4,"s":2.5,"ins":"XLPE","rdc":7.41,"rac":9.45,"rt":null,"x":0.1312,"cap":0.227,"I":[35,null,29,29,null,24]},{"c":4,"s":4,"ins":"XLPE","rdc":4.61,"rac":5.88,"rt":null,"x":0.1237,"cap":0.272,"I":[45,46,37,38,39,31]},{"c":4,"s":6,"ins":"XLPE","rdc":3.08,"rac":3.93,"rt":null,"x":0.1174,"cap":0.325,"I":[56,57,46,48,50,39]},{"c":4,"s":10,"ins":"XLPE","rdc":1.83,"rac":2.33,"rt":null,"x":0.1111,"cap":0.404,"I":[76,76,62,67,67,52]},{"c":4,"s":16,"ins":"XLPE","rdc":1.15,"rac":1.47,"rt":null,"x":0.1068,"cap":0.483,"I":[98,98,80,88,89,68]},{"c":4,"s":25,"ins":"XLPE","rdc":0.727,"rac":0.927,"rt":null,"x":0.1072,"cap":0.476,"I":[128,128,104,118,120,90]},{"c":4,"s":35,"ins":"XLPE","rdc":0.524,"rac":0.669,"rt":null,"x":0.1041,"cap":0.553,"I":[157,158,125,142,149,107]},{"c":4,"s":50,"ins":"XLPE","rdc":0.387,"rac":0.494,"rt":null,"x":0.1003,"cap":0.568,"I":[187,188,149,175,182,129]},{"c":4,"s":70,"ins":"XLPE","rdc":0.268,"rac":0.343,"rt":null,"x":0.0988,"cap":0.617,"I":[229,229,183,220,229,161]},{"c":4,"s":95,"ins":"XLPE","rdc":0.193,"rac":0.248,"rt":null,"x":0.0963,"cap":0.723,"I":[276,274,220,272,280,196]},{"c":4,"s":120,"ins":"XLPE","rdc":0.153,"rac":0.197,"rt":null,"x":0.0948,"cap":0.751,"I":[313,310,251,316,322,226]},{"c":4,"s":150,"ins":"XLPE","rdc":0.124,"rac":0.16,"rt":null,"x":0.0957,"cap":0.705,"I":[350,346,283,363,368,258]},{"c":4,"s":185,"ins":"XLPE","rdc":0.0991,"rac":0.129,"rt":null,"x":0.0958,"cap":0.7,"I":[395,387,321,418,420,295]},{"c":4,"s":240,"ins":"XLPE","rdc":0.0754,"rac":0.0998,"rt":null,"x":0.0943,"cap":0.747,"I":[458,444,372,496,491,346]},{"c":4,"s":300,"ins":"XLPE","rdc":0.0601,"rac":0.0812,"rt":null,"x":0.0935,"cap":0.793,"I":[516,494,420,571,557,394]},{"c":4,"s":400,"ins":"XLPE","rdc":0.047,"rac":0.0656,"rt":null,"x":0.0938,"cap":0.777,"I":[584,549,478,665,635,454]},{"c":4,"s":500,"ins":"XLPE","rdc":0.0366,"rac":0.0536,"rt":null,"x":0.0933,"cap":0.809,"I":[655,597,538,760,705,515]}],"D":{"Direct buried|Ground temperature|Any|XLPE|All":{"25":1.09,"30":1.04,"35":1,"40":0.95,"45":0.9,"50":0.85,"55":0.8},"Direct buried|Ground temperature|Any|PVC 90\u00b0C|All":{"25":1.1,"30":1.05,"35":1,"40":0.95,"45":0.89,"50":0.84,"55":0.77},"Direct buried|Burial depth|Any|Not specified|Up to 50 mm\u00b2":{"0.5":1,"0.6":0.99,"0.8":0.97,"1":0.95,"1.25":0.94,"1.5":0.93,"1.75":0.92,"2":0.91},"Direct buried|Burial depth|Any|Not specified|70-300 mm\u00b2":{"0.5":1,"0.6":0.98,"0.8":0.96,"1":0.93,"1.25":0.92,"1.5":0.9,"1.75":0.89,"2":0.88},"Direct buried|Burial depth|Any|Not specified|Above 300 mm\u00b2":{"0.5":1,"0.6":0.97,"0.8":0.94,"1":0.92,"1.25":0.89,"1.5":0.87,"1.75":0.86,"2":0.85},"Direct buried|Soil thermal resistivity|Single-core|Not specified|Up to 150 mm\u00b2":{"0.8":1.16,"0.9":1.12,"1":1.07,"1.5":0.91,"2":0.81,"2.5":0.73},"Direct buried|Soil thermal resistivity|Single-core|Not specified|185-300 mm\u00b2":{"0.8":1.17,"0.9":1.12,"1":1.07,"1.5":0.91,"2":0.8,"2.5":0.73},"Direct buried|Soil thermal resistivity|Single-core|Not specified|400-630 mm\u00b2":{"0.8":1.17,"0.9":1.12,"1":1.07,"1.5":0.91,"2":0.8,"2.5":0.73},"Direct buried|Soil thermal resistivity|Multicore|Not specified|Up to 16 mm\u00b2":{"0.8":1.12,"0.9":1.08,"1":1.05,"1.5":0.93,"2":0.84,"2.5":0.77},"Direct buried|Soil thermal resistivity|Multicore|Not specified|25-150 mm\u00b2":{"0.8":1.14,"0.9":1.1,"1":1.06,"1.5":0.92,"2":0.82,"2.5":0.75},"Direct buried|Soil thermal resistivity|Multicore|Not specified|185-500 mm\u00b2":{"0.8":1.15,"0.9":1.1,"1":1.07,"1.5":0.92,"2":0.81,"2.5":0.74},"In air|Air temperature|Any|XLPE|All":{"25":1.14,"30":1.1,"35":1.05,"40":1,"45":0.95,"50":0.89,"55":0.84},"In air|Air temperature|Any|PVC 90\u00b0C|All":{"25":1.15,"30":1.11,"35":1.05,"40":1,"45":0.94,"50":0.88,"55":0.82},"In air|Grouping - multicore|Multicore flat|Not specified|2 cables in group":{"Touching":0.81,"0.15":0.87,"0.3":0.91,"0.45":0.93},"In air|Grouping - multicore|Multicore flat|Not specified|3 cables in group":{"Touching":0.7,"0.15":0.78,"0.3":0.84,"0.45":0.88},"In air|Grouping - multicore|Multicore flat|Not specified|4 cables in group":{"Touching":0.63,"0.15":0.74,"0.3":0.81,"0.45":0.86},"In air|Grouping - multicore|Multicore flat|Not specified|5 cables in group":{"Touching":0.59,"0.15":0.7,"0.3":0.78,"0.45":0.84},"In air|Grouping - multicore|Multicore flat|Not specified|6 cables in group":{"Touching":0.55,"0.15":0.68,"0.3":0.77,"0.45":0.83},"In air|Grouping - single-core circuits|Single-core|Not specified|2 (source column: number of cores)":{"Trefoil touching":0.78,"Flat touching":0.81,"Flat 0.15 m":0.83,"Flat 0.30 m":0.88,"Flat 0.45 m":0.91},"In air|Grouping - single-core circuits|Single-core|Not specified|3 (source column: number of cores)":{"Trefoil touching":0.66,"Flat touching":0.7,"Flat 0.15 m":0.73,"Flat 0.30 m":0.79,"Flat 0.45 m":0.84},"In air|Grouping - single-core circuits|Single-core|Not specified|4 (source column: number of cores)":{"Trefoil touching":0.61,"Flat touching":0.64,"Flat 0.15 m":0.68,"Flat 0.30 m":0.73,"Flat 0.45 m":0.81},"In air|Grouping - single-core circuits|Single-core|Not specified|5 (source column: number of cores)":{"Trefoil touching":0.56,"Flat touching":0.6,"Flat 0.15 m":0.64,"Flat 0.30 m":0.73,"Flat 0.45 m":0.79},"In air|Grouping - single-core circuits|Single-core|Not specified|6 (source column: number of cores)":{"Trefoil touching":0.53,"Flat touching":0.57,"Flat 0.15 m":0.61,"Flat 0.30 m":0.71,"Flat 0.45 m":0.78},"In duct|Burial depth|Single-core|Not specified|All":{"0.5":1,"0.6":0.98,"0.8":0.95,"1":0.93,"1.25":0.91,"1.5":0.89,"1.75":0.88,"2":0.87,"3 or more":0.85},"In duct|Burial depth|Multicore|Not specified|All":{"0.5":1,"0.6":0.99,"0.8":0.98,"1":0.96,"1.25":0.95,"1.5":0.94,"1.75":0.94,"2":0.93,"3 or more":0.81},"In duct|Soil thermal resistivity|Single-core|Not specified|Up to 150 mm\u00b2":{"0.8":1.1,"0.9":1.07,"1":1.04,"1.5":0.94,"2":0.86,"2.5":0.8},"In duct|Soil thermal resistivity|Single-core|Not specified|185-300 mm\u00b2":{"0.8":1.11,"0.9":1.08,"1":1.05,"1.5":0.93,"2":0.85,"2.5":0.79},"In duct|Soil thermal resistivity|Single-core|Not specified|400-630 mm\u00b2":{"0.8":1.12,"0.9":1.08,"1":1.05,"1.5":0.93,"2":0.84,"2.5":0.78},"In duct|Soil thermal resistivity|Multicore|Not specified|Up to 16 mm\u00b2":{"0.8":1.04,"0.9":1.03,"1":1.02,"1.5":0.97,"2":0.92,"2.5":0.88},"In duct|Soil thermal resistivity|Multicore|Not specified|25-150 mm\u00b2":{"0.8":1.06,"0.9":1.04,"1":1.03,"1.5":0.95,"2":0.9,"2.5":0.85},"In duct|Soil thermal resistivity|Multicore|Not specified|185-500 mm\u00b2":{"0.8":1.07,"0.9":1.05,"1":1.03,"1.5":0.95,"2":0.88,"2.5":0.83},"In duct|Grouping|Single-core trefoil single-way ducts|Not specified|2 circuits":{"Touching":0.9,"0.3":0.93,"0.45":0.95,"0.6":0.96},"In duct|Grouping|Single-core trefoil single-way ducts|Not specified|3 circuits":{"Touching":0.83,"0.3":0.88,"0.45":0.91,"0.6":0.93},"In duct|Grouping|Single-core trefoil single-way ducts|Not specified|4 circuits":{"Touching":0.79,"0.3":0.85,"0.45":0.89,"0.6":0.92},"In duct|Grouping|Single-core trefoil single-way ducts|Not specified|5 circuits":{"Touching":0.75,"0.3":0.83,"0.45":0.88,"0.6":0.91},"In duct|Grouping|Single-core trefoil single-way ducts|Not specified|6 circuits":{"Touching":0.73,"0.3":0.82,"0.45":0.87,"0.6":0.9},"In duct|Grouping|Multicore single-way ducts|Not specified|2 circuits":{"Touching":0.87,"0.45":0.91,"0.6":0.93},"In duct|Grouping|Multicore single-way ducts|Not specified|3 circuits":{"Touching":0.78,"0.45":0.84,"0.6":0.87},"In duct|Grouping|Multicore single-way ducts|Not specified|4 circuits":{"Touching":0.74,"0.45":0.81,"0.6":0.85},"In duct|Grouping|Multicore single-way ducts|Not specified|5 circuits":{"Touching":0.7,"0.45":0.79,"0.6":0.83},"In duct|Grouping|Multicore single-way ducts|Not specified|6 circuits":{"Touching":0.69,"0.45":0.78,"0.6":0.82}}}
+;
+const D = DB.D;
+const ORIG_CABLES=JSON.parse(JSON.stringify(DB.cables));
+const LS_DB='scc-cable-db-v1';
+try{const sv=JSON.parse(localStorage.getItem(LS_DB)); if(Array.isArray(sv)&&sv.length&&sv.every(x=>x&&typeof x.s==='number'&&Array.isArray(x.I)&&x.I.length===6)) DB.cables=sv;}catch(e){}
+const $ = id => document.getElementById(id);
+const INS = {XLPE:{lab:'XLPE 90 °C',short:'XLPE',col:'--xlpe',tmax:90,page:{1:63,M:64}},
+             PVC90:{lab:'PVC 90 °C',short:'PVC',col:'--pvc90',tmax:90,page:{1:61,M:62}},
+             PVC70:{lab:'PVC 70 °C',short:'PVC',col:'--pvc70',tmax:70,page:{1:59,M:60}}};
+const METH = {
+  1:[{id:'gdf',lab:'Direct buried — flat formation',col:0,env:'ground',form:'flat'},
+     {id:'gdt',lab:'Direct buried — trefoil',col:1,env:'ground',form:'trefoil'},
+     {id:'du', lab:'Buried in ducts (one circuit per duct set)',col:2,env:'duct',form:'trefoil'},
+     {id:'af', lab:'In free air — flat formation',col:3,env:'air',form:'flat'},
+     {id:'at', lab:'In free air — trefoil',col:4,env:'air',form:'trefoil'},
+     {id:'ap', lab:'In air — in pipe',col:5,env:'pipe',form:'trefoil'}],
+  M:[{id:'gu',lab:'Direct buried — unarmoured',col:0,env:'ground'},
+     {id:'ga',lab:'Direct buried — armoured',col:1,env:'ground',arm:true},
+     {id:'du',lab:'Buried in ducts — unarmoured',col:2,env:'duct'},
+     {id:'au',lab:'In free air — unarmoured',col:3,env:'air'},
+     {id:'aa',lab:'In free air — armoured',col:4,env:'air',arm:true},
+     {id:'ap',lab:'In air — in pipe, unarmoured',col:5,env:'pipe'}]
+};
+const SOIL = ['0.8','0.9','1','1.2','1.5','2','2.5'];
+/* IEC 60364-5-52 tables as supplied: B.52.14 air (ref 30 °C), B.52.15 ground (ref 20 °C), B.52.16 soil (ref 2.5 K·m/W), depth of laying (ref 0.7 m) */
+const IEC={
+  air:{PVC:{10:1.22,15:1.17,20:1.12,25:1.06,30:1.00,35:0.94,40:0.87,45:0.79,50:0.71,55:0.61,60:0.50},
+       XLPE:{10:1.15,15:1.12,20:1.08,25:1.04,30:1.00,35:0.96,40:0.91,45:0.87,50:0.82,55:0.76,60:0.71,65:0.65,70:0.58,75:0.50,80:0.41}},
+  ground:{PVC:{10:1.10,15:1.05,20:1.00,25:0.95,30:0.89,35:0.84,40:0.77,45:0.71,50:0.63,55:0.55,60:0.45},
+          XLPE:{10:1.07,15:1.04,20:1.00,25:0.96,30:0.93,35:0.89,40:0.85,45:0.80,50:0.76,55:0.71,60:0.65,65:0.60,70:0.53,75:0.46,80:0.38}},
+  soil:{duct:{'0.5':1.28,'0.7':1.20,'1':1.18,'1.5':1.10,'2':1.05,'2.5':1.00,'3':0.96},
+        ground:{'0.5':1.88,'0.7':1.62,'1':1.50,'1.5':1.28,'2':1.12,'2.5':1.00,'3':0.90}},
+  depth:{'0.5':1.02,'0.7':1.00,'0.8':0.99,'1':0.97,'1.25':0.96,'1.5':0.95},
+  ref:{air:40,ground:35,soil:1.2,depth:'0.5'}   /* SCC catalogue reference conditions */
+};
+const IEC_SOIL=['0.5','0.7','0.8','1','1.2','1.5','2','2.5','3'];
+/* default ambient values and soil resistivity labels */
+const LOC={air:[['sun','Outdoor exposed to sun',56],['shade','Outdoor shaded',50],['indoor','Indoor non-air-conditioned',50],['ac','Indoor air-conditioned',35],['site','Site design data',null]],
+           ground:[['soil','Soil',40],['sea','Sea water',30],['site','Site design data',null]]};
+const SOIL_LBL={'0.8':' · Sea bottom','1':' · Concrete duct bank','1.5':' · Land'};
+const STMETH={dol:{lab:'DOL',lo:6,hi:8},sd:{lab:'Star-delta',lo:2,hi:3},at:{lab:'Auto-transformer (65 %)',lo:2.7,hi:3.5},ss:{lab:'Soft starter',lo:2,hi:4},vfd:{lab:'VFD',lo:1,hi:1.5}};
+/* IEC 60364-5-52 grouping, Table B.52.17 (air) and B.52.18 / B.52.19 (buried), 1–20 circuits as supplied */
+const IEC_GRP=[
+ {id:'a_bunch',sh:'Bunched / enclosed',code:'A1–C',lab:'Bunched in air / enclosed',env:['air','pipe'],tb:'B.52.17',v:[1.00,0.80,0.70,0.65,0.60,0.57,0.54,0.52,0.50,0.48,0.47,0.45,0.44,0.43,0.42,0.41,0.40,0.39,0.39,0.38]},
+ {id:'c_wall',sh:'Wall / floor',code:'C',lab:'Single layer on wall or floor',env:['air','pipe'],tb:'B.52.17',v:[1.00,0.85,0.79,0.75,0.73,0.72,0.72,0.71,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70]},
+ {id:'c_ceil',sh:'Under ceiling',code:'C',lab:'Single layer under ceiling',env:['air','pipe'],tb:'B.52.17',v:[0.95,0.81,0.72,0.68,0.66,0.64,0.63,0.62,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61,0.61]},
+ {id:'e_tray',sh:'Perforated tray',code:'E',lab:'Single layer on perforated tray',env:['air','pipe'],tb:'B.52.17',v:[1.00,0.88,0.82,0.77,0.75,0.73,0.73,0.72,0.72,0.72,0.72,0.72,0.72,0.72,0.72,0.72,0.72,0.72,0.72,0.72]},
+ {id:'f_ladder',sh:'Ladder / cleats',code:'F',lab:'Single layer on ladder / cleats',env:['air','pipe'],tb:'B.52.17',v:[1.00,0.87,0.82,0.80,0.80,0.79,0.79,0.78,0.78,0.78,0.78,0.78,0.78,0.78,0.78,0.78,0.78,0.78,0.78,0.78]},
+ {id:'d2_touch',sh:'Direct, touching',code:'D2',lab:'Buried direct — touching',env:['ground'],tb:'B.52.18',v:[1.00,0.75,0.65,0.60,0.55,0.50,0.50,0.50,0.50,0.50,0.50,0.50,0.50,0.50,0.50,0.50,0.50,0.50,0.50,0.50]},
+ {id:'d2_25',sh:'Direct, 0.25 m',code:'D2',lab:'Buried direct — 0.25 m spacing',env:['ground'],tb:'B.52.18',v:[1.00,0.90,0.80,0.75,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70,0.70]},
+ {id:'d1_touch',sh:'Ducts, touching',code:'D1',lab:'Buried in ducts — touching',env:['duct'],tb:'B.52.19',v:[1.00,0.85,0.75,0.70,0.65,0.60,0.60,0.60,0.60,0.60,0.60,0.60,0.60,0.60,0.60,0.60,0.60,0.60,0.60,0.60]},
+ {id:'d1_25',sh:'Ducts, 0.25 m',code:'D1',lab:'Buried in ducts — 0.25 m spacing',env:['duct'],tb:'B.52.19',v:[1.00,0.90,0.85,0.80,0.80,0.80,0.80,0.80,0.80,0.80,0.80,0.80,0.80,0.80,0.80,0.80,0.80,0.80,0.80,0.80]}];
+const BRK=[0.5,1,1.6,2,2.5,3,4,6,10,13,16,20,25,32,40,50,63,80,100,125,150,160,175,200,225,250,300,320,350,400,450,500,600,630,700,800,1000,1200,1250,1600,2000,2500,3000,3200,4000,5000,6000,6300];
+const BRK_DEF=[{"t":"MCB","a":0.5,"s":0.1},{"t":"MCB","a":1,"s":0.1},{"t":"MCB","a":1.6,"s":0.1},{"t":"MCB","a":2,"s":0.1},{"t":"MCB","a":2.5,"s":0.1},{"t":"MCB","a":3,"s":0.1},{"t":"MCB","a":4,"s":0.1},{"t":"MCB","a":6,"s":0.1},{"t":"MCB","a":10,"s":0.1},{"t":"MCB","a":13,"s":0.1},{"t":"MCB","a":16,"s":0.1},{"t":"MCB","a":20,"s":0.1},{"t":"MCB","a":25,"s":0.1},{"t":"MCB","a":32,"s":0.1},{"t":"MCB","a":40,"s":0.1},{"t":"MCB","a":50,"s":0.1},{"t":"MCB","a":63,"s":0.1},{"t":"MCB","a":80,"s":0.1},{"t":"MCB","a":100,"s":0.1},{"t":"MCB","a":125,"s":0.1},{"t":"MCCB","a":16,"s":0.5},{"t":"MCCB","a":20,"s":0.5},{"t":"MCCB","a":25,"s":0.5},{"t":"MCCB","a":32,"s":0.5},{"t":"MCCB","a":40,"s":0.5},{"t":"MCCB","a":50,"s":0.5},{"t":"MCCB","a":63,"s":0.5},{"t":"MCCB","a":80,"s":0.5},{"t":"MCCB","a":100,"s":0.5},{"t":"MCCB","a":125,"s":0.5},{"t":"MCCB","a":150,"s":0.5},{"t":"MCCB","a":160,"s":0.5},{"t":"MCCB","a":175,"s":0.5},{"t":"MCCB","a":200,"s":0.5},{"t":"MCCB","a":225,"s":0.5},{"t":"MCCB","a":250,"s":0.5},{"t":"MCCB","a":300,"s":0.5},{"t":"MCCB","a":320,"s":0.5},{"t":"MCCB","a":350,"s":0.5},{"t":"MCCB","a":400,"s":0.5},{"t":"MCCB","a":450,"s":0.5},{"t":"MCCB","a":500,"s":0.5},{"t":"MCCB","a":600,"s":0.5},{"t":"MCCB","a":630,"s":0.5},{"t":"MCCB","a":700,"s":0.5},{"t":"MCCB","a":800,"s":0.5},{"t":"MCCB","a":1000,"s":0.5},{"t":"MCCB","a":1200,"s":0.5},{"t":"MCCB","a":1250,"s":0.5},{"t":"MCCB","a":1600,"s":0.5},{"t":"MCCB","a":2000,"s":0.5},{"t":"MCCB","a":2500,"s":0.5},{"t":"MCCB","a":3200,"s":0.5},{"t":"ACB","a":630,"s":1},{"t":"ACB","a":800,"s":1},{"t":"ACB","a":1000,"s":1},{"t":"ACB","a":1200,"s":1},{"t":"ACB","a":1250,"s":1},{"t":"ACB","a":1600,"s":1},{"t":"ACB","a":2000,"s":1},{"t":"ACB","a":2500,"s":1},{"t":"ACB","a":3000,"s":1},{"t":"ACB","a":3200,"s":1},{"t":"ACB","a":4000,"s":1},{"t":"ACB","a":5000,"s":1},{"t":"ACB","a":6000,"s":1},{"t":"ACB","a":6300,"s":1},{"t":"RCCB-RCD","a":16,"s":0.1},{"t":"RCCB-RCD","a":25,"s":0.1},{"t":"RCCB-RCD","a":40,"s":0.1},{"t":"RCCB-RCD","a":63,"s":0.1},{"t":"RCCB-RCD","a":80,"s":0.1},{"t":"RCCB-RCD","a":100,"s":0.1},{"t":"RCCB-RCD","a":125,"s":0.1},{"t":"RCBO","a":6,"s":0.1},{"t":"RCBO","a":10,"s":0.1},{"t":"RCBO","a":13,"s":0.1},{"t":"RCBO","a":16,"s":0.1},{"t":"RCBO","a":20,"s":0.1},{"t":"RCBO","a":25,"s":0.1},{"t":"RCBO","a":32,"s":0.1},{"t":"RCBO","a":40,"s":0.1},{"t":"RCBO","a":50,"s":0.1},{"t":"RCBO","a":63,"s":0.1}];
+const LS_BRK='scc-brk-table-v1', BTYPES=['MCB','MCCB','ACB','RCCB-RCD','RCBO'];
+let BRKT=JSON.parse(JSON.stringify(BRK_DEF));
+try{const sv=JSON.parse(localStorage.getItem(LS_BRK)); if(Array.isArray(sv)&&sv.length&&sv.every(x=>x&&BTYPES.includes(x.t)&&typeof x.a==='number'&&typeof x.s==='number')) BRKT=sv;}catch(e){}
+const brkList=t=>BRKT.filter(x=>x.t===t).map(x=>x.a).sort((a,b)=>a-b);
+const brkTime=(t,a)=>{const x=BRKT.find(y=>y.t===t&&y.a===a);return x?x.s:null};
+const PE_DEF=[{"s":1.5,"w":"7","d":1.5,"ti":0.7,"od":3.3,"kg":22,"r":12.1},{"s":2.5,"w":"7","d":2.01,"ti":0.8,"od":4.0,"kg":35,"r":7.41},{"s":4,"w":"7","d":2.55,"ti":0.8,"od":4.6,"kg":52,"r":4.61},{"s":6,"w":"7","d":3.12,"ti":0.8,"od":5.2,"kg":71,"r":3.08},{"s":10,"w":"7","d":4.05,"ti":1.0,"od":6.7,"kg":116,"r":1.83},{"s":16,"w":"7","d":5.1,"ti":1.0,"od":7.8,"kg":185,"r":1.15},{"s":25,"w":"7","d":6.42,"ti":1.2,"od":9.7,"kg":290,"r":0.727},{"s":35,"w":"7","d":7.65,"ti":1.2,"od":10.9,"kg":390,"r":0.524},{"s":50,"w":"19","d":8.9,"ti":1.4,"od":12.8,"kg":525,"r":0.387},{"s":70,"w":"19","d":10.7,"ti":1.4,"od":14.6,"kg":735,"r":0.268},{"s":95,"w":"19","d":12.6,"ti":1.6,"od":17.1,"kg":1010,"r":0.193},{"s":120,"w":"37","d":14.21,"ti":1.6,"od":18.8,"kg":1260,"r":0.153},{"s":150,"w":"37","d":15.75,"ti":1.8,"od":20.9,"kg":1540,"r":0.124},{"s":185,"w":"37","d":17.64,"ti":2.0,"od":23.3,"kg":1940,"r":0.0991},{"s":240,"w":"61","d":20.25,"ti":2.2,"od":26.6,"kg":2550,"r":0.0754},{"s":300,"w":"61","d":22.68,"ti":2.4,"od":29.6,"kg":3180,"r":0.0601},{"s":400,"w":"61","d":25.65,"ti":2.6,"od":33.2,"kg":4050,"r":0.047},{"s":500,"w":"61","d":28.8,"ti":2.8,"od":37.0,"kg":5050,"r":0.0366},{"s":630,"w":"127/91","d":32.76,"ti":2.8,"od":41.0,"kg":6050,"r":0.0283}];
+const LS_PE='scc-pe-db-v1';
+let PEDB=JSON.parse(JSON.stringify(PE_DEF));
+try{const sv=JSON.parse(localStorage.getItem(LS_PE)); if(Array.isArray(sv)&&sv.length&&sv.every(x=>x&&typeof x.s==='number')) PEDB=sv;}catch(e){}
+const PE_DESC='Cu/PVC 450/750 V';
+const fA=v=>v==null?'—':(v%1?fmt(v,1):fmt(v,0));
+function iecSoil(kind,v){const tb=IEC.soil[kind];if(tb[v]!=null)return {k:tb[v]};const x=+v,ks=Object.keys(tb).map(Number).sort((a,b)=>a-b);
+  for(let i=0;i<ks.length-1;i++){if(x>=ks[i]&&x<=ks[i+1]){const a=tb[String(ks[i])],b=tb[String(ks[i+1])];return {k:a+(b-a)*(x-ks[i])/(ks[i+1]-ks[i]),interp:true}}}return {k:1}}
+const iecCol=ins=>ins==='PVC70'?'PVC':'XLPE';
+const FIELDS = ['t_std','ssel','pesel','basis','tmode','loc','tsite','sun','frc','frf','t_proj','t_co','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc','t_mtoallow','tag','desc','src','sys','volt','ltype','lval','pf','eff','btype','inom','tkman','ins','cores','nc','meth','len','vdlim','runs','maxs','tg','ta','dep','soil','gn','ga','stmeth','stm','stpf','stlim','ik','ief','kpe','tk'];
+const today = new Date().toISOString().slice(0,10);
+const EXAMPLE = {t_std:'nonsa',ssel:'auto',pesel:'',basis:'iec',tmode:'table',loc:'soil',tsite:'46',sun:'no',frc:'no',frf:'0.85',ga:'d1_touch',t_proj:'',t_co:'',t_doc:'',t_rev:'A',t_date:today,t_status:'Issued for Review',t_prep:'JRB',t_chk:'',t_appr:'',t_disc:'Electrical',t_mtoallow:'10',
+  tag:'P-101A',src:'MCC-01',desc:'P-101A firewater jockey pump (example)',
+  sys:'3ph',volt:'400',ltype:'motor',lmode:'kW',lval:'75',pf:'0.86',eff:'0.94',btype:'MCCB',inom:'160',tkman:'',
+  ins:'XLPE',cores:'4',nc:'3',meth:'du',len:'150',vdlim:'3',runs:'auto',maxs:'300',
+  tg:'40',ta:'45',dep:'0.8',soil:'1',gn:'3',stmeth:'dol',stm:'6.5',stpf:'0.3',stlim:'15',ik:'25',ief:'5',kpe:'115',tk:'0.1'};
+const LS_IN='scc-sizing-inputs-v1';
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+               set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmt=(v,d)=> (v==null||!isFinite(v))?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sizeStr = s => (s<10 && s%1)? String(s) : String(s);
+function fillSel(id, items, keep){
+  const el=$(id), cur=keep ?? el.value;
+  el.innerHTML = items.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return `<option value="${v}">${l}</option>`}).join('');
+  const vals=items.map(o=>Array.isArray(o)?o[0]:o);
+  if(vals.includes(cur)) el.value=cur;
+  else if(cur!==''&&isFinite(parseFloat(cur))&&vals.every(v=>isFinite(parseFloat(v)))){el.value=vals.reduce((b,v)=>Math.abs(v-cur)<Math.abs(b-cur)?v:b)}
+}
+const nonSA=()=>true;
+function applyStd(){
+  const ns=nonSA(); document.documentElement.setAttribute('data-std',ns?'nonsa':'sa');
+  document.querySelectorAll('[data-std]').forEach(e=>{if(e!==document.documentElement)e.hidden=e.dataset.std!==(ns?'nonsa':'sa')});
+  document.querySelectorAll('[data-stdset]').forEach(e=>e.classList.toggle('on',e.dataset.stdset===(ns?'nonsa':'sa')));
+  $('t_proj').placeholder=ns?'PRJ-xxxx':'PRJ-xxxx';
+}
+const setShow=(key,on)=>document.querySelectorAll(`[data-show="${key}"]`).forEach(e=>e.hidden=!on);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:null};
+
+/* ---------- derating look-ups ---------- */
+const form = cores => cores==1?'Single-core':'Multicore';
+function catDepth(s){return s<=50?'Up to 50 mm²':s<=300?'70-300 mm²':'Above 300 mm²'}
+function catSoil(s,c){return c==1?(s<=150?'Up to 150 mm²':s<=300?'185-300 mm²':'400-630 mm²'):(s<=16?'Up to 16 mm²':s<=150?'25-150 mm²':'185-500 mm²')}
+function grpKey(env,cores,n){
+  if(env==='air') return cores==1?`In air|Grouping - single-core circuits|Single-core|Not specified|${n} (source column: number of cores)`:`In air|Grouping - multicore|Multicore flat|Not specified|${n} cables in group`;
+  if(env==='duct') return cores==1?`In duct|Grouping|Single-core trefoil single-way ducts|Not specified|${n} circuits`:`In duct|Grouping|Multicore single-way ducts|Not specified|${n} circuits`;
+  return null;
+}
+function tempF(env,ins,t,basis){
+  const air = env==='air'||env==='pipe';
+  if(basis==='iec'){const tb=IEC[air?'air':'ground'][iecCol(ins)], ref=IEC.ref[air?'air':'ground'];
+    return {f:(tb[t]??0)/tb[ref],k:tb[t],kr:tb[ref],refTxt:ref+' °C',src:`IEC 60364-5-52 B.${air?'52.14':'52.15'} · ${iecCol(ins)}`}}
+  if(ins==='PVC70'){const ref=air?40:35; return {f:t>=70?0:Math.sqrt((70-t)/(70-ref)),calc:true,src:'Calculated — no PVC 70 °C table'}}
+  const key=(air?'In air|Air temperature':'Direct buried|Ground temperature')+'|Any|'+(ins==='XLPE'?'XLPE':'PVC 90°C')+'|All';
+  return {f:D[key][String(t)],src:air?'Air temperature table · cat. p.72':'Ground temperature table · cat. p.71'};
+}
+function tempRatio(env,ins,ctx){
+  const air=env==='air'||env==='pipe', list=LOC[air?'air':'ground'];
+  const L=list.find(x=>x[0]===ctx.loc)||list[0];
+  let Tpa=L[2], lab=L[1];
+  if(L[0]==='site'){Tpa=(ctx.tsite??(air?48:40))+(air&&ctx.sun==='yes'?8:0);lab=air?(ctx.sun==='yes'?'Site dry bulb +8 °C sun':'Site dry bulb'):'Site soil temperature'}
+  const Tc=INS[ins].tmax, Ta=air?40:35;
+  const f=Tpa>=Tc?0:Math.sqrt((Tc-Tpa)/(Tc-Ta));
+  return {f,Tc,Ta,Tpa,lab,src:`Temperature ratio formula · Tc ${Tc} / Ta ${Ta} °C`};
+}
+function factors(s,ctx){
+  const {m,ins,cores}=ctx, env=m.env, out=[];
+  const air=env==='air'||env==='pipe';
+  if(ctx.tmode==='tfml'){const S=tempRatio(env,ins,ctx);
+    out.push({k:'Temperature',basis:S.lab,set:`T′a ${S.Tpa} °C`,f:S.f,src:S.src,tfml:S});
+  } else {
+  const T=tempF(env,ins,air?ctx.ta:ctx.tg,ctx.basis);
+  out.push({k:'Temperature',basis:air?'Ambient air':'Ambient ground',set:(air?ctx.ta:ctx.tg)+' °C',f:T.f,k_:T.k,kr:T.kr,refTxt:T.refTxt,src:T.src,calc:T.calc});
+  }
+  if((env==='ground'||env==='duct')&&ctx.basis==='iec'){
+    const kd=IEC.depth[ctx.dep]??1, kdr=IEC.depth[IEC.ref.depth];
+    out.push({k:'Depth of laying',basis:env==='ground'?'Direct buried':'Buried ducts',set:ctx.dep+' m',f:kd/kdr,k_:kd,kr:kdr,refTxt:'0.5 m',src:'IEC 60364-5-52 depth'});
+    const kind=env==='duct'?'duct':'ground', s1=iecSoil(kind,ctx.soil), s0=iecSoil(kind,'1.2');
+    out.push({k:'Soil thermal resistivity',basis:env==='duct'?'Buried ducts (D1)':'Direct buried (D2)',set:ctx.soil+' K·m/W',f:s1.k/s0.k,k_:s1.k,kr:s0.k,kInterp:s1.interp,refTxt:'1.2 K·m/W',src:'IEC 60364-5-52 B.52.16'});
+  } else if(env==='ground'||env==='duct'){
+    const dk = env==='ground'?`Direct buried|Burial depth|Any|Not specified|${catDepth(s)}`:`In duct|Burial depth|${form(cores)}|Not specified|All`;
+    out.push({k:'Burial depth',basis:env==='ground'?catDepth(s):form(cores)+', ducts',set:ctx.dep+' m',f:D[dk][ctx.dep]??1,src:env==='ground'?'cat. p.71':'cat. p.74'});
+    const sk=`${env==='ground'?'Direct buried':'In duct'}|Soil thermal resistivity|${form(cores)}|Not specified|${catSoil(s,cores)}`;
+    out.push({k:'Soil thermal resistivity',basis:catSoil(s,cores),set:ctx.soil+' K·m/W',f:ctx.soil==='1.2'?1:D[sk][ctx.soil],src:ctx.soil==='1.2'?'Catalogue base value':(env==='ground'?'cat. p.72':'cat. p.74')});
+  }
+  const gk=grpKey(env,cores,ctx.gn);
+  if(ctx.basis==='iec'){
+    const g=IEC_GRP.find(x=>x.id===ctx.ga&&x.env.includes(env))||IEC_GRP.find(x=>x.env.includes(env));
+    const n=Math.min(20,Math.max(1,+ctx.gn||1));
+    out.push({k:'Grouping',basis:`${g.code} · ${g.sh}`,set:`${n} circuit${n>1?'s':''}`,f:g.v[n-1],k_:g.v[n-1],kr:1,refTxt:'1 circ.',src:`IEC 60364-5-52 ${g.tb}`,grp:g});
+  } else if(gk){
+    const n=+ctx.gn;
+    out.push({k:'Grouping',basis:env==='air'?(cores==1?'Single-core circuits in air':'Multicore, flat, in air'):(cores==1?'Trefoil, ducts':'Multicore, ducts'),
+      set:n<=1?'Single circuit':`${n} × ${/^[\d.]+$/.test(ctx.ga)?ctx.ga+' m':ctx.ga}`,f:n<=1?1:D[gk][ctx.ga],src:n<=1?'—':(env==='air'?'SCC cat. p.73':'SCC cat. p.75')});
+  } else {
+    out.push({k:'Grouping',basis:env==='pipe'?'In pipe, in air':'Direct buried',set:'No catalogue table',f:1,src:'Use IEC basis for grouping',none:true});
+  }
+  if(ctx.frc==='yes') out.push({k:'Fire-resistant cable',basis:ctx.frc==='yes'?'Fire-resistant':'Standard cable',set:ctx.frc==='yes'?'Yes':'No',f:ctx.frc==='yes'?ctx.frf:1,src:'Manufacturer value'});
+  const tot=out.reduce((a,o)=>a*(o.f??1),1);
+  return {rows:out,tot};
+}
+
+/* ---------- main calculation ---------- */
+function readCtx(){
+  const cores=+$('cores').value, ins=$('ins').value;
+  const ml=METH[cores==1?1:'M'], m=ml.find(x=>x.id===$('meth').value)||ml[0];
+  const sys=$('sys').value, U=num('volt')||400, pf=Math.min(1,Math.max(0.05,num('pf')||0.85)), eff=num('eff')||1;
+  const lm='kW', lv=num('lval')||0, k=sys==='3ph'?Math.sqrt(3):1;
+  let Ib = lm==='A'?lv : lm==='kVA'? lv*1000/(k*U) : lv*1000/(k*U*pf*eff);
+  const btype=$('btype').value||'MCCB';
+  let In=num('inom'),inAuto=false; if(!In){In=brkList(btype).find(b=>b>=Ib-1e-9)||null;inAuto=true}
+  const tTab=In?brkTime(btype,In):null;
+  if($('tkman').value!=='1'&&tTab!=null&&$('tk').value!==String(tTab)) $('tk').value=String(tTab);
+  return {cores,ins,m,sys,U,pf,eff,lm,lv,Ib,In,inAuto,btype,tTab,tkman:$('tkman').value==='1',L:num('len')||0,vdlim:num('vdlim')||3,
+    runs:$('runs').value,maxs:+$('maxs').value,basis:$('basis').value,tg:+$('tg').value,ta:+$('ta').value,dep:$('dep').value,soil:$('soil').value,
+    gn:+$('gn').value||1,ga:$('ga').value,nonsa:nonSA(),tmode:nonSA()?'table':$('tmode').value,ssel:$('ssel').value,pesel:$('pesel').value,loc:$('loc').value,tsite:num('tsite'),sun:$('sun').value,frc:$('frc').value,frf:num('frf')||0.85,
+    motor:$('ltype').value==='motor',stmeth:$('stmeth').value,stm:num('stm')||6,stpf:num('stpf')||0.3,stlim:num('stlim')||15,
+    ik:num('ik'),tk:num('tk')||0.1,ief:num('ief'),kpe:num('kpe')||115,nc:+$('nc').value};
+}
+function kSC(ins,s){return ins==='XLPE'?143:ins==='PVC90'?(s<=300?100:86):(s<=300?115:103)}
+function rowsOf(ctx){return DB.cables.filter(r=>r.c===ctx.cores&&r.ins===ctx.ins).sort((a,b)=>a.s-b.s)}
+function evalRow(r,n,ctx,list){
+  const Ib0=r.I[ctx.m.col];
+  if(Ib0==null) return {r,na:true};
+  const F=factors(r.s,ctx);
+  const I0n=Ib0*n, IzRaw=Ib0*F.tot*n, capped=IzRaw>I0n, Iz=Math.min(IzRaw,I0n);
+  const R=(ctx.cores===1&&ctx.m.form==='trefoil'&&r.rt!=null)?r.rt:r.rac;
+  let X=r.x,xfb=false; if(X==null){const p=[...list].reverse().find(q=>q.s<r.s&&q.x!=null);X=p?p.x:0.1;xfb=true}
+  const kv=ctx.sys==='3ph'?Math.sqrt(3):2;
+  const sin=Math.sqrt(1-ctx.pf*ctx.pf);
+  const vd=kv*ctx.Ib*ctx.L/1000*(R*ctx.pf+X*sin)/n, vdp=vd/ctx.U*100;
+  let svp=null; if(ctx.motor){const ss=Math.sqrt(1-ctx.stpf*ctx.stpf);svp=kv*ctx.Ib*ctx.stm*ctx.L/1000*(R*ctx.stpf+X*ss)/n/ctx.U*100}
+  const Ireq=Math.max(ctx.Ib,ctx.In||0);
+  let smin=null,okSC=true; if(ctx.ik){smin=ctx.ik*1000*Math.sqrt(ctx.tk)/kSC(ctx.ins,r.s);okSC=n*r.s>=smin}
+  const okB=!ctx.In||ctx.In>=ctx.Ib;               /* breaker In >= design current Ib */
+  const okI=Iz>=(ctx.In||ctx.Ib);                    /* derated Iz >= breaker In (or Ib) */
+  const okV=vdp<=ctx.vdlim, okS=svp==null||svp<=ctx.stlim;
+  return {r,F,Ib0,I0n,Iz,IzRaw,capped,R,X,xfb,vdp,svp,smin,okB,okI,okV,okS,okSC,pass:okB&&okI&&okV&&okS&&okSC};
+}
+function solve(ctx){
+  const list=rowsOf(ctx);
+  const tryN=n=>{const ev=list.map(r=>evalRow(r,n,ctx,list));return {n,ev,sel:ev.find(e=>!e.na&&e.pass)}};
+  if(ctx.ssel&&ctx.ssel!=='auto'){
+    const s=+ctx.ssel; let base;
+    if(ctx.runs==='auto'){for(let n=1;n<=8;n++){base=tryN(n);const e=base.ev.find(x=>x.r.s===s);if(e&&!e.na&&e.pass)break}}
+    else base=tryN(+ctx.runs);
+    return {...base,pick:base.ev.find(x=>x.r.s===s&&!x.na)||null,manual:true};
+  }
+  const a=solveAuto(ctx,tryN); return {...a,pick:a.sel,manual:false};
+}
+function solveAuto(ctx,tryN){
+  if(ctx.runs==='auto'){
+    let last;
+    for(let n=1;n<=8;n++){const t=tryN(n);last=t;if(t.sel&&t.sel.r.s<=ctx.maxs)return t}
+    const t=tryN(8); return {...t,sel:t.sel&&t.sel.r.s<=ctx.maxs?t.sel:null};
+  }
+  return tryN(+ctx.runs);
+}
+function peSize(ctx,n){
+  const I=ctx.ief??ctx.ik; if(!I) return null;
+  const nn=Math.max(1,n||1), req=(I*1000/nn)*Math.sqrt(ctx.tk)/ctx.kpe;
+  const sizes=PEDB.map(x=>x.s).sort((a,b)=>a-b), auto=sizes.find(v=>v>=req-1e-9)??null, u=+ctx.pesel;
+  const man=!!(u&&auto!=null&&u>auto&&sizes.includes(u)), s=man?u:auto;
+  return {I,n:nn,req,s,auto,man,sizes,k:ctx.kpe,t:ctx.tk,fromIk:ctx.ief==null};
+}
+function designation(ctx,n,s){
+  const ins=INS[ctx.ins], arm=ctx.m.arm?' armoured':'';
+  const body = ctx.cores===1 ? `${ctx.nc} × 1C × ${s} mm²` : `${ctx.cores}C × ${s} mm²`;
+  const runs = n>1 ? (ctx.cores===1?`${n} × (${body})`:`${n} × ${body}`) : body;
+  return {main:runs,sub:`Cu/${ins.short}/PVC${arm}${ctx.frc==='yes'?' fire-resistant':''} · 0.6/1 kV · ${ins.lab}`};
+}
+
+/* ---------- render ---------- */
+function render(){
+  const ctx=readCtx(), res=solve(ctx), list=rowsOf(ctx);
+  const sel=res.pick, auto=res.sel, n=res.n, show=sel||res.ev.filter(e=>!e.na).slice(-1)[0];
+  const insC=`var(${INS[ctx.ins].col})`;
+  // derating table
+  const F=show?show.F:factors(list[0].s,ctx);
+  const iec=ctx.basis==='iec';
+  $('drSub').textContent=iec?'IEC 60364-5-52':(sel?`SCC catalogue values at ${sel.r.s} mm² (depth and soil factors depend on size)`:'SCC catalogue values at the largest size');
+  const kc=o=>o.k_!=null?`<td class="n mono">${fmt(o.k_,3)}${o.kInterp?'*':''}</td><td class="n mono">${fmt(o.kr,3)} <span class="src">@${o.refTxt}</span></td>`:'<td class="n src">—</td><td class="n src">—</td>';
+  $('drTbl').innerHTML=`<thead><tr><th>Factor</th><th>Basis</th><th>Setting</th><th class="n">k site</th><th class="n">k ref</th><th class="n">Applied</th><th>Source</th></tr></thead><tbody>`+
+    F.rows.map(o=>`<tr><td>${o.k}</td><td>${o.basis}</td><td>${o.set}</td>${kc(o)}<td class="n"><span class="fv mono ${o.f<1?'lo':o.f>1?'hi':''}">${fmt(o.f,3)}</span></td><td class="src">${o.src}${o.calc?' <span class="chip warn">calc.</span>':''}${o.none?' <span class="chip na">n/a</span>':''}</td></tr>`).join('')+
+    `<tr class="tot"><td colspan="5">Total derating factor  F = Ft × Fd × Fs × Fg${ctx.frc==='yes'?' × Ffr':''}</td><td class="n"><span class="fv mono lo">${fmt(F.tot,3)}</span></td><td></td></tr></tbody>`;
+  // result
+  const Ireq=Math.max(ctx.Ib,ctx.In||0);
+  const box=$('result');
+  if(sel){
+    const d=designation(ctx,n,sel.r.s), ok=sel.pass, fails=[!sel.okB&&'breaker below Ib',!sel.okI&&'ampacity',!sel.okV&&'running VD',!sel.okS&&'starting VD',!sel.okSC&&'short circuit'].filter(Boolean);
+    box.className=ok?'result':'result fail';
+    box.innerHTML=`<div class="res-head"><div style="min-width:0"><div class="res-label">Selected cable · ${$('tag').value||'circuit'} · ${res.manual?'selected by user':'auto selection'}</div>
+      <div class="desig">${d.main}<small><span class="ins-tag" style="background:${insC}">${INS[ctx.ins].lab}</span>&nbsp; ${d.sub}${ok?'':` · <b style="color:var(--bad)">Fails ${fails.join(', ')}</b>`}</small></div></div><div class="stamp">${ok?'PASS':'FAIL'}</div></div>
+      <div class="chain">
+        <span class="lbl">Selection criteria</span>
+        <span class="lk ${sel.capped?'warn':'ok'}"><small>Base ampacity${n>1?` (${n} runs)`:''}</small><b>${fmt(sel.I0n,0)} A</b></span><i>≥</i>
+        <span class="lk ${sel.okI?'ok':'bad'}"><small>Derated ampacity Iz</small><b>${fmt(sel.Iz,0)} A</b></span><i>≥</i>
+        <span class="lk ${sel.okB?(sel.okI?'ok':'bad'):'bad'}"><small>${ctx.btype} rating In${ctx.inAuto?' (auto)':''}</small><b>${ctx.In?fA(ctx.In)+' A':'—'}</b></span><i>≥</i>
+        <span class="lk ${sel.okB?'ok':'bad'}"><small>Design current Ib</small><b>${fmt(ctx.Ib,1)} A</b></span>
+        <span class="chip ${sel.okB&&sel.okI?'ok':'bad'}">${sel.okB&&sel.okI?'Criteria met':'Criteria not met'}</span>
+      </div>
+      ${(()=>{const pe=peSize(ctx,n); if(!pe) return `<div class="peline"><span class="lbl">Protective conductor (PE)</span><span class="src">Enter Ik or the earth-fault current to size the PE conductor.</span></div>`;
+        return `<div class="peline"><span class="lbl">Protective conductor (PE)</span><span class="pe-f mono">S<sub>PE</sub> ≥ I·√t / k = ${fmt(pe.I*1000/pe.n,0)} × √${pe.t} / ${pe.k} = ${fmt(pe.req,1)} mm²</span><span class="pe-sel ${pe.s?'':'bad'}">${pe.s?`${pe.n>1?pe.n+' × ':''}1C × ${pe.s} mm²`:'Above largest PE size'}</span>${pe.man?`<span class="pe-man">selected by user (calculated ${pe.auto} mm²)</span>`:''}<span class="src">${PE_DESC}${pe.n>1?' · one per run':''}</span></div>`;})()}
+      <div class="kpis">
+        <div class="kpi"><span class="k">Design current Ib</span><span class="v">${fmt(ctx.Ib,1)} A</span><span class="s">${ctx.In?`${ctx.btype} ${fA(ctx.In)} A${ctx.inAuto?' (auto)':''}`:'Breaker not set'}</span></div>
+        <div class="kpi"><span class="k">Derated capacity Iz</span><span class="v${sel.okI?'':' bad'}">${fmt(sel.Iz,0)} A</span><span class="s">${n} × ${sel.Ib0} A × ${fmt(sel.F.tot,3)}</span></div>
+        <div class="kpi"><span class="k">Loading</span><span class="v">${fmt(Ireq/sel.Iz*100,0)} %</span><span class="s">${ctx.In?'In':'Ib'} / Iz</span></div>
+        <div class="kpi"><span class="k">VD running</span><span class="v${sel.okV?'':' bad'}">${fmt(sel.vdp,2)} %</span><span class="s">limit ${fmt(ctx.vdlim,1)} % · ${fmt(sel.vdp*ctx.U/100,1)} V</span></div>
+        ${ctx.motor?`<div class="kpi"><span class="k">VD starting</span><span class="v${sel.okS?'':' bad'}">${fmt(sel.svp,1)} %</span><span class="s">limit ${fmt(ctx.stlim,1)} % · ${STMETH[ctx.stmeth]?STMETH[ctx.stmeth].lab:''} ${ctx.stm} × FLC</span></div>`:''}
+        ${ctx.ik?`<div class="kpi"><span class="k">Short circuit</span><span class="v${sel.okSC?'':' bad'}">${fmt(sel.smin,0)} mm²</span><span class="s">min. vs ${fmt(n*sel.r.s,0)} mm² installed</span></div>`:''}
+      </div>`;
+  } else {
+    box.className='result fail';
+    const brkLow=ctx.In&&ctx.In<ctx.Ib;
+    const head=brkLow?`Breaker ${fA(ctx.In)} A is below design current ${fmt(ctx.Ib,1)} A`:res.manual?`${ctx.ssel} mm² is not rated for this method`:ctx.runs==='auto'?`Nothing up to ${ctx.maxs} mm² × 8 runs`:`Nothing passes with ${n} run${n>1?'s':''}`;
+    const tip=brkLow?`Selection requires In ≥ Ib. Use at least ${brkList(ctx.btype).find(x=>x>=ctx.Ib)||'a larger'} A (${ctx.btype}), or leave the breaker blank for automatic selection.`:`Increase parallel runs, raise the largest size, or relax the installation conditions. Design current ${fmt(ctx.Ib,1)} A.`;
+    box.innerHTML=`<div class="res-head"><div style="min-width:0"><div class="res-label">No size passes</div>
+      <div class="desig">${head}<small>${tip}</small></div></div><div class="stamp">FAIL</div></div>`;
+  }
+  { const pe=peSize(ctx,n), el=$('pesel'), cur=el.value, opts=pe&&pe.auto!=null?pe.sizes.filter(v=>v>pe.auto):[];
+    el.innerHTML=`<option value="">Auto${pe&&pe.auto!=null?` (${pe.auto} mm²)`:''}</option>`+opts.map(v=>`<option value="${v}">${v} mm²</option>`).join('');
+    el.value=opts.map(String).includes(cur)?cur:''; }
+  $('resSub').textContent=res.manual?'Size selected by user':'Smallest size meeting all checks';
+  $('selHint').textContent=res.manual?(auto?`Smallest passing size at ${n} run${n>1?'s':''}: ${auto.r.s} mm²`:`No size passes at ${n} run${n>1?'s':''}`):'Pick a size to override the automatic selection.';
+  // flags
+  const fl=[];
+  if((ctx.ief??ctx.ik)&&ctx.tk>5) fl.push(['Clearing time is above 5 s; the adiabatic PE sizing of IEC 60364-5-54 applies only up to 5 s.','']);
+  { const pe=peSize(ctx,res.n); if(pe&&!pe.s) fl.push([`Required PE cross-section ${fmt(pe.req,1)} mm² exceeds the largest PE conductor in the database.`,'']); }
+  if(ctx.btype==='RCCB-RCD') fl.push(['An RCCB gives earth-leakage protection only, not overload or short-circuit protection. Provide an upstream MCB or MCCB rated for In.','']);
+  if(ctx.In && ctx.In<ctx.Ib) fl.push(['Breaker In ('+ctx.In+' A) is below the design current ('+fmt(ctx.Ib,1)+' A).','']);
+  if(ctx.inAuto&&ctx.In) fl.push([`Breaker ${ctx.In} A selected automatically as the next standard rating above Ib${ctx.motor?'; for a motor, confirm the trip setting against starting current and starter coordination':''}.`,'info']);
+  if(ctx.inAuto&&!ctx.In) fl.push(['Design current exceeds the largest standard breaker rating; enter the device rating.','']);
+  if(ctx.basis==='iec'){const nG=+ctx.gn||1, buried=ctx.m.env==='ground'||ctx.m.env==='duct';
+    if(buried&&nG>6) fl.push(['More than 6 buried circuits: confirm the grouping factor by an IEC 60287 thermal calculation.','']);
+    else if(nG>9) fl.push(['More than 9 circuits: the grouping factor is interpolated or held at the last tabulated IEC value.','info']);}
+  if(ctx.tmode==='tfml'&&F.rows[0].tfml&&F.rows[0].tfml.f===0) fl.push(['Ambient temperature T′a is at or above the conductor operating temperature; the cable cannot carry current at this ambient.','']);
+  if(ctx.motor&&STMETH[ctx.stmeth]&&(ctx.stm<STMETH[ctx.stmeth].lo||ctx.stm>STMETH[ctx.stmeth].hi)) fl.push([`Starting current ${ctx.stm} × FLC is outside the typical ${STMETH[ctx.stmeth].lo}–${STMETH[ctx.stmeth].hi} × range for ${STMETH[ctx.stmeth].lab}; confirm with the starter data.`,'info']);
+  if(ctx.frc==='yes'&&ctx.nonsa) fl.push([`Fire-resistant factor ${fmt(ctx.frf,2)} applied; confirm it against the cable manufacturer's recommendation.`,'info']);
+  else if(ctx.frc==='yes'&&Math.abs(ctx.frf-0.85)>1e-9) fl.push([`Fire-resistant factor ${fmt(ctx.frf,2)} used in place of the default 0.85; keep the manufacturer's recommendation on file.`,'info']);
+  if(ctx.tmode==='table'&&ctx.ins==='PVC70'&&ctx.basis==='scc') fl.push(['PVC 70 °C temperature factor is calculated; the catalogue publishes temperature tables for XLPE and PVC 90 °C only.','']);
+  if(ctx.tmode==='table'&&ctx.ins==='PVC90'&&ctx.basis==='iec') fl.push(['IEC 60364-5-52 has no PVC 90 °C column; the XLPE (90 °C) temperature column is used.','']);
+  if(ctx.basis==='iec'&&(ctx.m.env==='ground'||ctx.m.env==='duct')&&(ctx.soil==='1.2'||ctx.soil==='0.8')) fl.push([`Soil ${ctx.soil} K·m/W is not in Table B.52.16; its k value is interpolated (marked *).`,'info']);
+  if(ctx.basis==='scc'&&['ground','pipe'].includes(ctx.m.env)) fl.push([`No catalogue grouping factor for ${ctx.m.env==='ground'?'direct-buried cables':'cables in pipes'}. Confirm the route carries a single circuit, or switch the correction factor basis to IEC 60364-5-52 to apply grouping.`,'']);
+  if(ctx.basis==='scc'&&ctx.m.env==='duct'&&ctx.cores!==1&&ctx.dep==='3 or more') fl.push(['Duct burial factor for multicore at 3 m or more is printed as 0.81 in the catalogue. Recheck the source before relying on it.','']);
+  if(sel&&sel.capped) fl.push([`Total derating factor ${fmt(sel.F.tot,3)} is above 1.00; the derated ampacity is limited to the base ampacity (${fmt(sel.I0n,0)} A) so the base ampacity ≥ derated ampacity criterion holds.`,'info']);
+  if(sel){const st=dbStatus(sel.r); if(st) fl.push([`Data for ${sel.r.s} mm² ${INS[sel.r.ins].lab} ${sel.r.c===1?'single-core':sel.r.c+'-core'} was ${st} in the cable database; it is not the SCC catalogue value.`,'']);}
+  if(sel&&sel.xfb) fl.push([`Reactance for ${sel.r.s} mm² is not published; the next smaller size's value is used.`,'']);
+  if(sel&&ctx.cores===4&&sel.r.s>=185&&(ctx.m.env==='air'||ctx.m.env==='pipe')) fl.push(['Large 4-core cable in air: the catalogue applies the 3-core rating and advises caution.','']);
+  if(ctx.cores===1&&ctx.m.env!=='air'&&ctx.m.env!=='ground') fl.push(['Single-core AC cables must not be installed in ferrous ducts or pipes.','info']);
+  if(n>1) fl.push([`${n} parallel runs: make sure the grouping input includes every run on the route.`,'info']);
+  $('flags').innerHTML=fl.map(([t,c])=>`<li class="${c}">${t}</li>`).join('');
+  // size table
+  $('szSub').textContent=`${showAll?'All sizes':'3 smaller sizes, selection and next size up'} · ${INS[ctx.ins].lab} · ${ctx.cores===1?'single-core':ctx.cores+'-core'} · ${ctx.m.lab} · ${n} run${n>1?'s':''} · base ampacity cat. p.${INS[ctx.ins].page[ctx.cores===1?1:'M']}`;
+  const ck=(ok,txt)=>`<td class="n ${ok?'ok':'bad'}">${txt}</td>`;
+  const idx=x=>x?res.ev.indexOf(x):-1, iS=idx(sel), iA=idx(auto), anchors=[iS,iA].filter(i=>i>=0);
+  const a0=iS>=0?iS:iA, keep=new Set();
+  if(a0>=0){for(let i=a0-3;i<=a0+1;i++)keep.add(i); if(iA>=0)keep.add(iA);} else {for(let i=res.ev.length-5;i<res.ev.length;i++)keep.add(i)}
+  $('sizeTbl').classList.toggle('all',showAll); $('btnAll').textContent=showAll?'Show summary only':'Show all sizes';
+  $('sizeTbl').innerHTML=`<thead><tr><th class="n">Size mm²</th><th class="n">Runs</th><th class="n">Base A</th><th class="n">F</th><th class="n">Iz A</th><th class="n">R Ω/km</th><th class="n">X Ω/km</th><th class="n">VD %</th>${ctx.motor?'<th class="n">Start VD %</th>':''}${ctx.ik?'<th class="n">S min mm²</th>':''}<th>Status</th></tr></thead><tbody>`+
+    res.ev.map((e,i)=>{
+      const x=keep.has(i)?'':' xtra';
+      if(e.na) return `<tr class="na${x}"><td class="n">${sizeStr(e.r.s)}</td><td class="n" colspan="${ctx.motor&&ctx.ik?10:ctx.motor||ctx.ik?9:8}" style="text-align:left">Not rated for this method in the catalogue</td></tr>`;
+      const isSel=sel&&e.r.s===sel.r.s, isAuto=res.manual&&auto&&e.r.s===auto.r.s, fails=[!e.okB&&'Breaker',!e.okI&&'Ampacity',!e.okV&&'VD',!e.okS&&'Start',!e.okSC&&'SC'].filter(Boolean);
+      const failChips=`<span class="fails">${fails.map(f=>`<span class="chip bad">${f}</span>`).join('')}</span>`;
+      const status=isSel?(e.pass?`<span class="chip ok">Selected${res.manual?' (user)':''}</span>`:`<span class="fails"><span class="chip warn">Selected (user)</span>${fails.map(f=>`<span class="chip bad">${f}</span>`).join('')}</span>`):isAuto?'<span class="chip ok">Smallest pass</span>':e.pass?'<span class="chip ok">Pass</span>':failChips;
+      return `<tr class="${isSel?'sel':''}${x}"><td class="n">${sizeStr(e.r.s)}</td><td class="n">${n}</td><td class="n">${e.Ib0}</td><td class="n">${fmt(e.F.tot,3)}</td>${ck(e.okI,fmt(e.Iz,0))}<td class="n">${fmt(e.R,4)}</td><td class="n">${fmt(e.X,4)}${e.xfb?'*':''}</td>${ck(e.okV,fmt(e.vdp,2))}${ctx.motor?ck(e.okS,fmt(e.svp,1)):''}${ctx.ik?ck(e.okSC,fmt(e.smin,0)):''}<td>${status}</td></tr>`;
+    }).join('')+'</tbody>';
+  // formula
+  const k3=ctx.sys==='3ph';
+  $('formula').innerHTML=[
+    k3?(ctx.lm==='kW'?`Ib = P / (√3 · U · cosφ · η) = ${ctx.lv}×10³ / (1.732 × ${ctx.U} × ${ctx.pf} × ${ctx.eff}) = ${fmt(ctx.Ib,1)} A`:ctx.lm==='kVA'?`Ib = S / (√3 · U) = ${ctx.lv}×10³ / (1.732 × ${ctx.U}) = ${fmt(ctx.Ib,1)} A`:`Ib = ${fmt(ctx.Ib,1)} A (given)`)
+      :(ctx.lm==='kW'?`Ib = P / (U · cosφ · η) = ${ctx.lv}×10³ / (${ctx.U} × ${ctx.pf} × ${ctx.eff}) = ${fmt(ctx.Ib,1)} A`:ctx.lm==='kVA'?`Ib = S / U = ${fmt(ctx.Ib,1)} A`:`Ib = ${fmt(ctx.Ib,1)} A (given)`),
+    (()=>{const S=F.rows[0].tfml;return S?`Ft = √((Tc − T′a) / (Tc − Ta)) = √((${S.Tc} − ${S.Tpa}) / (${S.Tc} − ${S.Ta})) = ${fmt(S.f,3)}`:null})(),
+    `Iz = n · I₀ · Ft · Fd · Fs · Fg${ctx.frc==='yes'?' · Ffr':''}  (limited to n · I₀)`,
+    `Selection:  n · I₀  ≥  Iz  ≥  In  ≥  Ib`,
+    `ΔU% = ${k3?'√3':'2'} · I · L · (R·cosφ + X·sinφ) / (n · 1000 · U) × 100${ctx.motor?'   (starting, '+(STMETH[ctx.stmeth]||{}).lab+': I = '+ctx.stm+' × Ib, cosφ = '+ctx.stpf+')':''}`,
+    (()=>{const pe=peSize(ctx,n);return pe?`S_PE = I · √t / k = ${fmt(pe.I*1000/pe.n,0)} × √${pe.t} / ${pe.k} = ${fmt(pe.req,1)} mm²  →  ${pe.s?pe.s+' mm²':'n/a'} ${PE_DESC} (IEC 60364-5-54)`:null})(),
+    ctx.ik?`S_min = Ik · √t / k = ${ctx.ik}×10³ × √${ctx.tk} / ${kSC(ctx.ins,sel?sel.r.s:100)} = ${fmt(sel?sel.smin:ctx.ik*1000*Math.sqrt(ctx.tk)/kSC(ctx.ins,100),1)} mm²   ≤  n · S`:'Short-circuit check skipped (no Ik entered)'
+  ].filter(Boolean).map(t=>`<div>${t}</div>`).join('');
+  document.querySelectorAll('[data-basis]').forEach(e=>e.hidden=e.dataset.basis!==ctx.basis);
+  $('methSub').textContent=ctx.basis==='iec'?'Formulae · correction factors per IEC 60364-5-52':'Formulae · correction factors per SCC catalogue';
+  $('footDoc').textContent=[$('t_doc').value,$('t_rev').value&&('Rev. '+$('t_rev').value),$('t_date').value].filter(Boolean).join(' · ')||'LV cable sizing';
+  { const nx=brkList(ctx.btype).find(b=>b>=ctx.Ib-1e-9); $('ibOut').innerHTML=`${fmt(ctx.Ib,1)}<span class="nx">${nx!=null?`→ next ${ctx.btype} ${fA(nx)} A`:`exceeds largest ${ctx.btype}`}</span>`; }
+  $('tkHint').textContent=ctx.tTab==null?`No clearing time in the breaker table for ${ctx.btype}${ctx.In?' '+fA(ctx.In)+' A':''}; enter it.`:ctx.tkman?`Edited by user. Breaker table: ${ctx.btype} ${fA(ctx.In)} A → ${ctx.tTab} s.`:`From breaker table: ${ctx.btype} ${fA(ctx.In)} A → ${ctx.tTab} s.`;
+  $('tkUse').hidden=!(ctx.tkman&&ctx.tTab!=null);
+  window.__last={ctx,res};
+  const cc=curC(); if(cc) cc.row=buildRow(ctx,res);
+  const dup=$('tag').value.trim()&&circuits.some(c=>c.id!==curId&&(c.v.tag||'').trim()===$('tag').value.trim());
+  if(dup) $('flags').insertAdjacentHTML('afterbegin',`<li>Tag ${esc($('tag').value)} is already used by another circuit in the schedule.</li>`);
+  renderSched(); renderTagSel();
+}
+
+/* ---------- UI wiring ---------- */
+function refreshOptions(){
+  const cores=+$('cores').value, env0=()=> (METH[cores==1?1:'M'].find(x=>x.id===$('meth').value)||{}).env;
+  fillSel('meth',METH[cores==1?1:'M'].map(m=>[m.id,m.lab]));
+  const env=env0(), ins=$('ins').value;
+  const iec=$('basis').value==='iec';
+  const tG=iec?Object.keys(IEC.ground[iecCol(ins)]):['25','30','35','40','45','50','55'];
+  const tA=iec?Object.keys(IEC.air[iecCol(ins)]):['25','30','35','40','45','50','55'];
+  fillSel('tg',tG.map(t=>[t,t+(t==='35'?' (SCC ref)':'')]));
+  fillSel('ta',tA.map(t=>[t,t+(t==='40'?' (SCC ref)':'')]));
+  const depKeys=iec?Object.keys(IEC.depth):Object.keys(env==='duct'?D[`In duct|Burial depth|${form(cores)}|Not specified|All`]:D['Direct buried|Burial depth|Any|Not specified|Up to 50 mm²']);
+  fillSel('dep',depKeys.sort((a,b)=>(parseFloat(a)||9)-(parseFloat(b)||9)).map(d=>[d,d]));
+  applyStd(); const ns=nonSA();
+  fillSel('soil',(iec?IEC_SOIL:SOIL).map(s=>[s,s+(ns?'':(SOIL_LBL[s]||''))]));
+  const maxList=[...new Set(DB.cables.filter(r=>r.c===cores).map(r=>r.s))].filter(s=>s>=16);
+  fillSel('maxs',maxList.map(s=>[String(s),String(s)]));
+  { const el=$('inom'),cur=el.value,L=brkList($('btype').value); el.innerHTML='<option value="">Auto (next rating ≥ Ib)</option>'+L.map(v=>`<option value="${v}">${v} A</option>`).join(''); el.value=L.map(String).includes(cur)?cur:''; }
+  const mcol=(METH[cores==1?1:'M'].find(x=>x.id===$('meth').value)||{}).col;
+  const szs=DB.cables.filter(r=>r.c===cores&&r.ins===ins&&r.I[mcol]!=null).map(r=>r.s).sort((a,b)=>a-b);
+  { const el=$('ssel'),cur=el.value; el.innerHTML='<option value="auto">Auto — smallest passing</option>'+szs.map(s=>`<option value="${s}">${s} mm²</option>`).join(''); el.value=szs.map(String).includes(cur)?cur:'auto'; }
+  const gk2=grpKey(env,cores,2);
+  setShow('ground',env==='ground'||env==='duct');
+  $('tmode').options[1].textContent=iec?'IEC 60364-5-52':'SCC catalogue';
+  setShow('tmodef',!ns);
+  const ttfml=!ns&&$('tmode').value==='tfml', airE=env==='air'||env==='pipe';
+  setShow('tfml',ttfml); setShow('tgtab',!ttfml&&!airE); setShow('tatab',!ttfml&&airE);
+  fillSel('loc',LOC[airE?'air':'ground'].map(([v,l,T])=>[v,T!=null?`${l} — ${T} °C`:l]));
+  const site=ttfml&&$('loc').value==='site';
+  setShow('site',site); setShow('siteair',site&&airE);
+  $('tsiteLbl').textContent=airE?'Site 1 % dry bulb (°C)':'Max. soil temperature (°C)';
+  setShow('fr',$('frc').value==='yes');
+  if(iec){
+    setShow('grp',true);
+    $('gnLbl').textContent='Circuits in group';
+    fillSel('gn',Array.from({length:20},(_,i)=>String(i+1)).map(v=>[v,v==='1'?'1 (single circuit)':v]));
+    fillSel('ga',IEC_GRP.filter(g=>g.env.includes(env)).map(g=>[g.id,`${g.code} · ${g.lab}`]));
+    setShow('grparr',true);
+  } else {
+  setShow('grp',!!gk2);
+  if(gk2){
+    $('gnLbl').textContent=env==='air'&&cores!==1?'Cables in group':'Circuits in group';
+    fillSel('gn',['1','2','3','4','5','6'].map(v=>[v,v==='1'?'1 (isolated)':v]));
+    fillSel('ga',Object.keys(D[gk2]).map(a=>[a,/^[\d.]+$/.test(a)?a+' m apart':a]));
+  }
+  setShow('grparr',!!gk2&&$('gn').value!=='1');
+  }
+  setShow('1c',cores===1); setShow('auto',$('runs').value==='auto');
+  setShow('kW',$('lmode').value==='kW'); setShow('motor',$('ltype').value==='motor');
+  $('lvalLbl').textContent='Load ('+({kW:'kW',kVA:'kVA',A:'A'}[$('lmode').value])+')';
+  if(cores===1&&$('sys').value==='1ph') $('nc').value='2';
+}
+function load(o){
+  // order matters: set selects that drive option lists first
+  ['basis','tmode','frc','btype','cores','ins','runs','ltype','sys'].forEach(f=>{if(o[f]!=null)$(f).value=o[f]});
+  refreshOptions();
+  if(o.meth!=null){$('meth').value=o.meth} refreshOptions();
+  FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f]});
+  refreshOptions();
+}
+function onChange(e){
+  const id=e.target.id;
+  if(['basis','tmode','loc','frc','btype','cores','meth','runs','lmode','ltype','gn','sys','ins'].includes(id)) refreshOptions();
+  if(id==='tk') $('tkman').value='1';
+  if(id==='t_mtoallow'){renderMto();save();return;}
+  if(id==='cores'){$('maxs').value=$('cores').value==='1'?'630':'300'}
+  if(id==='stmeth'){const m=STMETH[$('stmeth').value]; if(m){$('stm').value=String(m.hi); render(); save(); return;}}
+  if(id==='sys'){ $('volt').value=$('sys').value==='3ph'?'400':'230'}
+  render(); save();
+}
+
+/* ---------- circuits: each tag keeps its own inputs ---------- */
+const PROJ=FIELDS.filter(f=>f.startsWith('t_')), CIRC=FIELDS.filter(f=>!f.startsWith('t_'));
+const LS_C='scc-sizing-circuits-v2';
+let circuits=[], curId=null, tab='calc';
+const pickK=(o,keys)=>{const r={};keys.forEach(k=>{if(o&&o[k]!=null)r[k]=o[k]});return r};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const curC=()=>circuits.find(c=>c.id===curId);
+function save(){
+  store.set(LS_IN,Object.fromEntries(PROJ.map(f=>[f,$(f).value])));
+  const c=curC(); if(c) c.v=Object.fromEntries(CIRC.map(f=>[f,$(f).value]));
+  store.set(LS_C,{cur:curId,list:circuits});
+}
+function openCircuit(id){const c=circuits.find(x=>x.id===id);if(!c)return;curId=id;load({...pickK(EXAMPLE,CIRC),...c.v});render();save();}
+function newCircuit(tag){
+  const base={...(curC()?curC().v:pickK(EXAMPLE,CIRC)),tag,src:'',desc:'',ssel:'auto',pesel:''};
+  const c={id:uid(),v:base,row:null}; circuits.push(c); curId=c.id;
+  load(base); render(); save(); setTab('calc');
+  toast(`${tag} added with the current settings. Enter its load.`);
+}
+/* tag editor: add or rename */
+let tagMode=null;
+function openTagEd(mode){
+  tagMode=mode; $('tagEd').hidden=false; $('tagMsg').hidden=true;
+  $('tagOk').textContent=mode==='new'?'Add':'Save';
+  $('tagEdit').placeholder=mode==='new'?'New circuit tag, e.g. P-102':'Circuit tag';
+  $('tagEdit').value=mode==='rename'?$('tag').value:''; $('tagEdit').focus(); $('tagEdit').select();
+}
+function closeTagEd(){tagMode=null;$('tagEd').hidden=true;$('tagMsg').hidden=true}
+function commitTag(){
+  const v=$('tagEdit').value.trim(), msg=m=>{$('tagMsg').textContent=m;$('tagMsg').hidden=false};
+  if(!v) return msg('Enter a tag.');
+  const clash=circuits.some(c=>(tagMode==='rename'?c.id!==curId:true)&&((c.id===curId?$('tag').value:c.v.tag)||'').trim().toLowerCase()===v.toLowerCase());
+  if(clash) return msg(`${v} is already in the schedule. Pick it from the list or use another tag.`);
+  const mode=tagMode; closeTagEd();
+  if(mode==='new') newCircuit(v); else { $('tag').value=v; render(); save(); toast(`Renamed to ${v}`); }
+}
+function migrate(v){ if(!v) return v; if(v.from){v.src=v.from} if(v.to){v.desc=v.to} delete v.from; delete v.to; return v; }
+function removeCircuit(id){
+  const i=circuits.findIndex(c=>c.id===id); if(i<0)return; const [c]=circuits.splice(i,1);
+  if(!circuits.length) circuits.push({id:uid(),v:pickK(EXAMPLE,CIRC),row:null});
+  if(id===curId){curId=circuits[Math.max(0,i-1)].id; load({...pickK(EXAMPLE,CIRC),...curC().v});}
+  render(); save(); toast(`Removed ${c.v.tag||'untitled circuit'}`);
+}
+function renderTagSel(){
+  const el=$('tagSel');
+  el.innerHTML=circuits.map(c=>`<option value="${c.id}">${esc((c.id===curId?$('tag').value:c.v.tag)||'(no tag)')}</option>`).join('');
+  el.value=curId;
+}
+function buildRow(ctx,res){
+  const p=res.pick, sh=p||res.ev.filter(e=>!e.na).slice(-1)[0], F=sh&&sh.F;
+  const fx=re=>{const o=F&&F.rows.find(x=>re.test(x.k));return o?{f:o.f,set:o.k==='Temperature'?`${o.basis} · ${o.set}`:o.k==='Grouping'?`${o.set} · ${o.basis}`:o.set}:null};
+  return {tag:$('tag').value,from:$('src').value.trim(),to:$('desc').value.trim(),
+    load:ctx.lm==='A'?ctx.lv+' A':ctx.lv+' '+ctx.lm,volt:ctx.U,ph:ctx.sys==='3ph'?'3-phase':'1-phase',ib:fmt(ctx.Ib,1),
+    brk:ctx.In?fA(ctx.In):'—',btype:ctx.btype,mto:p?{c:ctx.cores,s:p.r.s,ins:ctx.ins,arm:!!ctx.m.arm,fr:ctx.frc==='yes',n:res.n,nc:ctx.nc,L:ctx.L}:null,pe:p?peSize(ctx,res.n):null,brkAuto:!!(ctx.inAuto&&ctx.In),cable:p?designation(ctx,res.n,p.r.s).main:'—',ins:ctx.ins,meth:ctx.m.lab,len:fmt(ctx.L,0),
+    ft:fx(/^Temperature/),fd:fx(/depth/i),fs:fx(/^Soil/),fg:fx(/^Grouping/),ffr:fx(/^Fire/),tot:F?F.tot:null,
+    base:p?fmt(p.I0n,0):'—',baseRun:p?p.Ib0:null,runs:res.n,iz:p?fmt(p.Iz,0):'—',vd:p?fmt(p.vdp,2):'—',svd:ctx.motor&&p?fmt(p.svp,1):'—',smin:ctx.ik&&p?fmt(p.smin,0):'—',pass:!!(p&&p.pass),manual:res.manual,
+    vdlim:ctx.vdlim,stlim:ctx.stlim,motor:ctx.motor,hasSC:!!ctx.ik,okI:p?p.okI&&p.okB:false,okV:p?p.okV:false,okS:p?p.okS:false,okSC:p?p.okSC:false,sInst:p?res.n*p.r.s:null};
+}
+function renderSched(){
+  const rows=circuits.filter(c=>c.row);
+  $('schedCount').textContent=circuits.length;
+  $('schedSub').textContent=`${rows.length} circuit${rows.length!==1?'s':''} · select a tag to open its calculation`;
+  const anyFr=rows.some(c=>c.row.ffr);
+  const fc=x=>x?`<td class="n"><span class="fx${x.f<1?' lo':''}">${fmt(x.f,3)}</span><span class="src">${esc(x.set)}</span></td>`:'<td class="n src">—</td>';
+  $('schedTbl').innerHTML=`<thead><tr><th rowspan="2">Tag</th><th rowspan="2">From</th><th rowspan="2">To</th><th rowspan="2" class="n">Load</th><th rowspan="2" class="n">Voltage V</th><th rowspan="2">Phase</th><th rowspan="2" class="n">Ib A</th><th rowspan="2" class="n">Breaker A</th><th rowspan="2">Cable</th><th rowspan="2">Installation</th><th rowspan="2" class="n">Length m</th><th colspan="${anyFr?6:5}" class="grp">Derating factors · applied / setting</th><th rowspan="2" class="n">Base ampacity A</th><th rowspan="2" class="n">Derated Iz A</th><th rowspan="2" class="n">VD running %</th><th rowspan="2" class="n">Motor start VD %</th><th rowspan="2" class="n">S min (SC) mm²</th><th rowspan="2">PE conductor</th><th rowspan="2">Status</th><th rowspan="2" class="noprint">Actions</th></tr>
+    <tr><th class="n">Ft</th><th class="n">Fd</th><th class="n">Fs</th><th class="n">Fg</th>${anyFr?'<th class="n">Ffr</th>':''}<th class="n">F total</th></tr></thead><tbody>`+
+    rows.map(c=>{const s=c.row;const lim=(v,ok,txt)=>`<td class="n${ok?'':' badc'}"><span class="fx">${v}</span>${v==='—'?'':`<span class="lim ${ok?'ok':'bad'}">${ok?'✓':'✗'} ${txt}</span>`}</td>`;return `<tr class="${!s.pass?'fail':c.id===curId?'cur':''}"><td><button type="button" class="lnk" data-open="${c.id}">${esc(s.tag||'(no tag)')}</button></td><td>${esc(s.from||'—')}</td><td>${esc(s.to||'—')}</td><td class="n">${esc(s.load)}</td><td class="n">${esc(s.volt)}</td><td class="nw">${esc(s.ph)}</td><td class="n">${s.ib}</td><td class="n"><b>${esc(s.brk)}</b><span class="src">${esc(s.btype||'')}${s.brkAuto?' · auto':''}</span></td><td><span class="ins-tag" style="background:var(${INS[s.ins].col})">${INS[s.ins].short}</span> <span class="cable${s.pass?'':' bad'}">${esc(s.cable)}</span>${s.pass?'':'<span class="src" style="color:var(--bad)">size does not meet the criteria</span>'}</td><td>${esc(s.meth)}</td><td class="n">${s.len}</td>${fc(s.ft)}${fc(s.fd)}${fc(s.fs)}${fc(s.fg)}${anyFr?fc(s.ffr):''}<td class="n"><span class="fx lo"><b>${fmt(s.tot,3)}</b></span></td><td class="n">${s.base}${s.baseRun&&s.runs>1?`<span class="src">${s.runs} × ${s.baseRun}</span>`:''}</td>${lim(s.iz,s.okI,"≥ In")}${lim(s.vd,s.okV,`≤ ${s.vdlim} %`)}${s.motor?lim(s.svd,s.okS,`≤ ${s.stlim} %`):'<td class="n src">—</td>'}${s.hasSC?lim(s.smin,s.okSC,`≤ ${s.sInst} mm²`):'<td class="n src">—</td>'}<td>${s.pe&&s.pe.s?`<b class="nw">${s.pe.n>1?s.pe.n+' × ':''}1C × ${s.pe.s} mm²</b><span class="src">≥ ${fmt(s.pe.req,1)} mm² · Cu/PVC</span>`:'<span class="src">—</span>'}</td><td>${s.pass?'<span class="chip ok">Pass</span>':'<span class="chip bad">Fail</span>'}</td><td class="act noprint"><button type="button" class="ed" data-open="${c.id}" aria-label="Edit ${esc(s.tag)}">Edit</button> <button class="del" type="button" data-del="${c.id}" aria-label="Remove ${esc(s.tag)}">Remove</button></td></tr>`}).join('')+'</tbody>';
+  $('defFr').hidden=!anyFr; document.querySelectorAll('.frdef').forEach(e=>e.hidden=!anyFr);
+  document.querySelectorAll('[data-m]').forEach(e=>e.textContent=$('t_'+e.dataset.m).value);
+  document.querySelectorAll('.footDocX').forEach(e=>e.textContent=$('footDoc').textContent);
+  renderMto();
+}
+const TABS={calc:'calcSheet',sched:'schedSheet',mto:'mtoSheet',db:'dbSheet'}, TABBTN={calc:'tabCalc',sched:'tabSched',mto:'tabMto',db:'tabDb'};
+function setTab(tb){
+  if(!TABS[tb]) tb='calc'; tab=tb;
+  Object.entries(TABS).forEach(([k,id])=>{$(id).hidden=k!==tb; $(TABBTN[k]).setAttribute('aria-selected',String(k===tb));});
+  document.querySelector('.wrap').classList.toggle('wide',tb!=='calc');
+  $('pageStyle').textContent=tb==='sched'||tb==='mto'?'@page{size:A4 landscape;margin:8mm}':'';
+  if(tb==='db'){renderDb();renderBrk();renderPe();} if(tb==='mto') renderMto();
+  try{localStorage.setItem('scc-sizing-tab',tb)}catch(e){}
+}
+function refreshAllRows(){
+  const keep=curId; circuits.forEach(c=>{curId=c.id; load({...pickK(EXAMPLE,CIRC),...c.v}); render();});
+  curId=keep; load({...pickK(EXAMPLE,CIRC),...curC().v}); render();
+}
+function renderMto(){
+  if(!$('mtoTbl')) return;
+  const allow=(()=>{const v=parseFloat($('t_mtoallow').value);return isFinite(v)&&v>=0?v:10})();
+  const items=new Map(), det=[], peItems=new Map();
+  circuits.forEach(c=>{const s=c.row, m=s&&s.mto; if(!m) return; const per=m.c===1?m.nc:1, len=m.L*m.n*per;
+    det.push({tag:s.tag,from:s.from,to:s.to,cable:s.cable,ins:m.ins,n:m.n,per,L:m.L,len,pass:s.pass});
+    const k=[m.c,m.ins,m.s,m.arm?1:0,m.fr?1:0].join('|'); const it=items.get(k)||{...m,net:0,tags:[],fail:false};
+    it.net+=len; it.tags.push(s.tag||'(no tag)'); it.fail=it.fail||!s.pass; items.set(k,it);
+    const pe=s.pe; if(pe&&pe.s){const pl=m.L*pe.n, pk=pe.s; const q=peItems.get(pk)||{s:pk,net:0,tags:[]}; q.net+=pl; q.tags.push(s.tag||'(no tag)'); peItems.set(pk,q); det[det.length-1].pe=`${pe.n>1?pe.n+' × ':''}1C × ${pe.s} mm²`; det[det.length-1].pelen=pl;}});
+  const list=[...items.values()].sort((a,b)=>INSORD.indexOf(a.ins)-INSORD.indexOf(b.ins)||a.c-b.c||(a.arm-b.arm)||a.s-b.s);
+  const tot=x=>Math.ceil(x*(1+allow/100)-1e-9);
+  const peRows=()=>{const L=[...peItems.values()].sort((a,b)=>a.s-b.s); if(!L.length) return ''; let pn=0,pt=0;
+    return `<tr><td colspan="11" class="mto-sub">Protective conductors (PE) · ${PE_DESC}</td></tr>`+L.map((x,i)=>{const T=tot(x.net); pn+=x.net; pt+=T;
+      return `<tr><td class="n">${list.length+i+1}</td><td class="desc"><b>1C × ${x.s} mm²</b> ${PE_DESC}</td><td class="n">1</td><td class="n">${x.s}</td><td><span class="ins-tag pe-tag">PE</span> PVC 70 °C</td><td>Unarmoured</td><td class="n">${x.tags.length}</td><td class="n">${fmt(x.net,0)}</td><td class="n">${fmt(allow,0)}</td><td class="n"><b>${fmt(T,0)}</b></td><td style="white-space:normal">${x.tags.map(esc).join(', ')}</td></tr>`}).join('')+
+      '';};
+  let gNet=0,gTot=0;
+  const body=list.map((x,i)=>{const T=tot(x.net); gNet+=x.net; gTot+=T;
+    return `<tr${x.fail?' class="fail"':''}><td class="n">${i+1}</td><td class="desc"><b>${x.c===1?'1C':x.c+'C'} × ${x.s} mm²</b> Cu/${INS[x.ins].short}/PVC${x.arm?' armoured':''}${x.fr?' fire-resistant':''}, 0.6/1 kV${x.fail?'<span class="src" style="color:var(--bad)">includes a circuit that does not meet the criteria</span>':''}</td><td class="n">${x.c===1?1:x.c}</td><td class="n">${x.s}</td><td><span class="ins-tag" style="background:var(${INS[x.ins].col})">${INS[x.ins].short}</span> ${INS[x.ins].lab}</td><td>${x.arm?'Armoured':'Unarmoured'}${x.fr?' · FR':''}</td><td class="n">${x.tags.length}</td><td class="n">${fmt(x.net,0)}</td><td class="n">${fmt(allow,0)}</td><td class="n"><b>${fmt(T,0)}</b></td><td style="white-space:normal">${x.tags.map(esc).join(', ')}</td></tr>`}).join('');
+  $('mtoTbl').innerHTML=`<thead><tr><th class="n">Item</th><th>Description</th><th class="n">Cores</th><th class="n">Size mm²</th><th>Insulation</th><th>Construction</th><th class="n">Circuits</th><th class="n">Net length m</th><th class="n">Allowance %</th><th class="n">Total length m</th><th>Circuit tags</th></tr></thead><tbody>`+
+    (list.length?`<tr><td colspan="11" class="mto-sub">Low voltage power cable · Cu, 0.6/1 kV</td></tr>`+body+peRows():'<tr><td colspan="11" class="src">No sized circuits yet.</td></tr>')+'</tbody>';
+  $('mtoNotes').innerHTML=`<li>Cable length = route length × runs × cables per run (each single-core cable in a circuit is counted). PE length = route length × number of PE conductors (one per run).</li><li>Total length = net length plus ${allow} % allowance for wastage, terminations and routing, rounded up to the next metre.</li><li>Quantities follow the cable selected on each circuit's calculation sheet. Rows in red include a circuit whose cable does not meet the selection criteria.</li>`;
+  $('mtoSub').textContent=`${list.length} cable type${list.length!==1?'s':''} · ${det.length} circuit${det.length!==1?'s':''}`;
+}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+/* ---------- cable database editor ---------- */
+const AMP={1:[[0,'Direct, flat'],[1,'Direct, trefoil'],[2,'In duct'],[3,'Air, flat'],[4,'Air, trefoil'],[5,'In pipe']],
+  U:[[0,'Direct buried'],[2,'In duct'],[3,'Free air'],[5,'In pipe']], A:[[1,'Direct buried'],[4,'Free air']]};
+const INSORD=['XLPE','PVC90','PVC70'], CORD=[1,3,4];
+const dkey=x=>`${x.c}|${x.ins}|${x.s}`;
+const ORIGMAP=new Map(ORIG_CABLES.map(x=>[dkey(x),x]));
+function dbStatus(x){const o=ORIGMAP.get(dkey(x)); if(!o) return 'added'; return ['rdc','rac','rt','x','cap'].some(k=>o[k]!==x[k])||o.I.some((v,i)=>v!==x.I[i])?'edited':'';}
+let dbEditKey=null, dbArmed=false;
+const nv=v=>v==null||v===''?'—':String(v);
+function persistDb(){DB.cables.sort((a,b)=>a.c-b.c||INSORD.indexOf(a.ins)-INSORD.indexOf(b.ins)||a.s-b.s);store.set(LS_DB,DB.cables);refreshOptions();refreshAllRows();save();renderDb();}
+function dbCols(c,arm){ if(c===1) return arm==='A'?null:[{h:'Single-core · unarmoured',cols:AMP[1]}];
+  const g=[]; if(arm!=='A') g.push({h:'Unarmoured',cols:AMP.U}); if(arm!=='U') g.push({h:'Armoured',cols:AMP.A}); return g;}
+function dbTable(c,ins,arm){
+  const rows=DB.cables.filter(x=>x.c===c&&x.ins===ins); const grp=dbCols(c,arm); if(!rows.length||!grp) return '';
+  const ac=grp.flatMap(g=>g.cols), tre=c===1;
+  const head=`<thead><tr><th rowspan="2" class="n">Size mm²</th><th rowspan="2" class="n">R dc</th><th rowspan="2" class="n">R ac</th>${tre?'<th rowspan="2" class="n">R ac trefoil</th>':''}<th rowspan="2" class="n">X</th><th rowspan="2" class="n">C</th>${grp.map(g=>`<th colspan="${g.cols.length}" class="grp">Ampacity A · ${g.h}</th>`).join('')}<th rowspan="2"></th><th rowspan="2" class="noprint"></th></tr><tr>${ac.map(([,l])=>`<th class="n">${l}</th>`).join('')}</tr></thead>`;
+  const body=rows.map(x=>{const k=dkey(x), st=dbStatus(x), ed=k===dbEditKey;
+    const cell=(f,v)=>ed?`<td class="n"><input data-f="${f}" value="${v==null?'':v}" inputmode="decimal" aria-label="${f}"></td>`:`<td class="n">${nv(v)}</td>`;
+    return `<tr class="${ed?'editing':st==='edited'?'ed':st==='added'?'ad':''}" data-k="${k}">${cell('s',x.s)}${cell('rdc',x.rdc)}${cell('rac',x.rac)}${tre?cell('rt',x.rt):''}${cell('x',x.x)}${cell('cap',x.cap)}${ac.map(([i])=>cell('I'+i,x.I[i])).join('')}<td>${st?`<span class="chip ${st==='added'?'nv':'warn'}">${st}</span>`:''}</td><td class="act noprint">${ed?`<button type="button" class="pri" data-dbsave="${k}">Save</button> <button type="button" data-dbcancel="1">Cancel</button>`:`<button type="button" data-dbedit="${k}">Edit</button> <button type="button" class="del" data-dbdel="${k}">Delete</button>`}</td></tr>`}).join('');
+  return `<div class="dbgrp-h">${INS[ins].lab} · ${c===1?'Single-core':c+'-core'} <span class="src">${rows.length} sizes</span></div><div class="tblwrap"><table class="dbt">${head}<tbody>${body}</tbody></table></div>`;
+}
+function renderDb(){
+  const fi=$('dbIns').value, fc=$('dbCores').value, arm=$('dbArm').value, gb=$('dbGrp').value;
+  const insL=INSORD.filter(i=>fi==='all'||i===fi), cL=CORD.filter(c=>fc==='all'||String(c)===fc);
+  let h='';
+  const pairs=gb==='cores'?cL.flatMap(c=>insL.map(i=>[c,i])):insL.flatMap(i=>cL.map(c=>[c,i]));
+  if(gb==='arm'){
+    if(arm!=='A'){const s=pairs.map(([c,i])=>dbTable(c,i,'U')).join(''); if(s) h+=`<div class="dbsec-h">Unarmoured</div>`+s;}
+    if(arm!=='U'){const s=pairs.filter(([c])=>c!==1).map(([c,i])=>dbTable(c,i,'A')).join(''); if(s) h+=`<div class="dbsec-h">Armoured</div>`+s;}
+  } else h=pairs.map(([c,i])=>dbTable(c,i,arm)).join('');
+  if(arm==='A'&&fc==='1') h='';
+  $('dbTables').innerHTML=h||'<div class="empty">No cables match these filters. Single-core cables have unarmoured ratings only.</div>';
+  const ne=DB.cables.filter(x=>dbStatus(x)==='edited').length, na=DB.cables.filter(x=>dbStatus(x)==='added').length, nd=ORIG_CABLES.filter(o=>!DB.cables.some(x=>dkey(x)===dkey(o))).length;
+  $('dbSub').textContent=`${DB.cables.length} cables · ${ne} edited · ${na} added · ${nd} deleted · source: SCC LV catalogue`;
+}
+const numOrNull=v=>{v=String(v).trim(); if(v==='') return null; const n=Number(v); return isFinite(n)?n:NaN;};
+$('dbTables').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-dbedit]'), dl=e.target.closest('[data-dbdel]'), sv=e.target.closest('[data-dbsave]'), cn=e.target.closest('[data-dbcancel]');
+  if(ed){dbEditKey=ed.dataset.dbedit; renderDb(); return;}
+  if(cn){dbEditKey=null; renderDb(); return;}
+  if(dl){const k=dl.dataset.dbdel, i=DB.cables.findIndex(x=>dkey(x)===k); if(i>=0){const [x]=DB.cables.splice(i,1); persistDb(); toast(`Deleted ${x.s} mm² ${INS[x.ins].lab} ${x.c===1?'1C':x.c+'C'}. Restore catalogue data brings it back.`);} return;}
+  if(sv){const k=sv.dataset.dbsave, x=DB.cables.find(y=>dkey(y)===k), tr=sv.closest('tr'); if(!x) return;
+    const vals={}; let bad=false; tr.querySelectorAll('input[data-f]').forEach(inp=>{const v=numOrNull(inp.value); if(Number.isNaN(v)||(inp.dataset.f==='s'&&!(v>0))){bad=true;inp.style.borderColor='var(--bad)'} vals[inp.dataset.f]=v;});
+    if(bad){toast('Enter numbers only; size must be above zero.');return;}
+    if(vals.s!==x.s&&DB.cables.some(y=>y!==x&&y.c===x.c&&y.ins===x.ins&&y.s===vals.s)){toast(`${vals.s} mm² already exists for this cable type.`);return;}
+    Object.entries(vals).forEach(([f,v])=>{if(f[0]==='I'&&f.length===2) x.I[+f[1]]=v; else x[f]=v;});
+    dbEditKey=null; persistDb(); toast(`Saved ${x.s} mm² ${INS[x.ins].lab} ${x.c===1?'1C':x.c+'C'}`);}
+});
+function dbFormBuild(){
+  const c=+(($('dbf_c')||{}).value||4);
+  const amp=c===1?AMP[1]:[...AMP.U.map(([i,l])=>[i,l+' (U)']),...AMP.A.map(([i,l])=>[i,l+' (A)'])].sort((a,b)=>a[0]-b[0]);
+  const keep=id=>($(id)||{}).value||'';
+  const prev={ins:keep('dbf_ins')||'XLPE'}; ['s','rdc','rac','rt','x','cap','I0','I1','I2','I3','I4','I5'].forEach(f=>prev[f]=keep('dbf_'+f));
+  $('dbForm').innerHTML=`<div class="f"><label for="dbf_c">Cores</label><select id="dbf_c"><option value="1"${c===1?' selected':''}>Single-core</option><option value="3"${c===3?' selected':''}>3-core</option><option value="4"${c===4?' selected':''}>4-core</option></select></div>
+    <div class="f"><label for="dbf_ins">Insulation</label><select id="dbf_ins">${INSORD.map(i=>`<option value="${i}"${prev.ins===i?' selected':''}>${INS[i].lab}</option>`).join('')}</select></div>`+
+    [['s','Size mm²'],['rdc','R dc Ω/km'],['rac','R ac Ω/km'],...(c===1?[['rt','R ac trefoil Ω/km']]:[]),['x','X Ω/km'],['cap','C µF/km'],...amp.map(([i,l])=>['I'+i,l+' A'])]
+    .map(([f,l])=>`<div class="f"><label for="dbf_${f}">${l}</label><input id="dbf_${f}" inputmode="decimal" value="${prev[f]||''}"></div>`).join('');
+  $('dbf_c').onchange=dbFormBuild;
+}
+$('dbAddBtn').onclick=()=>{$('dbAdd').hidden=false;$('dbMsg').hidden=true;dbFormBuild();$('dbf_s').focus();};
+$('dbAddCancel').onclick=()=>{$('dbAdd').hidden=true;};
+$('dbAddOk').onclick=()=>{
+  const msg=m=>{$('dbMsg').textContent=m;$('dbMsg').hidden=false};
+  const c=+$('dbf_c').value, ins=$('dbf_ins').value, g=f=>numOrNull(($('dbf_'+f)||{value:''}).value);
+  const x={c,s:g('s'),ins,rdc:g('rdc'),rac:g('rac'),rt:c===1?g('rt'):null,x:g('x'),cap:g('cap'),I:[0,1,2,3,4,5].map(i=>g('I'+i))};
+  if(!(x.s>0)) return msg('Enter the conductor size.');
+  if([x.rdc,x.rac,x.rt,x.x,x.cap,...x.I].some(Number.isNaN)) return msg('Enter numbers only.');
+  if(x.rac==null) return msg('Enter the AC resistance; voltage drop needs it.');
+  if(x.I.every(v=>v==null)) return msg('Enter at least one ampacity.');
+  if(DB.cables.some(y=>y.c===c&&y.ins===ins&&y.s===x.s)) return msg(`${x.s} mm² already exists for this cable type; edit it in the table instead.`);
+  DB.cables.push(x); $('dbAdd').hidden=true; persistDb(); toast(`Added ${x.s} mm² ${INS[ins].lab} ${c===1?'1C':c+'C'}`);
+};
+$('dbReset').onclick=()=>{
+  if(!dbArmed){dbArmed=true;$('dbReset').textContent='Click again to restore';setTimeout(()=>{dbArmed=false;$('dbReset').textContent='Restore catalogue data'},4000);return;}
+  dbArmed=false;$('dbReset').textContent='Restore catalogue data';
+  DB.cables=JSON.parse(JSON.stringify(ORIG_CABLES)); try{localStorage.removeItem(LS_DB)}catch(e){} dbEditKey=null; refreshOptions(); refreshAllRows(); save(); renderDb(); toast('Catalogue data restored');
+};
+['dbIns','dbCores','dbArm','dbGrp'].forEach(id=>$(id).addEventListener('change',()=>{dbEditKey=null;renderDb()}));
+/* ---------- breaker data editor ---------- */
+let bkEditKey=null, bkArmed=false;
+const bkey=x=>`${x.t}|${x.a}`;
+function persistBrk(){BRKT.sort((a,b)=>BTYPES.indexOf(a.t)-BTYPES.indexOf(b.t)||a.a-b.a);store.set(LS_BRK,BRKT);refreshOptions();refreshAllRows();save();renderBrk();}
+function renderBrk(){
+  const defMap=new Map(BRK_DEF.map(x=>[bkey(x),x]));
+  $('bkTables').innerHTML=BTYPES.map(tp=>{const rows=BRKT.filter(x=>x.t===tp).sort((a,b)=>a.a-b.a); if(!rows.length) return '';
+    return `<div><div class="dbgrp-h">${tp} <span class="src">${rows.length} ratings</span></div><table class="dbt"><thead><tr><th class="n">Rating In A</th><th class="n">Clearing time s</th><th></th><th class="noprint"></th></tr></thead><tbody>`+
+      rows.map(x=>{const k=bkey(x), ed=k===bkEditKey, d=defMap.get(k), st=!d?'added':d.s!==x.s?'edited':'';
+        return `<tr class="${ed?'editing':st==='edited'?'ed':st==='added'?'ad':''}"><td class="n">${ed?`<input data-bf="a" value="${x.a}" inputmode="decimal" aria-label="Rating">`:fA(x.a)}</td><td class="n">${ed?`<input data-bf="s" value="${x.s}" inputmode="decimal" aria-label="Clearing time">`:x.s}</td><td>${st?`<span class="chip ${st==='added'?'nv':'warn'}">${st}</span>`:''}</td><td class="act noprint">${ed?`<button type="button" class="pri" data-bksave="${k}">Save</button> <button type="button" data-bkcancel="1">Cancel</button>`:`<button type="button" data-bkedit="${k}">Edit</button> <button type="button" class="del" data-bkdel="${k}">Delete</button>`}</td></tr>`}).join('')+'</tbody></table></div>';}).join('');
+}
+$('bkTables').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-bkedit]'), dl=e.target.closest('[data-bkdel]'), sv=e.target.closest('[data-bksave]'), cn=e.target.closest('[data-bkcancel]');
+  if(ed){bkEditKey=ed.dataset.bkedit; renderBrk(); return;}
+  if(cn){bkEditKey=null; renderBrk(); return;}
+  if(dl){const i=BRKT.findIndex(x=>bkey(x)===dl.dataset.bkdel); if(i>=0){const [x]=BRKT.splice(i,1); persistBrk(); toast(`Deleted ${x.t} ${fA(x.a)} A`);} return;}
+  if(sv){const x=BRKT.find(y=>bkey(y)===sv.dataset.bksave), tr=sv.closest('tr'); if(!x) return;
+    const a=numOrNull(tr.querySelector('[data-bf="a"]').value), s=numOrNull(tr.querySelector('[data-bf="s"]').value);
+    if(!(a>0)||!(s>0)){toast('Enter a rating and a clearing time above zero.');return;}
+    if(a!==x.a&&BRKT.some(y=>y!==x&&y.t===x.t&&y.a===a)){toast(`${x.t} ${fA(a)} A is already in the table.`);return;}
+    x.a=a; x.s=s; bkEditKey=null; persistBrk(); toast(`Saved ${x.t} ${fA(a)} A → ${s} s`);}
+});
+$('bkAdd').onclick=()=>{
+  const msg=m=>{$('bkMsg').textContent=m;$('bkMsg').hidden=false};
+  const tp=$('bkT').value, a=numOrNull($('bkA').value), s=numOrNull($('bkS').value);
+  if(!(a>0)) return msg('Enter the breaker rating.');
+  if(!(s>0)) return msg('Enter the clearing time.');
+  if(BRKT.some(y=>y.t===tp&&y.a===a)) return msg(`${tp} ${fA(a)} A is already in the table; edit it instead.`);
+  $('bkMsg').hidden=true; BRKT.push({t:tp,a,s}); $('bkA').value=''; $('bkS').value=''; persistBrk(); toast(`Added ${tp} ${fA(a)} A → ${s} s`);
+};
+$('bkReset').onclick=()=>{
+  if(!bkArmed){bkArmed=true;$('bkReset').textContent='Click again to restore';setTimeout(()=>{bkArmed=false;$('bkReset').textContent='Restore default table'},4000);return;}
+  bkArmed=false;$('bkReset').textContent='Restore default table';
+  BRKT=JSON.parse(JSON.stringify(BRK_DEF)); try{localStorage.removeItem(LS_BRK)}catch(e){} bkEditKey=null; refreshOptions(); refreshAllRows(); save(); renderBrk(); toast('Default breaker table restored');
+};
+/* ---------- PE conductor database editor ---------- */
+let peEditS=null, peArmed=false;
+const PEF=[['s','Size mm²'],['w','Wires'],['d','Conductor dia. mm'],['ti','Insulation mm'],['od','Overall dia. mm'],['kg','Weight kg/km'],['r','Max. R dc 20 °C Ω/km']];
+function persistPe(){PEDB.sort((a,b)=>a.s-b.s);store.set(LS_PE,PEDB);refreshAllRows();save();renderPe();}
+function renderPe(){
+  const defMap=new Map(PE_DEF.map(x=>[x.s,x]));
+  $('peTbl').innerHTML=`<thead><tr>${PEF.map(([,l])=>`<th class="n">${l}</th>`).join('')}<th></th><th class="noprint"></th></tr></thead><tbody>`+
+    PEDB.map(x=>{const ed=x.s===peEditS, d=defMap.get(x.s), st=!d?'added':PEF.some(([f])=>String(d[f])!==String(x[f]))?'edited':'';
+      return `<tr class="${ed?'editing':st==='edited'?'ed':st==='added'?'ad':''}">${PEF.map(([f])=>`<td class="n">${ed?`<input data-pf="${f}" value="${x[f]??''}" aria-label="${f}">`:nv(x[f])}</td>`).join('')}<td>${st?`<span class="chip ${st==='added'?'nv':'warn'}">${st}</span>`:''}</td><td class="act noprint">${ed?`<button type="button" class="pri" data-pesave="${x.s}">Save</button> <button type="button" data-pecancel="1">Cancel</button>`:`<button type="button" data-peedit="${x.s}">Edit</button> <button type="button" class="del" data-pedel="${x.s}">Delete</button>`}</td></tr>`}).join('')+'</tbody>';
+}
+$('peTbl').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-peedit]'), dl=e.target.closest('[data-pedel]'), sv=e.target.closest('[data-pesave]'), cn=e.target.closest('[data-pecancel]');
+  if(ed){peEditS=+ed.dataset.peedit; renderPe(); return;}
+  if(cn){peEditS=null; renderPe(); return;}
+  if(dl){const i=PEDB.findIndex(x=>x.s===+dl.dataset.pedel); if(i>=0){const [x]=PEDB.splice(i,1); persistPe(); toast(`Deleted PE ${x.s} mm²`);} return;}
+  if(sv){const x=PEDB.find(y=>y.s===+sv.dataset.pesave), tr=sv.closest('tr'); if(!x) return; const nw={};
+    let bad=false; tr.querySelectorAll('[data-pf]').forEach(inp=>{const f=inp.dataset.pf; if(f==='w'){nw.w=inp.value.trim();return} const v=numOrNull(inp.value); if(Number.isNaN(v)||(f==='s'&&!(v>0))) bad=true; nw[f]=v;});
+    if(bad){toast('Enter numbers only; size must be above zero.');return;}
+    if(nw.s!==x.s&&PEDB.some(y=>y!==x&&y.s===nw.s)){toast(`PE ${nw.s} mm² is already in the table.`);return;}
+    Object.assign(x,nw); peEditS=null; persistPe(); toast(`Saved PE ${x.s} mm²`);}
+});
+$('peAdd').onclick=()=>{
+  const msg=m=>{$('peMsg').textContent=m;$('peMsg').hidden=false};
+  const s=numOrNull($('peS').value), od=numOrNull($('peD').value), rr=numOrNull($('peR').value);
+  if(!(s>0)) return msg('Enter the conductor size.');
+  if([od,rr].some(Number.isNaN)) return msg('Enter numbers only.');
+  if(PEDB.some(y=>y.s===s)) return msg(`PE ${s} mm² is already in the table; edit it instead.`);
+  $('peMsg').hidden=true; PEDB.push({s,w:'',d:null,ti:null,od,kg:null,r:rr}); ['peS','peD','peR'].forEach(i=>$(i).value=''); persistPe(); toast(`Added PE ${s} mm²`);
+};
+$('peReset').onclick=()=>{
+  if(!peArmed){peArmed=true;$('peReset').textContent='Click again to restore';setTimeout(()=>{peArmed=false;$('peReset').textContent='Restore default table'},4000);return;}
+  peArmed=false;$('peReset').textContent='Restore default table';
+  PEDB=JSON.parse(JSON.stringify(PE_DEF)); try{localStorage.removeItem(LS_PE)}catch(e){} peEditS=null; refreshAllRows(); save(); renderPe(); toast('Default PE table restored');
+};
+let tt; function toast(t){$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2600)}
+
+document.addEventListener('input',e=>{if(FIELDS.includes(e.target.id))onChange(e)});
+document.addEventListener('change',e=>{if(FIELDS.includes(e.target.id))onChange(e)});
+let showAll=false;
+/* ---------- logo (kept in this browser) ---------- */
+const LS_LOGO='scc-sizing-logo-v1';
+
+function applyLogo(source) {
+  const image = IPHBrand.use(source);
+  document.querySelectorAll('img.logo').forEach(logo => {
+    logo.src = image;
+    logo.hidden = false;
+  });
+  document.querySelectorAll('.co-txt').forEach(item => item.hidden = true);
+  document.querySelectorAll('.lg-rm').forEach(button => button.hidden = image === IPHBrand.src);
+  document.querySelectorAll('.lg-up').forEach(button => button.textContent = 'Replace Logo');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.lg-up')) $('logoFile').click();
+  if(e.target.closest('.lg-rm')){try{localStorage.removeItem(LS_LOGO)}catch(_){} applyLogo(null); toast('Default logo restored');}
+});
+$('logoFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{const img=new Image();img.onload=()=>{
+      const k=Math.min(1,900/img.width,360/img.height), c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const url=c.toDataURL('image/png'); applyLogo(url);
+      try{localStorage.setItem(LS_LOGO,url)}catch(_){toast('Logo shown, but this browser could not keep it for next time.');return}
+      toast('Logo added');};
+    img.onerror=()=>toast('That file could not be read as an image. Use PNG, JPG, SVG or WebP.');
+    img.src=rd.result;};
+  rd.readAsDataURL(f);
+});
+try {
+  applyLogo(localStorage.getItem(LS_LOGO));
+} catch (_) {
+  applyLogo(null);
+}
+
+/* ---------- export to PDF ---------- */
+const LIBS=['../assets/22.js','../assets/23.js'];
+function loadScript(u){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src===u))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+async function deliver(blob,name,kind='PDF'){
+  let dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads'); }catch(_){}
+  if(dl){ try{await dl.save({filename:name,data:blob}); toast(kind+' saved');}catch(err){ toast(err&&err.code==='declined'?'Cancelled':`The ${kind} could not be saved here. Open the downloaded .html file to use this.`); } return; }
+  if(!framed){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast(kind+' downloaded'); return; }
+  toast(`${kind} download is not available in this view. Open the downloaded .html file to use this.`);
+}
+const PG={calc:{w:210,h:297,m:9,fmt:'a4',o:'portrait'},sched:{w:297,h:210,m:8,fmt:'a4',o:'landscape'}};PG.db={w:210,h:297,m:9,fmt:'a4',o:'portrait'};PG.mto={w:297,h:210,m:8,fmt:'a4',o:'landscape'};
+async function capture(el,pg){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96);
+  const sc=Math.min(4,Math.floor(30000/W)); /* ~400 dpi on A4, ~300 dpi on A3 */
+  return window.html2canvas(el,{scale:sc,backgroundColor:'#FFFFFF',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(f.value||'');f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#344B70}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}.tagrow .pdfv{flex:1}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#FFFFFF!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+    }});
+}
+function addCanvas(pdf,canvas,pg,first,fit){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, pxPerMm=canvas.width/cw, sliceH=Math.floor(ch*pxPerMm);
+  if(fit&&canvas.height>sliceH&&canvas.height<=sliceH*1.25){ /* slightly too tall: scale onto one page */
+    const k=sliceH/canvas.height, w=cw*k; if(!first) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(canvas,'PNG',pg.m+(cw-w)/2,pg.m,w,ch,undefined,'FAST'); return; }
+  for(let y=0,i=0;y<canvas.height;y+=sliceH,i++){
+    const h=Math.min(sliceH,canvas.height-y), c=document.createElement('canvas'); c.width=canvas.width; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#FFFFFF'; g.fillRect(0,0,c.width,h); g.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+    if(!(first&&i===0)) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(c,'PNG',pg.m,pg.m,cw,h/pxPerMm,undefined,'FAST');
+  }
+}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const docBase=fb=>(($('t_doc').value||'').trim()||fb);
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function runExport(btn,job){
+  if(btn.disabled) return; const lbl=btn.textContent; document.querySelectorAll('#btnPdf,#btnAllPdf').forEach(b=>b.disabled=true); btn.textContent='Preparing PDF…';
+  try{ await Promise.all(LIBS.map(loadScript)); if(document.fonts&&document.fonts.ready) await document.fonts.ready; await job(m=>btn.textContent=m); }
+  catch(err){ toast('PDF export needs an internet connection to load its tools. Try again when online.'); }
+  finally{ document.querySelectorAll('#btnPdf,#btnAllPdf').forEach(b=>b.disabled=false); btn.textContent=lbl; }
+}
+function exportPdf(){
+  return runExport($('btnPdf'),async()=>{
+    const sched=tab==='sched', pg=PG[tab]||PG.calc;
+    const canvas=await capture($(TABS[tab]),pg);
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:pg.o,unit:'mm',format:pg.fmt,compress:true});
+    addCanvas(pdf,canvas,pg,true,tab==='calc');
+    await deliver(pdf.output('blob'),safeName(tab==='db'?docBase('Cable-Database'):tab==='mto'?docBase('Cable-MTO'):sched?docBase('Cable-Sizing-Summary'):docBase('Cable-Sizing')+'_'+((($('tag').value||'').trim())||'circuit')));
+  });
+}
+function exportAll(){
+  return runExport($('btnAllPdf'),async prog=>{
+    const keepId=curId, keepTab=tab, keepAll=showAll; showAll=false;
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+    try{
+      const total=circuits.length+2;
+      prog(`Page 1 of ${total}…`); setTab('sched'); render(); await tick();
+      addCanvas(pdf,await capture($('schedSheet'),PG.sched),PG.sched,true);
+      prog(`Page 2 of ${total}…`); setTab('mto'); await tick();
+      addCanvas(pdf,await capture($('mtoSheet'),PG.mto),PG.mto,false);
+      setTab('calc');
+      for(let i=0;i<circuits.length;i++){
+        prog(`Page ${i+3} of ${total}…`); openCircuit(circuits[i].id); await tick();
+        addCanvas(pdf,await capture($('calcSheet'),PG.calc),PG.calc,false,true);
+      }
+    } finally { showAll=keepAll; openCircuit(keepId); setTab(keepTab); }
+    await deliver(pdf.output('blob'),safeName(docBase('Cable-Sizing')+'_Full-Report'));
+  });
+}
+$('btnPdf').onclick=()=>{ if(!framed){ window.print(); return; } exportPdf(); };
+$('tkUse').onclick=()=>{$('tkman').value='';render();save();};
+$('btnAllPdf').onclick=exportAll;
+$('btnAll').onclick=()=>{showAll=!showAll;render()};
+$('schedTbl').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){removeCircuit(d.dataset.del);return}const o=e.target.closest('[data-open]');if(o){openCircuit(o.dataset.open);setTab('calc')}});
+$('tagSel').addEventListener('change',e=>{closeTagEd();openCircuit(e.target.value)});
+$('btnNew').onclick=()=>openTagEd('new');
+$('btnRen').onclick=()=>openTagEd('rename');
+$('tagOk').onclick=commitTag; $('tagCancel').onclick=closeTagEd;
+$('tagEdit').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commitTag()} if(e.key==='Escape'){e.preventDefault();closeTagEd()}});
+let prevTab='calc';
+Object.entries(TABBTN).forEach(([k,id])=>$(id).onclick=()=>{if(k==='db'){if(tab==='db'){setTab(prevTab);return} prevTab=tab;} setTab(k)});
+let framed=false; /* suite: runs as the standalone desktop page */
+/* ---------- project file: save / open ---------- */
+const PROJ_APP='scc-lv-cable-sizing';
+$('btnSave').onclick=()=>{
+  save();
+  let logo=null; try{logo=localStorage.getItem(LS_LOGO)}catch(_){}
+  const data={app:PROJ_APP,version:1,saved:new Date().toISOString(),project:Object.fromEntries(PROJ.map(f=>[f,$(f).value])),
+    cur:curId,circuits:circuits.map(c=>({id:c.id,v:c.v})),cables:DB.cables,breakers:BRKT,pe:PEDB,logo:logo || IPHBrand.src};
+  deliver(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}),docBase('Cable-Sizing').replace(/[^\w.-]+/g,'_')+'_Project.json','Project file');
+};
+$('btnOpen').onclick=()=>$('projFile').click();
+$('projFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let d; try{d=JSON.parse(rd.result)}catch(_){toast('That file is not a project file.');return}
+    if(!d||d.app!==PROJ_APP||!Array.isArray(d.circuits)||!d.circuits.length){toast('That file is not a cable sizing project file.');return}
+    if(Array.isArray(d.cables)&&d.cables.length&&d.cables.every(x=>x&&typeof x.s==='number'&&Array.isArray(x.I)&&x.I.length===6)){DB.cables=d.cables;store.set(LS_DB,DB.cables)}
+    if(Array.isArray(d.breakers)&&d.breakers.length&&d.breakers.every(x=>x&&BTYPES.includes(x.t)&&typeof x.a==='number'&&typeof x.s==='number')){BRKT=d.breakers;store.set(LS_BRK,BRKT)}
+    if(Array.isArray(d.pe)&&d.pe.length&&d.pe.every(x=>x&&typeof x.s==='number')){PEDB=d.pe;store.set(LS_PE,PEDB)}
+    if(d.logo&&/^data:image\//.test(d.logo)){applyLogo(d.logo);try{localStorage.setItem(LS_LOGO,d.logo)}catch(_){}}
+    circuits=d.circuits.filter(c=>c&&c.v).map(c=>({id:c.id||uid(),v:migrate({...c.v}),row:null}));
+    curId=circuits.some(c=>c.id===d.cur)?d.cur:circuits[0].id;
+    load({...EXAMPLE,...(d.project||{})}); load({...pickK(EXAMPLE,CIRC),...curC().v});
+    refreshAllRows(); save(); if(tab==='db'){renderDb();renderBrk();renderPe();}
+    toast(`Opened ${f.name} · ${circuits.length} circuit${circuits.length!==1?'s':''}`);
+  };
+  rd.readAsText(f);
+});
+$('btnCsv').onclick=()=>{
+  const rows=circuits.filter(c=>c.row).map(c=>c.row);
+  if(!rows.length){toast('No circuits to export.');return}
+  const n=v=>v==null?'':String(v).replace(/,/g,''), fx=x=>x?n(fmt(x.f,3)):'';
+  const head=['Tag','From','To','Load','Voltage V','Phase','Ib A','Breaker A','Breaker type','Cable','Insulation','Installation','Length m','Ft','Fd','Fs','Fg','Ffr','F total','Base ampacity A','Derated Iz A','VD running %','VD limit %','Motor start VD %','Start VD limit %','S min (SC) mm²','PE conductor','PE required mm²','Status'];
+  const body=rows.map(s=>[s.tag,s.from,s.to,s.load,s.volt,s.ph,n(s.ib),n(s.brk),s.btype,s.cable,INS[s.ins].lab,s.meth,n(s.len),fx(s.ft),fx(s.fd),fx(s.fs),fx(s.fg),fx(s.ffr),s.tot==null?'':n(fmt(s.tot,3)),n(s.base),n(s.iz),n(s.vd),s.vdlim,s.motor?n(s.svd):'',s.motor?s.stlim:'',s.hasSC?n(s.smin):'',s.pe&&s.pe.s?`${s.pe.n>1?s.pe.n+' x ':''}1C x ${s.pe.s} mm²`:'',s.pe&&s.pe.s?n(fmt(s.pe.req,1)):'',s.pass?'Pass':'Fail']);
+  const q=v=>{v=String(v??''); v=v==='—'?'':v.replace(/×/g,'x').replace(/ — /g,' - '); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const csv='﻿'+[head,...body].map(r=>r.map(q).join(',')).join('\r\n');
+  deliver(new Blob([csv],{type:'text/csv;charset=utf-8'}),docBase('Cable-Schedule').replace(/[^\w.-]+/g,'_')+'.csv','CSV');
+};
+const LS_TH='scc-sizing-theme-v1';
+const sysDark=()=>{try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(_){return false}};
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  const eff=(m==='light'||m==='dark')?m:(sysDark()?'dark':'light');
+  $('thSw').setAttribute('aria-checked',String(eff==='light'));
+  document.querySelectorAll('[data-thset]').forEach(e=>e.classList.toggle('on',e.dataset.thset===eff));
+}
+const setTheme=m=>{applyTheme(m);store.set(LS_TH,m)};
+$('thSw').onclick=()=>setTheme($('thSw').getAttribute('aria-checked')==='true'?'dark':'light');
+document.querySelectorAll('[data-thset]').forEach(e=>e.onclick=()=>setTheme(e.dataset.thset));
+applyTheme(store.get(LS_TH)||'auto');
+{
+  const old=migrate(store.get(LS_IN)||{}), saved=store.get(LS_C);
+  load({...EXAMPLE,...old});
+  if(saved&&Array.isArray(saved.list)&&saved.list.length){
+    circuits=saved.list; circuits.forEach(c=>migrate(c.v)); curId=circuits.some(c=>c.id===saved.cur)?saved.cur:circuits[0].id;
+    load({...pickK(EXAMPLE,CIRC),...curC().v});
+  } else { circuits=[{id:uid(),v:pickK({...EXAMPLE,...old},CIRC),row:null}]; curId=circuits[0].id; }
+  refreshAllRows(); save();
+  let tb0='calc'; try{tb0=localStorage.getItem('scc-sizing-tab')||'calc'}catch(e){}
+  setTab(tb0);
+}
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body>
+</html>
