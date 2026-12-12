@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en"><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script>
+<script>window.IPH_TOOL={"id": "hac", "name": "Hazardous Area Classification Register", "slug": "hazardous-area-classification", "categoryName": "Codes & reference"};</script>
+<script src="../assets/2.js"></script>
+<script src="../assets/6.js"></script>
+<script src="../assets/8.js"></script>
+<script src="../assets/20.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/19.js"></script>
+<script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="../assets/21.js";</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>Hazardous Area Classification Register | Engineering Tools</title>
+
+
+<style>
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. */
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#b5652b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#b5652b;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#e08a4c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#18364F; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#e08a4c; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-foot{display:contents}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+fieldset{align-content:start}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+.fv{display:inline-block;min-width:46px;text-align:right;padding:1px 6px;border-radius:3px}
+.fv.lo{background:var(--warn-bg);color:var(--warn)}
+.fv.hi{background:var(--ok-bg);color:var(--ok)}
+.src{color:var(--ink-2);font-size:11px}
+
+/* result */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.fails{display:flex;flex-wrap:wrap;gap:3px}
+#schedTbl td:first-child,#schedTbl td:nth-child(5),#schedTbl td:nth-child(4){white-space:nowrap}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+.ins-tag{display:inline-block;font:700 10.5px var(--f-body);letter-spacing:.05em;color:#FFFFFF;padding:2px 7px;border-radius:3px}
+
+/* size table */
+#sizeTbl tr.sel td{background:var(--sel);font-weight:600}
+#sizeTbl tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+#sizeTbl tr.na td{color:var(--ink-2)}
+#sizeTbl td.bad{color:var(--bad);font-weight:600}
+#sizeTbl td.ok{color:var(--ok)}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.signoff{display:grid;gap:6px}
+.f .ro .nx{font:500 11px var(--f-body);color:var(--ink-2);margin-left:8px}
+.lnkbtn{border:0;background:none;padding:0;font-size:11.5px;color:var(--copper);text-decoration:underline;cursor:pointer}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.selbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:end}
+.selbar .f{min-width:200px}
+.selhint{font-size:12px;color:var(--ink-2);padding-bottom:6px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.subh button{padding:3px 10px;font-size:11px}
+#sizeTbl tr.xtra{display:none}
+#sizeTbl.all tr.xtra{display:table-row}
+.peline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:6px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.peline .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.peline .pe-f{font-size:12px}
+.peline .pe-sel{font:700 15px var(--f-display);font-stretch:85%;color:var(--ink)}
+.peline .pe-man{font-size:11px;color:var(--copper);font-weight:600}
+.peline .pe-sel.bad{color:var(--bad)}
+.kpi .v.bad{color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.chain .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-right:4px}
+.chain .lk{display:grid;padding:3px 9px;border-radius:4px;border:1px solid var(--rule);min-width:0}
+.chain .lk small{font-size:9.5px;color:var(--ink-2);white-space:nowrap}
+.chain .lk b{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums}
+.chain .lk.ok{background:var(--ok-bg);border-color:transparent}.chain .lk.ok b{color:var(--ok)}
+.chain .lk.bad{background:var(--bad-bg);border-color:transparent}.chain .lk.bad b{color:var(--bad)}
+.chain .lk.warn{background:var(--warn-bg);border-color:transparent}.chain .lk.warn b{color:var(--warn)}
+.chain i{font-style:normal;font:700 15px var(--f-mono);color:var(--ink-2)}
+.chain .chip{margin-left:auto}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#FFFFFF;font-size:11px;text-align:center}
+.wrap.wide{max-width:1400px}
+.tagrow{display:flex;gap:6px;min-width:0}
+.tagrow select{flex:1 1 120px;min-width:0}
+.tagedit{display:flex;gap:6px;margin-top:6px;min-width:0}
+.tagedit input{flex:1 1 120px;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--copper);border-radius:4px;padding:5px 7px}
+.tagedit button{padding:4px 10px;white-space:nowrap}
+.tagmsg{font-size:11.5px;color:var(--bad);margin-top:3px}
+.tagrow button{padding:4px 10px;white-space:nowrap}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+.tb-meta .v span{font-size:12px}
+#schedTbl{font-size:11.5px}
+#schedTbl th{white-space:normal;vertical-align:bottom;font-size:10px}
+#schedTbl td{vertical-align:top}
+#schedTbl th,#schedTbl td{border:1px solid var(--rule)}
+#schedTbl thead th{border-bottom:1.5px solid var(--ink);background:var(--field)}
+#schedTbl th.grp{border-bottom:1px solid var(--rule)}
+#schedTbl td.n,#schedTbl td.nw{white-space:nowrap}
+#schedTbl td .src{white-space:normal}
+#schedTbl .fx{display:block;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+#schedTbl .fx.lo{color:var(--warn)}
+#schedTbl td .src{display:block;font-size:10px;line-height:1.25}
+#schedTbl tr.cur td{background:var(--sel)}
+#schedTbl th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+button.lnk{border:0;background:none;padding:0;font:700 12px var(--f-body);color:var(--navy);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+:root[data-theme="dark"] button.lnk{color:var(--copper)}
+.sched-notes{display:grid;gap:4px}
+.defs{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:12px}
+.defs dt{font:700 12px var(--f-mono);color:var(--copper)}
+.defs dd{margin:0;color:var(--ink-2)}
+ol.notes{padding-left:20px}
+#schedTbl .cable{font-weight:700;white-space:nowrap}
+#schedTbl tr.fail td{background:var(--bad-bg)}
+#schedTbl tr.fail td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+#schedTbl .cable.bad,#schedTbl td.badc .fx{color:var(--bad);font-weight:700}
+#schedTbl .lim{display:block;font-size:10px;white-space:nowrap}
+#schedTbl .lim.ok{color:var(--ok)}#schedTbl .lim.bad{color:var(--bad);font-weight:700}
+#schedTbl td.act{white-space:nowrap}
+#schedTbl td.act button{padding:3px 9px;font-size:11px}
+#schedTbl td.act button.ed{border-color:var(--navy);color:var(--navy)}
+:root[data-theme="dark"] #schedTbl td.act button.ed{color:var(--ink)}
+.dbbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.dbbar .f{min-width:150px;flex:1 1 150px}
+.dbbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dbadd{border:1.5px solid var(--copper);border-radius:6px;padding:10px 12px;display:grid;gap:8px;background:var(--copper-soft)}
+.dbform{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 10px}
+.dbgrp-h{font:700 13px var(--f-display);font-stretch:85%;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin:6px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dbsec-h{font:700 15px var(--f-display);font-stretch:85%;text-transform:uppercase;color:var(--copper);border-bottom:2px solid var(--copper);padding-bottom:2px;margin-top:8px}
+table.dbt{font-size:11.5px}
+table.dbt td,table.dbt th{padding:3px 6px}
+table.dbt th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+table.dbt td input{width:68px;font:500 11.5px var(--f-mono);padding:2px 4px;border:1px solid var(--copper);border-radius:3px;background:var(--paper);color:var(--ink)}
+table.dbt tr.ed td{background:var(--warn-bg)}
+table.dbt tr.ad td{background:var(--sel)}
+table.dbt tr.editing td{background:var(--copper-soft)}
+table.dbt td.act{white-space:nowrap}
+table.dbt td.act button{padding:2px 8px;font-size:11px}
+.mto td,.mto th{white-space:nowrap}
+.mto td.desc{white-space:normal;min-width:220px}
+.mto td.mto-sub{font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--copper);padding-top:10px}
+.ins-tag.pe-tag{background:#2e8b3e}
+.mto tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
+.mto tr.fail td{background:var(--bad-bg)}
+.bkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 16px;align-items:start}
+.chip.nv{background:var(--navy);color:var(--navy-ink)}
+.empty{padding:18px;border:1.5px dashed var(--rule);color:var(--ink-2);text-align:center;font-size:12.5px}
+td .del{padding:2px 8px;font-size:11px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:620px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  fieldset{grid-template-columns:1fr 1fr}
+  .desig{font-size:20px}
+  .sig{grid-template-columns:1fr}
+  .sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+/* ---------- PRINT: A4, colour exact, light tokens forced ---------- */
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+    --navy:#344B70; --copper:#b5652b; --copper-soft:#FFFFFF;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#b5652b; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#FFFFFF}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,td .del,th.del{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:10px}
+  .pb{break-before:page}
+  .res-label,#szSub,#schedSub,.sched-nh,.sched-nl{display:none!important}
+  .peline{padding:2px 8px;gap:2px 8px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .peline .src{font-size:6.8pt}
+  #calcSheet.sheet{gap:5px}
+  #calcSheet section{gap:3px}
+  .kpi{padding:2px 8px}
+  .res-head{padding:5px 12px 4px}
+  fieldset{padding:2px 8px 4px}
+  .peline .pe-f{font-size:7.8pt}
+  .peline .pe-sel{font-size:9.5pt}
+  .peline .lbl{font-size:6.5pt}
+  table.dbt{font-size:8pt}
+  table.dbt td,table.dbt th{padding:2px 4px}
+  table.dbt tr.ed td,table.dbt tr.ad td{background:transparent}
+  .dbgrp-h{font-size:9pt;break-after:avoid}
+  table.dbt{break-inside:auto}
+  table.dbt tr{break-inside:avoid}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  .chain{padding:3px 8px;gap:3px 6px}
+  .chain .lk{padding:1px 6px}
+  .chain .lk small{font-size:6.5pt}
+  .chain .lk b{font-size:8.5pt}
+  .chain .lbl{font-size:6.5pt}
+  .tb-co .co{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  #schedTbl .lim{font-size:7pt}
+  .tb-f span{font-size:8.6pt}
+  #schedTbl{font-size:6.6pt;table-layout:auto}
+  #schedTbl th{font-size:5.8pt;padding:2px 2px;letter-spacing:0}
+  #schedTbl td{padding:2px 2px}
+  #schedTbl td .src,#schedTbl .lim{font-size:5.5pt}
+  #schedTbl .ins-tag{font-size:5.6pt;padding:0 3px}
+  #schedSheet .tblwrap,#mtoSheet .tblwrap{overflow:visible}
+  table.mto{font-size:7.5pt}
+  table.mto td,table.mto th{padding:2px 4px}
+  .defs{font-size:7pt}.defs dt{font-size:7pt}
+  table.dbt{font-size:7pt}
+  .defs{font-size:8.5pt}.defs dt{font-size:8.5pt}
+  #schedTbl tr.cur td{background:transparent}
+  button.lnk{font-size:7pt;color:var(--ink);text-decoration:none}
+  #sizeTbl tr.xtra,#sizeTbl.all tr.xtra{display:none!important}
+  #sizeTbl{font-size:7.8pt}
+  .subh b{font-size:7.8pt}
+  .subh span{font-size:7.5pt}
+  .notes{font-size:8.5pt;gap:3px}
+  .nb-head{font-size:8pt}
+  .screen-only{display:none!important}
+  section,fieldset,.result,.tb,tr,.sig{break-inside:avoid}
+  #calcSheet section.selsec{break-inside:auto}
+  #calcSheet section.selsec .flags li,#calcSheet section.selsec .tblwrap{break-inside:avoid}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:1px 0;appearance:none;-webkit-appearance:none;font-size:9pt}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:3px 5px}
+  .groups{grid-template-columns:1fr 1fr;gap:8px}
+  fieldset{padding:5px 8px 7px;gap:3px 8px}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  .f input,.f select{font-size:8.6pt;padding:0}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .groups{gap:6px}
+  .gcol{gap:6px}
+  section{gap:6px}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input{font-size:15pt}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input{font-size:8.6pt}
+  .res-head{padding:8px 12px 6px}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:5px 8px}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}
+  .flags li{padding:2px 6px;font-size:7.2pt;line-height:1.3}
+  .print-note{font-size:7pt!important}
+  .f input,.f select{line-height:1.25}
+  #schedTbl td{font-size:8.5pt}
+  .desig{font-size:17pt}
+  .kpi .v{font-size:12pt}
+  .sh{padding:4px 8px}
+  .sh b{font-size:11pt}
+  .formula{font-size:7.6pt;padding:5px 8px;gap:1px}
+  .sig div{padding:4px 8px 18px;font-size:7pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  .sheet{gap:7px}
+  section{gap:4px}
+  td,th{padding:2px 5px}
+  #drTbl{font-size:7.9pt}
+  #drTbl td,#drTbl th{white-space:nowrap}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .tb-main{padding:6px 12px;gap:2px}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .s{font-size:7pt}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .res-label{font-size:7pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+</style>
+<style id="suite-css">@media screen{html:root{--ground:#FFFFFF;--paper:#FFFFFF;--ink:#344B70;--ink-2:#596579;--rule:#E5E7EB;--field:#FFFFFF;--navy:#344B70;--copper:#344B70;--copper-soft:#DCE8F8;--f-display:"Segoe UI",system-ui,sans-serif;--f-body:"Segoe UI",system-ui,sans-serif;--f-mono:Consolas,monospace;color-scheme:light}html:root[data-theme="dark"]{--ground:#121618;--paper:#1A1F22;--ink:#F1F4F5;--ink-2:#C2CBD0;--rule:#2F383D;--field:#242B2F;--navy:#242B2F;--copper:#2BB8AF;--copper-soft:#12302F;color-scheme:dark}body{background:var(--ground);color:var(--ink)}.wrap{max-width:1280px}.sheet{border-radius:12px;box-shadow:0 8px 24px #00000012}.sh{border-radius:6px}.f input,.f select,button{border-radius:8px}.bar.noprint,.tabs.noprint,.sizecalc-tool-header{display:none!important}fieldset{border-radius:10px}.tb{border-radius:8px;overflow:hidden}h1{font-stretch:normal}} </style><link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a><div class="iph-tool-label">Hazardous Area Classification Register</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details><button class="iph-theme" type="button" aria-label="Switch color theme">◐</button></div></div>
+<style>
+/* ---- HAC register additions (same tokens as the LV cable sizing sheet) ---- */
+.result.z2{border-color:var(--navy);background:var(--field)}
+.result.z2 .stamp{color:var(--navy)}
+:root[data-theme="dark"] .result.z2 .stamp{color:var(--ink)}
+.result.z1{border-color:var(--warn);background:var(--warn-bg)}
+.result.z1 .stamp{color:var(--warn)}
+.result.z0{border-color:var(--bad);background:var(--bad-bg)}
+.result.z0 .stamp{color:var(--bad)}
+.chip.z0{background:var(--bad);color:#FFFFFF}
+.chip.z1{background:var(--warn-bg);color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn)}
+.chip.z2{background:var(--navy);color:var(--navy-ink)}
+.chip.nh{background:var(--ok-bg);color:var(--ok)}
+.chip.man{background:var(--copper-soft);color:var(--copper);margin-left:3px}
+#d1Tbl th,#d1Tbl td{border:1px solid var(--rule);text-align:center;white-space:nowrap}
+#d1Tbl thead th{background:var(--field)}
+#d1Tbl td:first-child,#d1Tbl th:first-child{text-align:left;font-weight:600}
+#d1Tbl td.hit{background:var(--copper-soft);box-shadow:inset 0 0 0 2px var(--copper);font-weight:700}
+#d1Tbl td small{display:block;color:var(--ink-2);font-size:10px}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));border:1px solid var(--rule)}
+.sumgrid .kpi{border-bottom:0}
+.regbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.legend-note{font-size:11.5px;color:var(--ink-2);margin:0}
+#schedTbl td.rem{min-width:140px;white-space:normal}
+#schedTbl td.dsc{min-width:130px;white-space:normal}
+table.sumt th,table.sumt td{border:1px solid var(--rule)}
+table.sumt thead th{background:var(--field)}
+@media print{
+  #d1Tbl{font-size:7.6pt}
+  #regSheet .tblwrap,#sumSheet .tblwrap{overflow:visible}
+  #schedTbl td.rem,#schedTbl td.dsc{min-width:0}
+  #schedTbl td.act,table.dbt td.act,table.dbt th.del{display:none!important}
+  .sumgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .legend-note{font-size:7.5pt}
+  .sumgrid .kpi{padding:4px 8px}
+}
+</style>
+
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint"></div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnXls" type="button" title="Register, summary and gas library as an .xlsx workbook" data-iph-output-hidden="true">Export Excel</button>
+      <button id="btnPdf" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnAllPdf" class="pri" type="button" title="Register, summary, then every source sheet">Export full report</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabSrc" aria-selected="true">Source sheet</button>
+    <button type="button" role="tab" id="tabReg" aria-selected="false">HAC register <span class="cnt" id="regCount"></span></button>
+    <button type="button" role="tab" id="tabSum" aria-selected="false">Summary</button>
+    <button type="button" role="tab" id="tabLib" aria-selected="false">Gas &amp; source library</button>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <!-- ================= SOURCE SHEET ================= -->
+  <article class="sheet" id="srcSheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Classification sheet · Source of release</div>
+        <h1>Hazardous Area Classification</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="HAC-E-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f" style="border-right:0"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+      <div class="tb-f" style="grid-column:span 2"><label for="t_pname">Project name</label><input id="t_pname" placeholder="Project title"></div>
+      <div class="tb-f" style="grid-column:span 2;border-right:0"><label for="t_client">Client</label><input id="t_client" placeholder="Client"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Source data</b><span>Design inputs</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Source of release</legend>
+            <div class="f wide"><label for="tagSel">Location tag</label>
+              <div class="tagrow"><input id="tag" type="hidden"><select id="tagSel" aria-label="Location tag" title="Browse sources"></select><button type="button" id="btnRen" class="noprint" title="Rename this location tag">Rename</button><button type="button" id="btnNew" class="noprint" title="Add a new source">+ New</button></div>
+              <div class="tagedit noprint" id="tagEd" hidden><input id="tagEdit" aria-label="Location tag" maxlength="40"><button type="button" id="tagOk" class="pri">Add</button><button type="button" id="tagCancel">Cancel</button></div>
+              <div class="tagmsg noprint" id="tagMsg" hidden></div>
+            </div>
+            <div class="f wide"><label for="area">Area / plant</label><input id="area" placeholder="e.g. Metering skid area"></div>
+            <div class="f wide"><label for="desc">Description</label><input id="desc" placeholder="e.g. 6&quot; inlet flange, FV-1201"></div>
+            <div class="f wide"><label for="st">Source type</label><select id="st"></select></div>
+            <div class="f wide"><label for="env">Environment</label><select id="env">
+              <option>Outdoor</option><option>Outdoor, sheltered</option><option>Indoor, natural ventilation</option><option>Indoor, forced ventilation</option><option>Enclosed / pit / below grade</option></select></div>
+          </fieldset>
+          <fieldset>
+            <legend>Release &amp; ventilation</legend>
+            <div class="f wide"><label for="grade">Grade of release</label><select id="grade">
+              <option value="C">Continuous</option><option value="P">Primary</option><option value="S">Secondary</option></select></div>
+            <div class="f"><label for="vd">Ventilation degree</label><select id="vd">
+              <option value="H">High</option><option value="M">Medium</option><option value="L">Low</option></select></div>
+            <div class="f"><label for="va">Ventilation availability</label><select id="va">
+              <option value="G">Good</option><option value="F">Fair</option><option value="P">Poor</option></select></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Flammable substance</legend>
+            <div class="f wide"><label for="gas">Gas / vapour</label><select id="gas"></select></div>
+            <div class="f"><label>IEC gas group</label><div class="ro" id="g_grp"></div></div>
+            <div class="f"><label>NEC group</label><div class="ro" id="g_nec"></div></div>
+            <div class="f"><label>Auto-ignition temp. (°C)</label><div class="ro" id="g_ait"></div></div>
+            <div class="f"><label>Temperature class</label><div class="ro" id="g_tc"></div></div>
+            <div class="f"><label>LFL (% vol)</label><div class="ro" id="g_lfl"></div></div>
+            <div class="f"><label>Relative density (air = 1)</label><div class="ro" id="g_rd"></div></div>
+          </fieldset>
+          <fieldset>
+            <legend>Manual override · after a formal study</legend>
+            <div class="f"><label for="zov">Zone</label><select id="zov">
+              <option value="auto">Derived (auto)</option><option value="0">Zone 0</option><option value="1">Zone 1</option><option value="2">Zone 2</option><option value="nh">Non-hazardous</option></select></div>
+            <div class="f"><label for="eov">Extent (m)</label><input id="eov" type="number" step="0.1" min="0" placeholder="auto"></div>
+            <div class="f wide"><label for="eout">Outer Zone 2 extent (m), where a surrounding zone applies</label><input id="eout" type="number" step="0.1" min="0" placeholder="from study"></div>
+            <div class="f wide"><label for="rem">Remarks</label><input id="rem" placeholder="Study reference, drawing no., assumptions"></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Classification</b><span>IEC 60079-10-1 zone, gas group and temperature class</span></div>
+      <div class="result" id="resBox">
+        <div class="res-head">
+          <div><div class="res-label">Classification of this source</div><div class="desig" id="desig"></div></div>
+          <div class="stamp" id="stamp"></div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="peline"><span class="lbl">Minimum equipment</span><span class="pe-sel" id="eqMark"></span><span class="pe-f src" id="eqNote"></span></div>
+      </div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Zone derivation</b><span>Grade of release × ventilation, IEC 60079-10-1 Table D.1</span></div>
+      <div class="tblwrap"><table id="d1Tbl"></table></div>
+      <p class="legend-note">NE = zone of negligible extent, treated as non-hazardous. “+ Zone 2” means the zone is surrounded by a Zone 2. The highlighted cell is this source.</p>
+    </section>
+
+    <section class="screen-only">
+      <div class="sh"><b>4 · Basis &amp; limits</b><span>What this sheet does and does not do</span></div>
+      <ul class="notes">
+        <li><b>Zone</b> comes from the grade of release, ventilation degree and ventilation availability, per the IEC 60079-10-1 zone table (Table D.1). With low ventilation the table allows Zone 1 or even Zone 0; the sheet shows Zone 1 and flags it.</li>
+        <li><b>Extent</b> is a typical figure held against each source type in the library (API RP 505 / RP 500-style practice). It is a screening value, not a calculated distance. Replace it with the figure from the governing standard or a release-rate calculation, using the override.</li>
+        <li><b>Gas group, auto-ignition temperature and T-class</b> come from the gas library (IEC 60079-20-1 values). T-class is set from the auto-ignition temperature: T1 &gt; 450, T2 &gt; 300, T3 &gt; 200, T4 &gt; 135, T5 &gt; 100, T6 &gt; 85 °C.</li>
+        <li><b>NEC equivalent</b> uses the common mapping: Zone 0 and Zone 1 to Class I, Division 1; Zone 2 to Class I, Division 2. Zone 0 has no exact Division counterpart.</li>
+        <li><b>Minimum EPL:</b> Zone 0 Ga, Zone 1 Gb, Zone 2 Gc (IEC 60079-14).</li>
+        <li><b>Not covered:</b> dusts (Zone 20/21/22), release-rate and dilution calculations, toxic hazard (e.g. H₂S), and company-specific rules such as SAES-B-068. The register supports a classification study; it does not replace one.</li>
+      </ul>
+    </section>
+    <div class="sig"><div>Prepared</div><div>Checked</div><div>Approved</div></div>
+    <div class="foot"><span id="footDoc"></span><span>IEC 60079-10-1 · IEC 60079-20-1 · NEC Art. 500/505</span></div>
+  </article>
+
+  <!-- ================= REGISTER ================= -->
+  <article class="sheet" id="regSheet" hidden>
+    <header class="tb" data-hdr="Register · Explosive gas atmospheres|Hazardous Area Classification Register"></header>
+    <section>
+      <div class="sh"><b>Hazardous area sources</b><span id="regSub"></span></div>
+      <div class="regbar noprint"><span class="legend-note">Zone, extent, gas group and T-class are derived. Open a row with Edit to change it or to override after a formal study.</span><button type="button" id="btnAdd" class="pri">+ Add source</button></div>
+      <div class="tblwrap"><table id="schedTbl"></table></div>
+    </section>
+    <section>
+      <div class="sh"><b>Summary</b><span>Totals per zone and worst case for Ex equipment</span></div>
+      <div class="sumgrid" id="regSum"></div>
+      <ol class="notes">
+        <li>Zone per IEC 60079-10-1 Table D.1 from grade of release, ventilation degree and availability. <b>M</b> marks a zone or extent set manually.</li>
+        <li>Extent is the typical distance held for the source type unless overridden; a second figure after “/” is the outer Zone 2. Confirm against the governing standard before issue.</li>
+        <li>Gas group and auto-ignition temperature per IEC 60079-20-1; T-class from auto-ignition temperature. NEC equivalent: Zone 0/1 = Class I, Division 1; Zone 2 = Class I, Division 2.</li>
+      </ol>
+    </section>
+    <div class="foot"><span class="footDocX"></span></div>
+  </article>
+
+  <!-- ================= SUMMARY ================= -->
+  <article class="sheet" id="sumSheet" hidden>
+    <header class="tb" data-hdr="Summary · Explosive gas atmospheres|Hazardous Area Classification Summary"></header>
+    <section>
+      <div class="sh"><b>Totals</b><span id="sumSub"></span></div>
+      <div class="sumgrid" id="sumKpi"></div>
+    </section>
+    <section>
+      <div class="sh"><b>Minimum Ex equipment by zone</b><span>Worst-case gas group and T-class of the sources in each zone</span></div>
+      <div class="tblwrap"><table class="sumt" id="sumEq"></table></div>
+    </section>
+    <section>
+      <div class="sh"><b>By area / plant</b><span>Sources and worst case per area</span></div>
+      <div class="tblwrap"><table class="sumt" id="sumArea"></table></div>
+    </section>
+    <section>
+      <div class="sh"><b>By substance</b><span>Gas library values used</span></div>
+      <div class="tblwrap"><table class="sumt" id="sumGas"></table></div>
+      <ol class="notes">
+        <li>Equipment in a zone must carry at least the EPL shown and a gas group and T-class equal to or better than the worst case (IIC covers IIB and IIA; T6 covers T5 to T1).</li>
+        <li>Zone counts in the equipment table include sources whose surrounding (outer) zone falls in that zone, so they can exceed the totals above.</li>
+        <li>The marking shown is the minimum group, T-class and EPL only. Type of protection (Ex d, Ex e, Ex i and so on) is chosen per equipment under IEC 60079-14.</li>
+      </ol>
+    </section>
+    <div class="sig"><div>Prepared</div><div>Checked</div><div>Approved</div></div>
+    <div class="foot"><span class="footDocX"></span></div>
+  </article>
+
+  <!-- ================= LIBRARY ================= -->
+  <article class="sheet" id="libSheet" hidden>
+    <div class="sh"><b>Gas &amp; source library</b><span id="libSub"></span></div>
+    <div class="dbsec-h">Gas / vapour library</div>
+    <p class="legend-note">Properties used to derive gas group and T-class. Check each value against IEC 60079-20-1 or the project SDS before issue; mixtures are indicative.</p>
+    <div class="dbbar noprint">
+      <div class="f" style="flex:2 1 220px"><label for="gN">Gas / vapour</label><input id="gN"></div>
+      <div class="f"><label for="gG">IEC group</label><select id="gG"><option>IIA</option><option>IIB</option><option>IIC</option></select></div>
+      <div class="f"><label for="gNec">NEC group</label><select id="gNec"><option>D</option><option>C</option><option>B</option><option>A</option></select></div>
+      <div class="f"><label for="gA">AIT (°C)</label><input id="gA" inputmode="decimal"></div>
+      <div class="f"><label for="gL">LFL (% vol)</label><input id="gL" inputmode="decimal"></div>
+      <div class="f"><label for="gR">Rel. density</label><input id="gR" inputmode="decimal"></div>
+      <div class="dbbtns"><button type="button" id="gAdd" class="pri">+ Add gas</button><button type="button" id="gCancel" hidden>Cancel</button><button type="button" id="gReset">Restore default library</button><span class="tagmsg" id="gMsg" hidden></span></div>
+    </div>
+    <div class="tblwrap"><table class="dbt" id="gasTbl"></table></div>
+
+    <div class="dbsec-h">Source type library</div>
+    <p class="legend-note">Default grade of release and typical extent for each source type. Extents are screening values in the style of API RP 505 / RP 500 figures; edit them to match the standard your project works to.</p>
+    <div class="dbbar noprint">
+      <div class="f" style="flex:2 1 240px"><label for="sN">Source type</label><input id="sN"></div>
+      <div class="f"><label for="sG">Default grade</label><select id="sG"><option value="C">Continuous</option><option value="P">Primary</option><option value="S" selected>Secondary</option></select></div>
+      <div class="f"><label for="sE">Typical extent (m)</label><input id="sE" inputmode="decimal"></div>
+      <div class="dbbtns"><button type="button" id="sAdd" class="pri">+ Add source type</button><button type="button" id="sCancel" hidden>Cancel</button><button type="button" id="sReset">Restore default library</button><span class="tagmsg" id="sMsg" hidden></span></div>
+    </div>
+    <div class="tblwrap"><table class="dbt" id="stTbl"></table></div>
+    <p class="legend-note">Rows marked edited or added are your changes; they are kept in this browser and used by every source.</p>
+  </article>
+</div>
+<style id="pageStyle"></style>
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let framed=false;
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=new Date().toISOString().slice(0,10);
+
+/* ---------- libraries ---------- */
+/* Gas data: IEC 60079-20-1 values (group, auto-ignition temperature, LFL, relative density). mix = indicative mixture. */
+const GAS_DEF=[
+ {id:'ch4',n:'Methane (natural gas)',g:'IIA',nec:'D',ait:600,lfl:4.4,rd:0.55},
+ {id:'c2h6',n:'Ethane',g:'IIA',nec:'D',ait:515,lfl:2.4,rd:1.04},
+ {id:'c3h8',n:'Propane',g:'IIA',nec:'D',ait:450,lfl:1.7,rd:1.56},
+ {id:'c4h10',n:'n-Butane',g:'IIA',nec:'D',ait:372,lfl:1.4,rd:2.05},
+ {id:'lpg',n:'LPG (propane / butane mix)',g:'IIA',nec:'D',ait:365,lfl:1.4,rd:1.8,mix:1},
+ {id:'c5h12',n:'n-Pentane',g:'IIA',nec:'D',ait:243,lfl:1.1,rd:2.48},
+ {id:'c6h14',n:'n-Hexane',g:'IIA',nec:'D',ait:225,lfl:1.0,rd:2.97},
+ {id:'cond',n:'Natural gas condensate',g:'IIA',nec:'D',ait:230,lfl:1.0,rd:3.0,mix:1},
+ {id:'crude',n:'Crude oil (vapour)',g:'IIA',nec:'D',ait:230,lfl:1.0,rd:3.0,mix:1},
+ {id:'gaso',n:'Gasoline / petrol',g:'IIA',nec:'D',ait:280,lfl:1.4,rd:3.0,mix:1},
+ {id:'kero',n:'Kerosene / jet fuel',g:'IIA',nec:'D',ait:210,lfl:0.7,rd:4.5,mix:1},
+ {id:'diesel',n:'Diesel (above flash point)',g:'IIA',nec:'D',ait:220,lfl:0.6,rd:7.0,mix:1},
+ {id:'benz',n:'Benzene',g:'IIA',nec:'D',ait:498,lfl:1.2,rd:2.7},
+ {id:'tol',n:'Toluene',g:'IIA',nec:'D',ait:530,lfl:1.0,rd:3.2},
+ {id:'xyl',n:'Xylene',g:'IIA',nec:'D',ait:464,lfl:1.0,rd:3.66},
+ {id:'meoh',n:'Methanol',g:'IIA',nec:'D',ait:440,lfl:6.0,rd:1.11},
+ {id:'etoh',n:'Ethanol',g:'IIB',nec:'D',ait:400,lfl:3.1,rd:1.59},
+ {id:'acet',n:'Acetone',g:'IIA',nec:'D',ait:539,lfl:2.5,rd:2.0},
+ {id:'nh3',n:'Ammonia',g:'IIA',nec:'D',ait:630,lfl:15,rd:0.59},
+ {id:'c3h6',n:'Propylene',g:'IIA',nec:'D',ait:455,lfl:2.0,rd:1.5},
+ {id:'c2h4',n:'Ethylene',g:'IIB',nec:'C',ait:440,lfl:2.3,rd:0.97},
+ {id:'h2s',n:'Hydrogen sulphide',g:'IIB',nec:'C',ait:260,lfl:4.0,rd:1.19},
+ {id:'sour',n:'Sour gas (H₂S-bearing natural gas)',g:'IIB',nec:'C',ait:260,lfl:4.0,rd:0.7,mix:1},
+ {id:'co',n:'Carbon monoxide',g:'IIB',nec:'C',ait:607,lfl:10.9,rd:0.97},
+ {id:'eo',n:'Ethylene oxide',g:'IIB',nec:'B',ait:435,lfl:2.6,rd:1.52},
+ {id:'dee',n:'Diethyl ether',g:'IIB',nec:'C',ait:175,lfl:1.7,rd:2.55},
+ {id:'h2',n:'Hydrogen',g:'IIC',nec:'B',ait:560,lfl:4.0,rd:0.07},
+ {id:'c2h2',n:'Acetylene',g:'IIC',nec:'A',ait:305,lfl:2.3,rd:0.9}
+];
+/* Source types: default grade and typical extent (m). Screening values, editable. */
+const ST_DEF=[
+ {id:'flg',n:'Flanged joint / small-bore fitting (process)',gr:'S',e:1.5},
+ {id:'vlv',n:'Valve stem / gland packing',gr:'S',e:1.5},
+ {id:'inst',n:'Instrument tapping / tubing fitting',gr:'S',e:1.0},
+ {id:'pmp',n:'Pump seal (mechanical seal)',gr:'S',e:3.0},
+ {id:'pmph',n:'Pump seal (high pressure / high flow)',gr:'S',e:7.5},
+ {id:'cmp',n:'Compressor seal / packing',gr:'S',e:4.5},
+ {id:'vent',n:'Process vent to atmosphere',gr:'P',e:1.5},
+ {id:'ivent',n:'Instrument / analyser vent',gr:'P',e:0.5},
+ {id:'psv',n:'Relief valve (PSV) discharge',gr:'S',e:3.0},
+ {id:'smp',n:'Sample point (open)',gr:'P',e:1.5},
+ {id:'pig',n:'Pig launcher / receiver door',gr:'P',e:1.5},
+ {id:'load',n:'Loading / unloading connection',gr:'P',e:1.5},
+ {id:'tkv',n:'Storage tank vent (fixed roof)',gr:'P',e:1.5},
+ {id:'tks',n:'Storage tank shell and roof surrounds',gr:'S',e:3.0},
+ {id:'tki',n:'Tank / vessel vapour space (interior)',gr:'C',e:0,int:1},
+ {id:'sump',n:'Open drain / sump / oily-water pit',gr:'S',e:3.0},
+ {id:'cust',n:'Other (set extent from study)',gr:'S',e:0}
+];
+const LS_GAS='hac-gas-lib-v1', LS_ST='hac-st-lib-v1', LS_SRC='hac-sources-v1', LS_META='hac-meta-v1', LS_TAB='hac-tab-v1', LS_LOGO='hac-logo-v1', LS_TH='hac-theme-v1';
+const clone=o=>JSON.parse(JSON.stringify(o));
+let GAS=clone(GAS_DEF), ST=clone(ST_DEF);
+{const g=store.get(LS_GAS); if(Array.isArray(g)&&g.length&&g.every(x=>x&&x.id&&x.n&&typeof x.ait==='number')) GAS=g;
+ const s=store.get(LS_ST); if(Array.isArray(s)&&s.length&&s.every(x=>x&&x.id&&x.n&&'CPS'.includes(x.gr))) ST=s;}
+
+/* IEC 60079-10-1 Table D.1. z = zone (null = non-hazardous), ne = the zone that is of negligible extent, outer = surrounding zone. */
+const D1={
+ C:{H:{G:{z:null,ne:0},F:{z:2,ne:0},P:{z:1,ne:0}}, M:{G:{z:0},F:{z:0,outer:2},P:{z:0,outer:1}}, L:{z:0}},
+ P:{H:{G:{z:null,ne:1},F:{z:2,ne:1},P:{z:2,ne:1}}, M:{G:{z:1},F:{z:1,outer:2},P:{z:1,outer:2}}, L:{z:1,low:'or Zone 0'}},
+ S:{H:{G:{z:null,ne:2},F:{z:null,ne:2},P:{z:2}},   M:{G:{z:2},F:{z:2},P:{z:2}},                   L:{z:1,low:'and even Zone 0'}}
+};
+const GRADE={C:'Continuous',P:'Primary',S:'Secondary'}, VD={H:'High',M:'Medium',L:'Low'}, VA={G:'Good',F:'Fair',P:'Poor'};
+const tclass=a=>a>450?'T1':a>300?'T2':a>200?'T3':a>135?'T4':a>100?'T5':a>85?'T6':'—';
+const zname=z=>z==null?'Non-hazardous':'Zone '+z;
+const zcls=z=>z==null?'nh':'z'+z;
+const EPL=['Ga','Gb','Gc'], ATEX=['II 1G','II 2G','II 3G'];
+const num=s=>{const n=parseFloat(s);return isFinite(n)&&n>=0?n:null};
+const f1=n=>(Math.round(n*10)/10).toFixed(1);
+function cellOf(gr,vd,va){return vd==='L'?D1[gr].L:D1[gr][vd][va]}
+function cellTxt(c){
+  if(c.z==null) return 'Non-hazardous<small>Zone '+c.ne+' NE</small>';
+  let t='Zone '+c.z; if(c.outer!=null) t+=' + Zone '+c.outer; if(c.low) t+='<small>'+c.low+'</small>'; else if(c.ne!=null) t+='<small>Zone '+c.ne+' NE</small>';
+  return t;
+}
+function derive(v){
+  const st=ST.find(x=>x.id===v.st)||ST[0], gas=GAS.find(x=>x.id===v.gas)||GAS[0];
+  const gr=GRADE[v.grade]?v.grade:st.gr, vd=VD[v.vd]?v.vd:'M', va=VA[v.va]?v.va:'G';
+  const c=cellOf(gr,vd,va), zMan=v.zov&&v.zov!=='auto';
+  const z=zMan?(v.zov==='nh'?null:+v.zov):c.z;
+  const eo=num(v.eov), eMan=eo!=null, eout=num(v.eout);
+  let outer=zMan?null:(c.outer??null); if(eout!=null&&z!=null&&z<2&&outer==null) outer=2;
+  if(z==null||z===2) outer=null;
+  const interior=!!st.int&&!eMan&&z!=null;
+  const ext=z==null?0:(eMan?eo:st.e);
+  const extTxt=z==null?'—':interior?'Interior':(ext>0?f1(ext):'TBD')+(outer!=null?' / '+(eout!=null?f1(eout):'TBD'):'');
+  const tc=tclass(gas.ait);
+  return {st,gas,gr,vd,va,c,z,zd:c.z,zMan,eMan,ext,extTxt,outer,eout,interior,tc,
+    zone:zname(z)+(outer!=null?' + Zone '+outer:''),
+    epl:z==null?'—':EPL[z],
+    nec:z==null?'Unclassified':`Class I, Division ${z===2?2:1}, Group ${gas.nec}`,
+    mark:z==null?'No Ex requirement':`Ex ${gas.g} ${tc} ${EPL[z]}`};
+}
+
+/* ---------- state ---------- */
+const META=['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc','t_pname','t_client'];
+const SRCF=['tag','area','desc','st','env','grade','vd','va','gas','zov','eov','eout','rem'];
+const FIELDS=[...META,...SRCF];
+const META_DEF={t_co:'',t_proj:'',t_doc:'',t_rev:'A',t_date:today,t_status:'Issued for Review',t_prep:'JRB',t_chk:'',t_appr:'',t_disc:'Electrical',t_pname:'',t_client:''};
+const BLANK={tag:'',area:'',desc:'',st:'flg',env:'Outdoor',grade:'S',vd:'M',va:'G',gas:'ch4',zov:'auto',eov:'',eout:'',rem:''};
+const EXAMPLES=[
+ {...BLANK,tag:'HA-001',area:'Gas metering skid',desc:'Inlet flange, metering run',st:'flg',gas:'ch4',grade:'S'},
+ {...BLANK,tag:'HA-002',area:'Gas metering skid',desc:'Relief valve vent to safe location',st:'psv',gas:'ch4',grade:'S'},
+ {...BLANK,tag:'HA-003',area:'Condensate handling',desc:'Condensate transfer pump seal',st:'pmp',gas:'cond',grade:'S'},
+ {...BLANK,tag:'HA-004',area:'Condensate handling',desc:'Drain sump, below grade',st:'sump',gas:'cond',grade:'P',env:'Enclosed / pit / below grade',vd:'M',va:'F'}
+];
+let sources=[], curId=null, tab='src';
+const cur=()=>sources.find(s=>s.id===curId);
+
+function fillSel(){
+  const keepSt=$('st').value, keepGas=$('gas').value;
+  $('st').innerHTML=ST.map(s=>`<option value="${esc(s.id)}">${esc(s.n)}</option>`).join('');
+  $('gas').innerHTML=GAS.map(g=>`<option value="${esc(g.id)}">${esc(g.n)}</option>`).join('');
+  if(keepSt) $('st').value=keepSt; if(keepGas) $('gas').value=keepGas;
+}
+function loadSrc(v){SRCF.forEach(k=>{$(k).value=v[k]??BLANK[k]}); if(!$('st').value)$('st').value=ST[0].id; if(!$('gas').value)$('gas').value=GAS[0].id;}
+function readSrc(){const v={};SRCF.forEach(k=>v[k]=$(k).value);return v}
+function save(){
+  const c=cur(); if(c) c.v=readSrc();
+  store.set(LS_SRC,{list:sources,cur:curId});
+  const m={};META.forEach(k=>m[k]=$(k).value);store.set(LS_META,m);
+}
+function openSource(id){const s=sources.find(x=>x.id===id); if(!s)return; curId=id; loadSrc(s.v); render();}
+function nextTag(){let n=sources.length+1,t;do{t='HA-'+String(n++).padStart(3,'0')}while(sources.some(s=>(s.v.tag||'').toLowerCase()===t.toLowerCase()));return t}
+function newSource(tag){
+  const c=cur(); if(c) c.v=readSrc();
+  const s={id:uid(),v:{...BLANK,tag,area:c?c.v.area:''}}; if(!ST.some(x=>x.id===s.v.st)) s.v.st=ST[0].id; if(!GAS.some(x=>x.id===s.v.gas)) s.v.gas=GAS[0].id;
+  s.v.grade=(ST.find(x=>x.id===s.v.st)||ST[0]).gr;
+  sources.push(s); curId=s.id; loadSrc(s.v); render(); save(); toast(`Added ${tag}`);
+}
+function removeSource(id){
+  const i=sources.findIndex(s=>s.id===id); if(i<0)return; const c=cur(); if(c) c.v=readSrc();
+  const [r]=sources.splice(i,1);
+  if(!sources.length) sources.push({id:uid(),v:{...BLANK,tag:'HA-001'}});
+  if(id===curId){curId=sources[Math.max(0,i-1)].id; loadSrc(cur().v);}
+  render(); save(); toast(`Removed ${r.v.tag||'untitled source'}`);
+}
+
+/* ---------- tag editor ---------- */
+let tagMode=null;
+function openTagEd(mode){tagMode=mode;$('tagEd').hidden=false;$('tagMsg').hidden=true;$('tagOk').textContent=mode==='new'?'Add':'Save';
+  $('tagEdit').placeholder=mode==='new'?'New location tag, e.g. HA-005':'Location tag';
+  $('tagEdit').value=mode==='rename'?$('tag').value:nextTag();$('tagEdit').focus();$('tagEdit').select();}
+function closeTagEd(){tagMode=null;$('tagEd').hidden=true;$('tagMsg').hidden=true}
+function commitTag(){
+  const v=$('tagEdit').value.trim(), msg=m=>{$('tagMsg').textContent=m;$('tagMsg').hidden=false};
+  if(!v) return msg('Enter a tag.');
+  const clash=sources.some(s=>(tagMode==='rename'?s.id!==curId:true)&&((s.id===curId?$('tag').value:s.v.tag)||'').trim().toLowerCase()===v.toLowerCase());
+  if(clash) return msg(`${v} is already in the register. Pick it from the list or use another tag.`);
+  const mode=tagMode; closeTagEd();
+  if(mode==='new') newSource(v); else {$('tag').value=v;render();save();toast(`Renamed to ${v}`);}
+}
+
+/* ---------- render ---------- */
+function rows(){const c=cur(); if(c) c.v=readSrc(); return sources.map(s=>({id:s.id,v:s.v,d:derive(s.v)}));}
+const GORD={IIA:1,IIB:2,IIC:3}, tnum=t=>+String(t).slice(1)||0;
+function worst(list){
+  const hz=list.filter(r=>r.d.z!=null); if(!hz.length) return {g:'—',t:'—',e:0};
+  return {g:hz.reduce((a,r)=>GORD[r.d.gas.g]>GORD[a]?r.d.gas.g:a,'IIA'),
+          t:'T'+Math.max(...hz.map(r=>tnum(r.d.tc))),
+          e:Math.max(0,...hz.map(r=>Math.max(r.d.interior?0:r.d.ext,r.d.eout||0)))};
+}
+const cnt=(list,z)=>list.filter(r=>r.d.z===z).length;
+const kpi=(k,v,s)=>`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`;
+const zchip=d=>`<span class="chip ${zcls(d.z)}">${esc(zname(d.z))}</span>${d.outer!=null?` <span class="chip z${d.outer}">+ Zone ${d.outer}</span>`:''}${d.zMan?'<span class="chip man" title="Zone set manually">M</span>':''}`;
+
+function renderSrc(){
+  const v=readSrc(), d=derive(v), g=d.gas;
+  $('g_grp').textContent=g.g; $('g_nec').textContent='Group '+g.nec; $('g_ait').textContent=g.ait; $('g_tc').textContent=d.tc;
+  $('g_lfl').textContent=g.lfl??'—'; $('g_rd').textContent=g.rd??'—';
+  $('resBox').className='result '+zcls(d.z);
+  $('desig').innerHTML=`${esc(d.zone)}${d.z!=null?` · ${esc(g.g)} ${d.tc}`:''}<small>${esc(v.tag||'Untitled source')} · ${esc(d.st.n)} · ${esc(g.n)}</small>`;
+  $('stamp').textContent=d.z==null?'NON-HAZARDOUS':'ZONE '+d.z;
+  $('kpis').innerHTML=kpi('Zone',esc(zname(d.z)),d.zMan?'Manual, derived '+esc(zname(d.zd)):'Derived, Table D.1')
+    +kpi('Extent',d.z==null?'—':d.interior?'Interior':d.ext>0?f1(d.ext)+' m':'TBD',d.z==null?'No zone':d.eMan?'Manual':d.interior?'Inside the vessel':'Typical, '+esc(d.st.n.split(' (')[0]))
+    +(d.outer!=null?kpi('Outer Zone '+d.outer,d.eout!=null?f1(d.eout)+' m':'TBD',d.eout!=null?'From study':'Enter from study'):'')
+    +kpi('IEC group',esc(g.g),'NEC Group '+esc(g.nec))
+    +kpi('T-class',d.tc,'AIT '+g.ait+' °C')
+    +kpi('Min. EPL',d.epl,d.z==null?'':'ATEX '+ATEX[d.z]);
+  $('eqMark').textContent=d.mark;
+  $('eqNote').textContent=d.z==null?'NEC: unclassified':'NEC: '+d.nec+' · type of protection per IEC 60079-14';
+  const fl=[];
+  if(d.zMan) fl.push(['',`Zone set manually to ${zname(d.z)}; Table D.1 gives ${zname(d.zd)} for these inputs. Record the study reference in Remarks.`]);
+  if(!d.zMan&&d.c.ne!=null&&d.z==null) fl.push(['info',`High ventilation gives a Zone ${d.c.ne} of negligible extent, treated as non-hazardous. This holds only while ventilation is maintained.`]);
+  if(!d.zMan&&d.c.low) fl.push(['',`Low ventilation: Table D.1 gives Zone 1 ${d.c.low} where the release is not diluted. Review whether Zone 0 applies.`]);
+  if(d.vd==='L'&&d.z!=null) fl.push(['','Low ventilation: the zone can fill the whole enclosure. Treat the extent shown as a minimum.']);
+  if(d.outer!=null&&d.eout==null) fl.push(['',`This source is surrounded by a Zone ${d.outer}. Enter its outer extent from the study.`]);
+  if(d.z!=null&&!d.eMan&&!d.interior&&d.ext>0) fl.push(['info',`Extent ${f1(d.ext)} m is the typical value held for this source type, not a calculated distance. Confirm against the governing standard.`]);
+  if(d.z!=null&&!d.eMan&&!d.interior&&!(d.ext>0)) fl.push(['','No typical extent is held for this source type. Enter the extent from the study.']);
+  if(d.z!=null&&g.rd>1.2) fl.push(['info',`${g.n} is heavier than air (relative density ${g.rd}). Vapour spreads at grade and collects in pits and trenches.`]);
+  if(d.z!=null&&g.rd<0.8) fl.push(['info',`${g.n} is lighter than air (relative density ${g.rd}). Gas rises and can collect under roofs and in high points.`]);
+  if(g.mix) fl.push(['info',`${g.n} is a mixture; library values are indicative. Confirm group and auto-ignition temperature from the composition.`]);
+  if(/^Indoor|^Enclosed/.test(v.env)&&d.vd==='H') fl.push(['info','High ventilation indoors or in an enclosure needs justification, normally by a dilution calculation.']);
+  $('flags').innerHTML=fl.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('');
+  /* Table D.1 */
+  const cols=[['H','G'],['H','F'],['H','P'],['M','G'],['M','F'],['M','P'],['L','']];
+  $('d1Tbl').innerHTML=`<thead><tr><th rowspan="2">Grade of release</th><th colspan="3">High ventilation</th><th colspan="3">Medium ventilation</th><th>Low</th></tr>
+   <tr><th>Good</th><th>Fair</th><th>Poor</th><th>Good</th><th>Fair</th><th>Poor</th><th>Good, fair or poor</th></tr></thead><tbody>`+
+   ['C','P','S'].map(gr=>`<tr><td>${GRADE[gr]}</td>`+cols.map(([a,b])=>{const c=cellOf(gr,a,b||'G'),hit=gr===d.gr&&a===d.vd&&(a==='L'||b===d.va);return `<td class="${hit?'hit':''}">${cellTxt(c)}</td>`}).join('')+'</tr>').join('')+'</tbody>';
+  $('footDoc').textContent=[$('t_doc').value,$('t_rev').value&&('Rev. '+$('t_rev').value),$('t_date').value].filter(Boolean).join(' · ')||'Hazardous area classification';
+}
+function renderTagSel(){
+  const c=cur(); $('tagSel').innerHTML=sources.map(s=>{const t=s.id===curId?$('tag').value:s.v.tag;return `<option value="${s.id}">${esc(t||'Untitled source')}</option>`}).join(''); if(c) $('tagSel').value=curId;
+}
+function renderReg(R){
+  const H=['Location tag','Area / plant','Description','Source type','Gas / vapour','Env.','Vent degree','Vent avail.','Release grade','Zone','Extent (m)','IEC group','NEC group','AIT (°C)','T-class','Min. EPL','NEC equivalent','Remarks'];
+  $('schedTbl').innerHTML='<thead><tr><th class="n">#</th>'+H.map((h,i)=>`<th${[10,13].includes(i)?' class="n"':''}>${h}</th>`).join('')+'<th class="del">Actions</th></tr></thead><tbody>'+
+   R.map((r,i)=>{const d=r.d,v=r.v;return `<tr class="${r.id===curId?'cur':''}"><td class="n">${i+1}</td>
+    <td class="nw"><button type="button" class="lnk" data-open="${r.id}">${esc(v.tag||'Untitled')}</button></td>
+    <td class="dsc">${esc(v.area)}</td><td class="dsc">${esc(v.desc)}</td><td class="dsc">${esc(d.st.n)}</td><td class="dsc">${esc(d.gas.n)}</td>
+    <td>${esc(v.env)}</td><td>${VD[d.vd]}</td><td>${VA[d.va]}</td><td>${GRADE[d.gr]}</td>
+    <td class="nw">${zchip(d)}</td><td class="n">${esc(d.extTxt)}${d.eMan&&d.z!=null?'<span class="chip man" title="Extent set manually">M</span>':''}</td>
+    <td>${esc(d.z==null?'—':d.gas.g)}</td><td>${esc(d.z==null?'—':d.gas.nec)}</td><td class="n">${d.gas.ait}</td><td>${d.z==null?'—':d.tc}</td><td>${d.epl}</td>
+    <td class="nw">${esc(d.nec)}</td><td class="rem">${esc(v.rem)}</td>
+    <td class="act del"><button type="button" class="ed" data-open="${r.id}">Edit</button> <button type="button" class="del" data-del="${r.id}">Delete</button></td></tr>`}).join('')+'</tbody>';
+  const w=worst(R);
+  $('regSub').textContent=`${R.length} source${R.length===1?'':'s'} · IEC 60079-10-1`;
+  $('regCount').textContent=R.length;
+  const sum=kpi('Total sources',R.length)+kpi('Zone 0',cnt(R,0))+kpi('Zone 1',cnt(R,1))+kpi('Zone 2',cnt(R,2))+kpi('Non-hazardous',cnt(R,null))+kpi('Worst gas group',w.g)+kpi('Worst T-class',w.t)+kpi('Largest extent',w.e>0?f1(w.e)+' m':'—');
+  $('regSum').innerHTML=sum; $('sumKpi').innerHTML=sum;
+}
+function renderSum(R){
+  $('sumSub').textContent=`${R.length} source${R.length===1?'':'s'}`;
+  $('sumEq').innerHTML='<thead><tr><th>Zone</th><th class="n">Sources</th><th>Min. EPL</th><th>ATEX category</th><th>Gas group</th><th>T-class</th><th>Minimum marking</th><th>NEC equivalent</th></tr></thead><tbody>'+
+   [0,1,2].map(z=>{const L=R.filter(r=>r.d.z===z||(r.d.outer===z)); if(!L.length) return `<tr><td><span class="chip z${z}">Zone ${z}</span></td><td class="n">0</td><td colspan="6" class="src">No sources in this zone</td></tr>`;
+     const w=worst(L.map(r=>({d:{...r.d,z}}))), necG=L.reduce((a,r)=>r.d.gas.nec<a?r.d.gas.nec:a,'D');
+     return `<tr><td><span class="chip z${z}">Zone ${z}</span></td><td class="n">${L.length}</td><td>${EPL[z]}</td><td>${ATEX[z]}</td><td>${w.g}</td><td>${w.t}</td><td class="mono"><b>Ex ${w.g} ${w.t} ${EPL[z]}</b></td><td>Class I, Division ${z===2?2:1}, Group ${necG}</td></tr>`}).join('')+'</tbody>';
+  const areas=[...new Set(R.map(r=>(r.v.area||'').trim()||'(no area)'))];
+  $('sumArea').innerHTML='<thead><tr><th>Area / plant</th><th class="n">Sources</th><th class="n">Zone 0</th><th class="n">Zone 1</th><th class="n">Zone 2</th><th class="n">Non-haz.</th><th>Worst group</th><th>Worst T-class</th><th class="n">Largest extent (m)</th></tr></thead><tbody>'+
+   areas.map(a=>{const L=R.filter(r=>((r.v.area||'').trim()||'(no area)')===a),w=worst(L);
+     return `<tr><td>${esc(a)}</td><td class="n">${L.length}</td><td class="n">${cnt(L,0)}</td><td class="n">${cnt(L,1)}</td><td class="n">${cnt(L,2)}</td><td class="n">${cnt(L,null)}</td><td>${w.g}</td><td>${w.t}</td><td class="n">${w.e>0?f1(w.e):'—'}</td></tr>`}).join('')+
+   (()=>{const w=worst(R);return `<tr class="tot"><td>Total</td><td class="n">${R.length}</td><td class="n">${cnt(R,0)}</td><td class="n">${cnt(R,1)}</td><td class="n">${cnt(R,2)}</td><td class="n">${cnt(R,null)}</td><td>${w.g}</td><td>${w.t}</td><td class="n">${w.e>0?f1(w.e):'—'}</td></tr>`})()+'</tbody>';
+  const used=GAS.filter(g=>R.some(r=>r.d.gas.id===g.id));
+  $('sumGas').innerHTML='<thead><tr><th>Gas / vapour</th><th class="n">Sources</th><th>IEC group</th><th>NEC group</th><th class="n">AIT (°C)</th><th>T-class</th><th class="n">LFL (% vol)</th><th class="n">Rel. density</th></tr></thead><tbody>'+
+   used.map(g=>`<tr><td>${esc(g.n)}</td><td class="n">${R.filter(r=>r.d.gas.id===g.id).length}</td><td>${esc(g.g)}</td><td>${esc(g.nec)}</td><td class="n">${g.ait}</td><td>${tclass(g.ait)}</td><td class="n">${g.lfl??'—'}</td><td class="n">${g.rd??'—'}</td></tr>`).join('')+'</tbody>';
+}
+function render(){
+  renderSrc(); renderTagSel();
+  const R=rows(); renderReg(R); renderSum(R);
+  document.querySelectorAll('[data-m]').forEach(e=>e.textContent=$('t_'+e.dataset.m).value);
+  document.querySelectorAll('.footDocX').forEach(e=>e.textContent=$('footDoc').textContent);
+}
+
+/* ---------- read-only title blocks ---------- */
+document.querySelectorAll('header[data-hdr]').forEach(h=>{const [eb,t]=h.dataset.hdr.split('|');
+  h.innerHTML=`<div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+  <div class="tb-main"><div class="eyebrow">${eb}</div><h1>${t}</h1></div>
+  <div class="tb-meta"><label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div><label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div><label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div><label>Date</label><div class="v"><span class="mono" data-m="date"></span></div><label>Status</label><div class="v"><span data-m="status"></span></div></div>
+  <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div><div class="tb-f"><label>Checked</label><span data-m="chk"></span></div><div class="tb-f"><label>Approved</label><span data-m="appr"></span></div><div class="tb-f" style="border-right:0"><label>Discipline</label><span data-m="disc"></span></div>
+  <div class="tb-f" style="grid-column:span 2"><label>Project name</label><span data-m="pname"></span></div><div class="tb-f" style="grid-column:span 2;border-right:0"><label>Client</label><span data-m="client"></span></div>`;});
+
+/* ---------- tabs ---------- */
+const TABS={src:'srcSheet',reg:'regSheet',sum:'sumSheet',lib:'libSheet'}, TABBTN={src:'tabSrc',reg:'tabReg',sum:'tabSum',lib:'tabLib'};
+function setTab(tb){
+  if(!TABS[tb]) tb='src'; tab=tb;
+  Object.entries(TABS).forEach(([k,id])=>{$(id).hidden=k!==tb;$(TABBTN[k]).setAttribute('aria-selected',String(k===tb));});
+  document.querySelector('.wrap').classList.toggle('wide',tb==='reg'||tb==='lib');
+  $('btnReset').hidden=tb!=='src';
+  $('pageStyle').textContent=tb==='reg'?'@page{size:A3 landscape;margin:10mm}':'';
+  const pr=framed?' To print, open the downloaded .html file and press Print.':'';
+  $('hint').textContent={src:'Fill in the source; the zone re-derives as you type. Prints one A4 page.',reg:'All sources of release with derived zone, group and T-class. Prints A3 landscape.',sum:'Totals per zone and worst-case Ex equipment requirement. Prints A4 portrait.',lib:'Gas properties and source-type defaults used by every source. Edit or add.'}[tb]+pr;
+  if(tb==='lib') renderLib(); else render();
+  try{localStorage.setItem(LS_TAB,tb)}catch(e){}
+}
+
+/* ---------- library editor ---------- */
+let gEdit=null, sEdit=null;
+const isDef=(def,x)=>{const o=def.find(y=>y.id===x.id);return o?(JSON.stringify(o)===JSON.stringify(x)?'':'ed'):'ad'};
+const tagOf=c=>c==='ed'?' <span class="chip warn">edited</span>':c==='ad'?' <span class="chip ok">added</span>':'';
+function renderLib(){
+  $('libSub').textContent=`${GAS.length} gases · ${ST.length} source types`;
+  $('gasTbl').innerHTML='<thead><tr><th>Gas / vapour</th><th>IEC group</th><th>NEC group</th><th class="n">AIT (°C)</th><th>T-class</th><th class="n">LFL (% vol)</th><th class="n">Rel. density</th><th class="del"></th></tr></thead><tbody>'+
+   GAS.map(g=>{const c=isDef(GAS_DEF,g);return `<tr class="${g.id===gEdit?'editing':c}"><td>${esc(g.n)}${g.mix?' <span class="chip na">mixture</span>':''}${tagOf(c)}</td><td>${esc(g.g)}</td><td>${esc(g.nec)}</td><td class="n">${g.ait}</td><td>${tclass(g.ait)}</td><td class="n">${g.lfl??'—'}</td><td class="n">${g.rd??'—'}</td><td class="act del"><button type="button" data-ge="${esc(g.id)}">Edit</button> <button type="button" data-gd="${esc(g.id)}">Delete</button></td></tr>`}).join('')+'</tbody>';
+  $('stTbl').innerHTML='<thead><tr><th>Source type</th><th>Default grade</th><th class="n">Typical extent (m)</th><th class="del"></th></tr></thead><tbody>'+
+   ST.map(s=>{const c=isDef(ST_DEF,s);return `<tr class="${s.id===sEdit?'editing':c}"><td>${esc(s.n)}${tagOf(c)}</td><td>${GRADE[s.gr]}</td><td class="n">${s.int?'Interior':s.e>0?f1(s.e):'From study'}</td><td class="act del"><button type="button" data-se="${esc(s.id)}">Edit</button> <button type="button" data-sd="${esc(s.id)}">Delete</button></td></tr>`}).join('')+'</tbody>';
+  $('gAdd').textContent=gEdit?'Save gas':'+ Add gas'; $('gCancel').hidden=!gEdit;
+  $('sAdd').textContent=sEdit?'Save source type':'+ Add source type'; $('sCancel').hidden=!sEdit;
+}
+const msg=(id,t)=>{$(id).textContent=t||'';$(id).hidden=!t};
+function libChanged(){store.set(LS_GAS,GAS);store.set(LS_ST,ST);fillSel();const c=cur();if(c)loadSrc(c.v);renderLib();render();save();}
+function clrG(){gEdit=null;['gN','gA','gL','gR'].forEach(i=>$(i).value='');$('gG').value='IIA';$('gNec').value='D';msg('gMsg')}
+function clrS(){sEdit=null;['sN','sE'].forEach(i=>$(i).value='');$('sG').value='S';msg('sMsg')}
+$('gAdd').onclick=()=>{
+  const n=$('gN').value.trim(), a=num($('gA').value); if(!n) return msg('gMsg','Enter the gas name.'); if(a==null||a<=0) return msg('gMsg','Enter the auto-ignition temperature in °C.');
+  if(GAS.some(g=>g.id!==gEdit&&g.n.toLowerCase()===n.toLowerCase())) return msg('gMsg',`${n} is already in the library.`);
+  const old=GAS.find(g=>g.id===gEdit), o={id:gEdit||'u'+uid(),n,g:$('gG').value,nec:$('gNec').value,ait:a,lfl:num($('gL').value)??undefined,rd:num($('gR').value)??undefined}; if(old&&old.mix) o.mix=1;
+  if(gEdit) GAS[GAS.findIndex(g=>g.id===gEdit)]=o; else GAS.push(o);
+  toast(gEdit?`Updated ${n}`:`Added ${n}`); clrG(); libChanged();
+};
+$('sAdd').onclick=()=>{
+  const n=$('sN').value.trim(), e=num($('sE').value); if(!n) return msg('sMsg','Enter the source type.');
+  if(ST.some(s=>s.id!==sEdit&&s.n.toLowerCase()===n.toLowerCase())) return msg('sMsg',`${n} is already in the library.`);
+  const old=ST.find(s=>s.id===sEdit), o={id:sEdit||'u'+uid(),n,gr:$('sG').value,e:e??0}; if(old&&old.int&&!(e>0)) o.int=1;
+  if(sEdit) ST[ST.findIndex(s=>s.id===sEdit)]=o; else ST.push(o);
+  toast(sEdit?`Updated ${n}`:`Added ${n}`); clrS(); libChanged();
+};
+$('gCancel').onclick=()=>{clrG();renderLib()}; $('sCancel').onclick=()=>{clrS();renderLib()};
+$('gReset').onclick=()=>{GAS=clone(GAS_DEF);store.del(LS_GAS);clrG();libChanged();toast('Default gas library restored')};
+$('sReset').onclick=()=>{ST=clone(ST_DEF);store.del(LS_ST);clrS();libChanged();toast('Default source types restored')};
+$('gasTbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ge){const g=GAS.find(x=>x.id===b.dataset.ge);gEdit=g.id;$('gN').value=g.n;$('gG').value=g.g;$('gNec').value=g.nec;$('gA').value=g.ait;$('gL').value=g.lfl??'';$('gR').value=g.rd??'';msg('gMsg');renderLib();$('gN').focus();}
+  if(b.dataset.gd){if(GAS.length<2)return toast('Keep at least one gas in the library.');const n=sources.filter(s=>s.v.gas===b.dataset.gd).length;if(n)return toast(`In use by ${n} source${n===1?'':'s'}; change those first.`);GAS=GAS.filter(x=>x.id!==b.dataset.gd);if(gEdit===b.dataset.gd)clrG();libChanged();toast('Gas removed');}});
+$('stTbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.se){const s=ST.find(x=>x.id===b.dataset.se);sEdit=s.id;$('sN').value=s.n;$('sG').value=s.gr;$('sE').value=s.e||'';msg('sMsg');renderLib();$('sN').focus();}
+  if(b.dataset.sd){if(ST.length<2)return toast('Keep at least one source type.');const n=sources.filter(s=>s.v.st===b.dataset.sd).length;if(n)return toast(`In use by ${n} source${n===1?'':'s'}; change those first.`);ST=ST.filter(x=>x.id!==b.dataset.sd);if(sEdit===b.dataset.sd)clrS();libChanged();toast('Source type removed');}});
+
+/* ---------- events ---------- */
+let tt; function toast(t){$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3200)}
+function onChange(e){
+  if(e.target.id==='st'&&e.type==='change'){const s=ST.find(x=>x.id===$('st').value); if(s){$('grade').value=s.gr; toast(`Grade of release set to ${GRADE[s.gr].toLowerCase()}, the default for this source type`);}}
+  render(); save();
+}
+document.addEventListener('input',e=>{if(FIELDS.includes(e.target.id))onChange(e)});
+document.addEventListener('change',e=>{if(FIELDS.includes(e.target.id))onChange(e)});
+$('schedTbl').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){removeSource(d.dataset.del);return}const o=e.target.closest('[data-open]');if(o){openSource(o.dataset.open);setTab('src')}});
+$('tagSel').addEventListener('change',e=>{closeTagEd();const c=cur();if(c)c.v=readSrc();openSource(e.target.value);save()});
+$('btnNew').onclick=()=>openTagEd('new'); $('btnRen').onclick=()=>openTagEd('rename');
+$('tagOk').onclick=commitTag; $('tagCancel').onclick=closeTagEd;
+$('tagEdit').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commitTag()}if(e.key==='Escape'){e.preventDefault();closeTagEd()}});
+$('btnAdd').onclick=()=>{newSource(nextTag());setTab('src')};
+$('btnReset').onclick=()=>{const t=$('tag').value;loadSrc({...EXAMPLES[0],tag:t});render();save();toast('Example values restored for this source')};
+Object.entries(TABBTN).forEach(([k,id])=>$(id).onclick=()=>setTab(k));
+
+/* ---------- logo (kept in this browser) ---------- */
+function applyLogo(src){
+  document.querySelectorAll('img.logo').forEach(i=>{i.src=src||window.SizeCalcBrand.src; i.hidden=false;});
+  document.querySelectorAll('.co-txt').forEach(e=>e.hidden=!!src);
+  document.querySelectorAll('.lg-rm').forEach(b=>b.hidden=!src);
+  document.querySelectorAll('.lg-up').forEach(b=>b.textContent=src?'Change logo':'Upload logo');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.lg-up')) $('logoFile').click();
+  if(e.target.closest('.lg-rm')){try{localStorage.removeItem(LS_LOGO)}catch(_){}applyLogo(null);toast('Engineering Tools logo restored');}
+});
+$('logoFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{const img=new Image();img.onload=()=>{
+      const k=Math.min(1,900/img.width,360/img.height), c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const url=c.toDataURL('image/png'); applyLogo(url);
+      try{localStorage.setItem(LS_LOGO,url)}catch(_){toast('Logo shown, but this browser could not keep it for next time.');return}
+      toast('Logo added');};
+    img.onerror=()=>toast('That file could not be read as an image. Use PNG, JPG, SVG or WebP.');
+    img.src=rd.result;};
+  rd.readAsDataURL(f);
+});
+
+/* ---------- export ---------- */
+const LIBS=['../assets/22.js','../assets/23.js'];
+const XLSX_LIB='../assets/20.js';
+function loadScript(u){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src===u))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+async function deliver(blob,name,what){
+  let dl=null; try{if(window.claude&&window.claude.use) dl=await window.claude.use('downloads');}catch(_){}
+  if(dl){try{await dl.save({filename:name,data:blob});toast(what+' saved');}catch(err){toast(err&&err.code==='declined'?'Export cancelled':`The ${what} could not be saved here. Open the downloaded .html file to export.`);}return;}
+  if(!framed){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast(what+' downloaded');return;}
+  toast(`${what} export is not available in this view. Open the downloaded .html file to export.`);
+}
+const PG={src:{w:210,h:297,m:9,fmt:'a4',o:'portrait'},reg:{w:420,h:297,m:10,fmt:'a3',o:'landscape'},sum:{w:210,h:297,m:9,fmt:'a4',o:'portrait'},lib:{w:210,h:297,m:9,fmt:'a4',o:'portrait'}};
+async function capture(el,pg){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96), sc=Math.min(4,Math.max(2,Math.floor(4600/W)));
+  return window.html2canvas(el,{scale:sc,backgroundColor:'#FFFFFF',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(f.value||'');f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#344B70}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}.tagrow .pdfv{flex:1}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#FFFFFF!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+    }});
+}
+function addCanvas(pdf,canvas,pg,first,fit){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, pxPerMm=canvas.width/cw, sliceH=Math.floor(ch*pxPerMm);
+  if(fit&&canvas.height>sliceH&&canvas.height<=sliceH*1.25){const k=sliceH/canvas.height,w=cw*k;if(!first)pdf.addPage(pg.fmt,pg.o);pdf.addImage(canvas,'PNG',pg.m+(cw-w)/2,pg.m,w,ch,undefined,'FAST');return;}
+  for(let y=0,i=0;y<canvas.height;y+=sliceH,i++){
+    const h=Math.min(sliceH,canvas.height-y), c=document.createElement('canvas'); c.width=canvas.width; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#FFFFFF'; g.fillRect(0,0,c.width,h); g.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+    if(!(first&&i===0)) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(c,'PNG',pg.m,pg.m,cw,h/pxPerMm,undefined,'FAST');
+  }
+}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const docBase=fb=>(($('t_doc').value||'').trim()||fb);
+const safeName=(s,x)=>s.replace(/[^\w.-]+/g,'_')+'.'+x;
+const EXB='#btnPdf,#btnAllPdf,#btnXls';
+async function runExport(btn,libs,job,what){
+  if(btn.disabled) return; const lbl=btn.textContent; document.querySelectorAll(EXB).forEach(b=>b.disabled=true); btn.textContent='Preparing…';
+  try{await Promise.all(libs.map(loadScript)); if(document.fonts&&document.fonts.ready) await document.fonts.ready; await job(m=>btn.textContent=m);}
+  catch(err){toast(`${what} export needs an internet connection to load its tools. Try again when online.`);}
+  finally{document.querySelectorAll(EXB).forEach(b=>b.disabled=false);btn.textContent=lbl;}
+}
+$('btnPdf').onclick=()=>runExport($('btnPdf'),LIBS,async()=>{
+  const pg=PG[tab], canvas=await capture($(TABS[tab]),pg);
+  const {jsPDF}=window.jspdf, pdf=new jsPDF({orientation:pg.o,unit:'mm',format:pg.fmt,compress:true});
+  addCanvas(pdf,canvas,pg,true,tab==='src');
+  const nm={src:docBase('HAC')+'_'+(($('tag').value||'').trim()||'source'),reg:docBase('HAC-Register'),sum:docBase('HAC')+'_Summary',lib:docBase('HAC')+'_Library'}[tab];
+  await deliver(pdf.output('blob'),safeName(nm,'pdf'),'PDF');
+},'PDF');
+$('btnAllPdf').onclick=()=>runExport($('btnAllPdf'),LIBS,async prog=>{
+  const keepId=curId, keepTab=tab, total=sources.length+2;
+  const {jsPDF}=window.jspdf, pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a3',compress:true});
+  try{
+    prog(`Page 1 of ${total}…`); setTab('reg'); await tick(); addCanvas(pdf,await capture($('regSheet'),PG.reg),PG.reg,true);
+    prog(`Page 2 of ${total}…`); setTab('sum'); await tick(); addCanvas(pdf,await capture($('sumSheet'),PG.sum),PG.sum,false);
+    setTab('src');
+    for(let i=0;i<sources.length;i++){prog(`Page ${i+3} of ${total}…`); openSource(sources[i].id); await tick(); addCanvas(pdf,await capture($('srcSheet'),PG.src),PG.src,false,true);}
+  } finally {openSource(keepId); setTab(keepTab);}
+  await deliver(pdf.output('blob'),safeName(docBase('HAC-Register')+'_Full-Report','pdf'),'PDF');
+},'PDF');
+$('btnXls').onclick=()=>runExport($('btnXls'),[XLSX_LIB],async()=>{
+  const X=window.XLSX, R=rows(), w=worst(R), mv=k=>$(k).value;
+  const head=[['Hazardous Area Classification Register'],['Project name',mv('t_pname'),'','Client',mv('t_client')],['Project No.',mv('t_proj'),'','Doc. No.',mv('t_doc'),'','Revision',mv('t_rev'),'','Date',mv('t_date')],['Prepared',mv('t_prep'),'','Checked',mv('t_chk'),'','Approved',mv('t_appr'),'','Status',mv('t_status')],[]];
+  const reg=[...head,['#','Location tag','Area / plant','Description','Source type','Gas / vapour','Env.','Vent degree','Vent avail.','Release grade','Zone','Zone basis','Extent (m)','Outer zone extent (m)','Extent basis','IEC group','NEC group','AIT (°C)','T-class','Min. EPL','NEC equivalent','Remarks'],
+    ...R.map((r,i)=>{const d=r.d,v=r.v;return [i+1,v.tag,v.area,v.desc,d.st.n,d.gas.n,v.env,VD[d.vd],VA[d.va],GRADE[d.gr],d.zone,d.zMan?'Manual':'Derived',d.z==null?'':d.interior?'Interior':d.ext>0?d.ext:'TBD',d.outer!=null?(d.eout??'TBD'):'',d.z==null?'':d.eMan?'Manual':'Typical',d.z==null?'':d.gas.g,d.z==null?'':d.gas.nec,d.gas.ait,d.z==null?'':d.tc,d.z==null?'':d.epl,d.nec,v.rem]})];
+  const sum=[['Hazardous Area Classification Summary'],[],['Total sources',R.length],['Zone 0',cnt(R,0)],['Zone 1',cnt(R,1)],['Zone 2',cnt(R,2)],['Non-hazardous',cnt(R,null)],['Worst gas group',w.g],['Worst T-class',w.t],['Largest extent (m)',w.e||'']];
+  const lib=[['Gas / vapour','IEC group','NEC group','AIT (°C)','T-class','LFL (% vol)','Rel. density'],...GAS.map(g=>[g.n,g.g,g.nec,g.ait,tclass(g.ait),g.lfl??'',g.rd??''])];
+  const wb=X.utils.book_new(), ws=X.utils.aoa_to_sheet(reg);
+  ws['!cols']=[4,12,22,28,34,26,22,10,10,12,16,10,10,12,10,9,9,8,8,8,28,30].map(wch=>({wch}));
+  X.utils.book_append_sheet(wb,ws,'Register'); X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(sum),'Summary');
+  const wl=X.utils.aoa_to_sheet(lib); wl['!cols']=[36,10,10,9,8,11,11].map(wch=>({wch})); X.utils.book_append_sheet(wb,wl,'Gas library');
+  const out=X.write(wb,{bookType:'xlsx',type:'array'});
+  await deliver(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),safeName(docBase('HAC-Register'),'xlsx'),'Excel file');
+},'Excel');
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+
+/* ---------- theme ---------- */
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS_TH,b.dataset.themeSet)});
+{const th=store.get(LS_TH); if(th&&th!=='auto') applyTheme(th);}
+
+/* ---------- init ---------- */
+{
+  fillSel();
+  const m={...META_DEF,...(store.get(LS_META)||{})}; META.forEach(k=>$(k).value=m[k]??'');
+  const sv=store.get(LS_SRC);
+  if(sv&&Array.isArray(sv.list)&&sv.list.length&&sv.list.every(s=>s&&s.id&&s.v)){sources=sv.list;curId=sources.some(s=>s.id===sv.cur)?sv.cur:sources[0].id;}
+  else{sources=EXAMPLES.map(v=>({id:uid(),v:{...v}}));curId=sources[0].id;}
+  loadSrc(cur().v);
+  applyLogo(null);
+try{const lg=localStorage.getItem(LS_LOGO); if(lg) applyLogo(lg);}catch(_){}
+  let tb0='src'; try{tb0=localStorage.getItem(LS_TAB)||'src'}catch(e){}
+  setTab(tb0); save();
+}
+</script>
+
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body></html>

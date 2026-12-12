@@ -37,6 +37,12 @@
             </intent-filter>
         </activity>
 
+        <!-- App alerts (Firebase Cloud Messaging, see mobile/README.md): status-bar icon and colour of alerts shown while the
+             app is closed, and the channel used when an alert names none (connect.js creates "alerts"). -->
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_iph" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/iph_alert" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="alerts" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -52,4 +58,6 @@
     <!-- Voice messages in Messages record from the microphone (asked the first time a member records). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Alerts (Android 13 and newer ask the member the first time they tap the bell in Connect). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>

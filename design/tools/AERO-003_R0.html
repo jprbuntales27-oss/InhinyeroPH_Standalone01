@@ -1,0 +1,774 @@
+<!doctype html>
+<html data-iph-layout="tool" data-iph-sheet="aeronautical" lang="en" data-theme="light">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cabin Pressurization & Fuselage Hoop Stress — InhinyeroPH Aero</title>
+
+<style>
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#202A33; --ink-2:#586571; --rule:#E1E5E9; --field:#FFFFFF;
+  --navy:#16243a; --navy-ink:#FFFFFF; --accent:#9e2a2b; --accent-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+:root[data-theme="dark"]{
+  --ground:#192128; --paper:#202A33; --ink:#F4F6F8; --ink-2:#BCC5CC; --rule:#495865; --field:#28333D;
+  --navy:#12171B; --navy-ink:#FFFFFF; --accent:#efaaa2; --accent-soft:#15312F;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding:18px 16px 48px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:14px}
+.mono,.num,td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* Top toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar-left{display:flex;align-items:center;gap:8px}
+.bar-left a{font:600 12px var(--f-body);color:var(--accent);text-decoration:none;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--paper)}
+.bar-left a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+button{font:600 12px var(--f-body);border-radius:6px;padding:7px 11px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sw{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.sw-l{color:var(--ink-2);opacity:.65;cursor:pointer;user-select:none}
+.sw-l.on{color:var(--ink);opacity:1}
+button.sw-t{position:relative;width:40px;height:22px;padding:0;border-radius:11px;border:0;background:var(--navy);flex:none}
+button.sw-t::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+button.sw-t[aria-checked="true"]::after{transform:translateX(18px)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:18px}
+
+/* A4 Sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);border-top:3px solid var(--accent);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px 12px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:64px;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:3px}
+.tb-co input{border:0;background:transparent;width:100%;text-align:center;font:800 17px var(--f-mono);letter-spacing:.03em;color:var(--ink);padding:0}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.logo-ctl button{padding:2px 7px;font-size:10px}
+.tb-main{grid-column:span 2;padding:12px 16px;border-right:1px solid var(--ink);display:grid;gap:4px;align-content:center;min-width:0}
+.eyebrow{font:700 10.5px var(--f-body);letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+h1{font:800 22px/1.12 var(--f-display);font-stretch:82%;margin:0;letter-spacing:.005em}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:4px 8px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:last-of-type,.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 11.5px var(--f-mono);color:var(--ink)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--navy);color:var(--navy-ink);padding:6px 11px;border-left:5px solid var(--accent)}
+.sh b{font:700 14.5px var(--f-display);font-stretch:86%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+/* Inputs */
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+fieldset{border:1px solid var(--rule);margin:0;padding:9px 11px 11px;display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;min-width:0;align-content:start}
+legend{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding:0 5px}
+.f{display:grid;gap:3px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500;display:flex;justify-content:space-between;gap:6px}
+.f label .val-badge{font-family:var(--f-mono);color:var(--accent);font-weight:600}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f input[type=range]{padding:0;accent-color:var(--accent);cursor:pointer}
+
+/* SVG Stage */
+.svg-box{background:var(--field);border:1px solid var(--rule);border-radius:6px;padding:10px;display:grid;gap:8px}
+.svg-box svg{width:100%;height:auto;display:block;border-radius:4px}
+.svg-controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-top:4px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--ink-2)}
+.svg-controls label{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.svg-controls input[type=range]{width:140px;accent-color:var(--accent)}
+
+/* Result card */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--accent-soft)}
+.result.warn{border-color:var(--warn);background:var(--warn-bg)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:11px 14px 9px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 22px/1.12 var(--f-display);font-stretch:82%;color:var(--ink)}
+.desig small{display:block;font:500 12px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 15px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:4px 11px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.warn .stamp{color:var(--warn)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:600 16px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.kpi .v.ok{color:var(--ok)}.kpi .v.warn{color:var(--warn)}.kpi .v.bad{color:var(--bad)}
+.kpi .s{font-size:10.5px;color:var(--ink-2)}
+
+/* Tables & Notes */
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:9px 11px;border:1px solid var(--rule);border-left:3px solid var(--accent);display:grid;gap:4px;overflow-x:auto}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:660px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}
+  .tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}
+  .sheet{padding:14px 12px 18px}
+}
+@page{size:A4 portrait;margin:9mm 10mm}
+@media print{
+  :root:root{--ground:#fff;--paper:#fff;--ink:#16202c;--ink-2:#56606e;--rule:#cfd5de;--field:#FFFFFF;--navy:#16243a;--accent:#9e2a2b;--accent-soft:#FFFFFF;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;background:#fff;font-size:9pt}
+  .bar,.noprint,.logo-ctl,.svg-controls{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:10px}
+  section,fieldset,.result,.tb,.svg-box{break-inside:avoid}
+}
+</style>
+<link rel="stylesheet" media="screen" href="../assets/72.css">
+<style id="iph-aeronautical-palette">
+@media screen {
+html:root[data-iph-sheet] {
+ --ground:var(--ds-paper);--paper:var(--ds-surface);--ink:var(--ds-ink);--ink-2:var(--ds-secondary);
+ --rule:#c3baa2;--field:var(--ds-field);--navy:#16243a;--navy-ink:#f6eed6;
+ --accent:#9e2a2b;--accent-soft:#FFFFFF;
+}
+html:root[data-iph-sheet][data-theme="dark"] {
+ --ground:#16243a;--paper:#203149;--ink:#f6eed6;--ink-2:#d7d8cf;--rule:#52657b;--field:#23354b;
+ --navy:#2b4059;--accent:#efaaa2;--accent-soft:#2b4059;
+}
+html[data-iph-sheet] .tb-co .logo {background:transparent}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="bar-left">
+      <a href="index.html">← All Aero Tools</a>
+      <span class="chip ok">Phase 3 · Aircraft Systems</span>
+    </div>
+    <div class="btns">
+      <button id="btnPrint" type="button">Print / PDF</button>
+      <button id="btnOpen" type="button">Open JSON</button>
+      <button id="btnSave" class="pri" type="button">Save JSON</button>
+      <button id="btnCsv" type="button">Export CSV</button>
+      <button id="btnReset" type="button">Reset</button>
+      <div class="sw" role="group" aria-label="Theme">
+        <span class="sw-l" data-thset="dark">Dark</span>
+        <button type="button" class="sw-t" id="thSw" role="switch" aria-checked="true" aria-label="Light theme"></button>
+        <span class="sw-l" data-thset="light">Light</span>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="projFile" accept=".json,application/json" hidden>
+  <input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet">
+    <header class="tb">
+      <div class="tb-co">
+        <img id="logoImg" class="logo" alt="Logo" hidden>
+        <input id="t_co" value="InhinyeroPH" aria-label="Company">
+        <div class="logo-ctl noprint">
+          <button type="button" id="btnLogoUp">Upload logo</button>
+          <button type="button" id="btnLogoRm" hidden>Reset</button>
+        </div>
+      </div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Fuselage Structures & ECS Pressurization</div>
+        <h1>Cabin Pressurization & Fuselage Hoop Stress</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="AERO-2026-01"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" value="CALC-AE-009"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev" value="A"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" value="Issued for Review"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep" value="Aero Eng."></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc" value="Aeronautical"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Design Inputs</b><span>Parameters &amp; operating conditions</span></div>
+      
+<div class="groups">
+  <fieldset>
+    <legend>Pressurization Schedule</legend>
+    <div class="f wide">
+      <label for="alt">Aircraft Cruise Altitude (ft) <span class="val-badge" id="altB">41,000 ft</span></label>
+      <input id="alt" type="range" min="10000" max="51000" step="1000">
+    </div>
+    <div class="f"><label for="cabAlt">Cabin Altitude (ft)</label><input id="cabAlt" type="number" step="500" min="0" max="10000"></div>
+    <div class="f"><label for="dpMax">Relief Valve Limit ΔP (psi)</label><input id="dpMax" type="number" step="0.2" min="2" max="12"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Fuselage Shell &amp; Material</legend>
+    <div class="f wide">
+      <label for="mat">Fuselage Skin Material</label>
+      <select id="mat">
+        <option value="al2024">Al 2024-T3 Clad (Sy 47 ksi, Su 64 ksi)</option>
+        <option value="al7075">Al 7075-T6 (Sy 73 ksi, Su 83 ksi)</option>
+        <option value="ti64">Ti-6Al-4V (Sy 120 ksi, Su 130 ksi)</option>
+        <option value="cfrp">CFRP Composite (Allowable 65 ksi)</option>
+      </select>
+    </div>
+    <div class="f"><label for="rad">Fuselage Radius R (in)</label><input id="rad" type="number" step="2" min="20"></div>
+    <div class="f"><label for="thk">Skin Thickness t (in)</label><input id="thk" type="number" step="0.005" min="0.02"></div>
+    <div class="f"><label for="sf">Design Factor (FAR 25.365)</label><input id="sf" type="number" step="0.1" min="1.33" max="2.5"></div>
+  </fieldset>
+</div>
+
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Interactive Engineering Graphic</b><span id="svgSub">Live parametric SVG diagram</span></div>
+      <div class="svg-box">
+        
+<svg id="cabSvg" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fuselage Pressurization Cross Section">
+  <rect x="0" y="0" width="800" height="300" fill="var(--paper)"/>
+  <!-- Ambient pressure indicator -->
+  <text x="35" y="40" font-size="11" font-family="IBM Plex Mono" fill="var(--ink-2)" id="ambLbl">P_amb = 2.60 psi</text>
+  <!-- Fuselage cross-section -->
+  <g id="fuseGeom"></g>
+  <!-- Right HUD -->
+  <rect x="520" y="20" width="260" height="260" rx="6" fill="var(--field)" stroke="var(--rule)"/>
+  <text x="536" y="43" font-size="11" font-family="Archivo" font-weight="800" fill="var(--accent)" letter-spacing="1">STRESS &amp; PRESSURE MONITOR</text>
+  <g id="cabHud" font-family="IBM Plex Mono" font-size="11.5" fill="var(--ink)"></g>
+</svg>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Calculation Results &amp; Breakdown</b><span id="resSub">Real-time evaluation</span></div>
+      <div id="resultBox"></div>
+      <div class="tblwrap"><table id="resTbl"></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>4 · Method, Equations &amp; Engineering Notes</b><span>Standards &amp; assumptions</span></div>
+      <div class="formula" id="formulaBox"></div>
+      <ul class="notes">
+<li><b>Thin-Walled Pressure Vessel Stress:</b> Hoop (circumferential) stress $\sigma_h = \frac{\Delta P \cdot R}{t}$, longitudinal stress $\sigma_l = \frac{\Delta P \cdot R}{2t}$, and Von Mises equivalent stress $\sigma_{\text{vm}} = \frac{\sqrt{3}}{2}\sigma_h \approx 0.866\sigma_h$.</li>
+<li><b>FAR 25.365 Pressurized Compartment Loads:</b> Fuselage structure must withstand $1.33\times$ maximum relief valve differential pressure with flight loads, or $2.0\times \Delta P$ standalone ultimate proof check.</li>
+<li><b>Fatigue &amp; Cabin Altitude:</b> Typical commercial airliners maintain 6,000–8,000 ft cabin altitude at FL350–FL410 ($\Delta P \approx 8.0\text{–}9.0\text{ psi}$).</li>
+</ul>
+    </section>
+
+    <div class="foot">
+      <span id="footDoc"></span>
+      <span>InhinyeroPH · Aeronautical Engineering Toolbox</span>
+    </div>
+  </article>
+</div>
+<script>
+
+const $ = id => document.getElementById(id);
+const fmt = (v, d=2) => (v==null || !isFinite(v)) ? '—' : Number(v).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const today = new Date().toISOString().slice(0,10);
+
+let toastTimer;
+function toast(msg){
+  const el = $('toast'); if(!el) return;
+  el.textContent = msg; clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ el.textContent=''; }, 2600);
+}
+
+// Theme toggle
+function applyTheme(m){
+  document.documentElement.setAttribute('data-theme', m);
+  const sw = $('thSw');
+  if(sw) sw.setAttribute('aria-checked', String(m==='light'));
+  document.querySelectorAll('[data-thset]').forEach(e=>e.classList.toggle('on', e.dataset.thset===m));
+  try{ localStorage.setItem('inhinyero-aero-theme', m); }catch(e){}
+}
+function initCommon(appId, defaults, onCalc){
+  // Theme
+  let savedTheme = 'light';
+  try{ savedTheme = localStorage.getItem('inhinyero-aero-theme') || 'light'; }catch(e){}
+  applyTheme(savedTheme);
+  $('thSw').onclick = () => applyTheme($('thSw').getAttribute('aria-checked')==='true' ? 'dark' : 'light');
+  document.querySelectorAll('[data-thset]').forEach(e => e.onclick = () => applyTheme(e.dataset.thset));
+
+  // Logo upload
+  const LS_LOGO = 'inhinyero-aero-logo';
+  function setLogo(src){
+    const img = $('logoImg'), txt = $('t_co'), rm = $('btnLogoRm');
+    if(src){ img.src = src; img.hidden = false; txt.hidden = true; rm.hidden = false; }
+    else { img.hidden = true; txt.hidden = false; rm.hidden = true; }
+  }
+  try{ const l = localStorage.getItem(LS_LOGO); if(l) setLogo(l); }catch(e){}
+  $('btnLogoUp').onclick = () => $('logoFile').click();
+  $('btnLogoRm').onclick = () => { try{localStorage.removeItem(LS_LOGO);}catch(e){} setLogo(null); toast('Logo reset'); };
+  $('logoFile').onchange = e => {
+    const f = e.target.files && e.target.files[0]; e.target.value=''; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { setLogo(rd.result); try{localStorage.setItem(LS_LOGO, rd.result);}catch(ex){} toast('Logo updated'); };
+    rd.readAsDataURL(f);
+  };
+
+  // Load saved inputs or defaults
+  const LS_KEY = 'inhinyero-aero-' + appId;
+  const allIds = Object.keys(defaults);
+  function applyObj(obj){
+    allIds.forEach(k => { const el = $(k); if(el && obj[k] != null) el.value = obj[k]; });
+  }
+  function readObj(){
+    const o = {}; allIds.forEach(k => { const el = $(k); if(el) o[k] = el.value; }); return o;
+  }
+  let initial = {...defaults};
+  try{ const sv = JSON.parse(localStorage.getItem(LS_KEY)); if(sv) initial = {...initial, ...sv}; }catch(e){}
+  if(!initial.t_date) initial.t_date = today;
+  applyObj(initial);
+
+  function update(){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(readObj())); }catch(e){}
+    const fdoc = $('footDoc');
+    if(fdoc) fdoc.textContent = [$('t_doc').value, $('t_rev').value && ('Rev. '+$('t_rev').value), $('t_date').value].filter(Boolean).join(' · ') || appId;
+    onCalc();
+  }
+  document.addEventListener('input', e => { if(allIds.includes(e.target.id)) update(); });
+  document.addEventListener('change', e => { if(allIds.includes(e.target.id)) update(); });
+
+  $('btnPrint').onclick = () => window.print();
+  $('btnReset').onclick = () => { applyObj({...defaults, t_date: today}); update(); toast('Defaults restored'); };
+  $('btnSave').onclick = () => {
+    const data = {app: appId, saved: new Date().toISOString(), values: readObj()};
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = ($('t_doc').value || appId).replace(/[^\w.-]+/g,'_') + '.json';
+    a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    toast('Project JSON saved');
+  };
+  $('btnOpen').onclick = () => $('projFile').click();
+  $('projFile').onchange = e => {
+    const f = e.target.files && e.target.files[0]; e.target.value=''; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const d = JSON.parse(rd.result);
+        if(d && d.values){ applyObj(d.values); update(); toast('Project loaded'); }
+        else toast('Invalid project file');
+      }catch(ex){ toast('Could not read JSON file'); }
+    };
+    rd.readAsText(f);
+  };
+  $('btnCsv').onclick = () => {
+    if(!window.__csvRows || !window.__csvRows.length){ toast('No table data to export'); return; }
+    const escCsv = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
+    const csv = '\uFEFF' + window.__csvRows.map(r => r.map(escCsv).join(',')).join('\r\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = ($('t_doc').value || appId).replace(/[^\w.-]+/g,'_') + '.csv';
+    a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    toast('CSV exported');
+  };
+
+  update();
+}
+
+
+const MATS = {
+  al2024:{name:'Al 2024-T3', sy:47000, su:64000},
+  al7075:{name:'Al 7075-T6', sy:73000, su:83000},
+  ti64:  {name:'Ti-6Al-4V',  sy:120000, su:130000},
+  cfrp:  {name:'CFRP Skin',  sy:65000, su:95000}
+};
+const DEFAULTS = {
+  t_proj:'AERO-2026-01', t_doc:'CALC-AE-009', t_rev:'A', t_date:today, t_status:'Issued for Review',
+  t_prep:'Aero Eng.', t_chk:'', t_appr:'', t_disc:'Aeronautical', t_co:'InhinyeroPH',
+  alt:'41000', cabAlt:'7500', dpMax:'8.9', mat:'al2024', rad:'74', thk:'0.063', sf:'2.0'
+};
+
+function isaPsi(alt_ft){
+  const h = alt_ft * 0.3048;
+  const P = h <= 11000
+    ? 101325 * Math.pow((288.15 - 0.0065*h)/288.15, 5.25588)
+    : 22632.06 * Math.exp(-9.80665*(h-11000)/(287.05287*216.65));
+  return P * 0.0001450377;
+}
+
+function calc(){
+  const g = id => parseFloat($(id).value)||0;
+  const alt = clamp(g('alt'), 0, 55000);
+  $('altB').textContent = fmt(alt,0) + ' ft';
+  const cabAlt = clamp(g('cabAlt'), 0, 12000);
+  const dpMax = Math.max(1, g('dpMax'));
+  const m = MATS[$('mat').value] || MATS.al2024;
+  const R = Math.max(10, g('rad')), t = Math.max(0.01, g('thk')), sf = Math.max(1.0, g('sf'));
+
+  const pAmb = isaPsi(alt), pCab = isaPsi(cabAlt);
+  const dp = Math.max(0, pCab - pAmb);
+  const reliefOk = dp <= dpMax + 1e-6;
+
+  const sh = dp * R / t; // psi
+  const sl = sh / 2;
+  const svm = Math.sqrt(sh*sh - sh*sl + sl*sl);
+  const util = (svm * sf) / m.su;
+  const ms = (m.su / (sf * svm)) - 1;
+  const structOk = ms >= 0;
+  const allOk = reliefOk && structOk;
+
+  $('resultBox').innerHTML = `
+    <div class="result ${!allOk?'fail':(util>0.8?'warn':'')}">
+      <div class="res-head">
+        <div>
+          <div class="res-label">${m.name} Fuselage (R/t = ${fmt(R/t,0)}) · FL${Math.round(alt/100)}</div>
+          <div class="desig">ΔP = ${fmt(dp,2)} psi · Hoop Stress σ_h = ${fmt(sh/1000,2)} ksi
+            <small>Longitudinal σ_l = ${fmt(sl/1000,2)} ksi · Von Mises σ_vm = ${fmt(svm/1000,2)} ksi · Ultimate Margin of Safety MS = ${ms>=0?'+':''}${fmt(ms,2)}</small>
+          </div>
+        </div>
+        <div class="stamp">${!reliefOk?'RELIEF TRIP':(structOk?'PASS':'OVERSTRESS')}</div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="k">Diff. Pressure ΔP</span><span class="v ${reliefOk?'ok':'bad'}">${fmt(dp,2)} psi</span><span class="s">Relief limit ${fmt(dpMax,1)} psi</span></div>
+        <div class="kpi"><span class="k">Hoop Stress σ_h</span><span class="v">${fmt(sh/1000,2)} ksi</span><span class="s">${fmt(sh*0.00689476,1)} MPa</span></div>
+        <div class="kpi"><span class="k">Von Mises σ_vm</span><span class="v">${fmt(svm/1000,2)} ksi</span><span class="s">Factored ${fmt(svm*sf/1000,1)} ksi</span></div>
+        <div class="kpi"><span class="k">Margin of Safety</span><span class="v ${ms>=0.2?'ok':ms>=0?'warn':'bad'}">${ms>=0?'+':''}${fmt(ms,2)}</span><span class="s">vs Su = ${fmt(m.su/1000,0)} ksi</span></div>
+        <div class="kpi"><span class="k">Utilization</span><span class="v">${fmt(util*100,1)} %</span><span class="s">SF = ${fmt(sf,2)}</span></div>
+      </div>
+    </div>`;
+
+  const rows = [
+    ['Ambient Pressure (P_amb)', fmt(pAmb,3)+' psi', `Cruise ${fmt(alt,0)} ft`],
+    ['Cabin Pressure (P_cab)', fmt(pCab,3)+' psi', `Cabin Alt ${fmt(cabAlt,0)} ft`],
+    ['Differential Pressure (ΔP)', fmt(dp,3)+' psi', reliefOk?`Within ${fmt(dpMax,1)} psi relief limit`:'EXCEEDS relief valve'],
+    ['Hoop Stress (σ_h = ΔP·R/t)', fmt(sh/1000,2)+' ksi', `${fmt(sh*0.00689476,1)} MPa`],
+    ['Longitudinal Stress (σ_l)', fmt(sl/1000,2)+' ksi', `${fmt(sl*0.00689476,1)} MPa`],
+    ['Factored Von Mises (SF·σ_vm)', fmt(svm*sf/1000,2)+' ksi', `Allowable Su = ${fmt(m.su/1000,0)} ksi (MS = ${fmt(ms,2)})`]
+  ];
+  $('resTbl').innerHTML = `<thead><tr><th>Parameter</th><th class="n">Value</th><th>Notes</th></tr></thead><tbody>` +
+    rows.map((r,i)=>`<tr class="${i===2||i===5?'hl':''}"><td>${r[0]}</td><td class="n mono">${r[1]}</td><td>${r[2]}</td></tr>`).join('') + `</tbody>`;
+  window.__csvRows = [['Parameter','Value','Notes'], ...rows];
+
+  $('formulaBox').innerHTML = [
+    `ΔP = P_cab − P_amb = ${fmt(pCab,2)} − ${fmt(pAmb,2)} = ${fmt(dp,2)} psi`,
+    `σ_h = ΔP·R / t = ${fmt(dp,2)} × ${fmt(R,1)} / ${fmt(t,3)} = ${fmt(sh,0)} psi (${fmt(sh/1000,2)} ksi)`,
+    `MS = Su / (SF·σ_vm) − 1 = ${fmt(m.su/1000,0)} / (${fmt(sf,2)} × ${fmt(svm/1000,2)}) − 1 = ${fmt(ms,2)}`
+  ].map(s=>`<div>${s}</div>`).join('');
+
+  // Fuselage Cross-Section SVG
+  $('ambLbl').textContent = `AMBIENT: ${fmt(pAmb,2)} psi @ FL${Math.round(alt/100)}`;
+  const cx = 260, cy = 152, rr = 104;
+  const ringCol = !allOk ? '#b42a2a' : (util > 0.75 ? '#d97706' : '#9e2a2b');
+  let arrows = '';
+  for(let a=0; a<360; a+=45){
+    const rad = a * Math.PI / 180;
+    const x1 = cx + 45*Math.cos(rad), y1 = cy + 45*Math.sin(rad);
+    const x2 = cx + 88*Math.cos(rad), y2 = cy + 88*Math.sin(rad);
+    arrows += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${ringCol}" stroke-width="2" opacity="0.7"/>`;
+    arrows += `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3" fill="${ringCol}"/>`;
+  }
+  $('fuseGeom').innerHTML = `
+    <circle cx="${cx}" cy="${cy}" r="${rr}" fill="rgba(1,156,149,0.08)" stroke="${ringCol}" stroke-width="11"/>
+    <circle cx="${cx}" cy="${cy}" r="${rr-6}" fill="none" stroke="var(--ink)" stroke-width="1"/>
+    <circle cx="${cx}" cy="${cy}" r="${rr+6}" fill="none" stroke="var(--ink)" stroke-width="1"/>
+    <!-- Cabin floor -->
+    <line x1="${cx-88}" y1="${cy+34}" x2="${cx+88}" y2="${cy+34}" stroke="var(--ink-2)" stroke-width="2.5"/>
+    ${arrows}
+    <rect x="${cx-64}" y="${cy-26}" width="128" height="44" rx="5" fill="var(--paper)" stroke="var(--rule)"/>
+    <text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="10" font-family="IBM Plex Sans" fill="var(--ink-2)">CABIN ΔP</text>
+    <text x="${cx}" y="${cy+11}" text-anchor="middle" font-size="15" font-family="IBM Plex Mono" font-weight="700" fill="${ringCol}">${fmt(dp,2)} psi</text>
+  `;
+
+  const barW = clamp(util, 0, 1.2) * 210;
+  $('cabHud').innerHTML = `
+    <text x="536" y="70" fill="var(--ink-2)" font-size="9.5">PRESSURE DIFFERENTIAL</text>
+    <text x="536" y="87" font-weight="700" fill="${reliefOk?'var(--accent)':'var(--bad)'}">${fmt(dp,2)} / ${fmt(dpMax,1)} psi</text>
+    <text x="536" y="114" fill="var(--ink-2)" font-size="9.5">HOOP / LONGITUDINAL</text>
+    <text x="536" y="130">${fmt(sh/1000,1)} / ${fmt(sl/1000,1)} ksi</text>
+    <text x="536" y="158" fill="var(--ink-2)" font-size="9.5">ULTIMATE UTILIZATION (SF ${fmt(sf,1)})</text>
+    <rect x="536" y="168" width="224" height="16" rx="3" fill="var(--paper)" stroke="var(--rule)"/>
+    <rect x="536" y="168" width="${Math.min(224, barW).toFixed(1)}" height="16" rx="3" fill="${ringCol}"/>
+    <text x="536" y="204" font-weight="700" fill="${ringCol}">${fmt(util*100,1)}% of Su (${fmt(m.su/1000,0)} ksi)</text>
+    <text x="536" y="232" fill="var(--ink-2)" font-size="9.5">MARGIN OF SAFETY</text>
+    <text x="536" y="249" font-weight="700" font-size="14" fill="${structOk?'var(--ok)':'var(--bad)'}">MS = ${ms>=0?'+':''}${fmt(ms,2)}</text>
+  `;
+}
+
+initCommon('cabin-pressurization', DEFAULTS, calc);
+
+</script>
+<script id="iph-aeronautical-integration">
+(function(){
+ try{document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme||'light';}catch(e){}
+ const logo=document.querySelector('.tb-co img.logo');
+ if(logo&&!logo.getAttribute('src')){logo.src='../assets/4.png';logo.alt='InhinyeroPH';logo.hidden=false;}
+ document.querySelectorAll('.bar-left a[href="index.html"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+   event.preventDefault();
+   try{parent.location.hash='calculators';}catch(e){location.hash='calculators';}
+  });
+ });
+})();
+</script>
+</body>
+</html>

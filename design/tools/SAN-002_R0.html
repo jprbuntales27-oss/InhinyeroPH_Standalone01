@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="sanitary" lang="en"><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grease Trap / Interceptor Sizing Calculation</title>
+
+
+<style>
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. (LV Cable Sizing sheet format) */
+:root{
+  --ground:#FFFFFF; --paper:#ffffff; --ink:#16202c; --ink-2:#56606e; --rule:#cfd5de; --field:#FFFFFF;
+  --navy:#16243a; --navy-ink:#ffffff; --copper:#9e2a2b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --series:#16243a; --water:#2f6fb0; --water-soft:#cfe2f5; --sludge:#6f5b46; --scum:#c9a45c; --soil:#e9dfcf; --soil-line:#b39b78; --conc:#c9ced6; --violet:#7b4bb0;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e;
+  --series:#9dbfee; --water:#6ea8e6; --water-soft:#1f3a57; --sludge:#8d7458; --scum:#d6b46e; --soil:#2a2620; --soil-line:#6f6148; --conc:#4a5565; --violet:#b592e6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e;
+  --series:#9dbfee; --water:#6ea8e6; --water-soft:#1f3a57; --sludge:#8d7458; --scum:#d6b46e; --soil:#2a2620; --soil-line:#6f6148; --conc:#4a5565; --violet:#b592e6; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:0}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-meta .v span{font-size:12px}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+
+section{display:grid;gap:10px;min-width:0}
+.pdfpage{display:grid;gap:18px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0;align-content:start}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.selhint{font-size:11.5px;color:var(--ink-2)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+tr.sel td{background:var(--sel);font-weight:600}
+tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+tr.na td{color:var(--ink-2)}
+td.bad{color:var(--bad);font-weight:600}
+td.ok{color:var(--ok)}
+.src{color:var(--ink-2);font-size:11px}
+td input.q{width:64px;font:500 12px var(--f-mono);padding:3px 5px;border:1px solid var(--rule);border-radius:4px;background:var(--field);color:var(--ink);text-align:right}
+td select.q{font:500 12px var(--f-body);padding:3px 5px;border:1px solid var(--rule);border-radius:4px;background:var(--field);color:var(--ink);max-width:230px;width:100%}
+.stp{display:inline-flex;align-items:center;gap:3px}
+.stp button{padding:1px 7px;font:700 13px var(--f-mono);line-height:1.3;border-radius:4px}
+
+/* result */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg);white-space:nowrap}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0;align-content:start}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .v.bad{color:var(--bad)}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+.chip.nv{background:var(--navy);color:var(--navy-ink)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.chain .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-right:4px}
+.chain .lk{display:grid;padding:3px 9px;border-radius:4px;border:1px solid var(--rule);min-width:0}
+.chain .lk small{font-size:9.5px;color:var(--ink-2);white-space:nowrap}
+.chain .lk b{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums}
+.chain .lk.ok{background:var(--ok-bg);border-color:transparent}.chain .lk.ok b{color:var(--ok)}
+.chain .lk.bad{background:var(--bad-bg);border-color:transparent}.chain .lk.bad b{color:var(--bad)}
+.chain .lk.warn{background:var(--warn-bg);border-color:transparent}.chain .lk.warn b{color:var(--warn)}
+.chain i{font-style:normal;font:700 15px var(--f-mono);color:var(--ink-2)}
+.chain .chip{margin-left:auto}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+
+/* figures */
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.figs.one{grid-template-columns:1fr}
+.fig{border:1px solid var(--rule);background:var(--paper);min-width:0;display:grid;align-content:start}
+.fig.wide{grid-column:1/-1}
+.fig figcaption,.figcap{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:space-between;padding:5px 9px;border-bottom:1px solid var(--rule);background:var(--field)}
+.figcap b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.figcap span{font-size:11px;color:var(--ink-2)}
+.fig svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.figctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 14px;padding:8px 10px;border-top:1px solid var(--rule);background:var(--field)}
+.sl{display:grid;gap:1px;min-width:0}
+.sl label{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--ink-2);font-weight:500}
+.sl label output{font:600 11.5px var(--f-mono);color:var(--copper)}
+.sl input[type=range]{width:100%;margin:2px 0;accent-color:var(--copper)}
+.figread{padding:6px 10px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--ink-2);min-height:1.6em}
+.figread b{color:var(--ink);font-family:var(--f-mono);font-weight:600}
+.pick{display:flex;flex-wrap:wrap;gap:4px}
+.pick button{padding:4px 9px;font-size:11.5px;font-weight:600;color:var(--ink-2)}
+.pick button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 12px;padding:5px 10px;border-top:1px solid var(--rule);font-size:11px;color:var(--ink-2)}
+.lgd i{display:inline-block;width:14px;height:8px;margin-right:4px;border-radius:2px;vertical-align:baseline}
+
+/* svg vocabulary */
+svg text{font-family:var(--f-body);fill:var(--ink);font-size:10px}
+svg .t2{fill:var(--ink-2)}
+svg .tm{font-family:var(--f-mono);font-size:10px}
+svg .tcu{fill:var(--copper);font-weight:700}
+svg .tok{fill:var(--ok);font-weight:700}
+svg .tbad{fill:var(--bad);font-weight:700}
+svg .tw{fill:#fff;font-weight:600}
+svg .th{font-weight:700;font-size:10.5px;letter-spacing:.04em}
+svg .ln{stroke:var(--ink);stroke-width:1.4;fill:none}
+svg .ln2{stroke:var(--ink-2);stroke-width:1;fill:none}
+svg .hair{stroke:var(--rule);stroke-width:1;fill:none}
+svg .dim{stroke:var(--copper);stroke-width:1;fill:none}
+svg .dash{stroke-dasharray:4 3}
+svg .wall{fill:var(--conc);stroke:var(--ink);stroke-width:1.2}
+svg .paper{fill:var(--paper)}
+svg .fieldf{fill:var(--field)}
+svg .water{fill:var(--water-soft);stroke:none}
+svg .waterl{stroke:var(--water);stroke-width:1.5;fill:none}
+svg .waterf{fill:var(--water)}
+svg .sludge{fill:var(--sludge)}
+svg .scum{fill:var(--scum)}
+svg .soil{fill:var(--soil)}
+svg .soill{stroke:var(--soil-line);stroke-width:1.2;fill:none}
+svg .cuf{fill:var(--copper)}
+svg .cul{stroke:var(--copper);stroke-width:2;fill:none}
+svg .navyf{fill:var(--series)}
+svg .navyl{stroke:var(--series);stroke-width:2;fill:none}
+svg .okf{fill:var(--ok)}
+svg .okl{stroke:var(--ok);stroke-width:1.5;fill:none}
+svg .badf{fill:var(--bad)}
+svg .badl{stroke:var(--bad);stroke-width:1.5;fill:none}
+svg .warnl{stroke:var(--warn);stroke-width:1.5;fill:none}
+svg .viol{stroke:var(--violet);stroke-width:2;fill:none}
+svg .violf{fill:var(--violet)}
+svg .okbg{fill:var(--ok-bg)}
+svg .badbg{fill:var(--bad-bg)}
+svg .selbg{fill:var(--sel)}
+svg .flow{stroke:var(--water);stroke-width:2;fill:none;stroke-dasharray:5 5;animation:dashmove 1.1s linear infinite}
+svg .hit{fill:transparent;cursor:crosshair}
+svg .clk{cursor:pointer}
+svg .clk:hover{filter:brightness(1.15)}
+@keyframes dashmove{to{stroke-dashoffset:-20}}
+@keyframes rainfall{from{transform:translateY(-12px)}to{transform:translateY(12px)}}
+svg .rain{stroke:var(--water);stroke-width:1.2;animation:rainfall .7s linear infinite}
+
+@media (max-width:620px){
+  .groups,.figs{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  .desig{font-size:20px}
+  .sig{grid-template-columns:1fr}
+  .sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+/* ---------- PRINT: A4, colour exact, light tokens forced ---------- */
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#fff; --paper:#fff; --ink:#16202c; --ink-2:#56606e; --rule:#cfd5de; --field:#FFFFFF;
+    --navy:#16243a; --copper:#9e2a2b; --copper-soft:#FFFFFF;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46;
+    --series:#16243a; --water:#2f6fb0; --water-soft:#cfe2f5; --sludge:#6f5b46; --scum:#c9a45c; --soil:#e9dfcf; --soil-line:#b39b78; --conc:#c9ced6; --violet:#7b4bb0; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#fff}
+  .wrap{max-width:none;gap:0}
+  .bar,.tabs,.noprint,.screen-only,.figctl,.figread{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:7px}
+  .pdfpage{gap:7px}
+  section,fieldset,.result,.tb,tr,.sig,.fig{break-inside:avoid}
+  .res-label{display:none!important}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:2px 5px}
+  .groups{grid-template-columns:1fr 1fr;gap:6px}
+  .gcol{gap:6px}
+  .figs{grid-template-columns:1fr 1fr;gap:6px}
+  .figs.one{grid-template-columns:1fr}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.6pt;line-height:1.25}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  td input.q,td select.q{border:0;background:transparent;padding:0;font-size:8.3pt;appearance:none;-webkit-appearance:none;width:auto}
+  legend{font-size:7.5pt}
+  section{gap:4px}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input,.tb-co .co{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input,.tb-f span{font-size:8.6pt}
+  .tb-main{padding:6px 12px;gap:2px}
+  .res-head{padding:5px 12px 4px}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .s{font-size:7pt}
+  .kpi .v{font-size:12pt}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}
+  .flags li{padding:2px 6px;font-size:7.2pt;line-height:1.3}
+  .desig{font-size:17pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .formula{font-size:7.6pt;padding:5px 8px;gap:1px}
+  .notes{font-size:8.5pt;gap:3px}
+  .nb-head{font-size:8pt}
+  .subh b{font-size:7.8pt}
+  .subh span{font-size:7.5pt}
+  .chain{padding:3px 8px;gap:3px 6px}
+  .chain .lk{padding:1px 6px}
+  .chain .lk small{font-size:6.5pt}
+  .chain .lk b{font-size:8.5pt}
+  .chain .lbl{font-size:6.5pt}
+  .figcap{padding:2px 7px}
+  .figcap b{font-size:7.4pt}
+  .figcap span{font-size:7pt}
+  .lgd{font-size:7pt;padding:2px 7px}
+  .sig div{padding:4px 8px 18px;font-size:7pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  .stp button{display:none}
+  svg .flow,svg .rain{animation:none}
+  svg .hov{display:none}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+
+</style><link rel="stylesheet" media="screen" href="../assets/72.css">
+<style id="iph-sanitary-palette">
+@media screen {
+html:root[data-iph-sheet] {
+ --ground:var(--ds-paper);--paper:var(--ds-surface);--ink:var(--ds-ink);--ink-2:var(--ds-secondary);
+ --rule:#c3baa2;--field:var(--ds-field);--navy:#16243a;--navy-ink:#f6eed6;
+ --copper:#9e2a2b;--copper-soft:#FFFFFF;--sel:rgba(0,113,227,.12);--sel-line:#897e68;
+}
+html:root[data-iph-sheet][data-theme="dark"] {
+ --ground:#16243a;--paper:#203149;--ink:#f6eed6;--ink-2:#d7d8cf;--rule:#52657b;--field:#23354b;
+ --navy:#2b4059;--copper:#efaaa2;--copper-soft:#2b4059;--sel:#2b4059;--sel-line:#c3baa2;
+}
+html[data-iph-sheet] .tb-co .logo {background:transparent}
+}
+</style>
+</head><body>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint">Pick the sizing method and enter the kitchen data; the unit re-sizes as you type.</div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnPdf" class="pri" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCalc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tabRef" aria-selected="false">Code tables</button>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+   <div class="pdfpage">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Kitchen waste pretreatment</div>
+        <h1>Grease Trap / Interceptor Sizing Calculation</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-P-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+<section>
+      <div class="sh"><b>1 · Design data</b><span>Kitchen fixtures, meals and chamber proportions</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Sizing method</legend>
+            <div class="f wide"><label for="meth">Method</label><select id="meth" data-in><option value="pdi">PDI-G101 · sink volume and drain time (grease trap)</option><option value="meals">UPC / RNPCP · meals per peak hour (gravity interceptor)</option><option value="fix">RNPCP Table 10-2 · number of fixtures (grease trap)</option></select></div>
+          </fieldset>
+          <fieldset data-show="pdi">
+            <legend>Sink data · PDI-G101</legend>
+            <div class="f"><label for="nc">Sink compartments</label><input id="nc" data-in type="number" min="1" max="6" step="1"></div>
+            <div class="f"><label for="fill">Fill factor (%)</label><input id="fill" data-in type="number" min="50" max="100" step="5"></div>
+            <div class="f"><label for="sl">Bowl length (mm)</label><input id="sl" data-in type="number" min="100" step="10"></div>
+            <div class="f"><label for="sw">Bowl width (mm)</label><input id="sw" data-in type="number" min="100" step="10"></div>
+            <div class="f"><label for="sd">Bowl depth (mm)</label><input id="sd" data-in type="number" min="50" step="10"></div>
+            <div class="f"><label for="tdr">Drain period</label><select id="tdr" data-in data-num="1"><option value="1">1 minute (preferred)</option><option value="2">2 minutes</option></select></div>
+            <div class="f wide"><label for="qadd">Other continuous flow, e.g. dishwasher (L/min)</label><input id="qadd" data-in type="number" min="0" step="1"></div>
+          </fieldset>
+          <fieldset data-show="fix">
+            <legend>Fixtures · Table 10-2</legend>
+            <div class="f wide"><label for="nfx">Fixtures connected to the trap</label><select id="nfx" data-in data-num="1"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+          </fieldset>
+          <fieldset data-show="meals">
+            <legend>Kitchen data · meals method</legend>
+            <div class="f"><label for="seats">Seating capacity</label><input id="seats" data-in type="number" min="0" step="1"></div>
+            <div class="f"><label for="mf">Establishment (meal factor)</label><select id="mf" data-in data-num="1"><option value="1.33">Fast food · 1.33</option><option value="1">Restaurant · 1.00</option><option value="0.67">Leisure dining · 0.67</option><option value="0.5">Dinner club · 0.50</option></select></div>
+            <div class="f wide"><label for="mph">Meals per peak hour (leave blank to use seats × factor)</label><input id="mph" data-in type="number" min="0" step="1" placeholder="seats × meal factor"></div>
+            <div class="f"><label for="wfr">Waste flow rate</label><select id="wfr" data-in data-num="1"><option value="6">With dishwasher · 6 gal</option><option value="5">Without dishwasher · 5 gal</option><option value="2">Single-service kitchen · 2 gal</option></select></div>
+            <div class="f"><label for="fwd">Food waste disposer</label><select id="fwd" data-in data-num="1"><option value="0">No</option><option value="1">Yes · add 1 gal</option></select></div>
+            <div class="f"><label for="rt">Retention time</label><select id="rt" data-in data-num="1"><option value="2.5">Commercial kitchen · 2.5 h</option><option value="1.5">Single service · 1.5 h</option></select></div>
+            <div class="f"><label for="sf">Storage factor</label><select id="sf" data-in data-num="1"><option value="1">8-hour operation · 1.0</option><option value="1.5">12-hour / single service · 1.5</option><option value="2">16-hour operation · 2.0</option><option value="3">24-hour operation · 3.0</option></select></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Chamber proportions</legend>
+            <div class="f" data-show="trap"><label for="tret">Retention at rated flow (min)</label><input id="tret" data-in type="number" min="1" step="1"></div>
+            <div class="f"><label for="dliq">Liquid depth (m)</label><input id="dliq" data-in type="number" min="0.3" max="2" step="0.05"></div>
+            <div class="f"><label for="lwr">Length : width ratio</label><input id="lwr" data-in type="number" min="1" max="4" step="0.1"></div>
+            <div class="f"><label for="fbd">Freeboard (m)</label><input id="fbd" data-in type="number" min="0.1" step="0.05"></div>
+            <div class="f wide"><label>Design flow</label><div class="ro" id="qOut"></div></div>
+            <div class="f wide"><label>Required size</label><div class="ro" id="reqOut"></div></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Selected unit</b><span id="resSub">Next standard size at or above the requirement</span></div>
+      <div id="result"></div>
+      <div class="subh"><b>Sizing steps</b><span id="stepSub"></span></div>
+      <div class="formula" id="formula"></div>
+    </section>
+
+   </div>
+   <div class="pdfpage">
+
+    <section>
+      <div class="sh"><b>3 · Chamber arrangement</b><span>Section to scale · set the grease level to see the pump-out limit</span></div>
+      <div class="figs">
+        <figure class="fig wide" style="margin:0">
+          <div class="figcap"><b>Longitudinal section</b><span id="secCap"></span></div>
+          <div id="figSec"></div>
+          <div class="figctl noprint">
+            <div class="sl"><label>Grease + solids accumulated <output></output></label><input type="range" id="gacc" data-in data-unit="% of depth" min="0" max="50" step="1"></div>
+            <div class="sl"><label>Liquid depth <output></output></label><input type="range" data-for="dliq" data-unit="m" min="0.3" max="2" step="0.05"></div>
+            <div class="sl"><label>Length : width <output></output></label><input type="range" data-for="lwr" min="1" max="4" step="0.1"></div>
+          </div>
+          <div class="lgd"><span><i style="background:var(--scum)"></i>Floating grease (FOG)</span><span><i style="background:var(--water-soft)"></i>Clear zone</span><span><i style="background:var(--sludge)"></i>Settled solids</span><span><i style="background:var(--bad)"></i>25 % pump-out limit</span></div>
+        </figure>
+        <figure class="fig" style="margin:0">
+          <div class="figcap"><b>Standard sizes</b><span>Requirement against the size ladder</span></div>
+          <div id="figLad"></div>
+        </figure>
+        <figure class="fig" style="margin:0">
+          <div class="figcap"><b>Retention vs flow</b><span>Hover to read</span></div>
+          <div id="figRet"></div>
+          <div class="figread noprint" id="retRead">Detention in the chamber at any inflow.</div>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>4 · Checks</b><span>Code limits and maintenance</span></div>
+      <div class="tblwrap" id="chkWrap"></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <section class="screen-only">
+      <div class="sh"><b>5 · Method &amp; basis</b><span>PDI-G101 · RNPCP 1999 Chapter 10 · UPC Appendix H</span></div>
+      <ul class="notes">
+        <li><b>PDI-G101:</b> fixture capacity is the bowl volume of all compartments; the drainage load is 75 % of that capacity, and the flow rate is the load divided by the drain period (1 minute preferred, 2 minutes where a slower drain is accepted). The trap is the next rated size at or above the flow, with grease retention of 2 lb per gpm of rated flow. A vented flow-control fitting ahead of the trap is part of the rating.</li>
+        <li><b>Meals method:</b> interceptor liquid capacity (gal) = meals per peak hour × waste flow rate × retention time × storage factor. Meals per peak hour may be taken as seating capacity × meal factor.</li>
+        <li><b>RNPCP Table 10-2</b> sets the rate of flow and grease retention for a grease trap serving one to four fixtures. A trap is rated between 76 L/min and 208 L/min; the total capacity of the fixtures draining to it is limited to 2.5 times its rated flow in gallons per minute.</li>
+        <li><b>Site-built chamber:</b> for the trap methods the chamber volume is rated flow × the retention you set; for the meals method it is the selected interceptor capacity. Two compartments are drawn, 2/3 and 1/3 of the length, with the outlet drawing from the clear zone.</li>
+        <li><b>Maintenance:</b> the 25 % rule is the common pump-out trigger: clean when floating grease plus settled solids reach a quarter of the liquid depth.</li>
+        <li><b>Not covered:</b> local pretreatment ordinances, sampling ports, structural design and venting. Water closets and sanitary waste must not drain to the unit.</li>
+      </ul>
+    </section>
+   </div>
+    <div class="foot"><span class="footDoc"></span><span>Verify against the governing code edition before issue</span></div>
+  </article>
+
+  <article class="sheet" id="refSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Reference data · PDI-G101 · RNPCP / UPC</div>
+        <h1>Grease Trap and Interceptor Sizing Tables</h1>
+      </div>
+      <div class="tb-meta">
+        <label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div>
+        <label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div>
+        <label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div>
+        <label>Date</label><div class="v"><span class="mono" data-m="date"></span></div>
+        <label>Status</label><div class="v"><span data-m="status"></span></div>
+      </div>
+      <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div>
+      <div class="tb-f"><label>Checked</label><span data-m="chk"></span></div>
+      <div class="tb-f"><label>Approved</label><span data-m="appr"></span></div>
+      <div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+<section>
+      <div class="sh"><b>PDI-G101</b><span>Standard grease trap ratings</span></div>
+      <div class="tblwrap"><table id="refPdi"></table></div>
+    </section>
+    <section>
+      <div class="sh"><b>RNPCP Table 10-2</b><span>Grease traps by number of fixtures</span></div>
+      <div class="tblwrap"><table id="refFix"></table></div>
+    </section>
+    <section>
+      <div class="sh"><b>UPC Appendix H factors</b><span>Gravity grease interceptor, meals method</span></div>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Factor</th><th>Condition</th><th class="n">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Meal factor</td><td>Fast food (45 min)</td><td class="n">1.33</td></tr><tr><td></td><td>Restaurant (60 min)</td><td class="n">1.00</td></tr><tr><td></td><td>Leisure dining (90 min)</td><td class="n">0.67</td></tr><tr><td></td><td>Dinner club (120 min)</td><td class="n">0.50</td></tr>
+          <tr><td>Waste flow rate</td><td>With dishwashing machine</td><td class="n">6 gal</td></tr><tr><td></td><td>Without dishwashing machine</td><td class="n">5 gal</td></tr><tr><td></td><td>Single-service kitchen</td><td class="n">2 gal</td></tr><tr><td></td><td>Food waste disposer</td><td class="n">+1 gal</td></tr>
+          <tr><td>Retention time</td><td>Commercial kitchen waste, dishwasher</td><td class="n">2.5 h</td></tr><tr><td></td><td>Single-service kitchen, single serving</td><td class="n">1.5 h</td></tr>
+          <tr><td>Storage factor</td><td>Fully equipped kitchen, 8-hour operation</td><td class="n">1.0</td></tr><tr><td></td><td>12-hour operation</td><td class="n">1.5</td></tr><tr><td></td><td>16-hour operation</td><td class="n">2.0</td></tr><tr><td></td><td>24-hour operation</td><td class="n">3.0</td></tr><tr><td></td><td>Single-service kitchen</td><td class="n">1.5</td></tr>
+        </tbody></table></div>
+    </section>
+    <div class="foot"><span class="footDoc"></span><span>Reference data transcribed from the cited sources — verify before issue</span></div>
+  </article>
+</div>
+<script>
+
+const GAL=3.785,LB=0.4536;
+const PDI=[4,7,10,15,20,25,35,50,75,100];
+const FIX=[[1,20,40],[2,25,50],[3,35,70],[4,50,100]];
+const GGI=[500,750,1000,1250,1500,2000,2500,3000,4000,5000,6000,8000,10000];
+const TOOL={key:'ww-grease',file:'Grease_Trap_Interceptor_Sizing',title:'Grease Trap / Interceptor Sizing Calculation',disc:'Plumbing / Sanitary',
+  example:{meth:'pdi',nc:3,fill:75,sl:450,sw:450,sd:300,tdr:1,qadd:0,nfx:2,seats:120,mf:1,mph:NaN,wfr:6,fwd:0,rt:2.5,sf:1,tret:3,dliq:0.6,lwr:2,fbd:0.2,gacc:10},
+  setup(){
+    $('refPdi').innerHTML='<thead><tr><th class="n">Rated flow (gpm)</th><th class="n">L/min</th><th class="n">L/s</th><th class="n">Grease capacity (lb)</th><th class="n">kg</th></tr></thead><tbody>'+PDI.map(g=>`<tr><td class="n">${g}</td><td class="n">${nf(g*GAL,1)}</td><td class="n">${nf(g*GAL/60,2)}</td><td class="n">${2*g}</td><td class="n">${nf(2*g*LB,1)}</td></tr>`).join('')+'</tbody>';
+    $('refFix').innerHTML='<thead><tr><th class="n">Fixtures connected</th><th class="n">Rate of flow (gpm)</th><th class="n">L/min</th><th class="n">Grease retention (lb)</th><th class="n">kg</th></tr></thead><tbody>'+FIX.map(f=>`<tr><td class="n">${f[0]}</td><td class="n">${f[1]}</td><td class="n">${nf(f[1]*GAL,0)}</td><td class="n">${f[2]}</td><td class="n">${nf(f[2]*LB,0)}</td></tr>`).join('')+'</tbody>';
+  },
+  compute(v){
+    const r={m:v.meth,steps:[]};
+    if(v.meth==='pdi'){
+      r.vsL=v.nc*v.sl*v.sw*v.sd/1e6;r.vsG=r.vsL/GAL;if(!(r.vsL>0))throw need('Enter the sink bowl dimensions.');
+      r.load=r.vsG*v.fill/100;r.gpm=r.load/v.tdr+(v.qadd||0)/GAL;
+      r.rated=PDI.find(g=>g>=r.gpm-1e-9)||null;r.ladder=PDI;r.need=r.gpm;r.unit='gpm';
+      r.steps=[`Fixture capacity = ${v.nc} × ${v.sl} × ${v.sw} × ${v.sd} mm = ${nf(r.vsL,1)} L = ${nf(r.vsG,1)} gal`,`Drainage load     = ${nf(v.fill,0)} % × ${nf(r.vsG,1)} = ${nf(r.load,1)} gal`,`Flow rate         = ${nf(r.load,1)} gal / ${v.tdr} min${v.qadd>0?' + '+nf(v.qadd/GAL,1)+' gpm':''} = ${nf(r.gpm,1)} gpm = ${nf(r.gpm*GAL/60,2)} L/s`,`Rated size        = ${r.rated?r.rated+' gpm, grease capacity 2 × '+r.rated+' = '+2*r.rated+' lb':'above 100 gpm, the largest PDI rating'}`];
+    }else if(v.meth==='fix'){
+      const f=FIX.find(x=>x[0]===v.nfx)||FIX[0];r.gpm=f[1];r.rated=f[1];r.lb=f[2];r.ladder=FIX.map(x=>x[1]);r.need=f[1];r.unit='gpm';
+      r.steps=[`Fixtures connected = ${f[0]}`,`Table 10-2: rate of flow = ${f[1]} gpm = ${nf(f[1]*GAL,0)} L/min`,`Table 10-2: grease retention = ${f[2]} lb = ${nf(f[2]*LB,0)} kg`];
+    }else{
+      r.M=Number.isFinite(v.mph)&&v.mph>0?v.mph:v.seats*v.mf;if(!(r.M>0))throw need('Enter the seating capacity or the meals per peak hour.');
+      r.F=v.wfr+v.fwd;r.reqG=r.M*r.F*v.rt*v.sf;r.gpm=r.M*r.F/60;
+      r.ratedG=GGI.find(g=>g>=r.reqG-1e-9)||null;r.ladder=GGI;r.need=r.reqG;r.unit='gal';
+      r.steps=[`Meals per peak hour = ${Number.isFinite(v.mph)&&v.mph>0?nf(v.mph,0)+' (entered)':nf(v.seats,0)+' seats × '+v.mf+' = '+nf(r.M,0)}`,`Waste flow rate     = ${v.wfr}${v.fwd?' + 1':''} = ${r.F} gal per meal`,`Liquid capacity     = ${nf(r.M,0)} × ${r.F} × ${v.rt} h × ${v.sf} = ${nf(r.reqG,0)} gal = ${nf(r.reqG*GAL,0)} L`,`Standard size       = ${r.ratedG?nf(r.ratedG,0)+' gal = '+nf(r.ratedG*GAL,0)+' L':'above 10,000 gal: use units in series or a custom tank'}`];
+    }
+    r.trap=v.meth!=='meals';
+    if(r.trap){r.sel=r.rated;r.lb=r.lb||(r.rated?2*r.rated:NaN);r.volL=(r.rated||r.gpm)*GAL*v.tret}
+    else{r.sel=r.ratedG;r.volL=(r.ratedG||r.reqG)*GAL;r.lb=NaN}
+    r.qLs=r.gpm*GAL/60;
+    const A=r.volL/1000/v.dliq;r.W=ceilTo(Math.sqrt(A/v.lwr),0.05);r.L=ceilTo(A/r.W,0.05);r.volP=r.L*r.W*v.dliq*1000;r.ret=r.volP/(r.qLs*60);
+    return r;
+  },
+  render(v,r){
+    show('pdi',v.meth==='pdi');show('fix',v.meth==='fix');show('meals',v.meth==='meals');show('trap',r.trap);
+    $('qOut').textContent=`${nf(r.qLs,2)} L/s · ${nf(r.gpm*GAL,0)} L/min · ${nf(r.gpm,1)} gpm`;
+    $('reqOut').textContent=r.trap?`${nf(r.need,1)} gpm rated flow`:`${nf(r.need,0)} gal · ${nf(r.need*GAL,0)} L liquid capacity`;
+    $('formula').innerHTML=r.steps.map(esc).join('<br>');$('stepSub').textContent={pdi:'PDI-G101 fixture method',fix:'RNPCP Table 10-2',meals:'UPC Appendix H meals method'}[v.meth];
+    const rows=[];
+    if(r.trap){
+      rows.push({c:'Rated flow ≥ design flow',v:r.sel?r.sel+' gpm':'none',l:'≥ '+nf(r.gpm,1)+' gpm',b:v.meth==='pdi'?'PDI-G101':'RNPCP Table 10-2',ok:!!r.sel});
+      if(r.sel)rows.push({c:'Trap rating within code range',v:nf(r.sel*GAL,0)+' L/min',l:'76 – 208 L/min',b:'RNPCP Ch. 10',ok:r.sel>=20&&r.sel<=55?true:'warn',t:r.sel>55?'Special approval':r.sel<20?'Below range':'OK'});
+      if(v.meth==='pdi'&&r.sel)rows.push({c:'Fixture capacity ≤ 2.5 × rated flow',v:nf(r.vsG,1)+' gal',l:'≤ '+nf(2.5*r.sel,1)+' gal',b:'RNPCP Ch. 10',ok:r.vsG<=2.5*r.sel+1e-9});
+      rows.push({c:'Chamber retention at rated flow',v:nf(r.volP/((r.sel||r.gpm)*GAL),1)+' min',l:'≥ '+nf(v.tret,0)+' min',b:'Design input',ok:r.volP/((r.sel||r.gpm)*GAL)>=v.tret-1e-6});
+    }else{
+      rows.push({c:'Interceptor capacity ≥ required',v:r.sel?nf(r.sel,0)+' gal':'none',l:'≥ '+nf(r.reqG,0)+' gal',b:'UPC App. H',ok:!!r.sel});
+      rows.push({c:'Chamber volume ≥ selected size',v:nf(r.volP,0)+' L',l:'≥ '+nf(r.volL,0)+' L',b:'Geometry',ok:r.volP>=r.volL-1e-6});
+      rows.push({c:'Detention at peak-hour flow',v:nf(r.ret,0)+' min',l:'≥ 30 min',b:'Practice',ok:r.ret>=30?true:'warn'});
+    }
+    rows.push({c:'Liquid depth',v:nf(v.dliq,2)+' m',l:r.trap?'0.30 – 1.00 m':'0.75 – 1.80 m',b:'Practice',ok:(r.trap?(v.dliq>=0.3&&v.dliq<=1.0):(v.dliq>=0.75&&v.dliq<=1.8))?true:'warn'});
+    rows.push({c:'Length : width',v:nf(r.L/r.W,2),l:'≥ 1.5',b:'Practice',ok:r.L/r.W>=1.5-1e-9?true:'warn'});
+    rows.push({c:'Grease + solids accumulated',v:nf(v.gacc,0)+' % of depth',l:'≤ 25 %',b:'25 % rule',ok:v.gacc<=25?true:'warn',t:v.gacc<=25?'OK':'Pump out'});
+    const ok=allOk(rows);
+    const kg=r.lb*LB;
+    $('result').innerHTML=resultBox({ok,label:r.trap?'Selected grease trap':'Selected gravity grease interceptor',
+      desig:r.trap?(r.sel?`${nf(r.sel*GAL,0)} L/min (${r.sel} gpm) grease trap`:'No standard trap rating'):(r.sel?`${nf(r.sel*GAL,0)} L (${nf(r.sel,0)} gal) grease interceptor`:'No standard interceptor size'),
+      small:`Chamber ${nf(r.L,2)} × ${nf(r.W,2)} × ${nf(v.dliq,2)} m liquid depth · two compartments ${nf(r.L*2/3,2)} + ${nf(r.L/3,2)} m`,
+      stamp:ok?'ADEQUATE':'REVISE',
+      kpis:[{k:'Design flow',v:nf(r.qLs,2)+' L/s',s:nf(r.gpm,1)+' gpm'},{k:r.trap?'Rated flow':'Required capacity',v:r.trap?(r.sel?r.sel+' gpm':'–'):nf(r.reqG*GAL,0)+' L',s:r.trap?(r.sel?nf(r.sel*GAL/60,2)+' L/s':'above 100 gpm'):nf(r.reqG,0)+' gal',bad:!r.sel},{k:'Liquid capacity',v:nf(r.volP,0)+' L',s:nf(r.volP/GAL,0)+' gal'},{k:r.trap?'Grease retention':'Grease storage zone',v:r.trap?nf(kg,0)+' kg':nf(r.volP*0.25,0)+' L',s:r.trap?nf(r.lb,0)+' lb':'top 25 % of depth'},{k:'Retention',v:nf(r.ret,r.ret<10?1:0)+' min',s:'at design flow'}],
+      chainLabel:'Chambers',chain:[{k:'Inlet · separation',v:nf(r.L*2/3*r.W*v.dliq*1000,0)+' L'},{k:'Outlet · clear zone',v:nf(r.L/3*r.W*v.dliq*1000,0)+' L'}]});
+    $('chkWrap').innerHTML=checkTable(rows);
+    const fl=[];
+    if(r.trap&&!r.sel)fl.push({t:'bad',m:'Design flow is above the largest 100 gpm PDI rating. Split the fixtures between traps or use a gravity grease interceptor (meals method).'});
+    if(r.trap&&r.sel>55)fl.push({m:`A ${r.sel} gpm trap is above the 208 L/min (55 gpm) limit for a grease trap; use a gravity interceptor or obtain approval.`});
+    if(v.meth==='pdi')fl.push({t:'info',m:'Install the vented flow-control fitting supplied with the trap; the PDI rating depends on it.'});
+    if(v.meth==='fix')fl.push({t:'info',m:'Table 10-2 covers up to four fixtures on one trap. More fixtures need additional traps or an interceptor.'});
+    if(!r.trap&&r.reqG<750)fl.push({t:'info',m:'Requirement is small. Many jurisdictions set a 750 gal (2,840 L) minimum for an outdoor gravity interceptor; confirm the local rule.'});
+    if(v.gacc>25)fl.push({m:`Accumulation is at ${nf(v.gacc,0)} % of the liquid depth, past the 25 % limit. Separation efficiency drops and grease carries over; pump out.`});
+    $('flags').innerHTML=flagList(fl);
+    /* ---- section ---- */
+    const W=600,H=262,Ht=v.dliq+v.fbd,sc=Math.min(360/r.L,150/Ht),tw=r.L*sc,th=Ht*sc,x0=(W-tw)/2,yt=44,yl=yt+v.fbd*sc,yf=yt+th,wt=6,dl=yf-yl;
+    let s=S.r(x0-wt,yt-8,tw+2*wt,th+8+8,'wall')+S.r(x0,yt,tw,th,'paper')+S.r(x0,yl,tw,dl,'water');
+    const xm=x0+tw*2/3,g=clamp(v.gacc,0,60)/100,hg=dl*g*0.7,hsd=dl*g*0.3,xb=x0+Math.max(18,tw*0.1);
+    s+=S.r(x0,yl,xm-x0,hg,'scum')+S.r(x0,yf-hsd,xm-x0,hsd,'sludge');
+    s+=S.l(x0,yl+dl*0.25,xm,yl+dl*0.25,'badl dash')+S.t(xb+6,yl+dl*0.25+11,'25 % limit','tbad');
+    /* inlet baffle, mid wall with low slot, outlet tee */
+    s+=S.r(xb-2,yt,4,dl*0.6+(yl-yt),'wall')+S.r(xm-2.5,yt,5,(yl-yt)+dl*0.62,'wall')+S.r(xm-2.5,yl+dl*0.8,5,dl*0.2,'wall');
+    s+=S.r(x0-wt-50,yl-10,50+wt+4,6,'navyf')+S.t(x0-wt-48,yl+9,'Inlet','th')+S.r(x0+tw-9,yl-3,wt+58,6,'navyf')+S.r(x0+tw-12,yl-10,5,dl*0.7+10,'navyf')+S.t(x0+tw+wt+54,yl+15,'Outlet','th','end');
+    if(r.trap){s+=S.r(x0-wt-34,yl-13,14,12,'cuf')+S.l(x0-wt-27,yl-13,x0-wt-27,yt-22,'cul')+S.t(x0-wt-27,yt-26,'Flow control + air intake','t2','middle')}
+    s+=S.p(`M${(x0+6).toFixed(1)} ${(yl+dl*0.2).toFixed(1)} L${(x0+8).toFixed(1)} ${(yl+dl*0.72).toFixed(1)} L${(xm-6).toFixed(1)} ${(yl+dl*0.72).toFixed(1)} L${(xm+10).toFixed(1)} ${(yl+dl*0.72).toFixed(1)} L${(x0+tw-16).toFixed(1)} ${(yl+dl*0.72).toFixed(1)}`,'flow');
+    s+=S.l(x0,yl,x0+tw,yl,'waterl');
+    s+=S.r(x0+tw/3-18,yt-14,36,6,'wall')+S.r(xm+tw/6-14,yt-14,28,6,'wall');
+    s+=S.t((x0+xm)/2,yl+dl*0.5,'Separation','th','middle')+S.t(xm+tw/6,yl+dl*0.5,'Clear zone','th','middle');
+    s+=S.dimH(x0,xm,yf+24,nf(r.L*2/3,2)+' m',false)+S.dimH(xm,x0+tw,yf+24,nf(r.L/3,2)+' m',false)+S.dimH(x0,x0+tw,yf+44,'L = '+nf(r.L,2)+' m · W = '+nf(r.W,2)+' m',false)+S.dimV(x0-wt-10,yl,yf,nf(v.dliq,2)+' m');
+    $('figSec').innerHTML=S.svg(W,H,s,'aria-label="Section of the grease trap chamber"');
+    $('secCap').textContent=`Grease layer ${nf(v.dliq*g*0.7*1000,0)} mm · solids ${nf(v.dliq*g*0.3*1000,0)} mm`;
+    /* ---- ladder ---- */
+    const lad=r.ladder,LW=420,LH=230,ml=40,mb=34,bw=(LW-ml-12)/lad.length,mx=Math.max(lad[lad.length-1],r.need*1.05),Yl=q=>LH-mb-(Math.sqrt(q)/Math.sqrt(mx))*(LH-mb-18);
+    let b='';lad.forEach((q,i)=>{const x=ml+i*bw+2,y=Yl(q),sel=q===r.sel;b+=`<g><title>${q} ${r.unit}${r.trap?' · '+2*q+' lb grease':' · '+nf(q*GAL,0)+' L'}</title>`+S.r(x,y,bw-4,LH-mb-y,sel?'cuf':q>=r.need?'navyf':'fieldf','style="stroke:var(--rule)"')+'</g>'+S.t(x+(bw-4)/2,LH-mb+11,q>=1000?(q/1000)+'k':String(q),'tm '+(sel?'tcu':'t2'),'middle')});
+    const yn=Yl(Math.min(r.need,mx));b+=S.l(ml,yn,LW-8,yn,'badl dash')+S.t(ml+5,yn-4,'Required '+nf(r.need,r.trap?1:0)+' '+r.unit,'tbad')+S.l(ml,18,ml,LH-mb,'ln2')+S.l(ml,LH-mb,LW-8,LH-mb,'ln2')+S.t(LW/2+14,LH-6,r.trap?'Rated flow (gpm)':'Liquid capacity (gal)','t2','middle');
+    $('figLad').innerHTML=S.svg(LW,LH,b,'aria-label="Standard sizes with the requirement marked"');
+    /* ---- retention chart ---- */
+    const qm=Math.max(r.qLs*2.2,0.2),fn=q=>r.volP/(Math.max(q,1e-6)*60),pts=[];for(let i=1;i<=50;i++){const q=qm*i/50;pts.push([q,fn(q)])}
+    const ym=Math.min(fn(qm*0.12),Math.max(r.ret*3,10));
+    $('figRet').innerHTML=plot({id:'gret',read:'retRead',x0:0,x1:qm,y0:0,y1:ym,xl:'Inflow (L/s)',yl:'Retention (min)',series:[{pts:pts.filter(q=>q[1]<=ym),cls:'navyl'}],hl:r.trap?[{y:v.tret,label:nf(v.tret,0)+' min target',cls:'okl'}]:[{y:30,label:'30 min',cls:'okl'}],marks:[{x:r.qLs,y:r.ret,label:nf(r.ret,r.ret<10?1:0)+' min'}],fn,tip:(x,y)=>`At <b>${nf(x,2)} L/s</b> (${nf(x*60/GAL,1)} gpm) the chamber gives <b>${nf(y,1)} min</b> retention`,alt:'Retention time against inflow'});
+  }};
+
+/* ---------- shared sheet engine ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const ceilTo=(x,s)=>Math.ceil(x/s-1e-9)*s;
+const G=9.80665;
+function need(m){const e=new Error(m);e.user=1;return e}
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let toastT=0;
+function toast(m){const t=$('toast');t.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>t.textContent='',5000)}
+
+/* ---- inputs ---- */
+const KEY=TOOL.key, LS_IN=KEY+'-in-v1', LS_TB=KEY+'-tb-v1', LS_LOGO='ww-suite-logo-v1', LS_TH='ww-suite-theme-v1', LS_TAB=KEY+'-tab';
+const TBF=['co','proj','doc','rev','date','status','prep','chk','appr','disc'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const TB_DEF={co:'',proj:'',doc:'',rev:'A',date:today(),status:'For review',prep:'',chk:'',appr:'',disc:TOOL.disc||'Plumbing / Sanitary'};
+const ins=()=>[...document.querySelectorAll('#calcSheet [data-in]')];
+function isNum(el){return el.type==='number'||el.type==='range'||el.dataset.num==='1'}
+function readVals(){const v={};ins().forEach(el=>{v[el.id]=el.type==='checkbox'?el.checked:isNum(el)?(el.value===''?NaN:parseFloat(el.value)):el.value});return v}
+function loadVals(o){ins().forEach(el=>{if(!(el.id in o))return;if(el.type==='checkbox')el.checked=!!o[el.id];else el.value=(o[el.id]===null||Number.isNaN(o[el.id]))?'':o[el.id]})}
+function setVal(id,val){const el=$(id);if(!el)return;el.value=val}
+function show(name,on){document.querySelectorAll('[data-show~="'+name+'"]').forEach(e=>e.hidden=!on)}
+function syncSliders(){document.querySelectorAll('.sl input[type=range]').forEach(s=>{const t=s.dataset.for?$(s.dataset.for):s;if(!t)return;const x=parseFloat(t.value);if(s.dataset.for&&Number.isFinite(x))s.value=x;const o=s.closest('.sl').querySelector('output');if(o)o.textContent=(Number.isFinite(x)?x:'–')+(s.dataset.unit?' '+s.dataset.unit:'')})}
+let V={},R={};
+function update(){
+  V=readVals();
+  try{
+    for(const el of ins()){if(isNum(el)&&el.type!=='range'&&el.value===''){if(el.classList.contains('q')){V[el.id]=0;continue}if(!el.placeholder&&!el.closest('[data-show][hidden]')){const lb=document.querySelector('label[for="'+el.id+'"]');throw need('Enter a value for “'+(lb?lb.textContent:el.id)+'”.')}}}
+    R=TOOL.compute(V)||{};TOOL.render(V,R)}catch(err){if(!err.user)console.error(err);$('result').innerHTML='<div class="result fail"><div class="res-head"><div class="desig">Check the inputs<small>'+esc(err.message||err)+'</small></div></div></div>'}
+  syncSliders();
+  store.set(LS_IN,V);
+  const tb={};TBF.forEach(k=>tb[k]=$('t_'+k).value);store.set(LS_TB,tb);
+  document.querySelectorAll('[data-m]').forEach(e=>e.textContent=tb[e.dataset.m]||'');
+  const fd=[tb.doc,tb.rev&&('Rev. '+tb.rev),tb.date].filter(Boolean).join(' · ');
+  document.querySelectorAll('.footDoc').forEach(e=>e.textContent=(fd?fd+' · ':'')+TOOL.title);
+}
+document.addEventListener('input',e=>{
+  const s=e.target;
+  if(s.matches&&s.matches('input[type=range][data-for]')){const t=$(s.dataset.for);if(t){t.value=s.value}}
+  if(s.closest&&s.closest('.wrap'))update();
+});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.wrap'))update()});
+document.addEventListener('click',e=>{
+  const st=e.target.closest('[data-step]');
+  if(st){const t=$(st.dataset.step),d=parseFloat(st.dataset.d||'1');const x=(parseFloat(t.value)||0)+d;t.value=Math.max(parseFloat(t.min||'0'),x);update();return}
+  const pk=e.target.closest('[data-pick]');
+  if(pk){const t=$(pk.dataset.pick);t.value=pk.dataset.val;update();return}
+});
+function pickSync(){document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String($(b.dataset.pick).value===b.dataset.val)))}
+
+/* ---- result helpers ---- */
+function resultBox(o){
+  const k=(o.kpis||[]).map(x=>`<div class="kpi"><span class="k">${x.k}</span><span class="v${x.bad?' bad':''}">${x.v}</span><span class="s">${x.s||''}</span></div>`).join('');
+  const ch=(o.chain||[]).length?`<div class="chain"><span class="lbl">${o.chainLabel||'Checks'}</span>${o.chain.map((c,i)=>(i&&o.chainSep!==false?`<i>${typeof o.chainSep==='string'?o.chainSep:'·'}</i>`:'')+`<span class="lk ${c.ok===true?'ok':c.ok===false?'bad':c.ok==='warn'?'warn':''}"><small>${c.k}</small><b>${c.v}</b></span>`).join('')}<span class="chip ${o.ok?'ok':'bad'}">${o.ok?'All checks met':'Check fails'}</span></div>`:'';
+  return `<div class="result${o.ok?'':' fail'}"><div class="res-head"><div><div class="res-label">${o.label||'Design result'}</div><div class="desig">${o.desig}<small>${o.small||''}</small></div></div><div class="stamp">${o.stamp||(o.ok?'ADEQUATE':'REVISE')}</div></div><div class="kpis">${k}</div>${ch}</div>`;
+}
+const chip=(ok,t)=>`<span class="chip ${ok===true?'ok':ok===false?'bad':ok==='warn'?'warn':'na'}">${t||(ok===true?'OK':ok===false?'Fail':ok==='warn'?'Review':'Info')}</span>`;
+function checkTable(rows){
+  return `<table><thead><tr><th>Check</th><th class="n">Value</th><th class="n">Limit</th><th>Basis</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.c}</td><td class="n ${r.ok===false?'bad':''}">${r.v}</td><td class="n">${r.l||'–'}</td><td class="src">${r.b||''}</td><td>${chip(r.ok,r.t)}</td></tr>`).join('')}</tbody></table>`;
+}
+function flagList(a){return a.map(f=>`<li class="${f.t||''}">${f.m}</li>`).join('')}
+const allOk=rows=>rows.every(r=>r.ok!==false);
+
+/* ---- svg helpers ---- */
+const S={
+  svg:(w,h,inner,attr='')=>`<svg viewBox="0 0 ${w} ${h}" role="img" ${attr}>${inner}</svg>`,
+  t:(x,y,s,cls='',anchor='start',extra='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="${cls}" text-anchor="${anchor}" ${extra}>${s}</text>`,
+  l:(x1,y1,x2,y2,cls='ln')=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${cls}"/>`,
+  r:(x,y,w,h,cls='',extra='')=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0,w).toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" class="${cls}" ${extra}/>`,
+  p:(d,cls='ln',extra='')=>`<path d="${d}" class="${cls}" ${extra}/>`,
+  c:(x,y,r,cls='',extra='')=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" class="${cls}" ${extra}/>`,
+  /* dimension line with end ticks and centred label; horizontal if y1==y2 else vertical */
+  dimH:(x1,x2,y,label,up=true)=>S.l(x1,y,x2,y,'dim')+S.l(x1,y-4,x1,y+4,'dim')+S.l(x2,y-4,x2,y+4,'dim')+S.t((x1+x2)/2,y+(up?-4:11),label,'tm tcu','middle'),
+  dimV:(x,y1,y2,label,left=true)=>S.l(x,y1,x,y2,'dim')+S.l(x-4,y1,x+4,y1,'dim')+S.l(x-4,y2,x+4,y2,'dim')+S.t(x+(left?-6:6),(y1+y2)/2+3,label,'tm tcu',left?'end':'start'),
+  arrow:(x1,y1,x2,y2,cls='ln')=>{const a=Math.atan2(y2-y1,x2-x1),s=6;return S.l(x1,y1,x2,y2,cls)+`<path d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${(x2-s*Math.cos(a-0.45)).toFixed(1)} ${(y2-s*Math.sin(a-0.45)).toFixed(1)} M${x2.toFixed(1)} ${y2.toFixed(1)} L${(x2-s*Math.cos(a+0.45)).toFixed(1)} ${(y2-s*Math.sin(a+0.45)).toFixed(1)}" class="${cls}"/>`}
+};
+/* ---- line chart with hover read-out ---- */
+const PLOTS={};
+function niceTicks(a,b,n=5){const span=b-a||1,raw=span/n,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p,out=[];for(let x=Math.ceil(a/st-1e-9)*st;x<=b+st*1e-6;x+=st)out.push(+x.toFixed(10));return out}
+function plot(o){
+  const W=o.w||420,H=o.h||230,m={l:44,r:12,t:14,b:32,...(o.m||{})},pw=W-m.l-m.r,ph=H-m.t-m.b;
+  const lx=o.logx,X=x=>m.l+(lx?(Math.log10(x)-Math.log10(o.x0))/(Math.log10(o.x1)-Math.log10(o.x0)):(x-o.x0)/(o.x1-o.x0))*pw;
+  const Y=y=>m.t+ph-(y-o.y0)/(o.y1-o.y0)*ph;
+  const fx=o.fx||(x=>nf(x,x>=100?0:x>=10?1:2).replace(/\.0+$/,'')),fy=o.fy||(y=>nf(y,Math.abs(o.y1-o.y0)>=20?0:Math.abs(o.y1-o.y0)>=4?1:2));
+  let s=S.r(m.l,m.t,pw,ph,'paper');
+  const xt=o.xt||(lx?(()=>{const a=[];for(let e=Math.floor(Math.log10(o.x0));e<=Math.ceil(Math.log10(o.x1));e++)[1,2,5].forEach(k=>{const x=k*Math.pow(10,e);if(x>=o.x0*0.999&&x<=o.x1*1.001)a.push(x)});return a})():niceTicks(o.x0,o.x1,6));
+  const yt=o.yt||niceTicks(o.y0,o.y1,5);
+  xt.forEach(x=>{s+=S.l(X(x),m.t,X(x),m.t+ph,'hair')+S.t(X(x),m.t+ph+12,fx(x),'tm t2','middle')});
+  yt.forEach(y=>{s+=S.l(m.l,Y(y),m.l+pw,Y(y),'hair')+S.t(m.l-5,Y(y)+3,fy(y),'tm t2','end')});
+  (o.bands||[]).forEach(b=>{const ya=clamp(b.y1,o.y0,o.y1),yb=clamp(b.y0,o.y0,o.y1);s+=S.r(m.l,Y(ya),pw,Y(yb)-Y(ya),b.cls,'style="opacity:.55"')});
+  (o.hl||[]).forEach(h=>{if(h.y<o.y0||h.y>o.y1)return;s+=S.l(m.l,Y(h.y),m.l+pw,Y(h.y),(h.cls||'badl')+' dash')+S.t(m.l+pw-3,Y(h.y)-3,h.label||'','t2','end')});
+  (o.vl||[]).forEach(h=>{if(h.x<o.x0||h.x>o.x1)return;s+=S.l(X(h.x),m.t,X(h.x),m.t+ph,(h.cls||'badl')+' dash')+S.t(X(h.x)+3,m.t+10,h.label||'','t2')});
+  (o.series||[]).forEach(se=>{const pts=se.pts.filter(p=>Number.isFinite(p[1]));if(!pts.length)return;
+    const d=pts.map((p,i)=>(i?'L':'M')+X(clamp(p[0],o.x0,o.x1)).toFixed(1)+' '+Y(clamp(p[1],o.y0,o.y1)).toFixed(1)).join(' ');
+    if(se.fill){s+=`<path d="${d} L${X(clamp(pts[pts.length-1][0],o.x0,o.x1)).toFixed(1)} ${Y(o.y0).toFixed(1)} L${X(clamp(pts[0][0],o.x0,o.x1)).toFixed(1)} ${Y(o.y0).toFixed(1)} Z" class="${se.fill}" style="opacity:.5"/>`}
+    s+=S.p(d,se.cls||'navyl')});
+  (o.marks||[]).forEach(k=>{if(!Number.isFinite(k.x)||!Number.isFinite(k.y))return;const x=X(clamp(k.x,o.x0,o.x1)),y=Y(clamp(k.y,o.y0,o.y1));s+=S.l(x,m.t+ph,x,y,'dim dash')+S.l(m.l,y,x,y,'dim dash')+S.c(x,y,4.5,k.cls||'cuf','style="stroke:var(--paper);stroke-width:1.5"')+(k.label?S.t(x+(x>m.l+pw*0.62?-7:7),y+(y<m.t+18?14:-7),k.label,'tm tcu',x>m.l+pw*0.62?'end':'start'):'')});
+  s+=S.r(m.l,m.t,pw,ph,'','style="fill:none;stroke:var(--ink);stroke-width:1"');
+  s+=S.t(m.l+pw/2,H-4,o.xl||'','t2','middle')+S.t(11,m.t+ph/2,o.yl||'','t2','middle',`transform="rotate(-90 11 ${(m.t+ph/2).toFixed(1)})"`);
+  s+=`<g class="hov" visibility="hidden"><line class="ln2 dash" y1="${m.t}" y2="${m.t+ph}"/><circle r="3.5" class="cuf"/></g>`;
+  s+=S.r(m.l,m.t,pw,ph,'hit',`data-plot="${o.id}"`);
+  PLOTS[o.id]={o,m,pw,ph,W,H,X,Y,inv:px=>lx?Math.pow(10,Math.log10(o.x0)+(px-m.l)/pw*(Math.log10(o.x1)-Math.log10(o.x0))):o.x0+(px-m.l)/pw*(o.x1-o.x0)};
+  return S.svg(W,H,s,`aria-label="${esc(o.alt||'Chart')}"`);
+}
+function interp(pts,x){if(!pts.length)return NaN;if(x<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++){if(x<=pts[i][0]){const a=pts[i-1],b=pts[i],f=(x-a[0])/((b[0]-a[0])||1);return a[1]+f*(b[1]-a[1])}}return pts[pts.length-1][1]}
+function plotHover(e){
+  const hit=e.target.closest&&e.target.closest('[data-plot]');if(!hit)return;
+  const P=PLOTS[hit.dataset.plot];if(!P)return;const svg=hit.ownerSVGElement,rc=svg.getBoundingClientRect();
+  const px=(e.clientX-rc.left)/rc.width*P.W,x=clamp(P.inv(px),P.o.x0,P.o.x1),hov=svg.querySelector('.hov');
+  const se=(P.o.series||[]).find(q=>!q.nohover)||{pts:[]},y=P.o.fn?P.o.fn(x):interp(se.pts,x);
+  hov.setAttribute('visibility','visible');const ln=hov.querySelector('line'),ci=hov.querySelector('circle');
+  ln.setAttribute('x1',P.X(x));ln.setAttribute('x2',P.X(x));ci.setAttribute('cx',P.X(x));ci.setAttribute('cy',P.Y(clamp(y,P.o.y0,P.o.y1)));
+  const rd=$(P.o.read);if(rd)rd.innerHTML=P.o.tip?P.o.tip(x,y):`${P.o.xl}: <b>${nf(x,2)}</b> · ${P.o.yl}: <b>${nf(y,2)}</b>`;
+}
+document.addEventListener('pointermove',plotHover);document.addEventListener('pointerdown',plotHover);
+document.addEventListener('pointerleave',e=>{},true);
+
+/* ---- tabs, theme, logo ---- */
+const TABS={calc:'calcSheet',ref:'refSheet'},TABBTN={calc:'tabCalc',ref:'tabRef'};let tab='calc';
+function setTab(t){if(!TABS[t])t='calc';tab=t;Object.entries(TABS).forEach(([k,id])=>$(id).hidden=k!==t);Object.entries(TABBTN).forEach(([k,id])=>$(id).setAttribute('aria-selected',String(k===t)));try{localStorage.setItem(LS_TAB,t)}catch(e){}}
+Object.entries(TABBTN).forEach(([k,id])=>$(id).onclick=()=>setTab(k));
+function applyTheme(m){
+  if(m==='light'||m==='dark')document.documentElement.setAttribute('data-theme',m);else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS_TH,b.dataset.themeSet)});
+{const th=store.get(LS_TH);if(th&&th!=='auto')applyTheme(th)}
+const logoIn=document.createElement('input');logoIn.type='file';logoIn.accept='image/png,image/jpeg,image/svg+xml,image/webp';logoIn.hidden=true;document.body.appendChild(logoIn);
+function applyLogo(src){document.querySelectorAll('.tb-co').forEach(c=>{const im=c.querySelector('.logo'),tx=c.querySelector('.co-txt'),rm=c.querySelector('.lg-rm');if(src){im.src=src;im.hidden=false;tx.hidden=true;rm.hidden=false}else{im.removeAttribute('src');im.hidden=true;tx.hidden=false;rm.hidden=true}})}
+document.querySelectorAll('.lg-up').forEach(b=>b.onclick=()=>logoIn.click());
+document.querySelectorAll('.lg-rm').forEach(b=>b.onclick=()=>{applyLogo('');try{localStorage.removeItem(LS_LOGO)}catch(e){}});
+logoIn.addEventListener('change',()=>{const f=logoIn.files[0];if(!f)return;if(f.size>1.5e6){toast('Logo file is too large (max 1.5 MB)');return}const rd=new FileReader();rd.onload=()=>{applyLogo(rd.result);try{localStorage.setItem(LS_LOGO,rd.result)}catch(e){toast('Logo shown, but could not be kept for next time')}};rd.readAsDataURL(f);logoIn.value=''});
+try{const lg=localStorage.getItem(LS_LOGO);if(lg)applyLogo(lg)}catch(e){}
+
+/* ---- export to PDF ---- */
+const LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+function loadScript(u){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src===u))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+let framed=true;try{framed=window.self!==window.top}catch(e){}
+async function deliver(blob,name){
+  let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(_){}
+  if(dl){try{await dl.save({filename:name,data:blob});toast('PDF saved')}catch(err){toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here. Open the downloaded .html file to export.')}return}
+  if(!framed){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('PDF downloaded');return}
+  toast('PDF export is not available in this view. Open the downloaded .html file to export.');
+}
+const PG={w:210,h:297,m:9,fmt:'a4',o:'portrait'};
+const SVGP=['fill','stroke','stroke-width','stroke-dasharray','opacity','font-family','font-size','font-weight','letter-spacing','text-anchor','visibility'];
+async function capture(el){
+  const cw=PG.w-2*PG.m,W=Math.round(cw/25.4*96),sc=Math.min(4,Math.floor(30000/W));
+  return window.html2canvas(el,{scale:sc,backgroundColor:'#ffffff',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]):not([type=range]):not([type=checkbox]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(f.value||'');f.replaceWith(sp)});
+      const st=doc.createElement('style');st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#16202c}td .pdfv{font:500 8.3pt "IBM Plex Mono",Consolas,monospace;display:inline-block}td .pdfv.qs{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#fff!important}.wrap{max-width:none!important;padding:0!important}`;doc.head.appendChild(st);
+      /* html2canvas rasterises each <svg> on its own, so its styling must travel inline */
+      const win=doc.defaultView,src=[...document.querySelectorAll('svg')];
+      doc.querySelectorAll('svg').forEach((svg,i)=>{if(src[i])svg.innerHTML=src[i].innerHTML;svg.removeAttribute('style');svg.querySelectorAll('animate').forEach(n=>n.remove());const bb=svg.getBoundingClientRect();svg.setAttribute('width',bb.width);svg.setAttribute('height',bb.height);
+        svg.querySelectorAll('.hov,.hit').forEach(n=>n.remove());
+        svg.querySelectorAll('*').forEach(n=>{const cs=win.getComputedStyle(n);let css='animation:none;';SVGP.forEach(p=>{const val=cs.getPropertyValue(p);if(val)css+=p+':'+val+';'});n.setAttribute('style',css)})});
+    }});
+}
+function addCanvas(pdf,canvas,first,fit){
+  const cw=PG.w-2*PG.m,ch=PG.h-2*PG.m,pxPerMm=canvas.width/cw,sliceH=Math.floor(ch*pxPerMm);
+  if(fit&&canvas.height>sliceH&&canvas.height<=sliceH*1.2){const k=sliceH/canvas.height,w=cw*k;if(!first)pdf.addPage(PG.fmt,PG.o);pdf.addImage(canvas,'PNG',PG.m+(cw-w)/2,PG.m,w,ch,undefined,'FAST');return}
+  for(let y=0,i=0;y<canvas.height;y+=sliceH,i++){
+    const h=Math.min(sliceH,canvas.height-y),c=document.createElement('canvas');c.width=canvas.width;c.height=h;
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,h);g.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+    if(!(first&&i===0))pdf.addPage(PG.fmt,PG.o);
+    pdf.addImage(c,'PNG',PG.m,PG.m,cw,h/pxPerMm,undefined,'FAST');
+  }
+}
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function exportPdf(){
+  const btn=$('btnPdf');if(btn.disabled)return;const lbl=btn.textContent;btn.disabled=true;btn.textContent='Preparing PDF…';
+  try{
+    await Promise.all(LIBS.map(loadScript));if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const {jsPDF}=window.jspdf,pdf=new jsPDF({orientation:PG.o,unit:'mm',format:PG.fmt,compress:true});
+    const parts=tab==='calc'?[...$('calcSheet').querySelectorAll(':scope > .pdfpage')]:[$('refSheet')];
+    for(let i=0;i<parts.length;i++){btn.textContent=`Page ${i+1} of ${parts.length}…`;addCanvas(pdf,await capture(parts[i]),i===0,true)}
+    await deliver(pdf.output('blob'),safeName((($('t_doc').value||'').trim()||TOOL.file)+(tab==='ref'?'_Reference':'')));
+  }catch(err){console.error(err);toast('PDF export needs an internet connection to load its tools. Try again when online.')}
+  finally{btn.disabled=false;btn.textContent=lbl}
+}
+$('btnPdf').onclick=exportPdf;
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+$('btnReset').onclick=()=>{loadVals(TOOL.example);update();toast('Example values restored')};
+
+/* ---- start ---- */
+function start(){
+  const tb={...TB_DEF,...(store.get(LS_TB)||{})};
+  if(tb.co===String.fromCharCode(83,65,83,69,67))tb.co='';TBF.forEach(k=>$('t_'+k).value=tb[k]||'');
+  if(TOOL.setup)TOOL.setup();
+  loadVals({...TOOL.example,...(store.get(LS_IN)||{})});
+  update();
+  let t0='calc';try{t0=localStorage.getItem(LS_TAB)||'calc'}catch(e){}setTab(t0);
+}
+
+start();
+</script>
+<script id="iph-sanitary-integration">
+(function(){
+ try{document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme||'light';}catch(e){}
+ const logo=document.querySelector('.tb-co img.logo');
+ if(logo&&!logo.getAttribute('src')){logo.src='../assets/4.png';logo.alt='InhinyeroPH';logo.hidden=false;}
+ document.querySelectorAll('.bar-left a[href="index.html"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+   event.preventDefault();
+   try{parent.location.hash='calculators';}catch(e){location.hash='calculators';}
+  });
+ });
+})();
+</script>
+</body></html>

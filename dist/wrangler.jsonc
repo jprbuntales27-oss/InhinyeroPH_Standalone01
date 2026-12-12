@@ -13,10 +13,11 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    // Only API calls run the Worker; every other file is served directly.
+    // Only API calls and Engineering Tools pages (/tp/, checked against the member's plan in serveToolPage) run the
+    // Worker; every other file is served directly.
     // Addresses that are not a file also reach the Worker: page addresses such as /jobs get index.html there
     // (clean addresses, see servePage in src/worker.js and build/static/route.js).
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/tp/*"]
   },
   // Keep the inhinyeroph.thryvoprints.workers.dev address on: wrangler disables it when routes are set unless this is true.
   "workers_dev": true,
@@ -47,6 +48,9 @@
     // Senders of the welcome email and of the reply, message, mention and connection-request emails
     // (a real Titan mailbox, so replies arrive).
     "EMAIL_FROM_WELCOME": "InhinyeroPH <info@inhinyeroph.com>",
-    "EMAIL_FROM_NOTIFY": "InhinyeroPH <info@inhinyeroph.com>"
+    "EMAIL_FROM_NOTIFY": "InhinyeroPH <info@inhinyeroph.com>",
+    // Android app signing certificates for /.well-known/assetlinks.json (see assetLinks in src/worker.js): SHA-256
+    // fingerprints from Play Console > Test and release > App integrity, comma-separated.
+    "ANDROID_CERT_SHA256": ""
   }
 }

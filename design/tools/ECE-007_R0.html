@@ -1,0 +1,767 @@
+<!doctype html>
+<html data-iph-layout="tool" data-iph-sheet="communication" lang="en" data-theme="light">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Op-Amp Amplifier & Clipping Oscilloscope — ECE Calculator</title>
+
+<style>
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#202A33; --ink-2:#586571; --rule:#E1E5E9; --field:#FFFFFF;
+  --navy:#16243a; --navy-ink:#FFFFFF; --copper:#9e2a2b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:rgba(0,113,227,.12); --sel-line:#9e2a2b;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+:root[data-theme="dark"]{
+  --ground:#192128; --paper:#202A33; --ink:#F4F6F8; --ink-2:#BCC5CC; --rule:#495865; --field:#28333D;
+  --navy:#16243a; --navy-ink:#FFFFFF; --copper:#9e2a2b; --copper-soft:#15312F;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#15312F; --sel-line:#9e2a2b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);margin:0;padding:20px 16px 48px}
+.wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar-left{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:7px 12px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:16px}
+.sw{display:inline-flex;align-items:center;gap:7px;padding:0 2px;font:700 11.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.sw-l{color:var(--ink-2);opacity:.65;cursor:pointer;user-select:none}
+.sw-l.on{color:var(--ink);opacity:1}
+button.sw-t{position:relative;width:42px;height:24px;padding:0;border-radius:12px;border:0;background:var(--navy);flex:none}
+button.sw-t::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+button.sw-t[aria-checked="true"]::after{transform:translateX(18px)}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);border-top:3px solid var(--copper);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:68px;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:3px}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;text-align:center;font:800 18px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 22px/1.12 var(--f-display);font-stretch:82%;margin:0;letter-spacing:.005em}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 14.5px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;min-width:0;align-content:start}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:3px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500;display:flex;justify-content:space-between;gap:6px}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f input[type=range]{padding:0;accent-color:var(--copper);cursor:pointer;border:0;background:transparent}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+
+/* Interactive graphic container */
+.viz-box{border:1px solid var(--rule);background:var(--field);border-radius:4px;padding:10px;display:grid;gap:8px}
+.viz-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--ink-2)}
+.viz-toolbar .viz-ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.viz-toolbar button{padding:3px 9px;font-size:11px}
+.viz-canvas-wrap{position:relative;width:100%;overflow:hidden;border-radius:3px;background:var(--paper);border:1px solid var(--rule)}
+.viz-canvas-wrap canvas,.viz-canvas-wrap svg{display:block;width:100%;height:auto}
+.viz-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.viz-readout{font:500 11.5px var(--f-mono);color:var(--ink);background:var(--copper-soft);padding:5px 9px;border-radius:3px;display:flex;flex-wrap:wrap;gap:8px 16px}
+
+/* Result & KPIs */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.warn{border-color:var(--warn);background:var(--warn-bg)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 10px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 22px/1.15 var(--f-display);font-stretch:84%;color:var(--ink)}
+.desig small{display:block;font:500 12px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 15px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:4px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.warn .stamp{color:var(--warn)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:600 16px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.kpi .v.ok{color:var(--ok)} .kpi .v.warn{color:var(--warn)} .kpi .v.bad{color:var(--bad)}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+tr.sel td{background:var(--sel);font-weight:600}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:4px;overflow-x:auto}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:660px){
+  .groups,.viz-split{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+}
+@page{size:A4 portrait;margin:9mm 10mm}
+@media print{
+  :root{--ground:#fff;--paper:#fff;--ink:#16202c;--ink-2:#56606e;--rule:#cfd5de;--field:#FFFFFF;--navy:#16243a;--copper:#9e2a2b;--copper-soft:#FFFFFF;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#fff}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,.logo-ctl{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:10px}
+  section,fieldset,.result,.tb,.viz-box{break-inside:avoid}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:1px 0;font-size:8.8pt}
+}
+</style>
+<link rel="stylesheet" media="screen" href="../assets/72.css">
+<style id="iph-communication-palette">
+@media screen {
+html:root[data-iph-sheet] {
+ --ground:var(--ds-paper);--paper:var(--ds-surface);--ink:var(--ds-ink);--ink-2:var(--ds-secondary);
+ --rule:#c3baa2;--field:var(--ds-field);--navy:#16243a;--navy-ink:#f6eed6;
+ --copper:#9e2a2b;--copper-soft:#FFFFFF;--sel:rgba(0,113,227,.12);--sel-line:#897e68;
+}
+html:root[data-iph-sheet][data-theme="dark"] {
+ --ground:#16243a;--paper:#203149;--ink:#f6eed6;--ink-2:#d7d8cf;--rule:#52657b;--field:#23354b;
+ --navy:#2b4059;--copper:#efaaa2;--copper-soft:#2b4059;--sel:#2b4059;--sel-line:#c3baa2;
+}
+html[data-iph-sheet] .tb-co .logo {background:transparent}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="bar-left"><strong>ECE Toolbox</strong> · Interactive Engineering Calculation Sheet</div>
+    <div class="btns">
+      <button id="btnPdf" type="button">Print / PDF</button>
+      <button id="btnOpen" type="button">Open JSON</button>
+      <button id="btnSave" class="pri" type="button">Save JSON</button>
+      <button id="btnReset" type="button">Reset</button>
+      <div class="sw" role="group" aria-label="Theme">
+        <span class="sw-l" data-thset="dark">Dark</span>
+        <button type="button" class="sw-t" id="thSw" role="switch" aria-checked="true" aria-label="Theme toggle"></button>
+        <span class="sw-l on" data-thset="light">Light</span>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="projFile" accept=".json,application/json" hidden>
+  <input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet">
+    <header class="tb">
+      <div class="tb-co">
+        <img id="logoImg" class="logo" alt="Company logo" hidden>
+        <input id="t_co" aria-label="Company" value="INHINYERO">
+        <div class="logo-ctl noprint">
+          <button type="button" id="logoUp">Upload logo</button>
+          <button type="button" id="logoRm" hidden>Reset</button>
+        </div>
+      </div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Operational Amplifiers</div>
+        <h1>Op-Amp Amplifier & Clipping Oscilloscope</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Design Parameters</b><span>Inputs &amp; operating conditions</span></div>
+      
+    <div class="groups">
+      <div class="gcol">
+        <fieldset>
+          <legend>Amplifier Topology &amp; Resistors</legend>
+          <div class="f wide"><label for="cfg">Configuration</label>
+            <select id="cfg">
+              <option value="inv">Inverting Amplifier (Av = −Rf / Rin)</option>
+              <option value="noninv">Non-Inverting Amplifier (Av = 1 + Rf / Rin)</option>
+            </select>
+          </div>
+          <div class="f"><label for="rin">Input Resistor R_in (kΩ)</label><input id="rin" type="number" step="0.5" min="0.1"></div>
+          <div class="f"><label for="rf">Feedback Resistor R_f (kΩ)</label><input id="rf" type="number" step="1" min="0.1"></div>
+        </fieldset>
+      </div>
+      <div class="gcol">
+        <fieldset>
+          <legend>Supply Rails &amp; Input Signal</legend>
+          <div class="f"><label for="vp">+Vcc Rail (V)</label><input id="vp" type="number" step="1" min="1"></div>
+          <div class="f"><label for="vm">−Vee Rail (V)</label><input id="vm" type="number" step="1" max="0"></div>
+          <div class="f"><label for="headr">Rail Headroom Drop (V)</label><input id="headr" type="number" step="0.1" min="0" max="4"></div>
+          <div class="f"><label for="vin">Input Peak V_in (Vpk)</label><input id="vin" type="number" step="0.1" min="0.01"></div>
+        </fieldset>
+      </div>
+    </div>
+    
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Interactive Graphic</b><span>Virtual dual-channel oscilloscope showing gain, phase inversion & rail saturation</span></div>
+      
+    <div class="viz-box">
+      <div class="viz-toolbar">
+        <span>CH1 (Teal): Input V_in · CH2 (Amber): Output V_out · Dashed Red: Saturation Rails</span>
+        <div class="viz-ctrl"><label>Quick V_in: <input id="vinSlide" type="range" min="0.1" max="5" step="0.1" value="1.5" style="width:110px"></label></div>
+      </div>
+      <div class="viz-canvas-wrap"><canvas id="oscCv" width="760" height="250"></canvas></div>
+      <div class="viz-readout" id="vizReadout"></div>
+    </div>
+    
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Calculation Results</b><span>Summary KPIs &amp; engineering checks</span></div>
+      <div id="result"></div>
+      <div class="tblwrap"><table id="resTbl"></table></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <section>
+      <div class="sh"><b>4 · Method &amp; Formulae</b><span>Live-substituted equations &amp; design basis</span></div>
+      <div class="formula" id="formula"></div>
+      <ul class="notes">
+      <li><b>Inverting Gain:</b> $A_v = -R_f / R_{in}$ (180° phase shift, input impedance $Z_{in} = R_{in}$).</li>
+      <li><b>Non-Inverting Gain:</b> $A_v = 1 + R_f / R_{in}$ (0° phase shift, very high $Z_{in}$).</li>
+      <li><b>Output Saturation Clipping:</b> Standard op-amps (e.g., LM358, TL072) swing to within $1.5\text{ V}$ of the supply rails; rail-to-rail op-amps swing within $0.05\text{ V}$.</li>
+    </ul>
+    </section>
+
+    <div class="foot">
+      <span id="footDoc"></span>
+      <span>Electronics &amp; Communications Engineering · Standalone Calculation Sheet</span>
+    </div>
+  </article>
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+const fmt = (v, d=2) => (v==null || !isFinite(v)) ? '—' : Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num = (id, fb=0) => { const v = parseFloat($(id).value); return isFinite(v) ? v : fb; };
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let _tt; function toast(m){ const el=$('toast'); if(!el)return; el.textContent=m; clearTimeout(_tt); _tt=setTimeout(()=>el.textContent='',2600); }
+
+function initShell(appId, defaults, onUpdate){
+  const LS_KEY = 'inhinyero-ece-' + appId + '-v1';
+  const LS_LOGO = 'inhinyero-ece-logo-v1';
+  const LS_TH = 'inhinyero-ece-theme-v1';
+  const today = new Date().toISOString().slice(0,10);
+  const metaDefs = {t_co:'INHINYERO', t_proj:'ECE-2026-01', t_doc:'CALC-ECE-' + appId.toUpperCase(), t_rev:'0', t_date:today, t_status:'Issued for Review', t_prep:'ECE Eng.', t_chk:'', t_appr:'', t_disc:'Electronics & Comms'};
+  const ALL_DEF = {...metaDefs, ...defaults};
+
+  function getFields(){ return Object.keys(ALL_DEF).filter(k => $(k)); }
+  function loadState(obj){
+    getFields().forEach(k => { if(obj[k] != null) $(k).value = obj[k]; });
+  }
+  function saveState(){
+    const data = {}; getFields().forEach(k => data[k] = $(k).value);
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(data)); }catch(e){}
+    return data;
+  }
+
+  // Theme
+  function applyTheme(m){
+    const eff = (m==='dark'||m==='light') ? m : 'light';
+    document.documentElement.setAttribute('data-theme', eff);
+    $('thSw').setAttribute('aria-checked', String(eff==='light'));
+    document.querySelectorAll('[data-thset]').forEach(e => e.classList.toggle('on', e.dataset.thset===eff));
+  }
+  const setTheme = m => { applyTheme(m); try{localStorage.setItem(LS_TH, m);}catch(e){} onUpdate(); };
+  $('thSw').onclick = () => setTheme($('thSw').getAttribute('aria-checked')==='true' ? 'dark' : 'light');
+  document.querySelectorAll('[data-thset]').forEach(e => e.onclick = () => setTheme(e.dataset.thset));
+  try{ applyTheme(localStorage.getItem(LS_TH) || 'light'); }catch(e){ applyTheme('light'); }
+
+  // Logo
+  function applyLogo(src){
+    const img = $('logoImg'), txt = $('t_co'), rm = $('logoRm');
+    if(src){ img.src = src; img.hidden = false; txt.hidden = true; rm.hidden = false; }
+    else { img.hidden = true; txt.hidden = false; rm.hidden = true; }
+  }
+  $('logoUp').onclick = () => $('logoFile').click();
+  $('logoRm').onclick = () => { try{localStorage.removeItem(LS_LOGO);}catch(e){} applyLogo(null); toast('Logo reset'); };
+  $('logoFile').onchange = e => {
+    const f = e.target.files && e.target.files[0]; e.target.value=''; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { applyLogo(rd.result); try{localStorage.setItem(LS_LOGO, rd.result);}catch(_){} toast('Logo uploaded'); };
+    rd.readAsDataURL(f);
+  };
+  try{ applyLogo(localStorage.getItem(LS_LOGO)); }catch(e){}
+
+  // Toolbar actions
+  $('btnPdf').onclick = () => window.print();
+  $('btnReset').onclick = () => { loadState(ALL_DEF); saveState(); onUpdate(); toast('Reset to example values'); };
+  $('btnSave').onclick = () => {
+    const payload = {app:'inhinyero-ece-'+appId, saved:new Date().toISOString(), values:saveState()};
+    const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = ($('t_doc').value||'CALC').replace(/[^\w.-]+/g,'_') + '.json';
+    a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    toast('Project saved (.json)');
+  };
+  $('btnOpen').onclick = () => $('projFile').click();
+  $('projFile').onchange = e => {
+    const f = e.target.files && e.target.files[0]; e.target.value=''; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const d = JSON.parse(rd.result);
+        if(!d || !d.values) throw new Error();
+        loadState({...ALL_DEF, ...d.values}); saveState(); onUpdate(); toast('Opened ' + f.name);
+      }catch(_){ toast('Invalid project JSON file'); }
+    };
+    rd.readAsText(f);
+  };
+
+  // Load saved or defaults
+  let saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(LS_KEY)); }catch(e){}
+  loadState({...ALL_DEF, ...(saved||{})});
+
+  // Wire events
+  document.addEventListener('input', e => { if(e.target.id && e.target.id in ALL_DEF){ saveState(); updateFoot(); onUpdate(); } });
+  document.addEventListener('change', e => { if(e.target.id && e.target.id in ALL_DEF){ saveState(); updateFoot(); onUpdate(); } });
+
+  function updateFoot(){
+    $('footDoc').textContent = [$('t_doc').value, $('t_rev').value && ('Rev. '+$('t_rev').value), $('t_date').value].filter(Boolean).join(' · ');
+  }
+  updateFoot();
+  onUpdate();
+  window.addEventListener('resize', () => onUpdate());
+}
+
+function getThemeColors(){
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  return {
+    dark,
+    bg: dark ? '#202A33' : '#FFFFFF',
+    grid: dark ? '#364552' : '#E1E5E9',
+    ink: dark ? '#F4F6F8' : '#202A33',
+    muted: dark ? '#9AA6B6' : '#586571',
+    accent: '#9e2a2b',
+    accent2: dark ? '#f0b54a' : '#d97706',
+    ok: dark ? '#5fd18e' : '#1d7a46',
+    warn: dark ? '#f0b54a' : '#9a6200',
+    bad: dark ? '#ff8a80' : '#b42a2a',
+    blue: dark ? '#6ea8e6' : '#2563eb'
+  };
+}
+
+
+    function calc(){
+      const cfg = $('cfg').value;
+      const rin = Math.max(0.1, num('rin', 10));
+      const rf = Math.max(0.1, num('rf', 100));
+      const vp = Math.max(1, num('vp', 12));
+      const vm = Math.min(0, num('vm', -12));
+      const headr = Math.max(0, num('headr', 1.5));
+      const vin = Math.max(0.01, num('vin', 1.5));
+      $('vinSlide').value = Math.min(5, Math.max(0.1, vin));
+
+      const av = cfg === 'inv' ? -(rf / rin) : (1 + rf / rin);
+      const avDb = 20 * Math.log10(Math.abs(av));
+      const vMaxPos = Math.max(0, vp - headr);
+      const vMaxNeg = Math.min(0, vm + headr);
+      const vOutIdeal = Math.abs(av) * vin;
+      const clipPos = vOutIdeal > vMaxPos;
+      const clipNeg = -vOutIdeal < vMaxNeg;
+      const clipped = clipPos || clipNeg;
+      const maxVinLinear = Math.min(vMaxPos, Math.abs(vMaxNeg)) / Math.abs(av);
+
+      const box = $('result');
+      box.className = 'result' + (clipped ? ' fail' : '');
+      box.innerHTML = `
+        <div class="res-head">
+          <div>
+            <div class="res-label">Op-Amp Stage · ${cfg==='inv'?'Inverting':'Non-Inverting'}</div>
+            <div class="desig">Gain A_v = ${fmt(av,2)} V/V (${fmt(avDb,1)} dB) · V_out Peak = ${fmt(Math.min(vOutIdeal, vMaxPos),2)} V
+              <small>${clipped ? 'OUTPUT SATURATED / CLIPPING! Reduce V_in below ' + fmt(maxVinLinear,2) + ' Vpk or increase supply rails.' : 'Clean linear amplification within ±' + fmt(Math.min(vMaxPos, Math.abs(vMaxNeg)),1) + ' V swing'}</small>
+            </div>
+          </div>
+          <div class="stamp">${clipped ? 'CLIPPING' : 'LINEAR OK'}</div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span class="k">Voltage Gain A_v</span><span class="v">${fmt(av,2)}×</span><span class="s">${fmt(avDb,2)} dB (${av<0?'180°':'0°'})</span></div>
+          <div class="kpi"><span class="k">Ideal V_out Peak</span><span class="v">${fmt(vOutIdeal,2)} V</span><span class="s">${fmt(vOutIdeal*2,2)} Vpp</span></div>
+          <div class="kpi"><span class="k">Max Linear Swing</span><span class="v">+${fmt(vMaxPos,1)} / ${fmt(vMaxNeg,1)} V</span><span class="s">Headroom ${headr} V</span></div>
+          <div class="kpi"><span class="k">Max Linear V_in</span><span class="v ${clipped?'bad':'ok'}">${fmt(maxVinLinear,3)} Vpk</span><span class="s">Before clipping</span></div>
+        </div>
+      `;
+
+      // Draw Oscilloscope
+      const cv = $('oscCv'), ctx = cv.getContext('2d'), C = getThemeColors();
+      const W = cv.width, H = cv.height, pL=54, pR=20, pT=18, pB=26, pW=W-pL-pR, pH=H-pT-pB;
+      ctx.clearRect(0,0,W,H); ctx.fillStyle = C.dark ? '#111920' : '#f8fafc'; ctx.fillRect(0,0,W,H);
+
+      const vScale = Math.max(vp, Math.abs(vm), vOutIdeal) * 1.15;
+      const yOf = v => pT + pH/2 - (v / vScale) * (pH/2);
+
+      // Scope graticule
+      ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.font = '10px IBM Plex Mono'; ctx.fillStyle = C.muted;
+      for(let i=0;i<=8;i++){ const x = pL+(i/8)*pW; ctx.beginPath(); ctx.moveTo(x,pT); ctx.lineTo(x,pT+pH); ctx.stroke(); }
+      [-1, -0.5, 0, 0.5, 1].forEach(f => {
+        const v = f * vScale, y = yOf(v);
+        ctx.beginPath(); ctx.moveTo(pL, y); ctx.lineTo(pL+pW, y); ctx.stroke();
+        ctx.fillText((v>=0?'+':'')+fmt(v,1)+'V', 4, y+3);
+      });
+
+      // Saturation rails
+      ctx.strokeStyle = C.bad; ctx.lineWidth = 1.4; ctx.setLineDash([5,4]);
+      ctx.beginPath(); ctx.moveTo(pL, yOf(vMaxPos)); ctx.lineTo(pL+pW, yOf(vMaxPos)); ctx.moveTo(pL, yOf(vMaxNeg)); ctx.lineTo(pL+pW, yOf(vMaxNeg)); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // CH1: Vin
+      ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.beginPath();
+      for(let i=0; i<=300; i++){
+        const x = pL + (i/300)*pW, ph = (i/300)*Math.PI*4;
+        const y = yOf(vin * Math.sin(ph));
+        i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+
+      // Ideal Vout (ghost dashed)
+      if(clipped){
+        ctx.strokeStyle = C.muted; ctx.lineWidth = 1.2; ctx.setLineDash([3,3]); ctx.beginPath();
+        for(let i=0; i<=300; i++){
+          const x = pL + (i/300)*pW, ph = (i/300)*Math.PI*4;
+          const y = yOf(av * vin * Math.sin(ph));
+          i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+
+      // CH2: Actual clipped Vout
+      ctx.strokeStyle = clipped ? C.bad : C.accent2; ctx.lineWidth = 2.6; ctx.beginPath();
+      for(let i=0; i<=300; i++){
+        const x = pL + (i/300)*pW, ph = (i/300)*Math.PI*4;
+        const v = Math.min(vMaxPos, Math.max(vMaxNeg, av * vin * Math.sin(ph)));
+        const y = yOf(v);
+        i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+
+      $('vizReadout').innerHTML = `<span>CH1 V_in: <b>${fmt(vin,2)} Vpk</b></span><span>CH2 V_out: <b>${clipped?'CLIPPED at '+fmt(vMaxPos,1)+'V':fmt(vOutIdeal,2)+' Vpk'}</b></span><span>Z_in: <b>${cfg==='inv'?fmt(rin,1)+' kΩ':'High (>1 MΩ)'}</b></span>`;
+      $('resTbl').innerHTML = `<thead><tr><th>Metric</th><th class="n">Value</th></tr></thead><tbody>
+        <tr><td>Closed-Loop Gain (A_v)</td><td class="n">${fmt(av,3)} V/V (${fmt(avDb,2)} dB)</td></tr>
+        <tr><td>Output Swing Limits</td><td class="n">+${fmt(vMaxPos,2)} V / ${fmt(vMaxNeg,2)} V</td></tr>
+        <tr><td>Unclipped Output Peak</td><td class="n">${fmt(vOutIdeal,2)} Vpk</td></tr>
+        <tr><td>Max Linear Input Amplitude</td><td class="n">${fmt(maxVinLinear,3)} Vpk</td></tr>
+      </tbody>`;
+      $('flags').innerHTML = clipped
+        ? `<li class="bad">Output waveform is flat-top clipped against the ±${fmt(vMaxPos,1)} V headroom rails. Reduce gain (R_f/R_in), reduce V_in, or raise ±Vcc.</li>`
+        : `<li class="info">Amplifier operates cleanly in the linear region with ${fmt((1 - vOutIdeal/Math.min(vMaxPos,Math.abs(vMaxNeg)))*100,1)}% output headroom remaining.</li>`;
+      $('formula').innerHTML = `<div>A_v = ${cfg==='inv'?'−Rf / Rin = −'+rf+' / '+rin:'1 + Rf / Rin = 1 + '+rf+' / '+rin} = ${fmt(av,2)} V/V   |   V_out = A_v · V_in = ${fmt(av*vin,2)} Vpk</div>`;
+    }
+    $('vinSlide').addEventListener('input', e => { $('vin').value = e.target.value; calc(); });
+    initShell('opamp-scope', {cfg:'inv', rin:10, rf:100, vp:12, vm:-12, headr:1.5, vin:1.5}, calc);
+    
+</script>
+<script id="iph-communication-integration">
+(function(){
+ try{document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme||'light';}catch(e){}
+ const logo=document.querySelector('.tb-co img.logo');
+ if(logo&&!logo.getAttribute('src')){logo.src='../assets/4.png';logo.alt='InhinyeroPH';logo.hidden=false;}
+ document.querySelectorAll('.bar-left a[href="index.html"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+   event.preventDefault();
+   try{parent.location.hash='calculators';}catch(e){location.hash='calculators';}
+  });
+ });
+})();
+</script>
+</body>
+</html>

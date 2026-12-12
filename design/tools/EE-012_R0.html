@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-theme="light">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script>
+<script>window.IPH_TOOL={"id": "hvie", "name": "HV Motor Efficiency Classification (IE-Code)", "slug": "hv-motor-efficiency", "categoryName": "Codes & reference"};</script>
+<script src="../assets/2.js"></script>
+<script src="../assets/6.js"></script>
+<script src="../assets/8.js"></script>
+<script src="../assets/20.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/19.js"></script>
+<script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="../assets/21.js";</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>HV Motor Efficiency Classification (IE-Code) | Engineering Tools</title>
+
+
+<style>
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. */
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#b5652b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#b5652b;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#e08a4c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#18364F; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#e08a4c; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-foot{display:contents}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+fieldset{align-content:start}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+.fv{display:inline-block;min-width:46px;text-align:right;padding:1px 6px;border-radius:3px}
+.fv.lo{background:var(--warn-bg);color:var(--warn)}
+.fv.hi{background:var(--ok-bg);color:var(--ok)}
+.src{color:var(--ink-2);font-size:11px}
+
+/* result */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.fails{display:flex;flex-wrap:wrap;gap:3px}
+#schedTbl td:first-child,#schedTbl td:nth-child(5),#schedTbl td:nth-child(4){white-space:nowrap}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+.ins-tag{display:inline-block;font:700 10.5px var(--f-body);letter-spacing:.05em;color:#FFFFFF;padding:2px 7px;border-radius:3px}
+
+/* size table */
+#sizeTbl tr.sel td{background:var(--sel);font-weight:600}
+#sizeTbl tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+#sizeTbl tr.na td{color:var(--ink-2)}
+#sizeTbl td.bad{color:var(--bad);font-weight:600}
+#sizeTbl td.ok{color:var(--ok)}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.signoff{display:grid;gap:6px}
+.f .ro .nx{font:500 11px var(--f-body);color:var(--ink-2);margin-left:8px}
+.lnkbtn{border:0;background:none;padding:0;font-size:11.5px;color:var(--copper);text-decoration:underline;cursor:pointer}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.selbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:end}
+.selbar .f{min-width:200px}
+.selhint{font-size:12px;color:var(--ink-2);padding-bottom:6px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.subh button{padding:3px 10px;font-size:11px}
+#sizeTbl tr.xtra{display:none}
+#sizeTbl.all tr.xtra{display:table-row}
+.peline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:6px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.peline .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.peline .pe-f{font-size:12px}
+.peline .pe-sel{font:700 15px var(--f-display);font-stretch:85%;color:var(--ink)}
+.peline .pe-man{font-size:11px;color:var(--copper);font-weight:600}
+.peline .pe-sel.bad{color:var(--bad)}
+.kpi .v.bad{color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.chain .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-right:4px}
+.chain .lk{display:grid;padding:3px 9px;border-radius:4px;border:1px solid var(--rule);min-width:0}
+.chain .lk small{font-size:9.5px;color:var(--ink-2);white-space:nowrap}
+.chain .lk b{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums}
+.chain .lk.ok{background:var(--ok-bg);border-color:transparent}.chain .lk.ok b{color:var(--ok)}
+.chain .lk.bad{background:var(--bad-bg);border-color:transparent}.chain .lk.bad b{color:var(--bad)}
+.chain .lk.warn{background:var(--warn-bg);border-color:transparent}.chain .lk.warn b{color:var(--warn)}
+.chain i{font-style:normal;font:700 15px var(--f-mono);color:var(--ink-2)}
+.chain .chip{margin-left:auto}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#FFFFFF;font-size:11px;text-align:center}
+.wrap.wide{max-width:1400px}
+.tagrow{display:flex;gap:6px;min-width:0}
+.tagrow select{flex:1 1 120px;min-width:0}
+.tagedit{display:flex;gap:6px;margin-top:6px;min-width:0}
+.tagedit input{flex:1 1 120px;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--copper);border-radius:4px;padding:5px 7px}
+.tagedit button{padding:4px 10px;white-space:nowrap}
+.tagmsg{font-size:11.5px;color:var(--bad);margin-top:3px}
+.tagrow button{padding:4px 10px;white-space:nowrap}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+.tb-meta .v span{font-size:12px}
+#schedTbl{font-size:11.5px}
+#schedTbl th{white-space:normal;vertical-align:bottom;font-size:10px}
+#schedTbl td{vertical-align:top}
+#schedTbl th,#schedTbl td{border:1px solid var(--rule)}
+#schedTbl thead th{border-bottom:1.5px solid var(--ink);background:var(--field)}
+#schedTbl th.grp{border-bottom:1px solid var(--rule)}
+#schedTbl td.n,#schedTbl td.nw{white-space:nowrap}
+#schedTbl td .src{white-space:normal}
+#schedTbl .fx{display:block;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+#schedTbl .fx.lo{color:var(--warn)}
+#schedTbl td .src{display:block;font-size:10px;line-height:1.25}
+#schedTbl tr.cur td{background:var(--sel)}
+#schedTbl th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+button.lnk{border:0;background:none;padding:0;font:700 12px var(--f-body);color:var(--navy);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+:root[data-theme="dark"] button.lnk{color:var(--copper)}
+.sched-notes{display:grid;gap:4px}
+.defs{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:12px}
+.defs dt{font:700 12px var(--f-mono);color:var(--copper)}
+.defs dd{margin:0;color:var(--ink-2)}
+ol.notes{padding-left:20px}
+#schedTbl .cable{font-weight:700;white-space:nowrap}
+#schedTbl tr.fail td{background:var(--bad-bg)}
+#schedTbl tr.fail td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+#schedTbl .cable.bad,#schedTbl td.badc .fx{color:var(--bad);font-weight:700}
+#schedTbl .lim{display:block;font-size:10px;white-space:nowrap}
+#schedTbl .lim.ok{color:var(--ok)}#schedTbl .lim.bad{color:var(--bad);font-weight:700}
+#schedTbl td.act{white-space:nowrap}
+#schedTbl td.act button{padding:3px 9px;font-size:11px}
+#schedTbl td.act button.ed{border-color:var(--navy);color:var(--navy)}
+:root[data-theme="dark"] #schedTbl td.act button.ed{color:var(--ink)}
+.dbbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.dbbar .f{min-width:150px;flex:1 1 150px}
+.dbbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dbadd{border:1.5px solid var(--copper);border-radius:6px;padding:10px 12px;display:grid;gap:8px;background:var(--copper-soft)}
+.dbform{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 10px}
+.dbgrp-h{font:700 13px var(--f-display);font-stretch:85%;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin:6px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dbsec-h{font:700 15px var(--f-display);font-stretch:85%;text-transform:uppercase;color:var(--copper);border-bottom:2px solid var(--copper);padding-bottom:2px;margin-top:8px}
+table.dbt{font-size:11.5px}
+table.dbt td,table.dbt th{padding:3px 6px}
+table.dbt th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+table.dbt td input{width:68px;font:500 11.5px var(--f-mono);padding:2px 4px;border:1px solid var(--copper);border-radius:3px;background:var(--paper);color:var(--ink)}
+table.dbt tr.ed td{background:var(--warn-bg)}
+table.dbt tr.ad td{background:var(--sel)}
+table.dbt tr.editing td{background:var(--copper-soft)}
+table.dbt td.act{white-space:nowrap}
+table.dbt td.act button{padding:2px 8px;font-size:11px}
+.mto td,.mto th{white-space:nowrap}
+.mto td.desc{white-space:normal;min-width:220px}
+.mto td.mto-sub{font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--copper);padding-top:10px}
+.ins-tag.pe-tag{background:#2e8b3e}
+.mto tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
+.mto tr.fail td{background:var(--bad-bg)}
+.bkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 16px;align-items:start}
+.chip.nv{background:var(--navy);color:var(--navy-ink)}
+.empty{padding:18px;border:1.5px dashed var(--rule);color:var(--ink-2);text-align:center;font-size:12.5px}
+td .del{padding:2px 8px;font-size:11px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:620px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  fieldset{grid-template-columns:1fr 1fr}
+  .desig{font-size:20px}
+  .sig{grid-template-columns:1fr}
+  .sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+/* ---------- PRINT: A4, colour exact, light tokens forced ---------- */
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+    --navy:#344B70; --copper:#b5652b; --copper-soft:#FFFFFF;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#b5652b; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#FFFFFF}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,td .del,th.del{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:10px}
+  .pb{break-before:page}
+  .res-label,#szSub,#schedSub,.sched-nh,.sched-nl{display:none!important}
+  .peline{padding:2px 8px;gap:2px 8px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .peline .src{font-size:6.8pt}
+  #calcSheet.sheet{gap:5px}
+  #calcSheet section{gap:3px}
+  .kpi{padding:2px 8px}
+  .res-head{padding:5px 12px 4px}
+  fieldset{padding:2px 8px 4px}
+  .peline .pe-f{font-size:7.8pt}
+  .peline .pe-sel{font-size:9.5pt}
+  .peline .lbl{font-size:6.5pt}
+  table.dbt{font-size:8pt}
+  table.dbt td,table.dbt th{padding:2px 4px}
+  table.dbt tr.ed td,table.dbt tr.ad td{background:transparent}
+  .dbgrp-h{font-size:9pt;break-after:avoid}
+  table.dbt{break-inside:auto}
+  table.dbt tr{break-inside:avoid}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  .chain{padding:3px 8px;gap:3px 6px}
+  .chain .lk{padding:1px 6px}
+  .chain .lk small{font-size:6.5pt}
+  .chain .lk b{font-size:8.5pt}
+  .chain .lbl{font-size:6.5pt}
+  .tb-co .co{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  #schedTbl .lim{font-size:7pt}
+  .tb-f span{font-size:8.6pt}
+  #schedTbl{font-size:6.6pt;table-layout:auto}
+  #schedTbl th{font-size:5.8pt;padding:2px 2px;letter-spacing:0}
+  #schedTbl td{padding:2px 2px}
+  #schedTbl td .src,#schedTbl .lim{font-size:5.5pt}
+  #schedTbl .ins-tag{font-size:5.6pt;padding:0 3px}
+  #schedSheet .tblwrap,#mtoSheet .tblwrap{overflow:visible}
+  table.mto{font-size:7.5pt}
+  table.mto td,table.mto th{padding:2px 4px}
+  .defs{font-size:7pt}.defs dt{font-size:7pt}
+  table.dbt{font-size:7pt}
+  .defs{font-size:8.5pt}.defs dt{font-size:8.5pt}
+  #schedTbl tr.cur td{background:transparent}
+  button.lnk{font-size:7pt;color:var(--ink);text-decoration:none}
+  #sizeTbl tr.xtra,#sizeTbl.all tr.xtra{display:none!important}
+  #sizeTbl{font-size:7.8pt}
+  .subh b{font-size:7.8pt}
+  .subh span{font-size:7.5pt}
+  .notes{font-size:8.5pt;gap:3px}
+  .nb-head{font-size:8pt}
+  .screen-only{display:none!important}
+  section,fieldset,.result,.tb,tr,.sig{break-inside:avoid}
+  #calcSheet section.selsec{break-inside:auto}
+  #calcSheet section.selsec .flags li,#calcSheet section.selsec .tblwrap{break-inside:avoid}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:1px 0;appearance:none;-webkit-appearance:none;font-size:9pt}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:3px 5px}
+  .groups{grid-template-columns:1fr 1fr;gap:8px}
+  fieldset{padding:5px 8px 7px;gap:3px 8px}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  .f input,.f select{font-size:8.6pt;padding:0}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .groups{gap:6px}
+  .gcol{gap:6px}
+  section{gap:6px}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input{font-size:15pt}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input{font-size:8.6pt}
+  .res-head{padding:8px 12px 6px}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:5px 8px}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}
+  .flags li{padding:2px 6px;font-size:7.2pt;line-height:1.3}
+  .print-note{font-size:7pt!important}
+  .f input,.f select{line-height:1.25}
+  #schedTbl td{font-size:8.5pt}
+  .desig{font-size:17pt}
+  .kpi .v{font-size:12pt}
+  .sh{padding:4px 8px}
+  .sh b{font-size:11pt}
+  .formula{font-size:7.6pt;padding:5px 8px;gap:1px}
+  .sig div{padding:4px 8px 18px;font-size:7pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  .sheet{gap:7px}
+  section{gap:4px}
+  td,th{padding:2px 5px}
+  #drTbl{font-size:7.9pt}
+  #drTbl td,#drTbl th{white-space:nowrap}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .tb-main{padding:6px 12px;gap:2px}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .s{font-size:7pt}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .res-label{font-size:7pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+
+/* ---------- shared additions ---------- */
+.legend-note{margin:0;font-size:11.5px;color:var(--ink-2)}
+.result.info{border-color:var(--navy);background:var(--field)}
+.result.info .stamp{color:var(--ink-2)}
+.result.warn{border-color:var(--warn);background:var(--warn-bg)}
+.result.warn .stamp{color:var(--warn)}
+.fig{border:1px solid var(--rule);background:var(--paper);padding:8px}
+.fig svg{display:block;width:100%;height:auto}
+.fig text{font-family:var(--f-body);fill:var(--ink)}
+.fig .mut{fill:var(--ink-2)}
+.figcap{font-size:11px;color:var(--ink-2);margin-top:4px}
+td.ok,span.ok{color:var(--ok);font-weight:600}td.bad,span.bad{color:var(--bad);font-weight:600}
+tr.sel td{background:var(--sel);font-weight:600}
+tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+tr.failrow td{background:var(--bad-bg)}
+td input,td select{font:500 12px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:3px 5px;min-width:0;width:100%}
+td input[type=number]{font-family:var(--f-mono)}
+td.act{white-space:nowrap;width:1%}
+td.act button{padding:3px 9px;font-size:11px}
+.rowbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rowbtns button{padding:4px 10px;font-size:11.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+@media print{.legend-note,.figcap{font-size:7.5pt}.two{gap:8px}td input,td select{border:0;background:transparent;padding:0;font-size:8.3pt;appearance:none;-webkit-appearance:none}tr.sel td{font-weight:600}}
+
+
+.cls-tag{display:inline-block;font:700 10.5px var(--f-body);letter-spacing:.05em;color:#FFFFFF;padding:2px 7px;border-radius:3px;background:var(--navy)}
+.cls-tag.IE1{background:#8a6d3b}.cls-tag.IE2{background:#596579}.cls-tag.IE3{background:#2f6fb0}.cls-tag.IE4{background:#1d7a46}
+#clsTbl td{white-space:nowrap}#clsTbl th{white-space:normal;vertical-align:bottom}
+table.dbt tr.cur td{background:var(--sel);font-weight:600}
+
+</style>
+<style id="sizecalc-theme-match">@media screen{html:root{--ground:#FFFFFF;--paper:#FFFFFF;--ink:#344B70;--ink-2:#596579;--rule:#E5E7EB;--field:#FFFFFF;--navy:#344B70;--copper:#344B70;--copper-soft:#DCE8F8;--f-display:"Segoe UI",system-ui,sans-serif;--f-body:"Segoe UI",system-ui,sans-serif;--f-mono:Consolas,monospace;color-scheme:light}html:root[data-theme="dark"]{--ground:#121618;--paper:#1A1F22;--ink:#F1F4F5;--ink-2:#C2CBD0;--rule:#2F383D;--field:#242B2F;--navy:#242B2F;--copper:#2BB8AF;--copper-soft:#12302F;color-scheme:dark}body{background:var(--ground);color:var(--ink)}.wrap{max-width:1280px}.sheet{border-radius:12px;box-shadow:0 8px 24px #00000012}.sh{border-radius:6px}.f input,.f select,button{border-radius:8px}.bar.noprint,.tabs.noprint,.sizecalc-tool-header{display:none!important}fieldset{border-radius:10px}.tb{border-radius:8px;overflow:hidden}h1{font-stretch:normal}} </style><link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a><div class="iph-tool-label">HV Motor Efficiency Classification (IE-Code)</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details><button class="iph-theme" type="button" aria-label="Switch color theme">◐</button></div></div>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint"></div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnPdf" class="pri" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View"><button type="button" role="tab" id="tab_calc" aria-selected="true">Classification sheet</button><button type="button" role="tab" id="tab_ref" aria-selected="false">Reference efficiency tables</button></div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+<!--title:HV Motor Efficiency Classification (IE-Code)-->
+<!--tab:calc:Classification sheet-->
+<!--tab:ref:Reference efficiency tables-->
+
+  <article class="sheet" id="calcSheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main"><div class="eyebrow">Calculation sheet · IE code of high-voltage motors</div><h1>HV Motor Efficiency Classification (IE-Code)</h1></div>
+      <div class="tb-meta"><label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div><label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-E-xxx-xxx"></div><label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div><label for="t_date">Date</label><div class="v"><input id="t_date"></div><label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div></div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div><div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div><div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div><div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+    <section>
+      <div class="sh"><b>1 · Motor data</b><span>Design inputs</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset><legend>Motor</legend>
+            <div class="f"><label for="tag">Motor tag</label><input id="tag" data-f placeholder="e.g. PM-101A"></div>
+            <div class="f"><label for="desc">Service</label><input id="desc" data-f placeholder="e.g. Crude transfer pump"></div>
+          </fieldset>
+          <fieldset><legend>Rating</legend>
+            <div class="f"><label for="kw">Rated power (kW)</label><input id="kw" data-f type="number" step="any" min="1"></div>
+            <div class="f"><label for="kv">Rated voltage (kV)</label><input id="kv" data-f type="number" step="0.1" min="0.1"></div>
+            <div class="f"><label for="poles">Poles</label><select id="poles" data-f><option value="2">2-pole</option><option value="4">4-pole</option><option value="6">6-pole</option></select></div>
+            <div class="f"><label for="hz">Rated frequency</label><select id="hz" data-f><option value="50">50 Hz</option><option value="60">60 Hz</option></select></div>
+            <div class="f"><label>Synchronous speed</label><div class="ro" id="rpmOut"></div></div>
+            <div class="f"><label>Reference table row</label><div class="ro" id="rowOut"></div></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset><legend>Technology factors</legend>
+            <div class="f wide"><label for="ic">Method of cooling (IC class)</label><select id="ic" data-f><option value="a">IC01 or IC81W · open / water-jacket cooled</option><option value="b">IC411 · surface cooled, shaft-mounted fan</option><option value="c">IC511 or IC611 · forced air / air-to-air heat exchanger</option></select></div>
+            <div class="f"><label for="lrc">Locked-rotor current ratio I<sub>l</sub>/I<sub>N</sub></label><input id="lrc" data-f type="number" step="0.1" min="0"></div>
+            <div class="f"><label>Factors c<sub>U</sub> · c<sub>C</sub> · c<sub>S</sub></label><div class="ro" id="facOut"></div></div>
+          </fieldset>
+          <fieldset><legend>Requirement &amp; datasheet</legend>
+            <div class="f"><label for="req">Required class</label><select id="req" data-f><option>IE1</option><option>IE2</option><option>IE3</option><option>IE4</option></select></div>
+            <div class="f"><label for="act">Actual rated efficiency (%)</label><input id="act" data-f type="number" step="0.01" min="1" max="99.99" placeholder="optional"></div>
+            <div class="f"><label for="pf">Power factor</label><input id="pf" data-f type="number" step="0.01" min="0.1" max="1" placeholder="optional"></div>
+            <div class="f"><label>Full-load current</label><div class="ro" id="flcOut"></div></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="sh"><b>2 · Efficiency class limits</b><span id="clsSub"></span></div>
+      <div class="tblwrap"><table id="clsTbl"></table></div>
+    </section>
+    <section class="selsec">
+      <div class="sh"><b>3 · Result</b><span id="resSub"></span></div>
+      <div id="result"></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+    <div class="signoff"><div class="foot"><span class="footDoc"></span></div></div>
+    <section class="screen-only">
+      <div class="sh"><b>4 · Method &amp; basis</b><span>IEC 60034-30-3:2024</span></div>
+      <div class="formula">
+        <div>η<sub>N</sub> = c<sub>U</sub> · c<sub>C</sub> / [1 + c<sub>S</sub> · (1/η<sub>ref</sub> − 1)], rounded to 0.1 %</div>
+        <div>η<sub>ref</sub>: reference efficiency for the frequency, pole count, rated power and IE class</div>
+        <div>P<sub>in</sub> = P<sub>N</sub> / η;  losses = P<sub>in</sub> − P<sub>N</sub>;  I<sub>N</sub> = P<sub>in</sub> / (√3 · U · cos φ)</div>
+      </div>
+      <div class="two">
+        <div class="tblwrap"><table class="dbt"><thead><tr><th>Rated voltage U<sub>N</sub></th><th class="n">c<sub>U</sub></th></tr></thead><tbody>
+          <tr><td>Below 3 kV</td><td class="n">1.003</td></tr><tr><td>3 kV to below 5 kV</td><td class="n">1.000</td></tr><tr><td>5 kV to below 7 kV</td><td class="n">0.995</td></tr><tr><td>7 kV to below 10.5 kV</td><td class="n">0.992</td></tr><tr><td>10.5 kV to 11 kV</td><td class="n">0.985</td></tr></tbody></table></div>
+        <div style="display:grid;gap:10px"><div class="tblwrap"><table class="dbt"><thead><tr><th>Cooling (Table 9)</th><th class="n">c<sub>C</sub></th></tr></thead><tbody>
+          <tr><td>IC01 or IC81W</td><td class="n">0.996</td></tr><tr><td>IC411</td><td class="n">1.000</td></tr><tr><td>IC511 or IC611</td><td class="n">0.990</td></tr></tbody></table></div>
+        <div class="tblwrap"><table class="dbt"><thead><tr><th>I<sub>l</sub>/I<sub>N</sub> (Table 10)</th><th class="n">c<sub>S</sub></th></tr></thead><tbody>
+          <tr><td>4.5 to 5.0</td><td class="n">1.10</td></tr><tr><td>Above 5.0 to 5.5</td><td class="n">1.05</td></tr><tr><td>Above 5.5 to 6.5</td><td class="n">1.00</td></tr><tr><td>Above 6.5</td><td class="n">0.95</td></tr></tbody></table></div></div>
+      </div>
+      <ul class="notes">
+        <li><b>Scope:</b> three-phase high-voltage cage induction motors, rated voltage above 1000 V up to 11 kV, 200 kW to 2000 kW, 2, 4 or 6 poles, direct-on-line start, locked-rotor current ratio of at least 4.5.</li>
+        <li><b>Reference efficiency:</b> read from the table for a tabulated rating. Between two tabulated ratings, a rating at or above the midpoint takes the higher row and a rating below it takes the lower row. Outside 200 kW to 2000 kW the nearest end row is used and the result is indicative only.</li>
+        <li><b>Locked-rotor current ratio:</b> the value before any IEC or agreed tolerance is applied.</li>
+        <li><b>Compliance:</b> the actual rated efficiency (by test to IEC 60034-2-1) meets a class when it is at or above that class's nominal efficiency η<sub>N</sub>. The achieved class is the highest class met.</li>
+        <li><b>Tolerance:</b> "minimum with tolerance" applies the IEC 60034-1 tolerance of −10 % of (1 − η) for motors above 150 kW to η<sub>N</sub>. It is the lowest efficiency a single tested motor may show, not a second limit for the datasheet value.</li>
+        <li><b>Data check:</b> reference efficiencies and factors were taken from the VoltCal HV motor efficiency calculator, which cites IEC 60034-30-3:2024. Verify against the published standard before use in a deliverable.</li>
+      </ul>
+    </section>
+  </article>
+  <article class="sheet" id="refSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main"><div class="eyebrow">Reference tables · IE code of high-voltage motors</div><h1>HV Motor Reference Efficiencies</h1></div>
+      <div class="tb-meta"><label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div><label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div><label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div><label>Date</label><div class="v"><span class="mono" data-m="date"></span></div><label>Status</label><div class="v"><span class="" data-m="status"></span></div></div>
+      <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div><div class="tb-f"><label>Checked</label><span data-m="chk"></span></div><div class="tb-f"><label>Approved</label><span data-m="appr"></span></div><div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+    <section>
+      <div class="sh"><b>Reference efficiency η<sub>ref</sub> (%)</b><span id="refSub"></span></div>
+      <div class="dbbar noprint">
+        <div class="f"><label for="rfHz">Rated frequency</label><select id="rfHz" data-f><option value="50">50 Hz</option><option value="60">60 Hz</option></select></div>
+        <div class="f"><label for="rfP">Poles</label><select id="rfP" data-f><option value="2">2-pole</option><option value="4">4-pole</option><option value="6">6-pole</option></select></div>
+        <div class="f"><label for="rfV">Show</label><select id="rfV" data-f><option value="ref">Reference efficiency</option><option value="nom">Nominal efficiency for this motor's factors</option></select></div>
+      </div>
+      <div class="tblwrap"><table class="dbt" id="refTbl"></table></div>
+      <p class="legend-note" id="refNote"></p>
+    </section>
+    <div class="foot"><span class="footDoc"></span></div>
+  </article>
+
+</div>
+<style id="pageStyle"></style>
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+<script>
+/* ---------- shared helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const num=x=>{const n=parseFloat(x);return isFinite(n)?n:NaN};
+const fx=(v,d=2)=>isFinite(v)?Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const sg=(v,n=3)=>{if(!isFinite(v))return '–';if(v===0)return '0';const a=Math.abs(v);const d=Math.max(0,n-1-Math.floor(Math.log10(a)));return fx(v,Math.min(d,8))};
+const chip=(cls,t)=>`<span class="chip ${cls}">${esc(t)}</span>`;
+const kpi=(k,v,s,bad)=>`<div class="kpi"><span class="k">${k}</span><span class="v${bad?' bad':''}">${v}</span>${s?`<span class="s">${s}</span>`:''}</div>`;
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const META=['t_proj','t_co','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const EX_META={t_proj:'',t_co:'',t_doc:'',t_rev:'A',t_date:today,t_status:'Issued for Review',t_prep:'JRB',t_chk:'',t_appr:'',t_disc:'Electrical'};
+let framed=false;
+let V={}, tab='calc';
+let tt; function toast(t){$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2600)}
+function flagList(id,arr){$(id).innerHTML=arr.map(f=>`<li class="${f[0]==='i'?'info':''}">${f[1]}</li>`).join('')}
+
+const CFG={key:'iph-hvie',title:'HV motor efficiency classification',file:'HV-Motor-Efficiency',tabs:{calc:'calcSheet',ref:'refSheet'},
+  hints:{calc:'Enter the motor rating and technology factors; limits update as you type. Inputs are kept in this browser.',ref:'Reference efficiencies used by the classification.'}};
+const EX={tag:'PM-101A',desc:'Crude transfer pump',kw:'850',kv:'6',poles:'4',hz:'50',ic:'a',lrc:'6.7',req:'IE3',act:'95.5',pf:'0.88',rfHz:'50',rfP:'4',rfV:'ref'};
+const KW=[200,220,250,280,315,355,400,450,500,560,630,710,800,900,1000,1120,1250,1400,1600,1800,2000];
+const CLS=['IE1','IE2','IE3','IE4'], CNAME={IE1:'Standard',IE2:'High',IE3:'Premium',IE4:'Super premium'};
+const D={
+ '50-2':[[90.65,90.91,91.18,91.46,91.79,92.12,92.39,92.67,92.94,93.22,93.49,93.71,93.92,94.08,94.23,94.41,94.59,94.76,94.95,95.08,95.22],[91.79,92.03,92.27,92.52,92.81,93.11,93.36,93.6,93.85,94.09,94.34,94.53,94.73,94.87,95,95.17,95.33,95.48,95.64,95.77,95.89],[92.79,93,93.22,93.44,93.7,93.97,94.2,94.42,94.64,94.86,95.08,95.25,95.43,95.56,95.68,95.83,95.97,96.11,96.25,96.36,96.47],[93.67,93.86,94.06,94.26,94.49,94.73,94.93,95.13,95.32,95.52,95.72,95.88,96.04,96.16,96.26,96.4,96.53,96.65,96.78,96.88,96.98]],
+ '50-4':[[90.88,91.14,91.41,91.68,92,92.32,92.59,92.86,93.13,93.4,93.67,93.88,94.09,94.24,94.39,94.57,94.74,94.91,95.09,95.22,95.36],[92,92.23,92.47,92.71,93,93.29,93.53,93.77,94.01,94.25,94.49,94.68,94.87,95.01,95.14,95.31,95.46,95.61,95.77,95.89,96.01],[92.97,93.18,93.39,93.61,93.87,94.13,94.35,94.57,94.77,94.99,95.21,95.38,95.55,95.68,95.8,95.95,96.08,96.22,96.36,96.47,96.58],[93.83,94.02,94.21,94.4,94.63,94.87,95.06,95.26,95.44,95.64,95.84,95.99,96.15,96.26,96.37,96.51,96.63,96.75,96.88,96.98,97.07]],
+ '50-6':[[90.57,90.83,91.11,91.38,91.72,92.05,92.33,92.6,92.88,93.16,93.43,93.65,93.87,94.03,94.17,94.36,94.54,94.7,94.9,95.04,95.18],[91.72,91.96,92.21,92.45,92.75,93.05,93.3,93.54,93.79,94.04,94.29,94.48,94.68,94.82,94.95,95.13,95.28,95.44,95.6,95.73,95.85],[92.73,92.94,93.16,93.38,93.65,93.92,94.15,94.37,94.59,94.81,95.03,95.21,95.38,95.51,95.63,95.79,95.93,96.07,96.22,96.33,96.44],[93.62,93.81,94.01,94.21,94.45,94.68,94.88,95.09,95.28,95.48,95.68,95.84,96,96.12,96.23,96.37,96.49,96.62,96.75,96.85,96.95]],
+ '60-2':[[90.73,90.96,91.18,91.41,91.64,91.98,92.32,92.61,92.89,93.18,93.4,93.63,93.8,93.92,93.98,94.01,94.04,94.08,94.1,94.12,94.15],[91.9,92.1,92.3,92.5,92.7,93,93.3,93.55,93.8,94.05,94.25,94.45,94.6,94.7,94.75,94.78,94.81,94.84,94.86,94.88,94.9],[92.93,93.11,93.28,93.46,93.63,93.9,94.16,94.38,94.6,94.81,94.99,95.16,95.3,95.38,95.43,95.45,95.48,95.5,95.52,95.54,95.56],[93.83,93.99,94.14,94.3,94.45,94.68,94.91,95.1,95.29,95.48,95.64,95.79,95.9,95.98,96.02,96.04,96.06,96.08,96.1,96.11,96.13]],
+ '60-4':[[91.52,91.64,91.75,91.87,92.04,92.21,92.38,92.55,92.72,92.95,93.12,93.23,93.35,93.4,93.44,93.46,93.48,93.51,93.53,93.55,93.58],[92.6,92.7,92.8,92.9,93.05,93.2,93.35,93.5,93.65,93.85,94,94.1,94.2,94.25,94.28,94.3,94.32,94.34,94.36,94.38,94.4],[93.54,93.63,93.72,93.81,93.94,94.07,94.2,94.33,94.47,94.64,94.77,94.86,94.95,94.99,95.02,95.03,95.05,95.07,95.09,95.1,95.12],[94.37,94.45,94.53,94.6,94.72,94.83,94.95,95.06,95.18,95.33,95.44,95.52,95.6,95.64,95.66,95.67,95.69,95.7,95.72,95.73,95.75]],
+ '60-6':[[91.3,91.41,91.53,91.65,91.82,92,92.17,92.35,92.52,92.76,92.93,93.05,93.17,93.22,93.26,93.28,93.31,93.33,93.35,93.38,93.4],[92.4,92.5,92.61,92.71,92.86,93.02,93.17,93.32,93.48,93.68,93.84,93.94,94.04,94.09,94.12,94.14,94.16,94.19,94.21,94.23,94.25],[93.37,93.46,93.55,93.64,93.77,93.91,94.04,94.18,94.31,94.49,94.63,94.72,94.81,94.85,94.88,94.9,94.92,94.93,94.95,94.97,94.99],[94.22,94.3,94.38,94.46,94.57,94.69,94.81,94.93,95.05,95.2,95.32,95.4,95.48,95.52,95.54,95.55,95.57,95.59,95.6,95.62,95.63]]};
+const CC={a:0.996,b:1,c:0.99};
+const cU=u=>u<3?1.003:u<5?1:u<7?0.995:u<10.5?0.992:0.985;
+const cS=r=>r>6.5?0.95:r>5.5?1:r>5?1.05:1.1;
+function rowIdx(kw){ if(kw<=KW[0])return 0; if(kw>=KW[KW.length-1])return KW.length-1; for(let i=0;i<KW.length-1;i++){ if(kw===KW[i])return i; if(kw>KW[i]&&kw<KW[i+1])return kw>=(KW[i]+KW[i+1])/2?i+1:i; } return KW.length-1; }
+const nomEff=(ref,cu,cc,cs)=>{const s=ref/100;const a=1+cs*(1/s-1);return Math.round(cu*cc/a*1000)/10};
+function calc(v){
+  const kw=num(v.kw),kv=num(v.kv),lrc=num(v.lrc),act=num(v.act),pf=num(v.pf);
+  const o={kw,kv,lrc,act,pf,ok:kw>0&&kv>0&&lrc>0}; if(!o.ok)return o;
+  o.cu=cU(kv); o.cc=CC[v.ic]; o.cs=cS(lrc); o.i=rowIdx(kw); o.rowKw=KW[o.i];
+  o.cls=CLS.map((c,k)=>{const ref=D[v.hz+'-'+v.poles][k][o.i], nom=nomEff(ref,o.cu,o.cc,o.cs); return {c,ref,nom,tol:nom-0.1*(100-nom),meets:isFinite(act)?act>=nom:null}});
+  o.ach=null; if(isFinite(act)){o.ach='Below IE1'; o.cls.forEach(x=>{if(x.meets)o.ach=x.c})}
+  o.req=o.cls[CLS.indexOf(v.req)]; o.pass=isFinite(act)?act>=o.req.nom:null;
+  o.eta=isFinite(act)?act:o.req.nom; o.pin=kw/(o.eta/100); o.loss=o.pin-kw;
+  o.flc=isFinite(pf)&&pf>0?o.pin/(Math.sqrt(3)*kv*pf):NaN; o.rpm=120*num(v.hz)/num(v.poles);
+  return o;
+}
+function render(){
+  const v=V,o=calc(v);
+  if(!o.ok){['rpmOut','rowOut','facOut','flcOut'].forEach(i=>$(i).textContent='–');$('clsTbl').innerHTML='';$('clsSub').textContent='';$('resSub').textContent='';$('result').innerHTML='<div class="empty">Enter the rated power, rated voltage and locked-rotor current ratio.</div>';flagList('flags',[]);renderRef(null);return}
+  $('rpmOut').textContent=fx(o.rpm,0)+' rpm'; $('rowOut').textContent=fx(o.rowKw,0)+' kW'+(o.rowKw===o.kw?'':' (nearest)');
+  $('facOut').textContent=`${o.cu.toFixed(3)} · ${o.cc.toFixed(3)} · ${o.cs.toFixed(2)}`; $('flcOut').textContent=isFinite(o.flc)?fx(o.flc,1)+' A':'–';
+  $('clsSub').textContent=`${v.hz} Hz · ${v.poles}-pole · ${fx(o.kw,0)} kW · ${fx(o.kv,1)} kV`;
+  $('clsTbl').innerHTML=`<thead><tr><th>Class</th><th class="n">Reference η<sub>ref</sub> (%)</th><th class="n">Nominal η<sub>N</sub> (%)</th><th class="n">Minimum with tolerance (%)</th><th class="n">Losses at η<sub>N</sub> (kW)</th><th>${isFinite(o.act)?'Actual '+fx(o.act,2)+' %':'Actual'}</th></tr></thead><tbody>`+
+    o.cls.map(x=>`<tr class="${x.c===v.req?'sel':''}"><td><span class="cls-tag ${x.c}">${x.c}</span> ${CNAME[x.c]}${x.c===v.req?' · required':''}</td><td class="n">${fx(x.ref,2)}</td><td class="n">${fx(x.nom,1)}</td><td class="n">${fx(x.tol,2)}</td><td class="n">${fx(o.kw/(x.nom/100)-o.kw,1)}</td><td>${x.meets==null?chip('na','Not entered'):x.meets?chip('ok','Meets · +'+fx(o.act-x.nom,2)):chip('bad','Below · '+fx(o.act-x.nom,2))}</td></tr>`).join('')+'</tbody>';
+  const st=o.pass==null?'info':o.pass?'':'fail';
+  $('resSub').textContent=[v.tag,v.desc].filter(Boolean).join(' · ');
+  $('result').innerHTML=`<div class="result ${st}"><div class="res-head"><div><div class="res-label">Required class limit</div><div class="desig">${v.req} · η<sub>N</sub> ≥ ${fx(o.req.nom,1)} %<small>${fx(o.kw,0)} kW · ${fx(o.kv,1)} kV · ${v.poles}-pole · ${v.hz} Hz · ${fx(o.rpm,0)} rpm synchronous</small></div></div><div class="stamp">${o.pass==null?'LIMIT ONLY':o.pass?'COMPLIES':'BELOW LIMIT'}</div></div><div class="kpis">`+
+    kpi('Achieved class',o.ach?o.ach:'–',o.ach&&CNAME[o.ach]?CNAME[o.ach]:(o.ach?'':'enter actual efficiency'),o.pass===false)+
+    kpi('Margin to '+v.req,isFinite(o.act)?(o.act-o.req.nom>=0?'+':'')+fx(o.act-o.req.nom,2)+' pt':'–','actual minus limit',o.pass===false)+
+    kpi('Input power',fx(o.pin,1)+' kW','at η = '+fx(o.eta,2)+' %')+kpi('Losses',fx(o.loss,1)+' kW','at rated output')+kpi('Full-load current',isFinite(o.flc)?fx(o.flc,1)+' A':'–',isFinite(o.flc)?'at cos φ '+fx(o.pf,2):'enter power factor')+'</div></div>';
+  const F=[];
+  if(o.kw<200||o.kw>2000)F.push(['w',`Rated power ${fx(o.kw,0)} kW is outside the scope of 200 kW to 2000 kW. The reference efficiency is taken from the nearest end row and is indicative only.`]);
+  if(o.kv<=1||o.kv>11)F.push(['w',`Rated voltage ${fx(o.kv,1)} kV is outside the scope (above 1 kV, up to 11 kV).`+(o.kv<=1?' Low-voltage motors are classified under IEC 60034-30-1.':'')]);
+  if(o.lrc<4.5)F.push(['w',`Locked-rotor current ratio ${fx(o.lrc,1)} is below the scope minimum of 4.5; Table 10 does not cover it and c_S = 1.10 is assumed. Annex B of the standard gives an extended table that uses the average starting torque ratio.`]);
+  if(o.pass===false)F.push(['w',`Actual efficiency ${fx(o.act,2)} % is ${fx(o.req.nom-o.act,2)} points below the ${v.req} nominal efficiency. Achieved class: ${o.ach}.`]);
+  if(o.rowKw!==o.kw&&o.kw>=200&&o.kw<=2000)F.push(['i',`${fx(o.kw,0)} kW is not a tabulated rating; the ${fx(o.rowKw,0)} kW row is used (midpoint rule).`]);
+  F.push(['i',`Factors applied: c_U = ${o.cu.toFixed(3)} (voltage), c_C = ${o.cc.toFixed(3)} (cooling), c_S = ${o.cs.toFixed(2)} (starting current).`]);
+  flagList('flags',F); renderRef(o);
+}
+function renderRef(o){
+  const v=V, key=v.rfHz+'-'+v.rfP, nom=v.rfV==='nom'&&o&&o.ok, cur=o&&o.ok&&v.rfHz===v.hz&&v.rfP===v.poles?o.i:-1;
+  $('refSub').textContent=`${v.rfHz} Hz · ${v.rfP}-pole`+(nom?` · c_U ${o.cu.toFixed(3)}, c_C ${o.cc.toFixed(3)}, c_S ${o.cs.toFixed(2)}`:'');
+  $('refTbl').innerHTML='<thead><tr><th class="n">Rated power (kW)</th>'+CLS.map(c=>`<th class="n">${c}</th>`).join('')+'</tr></thead><tbody>'+KW.map((k,i)=>`<tr class="${i===cur?'cur':''}"><td class="n">${k}</td>`+CLS.map((c,j)=>{const r=D[key][j][i];return `<td class="n">${nom?fx(nomEff(r,o.cu,o.cc,o.cs),1):fx(r,2)}</td>`}).join('')+'</tr>').join('')+'</tbody>';
+  $('refNote').textContent=(nom?'Nominal efficiency η_N after applying this motor\'s voltage, cooling and starting-current factors.':'Reference efficiency before the voltage, cooling and starting-current factors are applied.')+(cur>=0?' The highlighted row is the one used on the classification sheet.':'');
+}
+
+/* ---------- state, tabs, title block ---------- */
+const LS=CFG.key+'-';
+function readAll(){document.querySelectorAll('[data-f]').forEach(e=>{V[e.id]=e.value})}
+function loadAll(v){document.querySelectorAll('[data-f]').forEach(e=>{if(v[e.id]!=null)e.value=v[e.id]})}
+function syncMeta(){
+  document.querySelectorAll('[data-m]').forEach(e=>e.textContent=$('t_'+e.dataset.m).value);
+  const fd=[$('t_doc').value,$('t_rev').value&&('Rev. '+$('t_rev').value),$('t_date').value].filter(Boolean).join(' · ')||CFG.title;
+  document.querySelectorAll('.footDoc').forEach(e=>e.textContent=fd);
+}
+function saveAll(){store.set(LS+'state',V);const mt={};META.forEach(k=>mt[k]=$(k).value);store.set(LS+'meta',mt)}
+function update(){readAll();syncMeta();try{render()}catch(err){console.error(err);toast('Check the inputs: a value could not be calculated.')}saveAll()}
+document.addEventListener('input',e=>{if(e.target.matches('[data-f],.tb input'))update()});
+document.addEventListener('change',e=>{if(e.target.matches('[data-f],.tb input'))update()});
+function setTab(tb){
+  if(!CFG.tabs[tb]) tb='calc'; tab=tb;
+  Object.entries(CFG.tabs).forEach(([k,id])=>{$(id).hidden=k!==tb;$('tab_'+k).setAttribute('aria-selected',String(k===tb))});
+  const land=(CFG.land||[]).includes(tb);
+  document.querySelector('.wrap').classList.toggle('wide',land);
+  $('pageStyle').textContent=land?'@page{size:A4 landscape;margin:8mm}':'';
+  $('hint').textContent=CFG.hints[tb]+(framed?' To print, open the downloaded .html file and press Print.':'');
+  try{localStorage.setItem(LS+'tab',tb)}catch(e){}
+  try{render()}catch(e){}
+}
+Object.keys(CFG.tabs).forEach(k=>$('tab_'+k).onclick=()=>setTab(k));
+
+/* ---------- logo (kept in this browser) ---------- */
+const LS_LOGO=LS+'logo';
+function applyLogo(src){
+  document.querySelectorAll('img.logo').forEach(i=>{i.src=src||window.SizeCalcBrand.src; i.hidden=false;});
+  document.querySelectorAll('.co-txt').forEach(e=>e.hidden=!!src);
+  document.querySelectorAll('.lg-rm').forEach(b=>b.hidden=!src);
+  document.querySelectorAll('.lg-up').forEach(b=>b.textContent=src?'Change logo':'Upload logo');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.lg-up')) $('logoFile').click();
+  if(e.target.closest('.lg-rm')){try{localStorage.removeItem(LS_LOGO)}catch(_){} applyLogo(null); toast('Engineering Tools logo restored');}
+});
+$('logoFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{const img=new Image();img.onload=()=>{
+      const k=Math.min(1,900/img.width,360/img.height), c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const url=c.toDataURL('image/png'); applyLogo(url);
+      try{localStorage.setItem(LS_LOGO,url)}catch(_){toast('Logo shown, but this browser could not keep it for next time.');return}
+      toast('Logo added');};
+    img.onerror=()=>toast('That file could not be read as an image. Use PNG, JPG, SVG or WebP.');
+    img.src=rd.result;};
+  rd.readAsDataURL(f);
+});
+applyLogo(null);
+try{const lg=localStorage.getItem(LS_LOGO); if(lg) applyLogo(lg); else if(window.parent!==window && window.parent.IPH_SUITE && window.parent.IPH_SUITE.getLogo) {const logo=window.parent.IPH_SUITE.getLogo(); if(logo&&logo.src)applyLogo(logo.src);}}catch(_){}
+
+/* ---------- export to PDF ---------- */
+const LIBS=['../assets/22.js','../assets/23.js'];
+function loadScript(u){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src===u))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+async function deliver(blob,name){
+  let dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads'); }catch(_){}
+  if(dl){ try{await dl.save({filename:name,data:blob}); toast('PDF saved');}catch(err){ toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here. Open the downloaded .html file to export.'); } return; }
+  if(!framed){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('PDF downloaded'); return; }
+  toast('PDF export is not available in this view. Open the downloaded .html file to export.');
+}
+const PGP={w:210,h:297,m:9,fmt:'a4',o:'portrait'}, PGL={w:297,h:210,m:8,fmt:'a4',o:'landscape'};
+async function capture(el,pg){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96);
+  const sc=Math.min(4,Math.floor(30000/W));
+  return window.html2canvas(el,{scale:sc,backgroundColor:'#FFFFFF',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(f.value||'');f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#344B70}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}td .pdfv{display:inline}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#FFFFFF!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+    }});
+}
+function addCanvas(pdf,canvas,pg,first,fit){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, pxPerMm=canvas.width/cw, sliceH=Math.floor(ch*pxPerMm);
+  if(fit&&canvas.height>sliceH&&canvas.height<=sliceH*1.25){
+    const k=sliceH/canvas.height, w=cw*k; if(!first) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(canvas,'PNG',pg.m+(cw-w)/2,pg.m,w,ch,undefined,'FAST'); return; }
+  for(let y=0,i=0;y<canvas.height;y+=sliceH,i++){
+    const h=Math.min(sliceH,canvas.height-y), c=document.createElement('canvas'); c.width=canvas.width; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#FFFFFF'; g.fillRect(0,0,c.width,h); g.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+    if(!(first&&i===0)) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(c,'PNG',pg.m,pg.m,cw,h/pxPerMm,undefined,'FAST');
+  }
+}
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function exportPdf(){
+  const btn=$('btnPdf'); if(btn.disabled) return; const lbl=btn.textContent; btn.disabled=true; btn.textContent='Preparing PDF…';
+  try{ await Promise.all(LIBS.map(loadScript)); if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    const pg=(CFG.land||[]).includes(tab)?PGL:PGP, canvas=await capture($(CFG.tabs[tab]),pg);
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:pg.o,unit:'mm',format:pg.fmt,compress:true});
+    addCanvas(pdf,canvas,pg,true,tab==='calc');
+    await deliver(pdf.output('blob'),safeName((($('t_doc').value||'').trim()||CFG.file)+(tab==='calc'?'':'_'+tab)));
+  }catch(err){ toast('PDF export needs an internet connection to load its tools. Try again when online.'); }
+  finally{ btn.disabled=false; btn.textContent=lbl; }
+}
+$('btnPdf').onclick=exportPdf;
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS+'theme',b.dataset.themeSet)});
+{const th=store.get(LS+'theme'); if(th&&th!=='auto') applyTheme(th);}
+const clone=o=>JSON.parse(JSON.stringify(o));
+$('btnReset').onclick=()=>{V=clone(EX);loadAll(V);if(typeof afterLoad==='function')afterLoad();update();toast('Example values restored')};
+{
+  const mt={...EX_META,...(store.get(LS+'meta')||{})}; META.forEach(k=>$(k).value=mt[k]==null?'':mt[k]);
+  const sv=store.get(LS+'state'); V={...clone(EX),...(sv&&typeof sv==='object'?sv:{})};
+  loadAll(V); if(typeof afterLoad==='function')afterLoad();
+  let tb0='calc'; try{tb0=localStorage.getItem(LS+'tab')||'calc'}catch(e){}
+  readAll(); syncMeta(); setTab(tb0); saveAll();
+}
+
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body>
+</html>

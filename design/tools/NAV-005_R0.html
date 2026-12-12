@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="naval-marine" lang="en">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COLREGS Lights and Shapes</title>
+
+
+<style>
+/* VOICE: engineering calculation sheet, same family as the LV Cable Sizing tool.
+   IDEA: a marine calc sheet with the vessel drawn live on the drafting table.
+   PICTURE: interactive elevation / plan / chart sized from the inputs.
+   COLOUR & TYPE: navy section bands, copper accent, green/amber/red checks; Archivo / IBM Plex.
+   LAYOUT: toolbar, title block, inputs, drawing, result, calculation, method & basis. */
+:root{
+  --ground:#FFFFFF; --paper:#ffffff; --ink:#16202c; --ink-2:#56606e; --rule:#cfd5de; --field:#FFFFFF;
+  --navy:#16243a; --navy-ink:#ffffff; --copper:#9e2a2b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46; --air:#2f6fb0; --hot:#d9480f;
+  --sea:#a9cde9; --sea-2:#6b9fcc; --deep:#2d5d8f; --hull:#34495e; --hull-2:#22303f; --deck:#c9a66b;
+  --bed:#c4b28a; --bed-2:#96835d; --sky:#eaf1f8; --steel:#4f6378;
+  --lred:#d92d20; --lgrn:#12a150; --lyel:#e8a800; --lwht:#fff6cf; --night:#0b1626;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --air:#6ea8e6; --hot:#ff8a4c;
+  --sea:#2b5f8e; --sea-2:#1f4a73; --deep:#163453; --hull:#8fa6bd; --hull-2:#6b7f95; --deck:#8a6f43;
+  --bed:#6a5c40; --bed-2:#4e432e; --sky:#1a2533; --steel:#8fa6bd; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --air:#6ea8e6; --hot:#ff8a4c;
+  --sea:#2b5f8e; --sea-2:#1f4a73; --deep:#163453; --hull:#8fa6bd; --hull-2:#6b7f95; --deck:#8a6f43;
+  --bed:#6a5c40; --bed-2:#4e432e; --sky:#1a2533; --steel:#8fa6bd; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding:20px max(16px,env(safe-area-inset-left,0px)) 48px;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:14px}
+.mono,td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0;flex:1 1 320px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible,svg:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:0}
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:20% 1fr 1fr 27%;border:1.5px solid var(--ink)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{max-width:100%;max-height:72px;object-fit:contain}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;display:flex;align-items:center;min-width:0}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:last-of-type,.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+section{display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.groups.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;min-width:0;align-content:start}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f input::placeholder{color:var(--copper);opacity:.85}
+.src{color:var(--ink-2);font-size:11px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+td.sym{font-family:var(--f-mono);color:var(--copper);white-space:nowrap}
+tr.grp td{background:var(--field);font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+tr.hl td{background:var(--sel);font-weight:600}
+tr.pick{cursor:pointer}
+tr.dimrow td{color:var(--ink-2);opacity:.6}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.bad{background:var(--bad-bg);color:var(--bad)}.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.na{background:var(--field);color:var(--ink-2)}
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--ok);background:var(--ok-bg);font-size:12px}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.flags li.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.panel{border:1px solid var(--rule);display:grid;grid-template-rows:auto 1fr auto;min-width:0;background:var(--paper)}
+.ph{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--rule)}
+.ph b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.ph .btns button,.ph .seg button{padding:4px 10px;font-size:11.5px}
+.ph input[type=range]{accent-color:var(--copper);width:140px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:var(--f-body);fill:var(--ink-2);font-size:11px}
+svg .mono{font-family:var(--f-mono)}
+svg .dim{stroke:var(--ink-2);stroke-width:1;fill:none}
+svg .dimt{fill:var(--ink);font:600 11px var(--f-mono)}
+svg .lbl{fill:var(--ink);font-weight:600}
+svg .wht{fill:#fff}
+svg .grab{cursor:grab}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--ink-2);padding:6px 10px;border-top:1px solid var(--rule)}
+.legend i{display:inline-block;width:12px;height:10px;vertical-align:middle;margin-right:4px;border:1px solid var(--rule)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto;white-space:pre}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.wide2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.result{border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.result.warnr{border-color:var(--warn);background:var(--warn-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg);white-space:nowrap}
+.result.fail .stamp{color:var(--bad)}.result.warnr .stamp{color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 18px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .v.bad{color:var(--bad)}.kpi .v.warn{color:var(--warn)}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.meter{display:grid;gap:4px}
+.meter .row{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:8px;align-items:center;font-size:11.5px}
+.meter .trk{height:12px;background:var(--field);border:1px solid var(--rule);position:relative;overflow:hidden}
+.meter .trk i{position:absolute;inset:0 auto 0 0;background:var(--copper);transition:width .35s}
+.meter .row span:last-child{font-family:var(--f-mono);text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{padding:4px 10px;font:600 11.5px var(--f-mono);border-radius:14px}
+.chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.rtbl input,.rtbl select{width:100%;min-width:52px;font:500 12px var(--f-mono);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:4px 6px;text-align:right}
+.rtbl input.d,.rtbl select{font-family:var(--f-body);text-align:left;min-width:110px}
+.rtbl td{vertical-align:middle}
+.rtbl td.act button{padding:2px 8px;font-size:11px}
+.rbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.flow{animation:dash 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.15}}
+@media (max-width:760px){.groups,.groups.g2{grid-template-columns:minmax(0,1fr)}.two,.wide2{grid-template-columns:minmax(0,1fr)}.meter .row{grid-template-columns:100px minmax(0,1fr) 92px}}
+@media (max-width:620px){
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}
+  .sheet{padding:14px 12px 18px}.sig{grid-template-columns:1fr}.sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{--ground:#fff;--paper:#fff;--ink:#16202c;--ink-2:#56606e;--rule:#cfd5de;--field:#FFFFFF;--navy:#16243a;--copper:#9e2a2b;--copper-soft:#FFFFFF;--ok:#1d7a46;--ok-bg:#dff3e7;--warn:#9a6200;--warn-bg:#fdf0d2;--bad:#b42a2a;--bad-bg:#fbe1df;--sel:#e5f4ea;--air:#2f6fb0;--hot:#d9480f;--sea:#a9cde9;--sea-2:#6b9fcc;--deep:#2d5d8f;--hull:#34495e;--hull-2:#22303f;--deck:#c9a66b;--bed:#c4b28a;--bed-2:#96835d;--sky:#eaf1f8;--steel:#4f6378;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;background:#fff;font-size:8.6pt}
+  .wrap{max-width:none;gap:0}
+  .noprint,.screen-only{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:8px}
+  section,fieldset,.result,.tb,tr,.panel,.sig{break-inside:avoid}
+  .f input,.f select,.rtbl input,.rtbl select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.4pt}
+  .f label{font-size:7.4pt}
+  ::placeholder{color:var(--ink)!important}
+  table{font-size:7.8pt}td,th{padding:2px 5px}
+  .sh{padding:3px 8px}.sh b{font-size:10pt}.sh span{font-size:7.5pt}
+  h1{font-size:13.5pt}.desig{font-size:16pt}.kpi .v{font-size:11.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .groups{grid-template-columns:repeat(3,1fr);gap:6px}.groups.g2{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1fr}.wide2{grid-template-columns:1.6fr 1fr}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}.flags li{padding:2px 6px;font-size:7.2pt}
+  .flow,.anim{animation:none!important}
+}
+
+</style>
+<link rel="stylesheet" media="screen" href="../assets/72.css">
+<style id="iph-naval-marine-palette">
+@media screen {
+html:root[data-iph-sheet] {
+ --ground:var(--ds-paper);--paper:var(--ds-surface);--ink:var(--ds-ink);--ink-2:var(--ds-secondary);
+ --rule:#c3baa2;--field:var(--ds-field);--navy:#16243a;--navy-ink:#f6eed6;
+ --copper:#9e2a2b;--copper-soft:#FFFFFF;--sel:rgba(0,113,227,.12);--sel-line:#897e68;
+}
+html:root[data-iph-sheet][data-theme="dark"] {
+ --ground:#16243a;--paper:#203149;--ink:#f6eed6;--ink-2:#d7d8cf;--rule:#52657b;--field:#23354b;
+ --navy:#2b4059;--copper:#efaaa2;--copper-soft:#2b4059;--sel:#2b4059;--sel-line:#c3baa2;
+}
+html[data-iph-sheet] .tb-co .logo {background:transparent}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint">Pick the vessel and drag the observer round it · lights you would see, day shapes, fog signal and the rule. Inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnCopy" type="button" title="Copy the result summary as text">Copy summary</button>
+      <button id="btnPdf" class="pri" type="button">Export to PDF</button>
+    </div>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" id="logo" alt="Company logo" hidden><input id="t_co" aria-label="Company"><div class="logo-ctl noprint"><button type="button" id="lgUp">Upload logo</button><button type="button" id="lgRm" hidden>Remove logo</button><input type="file" id="lgFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Reference sheet · navigation rules</div>
+        <h1>COLREGS Navigation Lights, Day Shapes &amp; Sound Signals</h1>
+        <div class="src">COLREGS 1972 Part C (Rules 20–31), Rule 22 ranges, Rule 35 sound signals, Annex I arcs</div>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-M-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Inputs</b><span>Vessel, conditions and where you are looking from</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Vessel</legend>
+            <div class="f wide"><label for="vt">Vessel and what she is doing</label><select id="vt"></select></div>
+            <div class="f"><label for="len">Length overall (m)</label><input id="len" type="number" step="1" min="1"></div>
+            <div class="f" data-when="vt:pd,trawl,fish,nuc,ram,dredge,pilot,acv,mine,cbd"><label for="way">Making way?</label><select id="way"><option value="yes">Yes — moving through the water</option><option value="no">No — stopped</option></select></div>
+            <div class="f" data-when="vt:tow,towed"><label for="tow">Length of tow (m)</label><input id="tow" type="number" step="10" min="0"></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Conditions</legend>
+            <div class="f wide"><label for="vis">Visibility</label><select id="vis"><option value="night">Night — lights</option><option value="day">Day, clear — shapes</option><option value="fog">Restricted visibility — lights, shapes and sound</option></select></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Observer</legend>
+            <div class="f wide"><label for="brg">Your bearing from her bow (°, clockwise)</label><input id="brg" type="number" step="1" min="0" max="359"></div>
+            <div class="f wide"><div class="chips noprint"><button type="button" data-set="brg:0">Ahead</button><button type="button" data-set="brg:90">Stbd beam</button><button type="button" data-set="brg:180">Astern</button><button type="button" data-set="brg:270">Port beam</button></div></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · What you see</b><span>Drag the observer round the vessel on the plan · the view on the left follows</span></div>
+      <div class="wide2">
+        <div class="panel">
+          <div class="ph"><b id="vwTitle">View from the observer</b><span class="btns noprint"><span class="chips"><button type="button" data-set="vis:night">Night</button><button type="button" data-set="vis:day">Day</button><button type="button" data-set="vis:fog">Fog</button></span><input type="range" id="rgB" data-bind="brg" min="0" max="359" step="1" aria-label="Observer bearing"></span></div>
+          <div class="fig" style="min-height:360px"><svg id="view" role="img" aria-label="The vessel as seen by the observer with the lights or shapes she shows"></svg></div>
+          <div class="legend"><span><i style="background:#FFFFFF;border-color:var(--ink-2)"></i>White</span><span><i style="background:#ff3b30"></i>Red</span><span><i style="background:#22d36b"></i>Green</span><span><i style="background:#ffcc00"></i>Yellow</span><span><i style="background:transparent;border:1px dashed var(--ink-2)"></i>Fitted but not visible from here</span></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><b>Arcs of visibility</b><span class="src noprint">drag the observer</span></div>
+          <div class="fig" style="min-height:360px"><svg id="plan" role="img" aria-label="Plan of the vessel with the arc of each light and the observer position"></svg></div>
+          <div class="legend"><span>Masthead 225° · sidelights 112.5° each · sternlight and towing light 135° · all-round 360°</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Result</b><span>Lights, shapes, sound signal and rule</span></div>
+      <div class="result" id="res">
+        <div class="res-head">
+          <div><div class="res-label" id="resLbl">Vessel</div><div class="desig" id="desig"></div></div>
+          <div class="stamp" id="stamp">—</div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+      </div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <section>
+      <div class="sh"><b>4 · Lights she must show</b><span>Colour, arc, minimum range by Rule 22, and whether you can see each from where you are</span></div>
+      <div class="tblwrap"><table id="lTbl"></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>5 · Day shapes &amp; sound signals</b><span>Shapes by day · whistle, bell and gong in restricted visibility</span></div>
+      <div class="two">
+        <div class="panel">
+          <div class="ph"><b>Day shape</b><span class="src" id="shSub"></span></div>
+          <div class="fig" style="min-height:170px"><svg id="shp" role="img" aria-label="Day shapes shown by the vessel"></svg></div>
+          <div class="legend"><span>Shapes are black. Ball 0.6 m diameter or more on vessels of 20 m and over.</span></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><b>Sound signal in restricted visibility</b><span class="src" id="snSub"></span></div>
+          <div class="fig" style="min-height:170px"><svg id="snd" role="img" aria-label="Pattern of the sound signal"></svg></div>
+          <div class="legend"><span>Prolonged blast 4 to 6 s · short blast about 1 s</span></div>
+        </div>
+      </div>
+      <div class="tblwrap"><table id="mTbl"></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>6 · Quick reference</b><span>All vessel types on this sheet · click a row to select it</span></div>
+      <div class="tblwrap"><table id="qrTbl"></table></div>
+    </section>
+    <div class="sig"><div>Prepared</div><div>Checked</div><div>Approved</div></div>
+    <div class="foot"><span id="footDoc"></span><span>Study and checking aid. The Rules as enacted for the waters you are in govern.</span></div>
+    <section class="screen-only">
+      <div class="sh"><b>7 · Method &amp; basis</b><span>How the sheet decides what is shown and what is seen</span></div>
+      <div class="formula"><span>Masthead light    white, 225°: from right ahead to 22.5° abaft the beam on each side</span><span>Sidelights        green to starboard, red to port, 112.5° each: right ahead to 22.5° abaft the beam</span><span>Sternlight        white, 135°: 67.5° from right aft on each side</span><span>Towing light      yellow, same arc as the sternlight, above it</span><span>All-round light   360°</span><span>Seen from bearing θ (clockwise from her bow):</span><span>   masthead if θ ≤ 112.5° or θ ≥ 247.5°  ·  green if θ ≤ 112.5°  ·  red if θ ≥ 247.5° (or dead ahead)</span><span>   sternlight and towing light if 112.5° ≤ θ ≤ 247.5°  ·  all-round lights always</span><span>Range (Rule 22)   50 m and over: masthead 6 nm, others 3 nm</span><span>                  12 to 50 m: masthead 5 nm (3 nm under 20 m), others 2 nm</span><span>                  under 12 m: masthead 2 nm, sidelights 1 nm, others 2 nm</span></div>
+      <ul class="notes">
+        <li><b>When lights and shapes apply (Rule 20):</b> lights from sunset to sunrise and in restricted visibility; shapes by day. The fog view shows both.</li>
+        <li><b>The drawing is schematic.</b> Light heights and spacing are placed to be read, not to the Annex I vertical and horizontal positioning rules. Hidden lights are drawn as dashed rings so you can see what is fitted but screened from your bearing.</li>
+        <li><b>Edges of the arcs:</b> real lights fade over a few degrees past the cut-off (Annex I allows up to 5° outside the sector before practical cut-off, and sidelights 1° to 3° across the bow). Near 112.5° you may see a sidelight and the sternlight together.</li>
+        <li><b>Difference from the reference page:</b> its worked example quotes 9 nm for a forward anchor light. Rule 22 gives 3 nm for an all-round light on a vessel of 50 m or more, and this sheet uses Rule 22.</li>
+        <li><b>Inland and local rules:</b> United States Inland Rules (33 CFR 83) and other national rules differ in places, such as towing lights for vessels pushing ahead. This sheet follows the International Rules.</li>
+      </ul>
+      <div class="nb-head">References</div><div class="tblwrap"><table id="stdTbl"></table></div>
+    </section>
+  </article>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const fi=x=>Number.isFinite(x)?Math.round(x).toLocaleString('en-US'):'–';
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{$('toast').textContent=t;clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').textContent='',4000)};
+const num=id=>{const el=$(id);if(!el)return 0;const v=parseFloat(el.value);if(Number.isFinite(v))return v;const p=parseFloat(el.placeholder);return Number.isFinite(p)?p:0};
+const val=id=>{const el=$(id);return el?el.value:''};
+const setv=(id,v)=>{const el=$(id);if(el)el.value=v};
+const rnd=(x,d=2)=>{const k=Math.pow(10,d);return Math.round(x*k)/k};
+const DRAWS=[];
+function fig(id,fn){const s=$(id);const d=()=>{const W=s.clientWidth,H=s.clientHeight;if(W<10||H<10)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);try{s.innerHTML=fn(W,H,s)}catch(e){console.error(e)}};DRAWS.push(d);const ro=new ResizeObserver(d);ro.observe(s);return d}
+const redraw=()=>DRAWS.forEach(d=>d());
+const n1=v=>Number(v).toFixed(1);
+const T=(x,y,t,a='')=>`<text x="${n1(x)}" y="${n1(y)}" ${a}>${esc(t)}</text>`;
+const Ln=(x1,y1,x2,y2,a='')=>`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" ${a}/>`;
+const pts=p=>p.map(q=>n1(q[0])+','+n1(q[1])).join(' ');
+const Pg=(p,a='')=>`<polygon points="${pts(p)}" ${a}/>`;
+const Pl=(p,a='')=>`<polyline points="${pts(p)}" fill="none" ${a}/>`;
+const Rc=(x,y,w,h,a='')=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0,w))}" height="${n1(Math.max(0,h))}" ${a}/>`;
+const Ci=(x,y,r,a='')=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(Math.max(0,r))}" ${a}/>`;
+const Pa=(d,a='')=>`<path d="${d}" ${a}/>`;
+const tag=(x,y,t,anchor='middle')=>{const w=String(t).length*6.7+8;const x0=anchor==='middle'?x-w/2:anchor==='end'?x-w:x;return `<rect x="${n1(x0)}" y="${n1(y-11)}" width="${n1(w)}" height="15" rx="2" fill="var(--paper)" opacity=".92"/>`+T(anchor==='middle'?x:anchor==='end'?x-4:x+4,y,t,`class="dimt" text-anchor="${anchor}"`)};
+const arrowDefs=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-2)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--copper)"/></marker><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--air)"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--hot)"/></marker></defs>`;
+const dimH=(x1,x2,y,t)=>Ln(x1,y,x2,y,'class="dim" marker-start="url(#ah)" marker-end="url(#ah)"')+Ln(x1,y-6,x1,y+6,'class="dim"')+Ln(x2,y-6,x2,y+6,'class="dim"')+tag((x1+x2)/2,y+4,t);
+const dimV=(x,y1,y2,t,anchor='middle')=>Ln(x,y1,x,y2,'class="dim" marker-start="url(#ah)" marker-end="url(#ah)"')+Ln(x-6,y1,x+6,y1,'class="dim"')+Ln(x-6,y2,x+6,y2,'class="dim"')+tag(anchor==='middle'?x:anchor==='end'?x-8:x+8,(y1+y2)/2+4,t,anchor);
+const hatch=(id,col,sp=7,ang=45,w=1)=>`<pattern id="${id}" patternUnits="userSpaceOnUse" width="${sp}" height="${sp}" patternTransform="rotate(${ang})"><line x1="0" y1="0" x2="0" y2="${sp}" stroke="${col}" stroke-width="${w}"/></pattern>`;
+const fmtT=v=>Math.abs(v)>=1000?Math.round(v).toLocaleString('en-US'):String(+v.toFixed(3));
+function ticks(a,b,n=5){const span=b-a;if(!(span>0))return[a];const st0=Math.pow(10,Math.floor(Math.log10(span/n)));const e=span/n/st0;const st=st0*(e>=5?10:e>=2?5:e>=1?2:1);const out=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9;v+=st)out.push(+v.toFixed(10));return out}
+function axes(W,H,o){const ml=o.ml??48,mr=o.mr??24,mt=o.mt??14,mb=o.mb??36;const X=x=>ml+(x-o.x0)/(o.x1-o.x0)*(W-ml-mr),Y=y=>H-mb-(y-o.y0)/(o.y1-o.y0)*(H-mt-mb);let s='';
+ ticks(o.x0,o.x1,o.nx||6).forEach(v=>{s+=Ln(X(v),mt,X(v),H-mb,'stroke="var(--rule)" stroke-width=".6"')+T(X(v),H-mb+14,fmtT(v),'text-anchor="middle" class="mono"')});
+ ticks(o.y0,o.y1,o.ny||5).forEach(v=>{s+=Ln(ml,Y(v),W-mr,Y(v),'stroke="var(--rule)" stroke-width=".6"')+T(ml-6,Y(v)+4,fmtT(v),'text-anchor="end" class="mono"')});
+ s+=Ln(ml,H-mb,W-mr,H-mb,'stroke="var(--ink)"')+Ln(ml,mt,ml,H-mb,'stroke="var(--ink)"');
+ if(o.xl)s+=T((ml+W-mr)/2,H-5,o.xl,'text-anchor="middle"');
+ if(o.yl)s+=`<text transform="translate(12,${n1((mt+H-mb)/2)}) rotate(-90)" text-anchor="middle">${esc(o.yl)}</text>`;
+ return{s,X,Y,xi:px=>o.x0+(px-ml)/(W-ml-mr)*(o.x1-o.x0),yi:py=>o.y0+(H-mb-py)/(H-mt-mb)*(o.y1-o.y0),ml,mr,mt,mb,W,H}}
+const curve=(ax,fn,a,b,n=60)=>{const p=[];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;const y=fn(x);if(Number.isFinite(y))p.push([ax.X(x),ax.Y(y)])}return p};
+function drag(id,fn){const s=$(id);let on=false;const p=e=>{const r=s.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ s.addEventListener('pointerdown',e=>{const q=p(e);if(fn(q[0],q[1],'down')===false)return;on=true;try{s.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ s.addEventListener('pointermove',e=>{if(!on)return;const q=p(e);fn(q[0],q[1],'move')});
+ const up=()=>{if(on){on=false;fn(0,0,'up')}};s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);s.style.touchAction='none';s.style.cursor='crosshair'}
+function calcTbl(id,rows){$(id).innerHTML=`<thead><tr><th>Item</th><th>Symbol</th><th class="n">Value</th><th>Unit</th><th>Basis</th></tr></thead><tbody>${rows.map(r=>typeof r==='string'?`<tr class="grp"><td colspan="5">${esc(r)}</td></tr>`:`<tr class="${r[5]||''}"><td>${esc(r[0])}</td><td class="sym">${esc(r[1]||'')}</td><td class="n">${esc(r[2])}</td><td>${esc(r[3]||'')}</td><td class="src">${esc(r[4]||'')}</td></tr>`).join('')}</tbody>`}
+function kpis(list){$('kpis').innerHTML=list.map(k=>`<div class="kpi"><span class="k">${esc(k[0])}</span><span class="v ${k[3]||''}">${esc(k[1])}</span><span class="s">${esc(k[2]||'')}</span></div>`).join('')}
+function flags(list){$('flags').innerHTML=list.map(l=>`<li class="${l[0]}">${esc(l[1])}</li>`).join('')}
+function setResult(state,desig,small,stamp){$('res').className='result'+(state==='bad'?' fail':state==='warn'?' warnr':'');$('desig').innerHTML=esc(desig)+(small?`<small>${esc(small)}</small>`:'');$('stamp').textContent=stamp||(state==='bad'?'FAIL':state==='warn'?'CHECK':'PASS')}
+function meter(id,rows){const mx=Math.max(1e-9,...rows.map(r=>r[1]));$(id).innerHTML=rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><span class="trk"><i style="width:${clamp(r[1]/mx*100,0,100).toFixed(1)}%;background:${r[3]||'var(--copper)'}"></i></span><span>${esc(r[2])}</span></div>`).join('')}
+const worst=list=>list.some(c=>c[0]==='bad')?'bad':list.some(c=>c[0]==='warn')?'warn':'ok';
+const chip=(c,t)=>`<span class="chip ${c}">${esc(t||(c==='ok'?'OK':c==='bad'?'FAIL':c==='warn'?'CHECK':'–'))}</span>`;
+let LAST=null;
+
+/* ---------- calculator ---------- */
+const VT=[['pd','Power-driven vessel underway'],['sail','Sailing vessel underway'],['oars','Vessel under oars'],['trawl','Fishing — trawling'],['fish','Fishing — other than trawling'],['nuc','Not under command'],['ram','Restricted in ability to manoeuvre'],['dredge','Dredging / underwater work with an obstruction'],['mine','Mine clearance'],['cbd','Constrained by her draught'],['pilot','Pilot vessel on duty'],['tow','Towing astern'],['push','Pushing ahead or towing alongside'],['towed','Vessel being towed'],['anchor','At anchor'],['aground','Aground'],['acv','Air-cushion vessel, non-displacement mode']];
+$('vt').innerHTML=VT.map(v=>`<option value="${v[0]}">${esc(v[1])}</option>`).join('');
+const LC={w:'#fff6cf',r:'#ff3b30',g:'#22d36b',y:'#ffcc00'},LN={w:'White',r:'Red',g:'Green',y:'Yellow'};
+const ARC={mast:'225° ahead',port:'112.5° port',stbd:'112.5° starboard',stern:'135° astern',tow:'135° astern',all:'360° all-round'};
+const P3='One prolonged then two short blasts, every 2 minutes or less';
+function build(vt,L,way,tow){
+ const big=L>=50,o={L:[],S:[],notes:[],rule:'',snd:'',sp:'',sr:''};
+ const rg=k=>L>=50?{mast:6,side:3,stern:3,tow:3,all:3}[k]:L>=12?{mast:L<20?3:5,side:2,stern:2,tow:2,all:2}[k]:{mast:2,side:1,stern:2,tow:2,all:2}[k];
+ const add=(n,c,arc,u,z,rule,ex={})=>o.L.push({n,c,arc,u,v:arc==='port'?-.5:arc==='stbd'?.5:0,z,rule,rng:rg(arc==='port'||arc==='stbd'?'side':arc),...ex});
+ const mast=two=>{add(two?'Masthead light (forward)':'Masthead light','w','mast',.3,.30,'23(a)(i)');if(two)add('Masthead light (aft, higher)','w','mast',-.25,.40,'23(a)(ii)')};
+ const sides=r=>{add('Sidelight (port)','r','port',.2,.14,r);add('Sidelight (starboard)','g','stbd',.2,.14,r)};
+ const stern=r=>add('Sternlight','w','stern',-.5,.11,r);
+ const all=(n,c,z,r,u=.05,ex)=>add(n,c,'all',u,z,r,ex);
+ const anc=()=>{all(big?'Anchor light (forward)':'Anchor light','w',.30,big?'30(a)(i)':'30(b)',.42);if(big){all('Anchor light (aft, lower)','w',.2,'30(a)(ii)',-.46);if(L>=100)o.notes.push('100 m or more: she must also use working or deck lights to light her decks — Rule 30(c).')}};
+ const pd=()=>{mast(big);sides('23(a)(iii)');stern('23(a)(iv)');if(!big&&L>=12)o.notes.push('Under 50 m a second masthead light is optional — Rule 23(a)(ii).')};
+ const sh=(t,u,z)=>o.S.push({t,u,z});
+ const snd=(s,p,r)=>{o.snd=s;o.sp=p;o.sr=r};
+ switch(vt){
+ case 'pd':o.rule='23';pd();if(L<12)o.notes.push('Under 12 m she may show one all-round white light and sidelights instead — Rule 23(d)(i).');if(L<7)o.notes.push('Under 7 m with a top speed of 7 knots or less: an all-round white light alone is enough, with sidelights if practicable — Rule 23(d)(ii).');
+  way?snd('One prolonged blast every 2 minutes or less','L','35(a)'):snd('Two prolonged blasts about 2 s apart, every 2 minutes or less (under way but stopped)','LL','35(b)');break;
+ case 'acv':o.rule='23(b)';pd();all('Flashing light','y',.37,'23(b)',.05,{fl:1});way?snd('One prolonged blast every 2 minutes or less','L','35(a)'):snd('Two prolonged blasts every 2 minutes or less','LL','35(b)');break;
+ case 'sail':o.rule='25';sides('25(a)(i)');stern('25(a)(ii)');
+  if(L<20)o.notes.push('Under 20 m the sidelights and sternlight may be combined in one tricolour lantern at the masthead — Rule 25(b).');
+  o.notes.push('She may also show all-round red over green at the masthead, but not together with a tricolour lantern — Rule 25(c).');
+  if(L<7)o.notes.push('Under 7 m: if she cannot show these lights, a torch or lantern showing white in time to prevent collision — Rule 25(d)(i).');
+  o.notes.push('Under sail with the engine also driving her, she is a power-driven vessel and by day shows a cone, point down, forward — Rule 25(e).');snd(P3,'LSS','35(c)');break;
+ case 'oars':o.rule='25(d)(ii)';all('White torch or lantern, shown in time','w',.14,'25(d)(ii)',.1,{rng:null});o.notes.push('A vessel under oars may show the lights of a sailing vessel instead.');snd('Any efficient sound signal every 2 minutes or less','X','35(j)');break;
+ case 'trawl':o.rule='26(b)';all('All-round light (upper)','g',.37,'26(b)(i)');all('All-round light (lower)','w',.30,'26(b)(i)');
+  if(big)add('Masthead light (abaft and higher)','w','mast',-.25,.44,'26(b)(ii)');else o.notes.push('Under 50 m the masthead light abaft and higher than the green light is optional — Rule 26(b)(ii).');
+  if(way){sides('26(b)(iii)');stern('26(b)(iii)')}sh('bicone',.05,.26);snd(P3,'LSS','35(c)');break;
+ case 'fish':o.rule='26(c)';all('All-round light (upper)','r',.37,'26(c)(i)');all('All-round light (lower)','w',.30,'26(c)(i)');
+  o.notes.push('Gear reaching more than 150 m out: an all-round white light, or by day a cone point up, in the direction of the gear — Rule 26(c)(ii).');
+  if(way){sides('26(c)(iii)');stern('26(c)(iii)')}sh('bicone',.05,.26);snd(P3,'LSS','35(c)');break;
+ case 'nuc':o.rule='27(a)';all('All-round light (upper)','r',.37,'27(a)(i)');all('All-round light (lower)','r',.30,'27(a)(i)');if(way){sides('27(a)(iii)');stern('27(a)(iii)')}
+  sh('ball',.05,.30);sh('ball',.05,.22);if(L<12)o.notes.push('Under 12 m she need not show these lights and shapes — Rule 27(g).');snd(P3,'LSS','35(c)');break;
+ case 'ram':case 'dredge':o.rule=vt==='ram'?'27(b)':'27(d)';all('All-round light (top)','r',.44,'27(b)(i)');all('All-round light (middle)','w',.37,'27(b)(i)');all('All-round light (bottom)','r',.30,'27(b)(i)');
+  if(way){add('Masthead light','w','mast',.36,.26,'27(b)(iii)');if(big)add('Masthead light (aft, higher)','w','mast',-.3,.40,'27(b)(iii)');sides('27(b)(iii)');stern('27(b)(iii)')}
+  sh('ball',.05,.36);sh('diamond',.05,.28);sh('ball',.05,.20);
+  if(vt==='dredge'){all('Obstruction side (upper)','r',.25,'27(d)(i)',-.2,{v:-.5});all('Obstruction side (lower)','r',.19,'27(d)(i)',-.2,{v:-.5});all('Safe side to pass (upper)','g',.25,'27(d)(ii)',-.2,{v:.5});all('Safe side to pass (lower)','g',.19,'27(d)(ii)',-.2,{v:.5});
+   sh('ball',-.2,.26,);o.S[o.S.length-1].v=-.5;sh('ball',-.2,.19);o.S[o.S.length-1].v=-.5;sh('diamond',-.2,.26);o.S[o.S.length-1].v=.5;sh('diamond',-.2,.19);o.S[o.S.length-1].v=.5;
+   o.shTxt='ball, diamond, ball; two balls on the obstructed side; two diamonds on the safe side';o.notes.push('Two reds (or balls) mark the side with the obstruction; two greens (or diamonds) mark the side to pass. Drawn here with the obstruction to port. At anchor she shows these instead of anchor lights — Rule 27(d)(iii).')}
+  else o.notes.push('At anchor she also shows the anchor light or lights and ball — Rule 27(b)(iv).');
+  if(L<12)o.notes.push('Under 12 m, except when diving, she need not show these lights and shapes — Rule 27(g).');snd(P3,'LSS','35(c)');break;
+ case 'mine':o.rule='27(f)';pd();all('All-round light (foremast head)','g',.44,'27(f)',.3);all('All-round light (yard, port)','g',.36,'27(f)',.3,{v:-.5});all('All-round light (yard, starboard)','g',.36,'27(f)',.3,{v:.5});
+  sh('ball',.3,.42);sh('ball',.3,.33);o.S[o.S.length-1].v=-.5;sh('ball',.3,.33);o.S[o.S.length-1].v=.5;o.notes.push('Dangerous to approach within 1,000 m of a mine clearance vessel.');snd(P3,'LSS','35(c)');break;
+ case 'cbd':o.rule='28';pd();all('All-round light (top)','r',.50,'28',.05);all('All-round light (middle)','r',.44,'28',.05);all('All-round light (bottom)','r',.38,'28',.05);sh('cyl',.05,.3);snd(P3,'LSS','35(c)');break;
+ case 'pilot':o.rule='29';all('All-round light (upper)','w',.37,'29(a)(i)');all('All-round light (lower)','r',.30,'29(a)(i)');
+  if(way){sides('29(a)(ii)');stern('29(a)(ii)');snd('As a power-driven vessel: one prolonged blast every 2 minutes or less. She may add four short blasts as an identity signal','L+4','35(a), 35(k)')}
+  else{o.notes.push('Stopped at anchor on duty she shows the anchor light or lights and ball as well — Rule 29(a)(iii). Stopped but under way she still shows sidelights and sternlight.');sides('29(a)(ii)');stern('29(a)(ii)');snd('Two prolonged blasts every 2 minutes or less. She may add four short blasts as an identity signal','LL+4','35(b), 35(k)')}break;
+ case 'tow':{o.rule='24(a)';const lg=tow>200;add('Masthead light (top)','w','mast',.3,lg?.44:.37,'24(a)(i)');if(lg)add('Masthead light (middle)','w','mast',.3,.37,'24(a)(i)');add('Masthead light (bottom)','w','mast',.3,.30,'24(a)(i)');
+  if(big)add('Masthead light (aft, higher)','w','mast',-.25,.50,'23(a)(ii)');sides('24(a)(ii)');stern('24(a)(iii)');add('Towing light','y','tow',-.5,.17,'24(a)(iv)');
+  if(lg)sh('diamond',.05,.26);o.notes.push(lg?'Tow longer than 200 m: three masthead lights in a vertical line and, by day, a diamond on both the tug and the tow.':'Tow of 200 m or less: two masthead lights in a vertical line; no day shape. Tow length is measured from the stern of the tug to the after end of the tow.');snd(P3,'LSS','35(c)')}break;
+ case 'push':o.rule='24(c)';add('Masthead light (upper)','w','mast',.3,.37,'24(c)(i)');add('Masthead light (lower)','w','mast',.3,.30,'24(c)(i)');if(big)add('Masthead light (aft, higher)','w','mast',-.25,.46,'23(a)(ii)');sides('24(c)(ii)');stern('24(c)(iii)');
+  o.notes.push('No yellow towing light when pushing ahead or towing alongside. A pusher and barge rigidly connected as a composite unit show the lights of a power-driven vessel — Rule 24(b).');snd(P3,'LSS','35(c)');break;
+ case 'towed':o.rule='24(e)';sides('24(e)(i)');stern('24(e)(ii)');if(tow>200)sh('diamond',.05,.2);o.notes.push('An inconspicuous, partly submerged tow shows all-round white lights instead, and a diamond by day — Rule 24(g).');
+  snd('If manned, the last vessel of the tow: one prolonged then three short blasts, straight after the tug\'s signal','LSSS','35(e)');break;
+ case 'anchor':o.rule=big?'30(a)':'30(b)';anc();sh('ball',.42,.22);if(L<7)o.notes.push('Under 7 m and not in or near a narrow channel, fairway or anchorage: lights and shape not required — Rule 30(e).');
+  if(L>=100)snd('Bell rung rapidly forward for about 5 s, then gong aft for about 5 s, every minute or less','BG','35(g)');else snd('Bell rung rapidly for about 5 s every minute or less','B','35(g)');
+  o.notes.push('She may also sound one short, one prolonged and one short blast to warn an approaching vessel — Rule 35(g).');if(L<20)o.notes.push('Under 20 m she need not sound the bell, but must then make another efficient sound signal every 2 minutes or less — Rule 35(i), (j).');break;
+ case 'aground':o.rule='30(d)';anc();all('All-round light (upper)','r',.42,'30(d)(i)',.1);all('All-round light (lower)','r',.35,'30(d)(i)',.1);sh('ball',.1,.38);sh('ball',.1,.30);sh('ball',.1,.22);
+  if(L<12)o.notes.push('Under 12 m she need not show the aground lights or shapes — Rule 30(f).');snd(`Three separate strokes on the bell, rapid ringing for about 5 s${L>=100?' (then gong aft)':''}, three strokes again — every minute or less`,'3B3','35(h)');break;
+ }
+ if(L<12&&!['oars','anchor','aground'].includes(vt))o.notes.push('Under 12 m she need not give the whistle signals above, but must then make some other efficient sound signal every 2 minutes or less — Rule 35(j).');
+ return o}
+const seen=(l,t)=>l.arc==='all'?true:l.arc==='mast'?(t<=112.5||t>=247.5):l.arc==='stbd'?t<=112.5:l.arc==='port'?(t>=247.5||t===0):(t>=112.5&&t<=247.5);
+const aspect=t=>t<=5||t>=355?'dead ahead':t<85?'on her starboard bow':t<=95?'on her starboard beam':t<175?'on her starboard quarter':t<=185?'dead astern':t<265?'on her port quarter':t<=275?'on her port beam':'on her port bow';
+const QR=[['pd','23','Masthead light (two if 50 m or more), sidelights, sternlight','None','1 prolonged; 2 prolonged if stopped'],['sail','25','Sidelights and sternlight; tricolour allowed under 20 m','None (cone point down if motor-sailing)','1 prolonged + 2 short'],['oars','25(d)(ii)','White torch or lantern, or sailing lights','None','Any efficient signal'],['trawl','26(b)','Green over white all-round; sidelights and sternlight when making way','Two cones, points together','1 prolonged + 2 short'],['fish','26(c)','Red over white all-round; sidelights and sternlight when making way','Two cones, points together','1 prolonged + 2 short'],['nuc','27(a)','Two red all-round; sidelights and sternlight when making way','Two balls','1 prolonged + 2 short'],['ram','27(b)','Red-white-red all-round; steaming lights when making way','Ball, diamond, ball','1 prolonged + 2 short'],['dredge','27(d)','Red-white-red, two red on obstructed side, two green on safe side','Ball-diamond-ball, two balls, two diamonds','1 prolonged + 2 short'],['mine','27(f)','Steaming lights and three green all-round in a triangle','Three balls','1 prolonged + 2 short'],['cbd','28','Steaming lights and three red all-round','Cylinder','1 prolonged + 2 short'],['pilot','29','White over red all-round; sidelights and sternlight under way','None','As power-driven, + 4 short optional'],['tow','24(a)','Two masthead lights (three if tow over 200 m), sidelights, sternlight, yellow towing light','Diamond if tow over 200 m','1 prolonged + 2 short'],['push','24(c)','Two masthead lights, sidelights, sternlight','None','1 prolonged + 2 short'],['towed','24(e)','Sidelights and sternlight','Diamond if tow over 200 m','1 prolonged + 3 short if manned'],['anchor','30','One all-round white; two if 50 m or more','One ball forward','Bell 5 s each minute (+ gong if 100 m or more)'],['aground','30(d)','Anchor lights and two red all-round','Three balls','3 strokes, bell, 3 strokes'],['acv','23(b)','Steaming lights and flashing yellow all-round','None','As power-driven']];
+const APP={
+ key:'mar_colregs_v1',disc:'Navigation',
+ ex:{vt:'pd',len:60,way:'yes',tow:150,vis:'night',brg:300},
+ std:[['COLREGS 1972','Convention on the International Regulations for Preventing Collisions at Sea, as amended','Rules 20 to 31, 34, 35 and Annex I'],['Rule 21','Definitions','Arcs of masthead, side, stern, towing and all-round lights'],['Rule 22','Visibility of lights','Minimum ranges by vessel length'],['Rule 35','Sound signals in restricted visibility','Whistle, bell and gong signals'],['Reference page','calcspec.com — COLREGS lights and shapes','Vessel list and outputs']],
+ onField(id){if(id==='brg')setv('brg',((Math.round(num('brg'))%360)+360)%360)},
+ render(){
+  const vt=val('vt'),L=Math.max(1,num('len')),way=val('way')==='yes',tow=Math.max(0,num('tow')),vis=val('vis'),t=clamp(num('brg'),0,359);
+  const B=build(vt,L,way,tow),name=(VT.find(v=>v[0]===vt)||VT[0])[1];
+  B.L.forEach(l=>l.s=seen(l,t));const vs=B.L.filter(l=>l.s),lit=vis!=='day';
+  LAST={vt,L,way,tow,vis,t,B,name,vs,lit};
+  const cnt={};vs.forEach(l=>{const k=LN[l.c].toLowerCase()+(l.fl?' flashing':'');cnt[k]=(cnt[k]||0)+1});
+  const seeTxt=Object.keys(cnt).length?Object.entries(cnt).map(([k,n])=>n>1?`${n} ${k}`:`1 ${k}`).join(', '):'no lights';
+  const shTxt=B.S.length?(B.shTxt||shapeText(B.S)):'none';
+  $('resLbl').textContent=`Rule ${B.rule} · ${f(L,0)} m`;
+  setResult('ok',name,vis==='day'?`By day she shows: ${shTxt==='none'?'no shape':shTxt}. Lights are not shown in clear daylight.`:`From ${f(t,0)}° (${aspect(t)}) you see ${seeTxt}${vis==='fog'?' — and listen for her signal':''}.`,`RULE ${B.rule}`);
+  kpis([['Rule',B.rule,'COLREGS'],['Lights fitted',String(B.L.length),'for this condition'],['Visible from here',lit?String(vs.length):'–',lit?`bearing ${f(t,0)}°`:'daylight'],['Day shape',B.S.length?String(B.S.length):'None',shTxt==='none'?'':shTxt],['Masthead range',B.L.some(l=>l.arc==='mast')?`${B.L.find(l=>l.arc==='mast').rng} nm`:'–','Rule 22 minimum'],['Fog signal',B.sp==='L'?'1 prolonged':B.sp==='LL'?'2 prolonged':B.sp==='LSS'?'1 long, 2 short':B.sp==='LSSS'?'1 long, 3 short':B.sp[0]==='B'?'Bell':B.sp==='3B3'?'3 · bell · 3':B.sp==='X'?'Any signal':'Whistle','Rule '+B.sr]]);
+  const C=[['ok',`Sound signal in restricted visibility: ${B.snd} — Rule ${B.sr}.`],...B.notes.map(n=>['info',n])];
+  if(lit&&vs.some(l=>l.arc==='port')&&vs.some(l=>l.arc==='stbd'))C.unshift(['warn','You see both sidelights: you are right ahead of her. If she is power-driven and so are you, this is a head-on situation — each alters course to starboard (Rule 14).']);
+  else if(lit&&vs.some(l=>l.arc==='stern')&&!vs.some(l=>l.arc==='mast'))C.unshift(['info','You see her sternlight and no sidelight: you are more than 22.5° abaft her beam. If you are coming up on her, you are the overtaking vessel and must keep clear (Rule 13).']);
+  flags(C);
+  $('lTbl').innerHTML=`<thead><tr><th>Light</th><th>Colour</th><th>Arc</th><th class="n">Range (nm)</th><th>Rule</th><th>From ${f(t,0)}°</th></tr></thead><tbody>${B.L.map(l=>`<tr class="${lit&&l.s?'':'dimrow'}"><td>${esc(l.n)}</td><td><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${LC[l.c]};border:1px solid var(--ink-2);vertical-align:-1px;margin-right:6px"></span>${LN[l.c]}${l.fl?', flashing':''}</td><td class="mono">${ARC[l.arc]}</td><td class="n">${l.rng==null?'–':l.rng}</td><td class="sym">${esc(l.rule)}</td><td>${!lit?chip('na','by night'):l.s?chip('ok','seen'):chip('na','hidden')}</td></tr>`).join('')}</tbody>`;
+  $('mTbl').innerHTML=`<thead><tr><th>Manoeuvring and warning signals, vessels in sight (Rule 34)</th><th>Whistle</th><th>Light (optional)</th></tr></thead><tbody><tr><td>I am altering my course to starboard</td><td class="mono">1 short</td><td>1 flash</td></tr><tr><td>I am altering my course to port</td><td class="mono">2 short</td><td>2 flashes</td></tr><tr><td>I am operating astern propulsion</td><td class="mono">3 short</td><td>3 flashes</td></tr><tr><td>I doubt your intentions or actions</td><td class="mono">5 or more short, rapid</td><td>5 or more flashes</td></tr><tr><td>Nearing a bend where vessels may be hidden</td><td class="mono">1 prolonged</td><td>–</td></tr></tbody>`;
+  $('qrTbl').innerHTML=`<thead><tr><th>Vessel</th><th>Rule</th><th>Lights</th><th>Day shape</th><th>Fog signal</th></tr></thead><tbody>${QR.map(q=>`<tr class="pick ${q[0]===vt?'hl':''}" data-vt="${q[0]}"><td>${esc(VT.find(v=>v[0]===q[0])[1])}</td><td class="sym">${q[1]}</td><td>${esc(q[2])}</td><td>${esc(q[3])}</td><td class="src">${esc(q[4])}</td></tr>`).join('')}</tbody>`;
+  $('shSub').textContent=shTxt;$('snSub').textContent='Rule '+B.sr;
+  $('vwTitle').textContent=vis==='day'?'View from the observer — by day':vis==='fog'?'View from the observer — restricted visibility':'View from the observer — at night';
+ },
+ summary(){const R=LAST;return [`${R.name}, ${f(R.L,0)} m — Rule ${R.B.rule}`,`Lights: ${R.B.L.map(l=>l.n+' ('+LN[l.c].toLowerCase()+')').join('; ')||'none'}`,`Day shape: ${R.B.S.length?(R.B.shTxt||shapeText(R.B.S)):'none'}`,`Restricted visibility: ${R.B.snd} (Rule ${R.B.sr})`]}
+};
+function shapeText(S){const m={ball:'ball',diamond:'diamond',cyl:'cylinder',bicone:'two cones, points together'},c={};S.forEach(s=>c[m[s.t]]=(c[m[s.t]]||0)+1);const seq=S.filter(s=>!s.v).map(s=>m[s.t]);if(seq.join()==='ball,diamond,ball'&&S.length===3)return 'ball, diamond, ball';return Object.entries(c).map(([k,n])=>n>1?`${n} ${k}s`:k).join(', ')}
+$('qrTbl').addEventListener('click',e=>{const tr=e.target.closest('[data-vt]');if(!tr)return;setv('vt',tr.dataset.vt);render()});
+const shapeSvg=(t,x,y,s,col)=>t==='ball'?Ci(x,y,s,`fill="${col}"`):t==='diamond'?Pg([[x,y-s*1.5],[x+s,y],[x,y+s*1.5],[x-s,y]],`fill="${col}"`):t==='cyl'?Rc(x-s*0.8,y-s*1.5,s*1.6,s*3,`fill="${col}"`):Pg([[x-s,y-s*1.6],[x+s,y-s*1.6],[x,y]],`fill="${col}"`)+Pg([[x-s,y+s*1.6],[x+s,y+s*1.6],[x,y]],`fill="${col}"`);
+fig('view',(W,H)=>{const R=LAST;if(!R)return'';const th=R.t*Math.PI/180,s=Math.sin(th),c=Math.cos(th),night=R.vis==='night',fog=R.vis==='fog';
+  const Ls=Math.min(W*0.68,(H-70)/0.74),BR=0.16,wl=H*0.76,cx=W/2,px=(u,v=0)=>cx+(u*s-v*BR*c)*Ls,py=z=>wl-z*Ls*1.22;
+  const sky=night?'#0b1626':fog?'#6d7780':'#dfeaf5',sea=night?'#0f2440':fog?'#5a646d':'#9cc4e4',hc=night?'#1e2c40':fog?'#454f59':'#34495e',tc=night||fog?'#d5dde8':'#16202c';
+  let o=Rc(0,0,W,H,`fill="${sky}"`)+Rc(0,wl,W,H-wl,`fill="${sea}"`)+Ln(0,wl,W,wl,`stroke="${night?'#22385a':fog?'#7b858e':'#2d5d8f'}"`);
+  const wid=(P,hb)=>{const mu=P.reduce((a,p)=>a+p[0],0)/P.length,w=hb*BR*Math.abs(c)*Ls,sg=s>=0?1:-1;return P.map(p=>[cx+p[0]*s*Ls+(p[0]>=mu?1:-1)*sg*w,py(p[1])])};
+  const sm=R.vt==='sail'||R.vt==='oars';
+  o+=Pg(wid([[.5,sm?.06:.085],[.45,0],[-.5,0],[-.5,sm?.05:.065]],.5),`fill="${hc}"`);
+  if(!sm)o+=Pg(wid([[-.02,.06],[-.02,.16],[-.34,.16],[-.34,.06]],.36),`fill="${hc}"`)+Pg(wid([[-.12,.16],[-.12,.21],[-.2,.21],[-.2,.16]],.14),`fill="${hc}"`);
+  if(R.vt==='sail')o+=Ln(px(.08),py(.05),px(.08),py(.46),`stroke="${hc}" stroke-width="2.5"`)+(R.vis==='day'||fog?Pg([[px(.08),py(.44)],[px(.08),py(.09)],[px(-.3),py(.09)]],`fill="#fff" stroke="${hc}" opacity=".9"`)+Pg([[px(.1),py(.4)],[px(.1),py(.09)],[px(.46),py(.08)]],`fill="#fff" stroke="${hc}" opacity=".9"`):'');
+  // masts under light columns
+  const cols={};[...R.B.L,...R.B.S].forEach(l=>{if(l.z>0.17){const k=l.u+'|'+(l.v||0);cols[k]=Math.max(cols[k]||0,l.z)}});
+  Object.entries(cols).forEach(([k,z])=>{const [u,v]=k.split('|').map(Number);o+=Ln(px(u,v),py(.06),px(u,v),py(z+.02),`stroke="${hc}" stroke-width="2"`)});
+  if(R.vt==='mine')o+=Ln(px(.3,-.5),py(.36),px(.3,.5),py(.36),`stroke="${hc}" stroke-width="2"`);
+  // tow line hint
+  if(R.vt==='tow'&&Math.abs(s)>0.3)o+=Ln(px(-.5),py(.07),px(-.5)-Math.sign(s)*W,py(.0),`stroke="${hc}" stroke-width="1.5" stroke-dasharray="6 4"`);
+  // shapes
+  if(R.vis!=='night')R.B.S.forEach(q=>{o+=shapeSvg(q.t,px(q.u,q.v||0),py(q.z),Ls*0.026,fog?'#15191e':'#111')});
+  // lights
+  if(R.lit){o+=`<defs>${Object.entries(LC).map(([k,col])=>`<radialGradient id="gl${k}"><stop offset="0" stop-color="${col}" stop-opacity=".95"/><stop offset=".35" stop-color="${col}" stop-opacity=".45"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
+   R.B.L.forEach(l=>{const x=px(l.u,l.v),y=py(l.z);if(l.s)o+=`<g ${l.fl?'class="anim" style="animation:blink 1s steps(1) infinite"':''}>`+Ci(x,y,fog?22:15,`fill="url(#gl${l.c})"`)+Ci(x,y,4.2,`fill="${LC[l.c]}"`)+`</g>`;else o+=Ci(x,y,4.5,`fill="none" stroke="${LC[l.c]}" stroke-width="1" stroke-dasharray="2 2" opacity=".55"`)})}
+  if(fog)o+=Rc(0,0,W,H,'fill="#c9d0d6" opacity=".22"');
+  const side=Math.abs(s)>0.35;o+=T(10,18,`You are ${aspect(R.t)} · ${f(R.t,0)}°`,`style="fill:${tc};font-weight:600"`);
+  if(side){const bx=s>0?W-16:16;o+=T(bx,wl+20,s>0?'her bow →':'← her bow',`text-anchor="${s>0?'end':'start'}" style="fill:${tc}"`)}else o+=T(W/2,wl+20,c>0?'she is heading towards you':'she is heading away from you',`text-anchor="middle" style="fill:${tc}"`);
+  if(R.vis==='day')o+=T(W-10,18,R.B.S.length?'day shapes shown':'no day shape for this vessel',`text-anchor="end" style="fill:${tc}"`);
+  return o});
+let PGm=null;
+fig('plan',(W,H)=>{const R=LAST;if(!R)return'';const cx=W/2,cy=H/2,R0=Math.min(W,H)/2-26;PGm={cx,cy};
+  const P=(r,a)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)],arc=(r,a1,a2,col,w)=>{const p1=P(r,a1),p2=P(r,a2),d=`M${n1(p1[0])},${n1(p1[1])} A${n1(r)},${n1(r)} 0 ${a2-a1>180?1:0} 1 ${n1(p2[0])},${n1(p2[1])}`;return Pa(d,`stroke="var(--ink-2)" stroke-width="${w+2}" fill="none" opacity=".5"`)+Pa(d,`stroke="${col}" stroke-width="${w}" fill="none"`)};
+  let o=Ci(cx,cy,R0,'fill="var(--sea)" opacity=".35"');
+  [112.5,247.5].forEach(a=>{const p=P(R0,a);o+=Ln(cx,cy,p[0],p[1],'stroke="var(--ink-2)" stroke-width=".7" stroke-dasharray="3 4"')});
+  o+=Ln(cx,cy-R0,cx,cy+R0,'stroke="var(--rule)"')+Ln(cx-R0,cy,cx+R0,cy,'stroke="var(--rule)"');
+  const has=k=>R.B.L.filter(l=>l.arc===k);
+  if(has('mast').length)o+=arc(R0*0.9,-112.5,112.5,LC.w,7);
+  if(has('port').length)o+=arc(R0*0.76,-112.5,0,LC.r,7);if(has('stbd').length)o+=arc(R0*0.76,0,112.5,LC.g,7);
+  if(has('stern').length)o+=arc(R0*0.76,112.5,247.5,LC.w,7);if(has('tow').length)o+=arc(R0*0.62,112.5,247.5,LC.y,7);
+  const seenC=new Set();let k=0;has('all').forEach(l=>{const key=l.c+(l.fl?'f':'');if(seenC.has(key)&&k>3)return;seenC.add(key);const r=R0*0.5-k*8;if(r>R0*0.2){o+=Ci(cx,cy,r,'fill="none" stroke="var(--ink-2)" stroke-width="5" opacity=".5"')+Ci(cx,cy,r,`fill="none" stroke="${LC[l.c]}" stroke-width="3.2" ${l.fl?'stroke-dasharray="5 4"':''}`);k++}});
+  const sl=R0*0.34,sw=sl*0.3;o+=Pa(`M${n1(cx)},${n1(cy-sl/2)} Q${n1(cx+sw/2)},${n1(cy-sl*0.25)} ${n1(cx+sw/2)},${n1(cy)} L${n1(cx+sw/2)},${n1(cy+sl/2)} L${n1(cx-sw/2)},${n1(cy+sl/2)} L${n1(cx-sw/2)},${n1(cy)} Q${n1(cx-sw/2)},${n1(cy-sl*0.25)} ${n1(cx)},${n1(cy-sl/2)}Z`,'fill="var(--hull)" stroke="var(--hull-2)"');
+  o+=T(cx,cy-R0-8,'ahead 0°','text-anchor="middle"')+T(cx,cy+R0+16,'astern 180°','text-anchor="middle"')+T(cx+R0*0.72,cy+R0*0.5,'112.5°','class="mono"')+T(cx-R0*0.72,cy+R0*0.5,'247.5°','text-anchor="end" class="mono"');
+  const ob=P(R0+2,R.t);o+=Ln(cx,cy,ob[0],ob[1],'stroke="var(--copper)" stroke-width="1.6" stroke-dasharray="5 3"')+Ci(ob[0],ob[1],10,'fill="var(--copper)" stroke="var(--paper)" stroke-width="2" class="grab"')+Ci(ob[0],ob[1],3.5,'fill="var(--paper)"');
+  o+=tag(clamp(ob[0],40,W-40),clamp(ob[1]+(ob[1]<cy?26:-18),16,H-6),`you ${f(R.t,0)}°`);
+  return o});
+drag('plan',(x,y,ph)=>{if(!PGm||ph==='up')return;let a=Math.atan2(x-PGm.cx,-(y-PGm.cy))*180/Math.PI;a=(Math.round(a)+360)%360;setv('brg',a);render()});
+fig('shp',(W,H)=>{const R=LAST;if(!R)return'';const S=R.B.S;let o=Rc(0,0,W,H,'fill="#dfeaf5"');
+  if(!S.length)return o+T(W/2,H/2+4,'No day shape for this vessel','text-anchor="middle" style="fill:#16202c;font-weight:600"');
+  const groups={};S.forEach(q=>{const k=(q.v||0);(groups[k]=groups[k]||[]).push(q)});const ks=Object.keys(groups).map(Number).sort((a,b)=>a-b),gw=W/(ks.length+1),sz=Math.min(15,(H-40)/8);
+  ks.forEach((k,i)=>{const g=groups[k].slice().sort((a,b)=>b.z-a.z),x=gw*(i+1),step=sz*3.6,y0=H/2-step*(g.length-1)/2;o+=Ln(x,10,x,H-22,'stroke="#56606e" stroke-width="1.5"');g.forEach((q,j)=>{o+=shapeSvg(q.t,x,y0+j*step,sz,'#111')});if(ks.length>1)o+=T(x,H-8,k<0?'obstruction side':k>0?'safe side':'centre','text-anchor="middle" style="fill:#16202c"')});
+  return o});
+fig('snd',(W,H)=>{const R=LAST;if(!R)return'';const p=R.B.sp,y=H*0.38,bh=22;let o='',x=20;const u=Math.min(26,(W-60)/14);
+  const bar=(w,lab)=>{const s=Rc(x,y,w,bh,'fill="var(--navy)" rx="3"')+T(x+w/2,y+bh+16,lab,'text-anchor="middle" class="mono"');x+=w+u*0.5;return s};
+  const bell=lab=>{const s=`<g transform="translate(${n1(x+14)},${n1(y+bh/2)})"><path d="M-11,8 Q-11,-10 0,-12 Q11,-10 11,8 Z" fill="var(--copper)"/><circle cy="10" r="3" fill="var(--ink)"/><path d="M15,-6 q5,6 0,12 M20,-10 q8,10 0,20" stroke="var(--copper)" fill="none" stroke-width="1.6"/></g>`+T(x+18,y+bh+16,lab,'text-anchor="middle" class="mono"');x+=96;return s};
+  const strokes=()=>{let s='';x+=14;for(let i=0;i<3;i++){s+=Ci(x+6,y+bh/2,5,'fill="var(--copper)"');x+=16}s+=T(x-24,y+bh+16,'3 strokes','text-anchor="middle" class="mono"');x+=44;return s};
+  if(p==='X')o+=T(W/2,y+bh/2+4,'Any efficient sound signal','text-anchor="middle" class="lbl"');
+  else if(p==='B')o+=bell('bell, 5 s');
+  else if(p==='BG')o+=bell('bell fwd, 5 s')+`<g transform="translate(${n1(x+16)},${n1(y+bh/2)})"><circle r="13" fill="none" stroke="var(--steel)" stroke-width="4"/><circle r="3" fill="var(--steel)"/></g>`+T(x+16,y+bh+16,'gong aft, 5 s','text-anchor="middle" class="mono"');
+  else if(p==='3B3'){o+=strokes()+bell('bell, 5 s');o+=strokes()}
+  else{const [main,extra]=p.split('+');[...main].forEach(ch=>{o+=ch==='L'?bar(u*4.5,'4–6 s'):bar(u,'1 s')});if(extra){x+=u;o+=T(x,y+bh/2+4,'+','class="lbl"');x+=u;for(let i=0;i<4;i++)o+=bar(u*0.9,'1 s');o+=T(x+4,y+bh/2+4,'(optional)','')}}
+  o+=T(20,y-14,['B','BG','3B3'].includes(p)?'Repeat every minute or less':'Repeat every 2 minutes or less','class="lbl"');
+  o+=T(20,H-12,R.B.snd.length>70?R.B.snd.slice(0,R.B.snd.lastIndexOf(' ',Math.floor(W/6.2)))+' …':R.B.snd,'');
+  return o});
+/* ---------- shared sheet behaviour ---------- */
+const TBF=['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const today=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
+const TBD={t_co:'',t_rev:'0',t_date:today,t_status:'For review',t_disc:APP.disc||'Marine'};
+const IDS=Object.keys(APP.ex);
+function save(){const o=store.get(APP.key)||{};[...TBF,...IDS].forEach(id=>{const el=$(id);if(el)o[id]=el.value});if(APP.getState)o.state=APP.getState();store.set(APP.key,o)}
+function load(){const o=store.get(APP.key)||{};if(o.t_co===String.fromCharCode(83,65,83,69,67))o.t_co='';TBF.forEach(id=>{$(id).value=o[id]!=null?o[id]:(TBD[id]||'')});IDS.forEach(id=>{const el=$(id);if(!el)return;el.value=o[id]!=null?o[id]:APP.ex[id];if(el.tagName==='SELECT'&&el.selectedIndex<0)el.value=APP.ex[id]});if(o.logo){$('logo').src=o.logo;$('logo').hidden=false;$('lgRm').hidden=false}if(APP.setState)APP.setState(o.state)}
+function applyWhen(){document.querySelectorAll('[data-when]').forEach(el=>{const [k,v]=el.dataset.when.split(':');el.hidden=!v.split(',').includes(val(k))})}
+function syncCtl(){document.querySelectorAll('[data-set]').forEach(b=>{const [k,v]=b.dataset.set.split(':');b.setAttribute('aria-pressed',String(val(k)===v||(parseFloat(val(k))===parseFloat(v)&&!isNaN(parseFloat(v)))))});document.querySelectorAll('[data-bind]').forEach(r=>{if(document.activeElement!==r)r.value=val(r.dataset.bind)})}
+function footer(){$('footDoc').textContent=[val('t_doc'),val('t_rev')&&('Rev '+val('t_rev')),val('t_date')].filter(Boolean).join(' · ')}
+function render(){applyWhen();try{APP.render()}catch(e){console.error(e)}syncCtl();redraw();save();footer()}
+const onEdit=e=>{const el=e.target;if(el.closest('[data-row]')||el.dataset.bind)return;if(IDS.includes(el.id)){if(APP.onField)APP.onField(el.id);render()}else if(TBF.includes(el.id)){save();footer()}};
+document.querySelector('.sheet').addEventListener('input',onEdit);
+document.querySelector('.sheet').addEventListener('change',e=>{if(e.target.tagName==='SELECT')onEdit(e)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;const [k,v]=b.dataset.set.split(':');$(k).value=v;if(APP.onField)APP.onField(k);render()});
+document.querySelectorAll('[data-bind]').forEach(r=>r.addEventListener('input',()=>{$(r.dataset.bind).value=r.value;if(APP.onField)APP.onField(r.dataset.bind);render()}));
+$('btnReset').addEventListener('click',()=>{IDS.forEach(id=>{$(id).value=APP.ex[id]});if(APP.reset)APP.reset();render();toast('Example restored. Title block kept.')});
+$('btnPdf').addEventListener('click',()=>{toast('Opening the print dialog — choose “Save as PDF”. If nothing opens, download the HTML file and print it from your browser.');try{window.print()}catch(e){}});
+$('btnCopy').addEventListener('click',async()=>{const head=`${document.querySelector('h1').textContent} — ${val('t_proj')} ${val('t_doc')} Rev ${val('t_rev')}`.replace(/\s+/g,' ').trim();let lines=[];try{lines=APP.summary()}catch(e){}
+  try{await navigator.clipboard.writeText([head,...lines].join('\n'));toast('Summary copied.')}catch(e){toast('Copy was blocked by the browser.')}});
+$('lgUp').addEventListener('click',()=>$('lgFile').click());
+$('lgFile').addEventListener('change',e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{$('logo').src=rd.result;$('logo').hidden=false;$('lgRm').hidden=false;const o=store.get(APP.key)||{};store.set(APP.key,{...o,logo:rd.result})};rd.readAsDataURL(fl)});
+$('lgRm').addEventListener('click',()=>{$('logo').hidden=true;$('logo').removeAttribute('src');$('lgRm').hidden=true;const o=store.get(APP.key)||{};delete o.logo;store.set(APP.key,o)});
+const setTheme=m=>{if(m==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',m);document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===m)));try{localStorage.setItem('marine_calc_theme',m)}catch(e){};setTimeout(redraw,30)};
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeSet)));
+try{const tm=localStorage.getItem('marine_calc_theme');if(tm)setTheme(tm)}catch(e){}
+if(APP.std)$('stdTbl').innerHTML=`<thead><tr><th>Reference</th><th>Title</th><th>Used for</th></tr></thead><tbody>${APP.std.map(s=>`<tr><td class="sym">${esc(s[0])}</td><td>${esc(s[1])}</td><td class="src">${esc(s[2])}</td></tr>`).join('')}</tbody>`;
+load();if(APP.init)APP.init();render();
+window.addEventListener('beforeprint',redraw);
+
+}
+</script>
+<script id="iph-naval-marine-integration">
+(function(){
+ try{document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme||'light';}catch(e){}
+ const logo=document.querySelector('.tb-co img.logo');
+ if(logo&&!logo.getAttribute('src')){logo.src='../assets/4.png';logo.alt='InhinyeroPH';logo.hidden=false;}
+ document.querySelectorAll('.bar-left a[href="index.html"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+   event.preventDefault();
+   try{parent.location.hash='calculators';}catch(e){location.hash='calculators';}
+  });
+ });
+})();
+</script>
+</body>
+</html>

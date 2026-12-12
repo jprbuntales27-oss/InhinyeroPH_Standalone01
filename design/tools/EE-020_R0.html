@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en"><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script>
+<script>window.IPH_TOOL={"id": "accel", "name": "Motor Acceleration Analysis", "slug": "motor-acceleration", "categoryName": "Equipment & motors"};</script>
+<script src="../assets/2.js"></script>
+<script src="../assets/6.js"></script>
+<script src="../assets/8.js"></script>
+<script src="../assets/20.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/19.js"></script>
+<script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="../assets/21.js";</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>Motor Acceleration Analysis | Engineering Tools</title>
+
+
+<style>
+html{margin:0}body{margin:0}img{max-width:100%}
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. */
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#b5652b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#b5652b;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#e08a4c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#18364F; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#e08a4c; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-foot{display:contents}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+fieldset{align-content:start}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+.fv{display:inline-block;min-width:46px;text-align:right;padding:1px 6px;border-radius:3px}
+.fv.lo{background:var(--warn-bg);color:var(--warn)}
+.fv.hi{background:var(--ok-bg);color:var(--ok)}
+.src{color:var(--ink-2);font-size:11px}
+
+/* result */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.fails{display:flex;flex-wrap:wrap;gap:3px}
+#schedTbl td:first-child,#schedTbl td:nth-child(5),#schedTbl td:nth-child(4){white-space:nowrap}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+.ins-tag{display:inline-block;font:700 10.5px var(--f-body);letter-spacing:.05em;color:#FFFFFF;padding:2px 7px;border-radius:3px}
+
+/* size table */
+#sizeTbl tr.sel td{background:var(--sel);font-weight:600}
+#sizeTbl tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+#sizeTbl tr.na td{color:var(--ink-2)}
+#sizeTbl td.bad{color:var(--bad);font-weight:600}
+#sizeTbl td.ok{color:var(--ok)}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.signoff{display:grid;gap:6px}
+.f .ro .nx{font:500 11px var(--f-body);color:var(--ink-2);margin-left:8px}
+.lnkbtn{border:0;background:none;padding:0;font-size:11.5px;color:var(--copper);text-decoration:underline;cursor:pointer}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.selbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:end}
+.selbar .f{min-width:200px}
+.selhint{font-size:12px;color:var(--ink-2);padding-bottom:6px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.subh button{padding:3px 10px;font-size:11px}
+#sizeTbl tr.xtra{display:none}
+#sizeTbl.all tr.xtra{display:table-row}
+.peline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:6px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.peline .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.peline .pe-f{font-size:12px}
+.peline .pe-sel{font:700 15px var(--f-display);font-stretch:85%;color:var(--ink)}
+.peline .pe-man{font-size:11px;color:var(--copper);font-weight:600}
+.peline .pe-sel.bad{color:var(--bad)}
+.kpi .v.bad{color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.chain .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-right:4px}
+.chain .lk{display:grid;padding:3px 9px;border-radius:4px;border:1px solid var(--rule);min-width:0}
+.chain .lk small{font-size:9.5px;color:var(--ink-2);white-space:nowrap}
+.chain .lk b{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums}
+.chain .lk.ok{background:var(--ok-bg);border-color:transparent}.chain .lk.ok b{color:var(--ok)}
+.chain .lk.bad{background:var(--bad-bg);border-color:transparent}.chain .lk.bad b{color:var(--bad)}
+.chain .lk.warn{background:var(--warn-bg);border-color:transparent}.chain .lk.warn b{color:var(--warn)}
+.chain i{font-style:normal;font:700 15px var(--f-mono);color:var(--ink-2)}
+.chain .chip{margin-left:auto}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#FFFFFF;font-size:11px;text-align:center}
+.wrap.wide{max-width:1400px}
+.tagrow{display:flex;gap:6px;min-width:0}
+.tagrow select{flex:1 1 120px;min-width:0}
+.tagedit{display:flex;gap:6px;margin-top:6px;min-width:0}
+.tagedit input{flex:1 1 120px;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--copper);border-radius:4px;padding:5px 7px}
+.tagedit button{padding:4px 10px;white-space:nowrap}
+.tagmsg{font-size:11.5px;color:var(--bad);margin-top:3px}
+.tagrow button{padding:4px 10px;white-space:nowrap}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+.tb-meta .v span{font-size:12px}
+#schedTbl{font-size:11.5px}
+#schedTbl th{white-space:normal;vertical-align:bottom;font-size:10px}
+#schedTbl td{vertical-align:top}
+#schedTbl th,#schedTbl td{border:1px solid var(--rule)}
+#schedTbl thead th{border-bottom:1.5px solid var(--ink);background:var(--field)}
+#schedTbl th.grp{border-bottom:1px solid var(--rule)}
+#schedTbl td.n,#schedTbl td.nw{white-space:nowrap}
+#schedTbl td .src{white-space:normal}
+#schedTbl .fx{display:block;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+#schedTbl .fx.lo{color:var(--warn)}
+#schedTbl td .src{display:block;font-size:10px;line-height:1.25}
+#schedTbl tr.cur td{background:var(--sel)}
+#schedTbl th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+button.lnk{border:0;background:none;padding:0;font:700 12px var(--f-body);color:var(--navy);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+:root[data-theme="dark"] button.lnk{color:var(--copper)}
+.sched-notes{display:grid;gap:4px}
+.defs{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:12px}
+.defs dt{font:700 12px var(--f-mono);color:var(--copper)}
+.defs dd{margin:0;color:var(--ink-2)}
+ol.notes{padding-left:20px}
+#schedTbl .cable{font-weight:700;white-space:nowrap}
+#schedTbl tr.fail td{background:var(--bad-bg)}
+#schedTbl tr.fail td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+#schedTbl .cable.bad,#schedTbl td.badc .fx{color:var(--bad);font-weight:700}
+#schedTbl .lim{display:block;font-size:10px;white-space:nowrap}
+#schedTbl .lim.ok{color:var(--ok)}#schedTbl .lim.bad{color:var(--bad);font-weight:700}
+#schedTbl td.act{white-space:nowrap}
+#schedTbl td.act button{padding:3px 9px;font-size:11px}
+#schedTbl td.act button.ed{border-color:var(--navy);color:var(--navy)}
+:root[data-theme="dark"] #schedTbl td.act button.ed{color:var(--ink)}
+.dbbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.dbbar .f{min-width:150px;flex:1 1 150px}
+.dbbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dbadd{border:1.5px solid var(--copper);border-radius:6px;padding:10px 12px;display:grid;gap:8px;background:var(--copper-soft)}
+.dbform{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 10px}
+.dbgrp-h{font:700 13px var(--f-display);font-stretch:85%;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin:6px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dbsec-h{font:700 15px var(--f-display);font-stretch:85%;text-transform:uppercase;color:var(--copper);border-bottom:2px solid var(--copper);padding-bottom:2px;margin-top:8px}
+table.dbt{font-size:11.5px}
+table.dbt td,table.dbt th{padding:3px 6px}
+table.dbt th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+table.dbt td input{width:68px;font:500 11.5px var(--f-mono);padding:2px 4px;border:1px solid var(--copper);border-radius:3px;background:var(--paper);color:var(--ink)}
+table.dbt tr.ed td{background:var(--warn-bg)}
+table.dbt tr.ad td{background:var(--sel)}
+table.dbt tr.editing td{background:var(--copper-soft)}
+table.dbt td.act{white-space:nowrap}
+table.dbt td.act button{padding:2px 8px;font-size:11px}
+.mto td,.mto th{white-space:nowrap}
+.mto td.desc{white-space:normal;min-width:220px}
+.mto td.mto-sub{font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--copper);padding-top:10px}
+.ins-tag.pe-tag{background:#2e8b3e}
+.mto tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
+.mto tr.fail td{background:var(--bad-bg)}
+.bkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 16px;align-items:start}
+.chip.nv{background:var(--navy);color:var(--navy-ink)}
+.empty{padding:18px;border:1.5px dashed var(--rule);color:var(--ink-2);text-align:center;font-size:12.5px}
+td .del{padding:2px 8px;font-size:11px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:620px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  fieldset{grid-template-columns:1fr 1fr}
+  .desig{font-size:20px}
+  .sig{grid-template-columns:1fr}
+  .sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+/* ---------- PRINT: A4, colour exact, light tokens forced ---------- */
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+    --navy:#344B70; --copper:#b5652b; --copper-soft:#FFFFFF;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#b5652b; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#FFFFFF}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,td .del,th.del{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:10px}
+  .pb{break-before:page}
+  .res-label,#szSub,#schedSub,.sched-nh,.sched-nl{display:none!important}
+  .peline{padding:2px 8px;gap:2px 8px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .peline .src{font-size:6.8pt}
+  #calcSheet.sheet{gap:5px}
+  #calcSheet section{gap:3px}
+  .kpi{padding:2px 8px}
+  .res-head{padding:5px 12px 4px}
+  fieldset{padding:2px 8px 4px}
+  .peline .pe-f{font-size:7.8pt}
+  .peline .pe-sel{font-size:9.5pt}
+  .peline .lbl{font-size:6.5pt}
+  table.dbt{font-size:8pt}
+  table.dbt td,table.dbt th{padding:2px 4px}
+  table.dbt tr.ed td,table.dbt tr.ad td{background:transparent}
+  .dbgrp-h{font-size:9pt;break-after:avoid}
+  table.dbt{break-inside:auto}
+  table.dbt tr{break-inside:avoid}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  .chain{padding:3px 8px;gap:3px 6px}
+  .chain .lk{padding:1px 6px}
+  .chain .lk small{font-size:6.5pt}
+  .chain .lk b{font-size:8.5pt}
+  .chain .lbl{font-size:6.5pt}
+  .tb-co .co{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  #schedTbl .lim{font-size:7pt}
+  .tb-f span{font-size:8.6pt}
+  #schedTbl{font-size:6.6pt;table-layout:auto}
+  #schedTbl th{font-size:5.8pt;padding:2px 2px;letter-spacing:0}
+  #schedTbl td{padding:2px 2px}
+  #schedTbl td .src,#schedTbl .lim{font-size:5.5pt}
+  #schedTbl .ins-tag{font-size:5.6pt;padding:0 3px}
+  #schedSheet .tblwrap,#mtoSheet .tblwrap{overflow:visible}
+  table.mto{font-size:7.5pt}
+  table.mto td,table.mto th{padding:2px 4px}
+  .defs{font-size:7pt}.defs dt{font-size:7pt}
+  table.dbt{font-size:7pt}
+  .defs{font-size:8.5pt}.defs dt{font-size:8.5pt}
+  #schedTbl tr.cur td{background:transparent}
+  button.lnk{font-size:7pt;color:var(--ink);text-decoration:none}
+  #sizeTbl tr.xtra,#sizeTbl.all tr.xtra{display:none!important}
+  #sizeTbl{font-size:7.8pt}
+  .subh b{font-size:7.8pt}
+  .subh span{font-size:7.5pt}
+  .notes{font-size:8.5pt;gap:3px}
+  .nb-head{font-size:8pt}
+  .screen-only{display:none!important}
+  section,fieldset,.result,.tb,tr,.sig{break-inside:avoid}
+  #calcSheet section.selsec{break-inside:auto}
+  #calcSheet section.selsec .flags li,#calcSheet section.selsec .tblwrap{break-inside:avoid}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:1px 0;appearance:none;-webkit-appearance:none;font-size:9pt}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:3px 5px}
+  .groups{grid-template-columns:1fr 1fr;gap:8px}
+  fieldset{padding:5px 8px 7px;gap:3px 8px}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  .f input,.f select{font-size:8.6pt;padding:0}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .groups{gap:6px}
+  .gcol{gap:6px}
+  section{gap:6px}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input{font-size:15pt}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input{font-size:8.6pt}
+  .res-head{padding:8px 12px 6px}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:5px 8px}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}
+  .flags li{padding:2px 6px;font-size:7.2pt;line-height:1.3}
+  .print-note{font-size:7pt!important}
+  .f input,.f select{line-height:1.25}
+  #schedTbl td{font-size:8.5pt}
+  .desig{font-size:17pt}
+  .kpi .v{font-size:12pt}
+  .sh{padding:4px 8px}
+  .sh b{font-size:11pt}
+  .formula{font-size:7.6pt;padding:5px 8px;gap:1px}
+  .sig div{padding:4px 8px 18px;font-size:7pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  .sheet{gap:7px}
+  section{gap:4px}
+  td,th{padding:2px 5px}
+  #drTbl{font-size:7.9pt}
+  #drTbl td,#drTbl th{white-space:nowrap}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .tb-main{padding:6px 12px;gap:2px}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .s{font-size:7pt}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .res-label{font-size:7pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+
+/* ---------- motor acceleration additions ---------- */
+.pg{display:grid;gap:18px;min-width:0}
+.result.warnr{border-color:var(--warn);background:var(--warn-bg)}
+.result.warnr .stamp{color:var(--warn)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chart{border:1px solid var(--rule);padding:8px 10px 6px;display:grid;gap:4px;min-width:0;align-content:start}
+.chart.wide{grid-column:1/-1}
+.chart h3{margin:0;font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.chart canvas{width:100%;height:auto;display:block}
+.chart .cap{font-size:11px;color:var(--ink-2)}
+.cont{display:none}
+.f.btn{align-content:end}
+.f.btn button{width:100%;padding:6px 10px}
+.legend-note{margin:0;font-size:11.5px;color:var(--ink-2)}
+#profTbl td{white-space:nowrap}
+#profTbl th{white-space:normal;vertical-align:bottom}
+.formula div{white-space:pre}
+#profTbl tr.fin td{background:var(--sel);font-weight:600}
+@media (max-width:620px){.charts{grid-template-columns:1fr}}
+@media print{
+  .pg{gap:7px}
+  .cont{display:flex;justify-content:space-between;gap:10px;border:1.5px solid var(--ink);padding:4px 8px;font:700 9pt var(--f-display)}
+  .cont span:last-child{font:500 8pt var(--f-mono)}
+  .chart{break-inside:avoid;padding:5px 7px 4px}
+  .chart h3{font-size:7.5pt}
+  .chart .cap{font-size:7pt}
+  .charts{gap:6px}
+  #profTbl{font-size:7.8pt}
+  .kpi .v{font-size:10.5pt}
+  .kpi .s{font-size:6.6pt}
+}
+</style><style id="suite-css">@media screen{html:root{--ground:#FFFFFF;--paper:#FFFFFF;--ink:#344B70;--ink-2:#596579;--rule:#E5E7EB;--field:#FFFFFF;--navy:#344B70;--copper:#344B70;--copper-soft:#DCE8F8;--f-display:"Segoe UI",system-ui,sans-serif;--f-body:"Segoe UI",system-ui,sans-serif;--f-mono:Consolas,monospace;color-scheme:light}html:root[data-theme="dark"]{--ground:#121618;--paper:#1A1F22;--ink:#F1F4F5;--ink-2:#C2CBD0;--rule:#2F383D;--field:#242B2F;--navy:#242B2F;--copper:#2BB8AF;--copper-soft:#12302F;color-scheme:dark}body{background:var(--ground);color:var(--ink)}.wrap{max-width:1280px}.sheet{border-radius:12px;box-shadow:0 8px 24px #00000012}.sh{border-radius:6px}.f input,.f select,button{border-radius:8px}.bar.noprint,.tabs.noprint,.sizecalc-tool-header{display:none!important}fieldset{border-radius:10px}.tb{border-radius:8px;overflow:hidden}h1{font-stretch:normal}} </style><link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a><div class="iph-tool-label">Motor Acceleration Analysis</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details><button class="iph-theme" type="button" aria-label="Switch color theme">◐</button></div></div>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint">Edit the motor, load and starter; the study re-runs as you type. Inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnPdf" class="pri" type="button">Export to PDF</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+   <div class="pg" id="pgA">
+    <!-- Title block -->
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Motor starting study</div>
+        <h1>Motor Acceleration Analysis</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-E-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <!-- 1 Inputs -->
+    <section>
+      <div class="sh"><b>1 · Motor, load &amp; starter data</b><span>Design inputs</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Motor</legend>
+            <div class="f wide"><label for="desc">Driven equipment</label><input id="desc"></div>
+            <div class="f"><label for="tag">Motor tag</label><input id="tag"></div>
+            <div class="f"><label for="kw">Rated power (kW)</label><input id="kw" type="number" min="0" step="any"></div>
+            <div class="f"><label for="volt">Rated voltage (V)</label><input id="volt" type="number" min="0" step="any"></div>
+            <div class="f"><label for="freq">Frequency (Hz)</label><select id="freq"><option>50</option><option>60</option></select></div>
+            <div class="f"><label for="poles">Poles</label><select id="poles"><option>2</option><option>4</option><option>6</option><option>8</option></select></div>
+            <div class="f"><label>Sync. speed</label><div class="ro" id="o_sync"></div></div>
+            <div class="f"><label for="nr">Rated speed (rpm)</label><input id="nr" type="number" min="0" step="any"></div>
+            <div class="f"><label for="eff">Efficiency (%)</label><input id="eff" type="number" min="0" max="100" step="any"></div>
+            <div class="f"><label for="pf">Power factor</label><input id="pf" type="number" min="0" max="1" step="any"></div>
+            <div class="f"><label>Full-load current</label><div class="ro" id="o_fla"></div></div>
+            <div class="f"><label>Full-load torque</label><div class="ro" id="o_flt"></div></div>
+            <div class="f"><label for="jm">Motor inertia J (kg·m²)</label><input id="jm" type="number" min="0" step="any"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Torque–speed &amp; current</legend>
+            <div class="f noprint"><label for="std">Standard</label><select id="std"><option value="nema">NEMA MG 1</option><option value="iec">IEC 60034-12</option></select></div>
+            <div class="f noprint"><label for="dsg">Design</label><select id="dsg"></select></div>
+            <div class="f wide btn noprint"><button type="button" id="btnApply">Apply design values to torque curve</button></div>
+            <div class="f"><label for="lrt">Locked-rotor torque (%FLT)</label><input id="lrt" type="number" min="0" step="any"></div>
+            <div class="f"><label for="lrc">Locked-rotor current (%FLA)</label><input id="lrc" type="number" min="0" step="any"></div>
+            <div class="f"><label for="put">Pull-up torque (%FLT)</label><input id="put" type="number" min="0" step="any"></div>
+            <div class="f"><label for="pus">Pull-up speed (%sync)</label><input id="pus" type="number" min="0" max="100" step="any"></div>
+            <div class="f"><label for="bdt">Breakdown torque (%FLT)</label><input id="bdt" type="number" min="0" step="any"></div>
+            <div class="f"><label for="bds">Breakdown speed (%sync)</label><input id="bds" type="number" min="0" max="100" step="any"></div>
+            <div class="f wide"><label for="inl">No-load current (%FLA)</label><input id="inl" type="number" min="0" max="100" step="any"></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Driven load</legend>
+            <div class="f wide"><label for="ltype">Load type</label><select id="ltype">
+              <option value="quad">Fan / pump (T ∝ ω²)</option>
+              <option value="const">Constant torque</option>
+              <option value="lin">Linear (T ∝ ω)</option>
+              <option value="cp">Constant power</option></select></div>
+            <div class="f"><label for="tlr">Rated load torque (%MFLT)</label><input id="tlr" type="number" min="0" step="any"></div>
+            <div class="f"><label for="tlb">Breakaway torque (%MFLT)</label><input id="tlb" type="number" min="0" step="any"></div>
+            <div class="f"><label for="jl">Load inertia at motor shaft (kg·m²)</label><input id="jl" type="number" min="0" step="any"></div>
+            <div class="f"><label>Total inertia</label><div class="ro" id="o_j"></div></div>
+          </fieldset>
+          <fieldset>
+            <legend>Starting method</legend>
+            <div class="f wide"><label for="meth">Method</label><select id="meth">
+              <option value="dol">DOL (full voltage)</option>
+              <option value="sd">Star-delta</option>
+              <option value="at">Autotransformer</option>
+              <option value="ss">Soft starter (voltage ramp)</option>
+              <option value="vfd">VFD (current-limited)</option></select></div>
+            <div class="f" data-m="sd"><label for="sd_n">Changeover speed (%sync)</label><input id="sd_n" type="number" min="0" max="95" step="any"></div>
+            <div class="f" data-m="sd"><label for="sd_t">Star timer, max (s)</label><input id="sd_t" type="number" min="0" step="any"></div>
+            <div class="f wide" data-m="at"><label for="at_tap">Transformer tap (% voltage)</label><select id="at_tap"><option>50</option><option>65</option><option>80</option></select></div>
+            <div class="f" data-m="at"><label for="at_n">Changeover speed (%sync)</label><input id="at_n" type="number" min="0" max="95" step="any"></div>
+            <div class="f" data-m="at"><label for="at_t">Start timer, max (s)</label><input id="at_t" type="number" min="0" step="any"></div>
+            <div class="f" data-m="ss"><label for="ss_v0">Initial voltage (%)</label><input id="ss_v0" type="number" min="0" max="100" step="any"></div>
+            <div class="f" data-m="ss"><label for="ss_tr">Ramp time (s)</label><input id="ss_tr" type="number" min="0" step="any"></div>
+            <div class="f wide" data-m="ss"><label for="ss_il">Current limit (%FLA)</label><input id="ss_il" type="number" min="0" step="any"></div>
+            <div class="f" data-m="vfd"><label for="vf_il">Current limit (%FLA)</label><input id="vf_il" type="number" min="0" step="any"></div>
+            <div class="f" data-m="vfd"><label for="vf_tr">Ramp time (s)</label><input id="vf_tr" type="number" min="0" step="any"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Thermal limit</legend>
+            <div class="f wide"><label for="cond">Start condition</label><select id="cond"><option value="hot">Hot start</option><option value="cold">Cold start</option></select></div>
+            <div class="f"><label for="tsh">Hot safe stall time (s)</label><input id="tsh" type="number" min="0" step="any"></div>
+            <div class="f"><label for="tsc">Cold safe stall time (s)</label><input id="tsc" type="number" min="0" step="any"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Supply &amp; simulation</legend>
+            <div class="f"><label for="ssc">Fault level at motor bus (MVA)</label><input id="ssc" type="number" min="0" step="any"></div>
+            <div class="f"><label for="diplim">Allowable voltage dip (%)</label><input id="diplim" type="number" min="0" max="100" step="any"></div>
+            <div class="f"><label for="dipsim">Dip applied to torque</label><select id="dipsim"><option value="no">No</option><option value="yes">Yes</option></select></div>
+            <div class="f"><label for="tmax">Simulation limit (s)</label><input id="tmax" type="number" min="1" max="300" step="any"></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 Result -->
+    <section>
+      <div class="sh"><b>2 · Starting performance</b><span id="resSub"></span></div>
+      <div id="result"></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+   </div>
+
+   <div class="pg pb" id="pgB">
+    <div class="cont"><span id="contL">Motor Acceleration Analysis</span><span id="contR"></span></div>
+    <!-- 3 Curves -->
+    <section>
+      <div class="sh"><b>3 · Starting curves</b><span id="crvSub"></span></div>
+      <div class="charts">
+        <div class="chart wide"><h3>Torque vs. speed</h3><canvas id="c1" data-wide="1" role="img" aria-label="Motor and load torque against speed"></canvas></div>
+        <div class="chart"><h3>Speed &amp; current vs. time</h3><canvas id="c2" role="img" aria-label="Speed and line current against time"></canvas></div>
+        <div class="chart"><h3>Thermal limit · safe time vs. current</h3><canvas id="c3" role="img" aria-label="Thermal limit curve and starting current"></canvas></div>
+      </div>
+    </section>
+
+    <!-- 4 Profile -->
+    <section>
+      <div class="sh"><b>4 · Acceleration profile</b><span>Time-domain simulation sampled by speed</span></div>
+      <div class="tblwrap"><table id="profTbl"></table></div>
+    </section>
+
+    <div class="signoff">
+      <div class="foot"><span id="footDoc"></span><span id="footBasis"></span></div>
+    </div>
+   </div>
+
+    <!-- 5 Method -->
+    <section class="screen-only" id="methSec">
+      <div class="sh"><b>5 · Method &amp; basis</b><span>What the sheet calculates and what it leaves out</span></div>
+      <div class="formula" id="formula"></div>
+      <div class="nb-head">Motor model</div>
+      <ul class="notes">
+        <li><b>Torque–speed curve</b> at rated voltage is built by straight-line interpolation through locked-rotor, pull-up, breakdown and rated-torque points, falling to zero at synchronous speed.</li>
+        <li><b>Current–speed curve</b> combines the no-load current with a rotor current of the form K / √((r/s)² + 1), fitted so that it gives the locked-rotor current at standstill and full-load current at rated slip.</li>
+        <li><b>Voltage dependence:</b> torque varies with the square of motor terminal voltage and current in direct proportion.</li>
+        <li><b>Design presets</b> are indicative values after the minimum-torque tables of NEMA MG 1 Part 12 (Design A–D, 60 Hz) and IEC 60034-12 (Design N and H, 4-pole column used for all pole numbers). They are a starting point only; replace them with the motor data sheet.</li>
+      </ul>
+      <div class="nb-head">Load and dynamics</div>
+      <ul class="notes">
+        <li><b>Load torque</b> is in percent of motor full-load torque, against speed as a fraction of motor rated speed x. Fan/pump: T<sub>b</sub> + (T<sub>r</sub> − T<sub>b</sub>)·x². Linear: T<sub>b</sub> + (T<sub>r</sub> − T<sub>b</sub>)·x. Constant torque: T<sub>r</sub>, with breakaway torque decaying over the first 5 % of speed. Constant power: T<sub>r</sub>/x, capped at the breakaway torque.</li>
+        <li><b>Equation of motion</b> J·dω/dt = T<sub>motor</sub> − T<sub>load</sub> is integrated by 4th-order Runge-Kutta at a 1 ms step (longer for simulation limits above 60 s). Load inertia must be referred to the motor shaft: J<sub>load</sub> × (n<sub>load</sub>/n<sub>motor</sub>)².</li>
+        <li><b>Acceleration time</b> is the time to reach 99 % of the running speed, where motor and load torque balance at full voltage.</li>
+      </ul>
+      <div class="nb-head">Starting methods</div>
+      <ul class="notes">
+        <li><b>Star-delta:</b> torque and line current are one third of the full-voltage values in star. Changeover happens at the set speed or when the star timer expires, whichever comes first.</li>
+        <li><b>Autotransformer:</b> motor voltage equals the tap; torque and line current vary with tap squared. Magnetising current of the transformer is neglected.</li>
+        <li><b>Soft starter:</b> voltage ramps linearly from the initial value to 100 % over the ramp time and is held back where the current limit would be exceeded.</li>
+        <li><b>VFD:</b> the motor follows the speed ramp at low slip. Available torque is limited by the current limit (torque-producing current after deducting no-load current) and by breakdown torque. Supply-side current is taken as equal to motor current, which is conservative.</li>
+        <li><b>Not modelled:</b> switching transients, including the star-to-delta and autotransformer transition current and torque spikes, saturation and deep-bar effects.</li>
+      </ul>
+      <div class="nb-head">Thermal and voltage-dip checks</div>
+      <ul class="notes">
+        <li><b>Thermal limit:</b> a constant I²t curve anchored on the safe stall time at locked-rotor current, t<sub>safe</sub> = t<sub>stall</sub> × (I<sub>LR</sub>/I)². This follows the general shape of the accelerating thermal limit in IEEE Std 620 but is simplified, and is not valid in the running-overload region below roughly 150 % FLA.</li>
+        <li><b>Thermal margin</b> is the safe time at the RMS starting current minus the acceleration time. Motor winding current is used; in star it is 1/√3 of the full-voltage value.</li>
+        <li><b>Voltage dip</b> uses a voltage divider between the source fault level and the peak starting kVA, treated as constant impedance: dip = S<sub>start</sub> / (S<sub>start</sub> + S<sub>sc</sub>). Source X/R, other running load and transformer tap position are ignored.</li>
+        <li><b>Use:</b> results are engineering estimates. Confirm torque, current and thermal limit curves with the motor manufacturer before setting protection, and run a full motor-starting study where the dip or margin is close to the limit.</li>
+      </ul>
+    </section>
+  </article>
+</div>
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+<script>
+/* ================= ENGINE (no DOM) ================= */
+const HPS=[1,1.5,2,3,5,7.5,10,15,20,25,30,40,50,60,75,100,125,150,200,250,300,350,400,450,500];
+const NB_LRT={2:[180,175,170,160,150,140,135,130,130,130,130,125,120,120,105,105,100,100,100,70,70,70,70,70,70],
+  4:[275,250,235,215,185,175,165,160,150,150,150,140,140,140,140,125,110,110,100,80,80,80,80,80,80],
+  6:[170,165,160,155,150,150,150,140,135,135,135,135,135,135,135,125,125,120,120,100,100,100,100,100,100],
+  8:[135,135,130,130,130,125,125,125,125,125,125,125,125,125,125,125,120,120,120,100,100,100,100,100,100]};
+const NB_BDT={2:[250,250,240,230,215,200],4:[300,280,270,250,225,215],6:[265,250,240,230,215,205],8:[215,210,210,205,205,200]};
+const IEC_KW=[0.63,1,1.6,2.5,4,6.3,10,16,25,40,63,100,160,250,400,630];
+const IEC_TL=[2,1.9,1.9,1.8,1.7,1.6,1.6,1.5,1.4,1.3,1.2,1.1,1,0.9,0.75,0.65];
+const IEC_TU=[1.4,1.3,1.3,1.2,1.2,1.1,1.1,1.1,1,1,0.9,0.8,0.8,0.7,0.6,0.5];
+const IEC_TB=[2,2,2,2,2,2,2,2,1.9,1.9,1.8,1.8,1.7,1.7,1.6,1.6];
+function presetVals(std,dsg,kw,poles){
+  const hp=kw/0.746, r5=v=>Math.round(v/5)*5;
+  let slip=hp<=5?4:hp<=25?3:hp<=100?2:hp<=250?1.3:1;
+  let o={lrc:650,inl:hp<=10?45:hp<=100?32:26,pus:25};
+  if(std==='nema'){
+    let i=HPS.findIndex(h=>h>=hp-1e-9); if(i<0) i=HPS.length-1;
+    const bL=NB_LRT[poles][i], bB=i<6?NB_BDT[poles][i]:(HPS[i]>=250?175:200);
+    const pu=l=>l<=110?0.9*l:l<=145?100:0.7*l;
+    if(dsg==='A'){o.lrt=bL;o.bdt=r5(bB*1.12);o.put=r5(pu(bL));o.lrc=800}
+    else if(dsg==='C'){const cp=poles===2?4:poles, L=cp===4?(hp<=2?285:hp<=3?270:hp<=5?255:hp<=10?250:hp<=15?225:200):cp===6?(hp<=1?255:hp<=5?250:hp<=10?225:hp<=15?210:200):(hp<=5?225:200);
+      o.lrt=L;o.put=r5(0.7*L);o.bdt=hp<=5?200:190}
+    else if(dsg==='D'){o.lrt=275;o.put=265;o.pus=25;o.bdt=250;o.bds=55;o.lrc=600;slip=8}
+    else{o.lrt=bL;o.bdt=bB;o.put=r5(pu(bL))}
+  }else{
+    let i=IEC_KW.findIndex(k=>k>=kw-1e-9); if(i<0) i=IEC_KW.length-1;
+    if(dsg==='H'){const L=Math.max(2,1.5*IEC_TL[i]);o.lrt=r5(L*100);o.put=r5(70*L);o.bdt=r5(Math.max(1.9,IEC_TB[i]+0.1)*100)}
+    else{o.lrt=IEC_TL[i]*100;o.put=IEC_TU[i]*100;o.bdt=IEC_TB[i]*100}
+    o.lrc=700;
+  }
+  if(o.bds==null) o.bds=Math.round(100-Math.min(20,Math.max(6,5*slip)));
+  if(o.bdt<=o.put) o.bdt=o.put+10;
+  o.slip=slip; return o;
+}
+function compute(c){
+  const E=[], pos=(v,n)=>{if(!(v>0)) E.push(n+' must be greater than zero.')};
+  pos(c.kw,'Rated power');pos(c.volt,'Rated voltage');pos(c.nr,'Rated speed');pos(c.eff,'Efficiency');pos(c.pf,'Power factor');
+  pos(c.lrt,'Locked-rotor torque');pos(c.put,'Pull-up torque');pos(c.bdt,'Breakdown torque');pos(c.lrc,'Locked-rotor current');
+  pos(c.tstall,'Safe stall time');pos(c.ssc,'Fault level');pos(c.tmax,'Simulation limit');
+  const ns=120*c.freq/c.poles, ws=2*Math.PI*ns/60, nrp=c.nr/ns;
+  if(c.nr>0&&!(nrp<1)) E.push('Rated speed must be below the synchronous speed of '+ns.toFixed(0)+' rpm.');
+  const pus=c.pus/100, bds=c.bds/100;
+  if(!(pus>0&&pus<bds&&bds<nrp)) E.push('Speeds must rise in order: pull-up speed, breakdown speed, rated speed.');
+  const J=(c.jm||0)+(c.jl||0); if(!(J>0)) E.push('Total inertia must be greater than zero.');
+  if(!(c.inl>=0&&c.inl<100)) E.push('No-load current must be between 0 and 100 %FLA.');
+  if(c.lrc<=100&&c.lrc>0) E.push('Locked-rotor current must exceed 100 %FLA.');
+  if(c.meth==='ss'){pos(c.ss_tr,'Ramp time');pos(c.ss_il,'Current limit')}
+  if(c.meth==='vfd'){pos(c.vf_tr,'Ramp time');pos(c.vf_il,'Current limit')}
+  if(c.meth==='sd'){pos(c.sd_n,'Changeover speed');pos(c.sd_t,'Star timer')}
+  if(c.meth==='at'){pos(c.at_n,'Changeover speed');pos(c.at_t,'Start timer')}
+  if(E.length) return {err:E, ns};
+  const wr=ws*nrp, FLT=c.kw*1000/wr, FLA=c.kw*1000/(Math.sqrt(3)*c.volt*(c.eff/100)*c.pf), Sfl=Math.sqrt(3)*c.volt*FLA/1e6;
+  const kacc=FLT/(J*ws);
+  /* full-voltage motor curves, per unit */
+  const P=[[0,c.lrt/100],[pus,c.put/100],[bds,c.bdt/100],[nrp,1],[1,0]];
+  const Tf=n=>{if(n<=0)return P[0][1]; if(n>=1)return 0; for(let i=1;i<P.length;i++){if(n<=P[i][0]){const a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(n-a[0])/(b[0]-a[0])}} return 0};
+  const inl=c.inl/100, lrc=c.lrc/100, I2lr=Math.sqrt(Math.max(lrc*lrc-inl*inl,0)), I2r=Math.sqrt(Math.max(1-inl*inl,0.01)), sr=1-nrp, rho=I2lr/I2r;
+  const den=1/(sr*sr)-rho*rho, r2=den>0&&rho>1?(rho*rho-1)/den:null, K=r2!=null?I2lr*Math.sqrt(r2+1):0;
+  const If=n=>{const s=1-n; if(s<=0)return inl; if(s>=1)return lrc; const i2=r2!=null?K/Math.sqrt(r2/(s*s)+1):I2lr*s; return Math.sqrt(inl*inl+i2*i2)};
+  const tr_=c.tlr/100, tb_=c.tlb/100;
+  const TL=n=>{const x=Math.max(0,n/nrp);
+    if(c.ltype==='quad')return tb_+(tr_-tb_)*x*x;
+    if(c.ltype==='lin')return tb_+(tr_-tb_)*x;
+    if(c.ltype==='cp')return Math.min(Math.max(tb_,tr_),tr_/Math.max(x,1e-6));
+    return tb_>tr_?tr_+(tb_-tr_)*Math.max(0,1-x/0.05):tr_};
+  /* running point at full voltage */
+  let nss=null; if(Tf(bds)-TL(bds)>0){let a=bds,b=1; for(let i=0;i<60;i++){const m=(a+b)/2; if(Tf(m)-TL(m)>0)a=m; else b=m} nss=(a+b)/2}
+  const R={ns,nrp,FLT,FLA,Sfl,J,nss,TLss:nss!=null?TL(nss):null,Iss:nss!=null?If(nss):null,Tf,If,TL};
+  const curves={n:[],tf:[],tl:[],i:[]}; for(let i=0;i<=200;i++){const n=i/200;curves.n.push(n);curves.tf.push(Tf(n));curves.tl.push(TL(n));curves.i.push(If(n))} R.curves=curves;
+  if(nss==null){R.fatal='Load torque exceeds motor torque at breakdown speed, so the motor cannot carry this load at full voltage.';return R}
+  /* starter */
+  const m=c.meth, dip=c.dipsim, ssc=c.ssc;
+  let mode=(m==='sd'||m==='at')?'red':'full';
+  const tap=c.at_tap/100, v0=c.ss_v0/100, ilim=(m==='ss'?c.ss_il:c.vf_il)/100;
+  const ntr=(m==='sd'?c.sd_n:c.at_n)/100, ttr=m==='sd'?c.sd_t:c.at_t;
+  const tlimV=Math.min(c.bdt/100,Math.sqrt(Math.max(0,ilim*ilim-inl*inl))/I2r), aramp=nrp/(c.vf_tr||1);
+  const st=(n,t)=>{
+    const tl=TL(n);
+    if(m==='vfd'){const tm=n>=nss?tl:Math.min(tl+aramp/kacc,tlimV), iw=Math.sqrt(inl*inl+Math.pow(tm*I2r,2));
+      return {tm,tl,il:iw,iw,v:Math.min(1,Math.max(n,0.02)/nrp),i1:iw}}
+    const i=If(n), t0=Tf(n); let k=1, lk=1;
+    if(mode==='red'){ if(m==='sd'){k=1/Math.sqrt(3);lk=1/3} else {k=tap;lk=tap*tap} }
+    else if(m==='ss'){k=Math.min(1,v0+(1-v0)*t/c.ss_tr);lk=k}
+    let vb=dip?1/(1+lk*i*Sfl/ssc):1;
+    if(m==='ss'&&k*vb*i>ilim){const ke=ilim/i; return {tm:t0*ke*ke,tl,il:ilim,iw:ilim,v:ke,i1:ilim}}
+    return {tm:t0*k*k*vb*vb,tl,il:lk*vb*i,iw:k*vb*i,v:k*vb,i1:lk*i};
+  };
+  const f=(n,t)=>{const s=st(n,t); let d=(s.tm-s.tl)*kacc; if(n<=0&&d<0)d=0; return d};
+  const dt=c.tmax>60?c.tmax/60000:0.001;
+  const S={t:[],n:[],tm:[],tl:[],il:[],iw:[],v:[]};
+  let n=0,t=0,tacc=null,tend=null,i2t=0,stall=0,stalled=false,minNet=Infinity,minNetN=0,ipk=0,i1max=0,ev=null,tBreak=null;
+  const pending=tt=>(m==='sd'||m==='at')?mode==='red':m==='ss'?tt<c.ss_tr:false;
+  while(t<=c.tmax){
+    const s=st(n,t); S.t.push(t);S.n.push(n);S.tm.push(s.tm);S.tl.push(s.tl);S.il.push(s.il);S.iw.push(s.iw);S.v.push(s.v);
+    if(s.il>ipk)ipk=s.il; if(s.i1>i1max)i1max=s.i1;
+    if(tacc==null){ i2t+=s.iw*s.iw*dt; const net=s.tm-s.tl;
+      if(tBreak==null&&n>0.002)tBreak=t;
+      if(tBreak!=null&&n<0.95*nss&&net<minNet){minNet=net;minNetN=n} }
+    const k1=f(n,t),k2=f(n+dt/2*k1,t+dt/2),k3=f(n+dt/2*k2,t+dt/2),k4=f(n+dt*k3,t+dt);
+    const d=(k1+2*k2+2*k3+k4)/6; n=Math.min(1,Math.max(0,n+dt*d)); t+=dt;
+    if(mode==='red'&&(n>=ntr||t>=ttr)){mode='full'; const a=st(n,t); ev={t,n,il:a.il,by:n>=ntr?'speed':'timer'}}
+    if(tacc==null&&n>=0.99*nss&&!pending(t)){tacc=t; tend=Math.min(c.tmax,t*1.2+0.25)}
+    if(tacc==null&&n>=0.99*nss&&pending(t)&&m==='ss'){tacc=t; tend=Math.min(c.tmax,Math.max(t*1.2+0.25,c.ss_tr))}
+    if(tacc!=null&&t>=tend)break;
+    if(tacc==null){ if(d<=1e-5&&!pending(t)){stall+=dt; if(stall>0.5){stalled=true;break}} else stall=0 }
+  }
+  const dur=tacc!=null?tacc:t;
+  const lim=lrc*lrc*c.tstall, irms=Math.sqrt(i2t/Math.max(dur,dt)), tsafe=c.tstall*Math.pow(lrc/irms,2);
+  const Sst=i1max*Sfl, dipPct=100*Sst/(Sst+ssc);
+  Object.assign(R,{S,tacc,stalled,timeout:tacc==null&&!stalled,tEnd:t,nEnd:n,i2t,lim,used:100*i2t/lim,irms,tsafe,margin:tsafe-dur,dur,
+    minNet:isFinite(minNet)?minNet:null,minNetN,ipk,i1max,dip:dipPct,Sst,ev,tBreak,mode});
+  /* profile by speed */
+  const rows=[], top=tacc!=null?0.99*nss:n;
+  const marks=[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,.95].filter(x=>x<top-0.005);
+  let j=0; marks.forEach(x=>{while(j<S.n.length-1&&S.n[j]<x)j++; rows.push({x,i:j})});
+  if(tacc!=null){let q=S.t.findIndex(v=>v>=tacc-1e-9); if(q<0)q=S.t.length-1; rows.push({x:S.n[q],i:q,fin:true})}
+  else rows.push({x:n,i:S.t.length-1,fin:true});
+  R.rows=rows.map(r=>({n:S.n[r.i],t:S.t[r.i],tm:S.tm[r.i],tl:S.tl[r.i],il:S.il[r.i],v:S.v[r.i],fin:!!r.fin}));
+  return R;
+}
+/* ================= END ENGINE ================= */
+const $=id=>document.getElementById(id);
+const today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+const EXAMPLE={t_co:'',t_proj:'',t_doc:'',t_rev:'A',t_date:today,t_status:'Issued for Review',t_prep:'JRB',t_chk:'',t_appr:'',t_disc:'Electrical',
+  tag:'M-101',desc:'Cooling water pump',kw:'75',volt:'400',freq:'50',poles:'4',nr:'1480',eff:'94.5',pf:'0.86',jm:'0.9',
+  std:'iec',dsg:'N',lrt:'220',lrc:'700',put:'180',pus:'25',bdt:'270',bds:'92',inl:'30',
+  ltype:'quad',tlr:'90',tlb:'15',jl:'8',meth:'dol',sd_n:'85',sd_t:'15',at_tap:'65',at_n:'85',at_t:'15',ss_v0:'35',ss_tr:'8',ss_il:'350',vf_il:'150',vf_tr:'10',
+  cond:'hot',tsh:'12',tsc:'20',ssc:'20',diplim:'15',dipsim:'no',tmax:'60'};
+const FIELDS=Object.keys(EXAMPLE);
+const LS_IN='iph-motor-accel-v1', LS_TH='scc-sizing-theme-v1', LS_LOGO='scc-sizing-logo-v1';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fx=(v,d=0)=>isFinite(v)?Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const METH={dol:'DOL (full voltage)',sd:'Star-delta',at:'Autotransformer',ss:'Soft starter',vfd:'VFD'};
+let tt; function toast(t){$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3200)}
+
+function refreshOptions(){
+  const std=$('std').value, cur=$('dsg').value, opts=std==='nema'?['A','B','C','D']:['N','H'];
+  $('dsg').innerHTML=opts.map(o=>`<option value="${o}">Design ${o}</option>`).join('');
+  $('dsg').value=opts.includes(cur)?cur:(std==='nema'?'B':'N');
+  const m=$('meth').value; document.querySelectorAll('[data-m]').forEach(e=>e.hidden=e.dataset.m!==m);
+  const hot=$('cond').value==='hot'; $('tsh').closest('.f').hidden=!hot; $('tsc').closest('.f').hidden=hot;
+}
+function load(o){FIELDS.forEach(f=>{if(o[f]!=null&&$(f)){ if(f==='dsg') return; $(f).value=o[f]}}); refreshOptions(); if(o.dsg!=null){$('dsg').value=o.dsg; if(!$('dsg').value) refreshOptions()}}
+function save(){store.set(LS_IN,Object.fromEntries(FIELDS.map(f=>[f,$(f).value])))}
+function readCtx(){
+  const n=id=>parseFloat($(id).value);
+  return {kw:n('kw'),volt:n('volt'),freq:n('freq'),poles:n('poles'),nr:n('nr'),eff:n('eff'),pf:n('pf'),jm:n('jm')||0,
+    lrt:n('lrt'),lrc:n('lrc'),put:n('put'),pus:n('pus'),bdt:n('bdt'),bds:n('bds'),inl:n('inl'),
+    ltype:$('ltype').value,tlr:n('tlr')||0,tlb:n('tlb')||0,jl:n('jl')||0,meth:$('meth').value,
+    sd_n:n('sd_n'),sd_t:n('sd_t'),at_tap:n('at_tap'),at_n:n('at_n'),at_t:n('at_t'),ss_v0:n('ss_v0')||0,ss_tr:n('ss_tr'),ss_il:n('ss_il'),vf_il:n('vf_il'),vf_tr:n('vf_tr'),
+    tstall:$('cond').value==='hot'?n('tsh'):n('tsc'),tsh:n('tsh'),tsc:n('tsc'),cond:$('cond').value,
+    ssc:n('ssc'),diplim:n('diplim'),dipsim:$('dipsim').value==='yes',tmax:Math.min(300,n('tmax'))};
+}
+
+/* ---------- charts (canvas, so PDF export captures them exactly) ---------- */
+const PAL={light:{paper:'#FFFFFF',ink:'#344B70',ink2:'#596579',rule:'#9aa3b0',grid:'#e3e7ed',motor:'#b5652b',load:'#2f6fb0',speed:'#344B70',bad:'#b42a2a',ok:'#1d7a46'},
+  dark:{paper:'#18202b',ink:'#e6ebf2',ink2:'#9aa6b6',rule:'#596579',grid:'#27313e',motor:'#e08a4c',load:'#6ea8e6',speed:'#a9c1e6',bad:'#ff8a80',ok:'#5fd18e'}};
+let EXP=false;
+function isDark(){const a=document.documentElement.getAttribute('data-theme'); if(a) return a==='dark'; return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
+function axis(max,n=5,min=0){const raw=(max-min)/n||1, p=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/p, step=(f<1.5?1:f<3?2:f<7?5:10)*p;
+  const top=Math.ceil((max-1e-9)/step)*step, tk=[]; for(let v=min;v<=top+step/2;v+=step) tk.push(+v.toFixed(6)); return {min,max:top,ticks:tk}}
+function thin(pts,max=500){if(pts.length<=max)return pts; const k=Math.ceil(pts.length/max), o=[]; for(let i=0;i<pts.length;i+=k)o.push(pts[i]); o.push(pts[pts.length-1]); return o}
+function plot(cv,o){
+  const wide=cv.dataset.wide==='1', W=EXP?(wide?704:340):Math.max(240,cv.clientWidth||cv.parentElement.clientWidth-22), H=Math.round(W*(wide&&W>=480?0.42:0.78));
+  const dpr=EXP?3:Math.max(2,window.devicePixelRatio||1); cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+  const P=PAL[EXP||!isDark()?'light':'dark'], F='"IBM Plex Sans","Segoe UI",Arial,sans-serif';
+  g.fillStyle=P.paper; g.fillRect(0,0,W,H);
+  const m={l:46,r:o.yr?46:14,t:28,b:36}, pw=W-m.l-m.r, ph=H-m.t-m.b;
+  const X=v=>m.l+(v-o.x.min)/(o.x.max-o.x.min)*pw;
+  const mk=a=>a.log?v=>m.t+ph-(Math.log10(Math.max(v,a.min))-Math.log10(a.min))/(Math.log10(a.max)-Math.log10(a.min))*ph:v=>m.t+ph-(v-a.min)/(a.max-a.min)*ph;
+  const YL=mk(o.yl), YR=o.yr?mk(o.yr):null, lab=v=>Math.abs(v)>=1000?String(Math.round(v)):String(+v.toFixed(2));
+  g.lineWidth=1; g.font='10px '+F; g.textBaseline='middle';
+  g.strokeStyle=P.grid; g.fillStyle=P.ink2;
+  o.x.ticks.forEach(v=>{const x=Math.round(X(v))+.5; g.beginPath();g.moveTo(x,m.t);g.lineTo(x,m.t+ph);g.stroke(); g.textAlign='center'; g.fillText(lab(v),x,m.t+ph+10)});
+  o.yl.ticks.forEach(v=>{const y=Math.round(YL(v))+.5; g.beginPath();g.moveTo(m.l,y);g.lineTo(m.l+pw,y);g.stroke(); g.textAlign='right'; g.fillText(lab(v),m.l-5,y)});
+  if(o.yr) o.yr.ticks.forEach(v=>{g.textAlign='left'; g.fillText(lab(v),m.l+pw+5,YR(v))});
+  g.textAlign='center'; g.font='600 10px '+F; g.fillText(o.x.label,m.l+pw/2,H-9);
+  const rot=(t,x,c)=>{g.save();g.translate(x,m.t+ph/2);g.rotate(-Math.PI/2);g.fillStyle=c;g.fillText(t,0,0);g.restore()};
+  rot(o.yl.label,10,o.yl.c?P[o.yl.c]:P.ink2); if(o.yr) rot(o.yr.label,W-9,o.yr.c?P[o.yr.c]:P.ink2);
+  g.save(); g.beginPath(); g.rect(m.l,m.t,pw,ph); g.clip();
+  (o.vl||[]).forEach(v=>{g.strokeStyle=P.ink2;g.setLineDash([3,3]);g.lineWidth=1;g.beginPath();g.moveTo(X(v.x),m.t);g.lineTo(X(v.x),m.t+ph);g.stroke();g.setLineDash([]);
+    g.fillStyle=P.ink2;g.font='10px '+F;g.textAlign=X(v.x)>m.l+pw*0.7?'right':'left';g.fillText(v.label,X(v.x)+(X(v.x)>m.l+pw*0.7?-4:4),v.top?m.t+9:m.t+ph-8)});
+  o.series.forEach(s=>{if(!s.pts.length)return; const Y=s.ax==='r'?YR:YL; g.strokeStyle=P[s.c]; g.lineWidth=s.w||2; g.setLineDash(s.dash||[]); g.lineJoin='round'; g.beginPath();
+    thin(s.pts).forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1]))); g.stroke(); g.setLineDash([])});
+  (o.pt||[]).forEach(p=>{const Y=p.ax==='r'?YR:YL, x=X(p.x), y=Y(p.y); g.fillStyle=P.paper; g.strokeStyle=P[p.c]; g.lineWidth=2; g.beginPath(); g.arc(x,y,4,0,7); g.fill(); g.stroke();
+    g.fillStyle=P.ink; g.font='600 10px '+F; const rt=x>m.l+pw*0.6; g.textAlign=rt?'right':'left'; g.fillText(p.label,x+(rt?-8:8),Math.max(m.t+8,y-10))});
+  g.restore();
+  g.strokeStyle=P.rule; g.lineWidth=1; g.strokeRect(m.l+.5,m.t+.5,pw,ph);
+  let lx=m.l; g.font='10px '+F; g.textAlign='left';
+  o.series.filter(s=>s.label).forEach(s=>{g.strokeStyle=P[s.c]; g.lineWidth=s.w||2; g.setLineDash(s.dash||[]); g.beginPath(); g.moveTo(lx,12); g.lineTo(lx+18,12); g.stroke(); g.setLineDash([]);
+    g.fillStyle=P.ink; g.fillText(s.label,lx+22,12); lx+=22+g.measureText(s.label).width+14});
+}
+let LAST=null;
+function drawCharts(){
+  const R=LAST&&LAST.R, c=LAST&&LAST.c; if(!R||!R.curves) { ['c1','c2','c3'].forEach(id=>{const cv=$(id); cv.width=cv.width}); return; }
+  const C=R.curves, S=R.S, pc=a=>a.map((v,i)=>[C.n[i]*100,v*100]);
+  const s1=[{pts:pc(C.tf),c:'motor',label:c.meth==='dol'?'Motor torque':'Motor torque, full voltage',dash:c.meth==='dol'?[]:[5,4],w:c.meth==='dol'?2:1.4},{pts:pc(C.tl),c:'load',label:'Load torque'}];
+  let tmax=Math.max(...C.tf,...C.tl)*100;
+  if(S&&c.meth!=='dol'){s1.splice(1,0,{pts:S.n.map((n,i)=>[n*100,S.tm[i]*100]),c:'motor',label:'Motor torque, as started'})}
+  plot($('c1'),{x:{min:0,max:100,ticks:[0,10,20,30,40,50,60,70,80,90,100],label:'Speed (% synchronous)'},yl:{...axis(tmax),label:'Torque (% FLT)'},series:s1,
+    pt:R.nss!=null?[{x:R.nss*100,y:R.TLss*100,c:'load',label:'Running point '+fx(R.nss*R.ns)+' rpm'}]:[]});
+  if(!S){['c2','c3'].forEach(id=>{const cv=$(id); cv.width=cv.width}); return;}
+  const tE=S.t[S.t.length-1]||1, xa=axis(tE,5), imax=Math.max(...S.il)*100;
+  const vl=[]; if(R.tacc!=null) vl.push({x:R.tacc,label:'t = '+fx(R.tacc,2)+' s'}); if(R.ev) vl.push({x:R.ev.t,label:'changeover',top:1});
+  plot($('c2'),{x:{...xa,label:'Time (s)'},yl:{min:0,max:100,ticks:[0,20,40,60,80,100],label:'Speed (% sync)',c:'speed'},yr:{...axis(Math.max(imax,100)),label:'Line current (% FLA)',c:'motor'},
+    series:[{pts:S.t.map((t,i)=>[t,S.n[i]*100]),c:'speed',label:'Speed'},{pts:S.t.map((t,i)=>[t,S.il[i]*100]),c:'motor',ax:'r',label:'Line current',dash:[6,3]}],vl});
+  const lrc=c.lrc, xm=axis(lrc*1.08,6), lim=ts=>{const a=[]; for(let i=150;i<=xm.max;i+=5)a.push([i,ts*Math.pow(lrc/i,2)]); return a};
+  const hot=c.cond==='hot', other=hot?c.tsc:c.tsh, se=[{pts:lim(c.tstall),c:'bad',label:(hot?'Hot':'Cold')+' thermal limit'}];
+  if(other>0) se.push({pts:lim(other),c:'bad',dash:[5,4],w:1.3,label:(hot?'Cold':'Hot')+' limit'});
+  const tr=[]; for(let i=0;i<S.t.length;i++){if(S.t[i]>=0.05&&(R.tacc==null||S.t[i]<=R.tacc))tr.push([S.iw[i]*100,S.t[i]])}
+  se.push({pts:tr,c:'motor',label:'Starting current'});
+  const ymax=Math.pow(10,Math.ceil(Math.log10(Math.max(c.tstall*Math.pow(lrc/150,2),other*Math.pow(lrc/150,2)||0,R.dur*1.2,10)))), yt=[]; for(let v=0.1;v<=ymax*1.01;v*=10)yt.push(+v.toPrecision(1));
+  plot($('c3'),{x:{...xm,label:'Motor current (% FLA)'},yl:{min:0.1,max:ymax,ticks:yt,log:true,label:'Time (s)'},series:se,
+    pt:[{x:R.irms*100,y:R.dur,c:R.used>100?'bad':'ok',label:'I rms '+fx(R.irms*100)+' %, '+fx(R.dur,2)+' s'}]});
+}
+
+/* ---------- render ---------- */
+function render(){
+  const c=readCtx(); let R; try{R=compute(c)}catch(e){R={err:['The inputs could not be evaluated. Check each value.']}}
+  LAST={R,c};
+  const ns=120*c.freq/c.poles; $('o_sync').textContent=isFinite(ns)?fx(ns)+' rpm':'—';
+  $('o_fla').textContent=R.FLA?fx(R.FLA,1)+' A':'—'; $('o_flt').textContent=R.FLT?fx(R.FLT)+' N·m':'—'; $('o_j').textContent=fx(c.jm+c.jl,2)+' kg·m²';
+  const tag=$('tag').value.trim(), meth=METH[c.meth], fl=[]; let html='';
+  $('resSub').textContent=[tag,meth].filter(Boolean).join(' · ');
+  $('crvSub').textContent=[tag,$('desc').value.trim()].filter(Boolean).join(' · ');
+  const box=(cls,label,head,sub,stamp,rest)=>`<div class="result ${cls}"><div class="res-head"><div><div class="res-label">${label}</div><div class="desig">${head}<small>${sub}</small></div></div><div class="stamp">${stamp}</div></div>${rest||''}</div>`;
+  if(R.err){ html=box('fail','Input check','Inputs incomplete','Correct the items listed below to run the study.','CHECK INPUTS'); R.err.forEach(e=>fl.push([e])); $('profTbl').innerHTML=''; }
+  else if(R.fatal){ html=box('fail','Starting performance','Motor cannot carry the load',esc(R.fatal),'FAILS'); fl.push([R.fatal]); $('profTbl').innerHTML=''; }
+  else{
+    const ok=R.tacc!=null, thOk=R.used<=100, dipOk=!(c.diplim>0)||R.dip<=c.diplim, netOk=R.minNet==null||R.minNet>=0.10;
+    const cls=!ok||!thOk?'fail':(!dipOk||!netOk)?'warnr':'';
+    const stamp=!ok?'FAILS TO ACCELERATE':!thOk?'EXCEEDS THERMAL LIMIT':(!dipOk||!netOk)?'REVIEW':'START OK';
+    const head=ok?`Accelerates in ${fx(R.tacc,2)} s`:R.stalled?(R.nEnd<0.01?'Motor does not break away':`Stalls at ${fx(R.nEnd*100)} % speed`):`Not at speed after ${fx(c.tmax)} s`;
+    const sub=`${fx(c.kw,c.kw%1?1:0)} kW, ${fx(c.volt)} V, ${c.poles}-pole · ${meth} · ${$('ltype').selectedOptions[0].text} · J ${fx(R.J,2)} kg·m²`;
+    const kp=(k,v,s,bad)=>`<div class="kpi"><span class="k">${k}</span><span class="v${bad?' bad':''}">${v}</span><span class="s">${s}</span></div>`;
+    const kpis=`<div class="kpis">`+
+      kp('Accel. time',ok?fx(R.tacc,2)+' s':'—',ok?'to 99 % of running speed':'not reached',!ok)+
+      kp('Final speed',fx((ok?R.nss:R.nEnd)*R.ns)+' rpm',fx((ok?R.nss:R.nEnd)*100,1)+' % sync',!ok)+
+      kp('RMS current',fx(R.irms*100)+' %',fx(R.irms*R.FLA)+' A over the start')+
+      kp('Peak line current',fx(R.ipk*100)+' %',fx(R.ipk*R.FLA)+' A')+
+      kp('I²t used',fx(R.used,1)+' %',`of ${c.cond} limit, ${fx(c.tstall,1)} s`,!thOk)+
+      kp('Thermal margin',fx(R.margin,1)+' s',`safe ${fx(R.tsafe,1)} s at I rms`,R.margin<0)+
+      kp('Min. accel. torque',R.minNet==null?'—':fx(R.minNet*100)+' %',R.minNet==null?'':`FLT at ${fx(R.minNetN*100)} % speed`,!netOk)+
+      kp('Voltage dip',fx(R.dip,1)+' %',c.diplim>0?`limit ${fx(c.diplim,1)} %`:'no limit set',!dipOk)+`</div>`;
+    const lk=(s,b,st)=>`<div class="lk ${st||''}"><small>${s}</small><b>${b}</b></div>`, chip=(t,o)=>`<span class="chip ${o?'ok':'bad'}">${t} ${o?'✓':'✗'}</span>`;
+    const chain=`<div class="chain"><span class="lbl">Checks</span>${lk('Accel. time',ok?fx(R.tacc,2)+' s':'—',ok&&thOk?'ok':'bad')}<i>≤</i>${lk('Safe time at I rms',fx(R.tsafe,1)+' s')}<i>·</i>${lk('Voltage dip',fx(R.dip,1)+' %',dipOk?'ok':'warn')}<i>≤</i>${lk('Limit',c.diplim>0?fx(c.diplim,1)+' %':'—')}
+      <span style="margin-left:auto;display:flex;gap:4px;flex-wrap:wrap">${chip('Accelerates',ok)}${chip('Thermal',thOk)}${chip('Dip',dipOk)}</span></div>`;
+    html=box(cls,'Starting performance',head,sub,stamp,kpis+chain);
+    if(!ok&&R.stalled) fl.push([R.nEnd<0.01?`Starting torque is below the load breakaway torque, so the shaft does not turn. Raise the starting voltage or use a motor with a higher locked-rotor torque.`:`Motor torque falls to the load torque at ${fx(R.nEnd*100)} % speed and the drive hangs there. Protection must trip the motor; this start is not acceptable.`]);
+    if(R.timeout) fl.push([`The motor is still accelerating at the ${fx(c.tmax)} s simulation limit (${fx(R.nEnd*100)} % speed). Extend the limit or review the starting method.`]);
+    if(!thOk) fl.push([`Starting I²t is ${fx(R.used)} % of the ${c.cond} thermal limit. The start takes longer than the ${fx(R.tsafe,1)} s the rotor can withstand at ${fx(R.irms*100)} % FLA.`]);
+    else if(R.margin<0.2*R.tsafe) fl.push([`Thermal margin is tight: ${fx(R.margin,1)} s, under 20 % of the safe time. Confirm with the manufacturer's thermal limit curve.`]);
+    if(!dipOk) fl.push([`Voltage dip at the motor bus is ${fx(R.dip,1)} %, above the ${fx(c.diplim,1)} % limit (starting ${fx(R.Sst*1000)} kVA against ${fx(c.ssc,1)} MVA).`]);
+    if(ok&&!netOk) fl.push([`Accelerating torque drops to ${fx(R.minNet*100)} % of FLT at ${fx(R.minNetN*100)} % speed. Below about 10 % the start is sensitive to voltage and load tolerances.`]);
+    if(R.ev) fl.push([`Changeover to full voltage at ${fx(R.ev.t,2)} s and ${fx(R.ev.n*100)} % speed (${R.ev.by==='timer'?'timer expired':'speed reached'}); line current steps to ${fx(R.ev.il*100)} % FLA. The transition transient itself is not modelled.`,'info']);
+    if(R.ev&&R.ev.by==='timer'&&R.ev.n<0.5) fl.push([`The timer expired at only ${fx(R.ev.n*100)} % speed, so most of the start runs at full voltage and the reduced-voltage stage gives little benefit.`]);
+    if(c.meth==='ss'&&R.tBreak!=null&&R.tBreak>0.3) fl.push([`The shaft does not break away until ${fx(R.tBreak,2)} s into the ramp. Consider a higher initial voltage.`,'info']);
+    if(c.meth==='vfd') fl.push([`VFD start: torque is limited to ${fx(Math.min(c.bdt,Math.sqrt(Math.max(0,c.vf_il*c.vf_il-c.inl*c.inl))/Math.sqrt(1-c.inl*c.inl/1e4)))} % FLT by the current limit. The thermal limit curve does not apply at this current level; the result is shown for reference.`,'info']);
+    if(ok) fl.push([`Running point: ${fx(R.nss*R.ns)} rpm at ${fx(R.TLss*100)} % of full-load torque, about ${fx(R.Iss*100)} % FLA (${fx(R.Iss*R.FLA)} A).`,'info']);
+    if(c.dipsim) fl.push(['Bus voltage dip is applied to motor torque and current during the start.','info']);
+    $('profTbl').innerHTML=`<thead><tr><th class="n">Speed<br>% sync</th><th class="n">Speed<br>rpm</th><th class="n">Time<br>s</th><th class="n">Motor torque<br>% FLT</th><th class="n">Load torque<br>% FLT</th><th class="n">Accel. torque<br>% FLT</th><th class="n">Line current<br>% FLA</th><th class="n">Motor voltage<br>%</th></tr></thead><tbody>`+
+      R.rows.map(r=>`<tr class="${r.fin?'fin':''}"><td class="n">${fx(r.n*100,r.fin?1:0)}</td><td class="n">${fx(r.n*R.ns)}</td><td class="n">${fx(r.t,2)}</td><td class="n">${fx(r.tm*100)}</td><td class="n">${fx(r.tl*100)}</td><td class="n">${fx((r.tm-r.tl)*100)}</td><td class="n">${fx(r.il*100)}</td><td class="n">${fx(r.v*100)}</td></tr>`).join('')+`</tbody>`;
+  }
+  $('result').innerHTML=html;
+  $('flags').innerHTML=fl.map(([t,k])=>`<li class="${k||''}">${esc(t)}</li>`).join('');
+  $('formula').innerHTML=[
+    'n_sync = 120·f / p        T_FL = P / ω_rated        I_FL = P / (√3 · V · η · cos φ)',
+    'J · dω/dt = T_motor(ω, V) − T_load(ω)        T_motor ∝ V²,  I ∝ V        solved by RK4',
+    'I²t used = ∫ I² dt / (I_LR² · t_stall)        t_safe(I) = t_stall · (I_LR / I)²        margin = t_safe(I_rms) − t_acc',
+    'Voltage dip = S_start / (S_start + S_sc)        S_start = √3 · V · I_peak,line'].map(l=>`<div>${l}</div>`).join('');
+  const docl=[$('t_doc').value,$('t_rev').value&&('Rev. '+$('t_rev').value),$('t_date').value].filter(Boolean).join(' · ');
+  $('footDoc').textContent=docl||'Motor acceleration analysis';
+  $('footBasis').textContent='Basis: NEMA MG 1 Part 12 · IEC 60034-12 · IEEE Std 620 (simplified)';
+  $('contL').textContent='Motor Acceleration Analysis'+(tag?' · '+tag:''); $('contR').textContent=docl;
+  drawCharts();
+}
+function onChange(e){
+  const id=e.target.id;
+  if(['std','meth','cond'].includes(id)) refreshOptions();
+  render(); save();
+}
+document.addEventListener('input',e=>{if(FIELDS.includes(e.target.id))onChange(e)});
+document.addEventListener('change',e=>{if(FIELDS.includes(e.target.id))onChange(e)});
+$('btnApply').onclick=()=>{
+  const kw=parseFloat($('kw').value), poles=parseInt($('poles').value,10); if(!(kw>0)){toast('Enter the rated power first.');return}
+  const p=presetVals($('std').value,$('dsg').value,kw,poles);
+  ['lrt','put','pus','bdt','bds','lrc','inl'].forEach(k=>$(k).value=String(Math.round(p[k])));
+  const ns=120*parseFloat($('freq').value)/poles, nr=parseFloat($('nr').value);
+  if(!(nr/ns*100>p.bds+1)||$('dsg').value==='D') $('nr').value=String(Math.round(ns*(1-p.slip/100)));
+  render(); save(); toast(`${$('std').selectedOptions[0].text} Design ${$('dsg').value} indicative values applied. Check them against the motor data sheet.`);
+};
+$('btnReset').onclick=()=>{const keep=Object.fromEntries(FIELDS.filter(f=>f.startsWith('t_')).map(f=>[f,$(f).value])); load({...EXAMPLE,...keep}); render(); save(); toast('Example values restored')};
+
+/* ---------- logo (kept in this browser) ---------- */
+function applyLogo(src){
+  document.querySelectorAll('img.logo').forEach(i=>{i.src=src||window.SizeCalcBrand.src; i.hidden=false;});
+  document.querySelectorAll('.co-txt').forEach(e=>e.hidden=!!src);
+  document.querySelectorAll('.lg-rm').forEach(b=>b.hidden=!src);
+  document.querySelectorAll('.lg-up').forEach(b=>b.textContent=src?'Change logo':'Upload logo');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.lg-up')) $('logoFile').click();
+  if(e.target.closest('.lg-rm')){try{localStorage.removeItem(LS_LOGO)}catch(_){} applyLogo(null); toast('Engineering Tools logo restored');}
+});
+$('logoFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{const img=new Image();img.onload=()=>{
+      const k=Math.min(1,900/img.width,360/img.height), c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const url=c.toDataURL('image/png'); applyLogo(url);
+      try{localStorage.setItem(LS_LOGO,url)}catch(_){toast('Logo shown, but this browser could not keep it for next time.');return}
+      toast('Logo added');};
+    img.onerror=()=>toast('That file could not be read as an image. Use PNG, JPG, SVG or WebP.');
+    img.src=rd.result;};
+  rd.readAsDataURL(f);
+});
+applyLogo(null);
+try{const lg=localStorage.getItem(LS_LOGO); if(lg) applyLogo(lg);}catch(_){}
+
+/* ---------- export to PDF ---------- */
+let framed=false;
+const LIBS=['../assets/22.js','../assets/23.js'];
+function loadScript(u){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src===u))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+async function deliver(blob,name){
+  let dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads'); }catch(_){}
+  if(dl){ try{await dl.save({filename:name,data:blob}); toast('PDF saved');}catch(err){ toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here. Open the downloaded .html file to export.'); } return; }
+  if(!framed){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('PDF downloaded'); return; }
+  toast('PDF export is not available in this view. Open the downloaded .html file to export.');
+}
+const PG={w:210,h:297,m:9,fmt:'a4',o:'portrait'};
+async function capture(el,pg){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96), sc=Math.min(4,Math.floor(30000/W));
+  return window.html2canvas(el,{scale:sc,backgroundColor:'#FFFFFF',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(f.value||'');f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#344B70}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#FFFFFF!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+    }});
+}
+function addCanvas(pdf,canvas,pg,first){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, pxPerMm=canvas.width/cw, sliceH=Math.floor(ch*pxPerMm);
+  if(canvas.height>sliceH&&canvas.height<=sliceH*1.3){ const k=sliceH/canvas.height, w=cw*k; if(!first) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(canvas,'PNG',pg.m+(cw-w)/2,pg.m,w,ch,undefined,'FAST'); return; }
+  for(let y=0,i=0;y<canvas.height;y+=sliceH,i++){
+    const h=Math.min(sliceH,canvas.height-y), c=document.createElement('canvas'); c.width=canvas.width; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#FFFFFF'; g.fillRect(0,0,c.width,h); g.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+    if(!(first&&i===0)) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(c,'PNG',pg.m,pg.m,cw,h/pxPerMm,undefined,'FAST');
+  }
+}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function exportPdf(){
+  const btn=$('btnPdf'); if(btn.disabled) return; const lbl=btn.textContent; btn.disabled=true; btn.textContent='Preparing PDF…';
+  try{
+    await Promise.all(LIBS.map(loadScript)); if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    EXP=true; drawCharts(); await tick();
+    const {jsPDF}=window.jspdf, pdf=new jsPDF({orientation:PG.o,unit:'mm',format:PG.fmt,compress:true});
+    btn.textContent='Page 1 of 2…'; addCanvas(pdf,await capture($('pgA'),PG),PG,true);
+    btn.textContent='Page 2 of 2…'; addCanvas(pdf,await capture($('pgB'),PG),PG,false);
+    EXP=false; drawCharts();
+    await deliver(pdf.output('blob'),safeName((($('t_doc').value||'').trim()||'Motor-Acceleration')+'_'+(($('tag').value||'').trim()||'motor')));
+  }catch(err){ toast('PDF export needs an internet connection to load its tools. Try again when online.'); }
+  finally{ EXP=false; drawCharts(); btn.disabled=false; btn.textContent=lbl; }
+}
+$('btnPdf').onclick=exportPdf;
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+window.addEventListener('beforeprint',()=>{EXP=true;drawCharts()});
+window.addEventListener('afterprint',()=>{EXP=false;drawCharts()});
+
+/* ---------- theme ---------- */
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+  drawCharts();
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS_TH,b.dataset.themeSet)});
+{const th=store.get(LS_TH); if(th&&th!=='auto') applyTheme(th);}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawCharts)}catch(e){}
+let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawCharts,120)});
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawCharts);
+
+load({...EXAMPLE,...(store.get(LS_IN)||{})});
+render(); save();
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body></html>

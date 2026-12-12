@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trapeze / Strongback Sizing — IPH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Palette and calculation sheet layout from LV_Cable_Sizing(9).html. */
+:root {
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#24344D; --ink-2:#596579;
+  --rule:#E5E7EB; --field:#FFFFFF; --tint:#FFFFFF; --small:#596579;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#DCE8F8;
+  --sel:#DCE8F8; --sel-line:#344B70; --heading-ink:#344B70;
+  --ok:#1d7a46; --ok-bg:#DFEDE4; --warn:#9a6200; --warn-bg:#F5E9CD; --bad:#b42a2a; --bad-bg:#F4DEDF;
+  --section-steel:var(--navy);
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+  color-scheme:light;
+}
+@media screen {
+  :root[data-theme="dark"] {
+    --ground:#101B2C; --paper:#24344D; --ink:#F8F7F4; --ink-2:#B6C6DB;
+    --rule:#354963; --field:#243750; --tint:#243750; --small:#B6C6DB;
+    --copper-soft:#233E60; --sel:#233E60; --heading-ink:#DCE8F8;
+    --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+    --section-steel:#596579;
+    color-scheme:dark;
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ground:#101B2C; --paper:#24344D; --ink:#F8F7F4; --ink-2:#B6C6DB;
+    --rule:#354963; --field:#243750; --tint:#243750; --small:#B6C6DB;
+    --copper-soft:#233E60; --sel:#233E60; --heading-ink:#DCE8F8;
+    --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+    --section-steel:#596579;
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+[hidden],.hidden{display:none!important}
+body{margin:8px;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.print-value,.printonly{display:none}
+
+/* Toolbar and navigation */
+.bar,.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;min-width:0}
+.bar .hint{color:var(--small);font-size:12px;margin-right:auto;min-width:0}
+button,.toolbar-select{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 12px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.toolbar-select{max-width:100%;min-width:0}
+button.pri,button.primary{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+:is(button,input,select,textarea,a):focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper);max-width:100%}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"],button[aria-expanded="true"]{background:var(--navy);color:var(--navy-ink)}
+.seg button:focus-visible{outline-offset:-2px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap;min-width:0}
+.tabs :is(button,a){display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-bottom:0;border-radius:6px 6px 0 0;background:var(--paper);color:var(--ink-2);padding:8px 12px;font:600 12.5px var(--f-body);text-decoration:none}
+.tabs :is(button.on,a:hover),.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--rule);flex:none}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+
+/* Calculation sheet and title block */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.tb{display:grid;grid-template-columns:22% minmax(0,1fr) minmax(0,1fr) 27%;border:1.5px solid var(--ink);border-top:3px solid var(--copper);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;width:100%;height:76px;max-height:76px;object-fit:contain;object-position:center;background:#FFFFFF;border-radius:3px}
+.tb-co:has(.user-logo:not([hidden])) .brand-logo{display:none}
+.tb-co input[type=text]{border:0;background:transparent;width:100%;padding:0;color:var(--ink);font:600 11px var(--f-body);text-align:center}
+.logo-ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.logo-ctl button{color:var(--heading-ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px;font:600 11px/1.4 var(--f-body);min-height:24px;padding:3px 9px}
+.logo-ctl button:hover{border-color:var(--copper);background:var(--copper-soft)}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--heading-ink)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto minmax(0,1fr);min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--small);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:last-of-type,.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;min-width:0;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f.span2{grid-column:span 2}
+.tb-f label,.tb-f .tb-key{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--small)}
+.tb-f input,.tb-f .tb-val{border:0;background:transparent;width:100%;min-width:0;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+.sheet section,#calcs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+#calcs{gap:18px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper);margin:0}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+.sh button{margin-left:auto;padding:2px 9px;font-size:11px;background:transparent;color:var(--navy-ink);border-color:rgba(255,255,255,.45)}
+.desc{margin:0;color:var(--small);font-size:12.5px}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;min-width:0;align-content:start}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:start}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f label em{font:500 10.5px var(--f-mono);color:var(--copper);white-space:nowrap}
+.f input,.f select,.f textarea{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.f input[type=checkbox]{width:auto;accent-color:var(--copper)}
+.f .src{color:var(--ink-2);font-size:10.5px;line-height:1.3}
+
+.tblwrap,.tw{min-width:0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+
+figure,.fig{margin:0;border:1px solid var(--rule);background:var(--paper);display:grid;min-width:0}
+:is(figure,.fig) svg{display:block;width:100%;height:auto}
+figcaption{font:600 10px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--small);padding:4px 8px;border-top:1px solid var(--rule);background:var(--tint)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--tint);padding:8px 10px;border:1px solid var(--rule);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.result{display:grid;grid-template-columns:minmax(0,1fr);border:1.5px solid var(--ok);background:var(--sel)}
+.result.warn,.result:has(.stamp.warn){border-color:var(--warn);background:var(--warn-bg)}
+.result.fail,.result:has(.stamp.bad){border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--small)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--small);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg);white-space:nowrap}
+.result.warn .stamp,.stamp.warn{color:var(--warn)}
+.result.fail .stamp,.stamp.bad{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;min-width:0;display:grid;gap:2px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);align-content:start}
+.kpi:last-child,.kpi.hero{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .v.txt{font-size:12.5px}
+.kpi.key .v{color:var(--heading-ink);font-weight:600}
+.kpi .s{font-size:11px;color:var(--small)}
+.flags{display:grid;gap:6px;margin:0;padding:8px 10px;list-style:none;border-top:1px solid var(--rule);background:var(--paper)}
+.flags:empty,.kpis:empty{display:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--tint)}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.flags li.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--small)}
+.notes b{color:var(--ink)}
+.sig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--small)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--small);border-top:1px solid var(--rule);padding-top:6px}
+
+@media screen and (max-width:620px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}
+  .tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}
+  .tb-f:nth-child(5),.tb-f:last-child{border-right:0}
+  .sheet{padding:14px 12px 18px}
+  .desig{font-size:20px}
+  .sig{grid-template-columns:1fr}
+  .sig div:not(:last-child){border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+/* A4 report with the light palette and row-by-row pagination. */
+@page{size:A4 portrait;margin:9mm 10mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{margin:0;padding:0;font-size:9pt;background:#fff}
+  .wrap{display:block;max-width:none}
+  .bar,.noprint,.screen-only,.logo-ctl{display:none!important}
+  .sheet{display:block;border:0;box-shadow:none;padding:0}
+  .sheet section,#calcs{display:block}
+  .sheet > * + *,#calcs > * + *{margin-block-start:7px}
+  .sheet section > * + *{margin-block-start:4px}
+  .tb,.sig,.result,fieldset,figure,.fig,.formula,.flags li,tr{break-inside:avoid}
+  .sh,legend{break-after:avoid}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% minmax(0,1fr) minmax(0,1fr) 27%}
+  .tb-main{padding:6px 12px;gap:2px}
+  .tb-co{padding:5px 10px;gap:2px}
+  .tb-co .logo{height:17mm;max-height:17mm}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label,.tb-f .tb-key{font-size:6.8pt}
+  .tb-f input,.tb-f .tb-val,.tb input{font-size:8.6pt}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .desc{font-size:8.5pt}
+  .groups,.gcol{gap:6px}
+  fieldset{gap:3px 8px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .f label{font-size:7.6pt}
+  .f label em,.f .src{font-size:7pt}
+  .sheet :is(input,select,textarea):has(+.print-value){display:none!important}
+  .print-value{display:block;width:100%;min-width:0;min-height:1em;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);line-height:1.2}
+  .f .print-value{border-bottom:1px solid var(--rule);font-size:8.6pt}
+  .f .print-value.numeric,.tb-meta .print-value{font-family:var(--f-mono)}
+  .tb-meta .print-value,.tb-f .print-value,.tb-co .print-value{font-size:8.4pt}
+  .tb-co .print-value{text-align:center}
+  .f input:not([type=checkbox]),.f select,.f textarea{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;font-size:8.6pt;appearance:none}
+  ::placeholder{color:transparent}
+  .tblwrap,.tw,.formula{overflow:visible}
+  thead{display:table-header-group}
+  table{font-size:8.3pt}
+  td,th{padding:2px 5px;white-space:normal}
+  th{font-size:7pt}
+  .formula{font-size:7.6pt;padding:5px 8px}
+  .res-head{padding:5px 8px}
+  .res-label{font-size:7pt}
+  .desig{font-size:15pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .v{font-size:11pt}
+  .kpi .v.txt{font-size:8pt}
+  .kpi .s{font-size:7pt}
+  .flags{gap:3px;padding:4px 8px}
+  .flags li{padding:2px 6px;font-size:7.5pt;line-height:1.3}
+  .notes{font-size:8.5pt;gap:3px}
+  .sig div{padding:4px 8px 18px;font-size:7pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  input:focus,select:focus,textarea:focus{outline:none!important}
+  .printonly{display:block}
+}
+
+.legacy-company{color:var(--small);text-align:center;font:600 9.5px/1.2 var(--f-body)}
+.trapeze-section fieldset{display:block}
+.grid2,.grid3{display:grid;gap:6px 10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.f.span2{grid-column:span 2}
+.gp{border:1px solid var(--rule);padding:7px 8px 8px;margin-bottom:8px}
+.gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:3px 8px;margin-bottom:6px;padding-bottom:3px;border-bottom:1px solid var(--rule)}
+.gh b,.rt{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.gh .w{font:600 10.5px var(--f-mono);color:var(--small)}
+.figline{stroke:var(--ink-2);stroke-width:1}
+.figink{stroke:var(--ink);stroke-width:1.6}
+.figcop{stroke:var(--copper);stroke-width:1.1}
+.figtxt{fill:var(--ink);font:600 10px var(--f-body)}
+.figdim{fill:var(--copper);font:600 9.5px var(--f-mono)}
+.figmut{fill:var(--small);font:500 9px var(--f-body)}
+#figSvg > text:first-of-type{transform:translateY(-8px)}
+.trapeze-result:has(.chip.bad){border-color:var(--bad);background:var(--bad-bg)}
+.trapeze-result:has(.chip.warn){border-color:var(--warn);background:var(--warn-bg)}
+.trapeze-result .verdict > div{min-width:0;flex:1 1 280px}
+.trapeze-result .chip{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.trapeze-result .chip.warn,.kpi .v.warn{color:var(--warn)}
+.trapeze-result .chip.bad,.kpi .v.bad{color:var(--bad)}
+.kpi .v.ok{color:var(--ok)}
+.kpi.hero{grid-column:1/-1}
+.kpi.hero .v{font:800 23px/1.1 var(--f-display);font-stretch:80%}
+.rt{margin:2px 0 0;padding-bottom:3px;border-bottom:1px solid var(--rule)}
+.trapeze-tables td.n{white-space:nowrap}
+.trapeze-tables tr.pass td:last-child{color:var(--ok);font-weight:700}
+.trapeze-tables tr.fail td:last-child{color:var(--bad);font-weight:700}
+.trapeze-tables .flags li.must{border-left-color:var(--navy);background:var(--tint);font-weight:600}
+.trapeze-tables .flags li:not([class]){border-left-color:var(--navy);background:var(--tint)}
+.trapeze-tables .flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.trapeze-tables .src{color:var(--small);font-size:10.5px}
+.trapeze-method .formula{white-space:normal}
+.trapeze-foot p{margin:0}
+
+@media screen and (max-width:620px){
+  .tb-f.span2{grid-column:span 1}
+  .trapeze-meta.tb-f:nth-child(6){border-right:0}
+  .trapeze-meta.tb-f:last-child{grid-column:span 2}
+  .trapeze-section .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+  .trapeze-result .chip{font-size:11pt;padding:3px 9px}
+  .trapeze-result .kpi.hero .v{font-size:13.5pt}
+  .trapeze-section .groups{break-inside:avoid}
+  .trapeze-section .fig{max-width:76mm;justify-self:center}
+  .trapeze-tables .rt{break-after:avoid}
+  .trapeze-tables .src{font-size:7.5pt}
+}
+</style>
+<meta name="revision" content="Rev01">
+<style id="iph-rev53-theme">
+:root{--small:#596579;--heading-ink:#344B70;--sel:#DFEDE4;--sel-line:#1d7a46}
+button.pri,button.primary{background:#344B70;color:#FFFFFF;border-color:#344B70}
+.sheet{box-shadow:none;border-radius:8px}.stamp,.trapeze-result .chip,.verdict .big{transform:none}
+@media screen{:root[data-theme="dark"]{--paper:#192A40;--ink:#EDF3FC;--ground:#101B2C;--heading-ink:#DCE8F8;--copper:#B5C9E9;--small:#B6C6DB;--sel:#16351f;--section-steel:#B6C6DB}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme]){--paper:#192A40;--ink:#EDF3FC;--ground:#101B2C;--heading-ink:#DCE8F8;--copper:#B5C9E9;--small:#B6C6DB;--sel:#16351f;--section-steel:#B6C6DB}}
+@media print{.sheet{border-radius:0}}
+</style>
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body>
+<div class="wrap">
+
+  <!-- toolbar -->
+  <div class="bar noprint">
+    <div class="hint">Trapeze / strongback hanger sizing — channel per AISC 360-22 (ASD), rod on coarse-thread root area. Gravity only.</div>
+    <div class="btns">
+      <span class="seg" role="group" aria-label="Theme">
+        <button data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button data-theme-set="light" aria-pressed="false">Light</button>
+        <button data-theme-set="dark" aria-pressed="false">Dark</button>
+      </span>
+      <button id="btnSave" class="pri" data-iph-output-hidden="true">Save project</button>
+      <button id="btnOpen">Open project</button>
+      <input type="file" id="fOpen" accept=".json" hidden>
+      <button id="btnPdf">Print / PDF</button>
+    </div>
+  </div>
+
+  <article class="sheet">
+    <header class="tb">
+      <div class="tb-co">
+        <div id="t_co"><img class="logo brand-logo" alt="InhinyeroPH" src="../assets/4.png"></div>
+        <img id="logoImg" class="logo user-logo" alt="Company logo" hidden>
+        <div class="logo-ctl noprint">
+          <button id="lgUp" type="button">Replace Logo</button>
+          <button id="lgRm" type="button" hidden>Reset logo</button>
+          <input type="file" id="lgFile" accept="image/*" hidden>
+        </div>
+      </div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Rod-hung strongback</div>
+        <h1>Trapeze / Strongback Sizing</h1>
+        <div class="desc">AISC 360-22 (ASD) · ASME B31.9-style rod practice</div>
+      </div>
+      <div class="tb-meta">
+        <label for="m_proj">Project</label><div class="v"><input id="m_proj" value=""></div>
+        <label for="m_doc">Calc. No.</label><div class="v"><input id="m_doc" value=""></div>
+        <label for="m_rev">Revision</label><div class="v"><input id="m_rev" value="0"></div>
+        <label for="m_date">Date</label><div class="v"><input id="m_date" value=""></div>
+      </div>
+      <div class="tb-f trapeze-meta"><label for="m_client">Client</label><input id="m_client" value=""></div>
+      <div class="tb-f span2 trapeze-meta"><label for="m_by">By / Chk / App</label><input id="m_by" value="JRB / — / —"></div>
+      <div class="tb-f trapeze-meta"><span class="tb-key">Discipline</span><span class="tb-val">Electrical &amp; Piping Engineering</span></div>
+    </header>
+
+    <section class="trapeze-section">
+      <h2 class="sh"><b>1 · Design inputs</b><span>Pipe groups, geometry and limits</span></h2>
+      <div class="groups">
+        <div class="gcol">
+      <fieldset>
+        <legend>Pipes on the rack</legend>
+        <div id="groups"></div>
+        <div class="grid2">
+          <div class="f"><label for="i_extra">Extra rack load (lb/ft — insulation, tray, ice)</label><input id="i_extra" type="number" step="any" value="15"></div>
+          <div class="f"><label for="i_rhos">Pipe density (lb/ft³ — 490 CS, ≈501 SS)</label><input id="i_rhos" type="number" step="any" value="490"></div>
+        </div>
+      </fieldset>
+        </div>
+        <div class="gcol">
+      <fieldset>
+        <legend>Rack geometry &amp; hardware</legend>
+        <div class="grid2">
+          <div class="f"><label for="i_W">Rod-to-rod width W (in)</label><input id="i_W" type="number" step="any" value="30"></div>
+          <div class="f"><label for="i_S">Strongback spacing S (ft)</label><input id="i_S" type="number" step="any" value="10"></div>
+          <div class="f"><label for="i_nrod">Rods per strongback</label>
+            <select id="i_nrod"><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
+          <div class="f"><label for="i_cfg">Strongback configuration</label>
+            <select id="i_cfg"><option value="pair" selected>back-to-back channel pair</option><option value="single">single channel</option></select></div>
+          <div class="f"><label for="i_ch">Channel (auto = lightest passing C/MC)</label><select id="i_ch"></select></div>
+          <div class="f"><label for="i_rod">Rod size (auto = smallest passing)</label><select id="i_rod"></select></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Materials &amp; limits</legend>
+        <div class="grid3">
+          <div class="f"><label for="i_fy">Channel F<sub>y</sub> (ksi)</label><input id="i_fy" type="number" step="any" value="36"></div>
+          <div class="f"><label for="i_srod">Rod allowable on root area (ksi)</label><input id="i_srod" type="number" step="any" value="11.6"></div>
+          <div class="f"><label for="i_dlim">Strongback deflection limit (L/x)</label><input id="i_dlim" type="number" step="any" value="240"></div>
+          <div class="f"><label for="i_pb">Pipe span bending limit (psi)</label><input id="i_pb" type="number" step="any" value="2300"></div>
+          <div class="f"><label for="i_ps">Pipe span sag limit (in)</label><input id="i_ps" type="number" step="any" value="0.1"></div>
+          <div class="f"><label for="i_E">Steel E (ksi)</label><input id="i_E" type="number" step="any" value="29000"></div>
+        </div>
+      </fieldset>
+          <figure class="fig">
+            <svg id="figSvg" viewBox="0 -10 360 225" width="360" height="215" aria-label="Trapeze / strongback cross-section"></svg>
+            <figcaption id="figCap">Cross-section — pipes carried on a rod-hung strongback.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="trapeze-tables">
+      <h2 class="sh"><b>2 · Sizing results</b><span>Strongback channel and hanger rods</span></h2>
+      <div class="result trapeze-result">
+        <div class="res-head verdict">
+          <div><div class="res-label">Overall result</div><div class="why" id="chipWhy"></div></div>
+          <span class="chip ok" id="chip">PASS</span>
+        </div>
+        <div class="kpis" id="kpis"></div>
+      </div>
+      <h3 class="rt">Strongback channel checks — AISC 360-22 (ASD), per channel on the rod-to-rod segment</h3>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Check</th><th>Basis</th><th style="text-align:right">Demand / Capacity</th><th style="text-align:right">Ratio</th></tr></thead>
+        <tbody id="chkBody"></tbody>
+      </table></div>
+
+      <h3 class="rt">Rack load build-up</h3>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Item</th><th style="text-align:right">Unit wt (lb/ft)</th><th style="text-align:right">Qty</th><th style="text-align:right">Load (lb/ft)</th></tr></thead>
+        <tbody id="loadBody"></tbody>
+      </table></div>
+
+      <ul class="flags" id="flags"></ul>
+
+      <div class="src">Section properties: AISC Shapes Database v16.0 (embedded) · member check: AISC 360-22 (ASD, Ω<sub>b</sub>=Ω<sub>v</sub>=1.67) · rod capacity on UNC coarse-thread root area, ASME B31.9-style practice (S user-set) · pipe OD/wall: ASME B36.10M/B36.19M · confirm selections against the AISC Manual and the project specification before issue.</div>
+    </section>
+
+    <section class="trapeze-method screen-only">
+      <h2 class="sh"><b>3 · Method</b></h2>
+    <div class="formula">
+      rack load w = Σ qty·[ρ_steel·π/4·(OD²−ID²) + ρ_contents·π/4·ID²]/144 + extra &nbsp;(lb/ft) · load per strongback P = w·S<br>
+      channel (per channel, simple span ℓ = W/(n−1), uniform ω incl. self-weight, C<sub>b</sub>=1):
+      M = ωℓ²/8 ≤ M<sub>n</sub>/1.67 — F2-1 yielding / F2-2 inelastic LTB / F2-3 elastic LTB with c = (h₀/2)√(I_y/C_w) for channels<br>
+      V = ωℓ/2 ≤ 0.6F<sub>y</sub>A<sub>w</sub>C<sub>v1</sub>/1.67 (G2-1) · δ = 5ωℓ⁴/384EI + ωℓ²/8GA<sub>w</sub> ≤ ℓ/x (incl. shear deformation, G = 11,200 ksi)<br>
+      rods: 2 → statics (P+self)/2 · 3 → continuous-beam centre 0.625·(P+self) · 4 → max(continuous 1.10ωℓ, simple-span×1.25 = 1.25ωℓ) · capacity = root area × S_rod<br>
+      pipe allowable span (fixed-beam basis, weakest pipe, editable limits): L_b = √(12·σ_lim·Z/w′) · L_δ = (384·E·I·δ_lim/w′)^¼ · span = min(L_b, L_δ)<br>
+      max strongback spacing = min(pipe allowable span, S at which the governing hardware check reaches 1.00)
+    </div>
+    </section>
+
+    <section class="trapeze-foot">
+      <div class="sig"><div>Prepared by / date</div><div>Checked by / date</div><div>Approved by / date</div></div>
+      <footer class="foot"><p>Engineering-aid tool — results must be independently verified by a qualified engineer before design, fabrication or construction use. The building structure is not checked here.</p></footer>
+    </section>
+  </article>
+</div>
+
+<script>
+/* =================== DATA =================== */
+/* AISC Shapes Database v16.0 — C & MC channels
+   [name, wt(lb/ft), d, tw, h/tw, Ix, Sx, Zx, Iy, ry, J, Cw, rts, ho] */
+const CH=[
+["C15X50",50,15,.716,17.7,404,53.8,68.5,11,.865,2.65,492,1.17,14.4],
+["C15X40",40,15,.52,24.4,348,46.5,57.5,9.17,.883,1.45,410,1.15,14.4],
+["C15X33.9",33.9,15,.4,31.8,315,42,50.8,8.07,.901,1.01,358,1.13,14.4],
+["C12X30",30,12,.51,20.1,162,27,33.8,5.12,.762,.861,151,1.01,11.5],
+["C12X25",25,12,.387,26.5,144,24,29.4,4.45,.779,.538,130,1,11.5],
+["C12X20.7",20.7,12,.282,36.3,129,21.5,25.6,3.86,.797,.369,112,.983,11.5],
+["C10X30",30,10,.673,12.6,103,20.7,26.7,3.93,.668,1.22,79.5,.924,9.56],
+["C10X25",25,10,.526,16.1,91.1,18.2,23.1,3.34,.675,.687,68.3,.911,9.56],
+["C10X20",20,10,.379,22.3,78.9,15.8,19.4,2.8,.69,.368,56.9,.894,9.56],
+["C10X15.3",15.3,10,.24,35.3,67.3,13.5,15.9,2.27,.711,.209,45.5,.868,9.56],
+["C9X20",20,9,.448,16.8,60.9,13.5,16.9,2.41,.64,.427,39.4,.85,8.59],
+["C9X15",15,9,.285,26.4,51,11.3,13.6,1.91,.659,.208,31,.825,8.59],
+["C9X13.4",13.4,9,.233,32.2,47.8,10.6,12.6,1.75,.666,.168,28.2,.814,8.59],
+["C8X18.75",18.75,8,.487,13.5,43.9,11,13.9,1.97,.598,.434,25.1,.8,7.61],
+["C8X13.75",13.75,8,.303,21.8,36.1,9.02,11,1.52,.613,.186,19.2,.774,7.61],
+["C8X11.5",11.5,8,.22,30,32.5,8.14,9.63,1.31,.623,.13,16.5,.756,7.61],
+["C7X14.75",14.75,7,.419,13.5,27.2,7.78,9.75,1.37,.561,.267,13.1,.738,6.63],
+["C7X12.25",12.25,7,.314,18,24.2,6.92,8.46,1.16,.568,.161,11.2,.722,6.63],
+["C7X9.8",9.8,7,.21,26.9,21.2,6.07,7.19,.957,.578,.0996,9.15,.698,6.63],
+["C6X13",13,6,.437,11,17.3,5.78,7.29,1.05,.524,.237,7.19,.689,5.66],
+["C6X10.5",10.5,6,.314,15.3,15.1,5.04,6.18,.86,.529,.128,5.91,.669,5.66],
+["C6X8.2",8.2,6,.2,24.1,13.1,4.35,5.16,.687,.536,.0736,4.7,.643,5.66],
+["C5X9",9,5,.325,11.7,8.89,3.56,4.39,.624,.486,.109,2.93,.616,4.68],
+["C5X6.7",6.7,5,.19,20,7.48,2.99,3.55,.47,.489,.0549,2.22,.584,4.68],
+["C4X7.25",7.25,4,.321,8.9,4.58,2.29,2.84,.425,.447,.0817,1.24,.563,3.7],
+["C4X6.25",6.25,4,.247,11.5,4.19,2.1,2.55,.374,.451,.0549,1.07,.549,3.7],
+["C4X5.4",5.4,4,.184,15.5,3.85,1.92,2.29,.312,.444,.0399,.921,.528,3.7],
+["C4X4.5",4.5,4,.125,22.8,3.53,1.77,2.05,.265,.445,.0306,.778,.506,3.7],
+["C3X6",6,3,.356,5.38,2.07,1.38,1.74,.3,.413,.0725,.462,.519,2.73],
+["C3X5",5,3,.258,7.42,1.85,1.23,1.52,.241,.405,.0425,.379,.496,2.73],
+["C3X4.1",4.1,3,.17,11.3,1.65,1.1,1.32,.191,.398,.0269,.307,.469,2.73],
+["C3X3.5",3.5,3,.132,14.5,1.57,1.04,1.24,.169,.394,.0226,.276,.456,2.73],
+["MC18X58",58,18,.7,22.1,675,75,95.4,17.6,1.02,2.81,1070,1.35,17.4],
+["MC18X51.9",51.9,18,.6,25.8,627,69.6,87.3,16.3,1.03,2.03,985,1.35,17.4],
+["MC18X45.8",45.8,18,.5,31,578,64.2,79.2,14.9,1.05,1.45,897,1.34,17.4],
+["MC18X42.7",42.7,18,.45,34.4,554,61.5,75.1,14.3,1.07,1.23,852,1.34,17.4],
+["MC13X50",50,13,.787,13.7,314,48.3,60.8,16.4,1.06,2.96,558,1.41,12.4],
+["MC13X40",40,13,.56,19.3,273,41.9,51.2,13.7,1.08,1.55,462,1.38,12.4],
+["MC13X35",35,13,.447,24.2,252,38.8,46.5,12.3,1.09,1.13,412,1.35,12.4],
+["MC13X31.8",31.8,13,.375,28.9,239,36.7,43.4,11.4,1.1,.937,380,1.34,12.4],
+["MC12X50",50,12,.835,11.5,269,44.9,56.5,17.4,1.09,3.23,411,1.37,11.3],
+["MC12X45",45,12,.71,13.5,251,41.9,52,15.8,1.09,2.33,373,1.35,11.3],
+["MC12X40",40,12,.59,16.3,234,39,47.7,14.2,1.1,1.69,336,1.33,11.3],
+["MC12X35",35,12,.465,20.6,216,36,43.2,12.6,1.11,1.24,297,1.3,11.3],
+["MC12X31",31,12,.37,25.9,202,33.7,39.7,11.3,1.11,1,267,1.28,11.3],
+["MC12X14.3",14.3,12,.25,43.5,76.1,12.7,15.9,1,.489,.117,32.8,.672,11.7],
+["MC12X10.6",10.6,12,.19,57.3,55.3,9.22,11.6,.378,.349,.0596,11.7,.478,11.7],
+["MC10X41.1",41.1,10,.796,9.66,157,31.5,39.3,15.7,1.14,2.26,269,1.44,9.43],
+["MC10X33.6",33.6,10,.575,13.4,139,27.8,33.7,13.1,1.15,1.2,224,1.4,9.43],
+["MC10X28.5",28.5,10,.425,18.1,126,25.3,30,11.3,1.16,.791,193,1.36,9.43],
+["MC10X25",25,10,.38,20.2,110,22,26.2,7.25,.993,.638,124,1.17,9.43],
+["MC10X22",22,10,.29,26.5,102,20.5,23.9,6.4,.997,.51,110,1.14,9.43],
+["MC10X8.4",8.4,10,.17,52.6,31.9,6.39,7.92,.326,.364,.0413,7,.486,9.72],
+["MC10X6.5",6.5,10,.152,59.8,22.9,4.59,5.9,.133,.262,.0191,2.76,.363,9.8],
+["MC9X25.4",25.4,9,.45,15.1,87.9,19.5,23.5,7.57,1.01,.691,104,1.2,8.45],
+["MC9X23.9",23.9,9,.4,17,84.9,18.9,22.5,7.14,1.01,.599,98,1.18,8.45],
+["MC8X22.8",22.8,8,.427,13.8,63.8,15.9,19.1,7.01,1.02,.572,75.2,1.2,7.48],
+["MC8X21.4",21.4,8,.375,15.7,61.5,15.4,18.2,6.58,1.02,.495,70.8,1.18,7.48],
+["MC8X20",20,8,.4,15,54.4,13.6,16.4,4.42,.867,.441,47.8,1.03,7.5],
+["MC8X18.7",18.7,8,.353,17,52.4,13.1,15.6,4.15,.868,.38,45,1.02,7.5],
+["MC8X8.5",8.5,8,.179,38.4,23.3,5.82,6.95,.624,.5,.0587,8.21,.624,7.69],
+["MC7X22.7",22.7,7,.503,9.94,47.4,13.5,16.4,7.24,1.04,.625,58.3,1.23,6.5],
+["MC7X19.1",19.1,7,.352,14.2,43.1,12.3,14.5,6.06,1.04,.407,49.3,1.19,6.5],
+["MC6X18",18,6,.379,10.8,29.7,9.89,11.7,5.88,1.05,.379,34.6,1.2,5.53],
+["MC6X16.3",16.3,6,.375,10.9,26,8.66,10.4,3.77,.887,.336,22.1,1.03,5.53],
+["MC6X15.3",15.3,6,.34,13.1,25.3,8.44,9.91,4.91,1.05,.223,30,1.2,5.62],
+["MC6X15.1",15.1,6,.316,12.9,24.9,8.3,9.83,3.46,.883,.285,20.5,1.01,5.53],
+["MC6X12",12,6,.31,14.5,18.7,6.24,7.47,1.85,.724,.155,11.3,.856,5.63],
+["MC6X7",7,6,.179,26,11.4,3.81,4.5,.603,.537,.0464,4,.638,5.71],
+["MC6X6.5",6.5,6,.155,30.1,11,3.66,4.28,.565,.539,.0412,3.75,.631,5.71],
+["MC4X13.8",13.8,4,.5,4.48,8.85,4.43,5.53,2.13,.727,.373,4.84,.851,3.5],
+["MC3X7.1",7.1,3,.312,4.93,2.72,1.81,2.24,.666,.562,.0928,.915,.657,2.65]
+].map(r=>({n:r[0],wt:r[1],d:r[2],tw:r[3],htw:r[4],Ix:r[5],Sx:r[6],Zx:r[7],Iy:r[8],ry:r[9],J:r[10],Cw:r[11],rts:r[12],ho:r[13]}));
+
+/* UNC coarse-thread root areas (in²) — basic minor diameter */
+const RODS=[
+{n:'3/8"',a:.0678},{n:'1/2"',a:.1257},{n:'5/8"',a:.2018},{n:'3/4"',a:.3020},
+{n:'7/8"',a:.4193},{n:'1"',a:.5510},{n:'1 1/8"',a:.6931},{n:'1 1/4"',a:.8898},
+{n:'1 3/8"',a:1.0541},{n:'1 1/2"',a:1.2938},{n:'1 3/4"',a:1.7441},{n:'2"',a:2.3001}];
+
+/* ASME B36.10M / B36.19M — OD & wall (in) */
+const PIPES=[
+{n:"1/2",od:.84,s:{"5S":.065,"10S":.083,"STD (40)":.109,"XS (80)":.147,"160":.188,"XXS":.294}},
+{n:"3/4",od:1.05,s:{"5S":.065,"10S":.083,"STD (40)":.113,"XS (80)":.154,"160":.219,"XXS":.308}},
+{n:"1",od:1.315,s:{"5S":.065,"10S":.109,"STD (40)":.133,"XS (80)":.179,"160":.25,"XXS":.358}},
+{n:"1-1/4",od:1.66,s:{"5S":.065,"10S":.109,"STD (40)":.14,"XS (80)":.191,"160":.25,"XXS":.382}},
+{n:"1-1/2",od:1.9,s:{"5S":.065,"10S":.109,"STD (40)":.145,"XS (80)":.2,"160":.281,"XXS":.4}},
+{n:"2",od:2.375,s:{"5S":.065,"10S":.109,"STD (40)":.154,"XS (80)":.218,"160":.344,"XXS":.436}},
+{n:"2-1/2",od:2.875,s:{"5S":.083,"10S":.12,"STD (40)":.203,"XS (80)":.276,"160":.375,"XXS":.552}},
+{n:"3",od:3.5,s:{"5S":.083,"10S":.12,"STD (40)":.216,"XS (80)":.3,"160":.438,"XXS":.6}},
+{n:"3-1/2",od:4,s:{"5S":.083,"10S":.12,"STD (40)":.226,"XS (80)":.318}},
+{n:"4",od:4.5,s:{"5S":.083,"10S":.12,"STD (40)":.237,"XS (80)":.337,"120":.438,"160":.531,"XXS":.674}},
+{n:"5",od:5.563,s:{"5S":.109,"10S":.134,"STD (40)":.258,"XS (80)":.375,"120":.5,"160":.625,"XXS":.75}},
+{n:"6",od:6.625,s:{"5S":.109,"10S":.134,"STD (40)":.28,"XS (80)":.432,"120":.562,"160":.719,"XXS":.864}},
+{n:"8",od:8.625,s:{"5S":.109,"10S":.148,"20":.25,"30":.277,"STD (40)":.322,"60":.406,"XS (80)":.5,"100":.594,"120":.719,"140":.812,"XXS":.875,"160":.906}},
+{n:"10",od:10.75,s:{"5S":.134,"10S":.165,"20":.25,"30":.307,"STD (40)":.365,"XS (60)":.5,"80":.594,"100":.719,"120":.844,"140/XXS":1,"160":1.125}},
+{n:"12",od:12.75,s:{"5S":.156,"10S":.18,"20":.25,"30":.33,"STD":.375,"40":.406,"XS":.5,"60":.562,"80":.688,"100":.844,"120/XXS":1,"140":1.125,"160":1.312}},
+{n:"14",od:14,s:{"5S":.156,"10S":.188,"10":.25,"20":.312,"STD (30)":.375,"40":.438,"XS":.5,"60":.594,"80":.75,"100":.938,"120":1.094,"140":1.25,"160":1.406}},
+{n:"16",od:16,s:{"5S":.165,"10S":.188,"10":.25,"20":.312,"STD (30)":.375,"XS (40)":.5,"60":.656,"80":.844,"100":1.031,"120":1.219,"140":1.438,"160":1.594}},
+{n:"18",od:18,s:{"5S":.165,"10S":.188,"10":.25,"20":.312,"STD":.375,"30":.438,"XS":.5,"40":.562,"60":.75,"80":.938,"100":1.156,"120":1.375,"140":1.562,"160":1.781}},
+{n:"20",od:20,s:{"5S":.188,"10S":.218,"10":.25,"STD":.375,"XS (30)":.5,"40":.594,"60":.812,"80":1.031,"100":1.281,"120":1.5,"140":1.75,"160":1.969}},
+{n:"24",od:24,s:{"5S":.218,"10/10S":.25,"STD":.375,"XS":.5,"30":.562,"40":.688,"60":.969,"80":1.219,"100":1.531,"120":1.812,"140":2.062,"160":2.344}}];
+
+/* =================== ENGINE (pure) =================== */
+const PI=Math.PI, Gs=11200; // shear modulus ksi
+
+function flexCheck(ch,Lb,Fy,E){ // -> {Ma lb·in, eq, Lp, Lr}
+  const Mp=Fy*ch.Zx;
+  const Lp=1.76*ch.ry*Math.sqrt(E/Fy);
+  const c=(ch.ho/2)*Math.sqrt(ch.Iy/ch.Cw);
+  const Jc=ch.J*c, Sxho=ch.Sx*ch.ho;
+  let Mn,eq;
+  if(Lb<=Lp){Mn=Mp;eq='F2-1 (yielding)';}
+  else{
+    const t1=1.95*ch.rts*E/(0.7*Fy)*Math.sqrt(Jc/Sxho);
+    const Lr=t1*Math.sqrt(1+Math.sqrt(1+6.76*Math.pow(0.7*Fy*Sxho/(E*Jc),2)));
+    if(Lb<=Lr){Mn=Math.min(Mp,Mp-(Mp-0.7*Fy*ch.Sx)*(Lb-Lp)/(Lr-Lp));eq='F2-2 (inelastic LTB)';}
+    else{const lam=Lb/ch.rts;
+      const Fcr=PI*PI*E/(lam*lam)*Math.sqrt(1+0.078*Jc/Sxho*lam*lam);
+      Mn=Math.min(Fcr*ch.Sx,Mp);eq='F2-3 (elastic LTB)';}
+  }
+  return {Ma:Mn/1.67*1000,eq};
+}
+function shearCheck(ch,Fy,E){ // -> Va lb
+  const kv=5.34, lim=1.10*Math.sqrt(kv*E/Fy);
+  const Cv1=ch.htw<=lim?1:lim/ch.htw;
+  return 0.6*Fy*(ch.d*ch.tw)*Cv1/1.67*1000;
+}
+function pipeUnitW(od,t,rhoS,rhoC){ // lb/ft
+  const id=Math.max(od-2*t,0);
+  const wp=rhoS*PI/4*(od*od-id*id)/144;
+  const wc=rhoC*PI/4*id*id/144;
+  return {wp,wc,w:wp+wc,id};
+}
+function pipeSpan(od,t,w,E,sigLim,sagLim){ // fixed-beam basis -> ft
+  if(w<=0||od<=0||t<=0)return Infinity;
+  const id=Math.max(od-2*t,0);
+  const I=PI*(Math.pow(od,4)-Math.pow(id,4))/64;
+  const Z=I/(od/2);
+  const wi=w/12; // lb/in
+  const Lb=Math.sqrt(12*sigLim*Z/wi);
+  const Ld=Math.pow(384*(E*1000)*I*sagLim/wi,0.25);
+  return Math.min(Lb,Ld)/12;
+}
+/* full evaluation of one channel candidate at the given inputs
+   returns utilization set {uF,uV,uD,...} */
+function evalChannel(ch,inp,wrack){
+  const k=inp.cfg==='pair'?0.5:1;          // share per channel
+  const nch=inp.cfg==='pair'?2:1;
+  const steelPerFt=ch.wt*nch;              // lb/ft of strongback
+  const self=steelPerFt*inp.W/12;          // lb per strongback
+  const P=wrack*inp.S;                     // pipe+extra load per strongback, lb
+  const l=inp.W/(inp.nrod-1);              // rod-to-rod segment, in
+  const om=(P+self)/inp.W;                 // total uniform, lb/in
+  const oc=k*om;                           // per channel
+  const fx=flexCheck(ch,l,inp.fy,inp.E);
+  const M=oc*l*l/8;                        // lb·in
+  const Va=shearCheck(ch,inp.fy,inp.E);
+  const V=oc*l/2;
+  const Epsi=inp.E*1000, Aw=ch.d*ch.tw;
+  const defl=oc*(5*Math.pow(l,4)/(384*Epsi*ch.Ix)+l*l/(8*Gs*1000*Aw));
+  const dlim=l/inp.dlim;
+  return {ch,k,nch,steelPerFt,self,P,l,om,oc,
+    M,Ma:fx.Ma,eq:fx.eq,uF:M/fx.Ma,
+    V,Va,uV:V/Va,
+    defl,dlim,uD:defl/dlim,
+    slender:l/ch.ry};
+}
+function rodReaction(nrod,total,l,om){ // lb on worst rod + basis
+  if(nrod===2)return {R:total/2,basis:'two-rod statics (exact) — each rod of 2'};
+  if(nrod===3){return {R:1.25*om*l,basis:'continuous-beam reaction — centre rod of 3'};}
+  const cont=1.10*om*l, simp=1.25*om*l;
+  return cont>=simp?{R:cont,basis:'continuous-beam reaction — interior rod of 4'}
+                   :{R:simp,basis:'simple-span × 1.25 — interior rod of 4'};
+}
+/* max spacing S at which each hardware check reaches 1.0 (loads linear in S) */
+function maxSpacingHW(ev,inp,wrack,rodCap,rodFrac){
+  const k=ev.k,l=ev.l,W=inp.W,self=ev.self;
+  const tot=lim=>Math.max((lim-self)/wrack,0); // (P+self)=lim -> S
+  const sF=tot(ev.Ma*8*W/(k*l*l));
+  const sV=tot(ev.Va*2*W/(k*l));
+  const perLb=k/W*(5*Math.pow(l,4)/(384*inp.E*1000*ev.ch.Ix)+l*l/(8*Gs*1000*ev.ch.d*ev.ch.tw));
+  const sD=tot(ev.dlim/perLb);
+  const sR=tot(rodCap/rodFrac);
+  const arr=[[sF,'strongback channel (Flexure, major axis)'],[sV,'strongback channel (Shear, major axis)'],
+             [sD,'strongback channel (Deflection)'],[sR,'rod capacity']];
+  arr.sort((a,b)=>a[0]-b[0]);
+  return {S:arr[0][0],by:arr[0][1]};
+}
+function compute(inp){
+  // rack load
+  const rows=[];let wsum=0,minSpan=Infinity,spanGp='';let thin=false;
+  for(const g of inp.groups){
+    if(g.qty>0&&g.od>0&&g.t>0){
+      const u=pipeUnitW(g.od,g.t,inp.rhos,g.rho);
+      rows.push({lbl:`Group ${g.id} — ${g.qty} × OD ${g.od}″ × ${g.t}″ wall${g.rho>0?`, ρ ${g.rho}`:' (empty)'}`,unit:u.w,qty:g.qty,tot:u.w*g.qty});
+      wsum+=u.w*g.qty;
+      const sp=pipeSpan(g.od,g.t,u.w,inp.E,inp.pb,inp.ps);
+      if(sp<minSpan){minSpan=sp;spanGp=g.id;}
+      if(g.t/g.od<0.015)thin=true;
+    }
+  }
+  if(inp.extra>0)rows.push({lbl:'Extra rack load (insulation, tray, ice)',unit:inp.extra,qty:'—',tot:inp.extra});
+  const wrack=wsum+inp.extra;
+  if(wrack<=0||inp.W<=0||inp.S<=0)return null;
+
+  // rod fraction of (P+self) on worst rod
+  const l=inp.W/(inp.nrod-1);
+  const rodFrac=inp.nrod===2?0.5:inp.nrod===3?0.625:Math.max(1.10,1.25)/3;
+
+  // channel candidates
+  const cands=inp.chSel==='auto'?CH:[CH.find(c=>c.n===inp.chSel)];
+  const sorted=inp.chSel==='auto'
+    ? [...cands].sort((a,b)=>(a.wt*(inp.cfg==='pair'?2:1))-(b.wt*(inp.cfg==='pair'?2:1)))
+    : cands;
+  let ev=null;
+  for(const c of sorted){
+    const e=evalChannel(c,inp,wrack);
+    if(!ev)ev=e;
+    if(e.uF<=1&&e.uV<=1&&e.uD<=1){ev=e;break;}
+    if(inp.chSel==='auto'&&Math.max(e.uF,e.uV,e.uD)<Math.max(ev.uF,ev.uV,ev.uD))ev=e;
+  }
+
+  // rods
+  const rr=rodReaction(inp.nrod,ev.P+ev.self,ev.l,ev.om);
+  let rod=null,rodCap=0;
+  const rodList=inp.rodSel==='auto'?RODS:[RODS.find(r=>r.n===inp.rodSel)];
+  for(const r of rodList){
+    rod=r;rodCap=r.a*inp.srod*1000;
+    if(rr.R<=rodCap)break;
+  }
+  const uR=rr.R/rodCap;
+
+  // spacing capacity
+  const hw=maxSpacingHW(ev,inp,wrack,rodCap,rodFrac);
+  const maxS=Math.min(hw.S,minSpan);
+  const spacingBy=minSpan<=hw.S?`pipe allowable span (Group ${spanGp})`:hw.by;
+
+  // governing channel check
+  const checks=[
+    {name:'Flexure, major axis',eq:ev.eq,dem:ev.M/1000,cap:ev.Ma/1000,u:ev.uF,unit:'kip·in'},
+    {name:'Shear, major axis',eq:'G2-1 (web shear)',dem:ev.V/1000,cap:ev.Va/1000,u:ev.uV,unit:'kip'},
+    {name:`Deflection (L/${inp.dlim})`,eq:`serviceability — span ${fmt(ev.l,1)} in / ${inp.dlim}`,dem:ev.defl,cap:ev.dlim,u:ev.uD,unit:'in'},
+    {name:'Rod tension',eq:`root area ${rod.a.toFixed(4)} in² × ${inp.srod} ksi`,dem:rr.R/1000,cap:rodCap/1000,u:uR,unit:'kip'}
+  ];
+  const gov=[...checks].sort((a,b)=>b.u-a.u)[0];
+  const govCh=[checks[0],checks[1],checks[2]].sort((a,b)=>b.u-a.u)[0];
+
+  const pass=ev.uF<=1&&ev.uV<=1&&ev.uD<=1&&uR<=1&&inp.S<=maxS+1e-9;
+  return {rows,wrack,ev,rr,rod,rodCap,uR,minSpan,spanGp,hw,maxS,spacingBy,checks,gov,govCh,pass,thin,rodFrac};
+}
+/* =================== /ENGINE =================== */
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>!isFinite(x)?'—':Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=(el,fb=0)=>{const v=parseFloat(el.value);return isFinite(v)?v:fb;};
+const kpi=(k,v,s,cls,hero)=>`<div class="kpi${hero?' hero':''}"><div class="k">${k}</div><div class="v${cls?' '+cls:''}">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`;
+
+/* ---------- theme ---------- */
+const root=document.documentElement;
+function setTheme(m){if(m==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',m);
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===m)));
+  try{localStorage.setItem('tb_theme',m);}catch(e){}}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeSet)));
+
+/* ---------- logo ---------- */
+$('lgUp').addEventListener('click',()=>$('lgFile').click());
+$('lgFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{setLogo(rd.result);try{localStorage.setItem('tb_logo',rd.result);}catch(err){}};rd.readAsDataURL(f);});
+$('lgRm').addEventListener('click',e=>{e.stopPropagation();setLogo(null);try{localStorage.removeItem('tb_logo');}catch(err){}});
+function setLogo(src){const img=$('logoImg'),co=$('t_co');
+  if(src){img.src=src;img.hidden=false;co.style.display='none';$('lgRm').hidden=false;}
+  else{img.hidden=true;img.removeAttribute('src');co.style.display='';$('lgRm').hidden=true;}}
+
+/* ---------- build inputs ---------- */
+const GIDS=['A','B','C'];
+function groupHTML(id,def){
+  const sizeOpts=['<option value="man">manual OD & wall</option>']
+    .concat(PIPES.map(p=>`<option value="${p.n}">NPS ${p.n}</option>`)).join('');
+  return `<div class="gp" id="gp${id}">
+    <div class="gh"><b>Group ${id}</b><span class="w" id="gw${id}"></span></div>
+    <div class="grid3">
+      <div class="f"><label for="g${id}qty">Pipe qty${id==='A'?'':' (0 = unused)'}</label><input id="g${id}qty" type="number" min="0" step="1" value="${def.qty}"></div>
+      <div class="f"><label for="g${id}nps">Pipe size (autofill OD &amp; wall)</label><select id="g${id}nps">${sizeOpts}</select></div>
+      <div class="f"><label for="g${id}sch">Schedule</label><select id="g${id}sch"></select></div>
+      <div class="f"><label for="g${id}od">OD (in)</label><input id="g${id}od" type="number" step="any" value="${def.od}"></div>
+      <div class="f"><label for="g${id}t">Wall t (in)</label><input id="g${id}t" type="number" step="any" value="${def.t}"></div>
+      <div class="f"><label for="g${id}rho">Contents ρ (lb/ft³, 62.4 water, 0 empty)</label><input id="g${id}rho" type="number" step="any" value="${def.rho}"></div>
+    </div></div>`;
+}
+$('groups').innerHTML=groupHTML('A',{qty:4,od:4.5,t:.237,rho:62.4})
+  +groupHTML('B',{qty:2,od:3.5,t:.216,rho:62.4})
+  +groupHTML('C',{qty:0,od:0,t:0,rho:62.4});
+
+function fillSchedule(id){
+  const nps=$('g'+id+'nps'),sch=$('g'+id+'sch');
+  const p=PIPES.find(x=>x.n===nps.value);
+  sch.innerHTML=p?Object.keys(p.s).map(k=>`<option>${k}</option>`).join(''):'<option>—</option>';
+  sch.disabled=!p;
+}
+function applyPipeSize(id){
+  const nps=$('g'+id+'nps'),sch=$('g'+id+'sch');
+  const p=PIPES.find(x=>x.n===nps.value);
+  if(p){$('g'+id+'od').value=p.od;$('g'+id+'t').value=p.s[sch.value];}
+}
+const defaultPipeSizes={A:'4',B:'3'};
+GIDS.forEach(id=>{
+  const nps=$('g'+id+'nps'),sch=$('g'+id+'sch');
+  if(defaultPipeSizes[id])nps.value=defaultPipeSizes[id];
+  fillSchedule(id);
+  if(defaultPipeSizes[id])sch.value='STD (40)';
+  applyPipeSize(id);
+  nps.addEventListener('change',()=>{fillSchedule(id);applyPipeSize(id);});
+  sch.addEventListener('change',()=>applyPipeSize(id));
+});
+
+/* channel + rod selects */
+$('i_ch').innerHTML='<option value="auto">auto</option>'+CH.map(c=>`<option>${c.n}</option>`).join('');
+$('i_rod').innerHTML='<option value="auto">auto</option>'+RODS.map(r=>`<option>${r.n}</option>`).join('');
+
+/* ---------- read inputs ---------- */
+function readInp(){
+  return {
+    groups:GIDS.map(id=>({id,qty:num($('g'+id+'qty')),od:num($('g'+id+'od')),t:num($('g'+id+'t')),rho:num($('g'+id+'rho'))})),
+    extra:num($('i_extra')),rhos:num($('i_rhos'),490),
+    W:num($('i_W')),S:num($('i_S')),nrod:parseInt($('i_nrod').value),cfg:$('i_cfg').value,
+    chSel:$('i_ch').value,rodSel:$('i_rod').value,
+    fy:num($('i_fy'),36),srod:num($('i_srod'),11.6),dlim:num($('i_dlim'),240),
+    pb:num($('i_pb'),2300),ps:num($('i_ps'),0.1),E:num($('i_E'),29000)
+  };
+}
+
+/* ---------- render ---------- */
+function calc(){
+  const inp=readInp();
+  const r=compute(inp);
+  const chip=$('chip'),why=$('chipWhy');
+  if(!r){chip.className='chip warn';chip.textContent='INPUT';why.textContent='Enter at least one pipe group, width and spacing.';
+    $('kpis').innerHTML='';$('chkBody').innerHTML='';$('loadBody').innerHTML='';$('flags').innerHTML='';drawFig(inp,null);return;}
+
+  chip.className='chip '+(r.pass?'ok':'bad');
+  chip.textContent=r.pass?'PASS':'FAIL';
+  why.textContent=r.pass
+    ?`Governing: ${r.gov.name} at ${fmt(r.gov.u,3)} — max spacing ${fmt(r.maxS,2)} ft (${r.spacingBy}).`
+    :`${r.gov.name} at ${fmt(r.gov.u,3)}${inp.S>r.maxS?` · spacing ${fmt(inp.S,2)} ft exceeds max ${fmt(r.maxS,2)} ft`:''}.`;
+
+  const sbName=`${r.ev.nch===2?'2 × ':''}${r.ev.ch.n} ${inp.cfg==='pair'?'back-to-back':'single'}`;
+  const uCls=u=>u>1?'bad':u>0.9?'warn':'ok';
+  $('kpis').innerHTML=
+    kpi('Strongback',sbName,`${fmt(r.ev.steelPerFt,1)} lb/ft · self ${fmt(r.ev.self,0)} lb each`,null,true)+
+    kpi('Rack load',fmt(r.wrack,1)+' lb/ft',fmt(r.wrack*1.488,1)+' kg/m')+
+    kpi('Load per strongback',fmt(r.ev.P,0)+' lb',fmt(r.ev.P*4.448/1000,2)+' kN (excl. self-wt)')+
+    kpi('Channel utilization',fmt(Math.max(r.ev.uF,r.ev.uV,r.ev.uD),3),r.govCh.name,uCls(Math.max(r.ev.uF,r.ev.uV,r.ev.uD)))+
+    kpi('Rod size',r.rod.n,`${inp.nrod} rods · root ${r.rod.a.toFixed(4)} in²`)+
+    kpi('Max rod load',fmt(r.rr.R,0)+' lb',r.rr.basis)+
+    kpi('Rod utilization',fmt(r.uR,3),`capacity ${fmt(r.rodCap,0)} lb`,uCls(r.uR))+
+    kpi('Pipe allowable span',fmt(r.minSpan,2)+' ft',`weakest: Group ${r.spanGp} · ${fmt(r.minSpan*0.3048,2)} m`)+
+    kpi('Max strongback spacing',fmt(r.maxS,2)+' ft',r.spacingBy+' · '+fmt(r.maxS*0.3048,2)+' m',inp.S>r.maxS?'bad':'ok')+
+    kpi('Rod-to-rod segment',fmt(r.ev.l,1)+' in',`unbraced length L_b, C_b = 1.0`);
+
+  $('chkBody').innerHTML=r.checks.map(c=>`<tr class="${c.u<=1?'pass':'fail'}">
+    <td>${c.name}</td><td>${c.eq}</td>
+    <td class="n">${fmt(c.dem,c.unit==='in'?4:3)} / ${fmt(c.cap,c.unit==='in'?4:3)} ${c.unit}</td>
+    <td class="n">${fmt(c.u,3)}</td></tr>`).join('');
+
+  $('loadBody').innerHTML=r.rows.map(x=>`<tr><td>${x.lbl}</td><td class="n">${fmt(x.unit,2)}</td>
+    <td class="n">${x.qty}</td><td class="n">${fmt(x.tot,1)}</td></tr>`).join('')
+    +`<tr><td><b>Total rack load w</b></td><td></td><td></td><td class="n"><b>${fmt(r.wrack,1)}</b></td></tr>`;
+
+  const fl=[];
+  fl.push(['must','Attachment to the building structure is NOT checked here. Loads into roof bar joists, beams, decks or inserts — including panel-point placement and any joist reinforcement — must be reviewed and approved by the structural engineer of record.']);
+  fl.push(['','Gravity loads only: no seismic, wind, thermal friction/anchor or dynamic (water hammer) loads are included. Hanger hardware (clamps, nuts, washers, beam attachments) must carry manufacturer ratings for the rod load.']);
+  fl.push(['',`Strongback self-weight (${fmt(r.ev.steelPerFt,1)} lb/ft, ${fmt(r.ev.self,0)} lb per strongback) is included as a uniform load in the rod loads and channel demands; each channel candidate is checked carrying its own weight.`]);
+  if(r.thin)fl.push(['warn','Thin-wall pipe (t/OD < 0.015): check local stresses at the bearing points — wear pads or support shields are common practice at strongbacks.']);
+  if(r.ev.slender>200)fl.push(['warn',`L/r_y = ${fmt(r.ev.slender,1)} exceeds the AISC recommended slenderness limit of 200 for the rod-to-rod segment.`]);
+  if(r.ev.eq!=='F2-1 (yielding)')fl.push(['',`C_b = 1.0 assumed (uniform moment). A computed C_b from the segment's quarter-point moments will usually increase the LTB capacity.`]);
+  if(inp.S>r.maxS)fl.push(['bad',`Strongback spacing ${fmt(inp.S,2)} ft exceeds the maximum ${fmt(r.maxS,2)} ft — governed by ${r.spacingBy}.`]);
+  $('flags').innerHTML=fl.map(f=>`<li${f[0]?` class="${f[0]}"`:''}>${f[1]}</li>`).join('');
+
+  drawFig(inp,r);
+  try{localStorage.setItem('tb_inputs',JSON.stringify(collect()));}catch(e){}
+}
+
+/* ---------- figure ---------- */
+function drawFig(inp,r){
+  const svg=$('figSvg');const W=360,H=215;
+  const n=inp.nrod||2;
+  const x0=52,x1=308,span=x1-x0;
+  const yStruct=22,yCh=150,chH=12;
+  let s='';
+  // structure
+  s+=`<rect x="20" y="${yStruct-10}" width="320" height="10" class="figline" fill="none"/>`;
+  s+=`<text x="22" y="${yStruct-14}" class="figmut">building structure (by others — NOT checked)</text>`;
+  for(let i=20;i<340;i+=16)s+=`<line x1="${i}" y1="${yStruct-10}" x2="${i+7}" y2="${yStruct-17}" class="figline"/>`;
+  // rods
+  const rodX=[];for(let i=0;i<n;i++)rodX.push(x0+span*i/(n-1));
+  rodX.forEach((x,i)=>{
+    s+=`<line x1="${x}" y1="${yStruct}" x2="${x}" y2="${yCh}" class="figink"/>`;
+    s+=`<rect x="${x-4}" y="${yCh-1}" width="8" height="4" fill="none" class="figcop"/>`;
+    s+=`<rect x="${x-4}" y="${yCh+chH-1}" width="8" height="4" fill="none" class="figcop"/>`;
+  });
+  s+=`<text x="${rodX[0]-34}" y="${(yStruct+yCh)/2}" class="figtxt">rod</text>`;
+  // channel(s)
+  if((inp.cfg||'pair')==='pair'){
+    s+=`<rect x="${x0-16}" y="${yCh}" width="${span+32}" height="${chH/2-1}" fill="none" class="figink"/>`;
+    s+=`<rect x="${x0-16}" y="${yCh+chH/2+1}" width="${span+32}" height="${chH/2-1}" fill="none" class="figink"/>`;
+  }else{
+    s+=`<rect x="${x0-16}" y="${yCh}" width="${span+32}" height="${chH}" fill="none" class="figink"/>`;
+  }
+  const chName=r?r.ev.ch.n:'—';
+  s+=`<text x="340" y="44" class="figtxt" text-anchor="end">strongback: ${(inp.cfg==='pair'?'2 × ':'')}${chName}</text>`;
+  // pipes
+  const gps=(inp.groups||[]).filter(g=>g.qty>0&&g.od>0);
+  const totQ=gps.reduce((a,g)=>a+g.qty,0);
+  if(totQ>0){
+    const maxOD=Math.max(...gps.map(g=>g.od));
+    const avail=span+20;
+    let widths=[];gps.forEach(g=>{for(let i=0;i<g.qty;i++)widths.push({od:g.od,id:g.id});});
+    if(widths.length>12)widths=widths.slice(0,12);
+    const scale=Math.min(26/maxOD, avail/widths.reduce((a,p)=>a+p.od*1.25,0));
+    let x=x0-8+(avail-widths.reduce((a,p)=>a+p.od*1.25*scale,0))/2;
+    widths.forEach(p=>{
+      const rr2=p.od*scale/2;const cx=x+rr2*1.25;
+      s+=`<circle cx="${cx}" cy="${yCh-rr2}" r="${rr2}" fill="none" class="figcop"/>`;
+      x+=p.od*1.25*scale;
+    });
+    if(totQ>12)s+=`<text x="${x1}" y="${yCh-30}" class="figmut" text-anchor="end">+${totQ-12} more</text>`;
+  }
+  // dimension W
+  const yd=yCh+chH+22;
+  s+=`<line x1="${x0}" y1="${yCh+chH+6}" x2="${x0}" y2="${yd+4}" class="figline"/>`;
+  s+=`<line x1="${x1}" y1="${yCh+chH+6}" x2="${x1}" y2="${yd+4}" class="figline"/>`;
+  s+=`<line x1="${x0}" y1="${yd}" x2="${x1}" y2="${yd}" class="figcop"/>`;
+  s+=`<path d="M${x0} ${yd} l7 -3 v6 z" fill="currentColor" class="figcop"/>`;
+  s+=`<path d="M${x1} ${yd} l-7 -3 v6 z" fill="currentColor" class="figcop"/>`;
+  s+=`<text x="${(x0+x1)/2}" y="${yd+13}" class="figdim" text-anchor="middle">W = ${inp.W||'—'} in · ${n} rods · strongbacks @ ${inp.S||'—'} ft</text>`;
+  svg.innerHTML=s;
+}
+
+/* ---------- save / open ---------- */
+function collect(){
+  const o={meta:{},inputs:{}};
+  ['m_proj','m_client','m_doc','m_rev','m_date','m_by'].forEach(id=>o.meta[id]=$(id).value);
+  document.querySelectorAll('input[id^="g"],input[id^="i_"],select').forEach(el=>{
+    if(el.id&&el.id!=='fOpen'&&el.id!=='lgFile')o.inputs[el.id]=el.value;});
+  return o;
+}
+function restore(o){
+  if(!o)return;
+  if(o.meta)Object.entries(o.meta).forEach(([k,v])=>{if($(k))$(k).value=v;});
+  if(o.inputs){
+    // nps/sch first so autofill doesn't clobber stored OD/wall
+    GIDS.forEach(id=>{
+      if(o.inputs['g'+id+'nps']!==undefined){$('g'+id+'nps').value=o.inputs['g'+id+'nps'];fillSchedule(id);applyPipeSize(id);}
+      if(o.inputs['g'+id+'sch']!==undefined)$('g'+id+'sch').value=o.inputs['g'+id+'sch'];
+    });
+    Object.entries(o.inputs).forEach(([k,v])=>{const el=$(k);if(el&&!/nps|sch$/.test(k))el.value=v;});
+  }
+}
+$('btnSave').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=($('m_doc').value||'Trapeze_Strongback_Sizing')+'.json';a.click();URL.revokeObjectURL(a.href);
+});
+$('btnOpen').addEventListener('click',()=>$('fOpen').click());
+$('fOpen').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();rd.onload=()=>{try{restore(JSON.parse(rd.result));calc();}catch(err){alert('Not a valid saved file.');}};
+  rd.readAsText(f);e.target.value='';});
+$('btnPdf').addEventListener('click',()=>print());
+
+/* ---------- wire up ---------- */
+document.querySelectorAll('input,select').forEach(el=>{
+  if(el.id==='fOpen'||el.id==='lgFile')return;
+  el.addEventListener('input',calc);el.addEventListener('change',calc);
+});
+if(!$('m_date').value)$('m_date').value=new Date().toISOString().slice(0,10);
+try{
+  const th=localStorage.getItem('tb_theme');if(th)setTheme(th);
+  const lg=localStorage.getItem('tb_logo');if(lg)setLogo(lg);
+  const sv=localStorage.getItem('tb_inputs');if(sv)restore(JSON.parse(sv));
+}catch(e){}
+calc();
+</script>
+<script id="print-controls">
+/* Print the current values as wrapping text for the A4 report. */
+(() => {
+  function removePrintValues() {
+    document.querySelectorAll('.print-value').forEach(value => value.remove());
+  }
+
+  window.addEventListener('beforeprint', () => {
+    removePrintValues();
+    const fields = '.sheet :is(.tb,.f,.tblwrap,.tw) :is(input,select,textarea)';
+    for (const field of document.querySelectorAll(fields)) {
+      if (field.closest('[hidden],.hidden,.noprint,.screen-only') ||
+          field.matches('[type=hidden],[type=file],[type=checkbox],[type=radio]')) continue;
+      const value = document.createElement('span');
+      value.className = field.type === 'number' ? 'print-value numeric' : 'print-value';
+      value.textContent = field.matches('select') ? field.selectedOptions[0]?.textContent.trim() || '' : field.value;
+      field.after(value);
+    }
+  });
+  window.addEventListener('afterprint', removePrintValues);
+})();
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body>
+</html>

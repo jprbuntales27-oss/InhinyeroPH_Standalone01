@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-theme="light"><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pole Embedment Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+:root{
+  --ground:#FFFFFF; --paper:#ffffff; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#ffffff; --copper:#344B70; --copper-soft:#DCE8F8;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.wrap.wide{max-width:1400px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:1.2em}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#fff;font-size:11px;text-align:center}
+
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0;align-content:start}
+fieldset.full{grid-template-columns:1fr}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.f .ro .nx{font:500 11px var(--f-body);color:var(--ink-2);margin-left:8px}
+.tagrow{display:flex;gap:6px;min-width:0}
+.tagrow select{flex:1 1 120px;min-width:0}
+.tagrow button{padding:4px 10px;white-space:nowrap}
+.tagedit{display:flex;gap:6px;margin-top:6px;min-width:0}
+.tagedit input{flex:1 1 120px;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--copper);border-radius:4px;padding:5px 7px}
+.tagedit button{padding:4px 10px;white-space:nowrap}
+.tagmsg{font-size:11.5px;color:var(--bad);margin-top:3px}
+
+/* soil layer editor */
+#layTbl th,#coefTbl th,#szTbl th,#soilTbl th,#ocfTbl th,#calTbl th,#ibcTbl th,#schedTbl th,#eqTbl th,#cmpTbl th{text-transform:none;letter-spacing:.02em}
+#layTbl{font-size:12px;table-layout:fixed;min-width:560px}
+#layTbl th{padding:4px 4px;font-size:9.5px;letter-spacing:.02em;white-space:normal;vertical-align:bottom}
+#layTbl td{padding:3px 3px;border-bottom:1px solid var(--rule);vertical-align:middle}
+#layTbl td.ln{font:700 11px var(--f-mono);color:var(--copper);white-space:nowrap;padding-left:2px}
+#layTbl td.ln i{display:inline-block;width:12px;height:12px;border:1px solid var(--ink-2);vertical-align:-2px;margin-right:4px}
+#layTbl input,#layTbl select{width:100%;min-width:0;font:500 12px var(--f-mono);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:4px 5px}
+#layTbl select{font-family:var(--f-body)}
+#layTbl td.act button{padding:2px 8px;font-size:11px}
+.layctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.layctl select{font:500 12px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 6px;min-width:0}
+.layctl button{padding:4px 10px}
+.layctl .lbl{font-size:11px;color:var(--ink-2)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+.src{color:var(--ink-2);font-size:11px}
+td.bad{color:var(--bad);font-weight:600}
+td.ok{color:var(--ok)}
+table.hl tr.sel td{background:var(--sel);font-weight:600}
+table.hl td:first-child{border-left:4px solid transparent}
+table.hl tr.sel td:first-child{border-left-color:var(--sel-line)}
+table.hl tbody tr{cursor:pointer}
+table.hl tbody tr:hover td{background:var(--field)}
+table.hl tbody tr.sel:hover td{background:var(--sel)}
+table.bal td:first-child{font-weight:600}
+table.bal td.n{white-space:nowrap}
+table.sz tr.cur td{background:var(--sel);font-weight:600}
+table.sz td:first-child{border-left:4px solid transparent}
+table.sz tr.cur td:first-child{border-left-color:var(--sel-line)}
+
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.result.inc{border-color:var(--warn);background:var(--warn-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.result.inc .stamp{color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;gap:2px;min-width:0;align-content:start}
+.kpi:nth-child(4n){border-right:0}
+.kpi:nth-last-child(-n+4){border-bottom:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.flags li.good{border-left-color:var(--ok);background:var(--ok-bg)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+.chart{border:1px solid var(--rule);background:var(--paper);padding:6px 8px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:560px;height:auto;touch-action:pan-x}
+#fig svg{user-select:none;-webkit-user-select:none}
+#fig .hdl{cursor:grab}
+#fig.drag svg{cursor:grabbing}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px}
+.sl{display:grid;gap:2px;min-width:0}
+.sl label{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--ink-2);font-weight:500}
+.sl label b{font:600 12px var(--f-mono);color:var(--copper)}
+.sl input{width:100%;accent-color:var(--copper);margin:0}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11.5px;color:var(--ink-2)}
+.lg i{display:inline-block;width:22px;height:0;border-top:2.4px solid;vertical-align:middle;margin-right:6px}
+.lg i.d{border-top-style:dashed;border-top-width:1.6px}
+#schedTbl{font-size:11.5px}
+#schedTbl th{white-space:normal;vertical-align:bottom;font-size:10px;background:var(--field)}
+#schedTbl th,#schedTbl td{border:1px solid var(--rule)}
+#schedTbl thead th{border-bottom:1.5px solid var(--ink)}
+#schedTbl td.n,#schedTbl td.nw{white-space:nowrap}
+#schedTbl tr.cur td{background:var(--sel)}
+#schedTbl tr.fail td:first-child{border-left:4px solid var(--bad)}
+#schedTbl td.act{white-space:nowrap}
+#schedTbl td.act button{padding:3px 9px;font-size:11px}
+.dbgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+
+@media (max-width:620px){
+  .groups,.dbgrid{grid-template-columns:1fr}
+  .sliders{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  .desig{font-size:20px}
+  .kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(2n){border-right:0}.kpi:nth-last-child(-n+4){border-bottom:1px solid var(--rule)}
+}
+
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#fff; --paper:#fff; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+    --navy:#344B70; --copper:#344B70; --copper-soft:#DCE8F8;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#fff}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,.screen-only{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:7px}
+  section,fieldset,.result,.tb,tr,.chart{break-inside:avoid}
+  section{gap:4px}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.6pt;line-height:1.25}
+  #layTbl input,#layTbl select{background:transparent;border:0;border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8pt}
+  #layTbl th{font-size:6.6pt;padding:1px 3px}
+  #layTbl td{padding:1px 3px}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:2px 5px}
+  .groups{grid-template-columns:1fr 1fr;gap:6px}
+  .gcol{gap:6px}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  .f .ro .nx{font-size:7pt;margin-left:4px}
+  legend{font-size:7.5pt}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  .tb-main{padding:6px 12px;gap:2px}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input{font-size:8.6pt}
+  .res-head{padding:5px 12px 4px}
+  .res-label{font-size:7pt}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .v{font-size:10.5pt}
+  .kpi .s{font-size:7pt}
+  .desig{font-size:16pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .flags{display:block}
+  .flags li{padding:2px 6px;font-size:7.4pt;line-height:1.3;margin-bottom:3px}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .subh b{font-size:7.8pt}
+  .subh span{font-size:7.5pt}
+  .src,.lg{font-size:7pt}
+  .chip{font-size:6.8pt;padding:1px 5px}
+  .foot{font-size:7.5pt;padding-top:4px}
+  .formula{font-size:7.4pt;padding:4px 8px}
+  .chart{padding:2px 6px;overflow:visible}
+  .chart svg{min-width:0}
+  .tblwrap{overflow:visible}
+  #schedTbl{font-size:7pt}
+  #schedTbl th{font-size:6pt;padding:2px 3px;letter-spacing:0}
+  #schedTbl td{padding:2px 3px}
+  #schedTbl tr.cur td{background:transparent}
+  #dbSheet table{font-size:7.6pt}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+</style><style id="sizecalc-rev48-theme">
+:root:root:root{--ground:#FFFFFF;--paper:#FFFFFF;--ink:#344B70;--ink-2:#596579;--rule:#E5E7EB;--field:#FFFFFF;--navy:#344B70;--navy-ink:#FFFFFF;--copper:#344B70;--copper-soft:#DCE8F8;--sel:#DCE8F8;--sel-line:#344B70;--f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--f-display:var(--f-body);--iph-slate:#344B70;--iph-gold:#344B70;--iph-graphite:#344B70;--iph-fog:#F8F7F4;--iph-steel:#657082;--iph-soft:#DCE8F8;--iph-line:#E5E7EB;--iph-small:#596579;--shadow:none;color-scheme:light}
+@media screen{ :root[data-theme="dark"]:root:root:root{--ground:#101B2C;--paper:#192A40;--ink:#EDF3FC;--ink-2:#B6C6DB;--rule:#354963;--field:#243750;--navy:#344B70;--copper:#B5C9E9;--copper-soft:#233E60;--sel:#233E60;--sel-line:#B5C9E9;--iph-page:#101B2C;--iph-surface:#192A40;--iph-field:#243750;--iph-text:#EDF3FC;--iph-muted:#B6C6DB;--iph-border:#354963;--iph-highlight:#233E60;--iph-tint:#243750;--iph-link:#B5C9E9;color-scheme:dark} .sheet{box-shadow:none;border-radius:8px}.sh{border-left-width:3px}.stamp{transform:none}.sizecalc-brand-mark{width:120px;height:auto;max-width:100%;background:white;border-radius:4px;padding:4px;object-fit:contain}.tb-co .logo{background:white;border-radius:4px}.brand .sizecalc-brand-mark{width:112px;flex:none}html[data-lv-theme] .tb.pri,html[data-lv-theme] .tb.run:not(.stale),html[data-lv-theme] .btn.go,html[data-lv-theme] .runsm:not(.stale){background:#DCE8F8;color:#24344D;border-color:#DCE8F8}button.pri{background:#344B70;color:white;border-color:#344B70}}
+@media print{.sizecalc-brand-mark{width:110px;height:auto}.tb-co .logo{background:white}}
+</style><link rel="icon" href="../assets/4.png"><link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<div class="wrap" id="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint">Drag the copper handles in the drawing (pole tip, load point, water table) or type values; the sheet re-checks as you go. Inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnCopy" type="button">Copy results</button>
+      <button id="btnPdf" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnAllPdf" class="pri" type="button" title="Pole schedule, then every pole's calculation sheet">Export full report</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCalc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tabSched" aria-selected="false">Pole schedule <span class="cnt" id="schedCount"></span></button>
+    <button type="button" role="tab" id="tabDb" aria-selected="false">Database</button>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" src="../assets/4.png"><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Pole foundations</div>
+        <h1>Pole Embedment Calculator</h1>
+        <div class="src">Directly embedded pole under lateral load: ultimate soil reaction by Brinch Hansen (1961) as applied in ENA C(b)1-2006 Appendix B, rigid-pole equilibrium, layered soil and groundwater, with rule-of-thumb and IBC 1807.3 comparisons</div>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-E-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Pole, load and soil data</b><span>Design inputs</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Pole</legend>
+            <div class="f wide"><label for="tagSel">Pole tag</label>
+              <div class="tagrow"><input id="tag" type="hidden"><select id="tagSel" aria-label="Pole tag" title="Browse poles"></select><button type="button" id="btnRen" class="noprint" title="Rename this tag">Rename</button><button type="button" id="btnNew" class="noprint" title="Add a new pole">+ New</button></div>
+              <div class="tagedit noprint" id="tagEd" hidden><input id="tagEdit" aria-label="Pole tag name" placeholder="New tag, e.g. P-02" maxlength="40"><button type="button" id="tagOk" class="pri">Add</button><button type="button" id="tagCancel">Cancel</button></div>
+              <div class="tagmsg noprint" id="tagMsg" hidden></div>
+            </div>
+            <div class="f wide"><label for="svc">Service</label><input id="svc" placeholder="e.g. 13.8 kV overhead line, tangent pole"></div>
+            <div class="f wide"><label for="loc">Location</label><input id="loc" placeholder="e.g. Span 12, chainage 1+250"></div>
+            <div class="f wide"><label for="mode">Mode</label><select id="mode"><option value="find">Find the required embedment</option><option value="check">Check an embedment depth</option></select></div>
+            <div class="f" data-mode="check"><label for="chk">Embedment depth to check (m)</label><input id="chk" type="number" step="0.05" min="0"></div>
+            <div class="f"><label for="plen">Total pole length ℓ (m)</label><input id="plen" type="number" step="any" min="0"></div>
+            <div class="f"><label for="pd">Pole diameter at groundline (m)</label><input id="pd" type="number" step="any" min="0"></div>
+            <div class="f"><label for="hd">Hole diameter (m)</label><input id="hd" type="number" step="any" min="0"></div>
+            <div class="f wide"><label for="bf">Backfill</label><select id="bf"></select></div>
+            <div class="f wide"><label>Effective diameter D for soil reaction</label><div class="ro" id="roD"></div></div>
+          </fieldset>
+          <fieldset>
+            <legend>Load</legend>
+            <div class="f"><label for="P">Horizontal load P, unfactored (kN)</label><input id="P" type="number" step="any" min="0"></div>
+            <div class="f"><label for="ocf">Load factor OCF (×)</label><input id="ocf" type="number" step="any" min="0"></div>
+            <div class="f wide"><label for="lpos">Load position</label><select id="lpos"><option value="off">Offset below pole top</option><option value="e">Height above groundline</option></select></div>
+            <div class="f" data-lpos="off"><label for="off">Offset below pole top (m)</label><input id="off" type="number" step="any" min="0"></div>
+            <div class="f" data-lpos="e"><label for="e">Height above groundline e (m)</label><input id="e" type="number" step="any" min="0"></div>
+            <div class="f"><label>Factored load Pu</label><div class="ro" id="roPu"></div></div>
+            <div class="f"><label>Load height e used</label><div class="ro" id="roE"></div></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Design factors</legend>
+            <div class="f"><label for="phis">Strength factor φs (×)</label><input id="phis" type="number" step="any" min="0"></div>
+            <div class="f"><label for="cal">ENA calibration k</label><select id="cal"><option value="none">None, raw Hansen (×1.00)</option><option value="und">Undrained (×1.01)</option><option value="dr">Drained (×0.60)</option></select></div>
+            <div class="f wide"><label>Capacity reduction φs · k</label><div class="ro" id="roRed"></div></div>
+          </fieldset>
+          <fieldset>
+            <legend>Groundwater</legend>
+            <div class="f"><label for="gw">Groundwater</label><select id="gw"><option value="no">Not present within the embedment</option><option value="yes">Water table present</option></select></div>
+            <div class="f" data-gw><label for="wt">Water table depth (m)</label><input id="wt" type="number" step="any" min="0"></div>
+          </fieldset>
+          <fieldset>
+            <legend>IBC 1807.3 comparison</legend>
+            <div class="f wide"><label for="ibc">Presumptive lateral bearing class (IBC Table 1806.2)</label><select id="ibc"></select></div>
+            <div class="f wide"><label for="iso">Isolated pole, not affected by 12 mm ground-line movement (§1806.3.4, ×2)</label><select id="iso"><option value="yes">Yes, use twice the tabular value</option><option value="no">No, use the tabular value</option></select></div>
+          </fieldset>
+        </div>
+      </div>
+      <fieldset class="full">
+            <legend>Soil profile</legend>
+            <div class="tblwrap"><table id="layTbl"><colgroup><col style="width:46px"><col style="width:22%"><col><col><col><col><col><col style="width:40px" class="noprint"></colgroup><thead><tr><th>#</th><th>Soil type</th><th>Bottom (m)</th><th>φ (°)</th><th>c (kPa)</th><th>γ (kN/m³)</th><th>γsat (kN/m³)</th><th class="noprint"></th></tr></thead><tbody></tbody></table></div>
+            <div class="layctl noprint">
+              <button type="button" id="layAdd">+ Add layer</button>
+              <span class="lbl">Quick fill</span><select id="qfL" aria-label="Layer to fill"></select><select id="qfS" aria-label="Typical soil"></select><button type="button" id="qfGo">Apply</button>
+            </div>
+            <div class="src">Enter layers top down. The last layer continues below its bottom depth. Granular soil: drained φ with c = 0. Clay under short-term load: undrained c<sub>u</sub> with φ = 0. γsat defaults to γ if blank.</div>
+          </fieldset>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Result</b><span>Embedment and lateral capacity</span></div>
+      <div class="result" id="result">
+        <div class="res-head">
+          <div><div class="res-label" id="resLabel"></div><div class="desig" id="desig"></div></div>
+          <div class="stamp" id="stamp"></div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Pole, hole and soil reaction</b><span>Interactive drawing at ultimate load</span></div>
+      <div class="chart" id="fig"></div>
+      <div class="sliders screen-only">
+        <div class="sl"><label for="slP">Load P <b id="slPv"></b></label><input id="slP" type="range" min="0.1" max="40" step="0.1"></div>
+        <div class="sl"><label for="slE" id="slEl">Load height <b id="slEv"></b></label><input id="slE" type="range" min="0" max="30" step="0.05"></div>
+        <div class="sl"><label for="slH">Hole diameter <b id="slHv"></b></label><input id="slH" type="range" min="0.15" max="1.5" step="0.01"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>4 · Capacity against embedment</b><span>Design capacity φs·k·Hu as the pole goes deeper</span></div>
+      <div class="chart" id="chart"></div>
+      <div class="lg" id="chartLg"></div>
+      <div class="src" id="chartNote"></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>5 · Design working</b><span>Step by step</span></div>
+      <div class="subh"><b>Hansen coefficients by layer</b><span>K = (K⁰ + K<sup>∞</sup>·α·z/D) / (1 + α·z/D), evaluated at each depth</span></div>
+      <div class="tblwrap"><table id="coefTbl"><thead><tr><th>Layer</th><th class="n">Depth (m)</th><th class="n">φ (°)</th><th class="n">c (kPa)</th><th class="n">K<sub>q</sub>⁰</th><th class="n">K<sub>q</sub><sup>∞</sup></th><th class="n">α<sub>q</sub></th><th class="n">K<sub>c</sub>⁰</th><th class="n">K<sub>c</sub><sup>∞</sup></th><th class="n">α<sub>c</sub></th><th class="n">w top / bottom (kN/m)</th><th class="n">Share</th></tr></thead><tbody></tbody></table></div>
+      <div class="subh"><b>Rigid-pole equilibrium</b><span id="eqSub"></span></div>
+      <div class="tblwrap"><table id="eqTbl" class="bal"><thead><tr><th>Item</th><th>Expression</th><th class="n">Value</th><th>Basis</th></tr></thead><tbody></tbody></table></div>
+      <div class="subh"><b>Sizing table</b><span>0.1 m steps around the selected embedment</span></div>
+      <div class="tblwrap"><table id="szTbl" class="sz"><thead><tr><th class="n">L (m)</th><th class="n">e (m)</th><th class="n">z<sub>r</sub> (m)</th><th class="n">H<sub>u</sub> (kN)</th><th class="n">φs·k·H<sub>u</sub> (kN)</th><th class="n">P<sub>u</sub> (kN)</th><th class="n">Margin</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+      <div class="subh"><b>Comparison with empirical rules</b><span>For context only; the Hansen result governs</span></div>
+      <div class="tblwrap"><table id="cmpTbl" class="bal"><thead><tr><th>Method</th><th>Expression</th><th class="n">Embedment</th><th>Basis</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>6 · Checks</b><span>Capacity, assumptions and scope</span></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <section>
+      <div class="sh"><b>7 · Basis</b><span>Equations used</span></div>
+      <div class="formula">
+        <div>Ultimate lateral pressure: p<sub>z</sub> = q<sub>z</sub>·K<sub>q,z</sub> + c·K<sub>c,z</sub> &nbsp;·&nbsp; reaction per metre w<sub>z</sub> = p<sub>z</sub>·D &nbsp;·&nbsp; q<sub>z</sub> = Σγᵢhᵢ (γ′ = γsat − 9.81 below the water table)</div>
+        <div>K<sub>q</sub>⁰ = e<sup>(π/2+φ)tanφ</sup>·cosφ·tan(π/4+φ/2) − e<sup>−(π/2−φ)tanφ</sup>·cosφ·tan(π/4−φ/2) &nbsp;·&nbsp; K<sub>c</sub>⁰ = [e<sup>(π/2+φ)tanφ</sup>·cosφ·tan(π/4+φ/2) − 1]·cotφ</div>
+        <div>K<sub>c</sub><sup>∞</sup> = N<sub>c</sub>·d<sub>c</sub><sup>∞</sup>, N<sub>c</sub> = [e<sup>π·tanφ</sup>·tan²(π/4+φ/2) − 1]·cotφ, d<sub>c</sub><sup>∞</sup> = 1.58 + 4.09·tan⁴φ &nbsp;·&nbsp; K<sub>q</sub><sup>∞</sup> = K<sub>c</sub><sup>∞</sup>·K₀·tanφ, K₀ = 1 − sinφ</div>
+        <div>α<sub>q</sub> = K<sub>q</sub>⁰ / (K<sub>q</sub><sup>∞</sup> − K<sub>q</sub>⁰) · K₀·sinφ / sin(π/4+φ/2) &nbsp;·&nbsp; α<sub>c</sub> = 2·K<sub>c</sub>⁰ / (K<sub>c</sub><sup>∞</sup> − K<sub>c</sub>⁰) &nbsp;·&nbsp; φ = 0: K<sub>c</sub>⁰ = 2.57, K<sub>c</sub><sup>∞</sup> = 8.14, K<sub>q</sub> = 0</div>
+        <div>Rigid pole: F₁ = ∫₀<sup>zr</sup> w dz, F₂ = ∫<sub>zr</sub><sup>L</sup> w dz &nbsp;·&nbsp; F₁(e + z₁) = F₂(e + z₂) &nbsp;·&nbsp; H<sub>u</sub> = F₁ − F₂</div>
+        <div>Design: φs·k·H<sub>u</sub>(L) ≥ P<sub>u</sub> = OCF·P &nbsp;·&nbsp; integration in 2 mm steps, L found by bisection, rounded up to the next 0.1 m</div>
+        <div>Maximum moment: ∫₀<sup>z0</sup> w dz = P<sub>u</sub> &nbsp;·&nbsp; M<sub>max</sub> = P<sub>u</sub>(e + z₀) − ∫₀<sup>z0</sup> w·(z₀ − z) dz</div>
+        <div>IBC 1807.3.2.1 (non-constrained): d = 0.5A·{1 + [1 + 4.36h/A]<sup>½</sup>}, A = 2.34P / (S₁·b), S₁ at d/3 (≤ 15 × tabular)</div>
+      </div>
+      <ol class="notes screen-only">
+        <li><b>Ultimate lateral capacity only.</b> The sheet does not check rotation or deflection at working load, the pole section at the maximum moment, a concrete plug, base resistance, or creep under sustained load.</li>
+        <li><b>Rigid pole.</b> The pole is taken as rotating as a rigid body about z<sub>r</sub>. Long, slender embedded lengths behave flexibly and mobilise less soil; check the stiffness for embedment ratios L/D above about 10.</li>
+        <li><b>Effective diameter.</b> Concrete, soil-cement and flowable fill act with the pole, so D is the hole diameter. Compacted soil and crushed rock do not, so D is the pole diameter.</li>
+        <li><b>Soil parameters.</b> The quick-fill values are typical starting points, not ENA C(b)1 Tables B3 to B5. Use the site investigation for design and check every value against the controlled copy.</li>
+        <li><b>Load factors.</b> The OCF values listed in the database (2.50, 2.20, 1.75) are the NESC 2017 Table 253-1 values as cited on the reference calculator. Use the project's loading code and verify against the controlled copy.</li>
+        <li><b>Empirical comparisons</b> are for context. The 10 % + 0.61 m rule ignores soil and load. The IBC formula is an allowable-stress method with presumptive soil values and unfactored load.</li>
+      </ol>
+    </section>
+    <div class="foot"><span>Preliminary design aid. Verify soil parameters, load factors and calibration against the site investigation and the controlled copies of the governing standards.</span><span id="footTag"></span></div>
+  </article>
+
+  <article class="sheet" id="schedSheet" hidden>
+    <header class="tb" style="grid-template-columns:1fr">
+      <div class="tb-main" style="grid-column:auto;border-right:0"><div class="eyebrow">Summary · All poles</div><h1>Pole Embedment Schedule</h1><div class="src" id="schedSub"></div></div>
+    </header>
+    <div class="tblwrap"><table id="schedTbl"><thead></thead><tbody></tbody></table></div>
+    <div class="foot"><span>Open a row to edit that pole on the calculation sheet.</span><span id="schedFoot"></span></div>
+  </article>
+
+  <article class="sheet" id="dbSheet" hidden>
+    <header class="tb" style="grid-template-columns:1fr">
+      <div class="tb-main" style="grid-column:auto;border-right:0"><div class="eyebrow">Reference data</div><h1>Soil, Backfill, Load Factor and Bearing Data</h1><div class="src">Click a row to apply it to the pole on the calculation sheet. Soil rows fill the layer chosen here:
+        <select id="dbL" class="noprint" aria-label="Layer to fill" style="font:500 12px var(--f-body);padding:2px 4px;border:1px solid var(--rule);border-radius:4px;background:var(--field);color:var(--ink)"></select></div></div>
+    </header>
+    <div class="dbgrid">
+      <div class="gcol">
+        <section>
+          <div class="sh"><b>Typical soil parameters</b><span>Starting values</span></div>
+          <div class="tblwrap"><table id="soilTbl" class="hl"><thead><tr><th>Soil</th><th class="n">φ (°)</th><th class="n">c (kPa)</th><th class="n">γ</th><th class="n">γsat</th></tr></thead><tbody></tbody></table></div>
+          <div class="src">γ and γsat in kN/m³. Firm clay, medium dense sand, loose sand, dense sand, soft clay and stiff clay follow the example values given on the reference calculator; the others are typical textbook mid-range values. Not ENA C(b)1 Tables B3 to B5.</div>
+        </section>
+        <section>
+          <div class="sh"><b>Backfill</b><span>Effective diameter rule</span></div>
+          <div class="tblwrap"><table id="bfTbl" class="hl"><thead><tr><th>Backfill</th><th>D for soil reaction</th></tr></thead><tbody></tbody></table></div>
+        </section>
+      </div>
+      <div class="gcol">
+        <section>
+          <div class="sh"><b>Load factors</b><span>NESC 2017 Table 253-1, as cited</span></div>
+          <div class="tblwrap"><table id="ocfTbl" class="hl"><thead><tr><th>Condition</th><th class="n">OCF</th></tr></thead><tbody></tbody></table></div>
+        </section>
+        <section>
+          <div class="sh"><b>ENA calibration</b><span>Applied to Hansen H<sub>u</sub></span></div>
+          <div class="tblwrap"><table id="calTbl" class="hl"><thead><tr><th>Condition</th><th class="n">k</th></tr></thead><tbody></tbody></table></div>
+        </section>
+        <section>
+          <div class="sh"><b>IBC Table 1806.2</b><span>Presumptive lateral bearing</span></div>
+          <div class="tblwrap"><table id="ibcTbl" class="hl"><thead><tr><th>Material class</th><th class="n">psf/ft</th><th class="n">kPa/m</th></tr></thead><tbody></tbody></table></div>
+          <div class="src">Lateral bearing per unit depth below natural grade. §1806.3.3: S₁ is taken at one-third of the embedment and limited to 15 times the tabular value. §1806.3.4: twice the tabular value for isolated poles not adversely affected by 12 mm (½ in) movement at the ground surface.</div>
+        </section>
+      </div>
+    </div>
+    <div class="foot"><span>Verify every value against the controlled copies of ENA C(b)1-2006, NESC (IEEE C2) and the IBC edition adopted for the project.</span><span></span></div>
+  </article>
+</div>
+<input type="file" id="logoFile" accept="image/*" hidden>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LS_T='pole.title.v1',LS_C='pole.poles.v1',LS_TH='pole.theme',LS_TAB='pole.tab',LS_LOGO='pole.logo';
+let toastT; function toast(m){const t=$('toast');t.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>t.textContent='',4000)}
+
+/* ---------- data ---------- */
+const GW=9.81, DZ=0.002, ZMAX=30;
+const BF={soil:['Compacted excavated soil','pole'],rock:['Crushed rock / gravel','pole'],conc:['Concrete','hole'],scem:['Soil-cement','hole'],clsm:['Flowable fill (CLSM)','hole']};
+const CAL={none:['None, raw Hansen',1.00],und:['Undrained (clay, φ = 0)',1.01],dr:['Drained (granular, c = 0)',0.60]};
+const OCF={b:['Grade B, wind (transverse)',2.50],cx:['Grade C, at crossings',2.20],ce:['Grade C, elsewhere',1.75]};
+const IBC={crys:['Crystalline bedrock',1200],sed:['Sedimentary and foliated rock',400],gw:['Sandy gravel and/or gravel (GW, GP)',200],sw:['Sand, silty / clayey sand, silty / clayey gravel (SW, SP, SM, SC, GM, GC)',150],cl:['Clay, sandy / silty clay, clayey silt, silt, sandy silt (CL, ML, MH, CH)',100]};
+const PSF_FT=0.0478803/0.3048; /* psf/ft to kPa/m */
+const TYPES={auto:'Auto from φ and c',gravel:'Gravel',sand:'Sand',silt:'Silt',clay:'Clay',csand:'Clayey / silty sand',fill:'Fill / made ground'};
+const SOILS={
+  lsand:['Loose sand',29,0,17,19,'sand'],msand:['Medium dense sand',33,0,18.5,20,'sand'],dsand:['Dense sand',38,0,19.5,21,'sand'],
+  gravel:['Dense sandy gravel',40,0,20,21.5,'gravel'],silt:['Silt, drained',28,0,18,19.5,'silt'],csand:['Clayey / silty sand',30,5,18.5,20,'csand'],
+  sclay:['Soft clay, undrained',0,18,16,17,'clay'],fclay:['Firm clay, undrained',0,37,17,18,'clay'],stclay:['Stiff clay, undrained',0,75,19,20,'clay'],
+  vsclay:['Very stiff clay, undrained',0,150,20,21,'clay'],fill:['Fill / made ground',28,0,17,18.5,'fill']};
+
+/* ---------- format ---------- */
+const fx=(x,d)=>Number.isFinite(x)?x.toFixed(d):'–';
+const fn=(x,d=0)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const sig=(x,n=3)=>{if(!Number.isFinite(x))return '–'; if(x===0)return '0'; const a=Math.abs(x); if(a>=1000) return fn(x,0); const d=Math.max(0,n-1-Math.floor(Math.log10(a))); return String(+x.toFixed(Math.min(d,6)))};
+const fm=x=>fx(x,2)+' m', fkN=x=>sig(x,3)+' kN', fkNm=x=>sig(x,3)+' kN·m';
+
+/* ---------- fields ---------- */
+const TITLE=['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const CIRC=['tag','svc','loc','mode','chk','plen','pd','hd','bf','P','ocf','lpos','off','e','phis','cal','gw','wt','ibc','iso'];
+const TEXT=new Set(['tag','svc','loc','mode','bf','lpos','cal','gw','ibc','iso']);
+const FIELDS=[...TITLE,...CIRC];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const EX_LAYERS=[{t:'sand',b:1.0,phi:33,c:0,g:18.5,gs:20},{t:'sand',b:6.0,phi:38,c:0,g:19.5,gs:21}];
+const EXAMPLE={t_co:'',t_proj:'',t_doc:'',t_rev:'A',t_date:today(),t_status:'For review',t_prep:'',t_chk:'',t_appr:'',t_disc:'Electrical / OHL',
+  tag:'P-01',svc:'13.8 kV overhead line, tangent pole',loc:'',mode:'find',chk:2.5,plen:12.2,pd:0.30,hd:0.60,bf:'rock',P:2.2,ocf:2.5,lpos:'off',off:0.6,e:9,
+  phis:1.0,cal:'dr',gw:'yes',wt:2.0,ibc:'sw',iso:'yes',layers:EX_LAYERS};
+const pickK=(o,ks)=>Object.fromEntries(ks.map(k=>[k,o[k]]));
+const clone=x=>JSON.parse(JSON.stringify(x));
+let layers=clone(EX_LAYERS);
+function read(ks){const o={};(ks||FIELDS).forEach(k=>{const el=$(k);if(!el)return;o[k]=(TEXT.has(k)||k.startsWith('t_'))?el.value:(el.value===''?0:parseFloat(el.value)||0)}); if(!ks||ks===CIRC) o.layers=clone(layers); return o}
+function load(o){Object.keys(o).forEach(k=>{if(k==='layers')return;const el=$(k);if(el&&o[k]!=null)el.value=o[k]}); if(Array.isArray(o.layers)&&o.layers.length){layers=clone(o.layers); buildLayers();}}
+
+/* ---------- engineering ---------- */
+function hansen(phiDeg){
+  const f=phiDeg*Math.PI/180;
+  if(!(f>=1e-4)){const Kc0=Math.PI/2+1,Kci=(Math.PI+2)*1.58;return {Kq0:0,Kqi:0,aq:0,Kc0,Kci,ac:2*Kc0/(Kci-Kc0)}}
+  const t=Math.tan(f),c=Math.cos(f),s=Math.sin(f);
+  const A=Math.exp((Math.PI/2+f)*t)*c*Math.tan(Math.PI/4+f/2), B=Math.exp(-(Math.PI/2-f)*t)*c*Math.tan(Math.PI/4-f/2);
+  const Kq0=A-B, Kc0=(A-1)/t, Nc=(Math.exp(Math.PI*t)*Math.tan(Math.PI/4+f/2)**2-1)/t, dc=1.58+4.09*t**4, Kci=Nc*dc, K0=1-s, Kqi=Kci*K0*t;
+  const aq=Kq0/(Kqi-Kq0)*K0*s/Math.sin(Math.PI/4+f/2), ac=2*Kc0/(Kci-Kc0);
+  return {Kq0,Kqi,aq,Kc0,Kci,ac};
+}
+const Kz=(k0,ki,a,zd)=>(k0+ki*a*zd)/(1+a*zd);
+const typeOf=l=>l.t!=='auto'?l.t:(l.phi<=0.01?'clay':l.c>0?'csand':l.phi>=38?'gravel':'sand');
+const gsOf=l=>l.gs>0?l.gs:l.g;
+function layerAt(L,z){for(let i=0;i<L.length;i++) if(z<L[i].b-1e-9) return i; return L.length-1}
+/* soil reaction profile on a fixed grid; independent of embedment */
+function profile(o,D){
+  const L=o.layers, n=Math.round(ZMAX/DZ), H=L.map(l=>hansen(l.phi));
+  const w=new Float64Array(n+1), W=new Float64Array(n+1), M=new Float64Array(n+1), li=new Uint8Array(n+1), q=new Float64Array(n+1);
+  let qz=0;
+  for(let i=0;i<=n;i++){
+    const z=i*DZ;
+    if(i>0){const zm=z-DZ/2, l=L[layerAt(L,zm)], ge=(o.gw==='yes'&&zm>o.wt)?gsOf(l)-GW:l.g; qz+=Math.max(0,ge)*DZ;}
+    const k=layerAt(L,z), l=L[k], h=H[k], zd=z/D;
+    q[i]=qz; li[i]=k;
+    w[i]=(qz*Kz(h.Kq0,h.Kqi,h.aq,zd)+l.c*Kz(h.Kc0,h.Kci,h.ac,zd))*D;
+    if(i>0){W[i]=W[i-1]+(w[i]+w[i-1])/2*DZ; M[i]=M[i-1]+(w[i]*z+w[i-1]*(z-DZ))/2*DZ;}
+  }
+  return {n,w,W,M,li,q,H};
+}
+const at=(pr,arr,z)=>{const x=Math.max(0,Math.min(pr.n,z/DZ)), i=Math.min(pr.n-1,Math.floor(x)), f=x-i; return arr[i]+(arr[i+1]-arr[i])*f};
+function equil(pr,L,e){
+  if(!(L>0)||!(e>=0)||L>ZMAX) return null;
+  const G=z=>e*at(pr,pr.W,z)+at(pr,pr.M,z), half=G(L)/2;
+  let lo=0,hi=L; for(let k=0;k<50;k++){const m=(lo+hi)/2; if(G(m)<half) lo=m; else hi=m;}
+  const zr=(lo+hi)/2, WL=at(pr,pr.W,L), F1=at(pr,pr.W,zr), F2=WL-F1, M1=at(pr,pr.M,zr), M2=at(pr,pr.M,L)-M1;
+  return {L,e,zr,F1,F2,z1:F1>0?M1/F1:0,z2:F2>0?M2/F2:L,Hu:F1-F2,WL};
+}
+function ibcDepth(P,h0,b,rate,offMode,o){
+  if(!(P>0&&b>0&&rate>0)) return {d:NaN};
+  let d=1.0, S1=0, A=0, h=h0;
+  for(let k=0;k<200;k++){
+    h=offMode?o.plen-o.off-d:h0; if(h<0) return {d:NaN};
+    S1=rate*Math.min(d/3,15*0.3048); A=2.34*P/(S1*b);
+    const dn=0.5*A*(1+Math.sqrt(1+4.36*h/A)); if(!Number.isFinite(dn)) return {d:NaN};
+    if(Math.abs(dn-d)<1e-6){d=dn;break} d=0.5*d+0.5*dn;
+  }
+  return {d,S1,A,h};
+}
+function validLayers(L){
+  if(!Array.isArray(L)||!L.length) return false;
+  let prev=0; for(const l of L){ if(!(l.b>prev)||!(l.g>0)||!(l.phi>=0&&l.phi<50)||!(l.c>=0)||(l.phi<=0.01&&l.c<=0)) return false; prev=l.b; }
+  return true;
+}
+function compute(o){
+  const hole=BF[o.bf]&&BF[o.bf][1]==='hole', D=hole?o.hd:o.pd, k=(CAL[o.cal]||CAL.none)[1], red=o.phis*k, Pu=o.P*o.ocf;
+  const eFor=L=>o.lpos==='e'?o.e:o.plen-o.off-L;
+  const lv=validLayers(o.layers);
+  const base=lv&&o.P>0&&o.ocf>0&&o.pd>0&&o.hd>=o.pd-1e-9&&o.phis>0&&o.plen>0&&D>0&&(o.gw!=='yes'||o.wt>=0)&&(o.lpos==='e'?o.e>=0:o.off>=0&&o.off<o.plen);
+  const r={o,D,hole,k,red,Pu,eFor,lv,base,valid:false,state:'inc'};
+  const th=IBC[o.ibc]||IBC.sw, rate=th[1]*PSF_FT*(o.iso==='yes'?2:1);
+  r.rule=0.1*o.plen+0.61; r.ibcRate=rate;
+  if(!base){ r.ibc=ibcDepth(o.P,o.e,D,rate,o.lpos!=='e',o); return r; }
+  const pr=profile(o,D); r.pr=pr;
+  const cap=L=>{const q=equil(pr,L,eFor(L)); return q?red*q.Hu:NaN};
+  r.cap=cap;
+  /* required embedment */
+  let Lreq=NaN, lo=0.05, hi=NaN;
+  for(let L=0.1;L<=ZMAX-0.05;L=+(L+0.05).toFixed(2)){ const c=cap(L); if(!Number.isFinite(c)) break; if(c>=Pu){hi=L;break} lo=L; }
+  if(Number.isFinite(hi)){ for(let i=0;i<40;i++){const m=(lo+hi)/2; cap(m)>=Pu?hi=m:lo=m} Lreq=hi; }
+  r.Lreq=Lreq; r.Lset=Number.isFinite(Lreq)?Math.ceil(Lreq*10-1e-6)/10:NaN;
+  r.Luse=o.mode==='check'?o.chk:r.Lset;
+  const q=Number.isFinite(r.Luse)&&r.Luse>0?equil(pr,r.Luse,eFor(r.Luse)):null;
+  r.eq=q;
+  if(q){
+    r.capU=red*q.Hu; r.util=Pu/r.capU; r.sf=q.Hu/(o.P||NaN);
+    /* max moment */
+    let lo2=0,hi2=q.L; if(at(pr,pr.W,q.L)<Pu){r.z0=NaN;r.Mmax=NaN}else{for(let i=0;i<50;i++){const m=(lo2+hi2)/2; at(pr,pr.W,m)<Pu?lo2=m:hi2=m} const z0=(lo2+hi2)/2; r.z0=z0; r.Mmax=Pu*(q.e+z0)-(z0*at(pr,pr.W,z0)-at(pr,pr.M,z0));}
+    r.Mgl=Pu*q.e;
+    /* share by layer */
+    r.share=o.layers.map((l,i)=>{const top=i?o.layers[i-1].b:0, bot=i===o.layers.length-1?q.L:Math.min(l.b,q.L); if(top>=q.L) return {F:0,top,bot:top,in:false}; return {F:at(pr,pr.W,bot)-at(pr,pr.W,top),top,bot,in:true}});
+    r.valid=q.e>=0&&Number.isFinite(q.Hu);
+    r.state=!r.valid?'inc':r.capU>=Pu-1e-9?'ok':'fail';
+  }
+  r.ibc=ibcDepth(o.P,o.lpos==='e'?o.e:o.plen-o.off-(r.Luse||0),D,rate,o.lpos!=='e',o);
+  return r;
+}
+
+/* ---------- colours for SVG ---------- */
+const LIGHT={paper:'#ffffff',ink:'#16202c',ink2:'#56606e',rule:'#cfd5de',field:'#FFFFFF',navy:'#1d3557',copper:'#b5652b',ok:'#1d7a46',warn:'#9a6200',bad:'#b42a2a',sky:'#f3f6fa',pole:'#8a6a4a',pole2:'#6f5238',cur:'#2f6fb5',
+  t_sand:'#f1e6cc',t_gravel:'#e4ddd0',t_clay:'#e2cdb9',t_silt:'#ece4d6',t_csand:'#ead8bf',t_fill:'#dcd6cc',pat:'#9c8566',
+  b_soil:'#d8c7a8',b_rock:'#cfd2d6',b_conc:'#c4c8ce',b_scem:'#d4cbbb',b_clsm:'#d9dde2',rx1:'#1d3557',rx2:'#b5652b'};
+const DARK={paper:'#18202b',ink:'#e6ebf2',ink2:'#9aa6b6',rule:'#2f3a48',field:'#1f2935',navy:'#7fa5d8',copper:'#e08a4c',ok:'#5fd18e',warn:'#f0b54a',bad:'#ff8a80',sky:'#141b24',pole:'#9c7b58',pole2:'#7a5e42',cur:'#6fb0f0',
+  t_sand:'#2c271d',t_gravel:'#2a2925',t_clay:'#33261d',t_silt:'#2b2822',t_csand:'#30281e',t_fill:'#28272a',pat:'#6e5f4a',
+  b_soil:'#3e3427',b_rock:'#3a3f46',b_conc:'#454b54',b_scem:'#433d33',b_clsm:'#3b4149',rx1:'#7fa5d8',rx2:'#e08a4c'};
+const isDark=()=>{const t=document.documentElement.getAttribute('data-theme');return t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)};
+const pal=()=>isDark()?DARK:LIGHT;
+const FONT='font-family="IBM Plex Sans,Segoe UI,Arial,sans-serif"', MONO='font-family="IBM Plex Mono,Consolas,monospace"';
+const stCol=(r,C)=>r.state==='ok'?C.ok:r.state==='fail'?C.bad:C.warn;
+
+function patDefs(C){
+  const P=(id,bg,body,s=10)=>`<pattern id="${id}" width="${s}" height="${s}" patternUnits="userSpaceOnUse"><rect width="${s}" height="${s}" fill="${bg}"/>${body}</pattern>`;
+  return `<defs>`+
+    P('p_sand',C.t_sand,`<circle cx="2" cy="3" r=".9" fill="${C.pat}"/><circle cx="7" cy="8" r=".9" fill="${C.pat}"/>`)+
+    P('p_gravel',C.t_gravel,`<circle cx="4" cy="4" r="2.6" fill="none" stroke="${C.pat}" stroke-width=".9"/><circle cx="12" cy="11" r="2" fill="none" stroke="${C.pat}" stroke-width=".9"/>`,16)+
+    P('p_clay',C.t_clay,`<path d="M0 10L10 0M-2 2L2 -2M8 12L12 8" stroke="${C.pat}" stroke-width=".8"/>`)+
+    P('p_silt',C.t_silt,`<path d="M1 3h5M5 8h5" stroke="${C.pat}" stroke-width=".9"/>`)+
+    P('p_csand',C.t_csand,`<path d="M0 12L12 0" stroke="${C.pat}" stroke-width=".7"/><circle cx="3" cy="3" r=".9" fill="${C.pat}"/><circle cx="9" cy="9" r=".9" fill="${C.pat}"/>`,12)+
+    P('p_fill',C.t_fill,`<path d="M0 0L12 12M12 0L0 12" stroke="${C.pat}" stroke-width=".6"/><circle cx="6" cy="2" r="1.2" fill="${C.pat}"/>`,12)+
+    P('b_soil',C.b_soil,`<path d="M0 8L8 0" stroke="${C.pat}" stroke-width=".7"/>`,8)+
+    P('b_rock',C.b_rock,`<circle cx="3" cy="3" r="2" fill="none" stroke="${C.ink2}" stroke-width=".7"/><circle cx="8" cy="7" r="1.6" fill="none" stroke="${C.ink2}" stroke-width=".7"/>`,10)+
+    P('b_conc',C.b_conc,`<path d="M2 3l2 -2l2 2z" fill="${C.ink2}" opacity=".6"/><circle cx="8" cy="8" r=".9" fill="${C.ink2}"/>`,10)+
+    P('b_scem',C.b_scem,`<circle cx="3" cy="3" r=".9" fill="${C.ink2}"/><path d="M5 9h4" stroke="${C.ink2}" stroke-width=".7"/>`,10)+
+    P('b_clsm',C.b_clsm,`<path d="M0 5h10" stroke="${C.ink2}" stroke-width=".5" opacity=".6"/>`,10)+
+  `</defs>`;
+}
+
+/* ---------- figure ---------- */
+const FW=880, FH=480, GY=150, TOPY=34, PX=132, XA=430, XW=130;
+let FG=null, frozenView=null, dragging=false;
+function figSvg(r,C,print){
+  const o=r.o, col=stCol(r,C), q=r.eq;
+  const tx=(x,y,t,a)=>`<text x="${x}" y="${y}" ${a||''}>${t}</text>`;
+  const halo=`stroke="${C.paper}" stroke-width="3.5" paint-order="stroke"`;
+  let g=`<svg viewBox="0 0 ${FW} ${FH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pole, hole, soil layers and soil reaction diagram" ${FONT} font-size="11" fill="${C.ink}">`+patDefs(C);
+  const L=q?q.L:(r.Luse>0?r.Luse:2), e=q?q.e:Math.max(0,r.eFor?r.eFor(L):0);
+  const Lview=dragging&&frozenView?frozenView:Math.max(1.5,L*1.32,L+0.6);
+  const sb=(FH-34-GY)/Lview, Y=z=>GY+z*sb;
+  const above=Math.max(0.5,o.plen-L, e+0.3), sa=(GY-TOPY)/above, ye=GY-Math.min(e,above)*sa;
+  FG={sb,sa,Lview,above};
+  /* sky + layers */
+  g+=`<rect x="20" y="10" width="576" height="${GY-10}" fill="${C.sky}"/>`;
+  const Ls=o.layers||[];
+  Ls.forEach((l,i)=>{const t=i?Ls[i-1].b:0; if(t>=Lview) return; const b=i===Ls.length-1?Lview:Math.min(l.b,Lview);
+    g+=`<rect x="20" y="${Y(t)}" width="576" height="${Y(b)-Y(t)}" fill="url(#p_${typeOf(l)})"/>`;
+    if(i) g+=`<line x1="20" y1="${Y(t)}" x2="596" y2="${Y(t)}" stroke="${C.ink2}" stroke-width=".8" stroke-dasharray="6 3"/>`;
+    g+=tx(54,Math.min(Y(t)+14,Y(b)-3),'L'+(i+1),`font-weight="700" font-size="10.5" fill="${C.ink}" ${halo}`);
+  });
+  g+=`<line x1="20" y1="${GY}" x2="596" y2="${GY}" stroke="${C.ink}" stroke-width="1.6"/>`;
+  for(let x=24;x<596;x+=18) if(x<PX-40||x>PX+40) g+=`<path d="M${x} ${GY}l-6 7" stroke="${C.ink2}" stroke-width=".9"/>`;
+  /* water table */
+  if(o.gw==='yes'&&o.wt<Lview){ const yw=Y(o.wt); g+=`<line x1="20" y1="${yw}" x2="596" y2="${yw}" stroke="${C.cur}" stroke-width="1.4" stroke-dasharray="8 4"/><path d="M80 ${yw-11}h14l-7 10z" fill="none" stroke="${C.cur}" stroke-width="1.4"/><path d="M82 ${yw+4}h10M84 ${yw+8}h6" stroke="${C.cur}" stroke-width="1.2"/>`+tx(34,yw+13,'WT '+fx(o.wt,2)+' m',`font-size="10" font-weight="600" fill="${C.cur}" ${halo}`);
+    if(!print) g+=`<g class="hdl" data-hdl="wt"><circle cx="582" cy="${yw}" r="14" fill="transparent"/><circle cx="582" cy="${yw}" r="7" fill="${C.cur}" stroke="${C.paper}" stroke-width="2"/></g>`; }
+  /* hole and backfill */
+  const pw=22, hw=Math.max(pw+8,Math.min(78,pw*(o.hd>0&&o.pd>0?o.hd/o.pd:1.6)));
+  const hb=Y(L)+Math.min(10,0.15*sb);
+  g+=`<rect x="${PX-hw/2}" y="${GY}" width="${hw}" height="${hb-GY}" fill="url(#b_${o.bf})" stroke="${C.ink}" stroke-width="1.2"/>`;
+  /* rotated ghost */
+  if(q){ const ang=-3.2, yr=Y(q.zr); g+=`<g transform="rotate(${ang} ${PX} ${yr})" opacity=".55"><rect x="${PX-pw/2}" y="${TOPY}" width="${pw}" height="${Y(L)-TOPY}" fill="none" stroke="${C.ink2}" stroke-width="1.2" stroke-dasharray="4 3"/></g>`; }
+  /* pole */
+  g+=`<rect x="${PX-pw/2}" y="${TOPY}" width="${pw}" height="${Y(L)-TOPY}" rx="3" fill="${C.pole}" stroke="${C.pole2}" stroke-width="1.4"/><path d="M${PX-pw/2} ${TOPY+3}h${pw}" stroke="${C.pole2}"/>`;
+  g+=`<rect x="${PX-pw/2-1}" y="${Y(L)-1}" width="${pw+2}" height="3" fill="${col}"/>`;
+  g+=tx(PX+16,TOPY+8,'ℓ = '+fx(o.plen,2)+' m',`font-size="10" fill="${C.ink2}" ${halo}`);
+  /* above ground not to scale */
+  g+=`<path d="M${PX-20} ${GY-34}l8 -4l-8 -4M${PX+20} ${GY-34}l-8 -4l8 -4" fill="none" stroke="${C.ink2}" stroke-width=".9"/>`;
+  g+=tx(XA,24,'Above ground not to scale',`text-anchor="middle" font-size="9.5" fill="${C.ink2}"`);
+  /* load */
+  g+=`<line x1="${PX-100}" y1="${ye}" x2="${PX-pw/2-3}" y2="${ye}" stroke="${C.bad}" stroke-width="2.6"/><path d="M${PX-pw/2-2} ${ye}l-10 -6v12z" fill="${C.bad}"/>`;
+  g+=tx(PX-104,ye-8,'P = '+sig(o.P,3)+' kN',`text-anchor="start" font-weight="700" fill="${C.bad}" ${halo}`)+tx(PX-104,ye+16,'Pu = '+sig(r.Pu,3)+' kN',`font-size="10" fill="${C.ink2}" ${halo}`);
+  if(!print) g+=`<g class="hdl" data-hdl="load"><circle cx="${PX-100}" cy="${ye}" r="15" fill="transparent"/><circle cx="${PX-100}" cy="${ye}" r="8" fill="${C.copper}" stroke="${C.paper}" stroke-width="2"/><path d="M${PX-100} ${ye-5}l3.5 4h-7zM${PX-100} ${ye+5}l3.5 -4h-7z" fill="#fff"/></g>`;
+  /* e dimension */
+  const dx=PX+46; g+=`<path d="M${dx} ${ye}V${GY}" stroke="${C.ink2}" stroke-width="1"/><path d="M${dx-4} ${ye}h8M${dx-4} ${GY}h8" stroke="${C.ink2}"/>`+tx(dx+6,(ye+GY)/2+4,'e = '+fx(e,2)+' m',`font-size="10.5" font-weight="600" ${MONO} ${halo}`);
+  /* L dimension and depth scale */
+  const lx=PX+60;
+  g+=`<path d="M${lx} ${GY}V${Y(L)}" stroke="${C.ink}" stroke-width="1"/><path d="M${lx-4} ${GY}h8M${lx-4} ${Y(L)}h8" stroke="${C.ink}"/>`;
+  g+=tx(lx+6,Y(L/2)+4,'L = '+fx(L,2)+' m',`font-size="11" font-weight="700" ${MONO} fill="${col}" ${halo}`);
+  const step=Lview>6?1:Lview>3?0.5:0.25;
+  for(let z=step;z<Lview-1e-6;z+=step){ g+=`<path d="M20 ${Y(z)}h6" stroke="${C.ink2}"/>`+tx(29,Y(z)+3.5,fx(z,step<0.5?2:1),`font-size="9" ${MONO} fill="${C.ink2}" ${halo}`); }
+  /* rotation point */
+  if(q){ const yr=Y(q.zr); g+=`<line x1="${PX-hw/2-14}" y1="${yr}" x2="${XA+XW+10}" y2="${yr}" stroke="${C.ink}" stroke-width=".9" stroke-dasharray="2 3"/><circle cx="${PX}" cy="${yr}" r="5" fill="${C.paper}" stroke="${C.ink}" stroke-width="2"/>`;
+    g+=tx(PX-hw/2-18,yr+4,'z<tspan font-size="8" dy="2">r</tspan><tspan dy="-2"> = '+fx(q.zr,2)+' m</tspan>',`text-anchor="end" font-size="10.5" font-weight="600" ${halo}`); }
+  /* tip handle */
+  if(!print) g+=`<g class="hdl" data-hdl="tip"><circle cx="${PX}" cy="${Y(L)}" r="16" fill="transparent"/><circle cx="${PX}" cy="${Y(L)+1}" r="9" fill="${C.copper}" stroke="${C.paper}" stroke-width="2"/><path d="M${PX} ${Y(L)-5}l3.5 4h-7zM${PX} ${Y(L)+7}l3.5 -4h-7z" fill="#fff"/></g>`;
+  /* soil reaction diagram */
+  g+=tx(XA,GY-22,'Ultimate soil reaction w(z)','text-anchor="middle" font-weight="700" font-size="11"');
+  g+=tx(XA,GY-9,'kN/m · resisting the load',`text-anchor="middle" font-size="9.5" fill="${C.ink2}"`);
+  g+=`<line x1="${XA}" y1="${GY}" x2="${XA}" y2="${Y(L)}" stroke="${C.ink}" stroke-width="1.2"/>`;
+  if(q&&r.pr){
+    const pr=r.pr, N=120; let wm=0; for(let i=0;i<=N;i++) wm=Math.max(wm,at(pr,pr.w,L*i/N)); wm=wm||1;
+    const sx=v=>v/wm*XW;
+    let p1=`M${XA} ${GY}`, p2=`M${XA} ${Y(q.zr)}`;
+    for(let i=0;i<=N;i++){const z=q.zr*i/N; p1+=`L${(XA-sx(at(pr,pr.w,z))).toFixed(1)} ${Y(z).toFixed(1)}`} p1+=`L${XA} ${Y(q.zr)}Z`;
+    for(let i=0;i<=N;i++){const z=q.zr+(L-q.zr)*i/N; p2+=`L${(XA+sx(at(pr,pr.w,z))).toFixed(1)} ${Y(z).toFixed(1)}`} p2+=`L${XA} ${Y(L)}Z`;
+    g+=`<path d="${p1}" fill="${C.rx1}" fill-opacity=".28" stroke="${C.rx1}" stroke-width="1.6"/><path d="${p2}" fill="${C.rx2}" fill-opacity=".3" stroke="${C.rx2}" stroke-width="1.6"/>`;
+    /* resultants */
+    const y1=Y(q.z1), y2=Y(q.z2);
+    g+=`<line x1="${XA+34}" y1="${y1}" x2="${XA+4}" y2="${y1}" stroke="${C.rx1}" stroke-width="2.6"/><path d="M${XA+2} ${y1}l10 -6v12z" fill="${C.rx1}"/>`+tx(XA+38,y1+4,'F₁ = '+sig(q.F1,3)+' kN',`font-size="10.5" font-weight="700" fill="${C.rx1}" ${halo}`);
+    g+=`<line x1="${XA-34}" y1="${y2}" x2="${XA-4}" y2="${y2}" stroke="${C.rx2}" stroke-width="2.6"/><path d="M${XA-2} ${y2}l-10 -6v12z" fill="${C.rx2}"/>`+tx(XA-38,y2+4,'F₂ = '+sig(q.F2,3)+' kN',`text-anchor="end" font-size="10.5" font-weight="700" fill="${C.rx2}" ${halo}`);
+    /* max w label */
+    const wL=at(pr,pr.w,L); g+=tx(Math.min(XA+sx(wL)+4,560),Y(L)+12,sig(wL,3)+' kN/m',`font-size="9.5" ${MONO} fill="${C.ink2}" ${halo}`);
+    if(Number.isFinite(r.z0)) { const y0=Y(r.z0); g+=`<path d="M${XA-6} ${y0}h12" stroke="${C.bad}" stroke-width="2"/>`+tx(XA-10,y0-4,'M<tspan font-size="8" dy="2">max</tspan>',`text-anchor="end" font-size="10" font-weight="700" fill="${C.bad}" ${halo}`); }
+  }
+  g+=tx(20,FH-10,print?'':'Drag the copper handles: pole tip sets the embedment to check, load point sets its height'+(o.gw==='yes'?', blue handle moves the water table':''),`font-size="10" fill="${C.ink2}"`);
+  /* ---- right panel ---- */
+  const rx=620, rw=FW-rx-10;
+  g+=`<line x1="606" y1="16" x2="606" y2="${FH-16}" stroke="${C.rule}"/>`;
+  g+=tx(rx,30,'Capacity against demand','font-weight="700" font-size="11.5"');
+  const capv=q?r.capU:NaN, mx=Math.max(capv||0,r.Pu,q?q.Hu:0)*1.12||1, bw=v=>Math.max(1.5,(Number.isFinite(v)?v:0)/mx*rw);
+  [['Ultimate Hu',q?q.Hu:NaN,C.ink2,.35],['Design φs·k·Hu',capv,col,.9],['Demand Pu',r.Pu,C.bad,.9]].forEach((b,i)=>{const y=44+i*30;
+    g+=tx(rx,y+9,b[0],`font-size="10" fill="${C.ink2}"`)+tx(rx+rw,y+9,Number.isFinite(b[1])?fkN(b[1]):'–',`text-anchor="end" ${MONO} font-size="10.5" font-weight="600"`);
+    g+=`<rect x="${rx}" y="${y+13}" width="${bw(b[1])}" height="9" fill="${b[2]}" opacity="${b[3]}"/>`;});
+  g+=`<rect x="${rx}" y="138" width="${rw}" height="46" rx="3" fill="${C.paper}" stroke="${col}" stroke-width="1.5"/>`;
+  g+=tx(rx+8,155,o.mode==='check'?'Utilisation':'Required / set',`font-size="10" fill="${C.ink2}"`)+tx(rx+rw-8,155,o.mode==='check'?(q?fx(r.util*100,0)+' %':'–'):(Number.isFinite(r.Lreq)?fx(r.Lreq,2)+' / '+fx(r.Lset,1)+' m':'–'),`text-anchor="end" ${MONO} font-weight="700" fill="${col}"`);
+  g+=tx(rx+8,174,'Mmax at '+(Number.isFinite(r.z0)?fx(r.z0,2)+' m':'–'),`font-size="10" fill="${C.ink2}"`)+tx(rx+rw-8,174,fkNm(r.Mmax),`text-anchor="end" ${MONO} font-weight="600"`);
+  /* layer share */
+  g+=tx(rx,210,'Soil reaction by layer','font-weight="700" font-size="11.5"');
+  const tot=q?q.WL:0;
+  (o.layers||[]).slice(0,6).forEach((l,i)=>{const y=222+i*40, s=r.share&&r.share[i], pct=s&&tot>0?s.F/tot*100:0;
+    g+=`<rect x="${rx}" y="${y}" width="14" height="14" fill="url(#p_${typeOf(l)})" stroke="${C.ink2}"/>`;
+    g+=tx(rx+20,y+11,'L'+(i+1)+' '+esc(TYPES[typeOf(l)].replace(' / made ground','')),'font-size="10.5" font-weight="600"')+tx(rx+rw,y+11,s&&s.in?fx(pct,0)+' %':'below tip',`text-anchor="end" ${MONO} font-size="10.5" font-weight="600"`);
+    g+=tx(rx+20,y+25,(i?fx(o.layers[i-1].b,1):'0.0')+'–'+(i===o.layers.length-1?'…':fx(l.b,1))+' m · '+(l.phi>0?'φ '+sig(l.phi,3)+'°':'')+(l.phi>0&&l.c>0?' · ':'')+(l.c>0?'c '+sig(l.c,3)+' kPa':''),`font-size="9.5" fill="${C.ink2}"`);
+    g+=`<rect x="${rx+20}" y="${y+29}" width="${rw-20}" height="5" fill="${C.field}"/><rect x="${rx+20}" y="${y+29}" width="${Math.max(0,(rw-20)*pct/100)}" height="5" fill="${C.navy}"/>`;
+  });
+  return g+'</svg>';
+}
+
+/* ---------- chart ---------- */
+const CW=880, CH=300; let CM=null;
+function lineChart(c,C,print){
+  const x0=62,x1=CW-32,y0=18,y1=CH-44,NP=160;
+  const a=c.xmin, b=c.xmax;
+  const X=x=>x0+(x-a)/(b-a)*(x1-x0), xi=p=>a+(b-a)*p;
+  const S=c.series.map(s=>{const p=[];for(let i=0;i<=NP;i++){const x=xi(i/NP);p.push([x,s.f(x)])}return {...s,p}});
+  const all=[...S.flatMap(s=>s.p.map(q=>q[1])),...(c.hl||[]).map(h=>h.y)].filter(Number.isFinite);
+  let mx=all.length?Math.max(...all):1, mn=0; if(c.ymax>0) mx=Math.min(mx,c.ymax); if(mx<=mn) mx=mn+1; mx+=(mx-mn)*0.08;
+  const Y=v=>y1-(v-mn)/(mx-mn)*(y1-y0), path=p=>{let d='',pen=false; p.forEach(q=>{if(!Number.isFinite(q[1])){pen=false;return} d+=(pen?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1); pen=true}); return d};
+  const step=h=>{const raw=h/5,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p};
+  let g=`<svg viewBox="0 0 ${CW} ${CH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(c.aria)}" ${FONT} font-size="10.5" fill="${C.ink}">`;
+  const ys=step(mx-mn); for(let t=0;t<=mx;t+=ys){const y=Y(t); g+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${C.rule}"/><text x="${x0-6}" y="${y+3.5}" text-anchor="end" ${MONO}>${fn(+t.toFixed(6),ys<1?(ys<0.1?2:1):0)}</text>`}
+  const xs=step(b-a); for(let t=Math.ceil(a/xs)*xs;t<=b+1e-9;t+=xs){const x=X(t); g+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y1+4}" stroke="${C.ink2}"/><text x="${x}" y="${y1+16}" text-anchor="middle" ${MONO}>${+t.toFixed(6)}</text>`}
+  g+=`<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="${C.ink}"/><line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="${C.ink}"/>`;
+  g+=`<text x="${(x0+x1)/2}" y="${CH-6}" text-anchor="middle" fill="${C.ink2}">${esc(c.xl)}</text><text transform="translate(13 ${(y0+y1)/2}) rotate(-90)" text-anchor="middle" fill="${C.ink2}">${esc(c.yl)}</text>`;
+  (c.vl||[]).forEach(v=>{if(!Number.isFinite(v.x)) return; const x=X(v.x); g+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="${C.ink2}" stroke-dasharray="4 3"/><text x="${x+4}" y="${y0+9}" font-size="9.5" fill="${C.ink2}">${esc(v.label)}</text>`});
+  (c.hl||[]).forEach(h=>{ if(!Number.isFinite(h.y)) return; g+=`<line x1="${x0}" y1="${Y(h.y)}" x2="${x1}" y2="${Y(h.y)}" stroke="${C[h.c]}" stroke-width="1.4" stroke-dasharray="6 3"/>`});
+  g+=`<clipPath id="cpl"><rect x="${x0}" y="${y0-2}" width="${x1-x0}" height="${y1-y0+2}"/></clipPath>`;
+  S.forEach(s=>g+=`<path clip-path="url(#cpl)" d="${path(s.p)}" fill="none" stroke="${C[s.c]}" stroke-width="${s.w||2.4}" ${s.dash?'stroke-dasharray="6 4"':''} stroke-linejoin="round"/>`);
+  (c.marks||[]).forEach(m=>{ if(Number.isFinite(m.y)&&Number.isFinite(m.x)) g+=`<circle cx="${X(m.x)}" cy="${Y(Math.min(m.y,mx))}" r="5" fill="${C.paper}" stroke="${C[m.c]}" stroke-width="2.4"/>`});
+  if(!print) g+=`<g id="hov"></g>`;
+  CM={x0,x1,y0,y1,X,Y,xi,c,C};
+  return g+'</svg>';
+}
+function chartHover(e){
+  const svg=$('chart').querySelector('svg'), hv=svg&&svg.querySelector('#hov'); if(!hv||!CM) return;
+  const bb=svg.getBoundingClientRect(), x=(e.clientX-bb.left)/bb.width*CW;
+  if(e.type==='pointerleave'||x<CM.x0||x>CM.x1){hv.innerHTML='';return}
+  const {c,C}=CM, xv=CM.xi((x-CM.x0)/(CM.x1-CM.x0)), rows=c.series.map(s=>({s,y:s.f(xv)}));
+  const bw=230, bh=22+rows.length*14, bx=x>CM.x1-bw-14?x-bw-10:x+10, by=CM.y0+6;
+  hv.innerHTML=`<line x1="${x}" y1="${CM.y0}" x2="${x}" y2="${CM.y1}" stroke="${C.ink2}" stroke-width="1"/>`+rows.map(q=>Number.isFinite(q.y)?`<circle cx="${x}" cy="${CM.Y(q.y)}" r="4" fill="${C[q.s.c]}"/>`:'').join('')+
+    `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="${C.paper}" stroke="${C.ink2}"/><text x="${bx+8}" y="${by+15}" font-weight="700">${esc(c.xfmt(xv))}</text>`+
+    rows.map((q,i)=>`<text x="${bx+8}" y="${by+29+i*14}" fill="${C[q.s.c]}">${esc(q.s.name)}: ${esc(Number.isFinite(q.y)?c.yfmt(q.y):'n/a')}</text>`).join('');
+}
+function chartCfg(r){
+  const o=r.o, Lu=r.Luse>0?r.Luse:2, xmax=Math.min(ZMAX,Math.max(Lu*1.6,Lu+1.2,Number.isFinite(r.Lreq)?r.Lreq*1.3:0));
+  const red=r.red, capU=L=>{if(!r.pr) return NaN; const q=equil(r.pr,L,r.eFor(L)); return q?q.Hu:NaN};
+  return {aria:'Lateral capacity against embedment depth',xmin:0.2,xmax,ymax:Math.max(r.Pu*3,Number.isFinite(r.capU)?r.capU*1.6:0),xl:'Embedment depth L (m)',yl:'Horizontal load (kN)',
+    series:[{name:'Design capacity φs·k·Hu',c:'navy',f:L=>red*capU(L)},{name:'Ultimate Hu',c:'ink2',f:capU,w:1.6,dash:true}],
+    hl:[{y:r.Pu,c:'bad',label:'Demand Pu = OCF·P = '+fkN(r.Pu)}],
+    vl:[{x:Number.isFinite(r.Lreq)?r.Lreq:NaN,label:'Required '+fx(r.Lreq,2)+' m'},...(o.mode==='check'?[{x:o.chk,label:'Checked '+fx(o.chk,2)+' m'}]:[])],
+    marks:[{x:Lu,y:r.capU,c:r.state==='ok'?'ok':'bad'}],
+    xfmt:x=>'L = '+fx(x,2)+' m'+(o.lpos==='off'?', e = '+fx(r.eFor(x),2)+' m':''),yfmt:y=>sig(y,3)+' kN'};
+}
+
+/* ---------- poles (tags) ---------- */
+let circuits=[], curId=null, tab='calc', qfTarget=0;
+const uid=()=>'c'+Math.random().toString(36).slice(2,9);
+const curC=()=>circuits.find(c=>c.id===curId);
+function save(){ const c=curC(); if(c) c.v=read(CIRC); store.set(LS_C,{list:circuits,cur:curId}); store.set(LS_T,read(TITLE)); }
+function fillTags(){ $('tagSel').innerHTML=circuits.map(c=>`<option value="${c.id}">${esc(c.v.tag||'(no tag)')}</option>`).join(''); $('tagSel').value=curId; $('schedCount').textContent=circuits.length; }
+function openCircuit(id){ const c=circuits.find(x=>x.id===id); if(!c) return; const k=curC(); if(k) k.v=read(CIRC); curId=id; load({...pickK(EXAMPLE,CIRC),layers:EX_LAYERS,...c.v}); render(); save(); }
+let tagMode='new';
+function openTagEd(m){ tagMode=m; $('tagEd').hidden=false; $('tagMsg').hidden=true; $('tagOk').textContent=m==='new'?'Add':'Rename'; $('tagEdit').value=m==='new'?'':$('tag').value; $('tagEdit').focus(); }
+function closeTagEd(){ $('tagEd').hidden=true; $('tagMsg').hidden=true; }
+function commitTag(){
+  const name=$('tagEdit').value.trim(); const msg=m=>{$('tagMsg').textContent=m;$('tagMsg').hidden=false};
+  if(!name) return msg('Enter a tag.');
+  if(circuits.some(c=>String(c.v.tag).toLowerCase()===name.toLowerCase()&&(tagMode==='new'||c.id!==curId))) return msg('That tag already exists.');
+  if(tagMode==='new'){ const k=curC(); if(k) k.v=read(CIRC); const v={...read(CIRC),tag:name,svc:'',loc:''}; const c={id:uid(),v}; circuits.push(c); curId=c.id; load(v); toast(name+' added, copied from the previous pole'); }
+  else { $('tag').value=name; toast('Renamed to '+name); }
+  closeTagEd(); render(); save();
+}
+function removeCircuit(id){ if(circuits.length<2){toast('The last pole cannot be removed');return} const c=circuits.find(x=>x.id===id); circuits=circuits.filter(x=>x.id!==id); if(curId===id){curId=circuits[0].id; load({...pickK(EXAMPLE,CIRC),layers:EX_LAYERS,...circuits[0].v});} render(); save(); toast((c&&c.v.tag||'Pole')+' removed'); }
+
+/* ---------- soil layer editor ---------- */
+function buildLayers(){
+  const C=pal();
+  $('layTbl').tBodies[0].innerHTML=layers.map((l,i)=>`<tr data-i="${i}"><td class="ln"><i data-sw="${i}"></i>L${i+1}</td>
+    <td><select data-k="t" aria-label="Layer ${i+1} soil type">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}"${l.t===k?' selected':''}>${t}</option>`).join('')}</select></td>
+    <td><input data-k="b" type="number" step="0.1" min="0" value="${l.b}" aria-label="Layer ${i+1} bottom depth"></td>
+    <td><input data-k="phi" type="number" step="1" min="0" max="49" value="${l.phi}" aria-label="Layer ${i+1} friction angle"></td>
+    <td><input data-k="c" type="number" step="1" min="0" value="${l.c}" aria-label="Layer ${i+1} cohesion"></td>
+    <td><input data-k="g" type="number" step="0.1" min="0" value="${l.g}" aria-label="Layer ${i+1} unit weight"></td>
+    <td><input data-k="gs" type="number" step="0.1" min="0" value="${l.gs||''}" placeholder="${l.g}" aria-label="Layer ${i+1} saturated unit weight"></td>
+    <td class="act noprint"><button type="button" data-rm="${i}" ${layers.length<2?'disabled':''} title="Remove layer">✕</button></td></tr>`).join('');
+  const opt=layers.map((_,i)=>`<option value="${i}">Layer ${i+1}</option>`).join('');
+  qfTarget=Math.min(qfTarget,layers.length-1);
+  $('qfL').innerHTML=opt; $('qfL').value=qfTarget; $('dbL').innerHTML=opt; $('dbL').value=qfTarget;
+  $('layAdd').disabled=layers.length>=6;
+  paintSwatches();
+}
+function paintSwatches(){ const C=pal(); document.querySelectorAll('#layTbl [data-sw]').forEach(el=>{const l=layers[+el.dataset.sw]; if(l) el.style.background=C['t_'+typeOf(l)]}); }
+function applySoil(key,i){ const s=SOILS[key]; if(!s||!layers[i]) return; Object.assign(layers[i],{phi:s[1],c:s[2],g:s[3],gs:s[4],t:s[5]}); buildLayers(); render(); save(); toast(s[0]+' applied to layer '+(i+1)); }
+
+/* ---------- render ---------- */
+const chip=(c,t)=>`<span class="chip ${c}">${t}</span>`;
+const stLabel=r=>!r.valid?'INCOMPLETE':r.state==='ok'?'ADEQUATE':'NOT ADEQUATE';
+function render(){
+  const v=read(CIRC), r=compute(v), o=r.o, q=r.eq, chk=v.mode==='check';
+  document.querySelectorAll('[data-mode]').forEach(e=>e.hidden=e.dataset.mode!==v.mode);
+  document.querySelectorAll('[data-lpos]').forEach(e=>e.hidden=e.dataset.lpos!==v.lpos);
+  document.querySelectorAll('[data-gw]').forEach(e=>e.hidden=v.gw!=='yes');
+  $('roD').innerHTML=fm(r.D)+'<span class="nx">'+(r.hole?'hole diameter, backfill acts with the pole':'pole diameter, backfill does not act with the pole')+'</span>';
+  $('roPu').textContent=fkN(r.Pu); $('roE').innerHTML=(q?fm(q.e):'–')+(v.lpos==='off'?'<span class="nx">ℓ − offset − L</span>':'');
+  $('roRed').innerHTML=sig(r.red,3)+'<span class="nx">'+sig(v.phis,3)+' × '+sig(r.k,3)+'</span>';
+  /* result */
+  const res=$('result'); res.className='result'+(r.state==='fail'?' fail':r.state==='inc'?' inc':'');
+  $('resLabel').textContent=(v.tag||'Pole')+' · '+(chk?'Check embedment':'Find required embedment')+' · '+(BF[v.bf]||BF.soil)[0]+' backfill';
+  $('stamp').textContent=stLabel(r);
+  if(!r.base) $('desig').innerHTML='Enter the pole, load and soil data<small>Load, factors, diameters and pole length must be greater than zero; hole at least the pole diameter; layer bottoms increasing, each layer with φ or c and a unit weight.</small>';
+  else if(!chk&&!Number.isFinite(r.Lreq)) $('desig').innerHTML=`No embedment up to ${ZMAX} m gives the capacity<small>Pu = ${esc(fkN(r.Pu))}. Use a larger hole with concrete backfill, reduce the load, or review the soil data.</small>`;
+  else if(!r.valid) $('desig').innerHTML=`Load point falls below ground at this embedment<small>The offset below the pole top leaves no height above ground. Shorten the embedment or check the pole length.</small>`;
+  else if(chk) $('desig').innerHTML=`L = ${fx(q.L,2)} m: utilisation ${fx(r.util*100,0)} %<small>Design capacity ${esc(fkN(r.capU))} against Pu ${esc(fkN(r.Pu))} · required ${fx(r.Lreq,2)} m, set at ${fx(r.Lset,1)} m · safety factor on unfactored load ${sig(r.sf,3)}</small>`;
+  else $('desig').innerHTML=`Required embedment ${fx(r.Lreq,2)} m, set at ${fx(r.Lset,1)} m<small>Design capacity ${esc(fkN(r.capU))} at ${fx(r.Lset,1)} m against Pu ${esc(fkN(r.Pu))} · ${fx(r.Lset/v.plen*100,0)} % of the pole length · rule of thumb ${fx(r.rule,2)} m</small>`;
+  const K=[[chk?'Embedment checked':'Embedment set',q?fm(q.L):'–',chk?(Number.isFinite(r.Lreq)?'required '+fx(r.Lreq,2)+' m':''):'raw '+fx(r.Lreq,3)+' m'],
+    ['Load height e',q?fm(q.e):'–',v.lpos==='off'?'ℓ − '+sig(v.off,3)+' − L':'entered'],
+    ['Rotation point zr',q?fm(q.zr):'–',q?'zr/L = '+fx(q.zr/q.L,2):''],
+    ['Ultimate Hu',q?fkN(q.Hu):'–','F₁ − F₂'],
+    ['Design capacity',q?fkN(r.capU):'–',q?chip(r.state==='ok'?'ok':'bad','Pu '+sig(r.Pu,3)+' kN'):''],
+    ['Utilisation',q?fx(r.util*100,0)+' %':'–','Pu / (φs·k·Hu)'],
+    ['Groundline moment',q?fkNm(r.Mgl):'–','Pu · e'],
+    ['Maximum moment',q?fkNm(r.Mmax):'–',Number.isFinite(r.z0)?'at '+fx(r.z0,2)+' m below grade':'']];
+  $('kpis').innerHTML=K.map(k=>`<div class="kpi"><span class="k">${k[0]}</span><span class="v">${esc(k[1])}</span><span class="s">${k[2]}</span></div>`).join('');
+  /* figures */
+  $('fig').innerHTML=figSvg(r,pal(),false);
+  const cfg=chartCfg(r); $('chart').innerHTML=lineChart(cfg,pal(),false);
+  const P=pal(); $('chartLg').innerHTML=cfg.series.map(s=>`<span><i class="${s.dash?'d':''}" style="border-color:${P[s.c]}"></i>${esc(s.name)}</span>`).join('')+(cfg.hl||[]).map(h=>`<span><i class="d" style="border-color:${P[h.c]}"></i>${esc(h.label)}</span>`).join('');
+  $('chartNote').textContent=r.base?`The design curve crosses the demand line at the required embedment${Number.isFinite(r.Lreq)?' ('+fx(r.Lreq,2)+' m)':''}.${v.lpos==='off'?' The load height falls as the pole goes deeper, because the load is fixed below the pole top.':''} Hover the chart to read capacity at any depth.`:'';
+  /* sliders */
+  $('slP').max=Math.max(40,Math.ceil(v.P*2)); $('slP').value=v.P; $('slPv').textContent=sig(v.P,3)+' kN';
+  if(v.lpos==='e'){ $('slEl').firstChild.textContent='Load height e '; $('slE').max=Math.max(1,v.plen); $('slE').value=v.e; $('slEv').textContent=fx(v.e,2)+' m'; }
+  else { $('slEl').firstChild.textContent='Offset below top '; $('slE').max=Math.max(1,v.plen/2); $('slE').value=v.off; $('slEv').textContent=fx(v.off,2)+' m'; }
+  $('slH').min=Math.max(0.1,v.pd||0.1); $('slH').value=v.hd; $('slHv').textContent=fx(v.hd,2)+' m';
+  /* coefficient table */
+  const pr=r.pr;
+  $('coefTbl').tBodies[0].innerHTML=(v.layers||[]).map((l,i)=>{const h=hansen(l.phi), top=i?v.layers[i-1].b:0, s=r.share&&r.share[i], bot=i===v.layers.length-1?(q?q.L:l.b):l.b;
+    const fw=x=>x<0.005?'0':sig(x,3), wt=pr&&q&&s&&s.in?fw(at(pr,pr.w,top+1e-6))+' / '+fw(at(pr,pr.w,Math.max(top,s.bot-1e-6))):'–';
+    return `<tr><td><b>L${i+1}</b> <span class="src">${esc(TYPES[typeOf(l)])}</span></td><td class="n">${fx(top,2)}–${i===v.layers.length-1?'…':fx(l.b,2)}</td><td class="n">${sig(l.phi,3)}</td><td class="n">${sig(l.c,3)}</td><td class="n">${fx(h.Kq0,2)}</td><td class="n">${fx(h.Kqi,2)}</td><td class="n">${fx(h.aq,3)}</td><td class="n">${fx(h.Kc0,2)}</td><td class="n">${fx(h.Kci,2)}</td><td class="n">${fx(h.ac,3)}</td><td class="n">${wt}</td><td class="n">${s&&q&&q.WL>0&&s.in?fx(s.F/q.WL*100,0)+' %':'–'}</td></tr>`}).join('');
+  /* equilibrium */
+  const row=(a,b,cc,d,cls)=>`<tr class="${cls||''}"><td>${a}</td><td class="mono">${b}</td><td class="n">${cc}</td><td class="src">${d}</td></tr>`;
+  $('eqSub').textContent=q?'At L = '+fx(q.L,2)+' m, D = '+fx(r.D,2)+' m':'';
+  $('eqTbl').tBodies[0].innerHTML=!q?row('Complete the inputs','','–',''):
+    row('Factored load P<sub>u</sub>','OCF · P',fkN(r.Pu),sig(v.ocf,3)+' × '+sig(v.P,3)+' kN')+
+    row('Effective diameter D',r.hole?'Hole':'Pole',fm(r.D),esc((BF[v.bf]||BF.soil)[0]))+
+    row('Load height e',v.lpos==='off'?'ℓ − offset − L':'Entered',fm(q.e),v.lpos==='off'?fx(v.plen,2)+' − '+fx(v.off,2)+' − '+fx(q.L,2):'')+
+    row('Rotation point z<sub>r</sub>','F₁(e + z₁) = F₂(e + z₂)',fm(q.zr),'z<sub>r</sub>/L = '+fx(q.zr/q.L,3))+
+    row('Resistance above z<sub>r</sub>, F₁','∫₀<sup>zr</sup> w dz',fkN(q.F1),'Resultant at z₁ = '+fx(q.z1,3)+' m')+
+    row('Resistance below z<sub>r</sub>, F₂','∫<sub>zr</sub><sup>L</sup> w dz',fkN(q.F2),'Resultant at z₂ = '+fx(q.z2,3)+' m')+
+    row('Moment check about the load','F₁(e+z₁) − F₂(e+z₂)',sig(q.F1*(q.e+q.z1)-q.F2*(q.e+q.z2),2)+' kN·m','Zero at equilibrium')+
+    row('Ultimate capacity H<sub>u</sub>','F₁ − F₂',fkN(q.Hu),'',' tot')+
+    row('Design capacity','φs · k · H<sub>u</sub>',fkN(r.capU),sig(v.phis,3)+' × '+sig(r.k,3)+' ('+esc((CAL[v.cal]||CAL.none)[0])+')')+
+    row('Utilisation','P<sub>u</sub> / (φs·k·H<sub>u</sub>)',fx(r.util*100,1)+' %',r.state==='ok'?chip('ok','Adequate'):chip('bad','Not adequate'))+
+    row('Groundline moment','P<sub>u</sub> · e',fkNm(r.Mgl),'')+
+    row('Zero-shear depth z₀','∫₀<sup>z0</sup> w dz = P<sub>u</sub>',Number.isFinite(r.z0)?fm(r.z0):'–','')+
+    row('Maximum moment M<sub>max</sub>','P<sub>u</sub>(e+z₀) − ∫₀<sup>z0</sup> w(z₀−z) dz',fkNm(r.Mmax),'For the pole section check, outside this sheet');
+  /* sizing table */
+  if(q&&r.pr){ const c0=chk?v.chk:r.Lset, start=Math.max(0.3,Math.round((c0-0.8)*10)/10), rows=[];
+    for(let i=0;i<=14;i++){const L=+(start+i*0.1).toFixed(2), qq=equil(r.pr,L,r.eFor(L)); if(!qq) continue; const cp=r.red*qq.Hu, m=(cp-r.Pu)/r.Pu*100, ok=cp>=r.Pu-1e-9;
+      rows.push(`<tr class="${Math.abs(L-c0)<1e-6?'cur':''}"><td class="n">${fx(L,1)}</td><td class="n">${fx(qq.e,2)}</td><td class="n">${fx(qq.zr,2)}</td><td class="n">${sig(qq.Hu,3)}</td><td class="n">${sig(cp,3)}</td><td class="n">${sig(r.Pu,3)}</td><td class="n ${ok?'ok':'bad'}">${(m>=0?'+':'')+fx(m,0)} %</td><td>${ok?chip('ok','Pass'):chip('bad','Fail')}</td></tr>`);}
+    $('szTbl').tBodies[0].innerHTML=rows.join(''); } else $('szTbl').tBodies[0].innerHTML='';
+  /* comparison */
+  const ib=r.ibc||{}, th=IBC[v.ibc]||IBC.sw;
+  $('cmpTbl').tBodies[0].innerHTML=
+    row('Brinch Hansen (this sheet)','φs·k·H<sub>u</sub>(L) ≥ P<sub>u</sub>',Number.isFinite(r.Lreq)?fm(r.Lreq):'–','Set at '+fx(r.Lset,1)+' m','tot')+
+    row('Rule of thumb','0.10·ℓ + 0.61 m',fm(r.rule),'ℓ = '+fx(v.plen,2)+' m; soil and load ignored')+
+    row('IBC 1807.3.2.1 non-constrained','0.5A{1 + [1 + 4.36h/A]<sup>½</sup>}',Number.isFinite(ib.d)?fm(ib.d):'–',Number.isFinite(ib.d)?`Unfactored P = ${sig(v.P,3)} kN, h = ${fx(ib.h,2)} m, b = ${fx(r.D,2)} m, S₁ = ${sig(ib.S1,3)} kPa (${th[1]} psf/ft${v.iso==='yes'?' ×2':''} at d/3)`:'Check inputs');
+  /* flags */
+  const fl=[]; const add=(k,t)=>fl.push(`<li class="${k}">${t}</li>`);
+  if(!r.base){ if(v.hd<v.pd-1e-9) add('bad','Hole diameter is smaller than the pole diameter.'); if(!r.lv) add('bad','Soil profile incomplete: bottom depths must increase, each layer needs a unit weight and either φ or c.'); if(r.lv&&v.hd>=v.pd) add('','Complete the inputs: load, load factor, strength factor, pole length and diameters must be greater than zero.'); }
+  else if(!chk&&!Number.isFinite(r.Lreq)) add('bad',`<b>Capacity does not reach Pu = ${esc(fkN(r.Pu))} at any embedment up to ${ZMAX} m.</b>`);
+  else if(q){
+    if(chk) add(r.state==='ok'?'good':'bad',r.state==='ok'?`<b>${fx(q.L,2)} m embedment is adequate.</b> Design capacity ${esc(fkN(r.capU))} against Pu ${esc(fkN(r.Pu))} (${fx(r.util*100,0)} % utilised).`:`<b>${fx(q.L,2)} m embedment is not adequate.</b> Design capacity ${esc(fkN(r.capU))} is below Pu ${esc(fkN(r.Pu))}; at least ${fx(r.Lset,1)} m is needed.`);
+    else add('good',`<b>Set embedment ${fx(r.Lset,1)} m</b> (required ${fx(r.Lreq,2)} m). Design capacity ${esc(fkN(r.capU))} against Pu ${esc(fkN(r.Pu))}.`);
+    if(q.e<=0.01) add('bad','The load point is at or below ground at this embedment.');
+    const lastB=v.layers[v.layers.length-1].b; if(q.L>lastB+1e-9) add('info',`The pole tip (${fx(q.L,2)} m) is below the deepest layer boundary entered (${fx(lastB,2)} m); layer ${v.layers.length} is assumed to continue.`);
+    const inL=v.layers.filter((l,i)=>(i?v.layers[i-1].b:0)<q.L), clayIn=inL.some(l=>l.phi<=0.01), granIn=inL.some(l=>l.c<=0&&l.phi>0);
+    if(v.cal==='dr'&&clayIn) add('','Drained calibration (×0.60) is selected but an undrained clay layer (φ = 0) lies within the embedment. Choose the calibration that matches the governing soil.');
+    if(v.cal==='und'&&granIn) add('','Undrained calibration (×1.01) is selected but a granular layer (c = 0) lies within the embedment. The drained calibration (×0.60) is the cautious choice for granular soil.');
+    if(v.cal==='none') add('','No ENA calibration is applied: the raw Hansen capacity is used. ENA C(b)1 applies a calibration factor to match field test results.');
+    if(q.L/r.D>10) add('info',`Embedment ratio L/D = ${fx(q.L/r.D,1)}. The sheet assumes a rigid pole; for long or slender embedment check the pole and backfill stiffness, as a flexible pole mobilises less soil.`);
+    if(!r.hole&&v.hd>v.pd*1.5) add('info',`${esc((BF[v.bf]||BF.soil)[0])} backfill: D is taken as the ${fx(v.pd,2)} m pole diameter, not the ${fx(v.hd,2)} m hole. Concrete or soil-cement backfill would let the full hole width react.`);
+    if(v.gw==='yes'&&v.wt<q.L) add('info',`Water table at ${fx(v.wt,2)} m: submerged unit weight γ′ = γsat − 9.81 is used below it, which reduces the frictional reaction.`);
+    if(Number.isFinite(r.Lset)&&r.Lset<r.rule-0.05) add('info',`The Hansen result is less than the rule of thumb (${fx(r.rule,2)} m). Many utilities set the 10 % + 0.61 m rule as a minimum for directly embedded poles; check the project standard.`);
+    if(q.L>0.3*v.plen) add('',`Embedment is ${fx(q.L/v.plen*100,0)} % of the pole length. Check the pole length still gives the required clearances above ground.`);
+    add('info','Ultimate lateral capacity only. Rotation and deflection at working load, the pole section at M<sub>max</sub>, the concrete plug, base resistance and creep are not checked.');
+  }
+  $('flags').innerHTML=fl.join('');
+  $('footTag').textContent=(v.tag||'')+' · '+($('t_doc').value||'Pole embedment')+' · Rev '+($('t_rev').value||'-');
+  paintSwatches();
+  fillTags(); const cc=curC(); if(cc) cc.v=v;
+  if(tab==='sched') renderSched(); if(tab==='db') renderDb(v);
+  return r;
+}
+function renderSched(){
+  $('schedTbl').tHead.innerHTML=`<tr><th>Tag</th><th>Service</th><th class="n">Pole ℓ (m)</th><th class="n">Pole Ø (m)</th><th class="n">Hole Ø (m)</th><th>Backfill</th><th class="n">P (kN)</th><th class="n">OCF</th><th class="n">e (m)</th><th>Soil at top</th><th class="n">Required L (m)</th><th class="n">Set / checked L (m)</th><th class="n">Rule of thumb (m)</th><th class="n">IBC (m)</th><th class="n">M<sub>max</sub> (kN·m)</th><th class="n">Util.</th><th>Status</th><th class="noprint"></th></tr>`;
+  $('schedTbl').tBodies[0].innerHTML=circuits.map(c=>{const v={...pickK(EXAMPLE,CIRC),layers:EX_LAYERS,...c.v}, r=compute(v), q=r.eq, l0=v.layers[0]||{};
+    const st=!r.valid?chip('na','Incomplete'):r.state==='ok'?chip('ok','Adequate'):chip('bad','Not adequate');
+    return `<tr class="${c.id===curId?'cur':''}${r.state==='fail'?' fail':''}"><td class="nw"><b>${esc(v.tag)}</b></td><td>${esc(v.svc)}</td><td class="n">${fx(+v.plen,2)}</td><td class="n">${fx(+v.pd,2)}</td><td class="n">${fx(+v.hd,2)}</td><td>${esc((BF[v.bf]||BF.soil)[0])}</td><td class="n">${sig(+v.P,3)}</td><td class="n">${sig(+v.ocf,3)}</td><td class="n">${q?fx(q.e,2):'–'}</td><td>${esc(TYPES[typeOf(l0)]||'')}${l0.phi>0?', φ '+sig(l0.phi,3)+'°':''}${l0.c>0?', c '+sig(l0.c,3):''}</td><td class="n">${fx(r.Lreq,2)}</td><td class="n"><b>${q?fx(q.L,2):'–'}</b>${v.mode==='check'?' <span class="src">chk</span>':''}</td><td class="n">${fx(r.rule,2)}</td><td class="n">${r.ibc&&Number.isFinite(r.ibc.d)?fx(r.ibc.d,2):'–'}</td><td class="n">${sig(r.Mmax,3)}</td><td class="n">${q?fx(r.util*100,0)+' %':'–'}</td><td class="nw">${st}</td><td class="act noprint"><button type="button" data-open="${c.id}">Open</button> <button type="button" data-del="${c.id}">Remove</button></td></tr>`}).join('');
+  $('schedSub').textContent=circuits.length+' pole'+(circuits.length>1?'s':'')+' · '+($('t_proj').value||'Project')+' · '+($('t_doc').value||'');
+  $('schedFoot').textContent='Rev '+($('t_rev').value||'-')+' · '+($('t_date').value||'');
+}
+function renderDb(v){
+  const lt=layers[qfTarget]||{};
+  $('soilTbl').tBodies[0].innerHTML=Object.entries(SOILS).map(([k,s])=>`<tr data-k="${k}" class="${lt.phi===s[1]&&lt.c===s[2]&&lt.g===s[3]?'sel':''}"><td><b>${s[0]}</b></td><td class="n">${s[1]}</td><td class="n">${s[2]}</td><td class="n">${s[3]}</td><td class="n">${s[4]}</td></tr>`).join('');
+  $('bfTbl').tBodies[0].innerHTML=Object.entries(BF).map(([k,b])=>`<tr data-k="${k}" class="${v.bf===k?'sel':''}"><td><b>${b[0]}</b></td><td>${b[1]==='hole'?'Hole diameter':'Pole diameter'}</td></tr>`).join('');
+  $('ocfTbl').tBodies[0].innerHTML=Object.entries(OCF).map(([k,b])=>`<tr data-k="${k}" class="${Math.abs(v.ocf-b[1])<1e-9?'sel':''}"><td><b>${b[0]}</b></td><td class="n">${b[1].toFixed(2)}</td></tr>`).join('');
+  $('calTbl').tBodies[0].innerHTML=Object.entries(CAL).map(([k,b])=>`<tr data-k="${k}" class="${v.cal===k?'sel':''}"><td><b>${b[0]}</b></td><td class="n">${b[1].toFixed(2)}</td></tr>`).join('');
+  $('ibcTbl').tBodies[0].innerHTML=Object.entries(IBC).map(([k,b])=>`<tr data-k="${k}" class="${v.ibc===k?'sel':''}"><td><b>${b[0]}</b></td><td class="n">${fn(b[1],0)}</td><td class="n">${fx(b[1]*PSF_FT,1)}</td></tr>`).join('');
+}
+
+/* ---------- tabs ---------- */
+const TABS={calc:'calcSheet',sched:'schedSheet',db:'dbSheet'}, TABBTN={calc:'tabCalc',sched:'tabSched',db:'tabDb'};
+function setTab(t){ if(!TABS[t]) t='calc'; tab=t; Object.entries(TABS).forEach(([k,id])=>$(id).hidden=k!==t); Object.entries(TABBTN).forEach(([k,id])=>$(id).setAttribute('aria-selected',String(k===t)));
+  $('wrap').classList.toggle('wide',t==='sched'); try{localStorage.setItem(LS_TAB,t)}catch(e){} render(); }
+
+/* ---------- logo ---------- */
+function applyLogo(d){d=d||"../assets/4.png";const img=document.querySelector('.tb-co .logo'); img.src=d||''; img.hidden=!d; $('t_co').hidden=!!d; document.querySelector('.lg-rm').hidden=!d;}
+document.querySelector('.lg-up').onclick=()=>$('logoFile').click();
+document.querySelector('.lg-rm').onclick=()=>{applyLogo('');try{localStorage.removeItem(LS_LOGO)}catch(e){}};
+$('logoFile').addEventListener('change',e=>{const f=e.target.files[0]; if(!f) return; if(f.size>600000){toast('Use a logo image under 600 KB');return}
+  const rd=new FileReader(); rd.onload=()=>{applyLogo(rd.result);try{localStorage.setItem(LS_LOGO,rd.result)}catch(_){}}; rd.readAsDataURL(f);});
+try{const lg=localStorage.getItem(LS_LOGO); applyLogo(lg||"../assets/4.png");}catch(_){}
+
+/* ---------- export to PDF ---------- */
+const LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+function loadScript(u){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src===u))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+async function deliver(blob,name){
+  let dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads'); }catch(_){}
+  if(dl){ try{await dl.save({filename:name,data:blob}); toast('PDF saved');}catch(err){ toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here.'); } return; }
+  if(!framed){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('PDF downloaded'); return; }
+  toast('PDF export is not available in this view.');
+}
+const PG={calc:{w:210,h:297,m:9,fmt:'a4',o:'portrait'},sched:{w:297,h:210,m:8,fmt:'a4',o:'landscape'},db:{w:210,h:297,m:9,fmt:'a4',o:'portrait'}};
+async function capture(el,pg,r){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96);
+  return window.html2canvas(el,{scale:3,backgroundColor:'#ffffff',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      if(r){const f=doc.getElementById('fig'); if(f) f.innerHTML=figSvg(r,LIGHT,true); const ch=doc.getElementById('chart'); if(ch) ch.innerHTML=lineChart(chartCfg(r),LIGHT,true);
+        const lg=doc.getElementById('chartLg'); if(lg){const cf=chartCfg(r); lg.innerHTML=cf.series.map(s=>`<span><i class="${s.dash?'d':''}" style="border-color:${LIGHT[s.c]}"></i>${esc(s.name)}</span>`).join('')+(cf.hl||[]).map(h=>`<span><i class="d" style="border-color:${LIGHT[h.c]}"></i>${esc(h.label)}</span>`).join('');}
+        doc.querySelectorAll('#layTbl [data-sw]').forEach(el=>{const l=(r.o.layers||[])[+el.dataset.sw]; if(l) el.style.background=LIGHT['t_'+typeOf(l)]});}
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]):not([type=range]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(f.value||f.placeholder||'');f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#16202c}#layTbl .pdfv{font:500 8pt "IBM Plex Mono",Consolas,monospace;color:#16202c}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}.tagrow .pdfv{flex:1}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#fff!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+    }});
+}
+function flow(pdf,canvases,pg,first){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, gap=2.4; let y=0;
+  if(!first){pdf.addPage(pg.fmt,pg.o);}
+  canvases.forEach(c=>{
+    if(!c.width||!c.height) return;
+    const k=c.width/cw; let h=c.height/k;
+    if(h>ch){ if(y>0){pdf.addPage(pg.fmt,pg.o); y=0;}
+      const sliceH=Math.floor(ch*k);
+      for(let sy=0;sy<c.height;sy+=sliceH){const hh=Math.min(sliceH,c.height-sy), t=document.createElement('canvas'); t.width=c.width; t.height=hh; const g=t.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,t.width,hh); g.drawImage(c,0,sy,c.width,hh,0,0,c.width,hh);
+        if(sy>0) pdf.addPage(pg.fmt,pg.o); pdf.addImage(t,'PNG',pg.m,pg.m,cw,hh/k,undefined,'FAST'); y=hh/k+gap;}
+      return; }
+    if(y+h>ch+0.01){pdf.addPage(pg.fmt,pg.o); y=0;}
+    pdf.addImage(c,'PNG',pg.m,pg.m+y,cw,h,undefined,'FAST'); y+=h+gap;
+  });
+}
+function stack(a,b,g){const c=document.createElement('canvas'); c.width=a.width; c.height=a.height+g+b.height; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(a,0,0); x.drawImage(b,0,a.height+g); return c;}
+async function captureBlocks(sheet,pg,r){
+  const vis=el=>!(el.classList.contains('screen-only')||el.classList.contains('noprint')||el.hidden)&&el.offsetHeight>0;
+  const out=[];
+  for(const el of [...sheet.children].filter(vis)){
+    if(el.tagName!=='SECTION'){out.push(await capture(el,pg,r)); continue;}
+    const cs=[]; for(const k of [...el.children].filter(vis)) cs.push(await capture(k,pg,r));
+    if(cs.length>1) cs.splice(0,2,stack(cs[0],cs[1],Math.round(1.4*cs[0].width/(pg.w-2*pg.m))));
+    out.push(...cs);
+  }
+  return out;
+}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const docBase=fb=>(($('t_doc').value||'').trim()||fb);
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function runExport(btn,job){
+  if(btn.disabled) return; const lbl=btn.textContent; document.querySelectorAll('#btnPdf,#btnAllPdf').forEach(b=>b.disabled=true); btn.textContent='Preparing PDF…';
+  try{ await Promise.all(LIBS.map(loadScript)); if(document.fonts&&document.fonts.ready) await document.fonts.ready; await job(m=>btn.textContent=m); }
+  catch(err){ toast(window.html2canvas&&window.jspdf?'The PDF could not be produced. Try again.':'PDF export needs an internet connection to load its tools. Try again when online.'); }
+  finally{ document.querySelectorAll('#btnPdf,#btnAllPdf').forEach(b=>b.disabled=false); btn.textContent=lbl; }
+}
+function exportPdf(){
+  return runExport($('btnPdf'),async()=>{
+    const pg=PG[tab]||PG.calc, r=compute(read(CIRC));
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:pg.o,unit:'mm',format:pg.fmt,compress:true});
+    flow(pdf,await captureBlocks($(TABS[tab]),pg,r),pg,true);
+    await deliver(pdf.output('blob'),safeName(tab==='db'?docBase('Pole-Embedment-Database'):tab==='sched'?docBase('Pole-Embedment-Schedule'):docBase('Pole-Embedment')+'_'+((($('tag').value||'').trim())||'pole')));
+  });
+}
+function exportAll(){
+  return runExport($('btnAllPdf'),async prog=>{
+    const keepId=curId, keepTab=tab;
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+    try{
+      const total=circuits.length+1;
+      prog(`Part 1 of ${total}…`); setTab('sched'); await tick();
+      flow(pdf,await captureBlocks($('schedSheet'),PG.sched),PG.sched,true);
+      setTab('calc');
+      for(let i=0;i<circuits.length;i++){
+        prog(`Part ${i+2} of ${total}…`); openCircuit(circuits[i].id); await tick();
+        flow(pdf,await captureBlocks($('calcSheet'),PG.calc,compute(read(CIRC))),PG.calc,false);
+      }
+    } finally { openCircuit(keepId); setTab(keepTab); }
+    await deliver(pdf.output('blob'),safeName(docBase('Pole-Embedment')+'_Full-Report'));
+  });
+}
+function copyResults(){
+  const v=read(CIRC), r=compute(v), q=r.eq;
+  const t=[`Pole embedment: ${v.tag}`,`Pole length ${fx(v.plen,2)} m, diameter ${fx(v.pd,2)} m, hole ${fx(v.hd,2)} m, ${(BF[v.bf]||BF.soil)[0]} backfill (D = ${fx(r.D,2)} m)`,
+    `Load P = ${sig(v.P,3)} kN x OCF ${sig(v.ocf,3)} = Pu ${sig(r.Pu,3)} kN; strength factor ${sig(v.phis,3)}, calibration ${sig(r.k,3)}`,
+    ...v.layers.map((l,i)=>`Layer ${i+1}: ${TYPES[typeOf(l)]} to ${fx(l.b,2)} m, phi ${l.phi} deg, c ${l.c} kPa, gamma ${l.g}/${gsOf(l)} kN/m3`),
+    v.gw==='yes'?`Water table at ${fx(v.wt,2)} m`:'No groundwater within the embedment',
+    `Required embedment: ${fx(r.Lreq,2)} m, set at ${fx(r.Lset,1)} m`,
+    ...(q?[`At L = ${fx(q.L,2)} m: e ${fx(q.e,2)} m, zr ${fx(q.zr,2)} m, F1 ${sig(q.F1,3)} kN, F2 ${sig(q.F2,3)} kN, Hu ${sig(q.Hu,3)} kN, design ${sig(r.capU,3)} kN, utilisation ${fx(r.util*100,0)} %`,`Groundline moment ${sig(r.Mgl,3)} kN.m; maximum moment ${sig(r.Mmax,3)} kN.m at ${fx(r.z0,2)} m`]:[]),
+    `Rule of thumb 0.1L+0.61: ${fx(r.rule,2)} m; IBC 1807.3.2.1: ${r.ibc&&Number.isFinite(r.ibc.d)?fx(r.ibc.d,2)+' m':'n/a'}`,`Result: ${stLabel(r)}`].join('\n');
+  try{navigator.clipboard.writeText(t).then(()=>toast('Results copied'),()=>toast('Copy was blocked in this view'))}catch(e){toast('Copy was blocked in this view')}
+}
+
+/* ---------- events ---------- */
+$('btnPdf').onclick=exportPdf; $('btnAllPdf').onclick=exportAll; $('btnCopy').onclick=copyResults;
+$('btnReset').onclick=()=>{const keep=$('tag').value; load({...pickK(EXAMPLE,CIRC),layers:EX_LAYERS,tag:keep});render();save();toast('Example values restored for this pole')};
+$('schedTbl').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){removeCircuit(d.dataset.del);return}const o=e.target.closest('[data-open]');if(o){openCircuit(o.dataset.open);setTab('calc')}});
+$('soilTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-k]'); if(tr) applySoil(tr.dataset.k,qfTarget)});
+[['bfTbl','bf'],['calTbl','cal'],['ibcTbl','ibc']].forEach(([t,f])=>$(t).addEventListener('click',e=>{const tr=e.target.closest('tr[data-k]'); if(!tr) return; $(f).value=tr.dataset.k; render(); save(); toast(tr.cells[0].textContent+' applied to '+($('tag').value||'this pole'))}));
+$('ocfTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-k]'); if(!tr) return; $('ocf').value=OCF[tr.dataset.k][1]; render(); save(); toast('OCF '+OCF[tr.dataset.k][1].toFixed(2)+' applied')});
+$('dbL').addEventListener('change',e=>{qfTarget=+e.target.value; $('qfL').value=qfTarget; renderDb(read(CIRC))});
+$('qfL').addEventListener('change',e=>{qfTarget=+e.target.value; $('dbL').value=qfTarget});
+$('qfGo').onclick=()=>applySoil($('qfS').value,+$('qfL').value);
+$('layAdd').onclick=()=>{ if(layers.length>=6) return; const l=layers[layers.length-1]; layers.push({...l,b:+(l.b+2).toFixed(2)}); qfTarget=layers.length-1; buildLayers(); render(); save(); };
+$('layTbl').addEventListener('input',e=>{const el=e.target.closest('[data-k]'), tr=e.target.closest('tr[data-i]'); if(!el||!tr) return; const i=+tr.dataset.i, k=el.dataset.k;
+  layers[i][k]=k==='t'?el.value:(el.value===''?(k==='gs'?0:0):parseFloat(el.value)||0);
+  if(k==='g'){const gs=tr.querySelector('[data-k="gs"]'); if(gs) gs.placeholder=el.value;} qfTarget=i; $('qfL').value=i; $('dbL').value=i; render(); save();});
+$('layTbl').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.k==='t'){render();save();}});
+$('layTbl').addEventListener('click',e=>{const b=e.target.closest('[data-rm]'); if(!b||layers.length<2) return; layers.splice(+b.dataset.rm,1); buildLayers(); render(); save();});
+$('tagSel').addEventListener('change',e=>{closeTagEd();openCircuit(e.target.value)});
+$('btnNew').onclick=()=>openTagEd('new'); $('btnRen').onclick=()=>openTagEd('rename');
+$('tagOk').onclick=commitTag; $('tagCancel').onclick=closeTagEd;
+$('tagEdit').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commitTag()} if(e.key==='Escape'){e.preventDefault();closeTagEd()}});
+Object.entries(TABBTN).forEach(([k,id])=>$(id).onclick=()=>setTab(k));
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+/* sliders */
+$('slP').addEventListener('input',()=>{$('P').value=+(+$('slP').value).toFixed(1); render()});
+$('slE').addEventListener('input',()=>{$($('lpos').value==='e'?'e':'off').value=+(+$('slE').value).toFixed(2); render()});
+$('slH').addEventListener('input',()=>{$('hd').value=+(+$('slH').value).toFixed(2); render()});
+['slP','slE','slH'].forEach(s=>$(s).addEventListener('change',()=>{render(); save()}));
+/* drag handles in the drawing */
+{ const fig=$('fig'); let on=null;
+  const pos=e=>{const svg=fig.querySelector('svg'); const b=svg.getBoundingClientRect(); return {x:(e.clientX-b.left)/b.width*FW, y:(e.clientY-b.top)/b.height*FH}};
+  const move=e=>{ if(!on||!FG) return; const p=pos(e);
+    if(on==='tip'){ const z=Math.max(0.2,Math.min(ZMAX-0.1,(p.y-GY)/FG.sb)); if($('mode').value!=='check'){$('mode').value='check'; toast('Switched to check mode: drag sets the embedment to check');} $('chk').value=+(Math.round(z*20)/20).toFixed(2); }
+    else if(on==='load'){ const h=Math.max(0,Math.min(FG.above,(GY-p.y)/FG.sa)), plen=+$('plen').value||0, L=+(($('mode').value==='check'?$('chk').value:0))||0;
+      if($('lpos').value==='e') $('e').value=+h.toFixed(2);
+      else { const r=compute(read(CIRC)), Lu=r.eq?r.eq.L:L; $('off').value=+Math.max(0,Math.min(plen-Lu,plen-Lu-h)).toFixed(2); } }
+    else if(on==='wt'){ $('wt').value=+Math.max(0,(p.y-GY)/FG.sb).toFixed(2); }
+    render(); };
+  fig.addEventListener('pointerdown',e=>{ const h=e.target.closest('[data-hdl]'); if(!h) return; on=h.dataset.hdl; dragging=true; frozenView=FG?FG.Lview:null; fig.classList.add('drag'); try{fig.setPointerCapture(e.pointerId)}catch(_){} e.preventDefault(); });
+  fig.addEventListener('pointermove',move);
+  const end=()=>{ if(!on) return; on=null; dragging=false; frozenView=null; fig.classList.remove('drag'); render(); save(); };
+  fig.addEventListener('pointerup',end); fig.addEventListener('pointercancel',end);
+  fig.addEventListener('touchmove',e=>{if(on) e.preventDefault()},{passive:false});
+}
+$('chart').addEventListener('pointermove',chartHover); $('chart').addEventListener('pointerleave',chartHover);
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS_TH,b.dataset.themeSet);render()});
+try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>render())}catch(e){}
+{const th=store.get(LS_TH); if(th&&th!=='auto') applyTheme(th);}
+
+/* ---------- start ---------- */
+{
+  $('bf').innerHTML=Object.entries(BF).map(([k,b])=>`<option value="${k}">${b[0]} (D = ${b[1]==='hole'?'hole':'pole'} diameter)</option>`).join('');
+  $('ibc').innerHTML=Object.entries(IBC).map(([k,b])=>`<option value="${k}">${b[0]}: ${b[1]} psf/ft (${fx(b[1]*PSF_FT,1)} kPa/m)</option>`).join('');
+  $('qfS').innerHTML=Object.entries(SOILS).map(([k,s])=>`<option value="${k}">${s[0]} (${s[1]>0?'φ '+s[1]+'°':''}${s[1]>0&&s[2]>0?', ':''}${s[2]>0?'c '+s[2]+' kPa':''})</option>`).join('');
+  const savedT=store.get(LS_T)||{}, saved=store.get(LS_C);
+  load({...EXAMPLE,...pickK(savedT,TITLE.filter(k=>savedT[k]!=null))});
+  if(saved&&Array.isArray(saved.list)&&saved.list.length&&saved.list.every(c=>c&&c.id&&c.v)){
+    circuits=saved.list; curId=circuits.some(c=>c.id===saved.cur)?saved.cur:circuits[0].id;
+    load({...pickK(EXAMPLE,CIRC),layers:EX_LAYERS,...curC().v});
+  } else { circuits=[{id:uid(),v:{...pickK(EXAMPLE,CIRC),layers:clone(EX_LAYERS)}}]; curId=circuits[0].id; }
+  buildLayers();
+  FIELDS.forEach(k=>{const el=$(k); if(!el||k==='tag') return; el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{render();save();});});
+  render(); save();
+  let tb0='calc'; try{tb0=localStorage.getItem(LS_TAB)||'calc'}catch(e){}
+  setTab(tb0);
+}
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body></html>

@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-iph><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" href="../assets/4.png"><title>Fire Pump Pipe Sizing Calculation | Engineering Tools</title>
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+/* Layout: one A4 calculation sheet on a drafting-table ground; copper accent, navy section bands, semantic pass/fail colour. */
+:root{
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#DCE8F8;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46;
+  --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#019C95;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#FFFFFF; --paper:#FFFFFF; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#FFFFFF; --copper:#344B70; --copper-soft:#15312F;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#019C95; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#344B70; --copper-soft:#1B3550;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#18364F; --sel-line:#5fd18e; --pvc70:#6ea8e6; --pvc90:#b592e6; --xlpe:#019C95; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#FFFFFF}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600}
+
+/* sheet */
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;width:auto;height:auto;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-foot{display:contents}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+
+section{display:grid;gap:10px}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;min-width:0}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+fieldset{align-content:start}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+.fv{display:inline-block;min-width:46px;text-align:right;padding:1px 6px;border-radius:3px}
+.fv.lo{background:var(--warn-bg);color:var(--warn)}
+.fv.hi{background:var(--ok-bg);color:var(--ok)}
+.src{color:var(--ink-2);font-size:11px}
+
+/* result */
+.result{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.fails{display:flex;flex-wrap:wrap;gap:3px}
+#schedTbl td:first-child,#schedTbl td:nth-child(5),#schedTbl td:nth-child(4){white-space:nowrap}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+.ins-tag{display:inline-block;font:700 10.5px var(--f-body);letter-spacing:.05em;color:#FFFFFF;padding:2px 7px;border-radius:3px}
+
+/* size table */
+#sizeTbl tr.sel td{background:var(--sel);font-weight:600}
+#sizeTbl tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+#sizeTbl tr.na td{color:var(--ink-2)}
+#sizeTbl td.bad{color:var(--bad);font-weight:600}
+#sizeTbl td.ok{color:var(--ok)}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.signoff{display:grid;gap:6px}
+.f .ro .nx{font:500 11px var(--f-body);color:var(--ink-2);margin-left:8px}
+.lnkbtn{border:0;background:none;padding:0;font-size:11.5px;color:var(--copper);text-decoration:underline;cursor:pointer}
+.f .ro{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.selbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:end}
+.selbar .f{min-width:200px}
+.selhint{font-size:12px;color:var(--ink-2);padding-bottom:6px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.subh button{padding:3px 10px;font-size:11px}
+#sizeTbl tr.xtra{display:none}
+#sizeTbl.all tr.xtra{display:table-row}
+.peline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:6px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.peline .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.peline .pe-f{font-size:12px}
+.peline .pe-sel{font:700 15px var(--f-display);font-stretch:85%;color:var(--ink)}
+.peline .pe-man{font-size:11px;color:var(--copper);font-weight:600}
+.peline .pe-sel.bad{color:var(--bad)}
+.kpi .v.bad{color:var(--bad)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.chain .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-right:4px}
+.chain .lk{display:grid;padding:3px 9px;border-radius:4px;border:1px solid var(--rule);min-width:0}
+.chain .lk small{font-size:9.5px;color:var(--ink-2);white-space:nowrap}
+.chain .lk b{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums}
+.chain .lk.ok{background:var(--ok-bg);border-color:transparent}.chain .lk.ok b{color:var(--ok)}
+.chain .lk.bad{background:var(--bad-bg);border-color:transparent}.chain .lk.bad b{color:var(--bad)}
+.chain .lk.warn{background:var(--warn-bg);border-color:transparent}.chain .lk.warn b{color:var(--warn)}
+.chain i{font-style:normal;font:700 15px var(--f-mono);color:var(--ink-2)}
+.chain .chip{margin-left:auto}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.tabs .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:9px;background:var(--copper);color:#FFFFFF;font-size:11px;text-align:center}
+.wrap.wide{max-width:1400px}
+.tagrow{display:flex;gap:6px;min-width:0}
+.tagrow select{flex:1 1 120px;min-width:0}
+.tagedit{display:flex;gap:6px;margin-top:6px;min-width:0}
+.tagedit input{flex:1 1 120px;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--copper);border-radius:4px;padding:5px 7px}
+.tagedit button{padding:4px 10px;white-space:nowrap}
+.tagmsg{font-size:11.5px;color:var(--bad);margin-top:3px}
+.tagrow button{padding:4px 10px;white-space:nowrap}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+.tb-meta .v span{font-size:12px}
+#schedTbl{font-size:11.5px}
+#schedTbl th{white-space:normal;vertical-align:bottom;font-size:10px}
+#schedTbl td{vertical-align:top}
+#schedTbl th,#schedTbl td{border:1px solid var(--rule)}
+#schedTbl thead th{border-bottom:1.5px solid var(--ink);background:var(--field)}
+#schedTbl th.grp{border-bottom:1px solid var(--rule)}
+#schedTbl td.n,#schedTbl td.nw{white-space:nowrap}
+#schedTbl td .src{white-space:normal}
+#schedTbl .fx{display:block;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+#schedTbl .fx.lo{color:var(--warn)}
+#schedTbl td .src{display:block;font-size:10px;line-height:1.25}
+#schedTbl tr.cur td{background:var(--sel)}
+#schedTbl th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+button.lnk{border:0;background:none;padding:0;font:700 12px var(--f-body);color:var(--navy);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+:root[data-theme="dark"] button.lnk{color:var(--copper)}
+.sched-notes{display:grid;gap:4px}
+.defs{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:12px}
+.defs dt{font:700 12px var(--f-mono);color:var(--copper)}
+.defs dd{margin:0;color:var(--ink-2)}
+ol.notes{padding-left:20px}
+#schedTbl .cable{font-weight:700;white-space:nowrap}
+#schedTbl tr.fail td{background:var(--bad-bg)}
+#schedTbl tr.fail td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+#schedTbl .cable.bad,#schedTbl td.badc .fx{color:var(--bad);font-weight:700}
+#schedTbl .lim{display:block;font-size:10px;white-space:nowrap}
+#schedTbl .lim.ok{color:var(--ok)}#schedTbl .lim.bad{color:var(--bad);font-weight:700}
+#schedTbl td.act{white-space:nowrap}
+#schedTbl td.act button{padding:3px 9px;font-size:11px}
+#schedTbl td.act button.ed{border-color:var(--navy);color:var(--navy)}
+:root[data-theme="dark"] #schedTbl td.act button.ed{color:var(--ink)}
+.dbbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
+.dbbar .f{min-width:150px;flex:1 1 150px}
+.dbbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dbadd{border:1.5px solid var(--copper);border-radius:6px;padding:10px 12px;display:grid;gap:8px;background:var(--copper-soft)}
+.dbform{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 10px}
+.dbgrp-h{font:700 13px var(--f-display);font-stretch:85%;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin:6px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dbsec-h{font:700 15px var(--f-display);font-stretch:85%;text-transform:uppercase;color:var(--copper);border-bottom:2px solid var(--copper);padding-bottom:2px;margin-top:8px}
+table.dbt{font-size:11.5px}
+table.dbt td,table.dbt th{padding:3px 6px}
+table.dbt th.grp{text-align:center;border-bottom:1px solid var(--rule);color:var(--copper)}
+table.dbt td input{width:68px;font:500 11.5px var(--f-mono);padding:2px 4px;border:1px solid var(--copper);border-radius:3px;background:var(--paper);color:var(--ink)}
+table.dbt tr.ed td{background:var(--warn-bg)}
+table.dbt tr.ad td{background:var(--sel)}
+table.dbt tr.editing td{background:var(--copper-soft)}
+table.dbt td.act{white-space:nowrap}
+table.dbt td.act button{padding:2px 8px;font-size:11px}
+.mto td,.mto th{white-space:nowrap}
+.mto td.desc{white-space:normal;min-width:220px}
+.mto td.mto-sub{font:700 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--copper);padding-top:10px}
+.ins-tag.pe-tag{background:#2e8b3e}
+.mto tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
+.mto tr.fail td{background:var(--bad-bg)}
+.bkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 16px;align-items:start}
+.chip.nv{background:var(--navy);color:var(--navy-ink)}
+.empty{padding:18px;border:1.5px dashed var(--rule);color:var(--ink-2);text-align:center;font-size:12.5px}
+td .del{padding:2px 8px;font-size:11px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+
+@media (max-width:620px){
+  .groups{grid-template-columns:1fr}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  fieldset{grid-template-columns:1fr 1fr}
+  .desig{font-size:20px}
+  .sig{grid-template-columns:1fr}
+  .sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+/* ---------- PRINT: A4, colour exact, light tokens forced ---------- */
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{
+    --ground:#FFFFFF; --paper:#FFFFFF; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+    --navy:#344B70; --copper:#344B70; --copper-soft:#DCE8F8;
+    --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+    --sel:#e5f4ea; --sel-line:#1d7a46; --pvc70:#2f6fb0; --pvc90:#7b4bb0; --xlpe:#019C95; color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:9pt;background:#FFFFFF}
+  .wrap{max-width:none;gap:0}
+  .bar,.noprint,td .del,th.del{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:10px}
+  .pb{break-before:page}
+  .res-label,#szSub,#schedSub,.sched-nh,.sched-nl{display:none!important}
+  .peline{padding:2px 8px;gap:2px 8px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .peline .src{font-size:6.8pt}
+  #calcSheet.sheet{gap:5px}
+  #calcSheet section{gap:3px}
+  .kpi{padding:2px 8px}
+  .res-head{padding:5px 12px 4px}
+  fieldset{padding:2px 8px 4px}
+  .peline .pe-f{font-size:7.8pt}
+  .peline .pe-sel{font-size:9.5pt}
+  .peline .lbl{font-size:6.5pt}
+  table.dbt{font-size:8pt}
+  table.dbt td,table.dbt th{padding:2px 4px}
+  table.dbt tr.ed td,table.dbt tr.ad td{background:transparent}
+  .dbgrp-h{font-size:9pt;break-after:avoid}
+  table.dbt{break-inside:auto}
+  table.dbt tr{break-inside:avoid}
+  .f .ro{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;min-height:0;font-size:8.6pt}
+  .chain{padding:3px 8px;gap:3px 6px}
+  .chain .lk{padding:1px 6px}
+  .chain .lk small{font-size:6.5pt}
+  .chain .lk b{font-size:8.5pt}
+  .chain .lbl{font-size:6.5pt}
+  .tb-co .co{font-size:15pt}
+  .tb-co .logo{max-height:17mm}
+  #schedTbl .lim{font-size:7pt}
+  .tb-f span{font-size:8.6pt}
+  #schedTbl{font-size:6.6pt;table-layout:auto}
+  #schedTbl th{font-size:5.8pt;padding:2px 2px;letter-spacing:0}
+  #schedTbl td{padding:2px 2px}
+  #schedTbl td .src,#schedTbl .lim{font-size:5.5pt}
+  #schedTbl .ins-tag{font-size:5.6pt;padding:0 3px}
+  #schedSheet .tblwrap,#mtoSheet .tblwrap{overflow:visible}
+  table.mto{font-size:7.5pt}
+  table.mto td,table.mto th{padding:2px 4px}
+  .defs{font-size:7pt}.defs dt{font-size:7pt}
+  table.dbt{font-size:7pt}
+  .defs{font-size:8.5pt}.defs dt{font-size:8.5pt}
+  #schedTbl tr.cur td{background:transparent}
+  button.lnk{font-size:7pt;color:var(--ink);text-decoration:none}
+  #sizeTbl tr.xtra,#sizeTbl.all tr.xtra{display:none!important}
+  #sizeTbl{font-size:7.8pt}
+  .subh b{font-size:7.8pt}
+  .subh span{font-size:7.5pt}
+  .notes{font-size:8.5pt;gap:3px}
+  .nb-head{font-size:8pt}
+  .screen-only{display:none!important}
+  section,fieldset,.result,.tb,tr,.sig{break-inside:avoid}
+  #calcSheet section.selsec{break-inside:auto}
+  #calcSheet section.selsec .flags li,#calcSheet section.selsec .tblwrap{break-inside:avoid}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:1px 0;appearance:none;-webkit-appearance:none;font-size:9pt}
+  ::placeholder{color:transparent}
+  table{font-size:8.3pt}
+  td,th{padding:3px 5px}
+  .groups{grid-template-columns:1fr 1fr;gap:8px}
+  fieldset{padding:5px 8px 7px;gap:3px 8px}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.6pt;white-space:nowrap}
+  .f input,.f select{font-size:8.6pt;padding:0}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}
+  legend{font-size:7.5pt}
+  .groups{gap:6px}
+  .gcol{gap:6px}
+  section{gap:6px}
+  h1{font-size:13.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .tb-meta{grid-column:auto}
+  .tb-co input{font-size:15pt}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}
+  .tb-meta label{font-size:7.6pt}
+  .tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}
+  .tb-f label{font-size:6.8pt}
+  .tb-f input{font-size:8.6pt}
+  .res-head{padding:8px 12px 6px}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .kpi{padding:5px 8px}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}
+  .flags li{padding:2px 6px;font-size:7.2pt;line-height:1.3}
+  .print-note{font-size:7pt!important}
+  .f input,.f select{line-height:1.25}
+  #schedTbl td{font-size:8.5pt}
+  .desig{font-size:17pt}
+  .kpi .v{font-size:12pt}
+  .sh{padding:4px 8px}
+  .sh b{font-size:11pt}
+  .formula{font-size:7.6pt;padding:5px 8px;gap:1px}
+  .sig div{padding:4px 8px 18px;font-size:7pt}
+  .foot{font-size:7.5pt;padding-top:4px}
+  .sheet{gap:7px}
+  section{gap:4px}
+  td,th{padding:2px 5px}
+  #drTbl{font-size:7.9pt}
+  #drTbl td,#drTbl th{white-space:nowrap}
+  .sh{padding:3px 8px}
+  .sh b{font-size:10pt}
+  .sh span{font-size:7.5pt}
+  .tb-main{padding:6px 12px;gap:2px}
+  .kpi{padding:3px 8px;gap:0}
+  .kpi .k{font-size:6.6pt}
+  .kpi .s{font-size:7pt}
+  .stamp{font-size:11pt;padding:3px 9px}
+  .res-label{font-size:7pt}
+  .desig small{font-size:8pt;margin-top:1px}
+  input:focus,select:focus{outline:none!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+}
+
+/* fire pump additions */
+.schem{border:1px solid var(--rule);background:var(--paper);padding:6px 8px;overflow-x:auto}
+.schem svg{display:block;width:100%;min-width:560px;height:auto}
+#lineTbl td.bad,#nfTbl td.bad{color:var(--bad);font-weight:600}
+#lineTbl td.ok{color:var(--ok)}
+#lineTbl td:first-child{font-weight:600}
+table.hl tr.sel td{background:var(--sel);font-weight:600}
+table.hl tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+#nfTbl tbody tr{cursor:pointer}
+#nfTbl tbody tr:hover td{background:var(--field)}
+#nfTbl tbody tr.sel:hover td{background:var(--sel)}
+#nfTbl th,#idTbl th{white-space:normal;vertical-align:bottom}
+#pfTbl td:first-child{font-weight:600}
+.f select:disabled{opacity:1;color:var(--copper);background:var(--copper-soft);font-weight:600}
+@media print{
+  .schem{padding:2px 6px;overflow:visible}
+  .schem svg{min-width:0}
+  #nfTbl{font-size:7.6pt}
+  #lineTbl{font-size:7.8pt}
+  #pfTbl{font-size:7.9pt}
+  #nfTbl tbody tr{cursor:auto}
+}
+
+.wn,#schedTbl .fx.wn,#schedTbl .lim.wn{color:var(--warn);font-weight:600}
+#pfTbl td.n{white-space:nowrap}
+#schedTbl td.svc{min-width:170px}
+@media print{#schedTbl td.svc{min-width:0}}
+
+#lineTbl td:first-child,#pfTbl td:first-child{white-space:nowrap}
+@media print{.flags{display:block}.flags li{margin-bottom:3px}#lineTbl td.src,#pfTbl td.src{font-size:7pt}}
+
+</style><link rel="stylesheet" href="../assets/3.css">
+<link rel="stylesheet" href="../assets/16.css">
+<script>window.IPH_TOOL={"id":"fire-pump","name":"Fire Pump Pipe Sizing Calculation","categoryName":"Fire Protection"};</script>
+<script src="../assets/6.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/23.js"></script>
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a>
+    <div class="iph-tool-label">Fire Pump Pipe Sizing Calculation</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details></div></div>
+<div class="wrap" id="wrap">
+  <div class="bar noprint">
+    <div class="hint" id="hint">Pick the pump rating; the sheet re-sizes as you type. Inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnPdf" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnAllPdf" class="pri" type="button" title="Pump schedule, then every pump's calculation sheet">Export full report</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tabCalc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tabSched" aria-selected="false">Pump schedule <span class="cnt" id="schedCount"></span></button>
+    <button type="button" role="tab" id="tabDb" aria-selected="false">NFPA 20 pipe table</button>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet" id="calcSheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><input id="t_co" class="co-txt" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · Fire pump piping</div>
+        <h1>Fire Pump Pipe Sizing Calculation</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-F-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" class="txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <!-- 1 Inputs -->
+    <section>
+      <div class="sh"><b>1 · Pump data</b><span>Design inputs</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Pump</legend>
+            <div class="f wide"><label for="tagSel">Pump tag</label>
+              <div class="tagrow"><input id="tag" type="hidden"><select id="tagSel" aria-label="Pump tag" title="Browse pump tags"></select><button type="button" id="btnRen" class="noprint" title="Rename this pump tag">Rename</button><button type="button" id="btnNew" class="noprint" title="Add a new pump tag">+ New</button></div>
+              <div class="tagedit noprint" id="tagEd" hidden><input id="tagEdit" aria-label="Pump tag name" placeholder="New pump tag, e.g. FP-102" maxlength="40"><button type="button" id="tagOk" class="pri">Add</button><button type="button" id="tagCancel">Cancel</button></div>
+              <div class="tagmsg noprint" id="tagMsg" hidden></div>
+            </div>
+            <div class="f wide"><label for="svc">Service</label><input id="svc" placeholder="e.g. Main electric fire water pump"></div>
+            <div class="f wide"><label for="loc">Location</label><input id="loc" placeholder="e.g. Fire pump house"></div>
+            <div class="f wide"><label for="ptype">Pump type</label><select id="ptype"><option value="hsc">Horizontal split-case</option><option value="es">End suction</option><option value="vil">Vertical in-line</option></select></div>
+            <div class="f wide"><label for="drv">Driver</label><select id="drv"><option value="electric">Electric motor</option><option value="diesel">Diesel engine</option></select></div>
+          </fieldset>
+          <fieldset>
+            <legend>Duty</legend>
+            <div class="f wide"><label for="mode">Selection basis</label><select id="mode"><option value="direct">Pick the rated capacity</option><option value="find">Find by required flow</option></select></div>
+            <div class="f" data-show="find"><label for="rq">Required flow</label><input id="rq" type="number" step="1" min="0"></div>
+            <div class="f" data-show="find"><label for="rqu">Flow unit</label><select id="rqu"><option value="gpm">US gpm</option><option value="m3h">m³/h</option><option value="lpm">L/min</option><option value="lps">L/s</option></select></div>
+            <div class="f wide"><label for="gpm" id="gpmLbl">Rated capacity</label><select id="gpm"></select></div>
+            <div class="f"><label for="pr">Rated pressure</label><input id="pr" type="number" step="0.1" min="0"></div>
+            <div class="f"><label for="pru">Pressure unit</label><select id="pru"><option value="bar">bar</option><option value="psi">psi</option></select></div>
+            <div class="f"><label for="churn">Churn (% of rated)</label><input id="churn" type="number" step="1" min="100" max="140"></div>
+            <div class="f"><label for="eff">Pump efficiency (%)</label><input id="eff" type="number" step="1" min="1" max="100"></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Pipe &amp; velocity</legend>
+            <div class="f wide"><label for="sch">Internal diameter basis</label><select id="sch"><option value="s40">Steel pipe, Schedule 40 (ASME B36.10M)</option><option value="custom">Enter internal diameters</option></select></div>
+            <div class="f" data-show="custom"><label for="ids">Suction ID (mm)</label><input id="ids" type="number" step="0.1" min="0"></div>
+            <div class="f" data-show="custom"><label for="idd">Discharge ID (mm)</label><input id="idd" type="number" step="0.1" min="0"></div>
+            <div class="f"><label for="vsl">Suction velocity limit (ft/s)</label><input id="vsl" type="number" step="0.5" min="1"></div>
+            <div class="f"><label for="vdl">Discharge velocity limit (ft/s)</label><input id="vdl" type="number" step="0.5" min="1"></div>
+            <div class="f wide"><label>Velocity check flow</label><div class="ro" id="roQ150"></div></div>
+          </fieldset>
+          <fieldset>
+            <legend>System pressure</legend>
+            <div class="f"><label for="psuc" id="psucLbl">Suction static</label><input id="psuc" type="number" step="0.1" min="0"></div>
+            <div class="f"><label for="prat" id="pratLbl">Component rating</label><input id="prat" type="number" step="0.1" min="0"></div>
+            <div class="f wide"><label>Churn + suction pressure</label><div class="ro" id="roPmax"></div></div>
+            <div class="f wide"><label>Brake power at rated point</label><div class="ro" id="roPow"></div></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 Performance -->
+    <section>
+      <div class="sh"><b>2 · Performance points</b><span id="pfSub">NFPA 20 pump curve limits</span></div>
+      <div class="tblwrap"><table id="pfTbl"></table></div>
+    </section>
+
+    <!-- 3 Result -->
+    <section class="selsec">
+      <div class="sh"><b>3 · Selected pipe sizes</b><span id="resSub">NFPA 20 minimum nominal sizes for the rated capacity</span></div>
+      <div class="selbar noprint">
+        <div class="f"><label for="ssel">Suction size</label><select id="ssel"></select></div>
+        <div class="f"><label for="dsel">Discharge size</label><select id="dsel"></select></div>
+        <span class="selhint" id="selHint"></span>
+      </div>
+      <div id="result"></div>
+      <div class="subh"><b>Line-by-line summary</b><span id="szSub"></span></div>
+      <div class="tblwrap"><table id="lineTbl"></table></div>
+      <div class="subh"><b>Piping arrangement</b><span>Schematic, not to scale</span></div>
+      <div class="schem" id="schem"></div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <div class="signoff">
+      <div class="foot"><span id="footDoc"></span><span>Minimum sizes only. Confirm final sizes by hydraulic calculation.</span></div>
+    </div>
+
+    <!-- 4 Method -->
+    <section class="screen-only" id="methSec">
+      <div class="sh"><b>4 · Method &amp; basis</b><span>NFPA 20, Summary of Centrifugal Fire Pump Data</span></div>
+      <div class="formula" id="formula"></div>
+      <div class="nb-head">Sizing basis</div>
+      <ul class="notes">
+        <li><b>Pipe sizes</b> are the minimum nominal sizes from the NFPA 20 summary table for centrifugal fire pumps (Table 4.28(a) in the 2022 edition; the same table is numbered 4.27(a) in 2019 and 4.26(a) in 2016). The row is chosen by rated capacity, never by the actual duty flow.</li>
+        <li><b>Suction size</b> applies to the suction pipe within 10 pipe diameters upstream of the pump suction flange. The table sizes are based on a velocity of about 15 ft/s (4.57 m/s) at 150 % of rated capacity. A few table rows run marginally above 15 ft/s in Schedule 40 pipe; the table size still governs, and the sheet flags the velocity.</li>
+        <li><b>Discharge velocity</b> of 20 ft/s (6.1 m/s) at 150 % of rated capacity is the guidance value from the NFPA 20 annex; it is editable.</li>
+        <li><b>Flow meter and hose header supply</b> sizes are table minimums. NFPA 20 permits both to be sized by hydraulic calculation instead; the meter must read at least 175 % of rated capacity.</li>
+        <li><b>Pressure relief valve</b> sizes apply only where a relief valve is fitted. For a diesel driver, one is required where 121 % of churn pressure plus maximum static suction pressure exceeds the component rating. A relief valve is not an accepted way to keep a constant-speed pump within the component rating.</li>
+        <li><b>Casing (circulation) relief valve</b>: ¾ in. up to 2500 gpm, 1 in. for 3000 to 5000 gpm. It is not needed on a diesel pump whose engine cooling water is taken from the pump discharge.</li>
+        <li><b>Brake power</b> is an estimate at the rated point. The driver must cover the maximum brake power anywhere on the pump curve, which the pump vendor provides.</li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="sheet" id="schedSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Schedule · Fire pump piping</div>
+        <h1>Fire Pump Pipe Sizing Schedule</h1>
+      </div>
+      <div class="tb-meta">
+        <label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div>
+        <label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div>
+        <label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div>
+        <label>Date</label><div class="v"><span class="mono" data-m="date"></span></div>
+        <label>Status</label><div class="v"><span data-m="status"></span></div>
+      </div>
+      <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div>
+      <div class="tb-f"><label>Checked</label><span data-m="chk"></span></div>
+      <div class="tb-f"><label>Approved</label><span data-m="appr"></span></div>
+      <div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+    <section>
+      <div class="sh"><b>Pump schedule</b><span id="schedSub"></span></div>
+      <div class="tblwrap"><table id="schedTbl"></table></div>
+      <div class="sched-notes">
+        <ul class="notes">
+          <li>Sizes are nominal pipe sizes in inches, NFPA 20 minimums unless a larger suction or discharge size was selected on the calculation sheet.</li>
+          <li>Velocities are at 150 % of rated capacity.</li>
+        </ul>
+      </div>
+    </section>
+    <div class="foot"><span class="footDocX"></span></div>
+  </article>
+
+  <article class="sheet" id="dbSheet" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" hidden><span class="co co-txt" data-m="co"></span><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Reference data · Fire pump piping</div>
+        <h1>NFPA 20 Minimum Pipe Sizes</h1>
+      </div>
+      <div class="tb-meta">
+        <label>Project No.</label><div class="v"><span class="mono" data-m="proj"></span></div>
+        <label>Doc. No.</label><div class="v"><span class="mono" data-m="doc"></span></div>
+        <label>Revision</label><div class="v"><span class="mono" data-m="rev"></span></div>
+        <label>Date</label><div class="v"><span class="mono" data-m="date"></span></div>
+        <label>Status</label><div class="v"><span data-m="status"></span></div>
+      </div>
+      <div class="tb-f"><label>Prepared</label><span data-m="prep"></span></div>
+      <div class="tb-f"><label>Checked</label><span data-m="chk"></span></div>
+      <div class="tb-f"><label>Approved</label><span data-m="appr"></span></div>
+      <div class="tb-f"><label>Discipline</label><span data-m="disc"></span></div>
+    </header>
+    <section>
+      <div class="sh"><b>Summary of centrifugal fire pump data</b><span>Minimum nominal pipe sizes, inches</span></div>
+      <div class="tblwrap"><table id="nfTbl" class="hl"></table></div>
+      <ul class="notes">
+        <li>The highlighted row is the pump open on the calculation sheet. Click a row to apply that rating to it.</li>
+        <li>Velocity columns are at 150 % of rated capacity in Schedule 40 steel pipe.</li>
+        <li>Check the values against the NFPA 20 edition adopted for the project before issue.</li>
+      </ul>
+    </section>
+    <section>
+      <div class="sh"><b>Pipe internal diameters</b><span>Steel pipe, Schedule 40, ASME B36.10M</span></div>
+      <div class="tblwrap"><table id="idTbl"></table></div>
+    </section>
+    <div class="foot"><span class="footDocX"></span></div>
+  </article>
+</div>
+<style id="pageStyle"></style>
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=x=>{const n=parseFloat(x);return Number.isFinite(n)?n:0};
+
+/* ---------- data ---------- */
+/* NFPA 20 summary of centrifugal fire pump data (U.S. customary), minimum nominal sizes in inches:
+   [rated gpm, suction, discharge, relief valve, relief valve discharge, meter device, no. of hose valves, hose valve size, hose header supply] */
+const NF=[
+ [25,1,1,0.75,1,1.25,1,1.5,1],
+ [50,1.5,1.25,1.25,1.5,2,1,1.5,1.5],
+ [100,2,2,1.5,2,2.5,1,2.5,2.5],
+ [150,2.5,2.5,2,2.5,3,1,2.5,2.5],
+ [200,3,3,2,2.5,3,1,2.5,2.5],
+ [250,3.5,3,2,2.5,3.5,1,2.5,3],
+ [300,4,4,2.5,3.5,3.5,1,2.5,3],
+ [400,4,4,3,5,4,2,2.5,4],
+ [450,5,5,3,5,4,2,2.5,4],
+ [500,5,5,3,5,5,2,2.5,4],
+ [750,6,6,4,6,5,3,2.5,6],
+ [1000,8,6,4,8,6,4,2.5,6],
+ [1250,8,8,6,8,6,6,2.5,8],
+ [1500,8,8,6,8,8,6,2.5,8],
+ [2000,10,10,6,10,8,6,2.5,8],
+ [2500,10,10,6,10,8,8,2.5,10],
+ [3000,12,12,8,12,8,12,2.5,10],
+ [3500,12,12,8,12,10,12,2.5,12],
+ [4000,14,12,8,14,10,16,2.5,12],
+ [4500,16,14,8,14,10,16,2.5,12],
+ [5000,16,14,8,14,10,20,2.5,12]];
+/* nominal size in. -> [DN, Schedule 40 internal diameter in.] */
+const PIPE={0.75:[20,0.824],1:[25,1.049],1.25:[32,1.380],1.5:[40,1.610],2:[50,2.067],2.5:[65,2.469],3:[80,3.068],3.5:[90,3.548],4:[100,4.026],5:[125,5.047],6:[150,6.065],8:[200,7.981],10:[250,10.020],12:[300,11.938],14:[350,13.124],16:[400,15.000],18:[450,16.876],20:[500,18.812]};
+const SIZES=Object.keys(PIPE).map(Number).sort((a,b)=>a-b);
+const FR={0.75:'¾',1.25:'1¼',1.5:'1½',2.5:'2½',3.5:'3½'};
+const inch=s=>(FR[s]||String(s))+'″';
+const dn=s=>'DN '+PIPE[s][0];
+const GPM_M3H=0.2271247, GPM_LPM=3.785412, BAR_PSI=14.50377, FT_M=0.3048;
+const FU={gpm:1,m3h:1/GPM_M3H,lpm:1/GPM_LPM,lps:60/GPM_LPM};
+const FUL={gpm:'gpm',m3h:'m³/h',lpm:'L/min',lps:'L/s'};
+const drainOf=g=>g<=2500?0.75:1;
+const vel=(q,d)=>0.4085*q/(d*d); /* ft/s, q in gpm, d in inches */
+const f0=x=>Math.round(x).toLocaleString('en-US');
+const f1=x=>x.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f2=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const m3h=g=>g*GPM_M3H<100?f1(g*GPM_M3H):f0(g*GPM_M3H);
+
+/* ---------- state ---------- */
+const today=new Date().toISOString().slice(0,10);
+const TITLE=['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const CIRC=['tag','svc','loc','ptype','drv','mode','rq','rqu','gpm','pr','pru','churn','eff','sch','ids','idd','vsl','vdl','psuc','prat','ssel','dsel'];
+const FIELDS=[...TITLE,...CIRC];
+const EXAMPLE={t_co:'',t_proj:'',t_doc:'',t_rev:'A',t_date:today,t_status:'Issued for Review',t_prep:'JRB',t_chk:'',t_appr:'',t_disc:'Fire Protection',
+  tag:'FP-101',svc:'Main electric fire water pump',loc:'Fire pump house',ptype:'hsc',drv:'electric',mode:'direct',rq:'1500',rqu:'gpm',gpm:'1500',
+  pr:'10',pru:'bar',churn:'120',eff:'75',sch:'s40',ids:'',idd:'',vsl:'15',vdl:'20',psuc:'1.5',prat:'16',ssel:'auto',dsel:'auto'};
+const LS_T='fpp-title-v1', LS_C='fpp-pumps-v1', LS_TH='fpp-theme-v1', LS_LOGO='fpp-logo-v1', LS_TAB='fpp-tab-v1';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const pickK=(o,ks)=>Object.fromEntries(ks.map(k=>[k,o[k]]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+let circuits=[], curId=null, tab='calc';
+const curC=()=>circuits.find(c=>c.id===curId);
+function load(v){Object.entries(v).forEach(([k,x])=>{const e=$(k); if(e&&x!==undefined) e.value=x})}
+function read(ks){return Object.fromEntries(ks.map(k=>[k,$(k).value]))}
+function save(){const c=curC(); if(c) c.v=read(CIRC); store.set(LS_C,{list:circuits.map(c=>({id:c.id,v:c.v})),cur:curId}); store.set(LS_T,read(TITLE));}
+
+/* ---------- calculation ---------- */
+function compute(v){
+  const fl=[]; let fail=false, gpm=+v.gpm||1500, req=null;
+  if(v.mode==='find'){
+    req=num(v.rq)*(FU[v.rqu]||1);
+    if(!(req>0)){ fail=true; fl.push(['Enter the required flow to pick a rated capacity.','bad']); }
+    else{
+      const row=NF.find(r=>r[0]*1.005>=req);
+      if(row) gpm=row[0];
+      else{ gpm=5000; fail=true; fl.push([`Required flow of ${f0(req)} gpm is above the largest listed rating of 5000 gpm. Split the duty across more than one pump.`,'bad']); }
+    }
+  }
+  const row=NF.find(r=>r[0]===gpm)||NF[13]; gpm=row[0];
+  const [,sMin,dMin,rv,rvd,meter,nHose,hoseSz,header]=row, drain=drainOf(gpm);
+  const sSel=v.ssel==='auto'||!PIPE[v.ssel]?sMin:+v.ssel, dSel=v.dsel==='auto'||!PIPE[v.dsel]?dMin:+v.dsel;
+  const custom=v.sch==='custom';
+  const idS=custom&&num(v.ids)>0?num(v.ids)/25.4:PIPE[sSel][1], idD=custom&&num(v.idd)>0?num(v.idd)/25.4:PIPE[dSel][1];
+  const q150=1.5*gpm, q175=1.75*gpm;
+  const vS=vel(q150,idS), vD=vel(q150,idD), vsl=num(v.vsl)||15, vdl=num(v.vdl)||20;
+  const sOk=sSel>=sMin, dOk=dSel>=dMin, vsOk=vS<=vsl+1e-9, vdOk=vD<=vdl+1e-9;
+  if(!sOk){ fail=true; fl.push([`Suction ${inch(sSel)} is smaller than the NFPA 20 minimum of ${inch(sMin)} for a ${f0(gpm)} gpm pump.`,'bad']); }
+  if(!dOk){ fail=true; fl.push([`Discharge ${inch(dSel)} is smaller than the NFPA 20 minimum of ${inch(dMin)} for a ${f0(gpm)} gpm pump.`,'bad']); }
+  if(sOk&&!vsOk) fl.push([`Suction velocity is ${f1(vS)} ft/s at 150 % flow, above the ${f1(vsl)} ft/s limit. ${sSel===sMin&&!custom?'The NFPA 20 table size still governs; the next size up brings it under the limit.':'Select a larger suction size.'}`,'']);
+  if(dOk&&!vdOk) fl.push([`Discharge velocity is ${f1(vD)} ft/s at 150 % flow, above the ${f1(vdl)} ft/s guidance value. Consider the next size up.`,'']);
+  if(custom&&!(num(v.ids)>0&&num(v.idd)>0)) fl.push(['Internal diameter left blank: Schedule 40 value used for that line.','info']);
+
+  /* pressure */
+  const pu=v.pru==='psi'?'psi':'bar', k=pu==='bar'?BAR_PSI:1;
+  const P=num(v.pr)*k, churnPct=num(v.churn)||0, Pch=P*churnPct/100, Psuc=num(v.psuc)*k, Prat=num(v.prat)*k;
+  const diesel=v.drv==='diesel', Ptot=(diesel?1.21:1)*Pch+Psuc;
+  let relief='na';
+  if(P>0){
+    if(churnPct>140){ fail=true; fl.push([`Churn pressure of ${f0(churnPct)} % exceeds the NFPA 20 limit of 140 % of rated pressure.`,'bad']); }
+    else if(churnPct<100) fl.push(['Churn pressure below 100 % of rated pressure is not a valid fire pump curve. Check the value.','']);
+    if(Prat>0){
+      if(Ptot>Prat+1e-9){
+        if(diesel){ relief='req'; fl.push([`Pressure relief valve required: 121 % of churn plus maximum static suction pressure exceeds the component rating. Minimum ${inch(rv)} valve with ${inch(rvd)} discharge.`,'']); }
+        else{ relief='over'; fail=true; fl.push(['Churn plus maximum static suction pressure exceeds the component rating. NFPA 20 does not accept a relief valve as the fix on a constant-speed pump: select a flatter pump curve, a lower rated pressure, or higher-rated components.','bad']); }
+      } else relief='notreq';
+    }
+  } else fl.push(['Rated pressure not entered: pressure checks and brake power are skipped.','info']);
+  if(req&&!fail&&req>gpm) fl.push([`Required flow is ${f1(100*req/gpm)} % of the rated capacity, within the rounding tolerance used to match nominal ratings.`,'info']);
+  const eff=num(v.eff), bhp=P>0&&eff>0?gpm*P/(1714*eff/100):0;
+  fl.push([`Keep ${ptypeNote(v.ptype)} Only a listed OS&Y gate valve may sit in the suction pipe within 50 ft (15.3 m) of the suction flange.`,'info']);
+  return {gpm,req,row,sMin,dMin,sSel,dSel,rv,rvd,meter,nHose,hoseSz,header,drain,idS,idD,q150,q175,vS,vD,vsl,vdl,sOk,dOk,vsOk,vdOk,
+    pu,k,P,churnPct,Pch,Psuc,Prat,Ptot,diesel,relief,bhp,eff,custom,fl,pass:!fail,straight:10*sSel*25.4/1000};
+}
+function ptypeNote(t){return t==='hsc'?'elbows and tees with their plane parallel to the pump shaft at least 10 pipe diameters from the suction flange of a horizontal split-case pump.':'the suction run straight and free of air pockets ahead of the suction flange; use an eccentric reducer, flat side up.'}
+const pf=(r,psi)=>r.pu==='bar'?`${f2(psi/BAR_PSI)} bar`:`${f1(psi)} psi`;
+const pfAlt=(r,psi)=>r.pu==='bar'?`${f1(psi)} psi`:`${f2(psi/BAR_PSI)} bar`;
+
+/* ---------- rendering ---------- */
+function refreshOptions(r){
+  const opt=(min,sel)=>`<option value="auto">Auto · ${inch(min)} NFPA 20 minimum</option>`+SIZES.filter(s=>s>=0.75).map(s=>`<option value="${s}">${inch(s)} · ${dn(s)}${s<min?' (below minimum)':''}</option>`).join('');
+  const ks=$('ssel').value, kd=$('dsel').value;
+  $('ssel').innerHTML=opt(r.sMin); $('dsel').innerHTML=opt(r.dMin);
+  $('ssel').value=ks||'auto'; if(!$('ssel').value) $('ssel').value='auto';
+  $('dsel').value=kd||'auto'; if(!$('dsel').value) $('dsel').value='auto';
+}
+function setShow(v){
+  document.querySelectorAll('[data-show]').forEach(e=>{const s=e.dataset.show; e.hidden=!(s==='find'?v.mode==='find':s==='custom'?v.sch==='custom':true)});
+  $('gpm').disabled=v.mode==='find';
+  $('gpmLbl').textContent=v.mode==='find'?'Rated capacity (selected)':'Rated capacity';
+}
+function render(){
+  const v=read(CIRC), r=compute(v);
+  if(v.mode==='find'&&$('gpm').value!==String(r.gpm)) $('gpm').value=String(r.gpm);
+  setShow(v); refreshOptions(r);
+  const u=r.pu;
+  $('psucLbl').textContent=`Max. suction static (${u})`; $('pratLbl').textContent=`Component rating (${u})`;
+  $('roQ150').innerHTML=`${f0(r.q150)} gpm<span class="nx">150 % of rated · ${m3h(r.q150)} m³/h</span>`;
+  $('roPmax').innerHTML=r.P>0?`${pf(r,r.Ptot)}<span class="nx">${r.diesel?'1.21 × ':''}${pf(r,r.Pch)} + ${pf(r,r.Psuc)}</span>`:'—';
+  $('roPow').innerHTML=r.bhp>0?`${f1(r.bhp*0.7457)} kW<span class="nx">${f0(r.bhp)} bhp · η ${f0(r.eff)} %</span>`:'—';
+
+  /* performance table */
+  const pts=[['Churn (shut-off)',0,r.P>0?`≤ ${pf(r,1.4*r.P)}`:'≤ 140 % of rated',r.P>0?`${pf(r,r.Pch)} at ${f0(r.churnPct)} %`:'—',r.P>0?(r.churnPct<=140&&r.churnPct>=100):null,'Not above 140 % of rated pressure'],
+    ['Rated',1,r.P>0?pf(r,r.P):'Rated pressure',r.P>0?pfAlt(r,r.P):'—',null,'Duty point on the nameplate'],
+    ['Overload',1.5,r.P>0?`≥ ${pf(r,0.65*r.P)}`:'≥ 65 % of rated',r.P>0?`≥ ${pfAlt(r,0.65*r.P)}`:'—',null,'At least 65 % of rated pressure at 150 % flow'],
+    ['Flow meter range',1.75,'—','—',null,'Meter must read at least 175 % of rated capacity']];
+  $('pfTbl').innerHTML='<thead><tr><th>Point</th><th class="n">% flow</th><th class="n">gpm</th><th class="n">m³/h</th><th class="n">L/min</th><th class="n">Pressure limit</th><th class="n">This pump</th><th>NFPA 20 requirement</th></tr></thead><tbody>'+
+    pts.map(([n,m,lim,val,ok,note])=>`<tr><td>${n}</td><td class="n">${f0(m*100)}</td><td class="n">${f0(m*r.gpm)}</td><td class="n">${m3h(m*r.gpm)}</td><td class="n">${f0(m*r.gpm*GPM_LPM)}</td><td class="n">${lim}</td><td class="n${ok===false?' bad':''}">${val}</td><td class="src">${note}</td></tr>`).join('')+'</tbody>';
+
+  /* result block */
+  const tagT=esc(v.tag||'Pump'), reliefChip={req:'<span class="chip warn">Relief valve required</span>',over:'<span class="chip bad">Over component rating</span>',notreq:'<span class="chip ok">Within component rating</span>',na:'<span class="chip na">Pressure check not run</span>'}[r.relief];
+  const kpi=(k,val,s,bad)=>`<div class="kpi"><span class="k">${k}</span><span class="v${bad?' bad':''}">${val}</span><span class="s">${s}</span></div>`;
+  $('result').className='result'+(r.pass?'':' fail');
+  $('result').innerHTML=`<div class="res-head"><div><div class="res-label">Fire pump piping · minimum nominal sizes</div>
+      <div class="desig">${tagT} · ${f0(r.gpm)} gpm fire pump<small>${m3h(r.gpm)} m³/h · ${f0(r.gpm*GPM_LPM)} L/min${r.P>0?' · '+pf(r,r.P)+' rated':''} · ${r.diesel?'diesel engine':'electric motor'} · ${esc(v.svc||'')}</small></div></div>
+      <div class="stamp">${r.pass?'PASS':'FAIL'}</div></div>
+    <div class="kpis">${kpi('Suction',inch(r.sSel),dn(r.sSel)+(r.sSel>r.sMin?' · upsized':''),!r.sOk)}${kpi('Discharge',inch(r.dSel),dn(r.dSel)+(r.dSel>r.dMin?' · upsized':''),!r.dOk)}${kpi('Relief valve',inch(r.rv),'discharge '+inch(r.rvd))}${kpi('Flow meter',inch(r.meter),'≥ '+f0(r.q175)+' gpm range')}${kpi('Hose valves',r.nHose+' × '+inch(r.hoseSz),'header supply '+inch(r.header))}${kpi('Casing relief',inch(r.drain),'circulation relief')}</div>
+    <div class="chain"><span class="lbl">Velocity at 150 %</span>
+      <span class="lk ${!r.sOk?'bad':r.vsOk?'ok':'warn'}"><small>Suction ${inch(r.sSel)}</small><b>${f1(r.vS)} ft/s</b></span><i>≤</i><span class="lk"><small>Limit</small><b>${f1(r.vsl)} ft/s</b></span>
+      <span class="lk ${!r.dOk?'bad':r.vdOk?'ok':'warn'}"><small>Discharge ${inch(r.dSel)}</small><b>${f1(r.vD)} ft/s</b></span><i>≤</i><span class="lk"><small>Limit</small><b>${f1(r.vdl)} ft/s</b></span>
+      ${reliefChip}</div>
+    <div class="peline"><span class="lbl">Suction straight run</span><span class="pe-sel">${f2(r.straight)} m</span><span class="pe-f src">10 × ${inch(r.sSel)} nominal diameter ahead of the suction flange (${f1(r.straight/FT_M)} ft)</span></div>`;
+
+  /* line table */
+  const st=(ok,warn)=>ok===null?'<span class="chip na">Table min.</span>':!ok?'<span class="chip bad">Fail</span>':warn?'<span class="chip warn">Check</span>':'<span class="chip ok">OK</span>';
+  const lines=[
+    ['Suction',r.sMin,r.sSel,r.idS,r.vS,r.vsl,r.sOk,!r.vsOk,'Within 10 diameters of the suction flange'],
+    ['Discharge',r.dMin,r.dSel,r.idD,r.vD,r.vdl,r.dOk,!r.vdOk,'Pump flange to discharge control valve'],
+    ['Relief valve',r.rv,r.rv,null,null,null,null,false,r.relief==='req'?'Required for this pump':'Only where a relief valve is fitted'],
+    ['Relief valve discharge',r.rvd,r.rvd,PIPE[r.rvd][1],vel(r.q150,PIPE[r.rvd][1]),null,null,false,'Open or closed waste cone to drain'],
+    ['Flow meter device',r.meter,r.meter,PIPE[r.meter][1],vel(r.q150,PIPE[r.meter][1]),null,null,false,'May be sized by hydraulic calculation'],
+    ['Hose header supply',r.header,r.header,PIPE[r.header][1],vel(r.q150,PIPE[r.header][1]),null,null,false,`Feeds ${r.nHose} × ${inch(r.hoseSz)} hose valve${r.nHose>1?'s':''}`],
+    ['Casing relief valve',r.drain,r.drain,null,null,null,null,false,'Circulation relief, discharges to drain']];
+  $('lineTbl').innerHTML='<thead><tr><th>Line</th><th class="n">NFPA min.</th><th class="n">Selected</th><th class="n">DN</th><th class="n">ID mm</th><th class="n">V ft/s</th><th class="n">V m/s</th><th class="n">Limit ft/s</th><th>Status</th><th>Remark</th></tr></thead><tbody>'+
+    lines.map(([n,mn,sel,id,vv,lim,ok,warn,rem])=>`<tr><td>${n}</td><td class="n">${inch(mn)}</td><td class="n${ok===false?' bad':''}">${inch(sel)}</td><td class="n">${PIPE[sel][0]}</td><td class="n">${id?f1(id*25.4):'—'}</td><td class="n${warn?' wn':''}">${vv?f1(vv):'—'}</td><td class="n">${vv?f2(vv*FT_M):'—'}</td><td class="n">${lim?f1(lim):'—'}</td><td>${st(ok,warn)}</td><td class="src">${rem}</td></tr>`).join('')+'</tbody>';
+  $('szSub').textContent=`Velocities at ${f0(r.q150)} gpm (150 % of rated), ${r.custom?'entered internal diameters':'Schedule 40 internal diameters'}`;
+  $('selHint').textContent=(r.sSel>r.sMin||r.dSel>r.dMin)?'Upsized above the NFPA 20 minimum.':'Auto uses the NFPA 20 minimum; pick a larger size where friction loss or velocity calls for it.';
+  $('flags').innerHTML=r.fl.map(([t,c])=>`<li class="${c==='info'?'info':''}"${c==='bad'?' style="border-left-color:var(--bad);background:var(--bad-bg)"':''}>${esc(t)}</li>`).join('');
+  $('formula').innerHTML=[`Row selection: rated capacity = ${f0(r.gpm)} gpm${r.req?` (smallest listed rating covering ${f0(r.req)} gpm required)`:''}`,
+    `V [ft/s] = 0.4085 × Q [gpm] / d² [in]   →   suction: 0.4085 × ${f0(r.q150)} / ${f2(r.idS)}² = ${f2(r.vS)} ft/s = ${f2(r.vS*FT_M)} m/s`,
+    `                                          discharge: 0.4085 × ${f0(r.q150)} / ${f2(r.idD)}² = ${f2(r.vD)} ft/s = ${f2(r.vD*FT_M)} m/s`,
+    `Churn pressure ≤ 1.40 × P rated   ·   P at 150 % flow ≥ 0.65 × P rated   ·   meter range ≥ 1.75 × Q rated = ${f0(r.q175)} gpm`,
+    r.P>0?`Relief check: ${r.diesel?'1.21 × ':''}P churn + P suction = ${pf(r,r.Ptot)} ${r.Prat>0?(r.Ptot>r.Prat?'>':'≤')+' '+pf(r,r.Prat)+' component rating':''}`:'Relief check: enter the rated pressure',
+    r.bhp>0?`Brake power = Q [gpm] × P [psi] / (1714 × η) = ${f0(r.gpm)} × ${f1(r.P)} / (1714 × ${f2(r.eff/100)}) = ${f1(r.bhp)} bhp = ${f1(r.bhp*0.7457)} kW`:'Brake power: enter rated pressure and efficiency',
+    '1 gpm = 0.2271 m³/h = 3.785 L/min   ·   1 bar = 14.504 psi'].map(l=>`<div>${esc(l)}</div>`).join('');
+  drawSchem($('schem'),r,palette());
+  $('footDoc').textContent=[$('t_doc').value,$('t_rev').value&&('Rev. '+$('t_rev').value),$('t_date').value].filter(Boolean).join(' · ')||'Fire pump pipe sizing';
+  const c=curC(); if(c){c.v=v;}
+  renderTags(); renderSched(); renderDb(r); mirror();
+  return r;
+}
+function mirror(){
+  document.querySelectorAll('[data-m]').forEach(e=>e.textContent=$('t_'+e.dataset.m).value);
+  document.querySelectorAll('.footDocX').forEach(e=>e.textContent=$('footDoc').textContent);
+}
+
+/* ---------- schematic (explicit colours so it survives PDF capture) ---------- */
+const LIGHT={ink:'#344B70',ink2:'#596579',rule:'#E5E7EB',acc:'#344B70',navy:'#344B70',paper:'#FFFFFF',field:'#FFFFFF'};
+function palette(){const cs=getComputedStyle(document.documentElement), g=n=>cs.getPropertyValue(n).trim();
+  return {ink:g('--ink')||LIGHT.ink,ink2:g('--ink-2')||LIGHT.ink2,rule:g('--rule')||LIGHT.rule,acc:g('--copper')||LIGHT.acc,navy:g('--navy')||LIGHT.navy,paper:g('--paper')||LIGHT.paper,field:g('--field')||LIGHT.field};}
+function drawSchem(el,r,p){
+  const F='font-family="Arial,Helvetica,sans-serif"';
+  const t=(x,y,s,o={})=>`<text x="${x}" y="${y}" ${F} font-size="${o.z||11}" font-weight="${o.w||400}" fill="${o.c||p.ink2}" text-anchor="${o.a||'middle'}">${esc(s)}</text>`;
+  const ln=(d,w=3)=>`<path d="${d}" fill="none" stroke="${p.ink}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  const valve=(x,y,v)=>v?`<path d="M${x-7},${y-9}L${x+7},${y-9}L${x-7},${y+9}L${x+7},${y+9}Z" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.6" stroke-linejoin="round"/>`
+                         :`<path d="M${x-9},${y-7}L${x-9},${y+7}L${x+9},${y-7}L${x+9},${y+7}Z" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  const arrow=(x,y,dir)=>{const a={r:`M${x-6},${y-5}L${x+5},${y}L${x-6},${y+5}Z`,u:`M${x-5},${y+6}L${x},${y-5}L${x+5},${y+6}Z`,d:`M${x-5},${y-6}L${x},${y+5}L${x+5},${y-6}Z`,l:`M${x+6},${y-5}L${x-5},${y}L${x+6},${y+5}Z`}[dir];return `<path d="${a}" fill="${p.acc}"/>`};
+  const sz=(x,y,s,a)=>t(x,y,s,{w:700,c:p.acc,z:12.5,a});
+  const y=178;
+  el.innerHTML=`<svg viewBox="0 0 780 290" role="img" aria-label="Fire pump piping arrangement with selected sizes">
+    ${ln(`M24,${y}H286`)}${ln(`M338,${y}H756`)}
+    ${ln(`M388,${y}V250`,2.2)}${ln(`M470,${y}V104H238`,2.2)}${ln(`M560,${y}V52H700`,2.2)}${ln(`M312,152V132`,1.4)}
+    <rect x="700" y="34" width="14" height="36" fill="${p.field}" stroke="${p.ink}" stroke-width="1.6"/>
+    ${[40,52,64].map(yy=>`<path d="M714,${yy}h12" stroke="${p.ink}" stroke-width="2"/>`).join('')}
+    <circle cx="312" cy="${y}" r="26" fill="${p.field}" stroke="${p.ink}" stroke-width="2.4"/>
+    <path d="M300,${y+10}L312,${y-14}L324,${y+10}Z" fill="none" stroke="${p.navy}" stroke-width="2" stroke-linejoin="round"/>
+    ${valve(150,y)}${valve(640,y)}
+    <path d="M421,${y-9}V${y+9}L439,${y}Z" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.6" stroke-linejoin="round"/><path d="M439,${y-9}V${y+9}" stroke="${p.ink}" stroke-width="1.6"/>
+    ${valve(388,214,true)}${valve(560,112,true)}
+    <circle cx="352" cy="104" r="11" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.6"/>${t(352,108,'FM',{z:9,w:700,c:p.ink})}
+    <path d="M378,250h20l-6,14h-8Z" fill="${p.field}" stroke="${p.ink}" stroke-width="1.4"/>
+    ${arrow(84,y,'r')}${arrow(232,y,'r')}${arrow(520,y,'r')}${arrow(716,y,'r')}${arrow(242,104,'l')}${arrow(630,52,'r')}${arrow(388,240,'d')}
+    ${t(24,y-34,'Water supply',{a:'start',w:700,c:p.ink})}${t(24,y-20,'tank or main',{a:'start'})}
+    ${sz(84,y+24,'Suction '+inch(r.sSel))}${t(84,y+38,dn(r.sSel)+' · '+f1(r.vS)+' ft/s')}
+    ${t(150,y-16,'OS&Y gate')}
+    ${t(312,y+46,'Fire pump',{w:700,c:p.ink})}${t(312,y+60,f0(r.gpm)+' gpm')}
+    ${t(304,128,inch(r.drain)+' casing relief',{a:'end',z:10})}
+    ${sz(520,y+24,'Discharge '+inch(r.dSel))}${t(520,y+38,dn(r.dSel)+' · '+f1(r.vD)+' ft/s')}
+    ${t(430,y-16,'Check')}${t(640,y-16,'Discharge valve')}
+    ${t(756,y-12,'To system',{a:'end',w:700,c:p.ink})}
+    ${sz(402,242,'Relief valve '+inch(r.rv),'start')}${t(402,264,'Discharge '+inch(r.rvd)+' to drain cone',{a:'start'})}
+    ${sz(352,84,'Flow meter '+inch(r.meter))}${t(236,90,'Return to',{a:'end',z:10})}${t(236,102,'tank / drain',{a:'end',z:10})}
+    ${sz(690,22,'Hose valve header','end')}${t(690,38,r.nHose+' × '+inch(r.hoseSz)+' hose valves',{a:'end'})}
+    ${sz(578,90,'Supply '+inch(r.header),'start')}
+  </svg>`;
+}
+
+/* ---------- pump tags and schedule ---------- */
+function renderTags(){
+  const s=$('tagSel'); s.innerHTML=circuits.map(c=>`<option value="${c.id}">${esc(c.v.tag||'untitled')}</option>`).join(''); s.value=curId;
+  $('schedCount').textContent=circuits.length;
+}
+function openCircuit(id){ const c=circuits.find(x=>x.id===id); if(!c) return; save(); curId=id; $('ssel').innerHTML='<option value="auto"></option>'+SIZES.map(s=>`<option value="${s}"></option>`).join(''); $('dsel').innerHTML=$('ssel').innerHTML; load({...pickK(EXAMPLE,CIRC),...c.v}); render(); save(); }
+function newCircuit(tag){ save(); const v={...read(CIRC),tag,svc:'',ssel:'auto',dsel:'auto'}; const c={id:uid(),v}; circuits.push(c); curId=c.id; load(v); render(); save(); toast(`${tag} added with the current settings. Enter its duty.`); }
+function removeCircuit(id){
+  if(circuits.length<2){toast('The schedule needs at least one pump.');return}
+  const i=circuits.findIndex(c=>c.id===id); if(i<0) return; const [c]=circuits.splice(i,1);
+  if(curId===id){curId=circuits[Math.max(0,i-1)].id; load({...pickK(EXAMPLE,CIRC),...curC().v});}
+  render(); save(); toast(`Removed ${c.v.tag||'untitled pump'}`);
+}
+let tagMode='new';
+function openTagEd(mode){ tagMode=mode; $('tagEd').hidden=false; $('tagMsg').hidden=true; $('tagOk').textContent=mode==='new'?'Add':'Rename'; $('tagEdit').value=mode==='new'?'':$('tag').value; $('tagEdit').focus(); }
+function closeTagEd(){ $('tagEd').hidden=true; $('tagMsg').hidden=true; }
+function commitTag(){
+  const v=$('tagEdit').value.trim(), msg=t=>{$('tagMsg').textContent=t;$('tagMsg').hidden=false};
+  if(!v) return msg('Enter a pump tag.');
+  if(circuits.some(c=>c.v.tag===v&&!(tagMode==='rename'&&c.id===curId))) return msg(`${v} is already in the schedule.`);
+  closeTagEd();
+  if(tagMode==='new') newCircuit(v); else { $('tag').value=v; render(); save(); toast(`Renamed to ${v}`); }
+}
+function renderSched(){
+  const rows=circuits.map(c=>({c,r:compute(c.v)}));
+  $('schedSub').textContent=`${rows.length} pump${rows.length>1?'s':''} · ${rows.filter(x=>!x.r.pass).length} failing`;
+  $('schedTbl').innerHTML=`<thead><tr><th rowspan="2">Tag</th><th rowspan="2">Service</th><th rowspan="2">Driver</th><th colspan="3" class="grp">Rated duty</th><th colspan="7" class="grp">Minimum nominal pipe sizes, in.</th><th colspan="2" class="grp">Velocity at 150 %, ft/s</th><th rowspan="2">Status</th><th rowspan="2" class="noprint del"></th></tr>
+    <tr><th class="n">gpm</th><th class="n">m³/h</th><th class="n">Pressure</th><th class="n">Suction</th><th class="n">Discharge</th><th class="n">Relief valve</th><th class="n">Relief disch.</th><th class="n">Meter</th><th class="n">Hose valves</th><th class="n">Header supply</th><th class="n">Suction</th><th class="n">Discharge</th></tr></thead><tbody>`+
+    rows.map(({c,r})=>{const lim=(val,ok,txt)=>`<td class="n"><span class="fx${ok?'':' wn'}">${val}</span><span class="lim ${ok?'ok':'wn'}">${ok?'✓':'!'} ${txt}</span></td>`;
+      return `<tr class="${!r.pass?'fail':c.id===curId?'cur':''}"><td class="nw"><button type="button" class="lnk" data-open="${c.id}">${esc(c.v.tag||'untitled')}</button></td><td class="svc">${esc(c.v.svc||'')}<span class="src">${esc(c.v.loc||'')}</span></td><td class="nw">${r.diesel?'Diesel':'Electric'}</td>
+      <td class="n">${f0(r.gpm)}</td><td class="n">${m3h(r.gpm)}</td><td class="n">${r.P>0?pf(r,r.P):'—'}</td>
+      <td class="n${r.sOk?'':' badc'}"><span class="fx cable${r.sOk?'':' bad'}">${inch(r.sSel)}</span></td><td class="n${r.dOk?'':' badc'}"><span class="fx cable${r.dOk?'':' bad'}">${inch(r.dSel)}</span></td>
+      <td class="n">${inch(r.rv)}</td><td class="n">${inch(r.rvd)}</td><td class="n">${inch(r.meter)}</td><td class="n">${r.nHose} × ${inch(r.hoseSz)}</td><td class="n">${inch(r.header)}</td>
+      ${lim(f1(r.vS),r.vsOk,'≤ '+f1(r.vsl))}${lim(f1(r.vD),r.vdOk,'≤ '+f1(r.vdl))}
+      <td><span class="chip ${r.pass?'ok':'bad'}">${r.pass?'Pass':'Fail'}</span></td><td class="act noprint"><button type="button" class="ed" data-open="${c.id}">Open</button> <button type="button" class="del" data-del="${c.id}">Remove</button></td></tr>`}).join('')+'</tbody>';
+}
+function renderDb(r){
+  $('nfTbl').innerHTML='<thead><tr><th class="n">Rated gpm</th><th class="n">m³/h</th><th class="n">L/min</th><th class="n">Suction</th><th class="n">Discharge</th><th class="n">Relief valve</th><th class="n">Relief valve discharge</th><th class="n">Meter device</th><th class="n">Hose valves</th><th class="n">Hose header supply</th><th class="n">Casing relief</th><th class="n">Suction V ft/s</th><th class="n">Discharge V ft/s</th></tr></thead><tbody>'+
+    NF.map(x=>{const vs=vel(1.5*x[0],PIPE[x[1]][1]), vd=vel(1.5*x[0],PIPE[x[2]][1]);
+      return `<tr class="${x[0]===r.gpm?'sel':''}" data-gpm="${x[0]}"><td class="n">${f0(x[0])}</td><td class="n">${m3h(x[0])}</td><td class="n">${f0(x[0]*GPM_LPM)}</td><td class="n">${inch(x[1])}</td><td class="n">${inch(x[2])}</td><td class="n">${inch(x[3])}</td><td class="n">${inch(x[4])}</td><td class="n">${inch(x[5])}</td><td class="n">${x[6]} × ${inch(x[7])}</td><td class="n">${inch(x[8])}</td><td class="n">${inch(drainOf(x[0]))}</td><td class="n${vs>15?' wn':''}">${f1(vs)}</td><td class="n${vd>20?' wn':''}">${f1(vd)}</td></tr>`}).join('')+'</tbody>';
+  $('idTbl').innerHTML='<thead><tr><th class="n">Nominal size, in.</th>'+SIZES.map(s=>`<th class="n">${inch(s)}</th>`).join('')+'</tr></thead><tbody><tr><td class="n">DN</td>'+SIZES.map(s=>`<td class="n">${PIPE[s][0]}</td>`).join('')+'</tr><tr><td class="n">ID, in.</td>'+SIZES.map(s=>`<td class="n">${PIPE[s][1].toFixed(3)}</td>`).join('')+'</tr><tr><td class="n">ID, mm</td>'+SIZES.map(s=>`<td class="n">${f1(PIPE[s][1]*25.4)}</td>`).join('')+'</tr></tbody>';
+}
+
+/* ---------- tabs ---------- */
+const TABS={calc:'calcSheet',sched:'schedSheet',db:'dbSheet'}, TABBTN={calc:'tabCalc',sched:'tabSched',db:'tabDb'};
+let framed=false;
+function setTab(tb){
+  if(!TABS[tb]) tb='calc'; tab=tb;
+  Object.entries(TABS).forEach(([k,id])=>$(id).hidden=k!==tb);
+  Object.entries(TABBTN).forEach(([k,id])=>$(id).setAttribute('aria-selected',String(k===tb)));
+  $('wrap').classList.toggle('wide',tb==='sched');
+  $('pageStyle').textContent=tb==='sched'?'@page{size:A4 landscape;margin:8mm}':'';
+  $('hint').textContent={calc:'Pick the pump rating; the sheet re-sizes as you type. Inputs are kept in this browser.',sched:'Every pump tag on one schedule. Click a tag to open its calculation sheet.',db:'NFPA 20 minimum pipe sizes by rated capacity. Click a row to apply it to the open pump.'}[tb];
+  try{localStorage.setItem(LS_TAB,tb)}catch(e){}
+}
+
+/* ---------- events ---------- */
+let tt; function toast(t){$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2600)}
+function onChange(e){
+  render(); save();
+}
+document.addEventListener('input',e=>{if(FIELDS.includes(e.target.id))onChange(e)});
+document.addEventListener('change',e=>{if(FIELDS.includes(e.target.id))onChange(e)});
+
+/* logo (kept in this browser) */
+function applyLogo(src){
+  document.querySelectorAll('img.logo').forEach(img=>{
+    img.src=src||window.SizeCalcBrand.src;
+    img.alt=src?'Company logo':'Engineering Tools';
+    img.hidden=false;
+  });
+  document.querySelectorAll('.co-txt').forEach(field=>field.hidden=!!src);
+  document.querySelectorAll('.lg-rm').forEach(button=>button.hidden=!src);
+  document.querySelectorAll('.lg-up').forEach(button=>button.textContent='Change report logo');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.lg-up')) $('logoFile').click();
+  if(e.target.closest('.lg-rm')){try{localStorage.removeItem(LS_LOGO)}catch(_){} applyLogo(null); toast('Engineering Tools report logo restored');}
+});
+$('logoFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{const img=new Image();img.onload=()=>{
+      const k=Math.min(1,900/img.width,360/img.height), c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const url=c.toDataURL('image/png'); applyLogo(url);
+      try{localStorage.setItem(LS_LOGO,url)}catch(_){toast('Logo shown, but this browser could not keep it for next time.');return}
+      toast('Logo added');};
+    img.onerror=()=>toast('That file could not be read as an image. Use PNG, JPG, SVG or WebP.');
+    img.src=rd.result;};
+  rd.readAsDataURL(f);
+});
+applyLogo(null);
+try{const lg=localStorage.getItem(LS_LOGO); if(lg) applyLogo(lg);}catch(_){}
+
+/* ---------- export to PDF ---------- */
+async function deliver(blob,name){
+  let dl=null; try{ if(window.claude&&window.claude.use) dl=await window.claude.use('downloads'); }catch(_){}
+  if(dl){ try{await dl.save({filename:name,data:blob}); toast('PDF saved');}catch(err){ toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here. Open the downloaded .html file to export.'); } return; }
+  if(!framed){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('PDF downloaded'); return; }
+  toast('PDF export is not available in this view. Open the downloaded .html file to export.');
+}
+const PG={calc:{w:210,h:297,m:9,fmt:'a4',o:'portrait'},sched:{w:297,h:210,m:8,fmt:'a4',o:'landscape'},db:{w:210,h:297,m:9,fmt:'a4',o:'portrait'}};
+async function capture(el,pg,r){
+  const cw=pg.w-2*pg.m, W=Math.round(cw/25.4*96);
+  const sc=Math.min(4,Math.floor(30000/W));
+  return window.html2canvas(el,{scale:sc,backgroundColor:'#FFFFFF',useCORS:true,windowWidth:W,logging:false,
+    onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');
+      doc.documentElement.setAttribute('data-theme','light');
+      doc.querySelectorAll('style').forEach(s=>{s.textContent=s.textContent.replace(/@media print\s*\{/g,'@media all{')});
+      const sch=doc.getElementById('schem'); if(sch&&r) drawSchem(sch,r,LIGHT);
+      doc.querySelectorAll('input:not([type=file]):not([type=hidden]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv '+(f.className||'');sp.hidden=f.hidden;
+        sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(f.value||'');f.replaceWith(sp)});
+      const st=doc.createElement('style'); st.textContent=`.pdfv{display:block;min-height:1.25em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f .pdfv{border-bottom:1px solid #cfd5de;font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif;color:#344B70}.tb-meta .pdfv{font:500 8.4pt "IBM Plex Mono",Consolas,monospace}.tb-meta .pdfv.txt{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-f .pdfv{font:500 8.6pt "IBM Plex Sans","Segoe UI",Arial,sans-serif}.tb-co .pdfv{font:700 15pt "IBM Plex Mono",Consolas,monospace;letter-spacing:.04em}.tagrow .pdfv{flex:1}[hidden]{display:none!important}*{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}html,body{width:${W}px!important;margin:0!important;padding:0!important;background:#FFFFFF!important}.wrap{max-width:none!important;padding:0!important}`; doc.head.appendChild(st);
+    }});
+}
+function addCanvas(pdf,canvas,pg,first,fit){
+  const cw=pg.w-2*pg.m, ch=pg.h-2*pg.m, pxPerMm=canvas.width/cw, sliceH=Math.floor(ch*pxPerMm);
+  if(fit&&canvas.height>sliceH&&canvas.height<=sliceH*1.25){
+    const k=sliceH/canvas.height, w=cw*k; if(!first) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(canvas,'PNG',pg.m+(cw-w)/2,pg.m,w,ch,undefined,'FAST'); return; }
+  for(let y=0,i=0;y<canvas.height;y+=sliceH,i++){
+    const h=Math.min(sliceH,canvas.height-y), c=document.createElement('canvas'); c.width=canvas.width; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#FFFFFF'; g.fillRect(0,0,c.width,h); g.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+    if(!(first&&i===0)) pdf.addPage(pg.fmt,pg.o);
+    pdf.addImage(c,'PNG',pg.m,pg.m,cw,h/pxPerMm,undefined,'FAST');
+  }
+}
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const docBase=fb=>(($('t_doc').value||'').trim()||fb);
+const safeName=s=>s.replace(/[^\w.-]+/g,'_')+'.pdf';
+async function runExport(btn,job){
+  if(btn.disabled) return; const lbl=btn.textContent; document.querySelectorAll('#btnPdf,#btnAllPdf').forEach(b=>b.disabled=true); btn.textContent='Preparing PDF…';
+  try{ if(!window.html2canvas||!window.jspdf?.jsPDF) throw new Error('PDF libraries unavailable'); if(document.fonts&&document.fonts.ready) await document.fonts.ready; await job(m=>btn.textContent=m); }
+  catch(err){ toast('The PDF tools could not be loaded. Reload Engineering Tools and try again.'); }
+  finally{ document.querySelectorAll('#btnPdf,#btnAllPdf').forEach(b=>b.disabled=false); btn.textContent=lbl; }
+}
+function exportPdf(){
+  return runExport($('btnPdf'),async()=>{
+    const pg=PG[tab]||PG.calc, r=compute(read(CIRC));
+    const canvas=await capture($(TABS[tab]),pg,r);
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:pg.o,unit:'mm',format:pg.fmt,compress:true});
+    addCanvas(pdf,canvas,pg,true,tab==='calc');
+    await deliver(pdf.output('blob'),safeName(tab==='db'?docBase('Fire-Pump-NFPA20-Table'):tab==='sched'?docBase('Fire-Pump-Schedule'):docBase('Fire-Pump-Pipe-Sizing')+'_'+((($('tag').value||'').trim())||'pump')));
+  });
+}
+function exportAll(){
+  return runExport($('btnAllPdf'),async prog=>{
+    const keepId=curId, keepTab=tab;
+    const {jsPDF}=window.jspdf; const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+    try{
+      const total=circuits.length+1;
+      prog(`Page 1 of ${total}…`); setTab('sched'); render(); await tick();
+      addCanvas(pdf,await capture($('schedSheet'),PG.sched),PG.sched,true);
+      setTab('calc');
+      for(let i=0;i<circuits.length;i++){
+        prog(`Page ${i+2} of ${total}…`); openCircuit(circuits[i].id); await tick();
+        addCanvas(pdf,await capture($('calcSheet'),PG.calc,compute(read(CIRC))),PG.calc,false,true);
+      }
+    } finally { openCircuit(keepId); setTab(keepTab); }
+    await deliver(pdf.output('blob'),safeName(docBase('Fire-Pump-Pipe-Sizing')+'_Full-Report'));
+  });
+}
+$('btnPdf').onclick=exportPdf;
+$('btnAllPdf').onclick=exportAll;
+$('btnReset').onclick=()=>{const keep=$('tag').value; load({...pickK(EXAMPLE,CIRC),tag:keep});render();save();toast('Example values restored for this pump')};
+$('schedTbl').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){removeCircuit(d.dataset.del);return}const o=e.target.closest('[data-open]');if(o){openCircuit(o.dataset.open);setTab('calc')}});
+$('nfTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-gpm]'); if(!tr) return; $('mode').value='direct'; $('gpm').value=tr.dataset.gpm; $('ssel').value='auto'; $('dsel').value='auto'; render(); save(); toast(`${f0(+tr.dataset.gpm)} gpm applied to ${$('tag').value||'this pump'}`);});
+$('tagSel').addEventListener('change',e=>{closeTagEd();openCircuit(e.target.value)});
+$('btnNew').onclick=()=>openTagEd('new');
+$('btnRen').onclick=()=>openTagEd('rename');
+$('tagOk').onclick=commitTag; $('tagCancel').onclick=closeTagEd;
+$('tagEdit').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commitTag()} if(e.key==='Escape'){e.preventDefault();closeTagEd()}});
+Object.entries(TABBTN).forEach(([k,id])=>$(id).onclick=()=>setTab(k));
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print()}
+function applyTheme(m){
+  if(m==='light'||m==='dark') document.documentElement.setAttribute('data-theme',m); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));
+}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS_TH,b.dataset.themeSet);render()});
+try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>render())}catch(e){}
+{const th=store.get(LS_TH); if(th&&th!=='auto') applyTheme(th);}
+
+/* ---------- start ---------- */
+{
+  $('gpm').innerHTML=NF.map(x=>`<option value="${x[0]}">${f0(x[0])} gpm · ${m3h(x[0])} m³/h</option>`).join('');
+  const blank='<option value="auto"></option>'+SIZES.map(s=>`<option value="${s}"></option>`).join(''); $('ssel').innerHTML=blank; $('dsel').innerHTML=blank;
+  const savedT=store.get(LS_T)||{}, saved=store.get(LS_C);
+  load({...EXAMPLE,...savedT});
+  if(saved&&Array.isArray(saved.list)&&saved.list.length&&saved.list.every(c=>c&&c.id&&c.v)){
+    circuits=saved.list; curId=circuits.some(c=>c.id===saved.cur)?saved.cur:circuits[0].id;
+    load({...pickK(EXAMPLE,CIRC),...curC().v});
+  } else { circuits=[{id:uid(),v:pickK(EXAMPLE,CIRC)}]; curId=circuits[0].id; }
+  render(); save();
+  let tb0='calc'; try{tb0=localStorage.getItem(LS_TAB)||'calc'}catch(e){}
+  setTab(tb0);
+}
+
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body></html>

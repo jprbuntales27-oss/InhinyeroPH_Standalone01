@@ -1,0 +1,1861 @@
+<!doctype html><html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-iph data-theme="light"><head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script><script src="../assets/11.js"></script>
+<script>window.IPH_TOOL={"id": "fa", "name": "Fire Alarm Battery Sizing & Voltage Drop", "slug": "fire-alarm-battery-sizing", "categoryName": "Fire Protection"};</script>
+<script src="../assets/2.js"></script>
+<script src="../assets/6.js"></script>
+<script src="../assets/8.js"></script>
+<script src="../assets/20.js"></script>
+<script src="../assets/23.js"></script>
+<script src="../assets/22.js"></script>
+<script src="../assets/19.js"></script>
+<script src="../assets/21.js"></script>
+<script>if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="../assets/21.js";</script>
+<meta charset="utf-8">
+<script id="iph-logo-default" type="application/json">{"filename":"fire-alarm-battery-sizing.html"}</script><script>{const entry=document.getElementById("iph-logo-default");entry.textContent=JSON.stringify({...JSON.parse(entry.textContent),...window.SizeCalcBrand});}</script>
+
+<script id="iph-template" type="text/plain"></script>
+<script id="iph-brand-code">
+/* The embedded image is the starting logo for this calculator. Inside the
+   IPH Electrical Engineering Tools suite the starting logo follows the suite
+   logo; each sheet's own project controls still own an uploaded logo. */
+const IPHBrand = (() => {
+  const defaults = JSON.parse(document.getElementById('iph-logo-default').textContent);
+  const host = (() => { try { return (window.parent !== window && window.parent.IPH_SUITE) || null; } catch (e) { return null; } })();
+  const base = () => { const l = host && host.getLogo(); return l && l.src ? l : defaults; };
+  let currentSource = base().src;
+
+  function use(source) {
+    const start = base().src;
+    currentSource = typeof source === 'string' && source.startsWith('data:image/')
+      ? source : start;
+    document.documentElement.classList.toggle('iph-custom-logo', currentSource !== start);
+    return currentSource;
+  }
+
+  /* Build from the clean worksheet so generated tables and event handlers
+     are created exactly once when a colleague opens the downloaded copy. */
+  async function downloadCopy() {
+    const picture = new Image();
+    picture.src = currentSource;
+    await picture.decode();
+    const settings = JSON.stringify({
+      src: currentSource,
+      width: picture.naturalWidth,
+      height: picture.naturalHeight,
+      filename: defaults.filename
+    });
+    const packed = document.getElementById('iph-template').textContent.trim();
+    if (!packed) throw new Error('no template');
+    const binary = atob(packed);
+    const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
+    let source = new TextDecoder().decode(bytes);
+    function fillScript(id, type, contents) {
+      const open = '<script id="' + id + '" type="' + type + '">';
+      const close = '</' + 'script>';
+      source = source.replace(open + close, () => open + contents + close);
+    }
+    fillScript('iph-logo-default', 'application/json', settings);
+    fillScript('iph-template', 'text/plain', packed);
+    const url = URL.createObjectURL(new Blob([source], {type: 'text/html;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = defaults.filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-iph-choose], [data-iph-copy]');
+    if (!trigger) return;
+    if (trigger.hasAttribute('data-iph-choose')) {
+      document.getElementById(trigger.dataset.iphChoose).click();
+      return;
+    }
+    downloadCopy().catch(() => window.alert('The calculator copy could not be saved. Please try again.'));
+  });
+
+  return Object.freeze({
+    get src() { return base().src; },
+    get ratio() { const l = base(); return l.width / l.height; },
+    get width() { return base().width; },
+    get height() { return base().height; },
+    use
+  });
+})();
+
+</script>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#FFFFFF;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>.load thead th,.libt th,.field label{text-transform:none!important}</style><link rel="stylesheet" href="../assets/16.css">
+<link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><div class="iph-shell-header" role="banner"><a class="iph-brand" href="../index.html" aria-label="Engineering Tools tool directory"><img src="../assets/4.png" alt="InhinyeroPH"></a><div class="iph-tool-label">Fire Alarm Battery Sizing &amp; Voltage Drop</div><div class="iph-shell-actions"><a class="iph-back" href="../index.html">← All tools</a><details class="sc-logo-menu"><summary>Logo</summary><div class="sc-logo-panel"><strong>Tool header logo</strong><label>Choose a PNG, JPEG or WebP<input type="file" data-sc-logo-file accept="image/png,image/jpeg,image/webp"></label><button type="button" data-sc-logo-reset>Restore Engineering Tools logo</button><p role="status" data-sc-logo-status></p></div></details><button class="iph-theme" type="button" aria-label="Switch color theme">◐</button></div></div>
+<link rel="icon" type="image/png" href="../assets/4.png"><title>Fire Alarm Battery Sizing &amp; Voltage Drop | Engineering Tools</title>
+<script id="theme-early">(function(){var t=null;try{t=localStorage.getItem("calc-theme");}catch(e){}if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);})();</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<style>
+/* Layout: IPH calc-sheet title block, then panel inputs, 20-row load schedule with a device library, then the "Calculation in Total Sheet" summary. */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#344B70; --muted:#657082; --line:#E5E7EB; --line-soft:#E8ECF1;
+  --bar:#141A22; --bar-ink:#FFFFFF;
+  --brand:#344B70; --accent:#344B70; --accent-soft:#DCE8F8; --input:#F8F7F4; --input-line:#E5E7EB; --blue:#344B70;
+  --ok:#17784A; --ok-soft:#E3F4EB; --warn:#9A5A00; --warn-soft:#FDF1DE; --bad:#B42318; --bad-soft:#FBE9E7;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#E5E9EF; --muted:#9AA4B2; --line:#E5E7EB; --line-soft:#222A34;
+  --bar:#05080C; --bar-ink:#E5E9EF;
+  --brand:#344B70; --accent:#344B70; --accent-soft:#3A1E1B; --input:#3A3416; --input-line:#6A5C24; --blue:#344B70;
+  --ok:#52C893; --ok-soft:#14301F; --warn:#E5A645; --warn-soft:#33270F; --bad:#F07A6A; --bad-soft:#3A1E1B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141A; --surface:#181E26; --ink:#E5E9EF; --muted:#9AA4B2; --line:#2B3440; --line-soft:#222A34;
+  --bar:#05080C; --bar-ink:#E5E9EF;
+  --brand:#E0995E; --accent:#F07A6A; --accent-soft:#3A1E1B; --input:#3A3416; --input-line:#6A5C24; --blue:#7FA2FF;
+  --ok:#52C893; --ok-soft:#14301F; --warn:#E5A645; --warn-soft:#33270F; --bad:#F07A6A; --bad-soft:#3A1E1B; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-size:26px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:15px;font-weight:600;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+h2 .ref{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--accent);letter-spacing:.06em}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* IPH title block */
+.tb{border:1.5px solid var(--ink);background:var(--surface)}
+.tb-top{display:grid;grid-template-columns:22% minmax(0,1fr) 28%}
+.tb-logo.tb-brand{flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;min-width:0;min-height:90px;position:relative}
+.tb-logo.tb-brand.has{padding:6px}
+.tb-brand img{display:block;width:100%;height:118px;max-height:118px;object-fit:contain}
+.tb-brand.has .logo-ctl{position:absolute;right:4px;bottom:4px;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px;opacity:0}
+.tb-brand.has:hover .logo-ctl,.tb-brand.has:focus-within .logo-ctl{opacity:1}
+@media (hover:none){.tb-brand.has .logo-ctl{opacity:1}}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.logo-btn{font-size:11.5px;font-weight:500;border:1px dashed var(--muted);border-radius:5px;padding:4px 8px;color:var(--muted);background:transparent;cursor:pointer}
+.tb-brand.has .logo-btn{border-color:transparent;padding:1px 6px;font-size:11px}
+.logo-btn:hover{color:var(--ink);border-color:var(--ink)}
+.logo-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.tb-logo{display:flex;align-items:center;padding:14px 18px;border-right:1px solid var(--ink);font-weight:700;font-size:20px;letter-spacing:.02em}
+.tb-title{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:14px 18px;border-right:1px solid var(--ink);min-width:0}
+.tb-title .eyebrow{color:var(--brand);font-weight:600;letter-spacing:.08em}
+.tb-meta{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.tb-meta label,.tb-meta .mv{border-bottom:1px solid var(--line);display:flex;align-items:center;min-height:30px}
+.tb-meta label{padding:0 10px;font-size:12.5px;border-right:1px solid var(--line);white-space:nowrap}
+.tb-meta .mv:nth-last-child(1),.tb-meta label:nth-last-child(2){border-bottom:0}
+.tb-meta input{border:0;border-radius:0;background:transparent;padding:5px 10px;font-family:var(--mono);font-size:12.5px;font-weight:500}
+.tb-meta input::placeholder{color:var(--muted);font-weight:400}
+.tb-bot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.tb-bot .cell{padding:8px 12px 6px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.tb-bot .cell:last-child{border-right:0}
+.tb-bot label{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tb-bot input{border:0;border-radius:0;background:transparent;padding:2px 0;font-weight:500}
+.tb input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:760px){
+  .tb-top{grid-template-columns:1fr}
+  .tb-logo,.tb-title{border-right:0;border-bottom:1px solid var(--ink)}
+  .tb-bot{grid-template-columns:1fr 1fr}
+  .tb-bot .cell:nth-child(2){border-right:0}
+  .tb-bot .cell:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.field .hint{font-size:12px;color:var(--muted)}
+input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:7px 9px;width:100%;min-width:0}
+input.in{background:var(--input);border-color:var(--input-line)}
+input.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+input.err{border-color:var(--bad)}
+
+.note{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.badge{display:inline-flex;align-items:center;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
+
+/* load schedule */
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table.load{border-collapse:collapse;width:100%;min-width:780px}
+.load th,.load td{padding:0;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.load thead th{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+.load thead th.r{text-align:right}
+.load thead .grp th{text-align:center;padding:6px 8px;border-bottom:1px solid var(--line-soft)}
+.load td.no{width:40px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.load td input{border:0;border-radius:0;background:transparent;padding:8px}
+.load td input.in{background:var(--input)}
+.load td.dev{min-width:250px}
+.load td.qty{width:70px}
+.load td.cur{width:115px}
+.load td.tot{width:115px;text-align:right;padding:0 10px;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px}
+.load td.tot.zero{color:var(--muted)}
+.load td.rm{width:40px;text-align:center}
+.load td.rm button{border:0;background:transparent;color:var(--muted);font-size:17px;line-height:1;padding:4px 8px}
+.load td.rm button:hover{color:var(--bad)}
+.empty{padding:22px 12px;text-align:center;color:var(--muted);font-size:13px}
+.addrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+button.add{border-style:dashed;border-color:var(--muted);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pdfnote{font-size:12px;color:var(--muted)}
+.load tfoot td{padding:10px;font-weight:600;border-top:2px solid var(--ink);border-bottom:0}
+.load tfoot td.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* summary sheet */
+.sheetbox{overflow-x:auto}
+.n16{min-width:640px;border:1.5px solid var(--ink);background:var(--surface)}
+.n16-head{display:grid;grid-template-columns:34% 66%;border-bottom:1.5px solid var(--ink)}
+.n16-head .meta{padding:10px 12px;border-right:1.5px solid var(--ink);font-size:12.5px;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.n16-head .meta span{color:var(--muted)}
+.n16-head .meta b{font-weight:600}
+.n16-head .ttl{display:flex;flex-direction:column}
+.n16-head h3{font-size:21px;font-weight:700;text-align:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.n16-head p{margin:0;padding:4px 10px;font-size:12.5px;border-bottom:1px solid var(--line)}
+.n16-head p:last-child{border-bottom:0}
+.n16-head p mark{background:var(--input);color:var(--ink);padding:0 3px;font-weight:600}
+.n16-sub{text-align:center;font-weight:600;font-size:15px;padding:8px;border-bottom:1.5px solid var(--ink)}
+table.sum{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.sum td,.sum th{border:1px solid var(--line);padding:6px 10px;font-size:13.5px}
+.sum th{text-align:left;font-weight:600}
+.sum td.blank{border-left:0;border-right:0}
+.sum .bar{background:var(--bar);color:var(--bar-ink);text-align:center;font-weight:600}
+.sum .yel{background:var(--input);text-align:center;padding:2px}
+.sum .yel input{background:transparent;border:0;text-align:center;font-family:var(--mono);font-weight:600;padding:4px;width:5.5em}
+.sum .yel .u{font-weight:600}
+.sum .v{text-align:right;font-family:var(--mono);white-space:nowrap}
+.sum .vc{text-align:center;font-family:var(--mono)}
+.sum .op{text-align:center;width:34px;color:var(--muted)}
+.sum .r{text-align:right;font-weight:600}
+.sum .grand td{border-top:1.5px solid var(--ink)}
+.sum .grand .v{color:var(--blue);font-size:17px;font-weight:700}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) 34%;border-top:1.5px solid var(--ink)}
+.rec span{padding:8px 12px;font-weight:600}
+.rec span:first-child{text-align:right;border-right:1px solid var(--line)}
+.rec #s-batt{text-align:center;color:var(--accent);font-weight:700;font-size:15px}
+.sizes{font-size:12px;color:var(--muted);padding:6px 12px;border-top:1px solid var(--line)}
+
+/* sheet tabs */
+.tabs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;border-bottom:1.5px solid var(--ink);padding-top:2px}
+.tab{display:flex;align-items:stretch;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;background:var(--bg);margin-bottom:-1.5px;max-width:100%}
+.tab.on{background:var(--surface);border-color:var(--ink);border-bottom:1.5px solid var(--surface)}
+.tab button{border:0;background:transparent;border-radius:6px 6px 0 0}
+.tab [role=tab]{display:flex;align-items:center;gap:8px;padding:9px 6px 9px 12px;font-weight:600;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.tab:not(:has(.tabx)) [role=tab]{padding-right:14px}
+.tab.on [role=tab]{color:var(--ink)}
+.tk{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.06em;padding:1px 5px;border-radius:3px;background:var(--line-soft);color:var(--muted)}
+.tab.on .tk{background:var(--accent-soft);color:var(--accent)}
+.tabx{padding:0 9px 0 4px;font-size:16px;line-height:1;color:var(--muted)}
+.tabx:hover{color:var(--bad)}
+.addwrap{position:relative;margin:0 0 4px 6px}
+.tabadd{border-style:dashed;border-color:var(--muted);font-weight:600;padding:6px 12px}
+.menu{position:absolute;left:0;top:calc(100% + 6px);z-index:15;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;display:flex;flex-direction:column;min-width:260px}
+@media (max-width:520px){.menu{left:auto;right:0}}
+.menu button{border:0;background:transparent;text-align:left;display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:6px}
+.menu button:hover,.menu button:focus-visible{background:var(--bg)}
+.menu b{font-size:13.5px}
+.menu span{font-size:12px;color:var(--muted);font-weight:400}
+.pane{display:flex;flex-direction:column;gap:22px}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:7px 9px;width:100%;min-width:0}
+select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.load td .ro{display:block;text-align:right;padding:8px;font-family:var(--mono);color:var(--muted);font-size:13px}
+.load td .ro small{font-family:var(--sans);font-size:11px}
+.load td.tot.low{color:var(--bad);font-weight:600}
+.load.vd td.cur{width:130px}
+table.vdsum{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.vdsum th,.vdsum td{border:1px solid var(--line);padding:8px 10px;font-size:13.5px;text-align:left}
+.vdsum thead th{background:var(--bar);color:var(--bar-ink);font-size:11.5px;font-weight:600;letter-spacing:.04em}
+.vdsum tbody th{font-weight:600}
+.vdsum .v{text-align:right;font-family:var(--mono)}
+.vdsum .strong{font-weight:700}
+.vdsum .over{color:var(--bad);font-weight:700}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+/* grouped device picker */
+.load td select.devsel{border:0;border-radius:0;background:transparent;padding:8px 6px;width:100%;font-size:13.5px;cursor:pointer}
+.load td select.devsel:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.freedev{display:flex;align-items:center}
+.freedev input{flex:1}
+.tolist{border:0;background:transparent;color:var(--blue);font-size:12px;font-weight:600;padding:4px 8px;white-space:nowrap}
+.libt tr.grp td{background:var(--bg);font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);padding:9px 12px 6px;border-bottom:1px solid var(--line)}
+.libt tr.grp span{font-family:var(--mono);font-weight:500;color:var(--muted);margin-left:6px}
+/* device library */
+.lib{align-items:center}
+.libbox{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:100%;max-width:980px;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.lib-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.lib-head b{font-size:16px;margin-right:10px}
+.lib-head .muted{font-size:12.5px}
+.lib-form{display:flex;flex-direction:column;gap:10px;padding:14px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.lf-t{font-size:13.5px}
+.lf-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:700px){.lf-grid{grid-template-columns:1fr 1fr}.lf-grid .wide{grid-column:1/-1}}
+.lib-err{font-size:12.5px;color:var(--bad);font-weight:500}
+.lib-form .actions{align-items:center}
+.lib-form .hint{font-size:12px;color:var(--muted)}
+.lib-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.lib-tools input{flex:1 1 220px;width:auto}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--line);padding:6px 11px;font-size:12.5px;background:var(--surface)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.lib-list{overflow:auto;flex:1;min-height:0}
+table.libt{border-collapse:collapse;width:100%;min-width:660px;font-size:13px}
+.libt th{position:sticky;top:0;background:var(--bg);text-align:left;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);z-index:1}
+.libt td{padding:6px 12px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.libt .v{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.libt .sec{color:var(--muted);font-size:12px;white-space:nowrap}
+.libt .mdl{font-weight:500}
+.libt tr.mine td{background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.libt .act{white-space:nowrap;text-align:right;display:flex;gap:6px;justify-content:flex-end}
+.libt .act button{padding:4px 9px;font-size:12px}
+.libt .act .del{color:var(--muted)}
+.libt .act .del:hover{color:var(--bad);border-color:var(--bad)}
+.libt .none{text-align:center;color:var(--muted);padding:22px}
+.grid.cond{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+/* PDF preview */
+.pv{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bar) 72%,transparent);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));gap:10px}
+.pv-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-width:900px;width:100%;margin:0 auto}
+.pv-bar b{font-size:14px}
+.pv-body{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;min-height:0}
+.pv-body canvas{background:#FFFFFF;box-shadow:0 6px 30px rgba(0,0,0,.35);max-width:100%;height:auto}
+.pv-msg{background:var(--surface);color:var(--ink);border-radius:8px;padding:18px;max-width:420px;text-align:center}
+.foot{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);padding:8px 14px;border-radius:6px;font-size:13px;z-index:5}
+@media print{body{background:#FFFFFF}.actions,.toast,.lib{display:none!important}.panel{break-inside:avoid}}
+
+/* IPH Engineering • screen, report preview and print */
+:root {
+  --iph-slate: #344B70;
+  --iph-gold: #344B70;
+  --iph-white: #FFFFFF;
+  --iph-fog: #F8F7F4;
+  --iph-graphite: #344B70;
+  --iph-steel: #657082;
+  --iph-soft: #DCE8F8;
+  --iph-line: #E5E7EB;
+  --iph-page: var(--iph-fog);
+  --iph-surface: var(--iph-white);
+  --iph-field: var(--iph-white);
+  --iph-text: var(--iph-graphite);
+  --iph-muted: var(--iph-steel);
+  --iph-small: #596579;
+  --iph-border: var(--iph-line);
+  --iph-rule: var(--iph-slate);
+  --iph-highlight: var(--iph-soft);
+  --iph-tint: var(--iph-fog);
+  --iph-link: var(--iph-slate);
+}
+@media screen {
+  :root[data-mode="dark"], :root[data-theme="dark"]:not([data-mode="light"]) {
+    --iph-page: #192128;
+    --iph-surface: var(--iph-graphite);
+    --iph-field: #28333D;
+    --iph-text: var(--iph-fog);
+    --iph-muted: #BCC5CC;
+    --iph-small: #CCD3D9;
+    --iph-border: #495865;
+    --iph-rule: var(--iph-steel);
+    --iph-highlight: #1B3550;
+    --iph-tint: #2B3741;
+    --iph-link: var(--iph-soft);
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-mode="light"]) {
+    --iph-page: #192128;
+    --iph-surface: var(--iph-graphite);
+    --iph-field: #28333D;
+    --iph-text: var(--iph-fog);
+    --iph-muted: #BCC5CC;
+    --iph-small: #CCD3D9;
+    --iph-border: #495865;
+    --iph-rule: var(--iph-steel);
+    --iph-highlight: #1B3550;
+    --iph-tint: #2B3741;
+    --iph-link: var(--iph-soft);
+  }
+}
+@media screen {
+  html[data-iph] body { background-color: var(--iph-page); color: var(--iph-text); }
+}
+html[data-iph] :focus-visible { outline-color: var(--iph-gold); }
+html[data-iph] .iph-save-copy {
+  appearance: none; font: inherit; font-size: 10.5px; font-weight: 600;
+  border: 0; background: transparent; color: var(--iph-link);
+  padding: 3px 5px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+html:not(.iph-custom-logo) .iph-save-copy { display: none !important; }
+.iph-logo-edit { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
+html[data-iph] :is(img.logo,#logoImg,#logo-img,.dh-logo img,.iph-top-logo) {
+  object-fit: contain; object-position: center; box-sizing: border-box;
+  background-color: #FFFFFF; margin-inline: auto; border-radius: 3px;
+}
+html[data-iph] :is(.tb-co,#logoCell,.tb-brand,.dh-logo) { align-items: center; }
+html[data-iph] :is(.tb-co,.tb-brand,.dh-logo,#logoCell) .logo-ctl { justify-content: center; }
+html[data-iph] :is(.lg-up,#logo-pick,#logoBtn,#logoUp,.filebtn.iph-pick,[data-act="logoPick"],.dh-up,[data-iph-top-choose]) {
+  color: var(--iph-link); background: var(--iph-surface);
+  border: 1px solid var(--iph-border); border-radius: 5px;
+  font: inherit; font-size: 11px; font-weight: 600; line-height: 1.4; letter-spacing:normal;
+  min-height: 24px; padding: 3px 9px; cursor: pointer; text-transform: none;
+}
+html[data-iph] :is(.lg-up,#logo-pick,#logoBtn,#logoUp,.filebtn.iph-pick,[data-act="logoPick"],.dh-up,[data-iph-top-choose]):hover {
+  border-color: var(--iph-gold); background: var(--iph-highlight);
+}
+html[data-iph] :is(.btn.primary,button.pri,button.primary) {
+  background: var(--iph-gold); border-color: var(--iph-gold); color: var(--iph-graphite);
+}
+@media print {
+  html[data-iph] .iph-save-copy, .iph-logo-edit, .iph-top-brand,
+  .logo-ctl, .logobtns, .tb-acts, #logoBtn, #logoDel, #logoUp, #logoRemove, .dh-up { display: none !important; }
+  html[data-iph] body { background-color: white; }
+  html[data-iph] :is(.sec-head,.card-h,.sh-section,.sec-h) { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+
+html[data-iph] {
+  --accent: var(--iph-gold) !important;
+  --accent-soft: var(--iph-highlight) !important;
+  --bar: var(--iph-slate) !important;
+  --bar-ink: var(--iph-white) !important;
+  --bg: var(--iph-page) !important;
+  --blue: var(--iph-link) !important;
+  --brand: var(--iph-link) !important;
+  --ink: var(--iph-text) !important;
+  --input: var(--iph-field) !important;
+  --input-line: var(--iph-border) !important;
+  --line: var(--iph-border) !important;
+  --line-soft: var(--iph-border) !important;
+  --muted: var(--iph-muted) !important;
+  --surface: var(--iph-surface) !important;
+}
+html[data-iph] .tb { border-top: 3px solid var(--iph-gold); }
+html[data-iph] .tb-brand.has .logo-ctl { position:static; opacity:1; background:transparent; border:0; }
+html[data-iph] .tb-brand img { width:100%; height:82px; max-height:82px; }
+html[data-iph] .tab.on { background:var(--iph-slate); border-color:var(--iph-slate); }
+html[data-iph] .tab.on :is([role=tab], .tabx) { color:white; }
+html[data-iph] .tab.on .tk { background:var(--iph-gold); color:var(--iph-graphite); }
+html[data-iph] .panel > h2 { border-left:4px solid var(--iph-gold); background:var(--iph-slate); color:white; padding:8px 12px; }
+html[data-iph] .panel > h2 .ref { color:var(--iph-soft); }
+html[data-iph] .rec { background:var(--iph-highlight); }
+html[data-iph] .rec #s-batt { color:var(--iph-text); }
+html[data-iph] .load thead th { color:var(--iph-small); }
+html[data-iph] .load thead .grp th { background:var(--iph-tint); }
+@media print { .tb-brand .logo-ctl { display:none !important; } }
+
+</style>
+
+<div class="wrap">
+  <div class="themebar"><button type="button" id="themeToggle" role="switch" aria-checked="true" aria-label="Light mode" title="Switch between dark and light"><span class="tt-l tt-dark" aria-hidden="true">Dark</span><span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span><span class="tt-l tt-light" aria-hidden="true">Light</span></button></div>
+  <header class="tb" aria-label="Calculation sheet title block">
+    <div class="tb-top">
+      <div class="tb-logo tb-brand" id="tb-brand">
+        <span id="logo-text">InhinyeroPH</span>
+        <img id="logo-img" alt="Company logo" hidden>
+        <div class="logo-ctl">
+          <label class="logo-btn" for="logo-file" id="logo-pick" tabindex="0">Upload logo</label>
+          <button type="button" id="logo-rm" class="logo-btn" hidden>Reset logo</button><button type="button" class="iph-save-copy noprint screen-only" data-iph-copy title="Download a calculator template with this logo. Use the project controls to save your calculation data." data-iph-output-hidden="true">Save logo in HTML</button>
+        </div>
+        <input id="logo-file" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="vh">
+      </div>
+      <div class="tb-title">
+        <span class="eyebrow" id="tb-eyebrow">Calculation sheet · Fire alarm secondary power</span>
+        <h1 id="tb-title">Battery Sizing</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="h-proj">Project No.</label><div class="mv"><input id="h-proj" type="text" placeholder="PRJ-xxxx"></div>
+        <label for="h-doc">Doc. No.</label><div class="mv"><input id="h-doc" type="text" placeholder="CALC-E-xxx-xxx"></div>
+        <label for="h-rev">Revision</label><div class="mv"><input id="h-rev" type="text" value="A"></div>
+        <label for="h-date">Date</label><div class="mv"><input id="h-date" type="date"></div>
+        <label for="h-status">Status</label><div class="mv"><input id="h-status" type="text" value="Issued for Review"></div>
+      </div>
+    </div>
+    <div class="tb-bot">
+      <div class="cell"><label for="h-prep">Prepared</label><input id="h-prep" type="text" value="JRB"></div>
+      <div class="cell"><label for="h-chk">Checked</label><input id="h-chk" type="text"></div>
+      <div class="cell"><label for="h-apr">Approved</label><input id="h-apr" type="text"></div>
+      <div class="cell"><label for="h-disc">Discipline</label><input id="h-disc" type="text" value="Electrical"></div>
+    </div>
+  </header>
+  <div class="toolbar">
+    <span class="eyebrow">Fire alarm calculations · <span id="sheet-count">2 sheets</span></span>
+    <div class="actions">
+      <button id="btn-preview" class="primary" type="button" disabled>Preview PDF</button>
+      <button id="btn-pdf" type="button" disabled>Export PDF</button>
+      <button id="btn-pdf-all" type="button" disabled title="One PDF with every sheet, one page each">Export all</button>
+      <button id="btn-lib" type="button">Device library</button>
+      <button id="btn-clear" type="button">Clear all</button>
+    </div>
+  </div>
+  <div id="clear-confirm" class="panel" hidden style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between">
+    <span id="clear-text">Remove all device rows? The title block, panel tag and time settings are kept.</span>
+    <div class="actions"><button id="btn-clear-yes" type="button" class="primary">Clear rows</button><button id="btn-clear-no" type="button">Cancel</button></div>
+  </div>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Calculation sheets"></nav>
+
+  <div class="pane" id="pane-batt" role="tabpanel" aria-labelledby="tabbtn-batt">
+  <section class="panel" aria-labelledby="h-panelsec">
+    <h2 id="h-panelsec"><span class="ref">A</span>Fire alarm control panel</h2>
+    <div class="grid">
+      <div class="field"><label for="p-panel">Fire alarm control panel tag no.</label><input id="p-panel" type="text" placeholder="e.g. FACP-01"></div>
+      <div class="field"><label for="p-loc">FACP location</label><input id="p-loc" type="text" placeholder="e.g. Substation building, ground floor control room"></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-load">
+    <h2 id="h-load"><span class="ref">B</span>Device load schedule <span class="muted" style="font-weight:400;font-size:13px" id="rows-used">0 of 20 devices</span></h2>
+    <div class="note">
+      <span>Device currents are entered in mA; battery calculations convert to A automatically. Press <b>Add device</b>, then pick a model from the list, grouped by section. Its currents fill automatically. Choose <b>Other</b> at the bottom of the list to type a model that is not listed.</span>
+      <span class="badge" id="example-badge" hidden>Example data. Replace with your devices.</span>
+    </div>
+
+    <datalist id="devlist"></datalist>
+    <div class="tablebox">
+      <table class="load">
+        <thead>
+          <tr class="grp"><th colspan="3"></th><th colspan="2">Standby current</th><th colspan="2">Alarm current</th><th></th></tr>
+          <tr><th>#</th><th>Device / model</th><th class="r">Qty</th><th class="r">Each (mA)</th><th class="r">Total (mA)</th><th class="r">Each (mA)</th><th class="r">Total (mA)</th><th aria-label="Remove"></th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+        <tfoot>
+          <tr><td colspan="2">Total load</td><td class="r" id="t-qty">0</td><td></td><td class="r" id="t-sb">0.000000</td><td></td><td class="r" id="t-al">0.000000</td><td></td></tr>
+        </tfoot>
+      </table>
+      <div class="empty" id="empty" hidden>No devices yet. Press Add device to enter the first one.</div>
+    </div>
+    <div class="addrow">
+      <button id="btn-add" class="add" type="button">+ Add device</button>
+      <span class="pdfnote"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-calc">
+    <h2 id="h-calc"><span class="ref">C</span>Battery calculation summary</h2>
+    <div class="sheetbox">
+      <div class="n16">
+        <div class="n16-sub">Calculation in Total Sheet</div>
+        <table class="sum">
+          <colgroup><col style="width:30%"><col style="width:22%"><col style="width:6%"><col style="width:16%"><col style="width:6%"><col style="width:20%"></colgroup>
+          <tr><td class="blank" colspan="2"></td><td class="bar" colspan="4">Required Standby Time in Hours</td></tr>
+          <tr><td class="blank" colspan="2"></td><td class="yel" colspan="4"><input id="p-sbh" class="n" type="number" min="0" step="1" value="24" aria-label="Required standby time in hours"><span class="u">Hours</span></td></tr>
+          <tr><th>Standby Load Current</th><td class="v" id="s-sb"></td><td class="op">x</td><td class="vc" id="s-h"></td><td class="op">=</td><td class="v" id="s-sbah"></td></tr>
+          <tr><td class="blank" colspan="2"></td><td class="bar" colspan="4">Required Alarm Time in Minutes</td></tr>
+          <tr><td class="blank" colspan="2"></td><td class="yel" colspan="4"><input id="p-alm" class="n" type="number" min="0" step="1" value="5" aria-label="Required alarm time in minutes"><span class="u">Minutes</span></td></tr>
+          <tr><th>Alarm Load Current (Amps)</th><td class="v" id="s-al"></td><td class="op">x</td><td class="vc" id="s-ah"></td><td class="op">=</td><td class="v" id="s-alah"></td></tr>
+          <tr><td class="r" colspan="5">Total Current Load</td><td class="v" id="s-tot"></td></tr>
+          <tr><td class="r" colspan="3">Multiply by the Derating Factor</td><td class="yel"><input id="p-der" class="n" type="number" min="1" step="0.05" value="1.2" aria-label="Derating factor"></td><td class="op">=</td><td class="v" id="s-der"></td></tr>
+          <tr class="grand"><td class="r" colspan="5">Total Ampere Hours Required</td><td class="v" id="s-req"></td></tr>
+        </table>
+        <div class="rec"><span>Recommended Batteries:</span><span id="s-batt"></span></div>
+        <div class="sizes">Standard sizes: 7, 12, 18, 26, 33, 55, 100 AH (two 12 V batteries in series for 24 V). Use 15 minutes alarm time for voice evacuation (EVACS).</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>Currents: panel manufacturer battery calculation sheet (N16 series devices); horn strobes from System Sensor A05-0395 (indoor) and AVDS01200 (outdoor), 24 V DC, Temporal High (UL max). NAC appliances draw 0 A in standby.</span>
+    <span>Alarm time in hours is rounded up to 3 decimals, as on the manufacturer sheet (5 min = 0.084 h). Entries are saved in this browser only. Blank rows are left out of the summary and the PDF.</span>
+  </div>
+  </div>
+
+  <div class="pane" id="pane-vd" role="tabpanel" aria-labelledby="tabbtn-vd" hidden>
+  <section class="panel" aria-labelledby="h-vda">
+    <h2 id="h-vda"><span class="ref">A</span>Circuit data</h2>
+    <div class="grid">
+      <div class="field"><label for="vd-panel">FACP tag no.</label><input id="vd-panel" type="text" placeholder="e.g. FACP-01"></div>
+      <div class="field"><label for="vd-circuit">Circuit number</label><input id="vd-circuit" type="text" placeholder="e.g. NAC-2"></div>
+      <div class="field"><label for="vd-area">Area covered</label><input id="vd-area" type="text" placeholder="e.g. Clinic &amp; Mosque"></div>
+    </div>
+    <div class="grid">
+      <div class="field"><label for="vd-vnom">Nominal system voltage (V)</label><input id="vd-vnom" class="in n" type="number" min="0" step="any" value="24"></div>
+      <div class="field"><label for="vd-vmin">Minimum device voltage (V)</label><input id="vd-vmin" class="in n" type="number" min="0" step="any" value="20.4"><span class="hint">SpectrAlert Advance rated minimum is 16 V</span></div>
+      <div class="field"><label for="vd-unit">Units</label><select id="vd-unit"><option value="m">Metric · metres, mm²</option><option value="ft">Imperial · feet, AWG</option></select></div>
+    </div>
+    <div class="grid">
+      <div class="field"><label for="vd-src">Distance source to 1st device (<span class="vd-unit-lbl">m</span>)</label><input id="vd-src" class="in n" type="number" min="0" step="any" value="0"></div>
+      <div class="field" id="temp-field"><label for="vd-temp">Conductor temperature (°C)</label><input id="vd-temp" class="in n" type="number" step="any" value="75"><span class="hint">Corrects IEC 60228 values from 20 °C</span></div>
+    </div>
+    <div class="grid cond">
+      <div class="field"><label for="vd-g1">Conductor to 1st device</label><select id="vd-g1"></select></div>
+      <div class="field"><label for="vd-r1">Resistance (<span class="vd-r-unit">Ω/km</span>)</label><input id="vd-r1" class="in n" type="number" min="0" step="any"><span class="hint">Overwrite with manufacturer data</span></div>
+      <div class="field"><label for="vd-g2">Conductor, balance of circuit</label><select id="vd-g2"></select></div>
+      <div class="field"><label for="vd-r2">Resistance (<span class="vd-r-unit">Ω/km</span>)</label><input id="vd-r2" class="in n" type="number" min="0" step="any"><span class="hint">Overwrite with manufacturer data</span></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-vdb">
+    <h2 id="h-vdb"><span class="ref">B</span>Notification appliance schedule <span class="muted" style="font-weight:400;font-size:13px" id="vd-used">0 of 26 appliances</span></h2>
+    <div class="note">
+      <span>List appliances in wiring order from the panel. Press <b>Add appliance</b>, pick from the list grouped by section (horn strobes, horns and strobes, each indoor or outdoor), and enter the distance from the previous appliance.</span>
+      <span class="badge" id="vd-example-badge" hidden>Example data. Replace with your circuit.</span>
+    </div>
+    <datalist id="vdlist"></datalist>
+    <div class="tablebox">
+      <table class="load vd">
+        <thead>
+          <tr><th>#</th><th>Device / model</th><th class="r">Device current (A)</th><th class="r">Distance from previous (<span class="vd-unit-lbl">m</span>)</th><th class="r">Voltage at device (V)</th><th class="r">Drop from source (V)</th><th class="r">Percent drop</th><th aria-label="Remove"></th></tr>
+        </thead>
+        <tbody id="vd-rows"></tbody>
+        <tfoot>
+          <tr><td colspan="2">Totals</td><td class="r" id="vt-cur">0.000</td><td class="r" id="vt-dist">0</td><td class="r muted" colspan="2" style="font-weight:500">End of line voltage</td><td class="r" id="vt-end">–</td><td></td></tr>
+        </tfoot>
+      </table>
+      <div class="empty" id="vd-empty" hidden>No appliances yet. Press Add appliance to enter the first one.</div>
+    </div>
+    <div class="addrow">
+      <button id="vd-add" class="add" type="button">+ Add appliance</button>
+      <span class="pdfnote"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-vdc">
+    <h2 id="h-vdc"><span class="ref">C</span>Voltage drop summary</h2>
+    <div class="sheetbox">
+      <div class="n16" style="min-width:700px">
+        <table class="vdsum">
+          <thead><tr><th>Method</th><th>Result</th><th class="v">Current (A)</th><th class="v">Distance (<span class="vd-unit-lbl">m</span>)</th><th class="v">Voltage drop (V)</th><th class="v">End-of-line voltage (V)</th><th class="v">Percent drop</th></tr></thead>
+          <tbody id="vd-sumbody"></tbody>
+        </table>
+        <div class="sizes" id="vd-rnote"></div>
+      </div>
+    </div>
+  </section>
+  </div>
+</div>
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="PDF preview">
+  <div class="pv-bar"><b id="pv-title">PDF preview · A4, 1 page</b><div class="actions"><button id="pv-save" type="button" class="primary">Download PDF</button><button id="pv-close" type="button">Close</button></div></div>
+  <div class="pv-body"><canvas id="pv-canvas" hidden></canvas><div class="pv-msg" id="pv-msg">Rendering preview…</div></div>
+</div>
+<div class="pv lib" id="lib" hidden role="dialog" aria-modal="true" aria-labelledby="lib-title">
+  <div class="libbox">
+    <div class="lib-head">
+      <div><b id="lib-title">Device library</b><span class="muted" id="lib-count"></span></div>
+      <div class="actions"><button id="lib-new" type="button" class="primary">+ New device</button><button id="lib-close" type="button">Close</button></div>
+    </div>
+    <form class="lib-form" id="lib-form" hidden novalidate>
+      <b id="lib-form-title" class="lf-t">New device</b>
+      <div class="lf-grid">
+        <div class="field wide"><label for="lib-m">Device / model</label><input id="lib-m" type="text" placeholder="e.g. Exceder mini horn strobe 30 cd" autocomplete="off"></div>
+        <div class="field"><label for="lib-sec">Section</label><select id="lib-sec"></select></div>
+        <div class="field"><label for="lib-sb">Standby current (mA)</label><input id="lib-sb" class="in n" type="number" min="0" step="any" placeholder="0.000000"></div>
+        <div class="field"><label for="lib-al">Alarm current (mA)</label><input id="lib-al" class="in n" type="number" min="0" step="any" placeholder="0.000000"></div>
+      </div>
+      <div class="lib-err" id="lib-err" hidden></div>
+      <div class="actions"><button id="lib-save" type="submit" class="primary">Add to library</button><button id="lib-cancel" type="button">Cancel</button><span class="hint">Pick section "NAC appliance" to use it on voltage drop sheets.</span></div>
+    </form>
+    <div class="lib-tools">
+      <input id="lib-q" type="search" placeholder="Search model or section" aria-label="Search devices">
+      <div class="seg" id="lib-seg" role="group" aria-label="Filter">
+        <button type="button" data-f="all">All</button><button type="button" data-f="panel">Panel &amp; SLC</button><button type="button" data-f="nac">NAC appliances</button><button type="button" data-f="mine">Added by me</button>
+      </div>
+    </div>
+    <div class="lib-list">
+      <table class="libt">
+        <thead><tr><th>Device / model</th><th class="v">Standby (mA)</th><th class="v">Alarm (mA)</th><th></th></tr></thead>
+        <tbody id="lib-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>__suiteLib('jspdf')</script>
+<script>__suiteLib('pdf')</script>
+<script>__suiteLib('pdfworker')</script>
+<script>
+const DB = [["PMB-AUX", 0.096, 0.11, "Control Panel"], ["CPU-N16", 0.116, 0.116, "Control Panel"], ["Main Display", 0.153, 0.163, "Control Panel"], ["NCD", 0.36, 0.36, "Control Panel"], ["ACM-30", 0.087, 0.087, "Control Panel"], ["SLM-318", 0.159, 0.276, "Control Panel"], ["HON-CGW-MBB", 0.1, 0.25, "Control Panel"], ["CLSS Dialer", 0.1, 0.2, "Control Panel"], ["NCM-W, NCM-F", 0.11, 0.11, "Control Panel"], ["HS-NCM-W/WF/SF/WMF/WSF/WFSF", 0.4, 0.4, "Control Panel"], ["SLC Loop – max draw (qty = no. of loops)", 0.3, 0.4, "Addressable SLC Devices"], ["FSP-951", 0.0002, 0.00045, "Addressable SLC Devices"], ["FSP-951T", 0.0002, 0.00045, "Addressable SLC Devices"], ["FSP-951R", 0.0002, 0.00045, "Addressable SLC Devices"], ["FST-951", 0.0002, 0.00045, "Addressable SLC Devices"], ["FST-951H", 0.0002, 0.00045, "Addressable SLC Devices"], ["FST-951R", 0.0002, 0.00045, "Addressable SLC Devices"], ["FS-OSI-RI", 0.02, 0.022, "Addressable SLC Devices"], ["FPTI-951", 0.0002, 0.00045, "Addressable SLC Devices"], ["FSV-951R", 0.0003, 0.00045, "Addressable SLC Devices"], ["FCO-951", 0.0002, 0.00045, "Addressable SLC Devices"], ["FPC-951", 0.0002, 0.00045, "Addressable SLC Devices"], ["FSCO-951", 0.0002, 0.00045, "Addressable SLC Devices"], ["FSP-951-SELFT", 0.0002, 0.00045, "Addressable SLC Devices"], ["FSP-951T-SELFT", 0.0002, 0.00045, "Addressable SLC Devices"], ["FST-951-SELFT", 0.0002, 0.00045, "Addressable SLC Devices"], ["FRM-1", 0.0255, 0.0065, "Addressable SLC Modules"], ["FCM-1", 0.000375, 0.0065, "Addressable SLC Modules"], ["FCM1-REL", 0.00064, 0.01, "Addressable SLC Modules"], ["FTM-1", 0.0075, 0.0075, "Addressable SLC Modules"], ["NBG12LX", 0.000375, 0.000375, "Addressable SLC Modules"], ["FDM-1", 0.00075, 0.00075, "Addressable SLC Modules"], ["FMM-1", 0.000375, 0.0005, "Addressable SLC Modules"], ["FMM-101", 0.00035, 0.0006, "Addressable SLC Modules"], ["FZM-1", 0.00027, 0.00051, "Addressable SLC Modules"], ["XP-10M", 0.00375, 0.055, "Addressable SLC Modules"], ["XP6-R", 0.0019, 0.032, "Addressable SLC Modules"], ["XP6-C", 0.0265, 0.035, "Addressable SLC Modules"], ["FIK-M500R", 0.000255, 0.000255, "Addressable SLC Modules"], ["FDRM-1", 0.0013, 0.024, "Addressable SLC Modules"], ["XP6-MA", 0.0023, 0.004, "Addressable SLC Modules"], ["FMM-4-20", 0.002, 0.002, "Addressable SLC Modules"], ["FWSG", 0.024, 0.024, "Addressable SLC Modules"], ["B200S", 0.0003, 0.0003, "SLC Accessories"], ["B200S-LF", 0.003, 0.0003, "SLC Accessories"], ["B200SR", 0.0003, 0.0003, "SLC Accessories"], ["B200SR-LF", 0.001, 0.125, "SLC Accessories"], ["B224RB", 0.0005, 0.0005, "SLC Accessories"], ["RTS151KEY", 0, 0.0075, "SLC Accessories"], ["RA100Z", 0, 0.01, "SLC Accessories"], ["FCM-1 (Aux. Power)", 0.0017, 0.007, "Aux Power Draw – SLC Devices"], ["XP6-C (Aux. Power)", 0.008, 0.02, "Aux Power Draw – SLC Devices"], ["FZM-1 (Aux. Power)", 0.012, 0.09, "Aux Power Draw – SLC Devices"], ["XP6-MA (Aux. Power)", 0.05, 0.27, "Aux Power Draw – SLC Devices"], ["B200S (Aux. Power)", 0.0005, 0.035, "Aux Power Draw – SLC Devices"], ["B200S-LF (Aux. Power)", 0.00055, 0.14, "Aux Power Draw – SLC Devices"], ["B200SR (Aux. Power)", 0.0005, 0.035, "Aux Power Draw – SLC Devices"], ["B200SR-LF (Aux. Power)", 0.001, 0.125, "Aux Power Draw – SLC Devices"], ["ISO-X", 0.00045, 0.00045, "SLC Isolators"], ["B224BI", 0.0005, 0.0005, "SLC Isolators"], ["DVC", 0.025, 0.05, "Voice Systems"], ["DVC-KD", 0.02, 0.025, "Voice Systems"], ["MISC POWER 1", 0, 0, "Battery Sharing"], ["MISC POWER 2", 0, 0, "Battery Sharing"], ["MISC POWER 3", 0, 0, "Battery Sharing"], ["Conventional Detectors", 0, 0, "Miscellaneous"], ["Miscellaneous Device 1", 0, 0, "Miscellaneous"], ["Miscellaneous Device 2", 0, 0, "Miscellaneous"], ["Miscellaneous Device 3", 0, 0, "Miscellaneous"], ["Miscellaneous Device 4", 0, 0, "Miscellaneous"], ["Miscellaneous Device 5", 0, 0, "Miscellaneous"], ["Det-Tronics U5015 Ex smoke detector (24 Vdc)", 0.114583, 0.145833, "Hazardous Area Devices"], ["Killark XAL-53 Ex pull station (dry contact)", 0, 0, "Hazardous Area Devices"], ["DITEK DTK-2LVLPLV surge protector, 2 pair 24 Vdc", 0, 0, "Surge Protection"], ["DITEK DTK-4LVLPLV surge protector, 4 pair 24 Vdc", 0, 0, "Surge Protection"], ["P2R/P2W indoor horn strobe – 15 cd", 0, 0.079, "NAC – Horn Strobes, Indoor"], ["P2R/P2W indoor horn strobe – 15/75 cd", 0, 0.09, "NAC – Horn Strobes, Indoor"], ["P2R/P2W indoor horn strobe – 30 cd", 0, 0.107, "NAC – Horn Strobes, Indoor"], ["P2R/P2W indoor horn strobe – 75 cd", 0, 0.176, "NAC – Horn Strobes, Indoor"], ["P2R/P2W indoor horn strobe – 95 cd", 0, 0.194, "NAC – Horn Strobes, Indoor"], ["P2R/P2W indoor horn strobe – 110 cd", 0, 0.212, "NAC – Horn Strobes, Indoor"], ["P2R/P2W indoor horn strobe – 115 cd", 0, 0.218, "NAC – Horn Strobes, Indoor"], ["P2RH/P2WH indoor horn strobe – 135 cd", 0, 0.245, "NAC – Horn Strobes, Indoor"], ["P2RH/P2WH indoor horn strobe – 150 cd", 0, 0.259, "NAC – Horn Strobes, Indoor"], ["P2RH/P2WH indoor horn strobe – 177 cd", 0, 0.29, "NAC – Horn Strobes, Indoor"], ["P2RH/P2WH indoor horn strobe – 185 cd", 0, 0.297, "NAC – Horn Strobes, Indoor"], ["P2RK/P2WK outdoor horn strobe – 15 cd", 0, 0.079, "NAC – Horn Strobes, Outdoor"], ["P2RK/P2WK outdoor horn strobe – 15/75 cd", 0, 0.09, "NAC – Horn Strobes, Outdoor"], ["P2RK/P2WK outdoor horn strobe – 30 cd", 0, 0.107, "NAC – Horn Strobes, Outdoor"], ["P2RK/P2WK outdoor horn strobe – 75 cd", 0, 0.176, "NAC – Horn Strobes, Outdoor"], ["P2RK/P2WK outdoor horn strobe – 95 cd", 0, 0.194, "NAC – Horn Strobes, Outdoor"], ["P2RK/P2WK outdoor horn strobe – 110 cd", 0, 0.212, "NAC – Horn Strobes, Outdoor"], ["P2RK/P2WK outdoor horn strobe – 115 cd", 0, 0.218, "NAC – Horn Strobes, Outdoor"], ["P2RHK/P2WHK outdoor horn strobe – 135 cd", 0, 0.245, "NAC – Horn Strobes, Outdoor"], ["P2RHK/P2WHK outdoor horn strobe – 150 cd", 0, 0.259, "NAC – Horn Strobes, Outdoor"], ["P2RHK/P2WHK outdoor horn strobe – 177 cd", 0, 0.29, "NAC – Horn Strobes, Outdoor"], ["P2RHK/P2WHK outdoor horn strobe – 185 cd", 0, 0.297, "NAC – Horn Strobes, Outdoor"], ["HR/HW indoor horn – Temporal High", 0, 0.069, "NAC – Horns, Indoor"], ["HRK outdoor horn – Temporal High", 0, 0.069, "NAC – Horns, Outdoor"], ["SR/SW indoor strobe – 15 cd", 0, 0.066, "NAC – Strobes, Indoor"], ["SR/SW indoor strobe – 15/75 cd", 0, 0.077, "NAC – Strobes, Indoor"], ["SR/SW indoor strobe – 30 cd", 0, 0.094, "NAC – Strobes, Indoor"], ["SR/SW indoor strobe – 75 cd", 0, 0.158, "NAC – Strobes, Indoor"], ["SR/SW indoor strobe – 95 cd", 0, 0.181, "NAC – Strobes, Indoor"], ["SR/SW indoor strobe – 110 cd", 0, 0.202, "NAC – Strobes, Indoor"], ["SR/SW indoor strobe – 115 cd", 0, 0.21, "NAC – Strobes, Indoor"], ["SRH/SWH indoor strobe – 135 cd", 0, 0.228, "NAC – Strobes, Indoor"], ["SRH/SWH indoor strobe – 150 cd", 0, 0.246, "NAC – Strobes, Indoor"], ["SRH/SWH indoor strobe – 177 cd", 0, 0.281, "NAC – Strobes, Indoor"], ["SRH/SWH indoor strobe – 185 cd", 0, 0.286, "NAC – Strobes, Indoor"], ["SRK/SWK outdoor strobe – 15 cd", 0, 0.066, "NAC – Strobes, Outdoor"], ["SRK/SWK outdoor strobe – 15/75 cd", 0, 0.077, "NAC – Strobes, Outdoor"], ["SRK/SWK outdoor strobe – 30 cd", 0, 0.094, "NAC – Strobes, Outdoor"], ["SRK/SWK outdoor strobe – 75 cd", 0, 0.158, "NAC – Strobes, Outdoor"], ["SRK/SWK outdoor strobe – 95 cd", 0, 0.181, "NAC – Strobes, Outdoor"], ["SRK/SWK outdoor strobe – 110 cd", 0, 0.202, "NAC – Strobes, Outdoor"], ["SRK/SWK outdoor strobe – 115 cd", 0, 0.21, "NAC – Strobes, Outdoor"], ["SRHK/SWHK outdoor strobe – 135 cd", 0, 0.228, "NAC – Strobes, Outdoor"], ["SRHK/SWHK outdoor strobe – 150 cd", 0, 0.246, "NAC – Strobes, Outdoor"], ["SRHK/SWHK outdoor strobe – 177 cd", 0, 0.281, "NAC – Strobes, Outdoor"], ["SRHK/SWHK outdoor strobe – 185 cd", 0, 0.286, "NAC – Strobes, Outdoor"], ["MEDC XB15 xenon beacon – 5 J (24 Vdc)", 0, 0.38, "NAC – Beacons, Hazardous Area"], ["MEDC XB15 xenon beacon – 10 J (24 Vdc)", 0, 0.69, "NAC – Beacons, Hazardous Area"], ["MEDC XB15 xenon beacon – 15 J (24 Vdc)", 0, 0.92, "NAC – Beacons, Hazardous Area"], ["MEDC XB15 xenon beacon – 21 J (24 Vdc)", 0, 1.148, "NAC – Beacons, Hazardous Area"]];
+const SIZES = [7,12,18,26,33,55,100];
+const N = 20, NV = 26, KEY = "facp-batt-v2", VKEY = "nac-vd-v1", DOCKEY = "calc-docs-v1";
+const AWG = { 18: 7.77, 16: 4.89, 14: 3.07, 12: 1.98, 10: 1.24 };   // ohms per 1000 ft (sheet values)
+const MM2 = { "0.75": 24.5, "1": 18.1, "1.5": 12.1, "2.5": 7.41, "4": 4.61, "6": 3.08 };  // IEC 60228 max DC, ohms/km at 20 °C
+const AWG2MM = { 18: "0.75", 16: "1.5", 14: "2.5", 12: "4", 10: "6" }, MM2AWG = { "0.75": "18", "1": "18", "1.5": "16", "2.5": "14", "4": "12", "6": "10" };
+const ALPHA = 0.00393;
+const EXAMPLE = [
+  ["PMB-AUX",1],["CPU-N16",1],["Main Display",1],["SLM-318",1],
+  ["SLC Loop – max draw (qty = no. of loops)",2],
+  ["P2R/P2W indoor horn strobe – 15/75 cd",8],["P2R/P2W indoor horn strobe – 75 cd",12],["P2RH/P2WH indoor horn strobe – 177 cd",4]
+];
+const VEXAMPLE = { circuit: "NAC-2", area: "Clinic & Mosque", src: "48", g1: "2.5", g2: "2.5",
+  devs: [["P2R/P2W indoor horn strobe – 15/75 cd",0],["P2R/P2W indoor horn strobe – 15/75 cd",1.5],["P2R/P2W indoor horn strobe – 15/75 cd",5],["P2R/P2W indoor horn strobe – 75 cd",5],
+         ["P2R/P2W indoor horn strobe – 15/75 cd",4],["P2R/P2W indoor horn strobe – 15/75 cd",4],["P2R/P2W indoor horn strobe – 15/75 cd",5],["P2R/P2W indoor horn strobe – 75 cd",8],
+         ["P2R/P2W indoor horn strobe – 15/75 cd",1.5],["P2R/P2W indoor horn strobe – 15/75 cd",5],["P2R/P2W indoor horn strobe – 15/75 cd",5],["P2R/P2W indoor horn strobe – 15/75 cd",4],
+         ["SR/SW indoor strobe – 15/75 cd",4],["SR/SW indoor strobe – 15/75 cd",5],["P2R/P2W indoor horn strobe – 15/75 cd",5]] };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = v => { const x = parseFloat(v); return isFinite(x) ? x : 0; };
+const f = (x, d) => x.toFixed(d);
+const toMA = v => v === "" || v == null ? "" : String(Number((Number(v)*1000).toPrecision(12)));
+const fromMA = v => v === "" ? "" : String(Number((Number(v)/1000).toPrecision(12)));
+const fmtMA = v => f(v*1000, 3);
+/* device list = built-in data + devices the user adds in the library */
+const LIBKEY = "calc-devices-v1";
+const CATS = ["Control Panel", "Addressable SLC Devices", "Addressable SLC Modules", "SLC Accessories", "NAC appliance", "Other"];
+let custom = [];
+try { custom = (JSON.parse(localStorage.getItem(LIBKEY) || "[]") || []).filter(d => d && d.m); } catch (e) { custom = []; }
+/* older saves used outdoor model names without the word "outdoor" */
+const migrateName = n => !n ? n : String(n)
+  .replace(/^(P2RK\/P2WK|P2RHK\/P2WHK) horn strobe – /, "$1 outdoor horn strobe – ")
+  .replace(/^HRK horn – /, "HRK outdoor horn – ")
+  .replace(/^(SRK\/SWK|SRHK\/SWHK) strobe – /, "$1 outdoor strobe – ");
+const isNac = d => /^NAC/i.test(d[3] || "") || /horn|strobe/i.test(d[0]);
+let ALL = [], dbMap = new Map(), pickerCache = {};
+/* grouped dropdown: one optgroup per section, then "Other" to type a model by hand */
+function pickerOptions(nac) {
+  const key = nac ? "nac" : "all";
+  if (pickerCache[key]) return pickerCache[key];
+  const groups = new Map();
+  ALL.filter(d => !nac || isNac(d)).forEach(d => { const g = d[3] || "Other"; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(d); });
+  let h = `<option value="">${nac ? "Select appliance…" : "Select device…"}</option>`;
+  groups.forEach((list, g) => { h += `<optgroup label="${esc(g)}">` + list.map(d => `<option value="${esc(d[0])}">${esc(d[0])}${d[4] ? "  ★" : ""}</option>`).join("") + "</optgroup>"; });
+  return (pickerCache[key] = h + `<optgroup label="Not in the list"><option value="__other">Other – type a model…</option></optgroup>`);
+}
+const knownDev = v => !!(v && dbMap.has(v.trim().toLowerCase()));
+function devCell(k, r, nac, pre, label) {
+  if (r.free || (r.dev && !knownDev(r.dev)))
+    return `<div class="freedev"><input id="${pre}-${k}" data-k="${k}" data-f="dev" list="${nac ? "vdlist" : "devlist"}" type="text" aria-label="${label} ${k + 1}" autocomplete="off" placeholder="Type the model" value="${esc(r.dev)}"><button type="button" class="tolist" data-tolist="${k}" title="Choose from the device list">List</button></div>`;
+  return `<select id="${pre}-${k}" data-k="${k}" data-f="dev" class="devsel" aria-label="${label} ${k + 1}">${pickerOptions(nac)}</select>`;
+}
+function setPickers(list, pre) {
+  list.forEach((r, k) => { const el = $(pre + "-" + k); if (el && el.tagName === "SELECT") el.value = knownDev(r.dev) ? dbMap.get(r.dev.trim().toLowerCase())[0] : ""; });
+}
+function rebuildDevices() {
+  const order = [...new Set([...DB.map(d => d[3]), ...CATS])];
+  const rank = s => { const i = order.indexOf(s); return i < 0 ? order.length : i; };
+  ALL = [...DB.map(d => [d[0], d[1], d[2], d[3], false]), ...custom.map(c => [c.m, num(c.sb), num(c.al), c.sec || "Other", true])]
+    .map((d, i) => [d, i]).sort((a, b) => rank(a[0][3]) - rank(b[0][3]) || a[1] - b[1]).map(x => x[0]);
+  pickerCache = {};
+  dbMap = new Map(ALL.map(d => [d[0].toLowerCase(), d]));
+  $("devlist").innerHTML = ALL.map(d => `<option value="${esc(d[0])}"></option>`).join("");
+  $("vdlist").innerHTML = ALL.filter(isNac).map(d => `<option value="${esc(d[0])}"></option>`).join("");
+  try { localStorage.setItem(LIBKEY, JSON.stringify(custom)); } catch (e) {}
+}
+rebuildDevices();
+function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2200); }
+
+/* =================================================================== calculation sheets */
+const TABS = {
+  batt: { title: "Battery Sizing", eyebrow: "Calculation sheet · Fire alarm secondary power", file: "Battery-Sizing" },
+  vd:   { title: "NAC Voltage Drop", eyebrow: "Calculation sheet · Notification appliance circuit", file: "NAC-Voltage-Drop" }
+};
+const SKEY = "calc-sheets-v1", GKEY = "calc-global-v1";
+const GF = ["h-proj","h-rev","h-date","h-status","h-prep","h-chk","h-apr","h-disc"];
+const BF = ["p-panel","p-loc","p-sbh","p-alm","p-der"];
+const VF = ["vd-panel","vd-circuit","vd-area","vd-vnom","vd-vmin","vd-unit","vd-temp","vd-src","vd-g1","vd-g2","vd-r1","vd-r2"];
+const DEF = {
+  batt: { "p-panel": "", "p-loc": "", "p-sbh": "24", "p-alm": "5", "p-der": "1.2" },
+  vd: { "vd-panel": "", "vd-circuit": "", "vd-area": "", "vd-vnom": "24", "vd-vmin": "20.4", "vd-unit": "m", "vd-temp": "75", "vd-src": "0", "vd-g1": "2.5", "vd-g2": "2.5", "vd-r1": "", "vd-r2": "" }
+};
+let TAB = "batt", sheets = [], active = null, nextId = 1, applying = false;
+const cur = () => sheets.find(s => s.id === active);
+function sheetLabel(s) {
+  const tag = String(s.type === "batt" ? (s.p["p-panel"] || "") : (s.p["vd-circuit"] || s.p["vd-panel"] || "")).trim();
+  if (tag) return `${s.type === "batt" ? "Battery" : "NAC VD"} · ${tag}`;
+  const same = sheets.filter(x => x.type === s.type);
+  return TABS[s.type].title + (same.length > 1 ? " " + (same.indexOf(s) + 1) : "");
+}
+function capture() {
+  const s = cur(); if (!s || applying) return;
+  s.doc = $("h-doc").value;
+  if (s.type === "batt") { s.rows = rows.map(r => ({ ...r })); BF.forEach(id => s.p[id] = $(id).value); s.ex = isExample; }
+  else { s.rows = vrows.map(r => ({ ...r })); VF.forEach(id => s.p[id] = $(id).value); s.ex = vExample; }
+}
+function persist() {
+  if (applying) return;
+  capture();
+  try {
+    localStorage.setItem(SKEY, JSON.stringify({ sheets, active, nextId }));
+    const g = {}; GF.forEach(id => g[id] = $(id).value); localStorage.setItem(GKEY, JSON.stringify(g));
+  } catch (e) {}
+  renderTabs();
+}
+function apply(s) {
+  applying = true;
+  TAB = s.type;
+  $("h-doc").value = s.doc || "";
+  $("tb-title").textContent = TABS[s.type].title;
+  $("tb-eyebrow").textContent = TABS[s.type].eyebrow;
+  $("pane-batt").hidden = s.type !== "batt";
+  $("pane-vd").hidden = s.type !== "vd";
+  $("clear-confirm").hidden = true;
+  const F = s.type === "batt" ? BF : VF;
+  F.forEach(id => $(id).value = s.p[id] ?? DEF[s.type][id]);
+  if (s.type === "vd") syncConductors(s.p);
+  if (s.type === "batt") { rows = (s.rows || []).map(r => ({ ...r, dev: migrateName(r.dev) })); isExample = !!s.ex; $("example-badge").hidden = !isExample; render(); }
+  else { vrows = (s.rows || []).map(r => ({ ...r, dev: migrateName(r.dev) })); vExample = !!s.ex; $("vd-example-badge").hidden = !vExample; vrender(); }
+  applying = false;
+}
+function selectSheet(id, fromHash) {
+  capture(); active = id; apply(cur()); persist();
+  if (!fromHash) { try { history.replaceState(null, "", "#calc-" + id); } catch (e) {} }
+}
+function newSheet(type) { return { id: nextId++, type, doc: "", p: { ...DEF[type] }, rows: [], ex: false }; }
+function addSheet(kind) {
+  capture();
+  let s;
+  if (kind === "dup") { s = JSON.parse(JSON.stringify(cur())); s.id = nextId++; s.doc = ""; s.ex = false; }
+  else s = newSheet(kind);
+  sheets.splice(sheets.indexOf(cur()) + 1, 0, s);
+  selectSheet(s.id);
+  toast(kind === "dup" ? "Sheet duplicated" : `${TABS[s.type].title} sheet added`);
+  if (!s.rows.length) (s.type === "batt" ? $("p-panel") : $("vd-panel")).focus();
+}
+let pendingRemove = null;
+function askRemove(id) {
+  const s = sheets.find(x => x.id === id); if (!s || sheets.length < 2) return;
+  pendingRemove = id;
+  $("clear-text").textContent = `Remove the sheet "${sheetLabel(s)}" and everything entered in it?`;
+  $("btn-clear-yes").textContent = "Remove sheet";
+  $("clear-confirm").hidden = false;
+}
+function renderTabs() {
+  const m = $("add-menu"), open = m ? !m.hidden : false;
+  $("tabs").innerHTML = sheets.map(s => `<div class="tab${s.id === active ? " on" : ""}">
+      <button role="tab" type="button" data-id="${s.id}" aria-selected="${s.id === active}" tabindex="${s.id === active ? 0 : -1}"><span class="tk">${s.type === "batt" ? "BAT" : "VD"}</span>${esc(sheetLabel(s))}</button>
+      ${sheets.length > 1 ? `<button type="button" class="tabx" data-close="${s.id}" aria-label="Remove ${esc(sheetLabel(s))}" title="Remove sheet">×</button>` : ""}
+    </div>`).join("") + `<div class="addwrap">
+      <button type="button" id="tab-add" class="tabadd" aria-haspopup="menu" aria-expanded="${open}">+ Add calculation</button>
+      <div class="menu" id="add-menu" role="menu"${open ? "" : " hidden"}>
+        <button type="button" role="menuitem" data-add="batt"><b>Battery Sizing</b><span>Secondary power for a fire alarm panel</span></button>
+        <button type="button" role="menuitem" data-add="vd"><b>NAC Voltage Drop</b><span>Horn strobe circuit, three methods</span></button>
+        <button type="button" role="menuitem" data-add="dup"><b>Duplicate current sheet</b><span>Copy this sheet for another panel or circuit</span></button>
+      </div></div>`;
+  $("sheet-count").textContent = `${sheets.length} sheet${sheets.length === 1 ? "" : "s"}`;
+}
+$("tabs").addEventListener("click", e => {
+  const add = e.target.closest("#tab-add"), item = e.target.closest("[data-add]"), x = e.target.closest("[data-close]"), t = e.target.closest("[data-id]");
+  if (add) { const m = $("add-menu"); m.hidden = !m.hidden; add.setAttribute("aria-expanded", String(!m.hidden)); if (!m.hidden) m.querySelector("button").focus(); return; }
+  if (item) { $("add-menu").hidden = true; addSheet(item.dataset.add); return; }
+  if (x) { askRemove(+x.dataset.close); return; }
+  if (t && +t.dataset.id !== active) selectSheet(+t.dataset.id);
+});
+document.addEventListener("click", e => { const m = $("add-menu"); if (m && !m.hidden && !e.target.closest(".addwrap")) { m.hidden = true; $("tab-add").setAttribute("aria-expanded", "false"); } });
+$("tabs").addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("add-menu").hidden) { $("add-menu").hidden = true; $("tab-add").focus(); return; }
+  if (!e.target.closest("[role=tab]") || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+  const i = sheets.indexOf(cur()), n = sheets[(i + (e.key === "ArrowRight" ? 1 : -1) + sheets.length) % sheets.length];
+  selectSheet(n.id); const b = $("tabs").querySelector(`[data-id="${n.id}"]`); if (b) b.focus();
+});
+window.addEventListener("hashchange", () => { const m = location.hash.match(/^#calc-(\d+)$/); if (m && sheets.some(s => s.id === +m[1]) && +m[1] !== active) selectSheet(+m[1], true); });
+$("h-doc").addEventListener("input", persist);
+
+/* =================================================================== battery tab */
+let rows = [];
+let isExample = false;
+const isFilled = r => r.dev.trim() !== "" || r.qty !== "";
+const tbody = $("rows");
+
+function render(focusLast) {
+  tbody.innerHTML = rows.map((r, k) => `<tr>
+    <td class="no">${k + 1}</td>
+    <td class="dev">${devCell(k, r, false, "dev", "Device")}</td>
+    <td class="qty"><input id="qty-${k}" data-k="${k}" data-f="qty" class="in n" type="number" min="0" step="1" aria-label="Quantity ${k + 1}" value="${esc(r.qty)}"></td>
+    <td class="cur"><input id="sb-${k}" data-k="${k}" data-f="sb" class="n" type="number" min="0" step="any" aria-label="Standby current each (mA) ${k + 1}" value="${esc(toMA(r.sb))}"></td>
+    <td class="tot zero" id="sbt-${k}">–</td>
+    <td class="cur"><input id="al-${k}" data-k="${k}" data-f="al" class="n" type="number" min="0" step="any" aria-label="Alarm current each (mA) ${k + 1}" value="${esc(toMA(r.al))}"></td>
+    <td class="tot zero" id="alt-${k}">–</td>
+    <td class="rm"><button type="button" data-rm="${k}" aria-label="Remove device ${k + 1}" title="Remove">×</button></td>
+  </tr>`).join("");
+  setPickers(rows, "dev");
+  $("empty").hidden = rows.length > 0;
+  $("btn-add").disabled = rows.length >= N;
+  $("btn-add").textContent = rows.length >= N ? "20 devices maximum" : "+ Add device";
+  calc();
+  if (focusLast && rows.length) $("dev-" + (rows.length - 1)).focus();
+}
+function fillFromDb(k) {
+  const d = dbMap.get(rows[k].dev.trim().toLowerCase());
+  if (!d) return;
+  rows[k].sb = String(d[1]); rows[k].al = String(d[2]);
+  if (rows[k].qty === "") rows[k].qty = "1";
+  $("sb-" + k).value = toMA(rows[k].sb); $("al-" + k).value = toMA(rows[k].al); $("qty-" + k).value = rows[k].qty;
+}
+let S = {};
+function calc() {
+  let sb = 0, al = 0, q = 0, used = 0;
+  rows.forEach((r, k) => {
+    const qty = num(r.qty), s = num(r.sb), a = num(r.al), st = qty * s, at = qty * a;
+    sb += st; al += at; q += qty; if (isFilled(r)) used++;
+    const has = qty > 0;
+    $("sbt-" + k).textContent = has ? fmtMA(st) : "–";
+    $("alt-" + k).textContent = has ? fmtMA(at) : "–";
+    $("sbt-" + k).classList.toggle("zero", !has || st === 0);
+    $("alt-" + k).classList.toggle("zero", !has || at === 0);
+  });
+  $("t-qty").textContent = q;
+  $("t-sb").textContent = fmtMA(sb);
+  $("t-al").textContent = fmtMA(al);
+  $("rows-used").textContent = `${used} of ${N} devices`;
+  const h = num($("p-sbh").value), m = num($("p-alm").value), der = num($("p-der").value) || 1;
+  const ah = Math.ceil((m / 60) * 1000 - 1e-9) / 1000;
+  const sbAH = sb * h, alAH = al * ah, tot = sbAH + alAH, req = tot * der;
+  $("s-sb").textContent = f(sb, 5) + " Amps";
+  $("s-h").textContent = h;
+  $("s-sbah").textContent = f(sbAH, 3) + " AH";
+  $("s-al").textContent = f(al, 5) + " Amps";
+  $("s-ah").textContent = f(ah, 3);
+  $("s-alah").textContent = f(alAH, 3) + " AH";
+  $("s-tot").textContent = f(tot, 3) + " AH";
+  $("s-der").textContent = "x " + f(der, 2);
+  $("s-req").textContent = f(req, 2) + " AH";
+  const pick = SIZES.find(s => s >= req);
+  const batt = pick ? `${pick}AH Batteries` : "Exceeds 100AH";
+  $("s-batt").textContent = batt;
+  const v = id => $(id).value.trim();
+  S = { sb, al, q, h, m, ah, sbAH, alAH, tot, der, req, batt };
+  persist();
+}
+function battExampleRows() {
+  return EXAMPLE.map(([m, q]) => { const d = dbMap.get(m.toLowerCase()); return { dev: m, qty: String(q), sb: String(d[1]), al: String(d[2]) }; });
+}
+function loadExample() { rows = battExampleRows(); isExample = true; $("example-badge").hidden = false; render(); }
+function legacyBatt() {   // data saved by the earlier single-sheet version of this page
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (!s || !Array.isArray(s.rows)) return null;
+    GF.forEach(id => { if (s.p && s.p[id] != null) $(id).value = s.p[id]; });
+    let doc = ""; try { doc = (JSON.parse(localStorage.getItem(DOCKEY) || "{}").batt) || ""; } catch (e) {}
+    const p = { ...DEF.batt }; BF.forEach(id => { if (s.p && s.p[id] != null) p[id] = s.p[id]; });
+    return { type: "batt", doc, p, ex: !!s.isExample, rows: s.rows.map(r => ({ dev: r[0] ?? "", qty: r[1] ?? "", sb: r[2] ?? "", al: r[3] ?? "" })).filter(isFilled).slice(0, N) };
+  } catch (e) { return null; }
+}
+tbody.addEventListener("input", e => {
+  const el = e.target; if (!el.dataset.f || el.tagName === "SELECT") return;
+  rows[+el.dataset.k][el.dataset.f] = ["sb","al"].includes(el.dataset.f) ? fromMA(el.value) : el.value;
+  if (isExample) { isExample = false; $("example-badge").hidden = true; }
+  calc();
+});
+tbody.addEventListener("change", e => {
+  const el = e.target; if (el.dataset.f !== "dev") return;
+  const k = +el.dataset.k;
+  if (el.tagName === "SELECT") {
+    if (el.value === "__other") { rows[k].free = true; rows[k].dev = ""; rows[k].sb = ""; rows[k].al = ""; render(); $("dev-" + k).focus(); return; }
+    rows[k].dev = el.value; rows[k].free = false;
+    if (isExample) { isExample = false; $("example-badge").hidden = true; }
+  }
+  fillFromDb(k); calc();
+});
+tbody.addEventListener("click", e => {
+  const l = e.target.closest("[data-tolist]");
+  if (l) { const k = +l.dataset.tolist; rows[k].free = false; if (!knownDev(rows[k].dev)) rows[k].dev = ""; render(); $("dev-" + k).focus(); return; }
+  const b = e.target.closest("[data-rm]"); if (!b) return; rows.splice(+b.dataset.rm, 1); render();
+});
+document.querySelectorAll(".tb input, #p-panel, #p-loc, #p-sbh, #p-alm, #p-der").forEach(el => el.addEventListener("input", () => { if (TAB === "vd") vcalc(); else calc(); }));
+$("btn-add").onclick = () => { if (rows.length < N) { rows.push({ dev: "", qty: "", sb: "", al: "" }); render(true); } };
+
+/* =================================================================== voltage drop tab */
+let vrows = [];          // [{dev, cur, dist}]  dist of row 0 is the source distance (section A)
+let vExample = false;
+const vFilled = r => r.dev.trim() !== "" || r.cur !== "" || r.dist !== "";
+const vbody = $("vd-rows");
+
+function vrender(focusLast) {
+  const u = isMetric() ? "m" : "ft";
+  vbody.innerHTML = vrows.map((r, k) => `<tr>
+    <td class="no">${k + 1}</td>
+    <td class="dev">${devCell(k, r, true, "vdev", "Appliance")}</td>
+    <td class="cur"><input id="vcur-${k}" data-k="${k}" data-f="cur" class="n" type="number" min="0" step="any" aria-label="Appliance current ${k + 1}" value="${esc(r.cur)}"></td>
+    <td class="cur">${k === 0
+      ? `<span class="ro" title="Set in section A">${esc($("vd-src").value || "0")} <small>from source</small></span>`
+      : `<input id="vdist-${k}" data-k="${k}" data-f="dist" class="in n" type="number" min="0" step="any" aria-label="Distance from previous appliance ${k + 1} in ${u}" value="${esc(r.dist)}">`}</td>
+    <td class="tot" id="vv-${k}">–</td>
+    <td class="tot" id="vdr-${k}">–</td>
+    <td class="tot" id="vpc-${k}">–</td>
+    <td class="rm"><button type="button" data-rm="${k}" aria-label="Remove appliance ${k + 1}" title="Remove">×</button></td>
+  </tr>`).join("");
+  setPickers(vrows, "vdev");
+  $("vd-empty").hidden = vrows.length > 0;
+  $("vd-add").disabled = vrows.length >= NV;
+  $("vd-add").textContent = vrows.length >= NV ? `${NV} appliances maximum` : "+ Add appliance";
+  document.querySelectorAll(".vd-unit-lbl").forEach(el => el.textContent = u);
+  vcalc();
+  if (focusLast && vrows.length) $("vdev-" + (vrows.length - 1)).focus();
+}
+function vFill(k) {
+  const d = dbMap.get(vrows[k].dev.trim().toLowerCase());
+  if (!d) return;
+  vrows[k].cur = String(d[2]); $("vcur-" + k).value = vrows[k].cur;
+}
+/* conductors: metric (mm², ohm/km, IEC 60228 corrected to temperature) or imperial (AWG, ohm/1000 ft) */
+const isMetric = () => $("vd-unit").value !== "ft";
+const sizeLabel = (g, metric) => metric ? `${g} mm²` : `${g} AWG`;
+function rStd(g, metric) {
+  if (metric) { const r20 = MM2[g]; return r20 ? +(r20 * (1 + ALPHA * (num($("vd-temp").value || 20) - 20))).toFixed(2) : 0; }
+  return AWG[g] || 0;
+}
+function gaugeOptions(metric) {
+  return metric
+    ? ["0.75", "1", "1.5", "2.5", "4", "6"].map(g => `<option value="${g}">${g} mm²${MM2AWG[g] && g !== "1" ? "  (≈ " + MM2AWG[g] + " AWG)" : ""}</option>`).join("")
+    : Object.keys(AWG).sort((a, b) => b - a).map(g => `<option value="${g}">${g} AWG  (≈ ${AWG2MM[g]} mm²)</option>`).join("");
+}
+function setR(which) { [1, 2].forEach(n => { if (!which || which === n) $("vd-r" + n).value = rStd($("vd-g" + n).value, isMetric()); }); }
+function syncConductors(p) {
+  const metric = isMetric();
+  let g1 = (p && p["vd-g1"]) || $("vd-g1").value, g2 = (p && p["vd-g2"]) || $("vd-g2").value;
+  const fix = g => metric ? (MM2[g] ? g : AWG2MM[g] || "2.5") : (AWG[g] ? g : MM2AWG[g] || "14");
+  const changed = fix(g1) !== g1 || fix(g2) !== g2;
+  ["vd-g1", "vd-g2"].forEach(id => $(id).innerHTML = gaugeOptions(metric));
+  $("vd-g1").value = fix(g1); $("vd-g2").value = fix(g2);
+  $("temp-field").hidden = !metric;
+  document.querySelectorAll(".vd-r-unit").forEach(el => el.textContent = metric ? "Ω/km" : "Ω/1000 ft");
+  if (changed || !p || p["vd-r1"] === "" || p["vd-r1"] == null) setR(1);
+  if (changed || !p || p["vd-r2"] === "" || p["vd-r2"] == null) setR(2);
+}
+let V = {};
+function vcalc() {
+  const vnom = num($("vd-vnom").value), vmin = num($("vd-vmin").value);
+  const metric = isMetric(), u = metric ? "m" : "ft", k = 1, temp = num($("vd-temp").value);
+  const g1 = $("vd-g1").value, g2 = $("vd-g2").value, r1 = num($("vd-r1").value), r2 = num($("vd-r2").value);
+  const rU = metric ? "ohm/km" : "ohm/1000 ft";
+  const src = num($("vd-src").value);
+  const cur = vrows.map(r => num(r.cur));
+  const I = cur.reduce((a, b) => a + b, 0);
+  let dist = vrows.length ? src : 0;
+  vrows.forEach((r, i) => { if (i) dist += num(r.dist); });
+  // point to point
+  let vprev = vnom, down = I, worst = null;
+  const pts = vrows.map((r, i) => {
+    const seg = (i === 0 ? src : num(r.dist)) * k, rr = i === 0 ? r1 : r2;
+    const vd = vprev - rr / 1000 * down * seg * 2;
+    down -= cur[i]; vprev = vd;
+    const drop = vnom - vd, pct = vnom ? drop / vnom : 0;
+    return { vd, drop, pct };
+  });
+  pts.forEach((p, i) => {
+    $("vv-" + i).textContent = f(p.vd, 2);
+    $("vdr-" + i).textContent = f(p.drop, 3);
+    $("vpc-" + i).textContent = f(p.pct * 100, 2) + "%";
+    $("vv-" + i).classList.toggle("low", p.vd + 0.001 <= vmin);
+  });
+  const p2pEnd = pts.length ? pts[pts.length - 1].vd : vnom;
+  const L = dist * k;   // V = 2 x L x I x R / 1000, with L in m and R in ohm/km (or ft and ohm/1000 ft)
+  const eolDrop = I * (L / 1000) * (r1 * 2);
+  const lcDrop = I * (L / 1000 / 2) * (r1 / 0.5);
+  const methods = [
+    { name: "Point to Point", drop: vnom - p2pEnd, end: p2pEnd },
+    { name: "End of Line", drop: eolDrop, end: vnom - eolDrop },
+    { name: "Load Centering", drop: lcDrop, end: vnom - lcDrop }
+  ].map(m => ({ ...m, pct: vnom ? m.drop / vnom : 0, ok: m.end + 0.001 > vmin }));
+  $("vt-cur").textContent = f(I, 3);
+  $("vt-dist").textContent = f(dist, dist % 1 ? 1 : 0) + " " + u;
+  $("vt-end").textContent = f(p2pEnd, 2) + " V";
+  $("vd-used").textContent = `${vrows.filter(vFilled).length} of ${NV} appliances`;
+  $("vd-sumbody").innerHTML = methods.map(m => `<tr>
+    <th>${m.name}</th>
+    <td><span class="pill ${m.ok ? "ok" : "bad"}">${m.ok ? "Circuit is within limits" : "Circuit exceeds limits"}</span></td>
+    <td class="v">${f(I, 3)}</td><td class="v">${f(dist, dist % 1 ? 1 : 0)}</td>
+    <td class="v">${f(m.drop, 3)}</td><td class="v strong${m.ok ? "" : " over"}">${f(m.end, 2)}</td><td class="v${m.ok ? "" : " over"}">${f(m.pct * 100, 2)}%</td></tr>`).join("");
+  $("vd-rnote").textContent = metric
+    ? `Conductor resistance: IEC 60228 maximum DC resistance at 20 °C corrected to ${temp} °C (α = 0.00393/°C), unless overwritten with the cable manufacturer's value. V = 2 × L(m) × I(A) × R(Ω/km) / 1000 per segment. End of Line and Load Centering use the conductor to the first device.`
+    : "Wire resistance in ohms per 1000 ft, doubled for the two conductors: 18 AWG 7.77 · 16 AWG 4.89 · 14 AWG 3.07 · 12 AWG 1.98 · 10 AWG 1.24. End of Line and Load Centering use the wire gauge to the first device.";
+  V = { vnom, vmin, u, g1, g2, r1, r2, rU, metric, temp, s1: sizeLabel(g1, metric), s2: sizeLabel(g2, metric), src, I, dist, pts, methods, p2pEnd };
+  persist();
+}
+function vExampleSheet() {
+  return { type: "vd", doc: "", ex: true,
+    p: { ...DEF.vd, "vd-panel": "FACP-01", "vd-circuit": VEXAMPLE.circuit, "vd-area": VEXAMPLE.area, "vd-src": VEXAMPLE.src, "vd-g1": VEXAMPLE.g1, "vd-g2": VEXAMPLE.g2 },
+    rows: VEXAMPLE.devs.map(([m, d]) => ({ dev: m, cur: String(dbMap.get(m.toLowerCase())[2]), dist: d ? String(d) : "" })) };
+}
+function vLoadExample() {
+  const ex = vExampleSheet();
+  VF.forEach(id => { if (id !== "vd-panel" || !$(id).value) $(id).value = ex.p[id]; });
+  syncConductors(ex.p);
+  vrows = ex.rows; vExample = true; $("vd-example-badge").hidden = false; vrender();
+}
+function legacyVd() {
+  try {
+    const s = JSON.parse(localStorage.getItem(VKEY) || "null");
+    if (!s || !Array.isArray(s.rows)) return null;
+    let doc = ""; try { doc = (JSON.parse(localStorage.getItem(DOCKEY) || "{}").vd) || ""; } catch (e) {}
+    const p = { ...DEF.vd, "vd-unit": "ft", "vd-g1": "14", "vd-g2": "14" }; VF.forEach(id => { if (s.p && s.p[id] != null) p[id] = s.p[id]; });
+    return { type: "vd", doc, p, ex: !!s.vExample, rows: s.rows.map(r => ({ dev: r[0] ?? "", cur: r[1] ?? "", dist: r[2] ?? "" })).filter(vFilled).slice(0, NV) };
+  } catch (e) { return null; }
+}
+vbody.addEventListener("input", e => {
+  const el = e.target; if (!el.dataset.f || el.tagName === "SELECT") return;
+  vrows[+el.dataset.k][el.dataset.f] = el.value;
+  if (vExample) { vExample = false; $("vd-example-badge").hidden = true; }
+  vcalc();
+});
+vbody.addEventListener("change", e => {
+  const el = e.target; if (el.dataset.f !== "dev") return;
+  const k = +el.dataset.k;
+  if (el.tagName === "SELECT") {
+    if (el.value === "__other") { vrows[k].free = true; vrows[k].dev = ""; vrows[k].cur = ""; vrender(); $("vdev-" + k).focus(); return; }
+    vrows[k].dev = el.value; vrows[k].free = false;
+    if (vExample) { vExample = false; $("vd-example-badge").hidden = true; }
+  }
+  vFill(k); vcalc();
+});
+vbody.addEventListener("click", e => {
+  const l = e.target.closest("[data-tolist]");
+  if (l) { const k = +l.dataset.tolist; vrows[k].free = false; if (!knownDev(vrows[k].dev)) vrows[k].dev = ""; vrender(); $("vdev-" + k).focus(); return; }
+  const b = e.target.closest("[data-rm]"); if (!b) return; vrows.splice(+b.dataset.rm, 1); vrender();
+});
+VF.forEach(id => { if (!["vd-unit","vd-g1","vd-g2","vd-temp"].includes(id)) $(id).addEventListener("input", () => { if (id === "vd-src") vrender(); else vcalc(); }); });
+$("vd-unit").addEventListener("change", () => { syncConductors(null); setR(); vrender(); });
+$("vd-g1").addEventListener("change", () => { setR(1); vcalc(); });
+$("vd-g2").addEventListener("change", () => { setR(2); vcalc(); });
+$("vd-temp").addEventListener("input", () => { setR(); vcalc(); });
+$("vd-add").onclick = () => { if (vrows.length < NV) { vrows.push({ dev: "", cur: "", dist: "" }); vrender(true); } };
+
+/* =================================================================== toolbar (acts on the open tab) */
+$("btn-clear").onclick = () => {
+  pendingRemove = null;
+  $("clear-text").textContent = TAB === "vd" ? "Remove all appliance rows on this sheet? Circuit data and the title block are kept." : "Remove all device rows on this sheet? The title block, panel tag and time settings are kept.";
+  $("btn-clear-yes").textContent = "Clear rows";
+  $("clear-confirm").hidden = false;
+};
+$("btn-clear-no").onclick = () => { $("clear-confirm").hidden = true; pendingRemove = null; };
+$("btn-clear-yes").onclick = () => {
+  $("clear-confirm").hidden = true;
+  if (pendingRemove != null) {
+    const id = pendingRemove, s = sheets.find(x => x.id === id), label = s ? sheetLabel(s) : "Sheet"; pendingRemove = null;
+    const i = sheets.findIndex(x => x.id === id); if (i < 0 || sheets.length < 2) return;
+    sheets.splice(i, 1);
+    if (id === active) { active = sheets[Math.min(i, sheets.length - 1)].id; apply(cur()); try { history.replaceState(null, "", "#calc-" + active); } catch (e) {} }
+    persist(); toast(`Removed ${label}`); return;
+  }
+  if (TAB === "vd") { vrows = []; vExample = false; $("vd-example-badge").hidden = true; vrender(); toast("Appliance rows removed"); }
+  else { rows = []; isExample = false; $("example-badge").hidden = true; render(); toast("Device rows removed"); }
+};
+/* =================================================================== PDF (A4, one page) */
+function pdfBase(title, eyebrow, into, pg = 1, tot = 1) {
+  const { jsPDF } = window.jspdf;
+  const doc = into || new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
+  if (into) doc.addPage("a4", "portrait");
+  const W = 210, M = 12, X0 = M, X1 = W - M, CW = X1 - X0;
+  const C = { ink: [32, 42, 51], mute: [92, 103, 114], line: [225, 229, 233], brand: [1, 122, 117], blue: [26, 30, 33], red: [180, 35, 24], green: [23, 120, 74], head: [237, 226, 212], white: [255, 255, 255] };
+  const v = id => $(id).value.trim();
+  const T = (s, x, y, o = {}) => {
+    doc.setFont("helvetica", o.b ? "bold" : "normal"); doc.setFontSize(o.s || 8.5);
+    doc.setTextColor(...(o.c || C.ink)); doc.text(String(s).replace(/²/g, "2"), x, y, { align: o.a || "left", maxWidth: o.w });
+  };
+  const box = (x, y, w, h, lw = 0.2, col = C.ink) => { doc.setDrawColor(...col); doc.setLineWidth(lw); doc.rect(x, y, w, h); };
+  const hl = (x0, x1, y, lw = 0.15, col = C.line) => { doc.setDrawColor(...col); doc.setLineWidth(lw); doc.line(x0, y, x1, y); };
+  const vl = (x, y0, y1, lw = 0.15, col = C.line) => { doc.setDrawColor(...col); doc.setLineWidth(lw); doc.line(x, y0, x, y1); };
+  const fill = (x, y, w, h, c) => { doc.setFillColor(...c); doc.rect(x, y, w, h, "F"); };
+  let y = M;
+  const topH = 30, botH = 10, cL = CW * 0.2, cR = CW * 0.3, cM = CW - cL - cR;
+  box(X0, y, CW, topH + botH, 0.4);
+  vl(X0 + cL, y, y + topH, 0.25, C.ink); vl(X0 + cL + cM, y, y + topH, 0.25, C.ink);
+  hl(X0, X1, y + topH, 0.35, C.ink);
+  if (logo) {
+    const bw = cL - 3, bh = topH - 3, k = Math.min(bw / logo.w, bh / logo.h), iw = logo.w * k, ih = logo.h * k;
+    try { doc.addImage(logo.d, logo.d.startsWith("data:image/jpeg") ? "JPEG" : "PNG", X0 + (cL - iw) / 2, y + (topH - ih) / 2, iw, ih); } catch (e) {}
+  } else T("Engineering Tools", X0 + 5, y + topH / 2 + 2, { b: 1, s: 15 });
+  T(eyebrow.toUpperCase(), X0 + cL + 5, y + 12, { b: 1, s: 7, c: C.brand, w: cM - 8 });
+  T(title, X0 + cL + 5, y + 20, { b: 1, s: 15 });
+  const metaRows = [["Project No.", v("h-proj")], ["Doc. No.", v("h-doc")], ["Revision", v("h-rev")], ["Date", v("h-date")], ["Status", v("h-status")]];
+  const rh = topH / 5, xr = X0 + cL + cM, lw = 22;
+  metaRows.forEach(([k, val], i) => {
+    const yy = y + i * rh;
+    if (i) hl(xr, xr + cR, yy);
+    T(k, xr + 2.5, yy + rh / 2 + 1.2, { s: 7.5 });
+    T(val || "–", xr + lw + 2.5, yy + rh / 2 + 1.2, { s: 7.5, b: 1, w: cR - lw - 4 });
+  });
+  vl(xr + lw, y, y + topH);
+  [["PREPARED", v("h-prep")], ["CHECKED", v("h-chk")], ["APPROVED", v("h-apr")], ["DISCIPLINE", v("h-disc")]].forEach(([k, val], i) => {
+    const xx = X0 + i * CW / 4;
+    if (i) vl(xx, y + topH, y + topH + botH);
+    T(k, xx + 2.5, y + topH + 3.8, { s: 6, b: 1, c: C.mute });
+    T(val || "", xx + 2.5, y + topH + 8, { s: 8, b: 1, w: CW / 4 - 5 });
+  });
+  y += topH + botH + 6;
+  const footer = () => {
+    hl(X0, X1, 287, 0.2, C.line);
+    T(`${v("h-doc") || title}  ·  Rev. ${v("h-rev") || "–"}`, X0, 291, { s: 6.8, c: C.mute });
+    T(`Page ${pg} of ${tot}`, X1, 291, { s: 6.8, c: C.mute, a: "right" });
+  };
+  const notesBlock = (y, notes) => {
+    T("NOTES", X0, y, { s: 7, b: 1, c: C.mute }); y += 3.6;
+    notes.forEach((t, i) => {
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.6); doc.setTextColor(...C.mute);
+      const lines = doc.splitTextToSize(`${i + 1}. ${t}`.replace(/²/g, "2"), CW);
+      doc.text(lines, X0, y); y += 2.9 * lines.length + 0.6;
+    });
+    return y;
+  };
+  return { doc, T, box, hl, vl, fill, C, v, y, X0, X1, CW, footer, notesBlock };
+}
+
+function buildBattPdf(into, pg, tot) {
+  const P = pdfBase(TABS.batt.title, TABS.batt.eyebrow, into, pg, tot);
+  const { doc, T, box, hl, vl, fill, C, v, X0, X1, CW } = P; let y = P.y;
+  T("A. FIRE ALARM CONTROL PANEL", X0, y + 3, { s: 8, b: 1, c: C.brand }); y += 5;
+  box(X0, y, CW, 16, 0.25, C.line); vl(X0 + 46, y, y + 16); hl(X0, X1, y + 8);
+  T("FACP Tag No.", X0 + 2.5, y + 5.2, { s: 8.4 });
+  T(v("p-panel") || "–", X0 + 48.5, y + 5.2, { s: 9, b: 1 });
+  T(`Standby ${S.h} h  ·  Alarm ${S.m} min  ·  Derating ${S.der}`, X1 - 2.5, y + 5.2, { s: 8, c: C.mute, a: "right" });
+  T("FACP Location", X0 + 2.5, y + 13.2, { s: 8.4 });
+  T(v("p-loc") || "–", X0 + 48.5, y + 13.2, { s: 9, b: 1, w: CW - 52 });
+  y += 21;
+  const list = rows.filter(isFilled);
+  T("B. DEVICE LOAD SCHEDULE", X0, y + 3, { s: 8, b: 1, c: C.brand }); y += 5;
+  const cols = [8, 74, 14, 22, 22, 22, 24];
+  const heads = ["#", "Device / Model", "Qty", "Standby each (mA)", "Standby total (mA)", "Alarm each (mA)", "Alarm total (mA)"];
+  const xs = cols.reduce((a, w, i) => (a.push(a[i] + w), a), [X0]);
+  const rH = list.length > 16 ? 5.2 : 5.8, hH = 8, tableTop = y;
+  fill(X0, y, CW, hH, C.head);
+  heads.forEach((h, i) => { const r = i >= 2; T(h, r ? xs[i + 1] - 1.5 : xs[i] + 1.5, y + (i >= 3 ? 3.4 : 5.2), { s: 6.6, b: 1, c: C.mute, a: r ? "right" : "left", w: cols[i] - 3 }); });
+  y += hH;
+  if (!list.length) { T("No devices entered.", X0 + 2, y + 4, { s: 8, c: C.mute }); y += rH; }
+  list.forEach((r, i) => {
+    const qty = num(r.qty), s = num(r.sb), a = num(r.al);
+    [String(i + 1), r.dev, r.qty || "0", fmtMA(s), fmtMA(qty * s), fmtMA(a), fmtMA(qty * a)].forEach((c, j) => {
+      const rt = j >= 2; T(c, rt ? xs[j + 1] - 1.5 : xs[j] + 1.5, y + rH / 2 + 1.2, { s: 7.6, a: rt ? "right" : "left", w: cols[j] - 3, c: j === 0 ? C.mute : C.ink });
+    });
+    y += rH; hl(X0, X1, y);
+  });
+  hl(X0, X1, y, 0.4, C.ink);
+  T("TOTAL LOAD", X0 + 1.5, y + 4.4, { s: 7.8, b: 1 });
+  T(String(S.q), xs[3] - 1.5, y + 4.4, { s: 7.8, b: 1, a: "right" });
+  T(fmtMA(S.sb), xs[5] - 1.5, y + 4.4, { s: 7.8, b: 1, a: "right" });
+  T(fmtMA(S.al), xs[7] - 1.5, y + 4.4, { s: 7.8, b: 1, a: "right" });
+  y += 6.5; box(X0, tableTop, CW, y - tableTop, 0.25, C.line); y += 6;
+  T("C. CALCULATION IN TOTAL SHEET", X0, y + 3, { s: 8, b: 1, c: C.brand }); y += 5;
+  const sx = [X0, X0 + 62, X0 + 104, X0 + 112, X0 + 140, X0 + 148, X1];
+  const sumTop = y, sh = 7;
+  const row3 = (lbl, a, mid, res) => {
+    T(lbl, sx[0] + 2, y + 4.7, { s: 8.4, b: 1 }); T(a, sx[2] - 2, y + 4.7, { s: 8.4, a: "right" });
+    T("x", (sx[2] + sx[3]) / 2, y + 4.7, { s: 8.4, a: "center", c: C.mute }); T(mid, (sx[3] + sx[4]) / 2, y + 4.7, { s: 8.4, a: "center" }); T("=", (sx[4] + sx[5]) / 2, y + 4.7, { s: 8.4, a: "center", c: C.mute });
+    T(res, sx[6] - 2, y + 4.7, { s: 8.4, a: "right" }); y += sh; hl(X0, X1, y);
+  };
+  row3("Standby Load Current", f(S.sb, 5) + " Amps", `${S.h} h`, f(S.sbAH, 3) + " AH");
+  row3("Alarm Load Current (Amps)", f(S.al, 5) + " Amps", `${f(S.ah, 3)} h (${S.m} min)`, f(S.alAH, 3) + " AH");
+  T("Total Current Load", sx[5] - 3, y + 4.7, { s: 8.4, b: 1, a: "right" }); T(f(S.tot, 3) + " AH", sx[6] - 2, y + 4.7, { s: 8.4, a: "right" }); y += sh; hl(X0, X1, y);
+  T("Multiply by the Derating Factor", sx[3] - 3, y + 4.7, { s: 8.4, b: 1, a: "right" });
+  T(f(S.der, 2), (sx[3] + sx[4]) / 2, y + 4.7, { s: 8.4, a: "center" }); T("=", (sx[4] + sx[5]) / 2, y + 4.7, { s: 8.4, a: "center", c: C.mute });
+  T("x " + f(S.der, 2), sx[6] - 2, y + 4.7, { s: 8.4, a: "right" }); y += sh; hl(X0, X1, y, 0.4, C.ink);
+  T("Total Ampere Hours Required", sx[5] - 3, y + 5.2, { s: 9, b: 1, a: "right" });
+  T(f(S.req, 2) + " AH", sx[6] - 2, y + 5.5, { s: 12, b: 1, a: "right", c: C.blue }); y += 8.5; hl(X0, X1, y, 0.4, C.ink);
+  T("Recommended Batteries:", sx[5] - 3, y + 5.5, { s: 9, b: 1, a: "right" });
+  T(S.batt, sx[6] - 2, y + 5.7, { s: 11, b: 1, a: "right", c: C.red }); y += 8.5;
+  box(X0, sumTop, CW, y - sumTop, 0.4); vl(sx[5], sumTop, y, 0.15);
+  y += 6;
+  P.notesBlock(y, [
+    "Basis: NFPA 72 secondary power – standby time x standby current + alarm time x alarm current, multiplied by the derating factor.",
+    "Alarm time in hours is rounded up to 3 decimals (5 min = 0.084 h). Standard 12 V battery sizes: 7, 12, 18, 26, 33, 55, 100 AH; two in series for 24 V."
+  ]);
+  P.footer();
+  return doc;
+}
+
+function buildVdPdf(into, pg, tot) {
+  const P = pdfBase(TABS.vd.title, TABS.vd.eyebrow, into, pg, tot);
+  const { doc, T, box, hl, vl, fill, C, v, X0, X1, CW } = P; let y = P.y;
+  const u = V.u;
+  /* A. circuit data */
+  T("A. CIRCUIT DATA", X0, y + 3, { s: 8, b: 1, c: C.brand }); y += 5;
+  const cells = [
+    ["FACP Tag No.", v("vd-panel") || "–"], ["Circuit Number", v("vd-circuit") || "–"], ["Area Covered", v("vd-area") || "–"],
+    ["Nominal System Voltage", V.vnom + " V"], ["Minimum Device Voltage", V.vmin + " V"], ["Total Circuit Current", f(V.I, 3) + " A"],
+    ["Source to 1st Device", `${V.src} ${u}`], ["Conductor to 1st Device", `${V.s1}  ·  ${V.r1} ${V.rU}`], ["Conductor, Balance of Circuit", `${V.s2}  ·  ${V.r2} ${V.rU}`]
+  ];
+  const cw3 = CW / 3, ch = 8.5, aTop = y;
+  cells.forEach(([k, val], i) => {
+    const cx = X0 + (i % 3) * cw3, cy = aTop + Math.floor(i / 3) * ch;
+    T(k.toUpperCase(), cx + 2.5, cy + 3.2, { s: 5.8, b: 1, c: C.mute });
+    T(val, cx + 2.5, cy + 7, { s: 8.2, b: 1, w: cw3 - 5 });
+  });
+  box(X0, aTop, CW, ch * 3, 0.25, C.line);
+  [1, 2].forEach(i => { vl(X0 + i * cw3, aTop, aTop + ch * 3); hl(X0, X1, aTop + i * ch); });
+  y = aTop + ch * 3 + 6;
+  /* B. appliance schedule */
+  T("B. NOTIFICATION APPLIANCE SCHEDULE – POINT TO POINT", X0, y + 3, { s: 8, b: 1, c: C.brand }); y += 5;
+  const list = vrows.map((r, i) => ({ r, i })).filter(o => vFilled(o.r));
+  const cols = [8, 70, 20, 24, 22, 22, 20];
+  const heads = ["#", "Device / Model", "Device current (A)", `Distance from previous (${u})`, "Voltage at device (V)", "Drop from source (V)", "Percent drop"];
+  const xs = cols.reduce((a, w, i) => (a.push(a[i] + w), a), [X0]);
+  const rH = list.length > 20 ? 4.6 : list.length > 14 ? 5.2 : 5.8, hH = 8, top = y;
+  fill(X0, y, CW, hH, C.head);
+  heads.forEach((h, i) => { const r = i >= 2; T(h, r ? xs[i + 1] - 1.5 : xs[i] + 1.5, y + (i >= 2 ? 3.4 : 5.2), { s: 6.4, b: 1, c: C.mute, a: r ? "right" : "left", w: cols[i] - 3 }); });
+  y += hH;
+  if (!list.length) { T("No appliances entered.", X0 + 2, y + 4, { s: 8, c: C.mute }); y += rH; }
+  list.forEach(({ r, i }, n) => {
+    const p = V.pts[i], low = p.vd + 0.001 <= V.vmin;
+    const dist = i === 0 ? `${V.src} (src)` : (r.dist || "0");
+    [String(n + 1), r.dev, f(num(r.cur), 3), dist, f(p.vd, 2), f(p.drop, 3), f(p.pct * 100, 2) + "%"].forEach((c, j) => {
+      const rt = j >= 2; T(c, rt ? xs[j + 1] - 1.5 : xs[j] + 1.5, y + rH / 2 + 1.2, { s: list.length > 20 ? 7.2 : 7.6, a: rt ? "right" : "left", w: cols[j] - 3, c: j === 0 ? C.mute : (j === 4 && low ? C.red : C.ink), b: j === 4 && low ? 1 : 0 });
+    });
+    y += rH; hl(X0, X1, y);
+  });
+  hl(X0, X1, y, 0.4, C.ink);
+  T("TOTALS", X0 + 1.5, y + 4.4, { s: 7.8, b: 1 });
+  T(f(V.I, 3), xs[3] - 1.5, y + 4.4, { s: 7.8, b: 1, a: "right" });
+  T(`${V.dist} ${u}`, xs[4] - 1.5, y + 4.4, { s: 7.8, b: 1, a: "right" });
+  T("End of line voltage", xs[5] - 1.5, y + 4.4, { s: 7.4, c: C.mute, a: "right" });
+  T(f(V.p2pEnd, 2) + " V", xs[6] - 1.5, y + 4.4, { s: 7.8, b: 1, a: "right" });
+  y += 6.5; box(X0, top, CW, y - top, 0.25, C.line); y += 6;
+  /* C. summary */
+  T("C. VOLTAGE DROP SUMMARY", X0, y + 3, { s: 8, b: 1, c: C.brand }); y += 5;
+  const sc = [34, 54, 18, 20, 20, 22, 18];
+  const sh = ["Method", "Result", "Current (A)", `Distance (${u})`, "Voltage drop (V)", "End-of-line voltage (V)", "Percent drop"];
+  const sxs = sc.reduce((a, w, i) => (a.push(a[i] + w), a), [X0]);
+  const sTop = y; fill(X0, y, CW, 8, C.head);
+  sh.forEach((h, i) => { const r = i >= 2; T(h, r ? sxs[i + 1] - 1.5 : sxs[i] + 1.5, y + (i >= 2 ? 3.4 : 5.2), { s: 6.4, b: 1, c: C.mute, a: r ? "right" : "left", w: sc[i] - 3 }); });
+  y += 8;
+  V.methods.forEach(m => {
+    const rr = 7;
+    T(m.name, sxs[0] + 1.5, y + 4.7, { s: 8.2, b: 1 });
+    T(m.ok ? "CIRCUIT IS WITHIN LIMITS" : "CIRCUIT EXCEEDS LIMITS", sxs[1] + 1.5, y + 4.7, { s: 7.6, b: 1, c: m.ok ? C.green : C.red });
+    [f(V.I, 3), String(V.dist), f(m.drop, 3), f(m.end, 2), f(m.pct * 100, 2) + "%"].forEach((c, j) => T(c, sxs[j + 3] - 1.5, y + 4.7, { s: 8.2, a: "right", b: j === 3 || (!m.ok && j === 4) ? 1 : 0, c: !m.ok && j >= 3 ? C.red : C.ink }));
+    y += rr; hl(X0, X1, y);
+  });
+  box(X0, sTop, CW, y - sTop, 0.4);
+  y += 6;
+  P.notesBlock(y, [
+    V.metric
+      ? `Conductor resistance: IEC 60228 max DC at 20 °C (0.75 mm² 24.5, 1.5 mm² 12.1, 2.5 mm² 7.41, 4 mm² 4.61, 6 mm² 3.08 ohm/km), corrected to ${V.temp} °C unless manufacturer data is entered. V = 2 x L(m) x I(A) x R(ohm/km) / 1000.`
+      : "Wire resistance (ohm/1000 ft): 18 AWG 7.77, 16 AWG 4.89, 14 AWG 3.07, 12 AWG 1.98, 10 AWG 1.24. Resistance is doubled for the two conductors (+ and –).",
+    "End of Line and Load Centering use the wire gauge to the first device for the whole circuit. Point to Point uses the balance-of-circuit gauge after the first device."
+  ]);
+  P.footer();
+  return doc;
+}
+const buildPdf = () => TAB === "vd" ? buildVdPdf() : buildBattPdf();
+function buildAllPdf() {
+  capture();
+  const keep = active; let doc = null;
+  sheets.forEach((s, i) => { active = s.id; apply(s); doc = (s.type === "vd" ? buildVdPdf : buildBattPdf)(doc, i + 1, sheets.length); });
+  active = keep; apply(cur());
+  return doc;
+}
+
+let downloads = null;
+const allName = () => (($("h-proj").value.trim() || "Calculations") + "-All-Sheets" + ($("h-rev").value.trim() ? "-Rev" + $("h-rev").value.trim() : "")).replace(/[^\w.-]+/g, "-") + ".pdf";
+const pdfName = () => (($("h-doc").value.trim() || TABS[TAB].file) + ($("h-rev").value.trim() ? "-Rev" + $("h-rev").value.trim() : "")).replace(/[^\w.-]+/g, "-") + ".pdf";
+function setPdfState() {
+  $("btn-preview").disabled = !window.jspdf;
+  $("btn-pdf").disabled = !window.jspdf || !downloads;
+  $("btn-pdf-all").disabled = !window.jspdf || !downloads;
+  $("pv-save").disabled = !downloads;
+  const msg = !window.jspdf ? "PDF tools could not load. Check your connection and reload the page."
+    : !downloads ? "Preview works here. Download works when the page is opened in claude.ai." : "";
+  document.querySelectorAll(".pdfnote").forEach(el => el.textContent = msg);
+}
+async function savePdf(btn, all) {
+  if (!downloads || !window.jspdf) return;
+  const label = btn.textContent; btn.disabled = true; btn.textContent = "Preparing…";
+  try {
+    await downloads.save({ filename: all ? allName() : pdfName(), data: (all ? buildAllPdf() : buildPdf()).output("blob") });
+    toast("PDF saved");
+  } catch (e) {
+    const c = e && e.code;
+    toast(c === "declined" ? "PDF not saved" : c === "rate_limited" ? "A save is already open. Finish it, then try again." : "PDF download is not available here.");
+  } finally { btn.textContent = label; btn.disabled = false; }
+}
+let lastFocus = null;
+async function openPreview() {
+  lastFocus = document.activeElement;
+  $("pv").hidden = false; $("pv-canvas").hidden = true; $("pv-msg").hidden = false; $("pv-msg").textContent = "Rendering preview…";
+  $("pv-title").textContent = pdfName() + " · A4, 1 page";
+  $("pv-close").focus();
+  try {
+    const data = new Uint8Array(buildPdf().output("arraybuffer"));
+    const lib = window.pdfjsLib;
+    if (!lib) throw new Error("no pdfjs");
+    try { lib.GlobalWorkerOptions.workerSrc = "../assets/21.js"; } catch (e) {}
+    const pdf = await lib.getDocument({ data, isEvalSupported: false }).promise;
+    const page = await pdf.getPage(1);
+    const avail = Math.min($("pv").clientWidth - 24, 860);
+    const base = page.getViewport({ scale: 1 });
+    const cssScale = avail / base.width, dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const vp = page.getViewport({ scale: cssScale * dpr });
+    const c = $("pv-canvas"); c.width = vp.width; c.height = vp.height; c.style.width = (vp.width / dpr) + "px";
+    await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    c.hidden = false; $("pv-msg").hidden = true;
+  } catch (e) {
+    $("pv-msg").textContent = "The preview could not be drawn in this view. Use Download PDF to open the file.";
+  }
+}
+function closePreview() { $("pv").hidden = true; if (lastFocus) lastFocus.focus(); }
+$("btn-preview").onclick = openPreview;
+$("pv-close").onclick = closePreview;
+$("pv").addEventListener("click", e => { if (e.target.id === "pv") closePreview(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("pv").hidden) closePreview(); });
+$("btn-pdf").onclick = () => savePdf($("btn-pdf"));
+$("btn-pdf-all").onclick = () => savePdf($("btn-pdf-all"), true);
+$("pv-save").onclick = () => savePdf($("pv-save"));
+setPdfState();
+(async () => {
+  try { downloads = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { downloads = null; }
+  setPdfState();
+})();
+
+
+/* =================================================================== device library */
+let libFilter = "all", libEdit = null, libLast = null;
+function libOpen() {
+  libLast = document.activeElement;
+  $("lib").hidden = false; $("lib-q").value = ""; libFilter = TAB === "vd" ? "nac" : "all"; libForm(false); libRender(); $("lib-q").focus();
+}
+function libClose() { $("lib").hidden = true; if (libLast) libLast.focus(); }
+function libForm(show, d) {
+  $("lib-form").hidden = !show; $("lib-err").hidden = true;
+  ["lib-m", "lib-sb", "lib-al"].forEach(id => $(id).classList.remove("err"));
+  libEdit = d ? d[0] : null;
+  $("lib-m").value = d ? d[0] : ""; $("lib-sec").value = d ? d[3] : (TAB === "vd" ? "NAC appliance" : "Other");
+  $("lib-sb").value = d ? toMA(d[1]) : ""; $("lib-al").value = d ? toMA(d[2]) : "";
+  $("lib-save").textContent = d ? "Save changes" : "Add to library";
+  $("lib-form-title").textContent = d ? "Edit device" : "New device";
+  if (show) $("lib-m").focus();
+}
+function libErr(msg, id) { $("lib-err").textContent = msg; $("lib-err").hidden = false; ["lib-m", "lib-sb", "lib-al"].forEach(x => $(x).classList.toggle("err", x === id)); $(id).focus(); }
+function libRender() {
+  const q = $("lib-q").value.trim().toLowerCase();
+  const list = ALL.filter(d => (libFilter === "all" || (libFilter === "nac" ? isNac(d) : libFilter === "mine" ? d[4] : !isNac(d))) && (!q || d[0].toLowerCase().includes(q) || (d[3] || "").toLowerCase().includes(q)));
+  const onVd = TAB === "vd";
+  $("lib-count").textContent = `${ALL.length} devices · ${custom.length} added by you`;
+  document.querySelectorAll("#lib-seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === libFilter));
+  let lastSec = null;
+  $("lib-rows").innerHTML = list.length ? list.map(d => {
+    const can = !onVd || isNac(d);
+    const head = d[3] !== lastSec ? `<tr class="grp"><td colspan="4">${esc(d[3] || "Other")} <span>${list.filter(x => x[3] === d[3]).length}</span></td></tr>` : "";
+    lastSec = d[3];
+    return head + `<tr${d[4] ? ' class="mine"' : ""}>
+      <td class="mdl">${esc(d[0])}${d[4] ? ' <span class="tk">MINE</span>' : ""}</td>
+      <td class="v">${fmtMA(+d[1])}</td><td class="v">${fmtMA(+d[2])}</td>
+      <td class="act">
+        <button type="button" data-use="${esc(d[0])}" ${can ? "" : 'disabled title="Only notification appliances go on a voltage drop sheet"'}>Add to sheet</button>
+        ${d[4] ? `<button type="button" data-edit="${esc(d[0])}" title="Edit">Edit</button><button type="button" class="del" data-del="${esc(d[0])}" aria-label="Delete ${esc(d[0])}" title="Delete">×</button>` : ""}
+      </td></tr>`;
+  }).join("") : `<tr><td colspan="4" class="none">No devices match. Use <b>+ New device</b> to add it.</td></tr>`;
+}
+$("btn-lib").onclick = libOpen;
+$("lib-close").onclick = libClose;
+$("lib").addEventListener("click", e => { if (e.target.id === "lib") libClose(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("lib").hidden) libClose(); });
+$("lib-new").onclick = () => libForm(true);
+$("lib-cancel").onclick = () => libForm(false);
+$("lib-q").addEventListener("input", libRender);
+$("lib-seg").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; libFilter = b.dataset.f; libRender(); });
+$("lib-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const m = $("lib-m").value.trim(), sec = $("lib-sec").value, sb = $("lib-sb").value, al = $("lib-al").value;
+  if (!m) return libErr("Enter the device model or name.", "lib-m");
+  const clash = dbMap.get(m.toLowerCase());
+  if (clash && !(clash[4] && libEdit && clash[0].toLowerCase() === libEdit.toLowerCase()))
+    return libErr(`"${clash[0]}" is already in the library. Use a different name.`, "lib-m");
+  if (sb === "" || !(parseFloat(sb) >= 0)) return libErr("Enter the standby current in milliamperes (mA) (0 if it draws none).", "lib-sb");
+  if (al === "" || !(parseFloat(al) >= 0)) return libErr("Enter the alarm current in milliamperes (mA).", "lib-al");
+  const rec = { m, sec, sb: Number(fromMA(sb)), al: Number(fromMA(al)) };
+  if (libEdit) { const i = custom.findIndex(c => c.m.toLowerCase() === libEdit.toLowerCase()); if (i >= 0) custom[i] = rec; else custom.unshift(rec); }
+  else custom.unshift(rec);
+  const edited = !!libEdit;
+  rebuildDevices(); libForm(false); TAB === "vd" ? vrender() : render();
+  libFilter = "mine"; $("lib-q").value = ""; libRender();
+  toast(edited ? `Saved ${m}` : `Added ${m} to the library`);
+});
+$("lib-rows").addEventListener("click", e => {
+  const use = e.target.closest("[data-use]"), ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+  if (ed) { libForm(true, dbMap.get(ed.dataset.edit.toLowerCase())); return; }
+  if (del) {
+    const m = del.dataset.del; custom = custom.filter(c => c.m.toLowerCase() !== m.toLowerCase());
+    rebuildDevices(); libRender(); TAB === "vd" ? vrender() : render(); toast(`Deleted ${m} from the library`); return;
+  }
+  if (use) {
+    const d = dbMap.get(use.dataset.use.toLowerCase()); if (!d) return;
+    if (TAB === "vd") {
+      if (vrows.length >= NV) return toast(`This sheet already has ${NV} appliances`);
+      vrows.push({ dev: d[0], cur: String(d[2]), dist: "" });
+      if (vExample) { vExample = false; $("vd-example-badge").hidden = true; }
+      vrender();
+    } else {
+      if (rows.length >= N) return toast(`This sheet already has ${N} devices`);
+      const ex = rows.find(r => r.dev.toLowerCase() === d[0].toLowerCase());
+      if (ex) ex.qty = String(num(ex.qty) + 1); else rows.push({ dev: d[0], qty: "1", sb: String(d[1]), al: String(d[2]) });
+      if (isExample) { isExample = false; $("example-badge").hidden = true; }
+      render();
+    }
+    toast(`Added ${d[0]} to ${sheetLabel(cur())}`);
+  }
+});
+$("lib-sec").innerHTML = CATS.map(c => `<option>${c}</option>`).join("");
+
+/* =================================================================== company logo */
+const LOGOKEY = "calc-logo-v1";
+const defaultLogo = { get d() { return IPHBrand.src; }, get w() { return IPHBrand.width; }, get h() { return IPHBrand.height; } };
+let logo = defaultLogo;
+try { const l = JSON.parse(localStorage.getItem(LOGOKEY) || "null"); if (l && l.d && l.w && l.h) logo = l; } catch (e) {}
+
+function showLogo() {
+  const image = IPHBrand.use(logo.d);
+  $("logo-img").src = image;
+  $("logo-img").hidden = false;
+  $("logo-rm").hidden = image === IPHBrand.src;
+  $("logo-text").hidden = true;
+  $("logo-pick").textContent = "Replace Logo";
+  $("tb-brand").classList.add("has");
+}
+$("logo-file").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!file) return;
+  if (!/^image\//.test(file.type)) return toast("Choose an image file (PNG, JPG or SVG).");
+  const rd = new FileReader();
+  rd.onerror = () => toast("The file could not be read. Try another image.");
+  rd.onload = () => {
+    const img = new Image();
+    img.onerror = () => toast("The image could not be opened. Try a PNG or JPG.");
+    img.onload = () => {
+      const iw = img.naturalWidth || 600, ih = img.naturalHeight || 300, k = Math.min(1, 600 / Math.max(iw, ih));
+      let c = document.createElement("canvas"); c.width = Math.max(1, Math.round(iw * k)); c.height = Math.max(1, Math.round(ih * k));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      logo = { d: c.toDataURL("image/png"), w: c.width, h: c.height };
+      try { localStorage.setItem(LOGOKEY, JSON.stringify(logo)); } catch (err) { toast("Logo added for now, but it is too large to remember for next time."); }
+      showLogo(); toast("Logo added");
+    };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+});
+$("logo-pick").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("logo-file").click(); } });
+$("logo-rm").onclick = () => { logo = defaultLogo; try { localStorage.removeItem(LOGOKEY); } catch (e) {} showLogo(); toast("Default logo restored"); };
+showLogo();
+
+/* =================================================================== start */
+try { const g = JSON.parse(localStorage.getItem(GKEY) || "null"); if (g) GF.forEach(id => { if (g[id] != null) $(id).value = g[id]; }); } catch (e) {}
+let stored = null;
+try { stored = JSON.parse(localStorage.getItem(SKEY) || "null"); } catch (e) {}
+if (stored && Array.isArray(stored.sheets) && stored.sheets.length) {
+  sheets = stored.sheets.filter(s => TABS[s.type]);
+  if (sheets.length) {
+    nextId = Math.max(stored.nextId || 1, ...sheets.map(s => s.id + 1));
+    active = sheets.some(s => s.id === stored.active) ? stored.active : sheets[0].id;
+  }
+}
+if (!sheets.length) {
+  const b = legacyBatt() || { type: "batt", doc: "", p: { ...DEF.batt }, rows: battExampleRows(), ex: true };
+  const v = legacyVd() || vExampleSheet();
+  b.id = nextId++; v.id = nextId++; sheets = [b, v]; active = b.id;
+}
+if (!$("h-date").value) { const d = new Date(); $("h-date").value = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+const hm = location.hash.match(/^#calc-(\d+)$/);
+if (hm && sheets.some(s => s.id === +hm[1])) active = +hm[1];
+apply(cur());
+persist();
+
+</script>
+
+<style id="theme-toggle-css">
+/* ---------- DARK / LIGHT switch, top right ---------- */
+:root{--tt-on:#344B70;--tt-off:#657082;--tt-track:#344B70;--tt-knob:#FFFFFF}
+:root[data-theme="dark"]{--tt-on:#F4F6F8;--tt-off:#98989D;--tt-track:#F4F6F8;--tt-knob:#1A1E21}
+.themebar{display:flex;justify-content:flex-end;align-items:center}
+#themeToggle{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:9px;cursor:pointer;padding:4px 2px;border-radius:999px;
+  font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#themeToggle:hover{filter:none}
+#themeToggle .tt-l{color:var(--tt-off);transition:color .18s ease}
+#themeToggle .tt-track{position:relative;flex:none;width:46px;height:24px;border-radius:999px;background:var(--tt-track);transition:background .18s ease}
+#themeToggle .tt-knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--tt-knob);transition:transform .2s ease,background .18s ease}
+#themeToggle[aria-checked="true"] .tt-knob{transform:translateX(22px)}
+#themeToggle[aria-checked="true"] .tt-light,#themeToggle[aria-checked="false"] .tt-dark{color:var(--tt-on)}
+#themeToggle:focus-visible{outline:2px solid #344B70;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#themeToggle .tt-l,#themeToggle .tt-track,#themeToggle .tt-knob{transition:none}}
+@media print{.themebar,#themeToggle{display:none!important}}
+.wrap>.themebar{margin-bottom:-10px}
+</style>
+<script id="theme-toggle-js">
+/* Theme switch: knob right = light, knob left = dark. The choice is kept in this browser. */
+(function(){
+  var KEY="calc-theme", root=document.documentElement, btn=document.getElementById("themeToggle");
+  if(!btn) return;
+  var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+  function saved(){try{var v=localStorage.getItem(KEY);return v==="dark"||v==="light"?v:null;}catch(e){return null;}}
+  function apply(t){root.setAttribute("data-theme",t);btn.setAttribute("aria-checked",t==="light"?"true":"false");}
+  apply(root.getAttribute("data-theme")==="dark"?"dark":"light");
+  btn.addEventListener("click",function(){
+    var t=root.getAttribute("data-theme")==="dark"?"light":"dark";
+    apply(t);try{localStorage.setItem(KEY,t);}catch(e){}
+  });
+  if(mq&&mq.addEventListener) mq.addEventListener("change",function(e){if(!saved()) apply(e.matches?"dark":"light");});
+})();
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body></html>

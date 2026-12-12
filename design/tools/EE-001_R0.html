@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="tool" lang="en" data-theme="light">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cable Ampacity Calculation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: engineering calculation sheet, same as the Low Voltage Cable Sizing Calculation.
+   IDEA: an A4 IEC 60287 rating sheet on a drafting-table ground.
+   PICTURE: the cable drawn to scale, the trench/duct bank with a live heat field, the thermal ladder.
+   COLOUR and TYPE: navy section bands, copper accent, semantic pass/fail; Archivo / IBM Plex.
+   LAYOUT: toolbar, tabs, title block, numbered sections. */
+:root{
+  --ground:#FFFFFF; --paper:#ffffff; --ink:#344B70; --ink-2:#596579; --rule:#E5E7EB; --field:#FFFFFF;
+  --navy:#344B70; --navy-ink:#ffffff; --copper:#344B70; --copper-soft:#DCE8F8;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46; --soil:#efe6d6; --soil-line:#c9b796; --conc:#dcdcd8; --sky:#eaf2fa;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --soil:#2b261e; --soil-line:#5a4c36; --conc:#2c3038; --sky:#152030; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --navy-ink:#ffffff; --copper:#e08a4c; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --soil:#2b261e; --soil-line:#5a4c36; --conc:#2c3038; --sky:#152030; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding:20px max(16px,env(safe-area-inset-left,0px)) 48px;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:14px}
+.num,td.n,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2);font-weight:600}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:1em}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--paper);color:var(--ink-2);padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:22% 1fr 1fr 27%;border:1.5px solid var(--ink);background:var(--paper)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{display:block;max-width:100%;max-height:72px;object-fit:contain}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}
+.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.tb-co .co{font:700 20px var(--f-mono);letter-spacing:.04em}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;letter-spacing:.005em;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;min-width:0;display:flex;align-items:center}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:nth-last-of-type(1),.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-meta input.txt{font-family:var(--f-body)}
+.tb-meta .v span{font:500 12px var(--f-mono)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+.tb-f span{display:block;font:500 12.5px var(--f-body);padding-top:1px;min-height:1.2em}
+
+section{display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+.groups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;min-width:0;align-content:start}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f input:disabled,.f select:disabled{opacity:.7}
+.f .ro{font:600 12.5px var(--f-mono);color:var(--copper);background:var(--copper-soft);border:1px solid var(--rule);border-radius:4px;padding:5px 7px;min-height:28px}
+.chk{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--ink-2)}
+.modebar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.modebar .src{flex:1 1 220px}
+
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n,td.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+.src{color:var(--ink-2);font-size:11px}
+tr.hl td{background:var(--copper-soft)}
+tr.gov td{background:var(--sel);font-weight:600}
+tr.gov td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+tr.bad td{color:var(--bad)}
+
+/* figures */
+.figrow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:start}
+.fig{position:relative;border:1px solid var(--rule);background:var(--field);min-width:0}
+.fig svg{display:block;width:100%}
+.fig .cap{position:absolute;left:8px;top:6px;font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);pointer-events:none}
+.figbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:11.5px;color:var(--ink-2)}
+.figbar .scale{display:flex;align-items:center;gap:6px}
+.figbar .ramp{width:120px;height:8px;border-radius:2px;background:linear-gradient(90deg,#2c7bb6,#abd9e9,#FFFFFF,#fdae61,#d7191c)}
+#instWrap{position:relative}
+#heat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#instSvg{position:relative}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font:500 11.5px var(--f-body);padding:5px 8px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-115%);z-index:3}
+.tip b{font-family:var(--f-mono)}
+svg text{font-family:var(--f-body)}
+svg .lyr{cursor:pointer;transition:opacity .15s}
+svg.dim .lyr:not(.on){opacity:.35}
+.cab{cursor:pointer}
+
+/* result */
+.result{display:grid;border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.result.na{border-color:var(--navy);background:var(--field)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 26px/1.1 var(--f-display);font-stretch:80%;color:var(--ink);text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg)}
+.result.fail .stamp{color:var(--bad)}
+.result.na .stamp{color:var(--navy)}
+:root[data-theme="dark"] .result.na .stamp{color:var(--ink-2)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-top:1px solid var(--rule);background:var(--paper)}
+.chain .lbl{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-right:4px}
+.chain .lk{display:grid;padding:3px 9px;border-radius:4px;border:1px solid var(--rule);min-width:0}
+.chain .lk small{font-size:9.5px;color:var(--ink-2);white-space:nowrap}
+.chain .lk b{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums}
+.chain .lk.ok{background:var(--ok-bg);border-color:transparent}.chain .lk.ok b{color:var(--ok)}
+.chain .lk.bad{background:var(--bad-bg);border-color:transparent}.chain .lk.bad b{color:var(--bad)}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.na{background:var(--field);color:var(--ink-2)}
+.lossbar{display:flex;height:22px;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.lossbar div{display:flex;align-items:center;justify-content:center;color:#fff;font:600 10.5px var(--f-mono);white-space:nowrap;overflow:hidden;min-width:0}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--ink-2)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);font-size:12px}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto}
+.formula .h{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.formula .h:first-child{margin-top:0}
+.nb{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.nbtbl input{width:76px;font:500 12px var(--f-mono);padding:3px 5px;border:1px solid var(--rule);border-radius:3px;background:var(--field);color:var(--ink)}
+.nbtbl input.t{width:130px;font-family:var(--f-body)}
+.nbtbl td{vertical-align:middle}
+.nbtbl button{padding:3px 9px;font-size:11px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.subh b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.subh span{font-size:11.5px;color:var(--ink-2);flex:1;min-width:0}
+.subh button{padding:3px 10px;font-size:11px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.chart{border:1px solid var(--rule);background:var(--paper);padding:8px 8px 4px;display:grid;gap:4px;min-width:0}
+.chart h3{margin:0;font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.chart svg{display:block;width:100%;height:210px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+#sizeTbl tr.sel td{background:var(--sel);font-weight:600}
+#sizeTbl tr.sel td:first-child{box-shadow:inset 4px 0 0 var(--sel-line)}
+#sizeTbl td.bad{color:var(--bad)}
+#sizeTbl td.ok{color:var(--ok)}
+table.db td,table.db th{padding:3px 7px}
+table.db tr.cur td{background:var(--sel);font-weight:600}
+table.db button{padding:2px 8px;font-size:11px}
+
+@media (max-width:700px){
+  .figrow{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .groups{grid-template-columns:minmax(0,1fr)}
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}.tb-f:nth-child(2n){border-right:0}
+  .sheet{padding:14px 12px 18px}
+  .desig{font-size:21px}
+  .sig{grid-template-columns:1fr}.sig div{border-right:0;border-bottom:1px solid var(--rule)}
+  .f input,.f select{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){svg .lyr{transition:none}}
+
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{--ground:#fff;--paper:#fff;--ink:#344B70;--ink-2:#596579;--rule:#E5E7EB;--field:#FFFFFF;--navy:#344B70;--copper:#344B70;--copper-soft:#DCE8F8;
+    --ok:#1d7a46;--ok-bg:#dff3e7;--warn:#9a6200;--warn-bg:#fdf0d2;--bad:#b42a2a;--bad-bg:#fbe1df;--sel:#e5f4ea;--sel-line:#1d7a46;--soil:#efe6d6;--soil-line:#c9b796;--conc:#dcdcd8;--sky:#eaf2fa;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:8.6pt;background:#fff}
+  .wrap{max-width:none;gap:0}
+  .bar,.tabs,.toast,.noprint{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:8px}
+  section,fieldset,.result,.tb,tr,.sig,.fig,.chart{break-inside:avoid}
+  .pb{break-before:page}
+  .f{grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+  .f label{font-size:7.4pt;white-space:nowrap}
+  .f input,.f select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.4pt}
+  fieldset{gap:2px 10px;padding:3px 8px 5px}legend{font-size:7.5pt}
+  .groups,.gcol{gap:6px}section{gap:4px}
+  h1{font-size:13.5pt}.tb-co input,.tb-co .co{font-size:15pt}
+  .tb-meta label,.tb-meta .v{padding:2px 7px}.tb-meta label{font-size:7.6pt}.tb-meta input{font-size:8.4pt}
+  .tb-f{padding:3px 8px 4px}.tb-f label{font-size:6.8pt}.tb-f input,.tb-f span{font-size:8.6pt}
+  .tb-main{padding:6px 12px;gap:2px}
+  .sh{padding:3px 8px}.sh b{font-size:10pt}.sh span{font-size:7.5pt}
+  table{font-size:7.8pt}td,th{padding:2px 5px}
+  .desig{font-size:17pt}.kpi{padding:3px 8px}.kpi .v{font-size:11.5pt}.kpi .k{font-size:6.6pt}.kpi .s{font-size:7pt}
+  .kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}.flags li{padding:2px 6px;font-size:7.2pt}
+  .formula{font-size:7.4pt;padding:4px 8px;gap:1px}
+  .notes{font-size:7.8pt}
+  .sig div{padding:4px 8px 18px;font-size:7pt}.foot{font-size:7.5pt}
+  .chart svg{height:170px}
+  ::placeholder{color:transparent}
+}
+</style>
+<style id="sizecalc-rev48-theme">
+:root:root:root{--ground:#FFFFFF;--paper:#FFFFFF;--ink:#344B70;--ink-2:#596579;--rule:#E5E7EB;--field:#FFFFFF;--navy:#344B70;--navy-ink:#FFFFFF;--copper:#344B70;--copper-soft:#DCE8F8;--sel:#DCE8F8;--sel-line:#344B70;--f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--f-display:var(--f-body);--iph-slate:#344B70;--iph-gold:#344B70;--iph-graphite:#344B70;--iph-fog:#F8F7F4;--iph-steel:#657082;--iph-soft:#DCE8F8;--iph-line:#E5E7EB;--iph-small:#596579;--shadow:none;color-scheme:light}
+@media screen{ :root[data-theme="dark"]:root:root:root{--ground:#101B2C;--paper:#192A40;--ink:#EDF3FC;--ink-2:#B6C6DB;--rule:#354963;--field:#243750;--navy:#344B70;--copper:#B5C9E9;--copper-soft:#233E60;--sel:#233E60;--sel-line:#B5C9E9;--iph-page:#101B2C;--iph-surface:#192A40;--iph-field:#243750;--iph-text:#EDF3FC;--iph-muted:#B6C6DB;--iph-border:#354963;--iph-highlight:#233E60;--iph-tint:#243750;--iph-link:#B5C9E9;color-scheme:dark} .sheet{box-shadow:none;border-radius:8px}.sh{border-left-width:3px}.stamp{transform:none}.sizecalc-brand-mark{width:120px;height:auto;max-width:100%;background:white;border-radius:4px;padding:4px;object-fit:contain}.tb-co .logo{background:white;border-radius:4px}.brand .sizecalc-brand-mark{width:112px;flex:none}html[data-lv-theme] .tb.pri,html[data-lv-theme] .tb.run:not(.stale),html[data-lv-theme] .btn.go,html[data-lv-theme] .runsm:not(.stale){background:#DCE8F8;color:#24344D;border-color:#DCE8F8}button.pri{background:#344B70;color:white;border-color:#344B70}}
+@media print{.sizecalc-brand-mark{width:110px;height:auto}.tb-co .logo{background:white}}
+</style><link rel="icon" href="../assets/4.png"><link rel="stylesheet" media="screen" data-iph-sheet-styles href="../assets/72.css">
+<script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.media="print";l.setAttribute("data-iph-print-styles","");l.href=parent.document.querySelector("link[data-iph-print-styles]").href;document.head.appendChild(l)})();</script>
+<style id="iph-rev12-tool-brand-output">
+[data-iph-output-hidden],.sc-logo-menu,.logo-ctl,.logo-ctl.noprint,.logobtns,[data-sc-report-logo],.iph-logo-edit,.iph-save-copy,[data-iph-top-choose],[data-sc-logo-file],[data-sc-logo-reset],.iph-rev12-old-brand{display:none!important;visibility:hidden!important}
+.iph-rev12-logo,.iph-brand img,.tb-co img.logo:not(.user-logo),img.sizecalc-brand-mark{object-fit:contain!important;object-position:center!important;background:#FFFFFF!important;padding:4px!important;border-radius:4px!important;box-sizing:border-box!important;max-width:100%!important}
+.iph-rev12-logo{display:inline-block;width:145px;height:auto;vertical-align:middle}.tb-co>.iph-rev12-logo{width:100%;max-height:65px}.iph-brand img{width:145px!important;height:auto!important;max-height:54px!important}.tb-co .user-logo{display:none!important}
+@media print{.iph-rev12-logo,.tb-co img.logo{background:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="iph-rev16-branding-css">
+.iph-brand-window{aspect-ratio:1159/392!important;background:transparent!important;overflow:visible!important}
+.iph-brand-window img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important}
+img[data-iph-rev16-logo]{object-fit:contain!important;object-position:center!important;background-color:transparent!important}
+@media print{img[data-iph-rev16-logo]{visibility:visible!important;object-fit:contain!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint">IEC 60287 steady-state rating. The sheet recalculates as you type; inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnPdf" class="pri" type="button" title="PDF of the tab you are viewing">Export to PDF</button>
+      <button id="btnPrint" type="button" hidden>Print</button>
+    </div>
+  </div>
+  <div class="tabs noprint" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tab_calc" aria-selected="true">Calculation sheet</button>
+    <button type="button" role="tab" id="tab_sens" aria-selected="false">Sensitivity</button>
+    <button type="button" role="tab" id="tab_db" aria-selected="false">Reference data</button>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <!-- ================= CALCULATION SHEET ================= -->
+  <article class="sheet" id="sh_calc">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" src="../assets/4.png"><input id="t_co" class="in" aria-label="Company"><div class="logo-ctl noprint"><button type="button" class="lg-up">Upload logo</button><button type="button" class="lg-rm" hidden>Remove logo</button></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · IEC 60287 cable current rating</div>
+        <h1>Cable Ampacity Calculation</h1>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" class="in" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" class="in" placeholder="CALC-E-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev" class="in"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date" class="in"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status" class="in txt"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep" class="in"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk" class="in"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr" class="in"></div>
+      <div class="tb-f"><label for="t_tag">Circuit tag</label><input id="t_tag" class="in"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Conductor &amp; voltage</b><span>IEC 60228 · IEC 60287-1-1</span></div>
+      <div class="modebar">
+        <div class="seg" role="group" aria-label="Mode">
+          <button type="button" data-mode="rating" aria-pressed="true">Calculate rating</button>
+          <button type="button" data-mode="size" aria-pressed="false">Find minimum size</button>
+        </div>
+        <div class="src" id="modeHint"></div>
+      </div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>① Conductor</legend>
+            <div class="f"><label for="mat">Material</label><select id="mat" class="in"><option value="Cu">Copper</option><option value="Al">Aluminium</option></select></div>
+            <div class="f"><label for="cons">Construction</label><select id="cons" class="in"><option value="stranded">Round stranded / compacted</option><option value="solid">Round solid</option><option value="di">Stranded, dried &amp; impregnated</option><option value="mil">Milliken (segmental)</option></select></div>
+            <div class="f" data-show="rating"><label for="A">Nominal area (mm²)</label><select id="A" class="in"></select></div>
+            <div class="f" data-show="size"><label for="Ireq">Required current / phase (A)</label><input id="Ireq" class="in" type="number" step="1"></div>
+            <div class="f"><label for="dc">Conductor Ø d<sub>c</sub> (mm)</label><input id="dc" class="in" type="number" step="0.1" placeholder="auto"></div>
+            <div class="f"><label for="rdc">R<sub>dc,20</sub> max (Ω/km)</label><input id="rdc" class="in" type="number" step="0.0001" placeholder="IEC 60228"></div>
+            <div class="f"><label for="kmode">k<sub>s</sub> / k<sub>p</sub></label><select id="kmode" class="in"><option value="auto">IEC Table 2 (auto)</option><option value="man">Manual</option></select></div>
+            <div class="f" data-show="kauto"><label>k<sub>s</sub> · k<sub>p</sub></label><div class="ro" id="ro_k"></div></div>
+            <div class="f" data-show="kman"><label for="ks">k<sub>s</sub></label><input id="ks" class="in" type="number" step="0.01"></div>
+            <div class="f" data-show="kman"><label for="kp">k<sub>p</sub></label><input id="kp" class="in" type="number" step="0.01"></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>System</legend>
+            <div class="f"><label for="U0">U<sub>0</sub> phase–earth (kV)</label><input id="U0" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="f">Frequency</label><select id="f" class="in"><option value="60">60 Hz</option><option value="50">50 Hz</option></select></div>
+            <div class="f wide"><label>Rated voltage U<sub>0</sub>/U</label><div class="ro" id="ro_U"></div></div>
+          </fieldset>
+          <fieldset>
+            <legend>③ Insulation</legend>
+            <div class="f wide"><label for="ins">Insulation material</label><select id="ins" class="in"><option value="XLPEu">XLPE (unfilled)</option><option value="XLPEf">XLPE (filled)</option><option value="EPRlo">EPR ≤ 18/30 kV</option><option value="EPRhi">EPR &gt; 18/30 kV</option><option value="PE">PE</option><option value="PVC">PVC</option></select></div>
+            <div class="f"><label for="thmax">θ<sub>max</sub> conductor (°C)</label><input id="thmax" class="in" type="number" step="1"></div>
+            <div class="f"><label for="eps">Permittivity ε</label><input id="eps" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="tand">Loss factor tan δ</label><input id="tand" class="in" type="number" step="0.001"></div>
+            <div class="f"><label for="wdmode">Dielectric loss W<sub>d</sub></label><select id="wdmode" class="in"><option value="auto">Per IEC Table 3 threshold</option><option value="always">Always include</option></select></div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Cable construction</b><span>Layers ② – ⑦ · T<sub>1</sub>, T<sub>3</sub> per IEC 60287-2-1</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>② – ⑤ Screens &amp; tapes</legend>
+            <div class="f"><label for="tcs">② Conductor screen t (mm)</label><input id="tcs" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="rcs">ρ<sub>T</sub> (K·m/W)</label><input id="rcs" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="ti">③ Insulation t (mm)</label><input id="ti" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="ri">ρ<sub>T</sub> (K·m/W)</label><input id="ri" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="tis">④ Insulation screen t (mm)</label><input id="tis" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="ris">ρ<sub>T</sub> (K·m/W)</label><input id="ris" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="tb">⑤ Bedding / swelling tape t (mm)</label><input id="tb" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="rb">ρ<sub>T</sub> (K·m/W)</label><input id="rb" class="in" type="number" step="0.1"></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>⑥ Metallic screen</legend>
+            <div class="f"><label for="scrType">Type</label><select id="scrType" class="in"><option value="wires">Wires + contact tape</option><option value="tube">Tubular sheath</option></select></div>
+            <div class="f"><label for="scrMat">Material</label><select id="scrMat" class="in"><option value="Cu">Copper</option><option value="Al">Aluminium</option><option value="AlSh">Aluminium sheath</option><option value="Pb">Lead</option><option value="Bz">Bronze</option><option value="St">Steel</option></select></div>
+            <div class="f" data-show="wires"><label for="nw">No. of wires</label><input id="nw" class="in" type="number" step="1"></div>
+            <div class="f" data-show="wires"><label for="dw">Wire Ø (mm)</label><input id="dw" class="in" type="number" step="0.05"></div>
+            <div class="f" data-show="wires"><label for="atape">Contact tape area (mm²)</label><input id="atape" class="in" type="number" step="0.1"></div>
+            <div class="f" data-show="tube"><label for="ts">Sheath thickness (mm)</label><input id="ts" class="in" type="number" step="0.1"></div>
+            <div class="f"><label>Screen area A<sub>s</sub></label><div class="ro" id="ro_As"></div></div>
+          </fieldset>
+          <fieldset>
+            <legend>⑦ Outer sheath</legend>
+            <div class="f"><label for="osMat">Material</label><select id="osMat" class="in"><option value="PE">PE / MDPE / HDPE</option><option value="PVC">PVC</option></select></div>
+            <div class="f"><label for="tos">Thickness (mm)</label><input id="tos" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="ros">ρ<sub>T</sub> (K·m/W)</label><input id="ros" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="Dds">Data-sheet OD (mm)</label><input id="Dds" class="in" type="number" step="0.1" placeholder="optional"></div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="figrow">
+        <div class="fig"><span class="cap">Cross-section · to scale</span><svg id="xsSvg" role="img" aria-label="Cable cross-section"></svg></div>
+        <div class="tblwrap">
+          <table id="lyrTbl"><thead><tr><th>Layer</th><th class="n">t mm</th><th class="n">Ø out mm</th><th class="n">ρ<sub>T</sub></th><th class="n">T K·m/W</th></tr></thead><tbody></tbody></table>
+          <div class="src" style="margin-top:6px">Hover a row or a ring to trace the layer. T<sub>1</sub> = Σ (ρ<sub>T</sub>/2π)·ln(D<sub>out</sub>/D<sub>in</sub>) over ② – ⑤; T<sub>3</sub> over ⑦.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Installation, layout &amp; bonding</b><span>T<sub>4</sub> per IEC 60287-2-1 §4.2</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Installation</legend>
+            <div class="f wide"><label for="inst">Method</label><select id="inst" class="in"><option value="buried">Direct buried</option><option value="duct">Buried in ducts</option><option value="bank">Duct bank (concrete)</option><option value="air">Free air (shaded or in sun)</option></select></div>
+            <div class="f"><label for="amb" id="lbl_amb">Ground temperature (°C)</label><input id="amb" class="in" type="number" step="1"></div>
+            <div class="f" data-show="ground"><label for="rsoil">Soil ρ<sub>T</sub> (K·m/W)</label><input id="rsoil" class="in" type="number" step="0.1"></div>
+            <div class="f" data-show="ground"><label for="depth">Depth to top cable / duct centre (mm)</label><input id="depth" class="in" type="number" step="10"></div>
+            <div class="f" data-show="air"><label for="sol">Solar radiation H (W/m²)</label><input id="sol" class="in" type="number" step="50"></div>
+            <div class="f" data-show="air"><label for="sig">Absorption coeff. σ</label><input id="sig" class="in" type="number" step="0.05"></div>
+          </fieldset>
+          <fieldset data-show="duct">
+            <legend>Ducts</legend>
+            <div class="f wide"><label for="dtype">Duct type</label><select id="dtype" class="in"><option value="plastic">Plastic (PE / PVC)</option><option value="earth">Earthenware</option><option value="fibreC">Fibre in concrete</option><option value="fibreA">Fibre in air</option><option value="asbC">Asbestos cement in concrete</option><option value="asbA">Asbestos cement in air</option><option value="metal">Metallic conduit</option></select></div>
+            <div class="f"><label for="dDo">Duct OD (mm)</label><input id="dDo" class="in" type="number" step="1"></div>
+            <div class="f"><label for="dDi">Duct ID (mm)</label><input id="dDi" class="in" type="number" step="1"></div>
+            <div class="f"><label for="dRho">Duct wall ρ<sub>T</sub></label><input id="dRho" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="dArr">Cables per duct</label><select id="dArr" class="in"><option value="cable">One cable per duct</option><option value="set">One ABC set per duct</option></select></div>
+            <div class="f"><label for="dfill">Duct filling</label><select id="dfill" class="in"><option value="air">Air (dry)</option><option value="water">Water (flooded)</option><option value="bent">Bentonite / grout</option></select></div>
+            <div class="f" data-show="fillrho"><label for="dRf">Filling ρ<sub>T</sub></label><input id="dRf" class="in" type="number" step="0.1"></div>
+          </fieldset>
+          <fieldset data-show="bank">
+            <legend>Duct bank</legend>
+            <div class="f"><label for="rcon">Concrete ρ<sub>T</sub></label><input id="rcon" class="in" type="number" step="0.1"></div>
+            <div class="f"><label for="bauto">Bank size</label><select id="bauto" class="in"><option value="auto">Fit to ducts</option><option value="man">Manual</option></select></div>
+            <div class="f" data-show="bauto"><label for="cover">Concrete cover (mm)</label><input id="cover" class="in" type="number" step="5"></div>
+            <div class="f" data-show="bman"><label for="bw">Bank width (mm)</label><input id="bw" class="in" type="number" step="10"></div>
+            <div class="f" data-show="bman"><label for="bh">Bank height (mm)</label><input id="bh" class="in" type="number" step="10"></div>
+            <div class="f" data-show="bman"><label for="bdep">Depth to bank centre (mm)</label><input id="bdep" class="in" type="number" step="10"></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Layout</legend>
+            <div class="f"><label for="form">Formation</label><select id="form" class="in"><option value="trefoil">Trefoil</option><option value="flat">Flat</option></select></div>
+            <div class="f"><label for="touch">Spacing</label><select id="touch" class="in"><option value="touch">Touching</option><option value="spaced">Spaced</option></select></div>
+            <div class="f" data-show="spaced"><label for="sp">Axial spacing s (mm)</label><input id="sp" class="in" type="number" step="5"></div>
+            <div class="f" data-show="ground"><label for="np">Cables per phase</label><select id="np" class="in"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+            <div class="f" data-show="par"><label for="order">Phase order</label><select id="order" class="in"><option value="same">Same (ABC·ABC)</option><option value="mir">Mirrored (ABC·CBA)</option></select></div>
+            <div class="f" data-show="par"><label for="setArr">Parallel sets</label><select id="setArr" class="in"><option value="side">Side by side</option><option value="stack">Stacked</option></select></div>
+            <div class="f" data-show="par"><label for="sset">Set centre spacing (mm)</label><input id="sset" class="in" type="number" step="10"></div>
+            <div class="f" data-show="ground"><label for="rows">Circuit rows × cols</label><div style="display:flex;gap:4px"><select id="rows" class="in" aria-label="Rows"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><select id="cols" class="in" aria-label="Columns"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>
+            <div class="f" data-show="grid"><label for="ch">Circuit spacing horiz. (mm)</label><input id="ch" class="in" type="number" step="10"></div>
+            <div class="f" data-show="grid"><label for="cv">Circuit spacing vert. (mm)</label><input id="cv" class="in" type="number" step="10"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Screen bonding</legend>
+            <div class="f"><label for="bond">Bonding</label><select id="bond" class="in"><option value="both">Both-ends bonded</option><option value="single">Single-point bonded</option><option value="cross">Cross-bonded</option></select></div>
+            <div class="f" data-show="resid"><label for="lres">Residual λ<sub>1</sub>′ (fraction)</label><input id="lres" class="in" type="number" step="0.01" min="0" max="1"></div>
+            <div class="f wide"><label class="chk" for="eddy"><input id="eddy" class="in" type="checkbox"> Include eddy loss λ<sub>1</sub>″ for wire screens</label></div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="subh"><b>Neighbouring circuits &amp; heat sources</b><span>Optional. Mutual heating by superposition with the image method (buried installations only).</span><button type="button" id="nbAdd" class="noprint">+ Add source</button></div>
+      <div class="tblwrap">
+        <table class="nbtbl"><thead><tr><th>Source</th><th class="n">x offset (m)</th><th class="n">Depth (m)</th><th class="n">Heat W/m</th><th class="n">Δθ at gov. cable</th><th class="noprint"></th></tr></thead><tbody id="nbBody"></tbody></table>
+      </div>
+
+      <div class="figbar"><b style="color:var(--copper);font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase">Installation</b>
+        <label class="chk noprint"><input type="checkbox" id="showHeat" checked> Heat field</label>
+        <span class="scale"><span id="sc_lo"></span><span class="ramp"></span><span id="sc_hi"></span></span>
+        <span>Hover a cable for its temperature; ring marks the governing (hottest) cable.</span></div>
+      <div class="fig" id="instWrap"><canvas id="heat"></canvas><svg id="instSvg" role="img" aria-label="Installation drawing"></svg><div class="tip" id="tip" hidden></div></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>4 · Result</b><span>IEC 60287-1-1 rating equation, 100 % load factor</span></div>
+      <div class="result" id="res">
+        <div class="res-head">
+          <div><div class="res-label" id="resLabel">Continuous current rating</div><div class="desig" id="desig"></div></div>
+          <div class="stamp" id="stamp"></div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="chain" id="chain"></div>
+      </div>
+    </section>
+
+    <section id="sizeSec" data-show="size">
+      <div class="sh"><b>4a · Size selection</b><span>Same construction &amp; installation, every IEC 60228 size</span></div>
+      <div class="charts"><div class="chart"><h3>Rating per phase vs size</h3><svg id="sizeChart"></svg></div></div>
+      <div class="tblwrap"><table id="sizeTbl"><thead><tr><th>Size mm²</th><th class="n">d<sub>c</sub> mm</th><th class="n">D<sub>e</sub> mm</th><th class="n">R<sub>ac</sub> Ω/km</th><th class="n">λ<sub>1</sub></th><th class="n">I / cable A</th><th class="n">I / phase A</th><th>Check</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>5 · Losses &amp; thermal circuit</b><span>Per metre of governing cable</span></div>
+      <div class="figrow">
+        <div class="fig"><span class="cap">Thermal ladder · per metre</span><svg id="ladSvg" role="img" aria-label="Thermal equivalent circuit"></svg></div>
+        <div style="display:grid;gap:10px;min-width:0">
+          <div class="lossbar" id="lossBar"></div>
+          <div class="leg" id="lossLeg"></div>
+          <div class="tblwrap"><table id="thTbl"><tbody></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>6 · Group temperatures</b><span>Every cable at the governing current</span></div>
+      <div class="tblwrap"><table id="grpTbl"><thead><tr><th>Cable</th><th class="n">x m</th><th class="n">Depth m</th><th class="n">T<sub>4</sub> K·m/W</th><th class="n">Ext. Δθ K</th><th class="n">Rating A</th><th class="n">θ<sub>c</sub> °C</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>7 · Short-circuit &amp; load checks</b><span>IEC 60949 adiabatic</span></div>
+      <div class="groups">
+        <fieldset>
+          <legend>Fault data</legend>
+          <div class="f"><label for="tsc">Fault duration t (s)</label><input id="tsc" class="in" type="number" step="0.05"></div>
+          <div class="f"><label for="Isc">Conductor fault current (kA)</label><input id="Isc" class="in" type="number" step="0.1"></div>
+          <div class="f"><label for="Iscs">Screen fault current (kA)</label><input id="Iscs" class="in" type="number" step="0.1"></div>
+          <div class="f"><label for="thf">θ<sub>f</sub> conductor (°C)</label><input id="thf" class="in" type="number" step="5"></div>
+          <div class="f"><label for="thfs">θ<sub>f</sub> screen (°C)</label><input id="thfs" class="in" type="number" step="5"></div>
+          <div class="f"><label for="epsS">Screen factor ε (non-adiabatic)</label><input id="epsS" class="in" type="number" step="0.01"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Load check</legend>
+          <div class="f wide"><label for="IL">Load current per phase (A)</label><input id="IL" class="in" type="number" step="1" placeholder="optional"></div>
+          <div class="f wide"><div class="src">Temperature of the governing cable at this load, with R and λ<sub>1</sub> corrected to the resulting temperature.</div></div>
+        </fieldset>
+      </div>
+      <div class="tblwrap"><table id="scTbl"><thead><tr><th>Check</th><th class="n">Basis</th><th class="n">Capacity</th><th class="n">Required</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>8 · Step-by-step</b><span>Values of the governing cable</span></div>
+      <div class="formula" id="steps"></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>9 · Flags &amp; notes</b><span>Data-sheet checks and scope</span></div>
+      <ul class="flags" id="flags"></ul>
+      <ol class="notes">
+        <li><b>Scope.</b> Single-core, unarmoured cables, steady state at 100 % load factor (IEC 60287-1-1). Cyclic and emergency ratings (IEC 60853) are not covered.</li>
+        <li><b>Group rating.</b> Every cable carries the same current; parallel cables share the phase current equally (1/n). Mutual heating uses the image method and the hottest conductor sets the rating.</li>
+        <li><b>Screen losses.</b> λ<sub>1</sub>′ for both-ends bonding uses the trefoil reactance, or the transposed flat-formation reactance; untransposed flat circuits have unequal outer-phase losses not modelled here.</li>
+        <li><b>Free air.</b> Single circuit, cables on a ladder or cleats away from walls; groups in air need IEC 60287-2-2 factors.</li>
+        <li><b>Data.</b> Material constants, Table 2 k<sub>s</sub>/k<sub>p</sub> and duct U, V, Y values are reproduced for engineering use. Verify against the licensed IEC 60287 and the manufacturer's data sheet before formal issue.</li>
+      </ol>
+    </section>
+
+    <div class="sig"><div>Prepared</div><div>Checked</div><div>Approved</div></div>
+    <div class="foot"><span>IEC 60287-1-1 · IEC 60287-2-1 · IEC 60228 · IEC 60949</span><span id="footDoc"></span></div>
+  </article>
+
+  <!-- ================= SENSITIVITY ================= -->
+  <article class="sheet" id="sh_sens" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" src="../assets/4.png"><span class="co x_co"></span></div>
+      <div class="tb-main"><div class="eyebrow">Calculation sheet · IEC 60287 cable current rating</div><h1>Ampacity Sensitivity Study</h1></div>
+      <div class="tb-meta">
+        <label>Project No.</label><div class="v"><span class="x_proj"></span></div>
+        <label>Doc. No.</label><div class="v"><span class="x_doc"></span></div>
+        <label>Revision</label><div class="v"><span class="x_rev"></span></div>
+        <label>Date</label><div class="v"><span class="x_date"></span></div>
+        <label>Circuit tag</label><div class="v"><span class="x_tag"></span></div>
+      </div>
+      <div class="tb-f"><label>Prepared</label><span class="x_prep"></span></div>
+      <div class="tb-f"><label>Checked</label><span class="x_chk"></span></div>
+      <div class="tb-f"><label>Approved</label><span class="x_appr"></span></div>
+      <div class="tb-f"><label>Base case</label><span id="sensBase"></span></div>
+    </header>
+    <section>
+      <div class="sh"><b>1 · Rating curves</b><span>One parameter varied, everything else held at the base case</span></div>
+      <div class="charts" id="sensCharts"></div>
+    </section>
+    <section>
+      <div class="sh"><b>2 · Variations from the base case</b><span>Rating per cable of the governing cable</span></div>
+      <div class="tblwrap"><table id="sensTbl"><thead><tr><th>Change</th><th class="n">Rating A</th><th class="n">vs base</th><th style="width:40%"></th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <div class="foot"><span>IEC 60287-1-1 · IEC 60287-2-1</span><span class="x_doc"></span></div>
+  </article>
+
+  <!-- ================= REFERENCE DATA ================= -->
+  <article class="sheet" id="sh_db" hidden>
+    <header class="tb">
+      <div class="tb-co"><img class="logo" alt="Company logo" src="../assets/4.png"><span class="co x_co"></span></div>
+      <div class="tb-main"><div class="eyebrow">Reference data · as used by this sheet</div><h1>Conductor, Insulation &amp; Duct Data</h1></div>
+      <div class="tb-meta">
+        <label>Project No.</label><div class="v"><span class="x_proj"></span></div>
+        <label>Doc. No.</label><div class="v"><span class="x_doc"></span></div>
+        <label>Revision</label><div class="v"><span class="x_rev"></span></div>
+        <label>Date</label><div class="v"><span class="x_date"></span></div>
+        <label>Circuit tag</label><div class="v"><span class="x_tag"></span></div>
+      </div>
+      <div class="tb-f"><label>Prepared</label><span class="x_prep"></span></div>
+      <div class="tb-f"><label>Checked</label><span class="x_chk"></span></div>
+      <div class="tb-f"><label>Approved</label><span class="x_appr"></span></div>
+      <div class="tb-f"><label>Source</label><span>IEC 60228 / 60287</span></div>
+    </header>
+    <section>
+      <div class="sh"><b>1 · Conductors</b><span>IEC 60228 class 2 maximum R<sub>dc,20</sub>; typical compacted diameters</span></div>
+      <div class="tblwrap"><table class="db" id="dbCond"><thead><tr><th>Size mm²</th><th class="n">d<sub>c</sub> typ. mm</th><th class="n">Cu Ω/km</th><th class="n">Al Ω/km</th><th class="noprint"></th></tr></thead><tbody></tbody></table></div>
+      <div class="src">Diameters are typical for compacted round (≤ 630 mm²) and Milliken (≥ 800 mm²) conductors. Use the manufacturer's value in section 1 where known.</div>
+    </section>
+    <section>
+      <div class="sh"><b>2 · Insulation &amp; materials</b><span>IEC 60287-1-1 Table 3, IEC 60287-2-1 Table 1, IEC 60949</span></div>
+      <div class="tblwrap"><table class="db" id="dbIns"><thead><tr><th>Insulation</th><th class="n">θ<sub>max</sub> °C</th><th class="n">θ<sub>sc</sub> °C</th><th class="n">ε</th><th class="n">tan δ</th><th class="n">ρ<sub>T</sub></th><th class="n">W<sub>d</sub> from U<sub>0</sub> kV</th></tr></thead><tbody></tbody></table></div>
+      <div class="tblwrap"><table class="db" id="dbMat"><thead><tr><th>Metal</th><th class="n">ρ<sub>20</sub> Ω·m</th><th class="n">α<sub>20</sub> 1/K</th><th class="n">β K</th><th class="n">σ<sub>c</sub> J/K·m³</th><th class="n">K A·√s/mm²</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section>
+      <div class="sh"><b>3 · Ducts &amp; free-air constants</b><span>IEC 60287-2-1 Tables 4 &amp; 2</span></div>
+      <div class="tblwrap"><table class="db" id="dbDuct"><thead><tr><th>Duct</th><th class="n">U</th><th class="n">V</th><th class="n">Y</th><th class="n">Wall ρ<sub>T</sub></th></tr></thead><tbody></tbody></table></div>
+      <div class="tblwrap"><table class="db" id="dbAir"><thead><tr><th>Free-air arrangement</th><th class="n">Z</th><th class="n">E</th><th class="n">g</th></tr></thead><tbody></tbody></table></div>
+      <div class="src">Reproduced for engineering use; verify against the licensed standards before formal issue.</div>
+    </section>
+    <div class="foot"><span>IEC 60228 · IEC 60287 · IEC 60949</span><span class="x_doc"></span></div>
+  </article>
+</div>
+
+<input type="file" id="logoFile" accept="image/*" hidden>
+
+<script>
+/*ENGINE*/
+const SIZES=[16,25,35,50,70,95,120,150,185,240,300,400,500,630,800,1000,1200,1400,1600,1800,2000,2500];
+const DCT=[4.8,5.9,7.0,8.2,9.8,11.4,12.9,14.2,15.9,18.2,20.6,23.2,26.4,30.0,34.5,38.5,42.2,45.6,48.9,51.7,54.5,61.0];
+const RDC={Cu:[1.15,0.727,0.524,0.387,0.268,0.193,0.153,0.124,0.0991,0.0754,0.0601,0.0470,0.0366,0.0283,0.0221,0.0176,0.0151,0.0129,0.0113,0.0101,0.0090,0.0072],
+           Al:[1.91,1.20,0.868,0.641,0.443,0.320,0.253,0.206,0.164,0.125,0.100,0.0778,0.0605,0.0469,0.0367,0.0291,0.0247,0.0212,0.0186,0.0165,0.0149,0.0127]};
+/* metals: resistivity, temp. coeff., beta, volumetric heat capacity (IEC 60287-1-1 Table 1, IEC 60949 Table I) */
+const METAL={Cu:{n:'Copper',rho:1.7241e-8,a:3.93e-3,b:234.5,sc:3.45e6},Al:{n:'Aluminium',rho:2.8264e-8,a:4.03e-3,b:228,sc:2.5e6},
+  AlSh:{n:'Aluminium sheath',rho:2.84e-8,a:4.03e-3,b:228,sc:2.5e6,sheathAl:true},Pb:{n:'Lead',rho:21.4e-8,a:4.0e-3,b:230,sc:1.45e6},
+  Bz:{n:'Bronze',rho:3.5e-8,a:3.0e-3,b:313,sc:3.4e6},St:{n:'Steel',rho:13.8e-8,a:4.5e-3,b:202,sc:3.8e6}};
+const Kof=m=>Math.sqrt(m.sc*(m.b+20)*1e-12/m.rho);
+const KSKP={Cu:{stranded:[1,1],solid:[1,1],di:[1,0.8],mil:[0.435,0.37]},Al:{stranded:[1,1],solid:[1,1],di:[1,0.8],mil:[0.25,0.15]}};
+const INS={XLPEu:{n:'XLPE (unfilled)',th:90,sc:250,eps:2.5,tand:0.004,rho:3.5,thr:127},XLPEf:{n:'XLPE (filled)',th:90,sc:250,eps:3.0,tand:0.005,rho:3.5,thr:63.5},
+  EPRlo:{n:'EPR ≤ 18/30 kV',th:90,sc:250,eps:3.0,tand:0.020,rho:3.5,thr:63.5},EPRhi:{n:'EPR > 18/30 kV',th:90,sc:250,eps:3.0,tand:0.005,rho:3.5,thr:63.5},
+  PE:{n:'PE',th:70,sc:150,eps:2.3,tand:0.001,rho:3.5,thr:127},PVC:{n:'PVC',th:70,sc:160,eps:8.0,tand:0.1,rho:5.0,thr:6}};
+const DUCT={plastic:{n:'Plastic (PE / PVC)',U:1.87,V:0.312,Y:0.0037,rho:3.5},earth:{n:'Earthenware',U:1.87,V:0.28,Y:0.0036,rho:1.2},
+  fibreC:{n:'Fibre in concrete',U:5.2,V:0.83,Y:0.006,rho:4.8},fibreA:{n:'Fibre in air',U:5.2,V:1.4,Y:0.011,rho:4.8},
+  asbC:{n:'Asbestos cement in concrete',U:5.2,V:0.91,Y:0.010,rho:2.0},asbA:{n:'Asbestos cement in air',U:5.2,V:1.4,Y:0.011,rho:2.0},
+  metal:{n:'Metallic conduit',U:5.2,V:1.4,Y:0.011,rho:0}};
+const ZEG={single:{n:'Single cable / spaced',v:[0.21,3.94,0.60]},trefoil:{n:'Three cables, trefoil touching',v:[0.96,1.25,0.20]},flat:{n:'Three cables, flat touching',v:[0.62,1.95,0.25]}};
+
+function Fy(x){const x4=x**4;if(x<=2.8)return x4/(192+0.8*x4);if(x<=3.8)return -0.136-0.0177*x+0.0563*x*x;return 0.354*x-0.733;}
+const lnu=u=>Math.log(u+Math.sqrt(Math.max(u*u-1,0)));
+const sizeIdx=A=>SIZES.indexOf(+A);
+
+function geom(p){
+  const dc=p.dc/1000;let d=dc;const L=[{k:1,n:'Conductor',din:0,dout:dc,t:NaN,rho:null,T:0}];
+  const add=(k,n,t,rho)=>{const din=d;d+=2*t/1000;L.push({k,n,din,dout:d,t,rho,T:t>0?rho/(2*Math.PI)*Math.log(d/din):0});};
+  add(2,'Conductor screen',p.tcs,p.rcs);const Dcs=d;
+  add(3,'Insulation',p.ti,p.ri);const Di=d;
+  add(4,'Insulation screen',p.tis,p.ris);
+  add(5,'Bedding / swelling tape',p.tb,p.rb);const D3=d;
+  let ds,Dso,As,tsEq;
+  if(p.scrType==='wires'){ds=D3+p.dw/1000;Dso=D3+2*p.dw/1000;As=p.nw*Math.PI*(p.dw/1000)**2/4+p.atape*1e-6;tsEq=As/(Math.PI*ds)*1000;}
+  else{ds=D3+p.ts/1000;Dso=D3+2*p.ts/1000;As=Math.PI*ds*p.ts/1000;tsEq=p.ts;}
+  L.push({k:6,n:'Metallic screen',din:D3,dout:Dso,t:p.scrType==='wires'?p.dw:p.ts,rho:null,T:0});
+  const De=Dso+2*p.tos/1000;
+  const T3=p.tos>0?p.ros/(2*Math.PI)*Math.log(De/Dso):0;
+  L.push({k:7,n:'Outer sheath',din:Dso,dout:De,t:p.tos,rho:p.ros,T:T3});
+  const T1=L.filter(l=>l.k>=2&&l.k<=5).reduce((a,l)=>a+l.T,0);
+  return {dc,Dcs,Di,D3,ds,Dso,De,As,tsEq,T1,T3,layers:L};
+}
+
+function layout(p,g){
+  const air=p.inst==='air',inDuct=p.inst==='duct'||p.inst==='bank',Do=p.dDo/1000,De=g.De;
+  const perSet=inDuct&&p.dArr==='set';
+  let s;
+  if(perSet)s=De;
+  else if(inDuct)s=Math.max(p.touch==='touch'?Do:p.sp/1000,Do);
+  else s=p.touch==='touch'?De:Math.max(p.sp/1000,De);
+  const tre=p.form==='trefoil'||perSet,r3=Math.sqrt(3);
+  const off=perSet?[[0,-s/r3],[-s/2,s/(2*r3)],[s/2,s/(2*r3)]]:tre?[[0,0],[-s/2,s*r3/2],[s/2,s*r3/2]]:[[-s,0],[0,0],[s,0]];
+  const np=air?1:+p.np,R=air?1:+p.rows,C=air?1:+p.cols,ss=p.sset/1000,ch=p.ch/1000,cv=p.cv/1000;
+  const anc=[];
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(let k=0;k<np;k++){
+    anc.push({x:c*ch+(p.setArr==='side'?k*ss:0),y:r*cv+(p.setArr==='stack'?k*ss:0),ci:r*C+c,k});}
+  const mx=(Math.min(...anc.map(a=>a.x))+Math.max(...anc.map(a=>a.x)))/2;
+  const y0=air?0:p.depth/1000;
+  const cables=[],objs=[];
+  anc.forEach(a=>{
+    const x=a.x-mx,y=a.y+y0,ph=(p.order==='mir'&&a.k%2)?['L3','L2','L1']:['L1','L2','L3'];
+    const lab=(np>1||anc.length>1?'C'+(a.ci+1)+(np>1?'·S'+(a.k+1):'')+' ':'');
+    if(perSet){objs.push({x,y,n:3,D:Do});off.forEach((o,i)=>cables.push({x:x+o[0],y:y+o[1],obj:objs.length-1,lab:lab+ph[i],ph:ph[i]}));}
+    else off.forEach((o,i)=>{objs.push({x:x+o[0],y:y+o[1],n:1,D:inDuct?Do:De});cables.push({x:x+o[0],y:y+o[1],obj:objs.length-1,lab:lab+ph[i],ph:ph[i]});});
+  });
+  return {s,cables,objs,perSet,inDuct,air,np,nCirc:R*C,tre};
+}
+
+function bankGeom(p,lay){
+  const Do=p.dDo/1000;
+  if(p.bauto==='auto'){
+    const c=p.cover/1000,xs=lay.objs.map(o=>o.x),ys=lay.objs.map(o=>o.y);
+    const x0=Math.min(...xs)-Do/2-c,x1=Math.max(...xs)+Do/2+c,y0=Math.min(...ys)-Do/2-c,y1=Math.max(...ys)+Do/2+c;
+    return {x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0,h:y1-y0};
+  }
+  return {x:0,y:p.bdep/1000,w:p.bw/1000,h:p.bh/1000};
+}
+
+/* main solver: returns rating of every cable, governing one, and all intermediate values */
+function solve(p){
+  const flags=[],ins=INS[p.ins],m=METAL[p.mat],sm=METAL[p.scrMat],om=2*Math.PI*p.f,th=p.thmax,amb=p.amb,dT=th-amb;
+  const g=geom(p),lay=layout(p,g),De=g.De,Do=p.dDo/1000,Di_d=p.dDi/1000;
+  const R20=p.rdc/1000,Rp=R20*(1+m.a*(th-20));
+  const [ks,kp]=p.kmode==='man'?[p.ks,p.kp]:KSKP[p.mat][p.cons];
+  const s=lay.s,xs=Math.sqrt(8*Math.PI*p.f/Rp*1e-7*ks),ys=Fy(xs);
+  const xp=Math.sqrt(8*Math.PI*p.f/Rp*1e-7*kp),Fp=Fy(xp),q=g.dc/s;
+  const yp=Fp*q*q*(0.312*q*q+1.18/(Fp+0.27));
+  const R=Rp*(1+ys+yp);
+  if(xs>2.8)flags.push(['info','x<sub>s</sub> = '+xs.toFixed(2)+' > 2.8: skin-effect uses the IEC extended expressions.']);
+  const C=p.eps/(18*Math.log(g.Di/g.Dcs))*1e-9,Wd0=om*C*(p.U0*1000)**2*p.tand;
+  const wdOn=p.wdmode==='always'||p.U0>=ins.thr,Wd=wdOn?Wd0:0;
+  if(!wdOn)flags.push(['info','Dielectric loss ('+Wd0.toFixed(3)+' W/m) neglected: U<sub>0</sub> below the IEC Table 3 threshold of '+ins.thr+' kV for '+ins.n+'.']);
+  const X=lay.tre?2*om*1e-7*Math.log(2*s/g.ds):2*om*1e-7*Math.log(2*Math.cbrt(2)*s/g.ds);
+  const air=lay.air,inDuct=lay.inDuct,bank=p.inst==='bank';
+  const rhoE=p.rsoil,rhoC=bank?p.rcon:rhoE;
+  /* geometry-only external thermal resistance for each object (per cable of that object) */
+  const objs=lay.objs,cabs=lay.cables;let bg=null,bankCorr=0;
+  if(bank){bg=bankGeom(p,lay);const x=Math.min(bg.w,bg.h),y=Math.max(bg.w,bg.h);
+    const lnrb=0.5*(x/y)*(4/Math.PI-x/y)*Math.log(1+y*y/(x*x))+Math.log(x/2),rb=Math.exp(lnrb),ub=bg.y/rb;
+    if(y/x>3)flags.push(['warn','Duct bank aspect ratio '+(y/x).toFixed(1)+' exceeds 3: the equivalent radius r<sub>b</sub> formula is outside its range.']);
+    if(ub<=1)flags.push(['bad','Duct bank is too shallow for the IEC correction (L<sub>G</sub>/r<sub>b</sub> ≤ 1).']);
+    bankCorr=cabs.length*(rhoE-rhoC)/(2*Math.PI)*lnu(Math.max(ub,1.0001));
+    bg.rb=rb;bg.ub=ub;
+    const out=objs.some(o=>Math.abs(o.x-bg.x)+Do/2>bg.w/2+1e-6||Math.abs(o.y-bg.y)+Do/2>bg.h/2+1e-6);
+    if(out)flags.push(['bad','One or more ducts lie outside the concrete bank. Enlarge the bank or use “Fit to ducts”.']);
+    if(bg.y-bg.h/2<0)flags.push(['bad','Duct bank top is above ground level.']);
+  }
+  const Text=objs.map((o,i)=>{
+    if(air)return 0;
+    const rho=rhoC,u=2*o.y/o.D;
+    if(u<=1)flags.push(['bad','Cable/duct at depth '+(o.y*1000).toFixed(0)+' mm is above ground.']);
+    let t=o.n*rho/(2*Math.PI)*lnu(Math.max(u,1.0001));
+    objs.forEach((k,j)=>{if(j===i)return;const d=Math.hypot(o.x-k.x,o.y-k.y),d2=Math.hypot(o.x-k.x,o.y+k.y);t+=k.n*rho/(2*Math.PI)*Math.log(d2/d);});
+    return t+bankCorr;
+  });
+  /* overlap check */
+  for(let i=0;i<objs.length;i++)for(let j=i+1;j<objs.length;j++){if(Math.hypot(objs[i].x-objs[j].x,objs[i].y-objs[j].y)<(objs[i].D+objs[j].D)/2-1e-6){flags.push(['bad','Cables or ducts overlap: increase set or circuit spacing.']);i=objs.length;break;}}
+  /* external heat sources */
+  const nbs=(p.nb||[]).filter(n=>isFinite(n.W)&&n.W>0&&isFinite(n.x)&&n.y>0);
+  const Dx=objs.map(o=>air?0:nbs.reduce((a,n)=>{const d=Math.hypot(o.x-n.x,o.y-n.y),d2=Math.hypot(o.x-n.x,o.y+n.y);return a+n.W*rhoE/(2*Math.PI)*Math.log(d2/Math.max(d,1e-3));},0));
+  /* duct internal resistances */
+  const dt=DUCT[p.dtype],nPer=lay.perSet?3:1,DeEq=lay.perSet?2.15*De:De;
+  if(inDuct&&DeEq>Di_d)flags.push(['bad','Cable'+(lay.perSet?'s (equivalent Ø '+(DeEq*1000).toFixed(0)+' mm)':' Ø '+(De*1000).toFixed(1)+' mm')+' do not fit the duct ID '+p.dDi+' mm.']);
+  if(inDuct&&Di_d>=Do)flags.push(['bad','Duct ID must be smaller than OD.']);
+  const T4dd=inDuct&&dt.rho>0?p.dRho/(2*Math.PI)*Math.log(Do/Di_d):0;
+  const T4air=thm=>p.dfill==='air'?dt.U/(1+0.1*(dt.V+dt.Y*thm)*DeEq*1000):p.dRf/(2*Math.PI)*Math.log(Math.max(Di_d/DeEq,1.0001));
+  /* air constants */
+  const zk=lay.tre?(p.touch==='touch'?'trefoil':'single'):(p.touch==='touch'?'flat':'single');
+  const [Z,E,gz]=ZEG[zk].v,hA=Z/De**gz+E,H=air?p.sol*p.sig:0;
+  if(air&&(+p.np>1||+p.rows*+p.cols>1))flags.push(['warn','Free air: only one circuit is rated. Groups in air need IEC 60287-2-2 factors.']);
+
+  let thS=th-10,thM=50,I=0,lam1=0,l1p=0,l1pp=0,Rs=0,res=[],gi=0,dts=15,T4i=[],T4p=0;
+  for(let it=0;it<10;it++){
+    Rs=sm.rho*(1+sm.a*(thS-20))/g.As;
+    l1p=Rs/R/(1+(Rs/X)**2);if(p.bond!=='both')l1p*=Math.max(0,p.lres||0);
+    l1pp=0;
+    if((p.scrType==='tube'&&p.bond!=='both')||p.eddy){
+      const mm=om/Rs*1e-7,qq=g.ds/(2*s),m2=mm*mm/(1+mm*mm);let l0;
+      if(lay.tre){const D1=mm>0.1?(1.14*mm**2.45+0.33)*qq**(0.92*mm+1.66):0;l0=3*m2*qq*qq*(1+D1);}
+      else{const D1c=mm>0.1?0.86*mm**3.08*qq**(1.4*mm+0.7):0,lc=6*m2*qq*qq*(1+D1c);
+        const D1o=mm>0.1?4.7*mm**0.7*qq**(0.16*mm+2):0,D2o=mm>0.1?21*mm**3.3*qq**(1.47*mm+5.06):0,lo=1.5*m2*qq*qq*(1+D1o+D2o);l0=Math.max(lc,lo);}
+      const rhoS=sm.rho*(1+sm.a*(thS-20)),b1=Math.sqrt(4*Math.PI*om/(1e7*rhoS)),Dsm=g.Dso*1000;
+      const gs=sm.sheathAl?1+(g.tsEq/Dsm)**1.74*(b1*Dsm*1e-3-1.6):1;
+      l1pp=Rs/R*(gs*l0+(b1*g.tsEq)**4/12e12);
+    }
+    lam1=l1p+l1pp;
+    const base=(T4)=>({num:dT-Wd*(0.5*g.T1+g.T3+T4),den:R*g.T1+R*(1+lam1)*(g.T3+T4)});
+    if(air){
+      for(let k=0;k<60;k++){const T4=1/(Math.PI*De*hA*Math.max(dts,0.01)**0.25);const b=base(T4);
+        const Ia=Math.sqrt(Math.max(b.num-H*De*T4,0)/b.den);const n=((Ia*Ia*R*(1+lam1)+Wd)+H*De)*T4;dts=0.5*dts+0.5*Math.max(n,0.01);T4p=T4;I=Ia;}
+      T4i=cabs.map(()=>T4p);res=cabs.map(()=>I);gi=0;
+    }else{
+      const T4int=inDuct?T4air(thM)+nPer*T4dd:0;
+      T4i=cabs.map(c=>T4int+Text[c.obj]);
+      res=cabs.map((c,i)=>{const b=base(T4i[i]);return Math.sqrt(Math.max(b.num-Dx[c.obj],0)/b.den);});
+      gi=res.indexOf(Math.min(...res));I=res[gi];
+      if(inDuct){const W=I*I*R*(1+lam1)+Wd,ta=T4air(thM),c=cabs[gi];
+        const thE=amb+Dx[c.obj]+W*T4i[gi]+(nPer-1)*0;const thD=thE-W*ta;thM=(thE+thD)/2;}
+    }
+    thS=th-(I*I*R+0.5*Wd)*g.T1;
+  }
+  const W=I*I*R,Ws=lam1*W,Wtot=W+Ws+Wd;
+  const temps=cabs.map((c,i)=>amb+W*g.T1+W*(1+lam1)*(g.T3+T4i[i])+Wd*(0.5*g.T1+g.T3+T4i[i])+(air?H*De*T4i[i]:Dx[c.obj]));
+  const gc=cabs[gi],T4g=T4i[gi],DxG=air?0:Dx[gc.obj];
+  const thSurf=th-(W+0.5*Wd)*g.T1-(W*(1+lam1)+Wd)*g.T3;
+  if(p.Dds>0&&Math.abs(De*1000-p.Dds)/p.Dds>0.03)flags.push(['warn','Computed overall Ø '+(De*1000).toFixed(1)+' mm differs from the data-sheet '+p.Dds+' mm by more than 3 %. Check layer thicknesses.']);
+  const iA=sizeIdx(p.A);
+  if(iA>=0&&p.rdcUser&&p.rdc>RDC[p.mat][iA]*1.0001)flags.push(['warn','R<sub>dc,20</sub> '+p.rdc+' Ω/km exceeds the IEC 60228 maximum '+RDC[p.mat][iA]+' Ω/km for '+p.A+' mm².']);
+  if(!lay.tre&&p.bond==='both')flags.push(['info','Flat formation, both-ends bonded: λ<sub>1</sub>′ uses the transposed-circuit reactance X<sub>1</sub>.']);
+  if(p.inst==='duct'&&lay.perSet&&p.form==='flat')flags.push(['info','Three cables in one duct are taken in trefoil.']);
+  if(R*0+p.thmax>ins.th)flags.push(['warn','θ<sub>max</sub> '+p.thmax+' °C is above the usual '+ins.th+' °C for '+ins.n+'.']);
+  if(p.ins==='PVC'&&p.U0>3)flags.push(['info','PVC above 3 kV: IEC 60287-2-1 gives ρ<sub>T</sub> = 6.0 K·m/W.']);
+  return {p,g,lay,flags,R20,Rp,R,ks,kp,xs,ys,xp,yp,C,Wd,Wd0,wdOn,X,Rs,l1p,l1pp,lam1,I,Iph:I*lay.np,res,gi,T4i,T4g,Text,Dx,DxG,temps,
+    W,Ws,Wtot,thS,thSurf,thM,bg,bankCorr,inDuct,air,T4dd,T4air:inDuct?T4air(thM):0,nPer,hA,zk,H,s};
+}
+
+function loadTemp(r,IL){
+  const p=r.p,m=METAL[p.mat],g=r.g,I=IL/r.lay.np;let th=p.thmax;
+  for(let k=0;k<25;k++){const k1=(1+m.a*(th-20))/(1+m.a*(p.thmax-20)),R=r.R*k1,lam=r.lam1/k1;
+    th=p.amb+I*I*R*g.T1+I*I*R*(1+lam)*(g.T3+r.T4g)+r.Wd*(0.5*g.T1+g.T3+r.T4g)+(r.air?r.H*g.De*r.T4g:r.DxG);}
+  return th;
+}
+function scCheck(r){
+  const p=r.p,m=METAL[p.mat],sm=METAL[p.scrMat],t=Math.max(p.tsc,0.01);
+  const Kc=Kof(m),Ic=Kc*p.A*Math.sqrt(Math.log((p.thf+m.b)/(p.thmax+m.b))/t)/1000;
+  const Ks=Kof(sm),As=r.g.As*1e6,thi=Math.min(r.thS,p.thfs-1),Is=p.epsS*Ks*As*Math.sqrt(Math.log((p.thfs+sm.b)/(thi+sm.b))/t)/1000;
+  return {Kc,Ic,Ks,As,thi,Is};
+}
+/*END ENGINE*/
+
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fx=(v,d=0)=>isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const LS='amp-calc-v1',LS_TH='amp-calc-theme',LS_LOGO='amp-calc-logo';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const EXAMPLE={t_co:'',t_proj:'',t_doc:'CALC-E-AMP-001',t_rev:'A',t_date:new Date().toISOString().slice(0,10),t_status:'For review',t_prep:'',t_chk:'',t_appr:'',t_tag:'HV-F01',
+  mode:'rating',mat:'Cu',cons:'stranded',A:'240',Ireq:500,dc:'',rdc:'',kmode:'auto',ks:1,kp:1,U0:8.7,f:'60',
+  ins:'XLPEu',thmax:90,eps:2.5,tand:0.004,wdmode:'auto',
+  tcs:0.8,rcs:3.5,ti:4.5,ri:3.5,tis:1.0,ris:3.5,tb:0.3,rb:6.0,
+  scrType:'wires',scrMat:'Cu',nw:50,dw:0.8,atape:1.0,ts:1.0,osMat:'PE',tos:2.5,ros:3.5,Dds:'',
+  inst:'buried',amb:30,rsoil:1.2,depth:1000,sol:1000,sig:0.6,
+  dtype:'plastic',dDo:160,dDi:145,dRho:3.5,dArr:'cable',dfill:'air',dRf:1.0,
+  rcon:1.0,bauto:'auto',cover:75,bw:900,bh:500,bdep:1100,
+  form:'trefoil',touch:'touch',sp:100,np:'1',order:'same',setArr:'side',sset:300,rows:'1',cols:'1',ch:600,cv:400,
+  bond:'both',lres:0,eddy:false,
+  tsc:1.0,Isc:20,Iscs:3,thf:250,thfs:250,epsS:1.0,IL:400,nb:[]};
+let V={...EXAMPLE};
+
+/* populate size selects */
+$('A').innerHTML=SIZES.map(s=>`<option value="${s}">${s}</option>`).join('');
+const inputs=[...document.querySelectorAll('.in')];
+function load(v){V={...EXAMPLE,...v};inputs.forEach(el=>{if(!(el.id in V))return;if(el.type==='checkbox')el.checked=!!V[el.id];else el.value=V[el.id];});setMode(V.mode,true);renderNb();}
+function read(){inputs.forEach(el=>{V[el.id]=el.type==='checkbox'?el.checked:el.value;});}
+const num=k=>{const v=parseFloat(V[k]);return isFinite(v)?v:0;};
+function params(over){
+  const P={};Object.keys(EXAMPLE).forEach(k=>{if(k==='nb')return;const v=V[k];P[k]=(typeof EXAMPLE[k]==='number'&&v!=='')?parseFloat(v):v;});
+  ['dc','rdc','Dds','IL'].forEach(k=>P[k]=V[k]===''?NaN:parseFloat(V[k]));
+  Object.assign(P,over||{});
+  const i=sizeIdx(P.A);
+  P.rdcUser=isFinite(P.rdc)&&P.rdc>0; if(!P.rdcUser)P.rdc=i>=0?RDC[P.mat][i]:0.1;
+  if(!(P.dc>0))P.dc=i>=0?DCT[i]:20;
+  P.nb=(V.nb||[]).map(n=>({lab:n.lab,x:parseFloat(n.x),y:parseFloat(n.y),W:parseFloat(n.W)}));
+  ['f','np','rows','cols'].forEach(k=>P[k]=+P[k]);
+  return P;
+}
+
+/* ---------- show/hide ---------- */
+function vis(){
+  const air=V.inst==='air',duct=V.inst==='duct'||V.inst==='bank',bank=V.inst==='bank',np=+V.np,grid=+V.rows*+V.cols>1;
+  const st={rating:V.mode==='rating',size:V.mode==='size',kauto:V.kmode==='auto',kman:V.kmode==='man',wires:V.scrType==='wires',tube:V.scrType==='tube',
+    ground:!air,air,duct,bank,bauto:bank&&V.bauto==='auto',bman:bank&&V.bauto==='man',fillrho:duct&&V.dfill!=='air',
+    spaced:V.touch==='spaced'&&!(duct&&V.dArr==='set'),par:!air&&np>1,grid:!air&&grid,resid:V.bond!=='both'};
+  document.querySelectorAll('[data-show]').forEach(el=>{el.hidden=!st[el.dataset.show];});
+  $('lbl_amb').textContent=air?'Air temperature (°C)':'Ground temperature (°C)';
+}
+
+/* ---------- mode ---------- */
+function setMode(m,silent){V.mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
+  $('modeHint').textContent=m==='size'?'Tries every IEC 60228 size with this construction and installation; conductor Ø and R are taken from the reference table.':'Rates the cable you enter. Leave conductor Ø and R blank to use the reference table.';
+  $('dc').disabled=$('rdc').disabled=m==='size';
+  if(!silent)update();}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+
+/* ---------- defaults when material choices change ---------- */
+const onChange={
+  ins(){const d=INS[V.ins];['thmax','eps','tand'].forEach((k,i)=>{V[k]=[d.th,d.eps,d.tand][i];$(k).value=V[k];});V.ri=V.rcs=V.ris=(V.ins==='PVC'&&+V.U0>3)?6.0:d.rho;['ri','rcs','ris'].forEach(k=>$(k).value=V[k]);V.thf=d.sc;$('thf').value=d.sc;},
+  osMat(){V.ros=V.osMat==='PVC'?5.0:3.5;$('ros').value=V.ros;},
+  dtype(){V.dRho=DUCT[V.dtype].rho;$('dRho').value=V.dRho;},
+  dfill(){V.dRf=V.dfill==='water'?0.6:1.0;$('dRf').value=V.dRf;},
+  mat(){if(V.mode==='rating'){V.rdc='';$('rdc').value='';}},
+  A(){V.dc='';V.rdc='';$('dc').value='';$('rdc').value='';},
+  scrMat(){if(V.scrMat==='AlSh'||V.scrMat==='Pb'){V.scrType='tube';$('scrType').value='tube';}}
+};
+inputs.forEach(el=>{el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',()=>{read();if(onChange[el.id])onChange[el.id]();update();});});
+
+/* ---------- neighbours ---------- */
+function renderNb(){
+  $('nbBody').innerHTML=(V.nb||[]).map((n,i)=>`<tr><td><input class="t" data-nb="${i}" data-k="lab" value="${esc(n.lab)}" aria-label="Source name"></td><td class="n"><input type="number" step="0.05" data-nb="${i}" data-k="x" value="${esc(n.x)}" aria-label="x offset"></td><td class="n"><input type="number" step="0.05" data-nb="${i}" data-k="y" value="${esc(n.y)}" aria-label="Depth"></td><td class="n"><input type="number" step="1" data-nb="${i}" data-k="W" value="${esc(n.W)}" aria-label="Heat"></td><td class="n mono" id="nbdt${i}">–</td><td class="noprint"><button type="button" data-nbdel="${i}">Remove</button></td></tr>`).join('')
+    ||`<tr><td colspan="6" class="src">None. Add a second circuit, a steam line or any other buried heat source.</td></tr>`;
+}
+$('nbBody').addEventListener('input',e=>{const t=e.target;if(t.dataset.nb==null)return;V.nb[+t.dataset.nb][t.dataset.k]=t.value;update();});
+$('nbBody').addEventListener('click',e=>{const b=e.target.closest('[data-nbdel]');if(!b)return;V.nb.splice(+b.dataset.nbdel,1);renderNb();update();});
+$('nbAdd').onclick=()=>{V.nb=V.nb||[];V.nb.push({lab:'Circuit 2 (3 × '+'cables)',x:(0.6+0.3*V.nb.length).toFixed(2),y:(num('depth')/1000).toFixed(2),W:60});renderNb();update();};
+
+/* ---------- drawing helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function heatColor(t){/* t 0..1 → blue → yellow → red */
+  const st=[[44,123,182],[171,217,233],[255,255,191],[253,174,97],[215,25,28]];t=Math.max(0,Math.min(1,t))*4;const i=Math.min(3,Math.floor(t)),f=t-i,a=st[i],b=st[i+1];
+  return [0,1,2].map(k=>Math.round(a[k]+(b[k]-a[k])*f));}
+const rgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
+
+/* ---------- cross-section ---------- */
+let hoverLayer=null;
+function drawSection(r){
+  const svg=$('xsSvg'),W=svg.clientWidth||320,H=Math.min(W,340);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+  const g=r.g,p=r.p,room=W>=H+60,cx=room?H/2+4:W/2,cy=H/2+6,Rpx=H/2-22,k=Rpx/(g.De/2);
+  const col={1:p.mat==='Cu'?'#c97c3d':'#b9c0c8',2:'#2b2b2b',3:'#f1ede2',4:'#2b2b2b',5:'#d9d2bf',6:'#c97c3d',7:'#1f1f1f'};
+  if(p.scrMat!=='Cu'&&p.scrMat!=='Bz')col[6]=p.scrMat==='Pb'?'#8c939b':'#c4cad1';
+  if(p.scrMat==='Bz')col[6]='#b08d57';
+  if(p.osMat==='PVC')col[7]='#3a3f45';
+  let s='';
+  const L=g.layers.slice().reverse();
+  L.forEach(l=>{const ro=l.dout/2*k,ri=l.din/2*k;
+    if(l.k===6&&p.scrType==='wires'){
+      s+=`<g class="lyr" data-l="6"><circle cx="${cx}" cy="${cy}" r="${ro}" fill="${col[5]}"/>`;
+      const n=Math.max(1,Math.round(p.nw)),rw=Math.max(0.6,(l.dout-l.din)/4*k),rm=(l.din/2*k+rw);
+      for(let i=0;i<n;i++){const a=i/n*2*Math.PI;s+=`<circle cx="${(cx+rm*Math.cos(a)).toFixed(1)}" cy="${(cy+rm*Math.sin(a)).toFixed(1)}" r="${rw.toFixed(2)}" fill="${col[6]}" stroke="#7a4a20" stroke-width=".3"/>`;}
+      s+='</g>';
+    } else if(l.k===1){
+      s+=`<g class="lyr" data-l="1"><circle cx="${cx}" cy="${cy}" r="${ro}" fill="${col[1]}"/>`;
+      if(p.cons==='mil'){const nseg=p.A>=1600?6:p.A>=1000?5:4;for(let i=0;i<nseg;i++){const a=i/nseg*2*Math.PI;s+=`<line x1="${cx}" y1="${cy}" x2="${(cx+ro*Math.cos(a)).toFixed(1)}" y2="${(cy+ro*Math.sin(a)).toFixed(1)}" stroke="#7a4a20" stroke-width="1.2"/>`;}}
+      else if(p.cons!=='solid'){/* strand rings 1+6+12+18… */
+        const rings=p.A<=35?2:p.A<=150?3:p.A<=400?4:5,rs=ro/(2*rings-1);
+        for(let j=0;j<rings;j++){const n=j?6*j:1,rr=j*2*rs;for(let i=0;i<n;i++){const a=i/n*2*Math.PI;s+=`<circle cx="${(cx+rr*Math.cos(a)).toFixed(1)}" cy="${(cy+rr*Math.sin(a)).toFixed(1)}" r="${(rs*0.97).toFixed(2)}" fill="none" stroke="#7a4a20" stroke-width=".5" opacity=".6"/>`;}}}
+      s+='</g>';
+    } else s+=`<circle class="lyr" data-l="${l.k}" cx="${cx}" cy="${cy}" r="${ro}" fill="${col[l.k]}"/>`;
+  });
+  /* callouts */
+  const lab=['','①','②','③','④','⑤','⑥','⑦'];
+  const order=[7,6,5,4,3,2,1],x2=cx+Rpx+18;
+  order.forEach((kk,i)=>{const l=g.layers.find(z=>z.k===kk);const rr=((l.din+l.dout)/4)*k,a=-1.05+i*0.33;
+    const px=cx+rr*Math.cos(a),py=cy+rr*Math.sin(a),ty=18+i*((H-30)/6);
+    if(room)s+=`<g class="lyr" data-l="${kk}"><polyline points="${px.toFixed(1)},${py.toFixed(1)} ${x2-4},${ty} ${x2+2},${ty}" fill="none" stroke="var(--ink-2)" stroke-width=".8"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="1.6" fill="var(--ink)"/><text x="${x2+4}" y="${ty+4}" font-size="12" fill="var(--ink)">${lab[kk]}</text></g>`;});
+  s+=`<line x1="${cx-Rpx}" y1="${H-8}" x2="${cx+Rpx}" y2="${H-8}" stroke="var(--ink-2)" stroke-width=".8"/><line x1="${cx-Rpx}" y1="${H-12}" x2="${cx-Rpx}" y2="${H-4}" stroke="var(--ink-2)"/><line x1="${cx+Rpx}" y1="${H-12}" x2="${cx+Rpx}" y2="${H-4}" stroke="var(--ink-2)"/><text x="${cx}" y="${H-11}" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">D<tspan font-size="8" dy="2">e</tspan><tspan dy="-2"> = ${(g.De*1000).toFixed(1)} mm</tspan></text>`;
+  svg.innerHTML=s;
+}
+function setHover(k){hoverLayer=k;const svg=$('xsSvg');svg.classList.toggle('dim',k!=null);
+  svg.querySelectorAll('.lyr').forEach(e=>e.classList.toggle('on',+e.dataset.l===k));
+  document.querySelectorAll('#lyrTbl tbody tr').forEach(tr=>tr.classList.toggle('hl',+tr.dataset.l===k));}
+$('xsSvg').addEventListener('pointerover',e=>{const l=e.target.closest('.lyr');setHover(l?+l.dataset.l:null);});
+$('xsSvg').addEventListener('pointerleave',()=>setHover(null));
+$('lyrTbl').addEventListener('pointerover',e=>{const tr=e.target.closest('tr[data-l]');setHover(tr?+tr.dataset.l:null);});
+$('lyrTbl').addEventListener('pointerleave',()=>setHover(null));
+
+/* ---------- installation drawing + heat field ---------- */
+let last=null,geo=null;
+function drawInstall(r){
+  const svg=$('instSvg'),cv=$('heat'),W=svg.clientWidth||600,lay=r.lay,p=r.p,g=r.g,air=r.air;
+  const objs=lay.objs,cabs=lay.cables,Do=p.dDo/1000;
+  const pts=objs.map(o=>[o.x,o.y,o.D/2]).concat((air?[]:r.p.nb).map(n=>[n.x,n.y,0.05]));
+  let x0=Math.min(...pts.map(q=>q[0]-q[2])),x1=Math.max(...pts.map(q=>q[0]+q[2])),yb=Math.max(...pts.map(q=>q[1]+q[2]));
+  if(r.bg){x0=Math.min(x0,r.bg.x-r.bg.w/2);x1=Math.max(x1,r.bg.x+r.bg.w/2);yb=Math.max(yb,r.bg.y+r.bg.h/2);}
+  let span,X0,Y0,Y1;
+  if(air){span=Math.max((x1-x0)*3.2,0.35);X0=(x0+x1)/2-span/2;Y0=-span*0.28;Y1=span*0.22;}
+  else{const ext=Math.max(x1-x0,0.2);span=Math.max(ext+1.2,yb*1.35,1.6);X0=(x0+x1)/2-span/2;Y0=-0.18*span*0.55;Y1=yb+0.35;}
+  const H=Math.round(Math.min(Math.max(W*(Y1-Y0)/span,220),430));
+  const k=Math.min(W/span,H/(Y1-Y0)),ox=W/2-((X0+span/2)*k),oy=-Y0*k+(H-(Y1-Y0)*k)/2;
+  const X=x=>ox+x*k,Y=y=>oy+y*k;geo={X,Y,k,W,H};
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+  const tmax=p.thmax,tmin=p.amb;let s='';
+  /* ground */
+  if(!air){
+    s+=`<rect x="0" y="0" width="${W}" height="${Y(0)}" fill="var(--sky)"/>`;
+    s+=`<rect id="soilRect" x="0" y="${Y(0)}" width="${W}" height="${H-Y(0)}" fill="var(--soil)"/>`;
+    s+=`<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="var(--soil-line)" stroke-width="2"/>`;
+    for(let x=6;x<W;x+=14)s+=`<line x1="${x}" y1="${Y(0)}" x2="${x-7}" y2="${Y(0)+7}" stroke="var(--soil-line)" stroke-width="1"/>`;
+    s+=`<text x="8" y="${Y(0)-6}" font-size="10.5" fill="var(--ink-2)">Ground level · ${fx(p.amb,0)} °C · ρ ${fx(p.rsoil,2)} K·m/W</text>`;
+    if(r.bg){const b=r.bg;s+=`<rect x="${X(b.x-b.w/2)}" y="${Y(b.y-b.h/2)}" width="${b.w*k}" height="${b.h*k}" fill="var(--conc)" fill-opacity=".55" stroke="var(--ink-2)" stroke-dasharray="4 3"/><text x="${X(b.x+b.w/2)+5}" y="${Y(b.y-b.h/2)+11}" font-size="10" fill="var(--ink-2)">Concrete ${fx(b.w*1000,0)} × ${fx(b.h*1000,0)}</text>`;}
+    /* depth dimension */
+    const o0=objs.reduce((a,o)=>o.y<a.y?o:a,objs[0]),dx=X(x0)-26;
+    if(dx>30){s+=`<line x1="${dx}" y1="${Y(0)}" x2="${dx}" y2="${Y(o0.y)}" stroke="var(--ink)" stroke-width=".9" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="${dx-4}" y1="${Y(o0.y)}" x2="${X(o0.x)}" y2="${Y(o0.y)}" stroke="var(--ink-2)" stroke-width=".6" stroke-dasharray="3 2"/>`;
+      s+=`<text x="${dx-5}" y="${(Y(0)+Y(o0.y))/2}" font-size="10.5" fill="var(--ink)" text-anchor="end" font-family="var(--f-mono)">${fx(o0.y*1000,0)} mm</text>`;}
+  }else{
+    s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="var(--sky)"/>`;
+    const sx=W-46,sy=34;s+=`<circle cx="${sx}" cy="${sy}" r="13" fill="#f5b83d" opacity="${p.sol>0?1:.25}"/>`;
+    if(p.sol>0)for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=`<line x1="${sx+17*Math.cos(a)}" y1="${sy+17*Math.sin(a)}" x2="${sx+24*Math.cos(a)}" y2="${sy+24*Math.sin(a)}" stroke="#f5b83d" stroke-width="2"/>`;}
+    s+=`<text x="8" y="16" font-size="10.5" fill="var(--ink-2)">Free air · ${fx(p.amb,0)} °C · solar ${fx(p.sol,0)} W/m² · σ ${fx(p.sig,2)}</text>`;
+    const ty=Math.max(...cabs.map(c=>c.y))+g.De/2;s+=`<rect x="${X(x0)-30}" y="${Y(ty)}" width="${(x1-x0)*k+60}" height="6" fill="var(--ink-2)" opacity=".6"/><text x="${X(x0)-30}" y="${Y(ty)+18}" font-size="10" fill="var(--ink-2)">Ladder / cleats</text>`;
+  }
+  /* ducts */
+  if(r.inDuct)objs.forEach(o=>{s+=`<circle cx="${X(o.x)}" cy="${Y(o.y)}" r="${Math.max(o.D/2*k,4)}" fill="var(--paper)" fill-opacity=".55" stroke="var(--ink-2)" stroke-width="${Math.max((Do-p.dDi/1000)/2*k,1)}"/>`;});
+  /* neighbours */
+  if(!air)r.p.nb.forEach((n,i)=>{if(!(n.y>0))return;s+=`<g><rect x="${X(n.x)-7}" y="${Y(n.y)-7}" width="14" height="14" rx="2" fill="#e07b39" stroke="#7a3a10"/><text x="${X(n.x)+10}" y="${Y(n.y)+4}" font-size="10.5" fill="var(--ink)">${esc(n.lab||'Source '+(i+1))} · ${fx(n.W,0)} W/m</text></g>`;});
+  /* cables */
+  const rc=Math.max(g.De/2*k,3.5);
+  cabs.forEach((c,i)=>{const t=(r.temps[i]-tmin)/(tmax-tmin),col=heatColor(t);
+    s+=`<g class="cab" data-i="${i}"><circle cx="${X(c.x)}" cy="${Y(c.y)}" r="${rc}" fill="${rgb(col)}" stroke="#1f1f1f" stroke-width="${rc>6?1.2:.8}"/>`;
+    if(rc>9)s+=`<text x="${X(c.x)}" y="${Y(c.y)+3.5}" font-size="${Math.min(10,rc*0.8)}" text-anchor="middle" fill="#111" font-weight="600">${c.ph}</text>`;
+    s+='</g>';});
+  const gc=cabs[r.gi];
+  s+=`<circle cx="${X(gc.x)}" cy="${Y(gc.y)}" r="${rc+4}" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 2"/>`;
+  let tx=X(gc.x),ty=Y(gc.y),tr=rc+4;
+  /* magnified detail when cables are small */
+  let inset=null;
+  if(!air&&rc<9){
+    const gx0=Math.min(...objs.map(o=>o.x-o.D/2)),gx1=Math.max(...objs.map(o=>o.x+o.D/2)),gy0=Math.min(...objs.map(o=>o.y-o.D/2)),gy1=Math.max(...objs.map(o=>o.y+o.D/2));
+    const iw=Math.min(210,Math.max(150,W*0.3)),ih=Math.round(iw*0.72),ix=W-iw-12,iy=Y(0)+12;
+    const ki=Math.min((iw-28)/(gx1-gx0),(ih-40)/(gy1-gy0));
+    if(ki/k>=1.6){inset={ix,iy,iw,ih};const IX=x=>ix+iw/2+(x-(gx0+gx1)/2)*ki,IY=y=>iy+16+(ih-16)/2+(y-(gy0+gy1)/2)*ki;
+    s+=`<rect x="${X(gx0)-4}" y="${Y(gy0)-4}" width="${(gx1-gx0)*k+8}" height="${(gy1-gy0)*k+8}" fill="none" stroke="var(--ink)" stroke-width=".8" stroke-dasharray="3 2"/>`;
+    s+=`<line x1="${X(gx1)+4}" y1="${Y(gy0)-4}" x2="${ix}" y2="${iy+ih}" stroke="var(--ink)" stroke-width=".7" stroke-dasharray="3 2"/>`;
+    s+=`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/><text x="${ix+7}" y="${iy+13}" font-size="10" font-weight="600" fill="var(--ink-2)" letter-spacing=".06em">DETAIL ×${fx(ki/k,0)}</text>`;
+    if(r.inDuct)objs.forEach(o=>{s+=`<circle cx="${IX(o.x)}" cy="${IY(o.y)}" r="${o.D/2*ki}" fill="none" stroke="var(--ink-2)" stroke-width="${Math.max((Do-p.dDi/1000)/2*ki,1)}"/>`;});
+    const ri=g.De/2*ki;
+    cabs.forEach((c,i)=>{const col=heatColor((r.temps[i]-tmin)/(tmax-tmin));s+=`<g class="cab" data-i="${i}"><circle cx="${IX(c.x)}" cy="${IY(c.y)}" r="${ri}" fill="${rgb(col)}" stroke="#1f1f1f" stroke-width="1"/>${ri>8?`<text x="${IX(c.x)}" y="${IY(c.y)+3.5}" font-size="${Math.min(10,ri*0.8)}" text-anchor="middle" fill="#111" font-weight="600">${c.ph}</text>`:''}</g>`;});
+    tx=IX(gc.x);ty=IY(gc.y);tr=ri+3;
+    s+=`<circle cx="${tx}" cy="${ty}" r="${tr}" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 2"/>`;
+  }}
+  const lt=`Governing · ${esc(gc.lab)} ${fx(r.temps[r.gi],1)} °C`;
+  if(inset)s+=`<text x="${inset.ix}" y="${inset.iy+inset.ih+15}" font-size="11" font-weight="600" fill="var(--bad)">${lt}</text>`;
+  else{const gx1=Math.max(...objs.map(o=>o.x+o.D/2)),gx0=Math.min(...objs.map(o=>o.x-o.D/2)),gy0=Math.min(...objs.map(o=>o.y-o.D/2)),tw=lt.length*6.1;
+    const rt=X(gx1)+14+tw<W,lx=rt?X(gx1)+14:X(gx0)-14,ly=Y(gy0)-12;
+    s+=`<text x="${lx}" y="${ly}" font-size="11" font-weight="600" fill="var(--bad)" text-anchor="${rt?'start':'end'}">${lt}</text><polyline points="${lx+(rt?-2:2)},${ly-3} ${tx+(rt?1:-1)*tr*0.7},${ty-tr*0.7}" fill="none" stroke="var(--bad)" stroke-width=".9" stroke-dasharray="3 2"/>`;}
+  /* scale bar */
+  const sb=air?0.1:0.5,sbx=W-14-sb*k,sby=H-12;
+  s+=`<line x1="${sbx}" y1="${sby}" x2="${W-14}" y2="${sby}" stroke="var(--ink)" stroke-width="2"/><text x="${(sbx+W-14)/2}" y="${sby-5}" font-size="10" text-anchor="middle" fill="var(--ink)">${sb*1000} mm</text>`;
+  s=`<defs><marker id="ar" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L7,4 L0,7 z" fill="var(--ink)"/></marker></defs>`+s;
+  svg.innerHTML=s;
+  /* heat field (buried only) */
+  const dpr=Math.min(window.devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;const cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);
+  $('sc_lo').textContent=fx(tmin,0)+' °C';$('sc_hi').textContent=fx(tmax,0)+' °C';
+  if(air||!$('showHeat').checked){svg.querySelector('#soilRect')?.setAttribute('fill-opacity','1');return;}
+  svg.querySelector('#soilRect')?.setAttribute('fill-opacity','0.25');
+  const rho=r.p.rsoil,Wc=r.W*(1+r.lam1)+r.Wd,step=4,img=cx.createImageData(Math.ceil(W/step),Math.ceil(H/step));
+  const srcs=objs.map(o=>({x:o.x,y:o.y,q:o.n*Wc})).concat(r.p.nb.filter(n=>n.W>0&&n.y>0).map(n=>({x:n.x,y:n.y,q:n.W})));
+  for(let j=0;j<img.height;j++)for(let i=0;i<img.width;i++){
+    const xm=(i*step+step/2-ox)/k,ym=(j*step+step/2-oy)/k,idx=(j*img.width+i)*4;
+    if(ym<=0){img.data[idx+3]=0;continue;}
+    let dt=0;for(const q of srcs){const d=Math.max(Math.hypot(xm-q.x,ym-q.y),g.De/2),d2=Math.hypot(xm-q.x,ym+q.y);dt+=q.q*rho/(2*Math.PI)*Math.log(d2/d);}
+    const c=heatColor(dt/(tmax-tmin));img.data[idx]=c[0];img.data[idx+1]=c[1];img.data[idx+2]=c[2];img.data[idx+3]=Math.round(110+120*Math.min(1,dt/(tmax-tmin)));}
+  const tmp=document.createElement('canvas');tmp.width=img.width;tmp.height=img.height;tmp.getContext('2d').putImageData(img,0,0);
+  cx.imageSmoothingEnabled=true;cx.drawImage(tmp,0,0,cv.width,cv.height);
+}
+$('instSvg').addEventListener('pointermove',e=>{const c=e.target.closest('.cab'),tip=$('tip');if(!c||!last){tip.hidden=true;return;}
+  const i=+c.dataset.i,cb=last.lay.cables[i],box=$('instWrap').getBoundingClientRect(),sb=$('instSvg').getBoundingClientRect(),sc=sb.width/geo.W;
+  tip.innerHTML=`${esc(cb.lab)} · <b>${fx(last.temps[i],1)} °C</b> · rating ${fx(last.res[i],0)} A · T<sub>4</sub> ${fx(last.T4i[i],3)}`;
+  tip.style.left=(e.clientX-box.left)+'px';tip.style.top=(e.clientY-box.top-10)+'px';tip.hidden=false;});
+$('instSvg').addEventListener('pointerleave',()=>$('tip').hidden=true);
+$('showHeat').onchange=()=>{if(last)drawInstall(last);};
+
+/* ---------- thermal ladder ---------- */
+function drawLadder(r){
+  const svg=$('ladSvg'),W=svg.clientWidth||340,H=250;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+  const g=r.g,p=r.p,y=104,xs=[24,W*0.37,W*0.65,W-28],ext=r.air?r.H*g.De*r.T4g:r.DxG;
+  const th=[p.thmax,r.thS,r.thSurf,p.amb+ext];
+  const lbl=['θ<tspan font-size="8" dy="2">c</tspan>','θ<tspan font-size="8" dy="2">s</tspan>','θ<tspan font-size="8" dy="2">e</tspan>','θ<tspan font-size="8" dy="2">a</tspan>'];
+  const T=[['T₁',g.T1],['T₃',g.T3],['T₄',r.T4g]];
+  let s='';
+  for(let i=0;i<3;i++){const a=xs[i],b=xs[i+1],m=(a+b)/2,w=Math.min(46,(b-a)*0.55);
+    s+=`<line x1="${a}" y1="${y}" x2="${m-w/2}" y2="${y}" stroke="var(--ink)" stroke-width="1.4"/><rect x="${m-w/2}" y="${y-9}" width="${w}" height="18" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/><line x1="${m+w/2}" y1="${y}" x2="${b}" y2="${y}" stroke="var(--ink)" stroke-width="1.4"/>`;
+    s+=`<text x="${m}" y="${y-15}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">${T[i][0]}</text><text x="${m}" y="${y+28}" text-anchor="middle" font-size="10.5" fill="var(--ink-2)" font-family="var(--f-mono)">${fx(T[i][1],3)}</text>`;}
+  const temps=th.map(t=>heatColor((t-p.amb)/(p.thmax-p.amb)));
+  xs.forEach((x,i)=>{s+=`<circle cx="${x}" cy="${y}" r="7" fill="${rgb(temps[i])}" stroke="var(--ink)" stroke-width="1.2"/><text x="${x}" y="${y+48}" text-anchor="middle" font-size="11" fill="var(--ink)">${lbl[i]}</text><text x="${x}" y="${y+62}" text-anchor="middle" font-size="10.5" font-family="var(--f-mono)" fill="var(--ink)">${fx(th[i],1)} °C</text>`;});
+  /* heat injections */
+  const inj=[[xs[0],'W<tspan font-size="8" dy="2">c</tspan><tspan dy="-2"> + ½W</tspan><tspan font-size="8" dy="2">d</tspan>',r.W+0.5*r.Wd],[xs[1],'W<tspan font-size="8" dy="2">s</tspan><tspan dy="-2"> + ½W</tspan><tspan font-size="8" dy="2">d</tspan>',r.Ws+0.5*r.Wd]];
+  inj.forEach(([x,l,v],i)=>{const ty=y-64+i*22;s+=`<line x1="${x}" y1="${ty+5}" x2="${x}" y2="${y-11}" stroke="var(--copper)" stroke-width="2" marker-end="url(#ah)"/><text x="${x+6}" y="${ty}" font-size="10.5" fill="var(--copper)">${l} = ${fx(v,1)} W/m</text>`;});
+  s+=`<text x="${W-14}" y="${y+78}" text-anchor="end" font-size="10" fill="var(--ink-2)">${r.air?'incl. solar σDₑH·T₄':'incl. ext. Δθ '+fx(ext,1)+' K'}</text>`;
+  s+=`<text x="${W/2}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Total ${fx(r.Wtot,1)} W/m · Δθ ${fx(p.thmax-p.amb,0)} K</text>`;
+  svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--copper)"/></marker></defs>`+s;
+}
+
+/* ---------- line chart ---------- */
+function lineChart(svg,xs,ys,o){
+  const W=svg.clientWidth||320,H=svg.clientHeight||210,m={l:46,r:o.bars?24:12,t:12,b:34};svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const ok=ys.filter(isFinite),lo=o.y0!=null?o.y0:Math.min(...ok),hi=Math.max(...ok,o.ref||0),nt=W<360?3:5;
+  const raw=(hi-lo||hi||1)/nt,mag=10**Math.floor(Math.log10(raw)),stp=[1,2,2.5,5,10].map(f=>f*mag).find(v=>v>=raw);
+  const y0=Math.floor(lo/stp)*stp,y1=Math.ceil(hi*1.04/stp)*stp,pad=o.bars?0.6:0,x0=xs[0]-pad,x1=xs[xs.length-1]+pad;
+  const X=x=>m.l+(x-x0)/(x1-x0)*(W-m.l-m.r),Y=y=>H-m.b-(y-y0)/(y1-y0)*(H-m.t-m.b);
+  let s='';
+  for(let v=y0;v<=y1+stp*0.01;v+=stp){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-5}" y="${Y(v)+3.5}" text-anchor="end" font-size="10" fill="var(--ink-2)" font-family="var(--f-mono)">${fx(v,0)}</text>`;}
+  (o.ticks||xs.filter((_,i)=>i%Math.ceil(xs.length/(W<360?4:7))===0)).forEach(v=>{s+=`<text x="${X(v)}" y="${H-m.b+14}" text-anchor="middle" font-size="10" fill="var(--ink-2)" font-family="var(--f-mono)">${o.tf?o.tf(v):v}</text>`;});
+  s+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">${o.xl}</text>`;
+  if(o.ref){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="var(--bad)" stroke-dasharray="5 3"/><rect x="${m.l+4}" y="${Y(o.ref)-15}" width="${o.refl.length*5.6+8}" height="13" fill="var(--paper)"/><text x="${m.l+8}" y="${Y(o.ref)-5}" font-size="10" fill="var(--bad)">${o.refl}</text>`;}
+  if(o.bars){const bw=Math.max(3,(W-m.l-m.r)/xs.length*0.6);xs.forEach((x,i)=>{if(!isFinite(ys[i]))return;const c=o.colf(i);s+=`<rect x="${X(x)-bw/2}" y="${Y(ys[i])}" width="${bw}" height="${H-m.b-Y(ys[i])}" fill="${c}"/>`;});}
+  else{s+=`<polyline points="${xs.map((x,i)=>X(x).toFixed(1)+','+Y(ys[i]).toFixed(1)).join(' ')}" fill="none" stroke="var(--copper)" stroke-width="2.2"/>`;
+    if(o.mark!=null){s+=`<line x1="${X(o.mark[0])}" x2="${X(o.mark[0])}" y1="${m.t}" y2="${H-m.b}" stroke="var(--navy)" stroke-dasharray="3 3"/><circle cx="${X(o.mark[0])}" cy="${Y(o.mark[1])}" r="4.5" fill="var(--navy)" stroke="var(--paper)" stroke-width="1.5"/><text x="${X(o.mark[0])+(X(o.mark[0])>W*0.7?-7:7)}" y="${Y(o.mark[1])-8}" text-anchor="${X(o.mark[0])>W*0.7?'end':'start'}" font-size="10.5" font-weight="600" fill="var(--navy)">${fx(o.mark[1],0)} A</text>`;}}
+  svg.innerHTML=s;
+}
+
+/* ---------- main render ---------- */
+let sizeRes=[];
+function update(){
+  vis();const P0=params();let P=P0;
+  if(V.mode==='size'){
+    const need=num('Ireq');sizeRes=SIZES.map((A,i)=>{const r=solve(params({A,dc:DCT[i],rdc:RDC[P0.mat][i]}));r.Areq=A;return r;});
+    const pick=sizeRes.find(r=>r.Iph>=need)||sizeRes[sizeRes.length-1];P=pick.p;$('A').value=String(pick.p.A);
+  }
+  const r=solve(P);last=r;
+  $('ro_k').textContent=`${r.ks} · ${r.kp}`;
+  const Uline=P.U0*Math.sqrt(3);$('ro_U').textContent=`${fx(P.U0,1)} / ${fx(Uline,1)} kV`;
+  $('ro_As').textContent=`${fx(r.g.As*1e6,1)} mm²`;
+  $('dc').placeholder=fx(P.dc,1)+' (table)';$('rdc').placeholder=P.rdc+' (IEC 60228)';
+  if(V.mode==='size'){$('dc').value='';$('rdc').value='';}
+  /* layer table */
+  $('lyrTbl').querySelector('tbody').innerHTML=r.g.layers.map(l=>`<tr data-l="${l.k}"><td>${'①②③④⑤⑥⑦'[l.k-1]} ${l.n}${l.k===6?' <span class="src">('+METAL[P.scrMat].n+')</span>':''}</td><td class="n">${fx(l.t,2)}</td><td class="n">${fx(l.dout*1000,1)}</td><td class="n">${l.rho!=null?fx(l.rho,1):'–'}</td><td class="n">${l.rho!=null?fx(l.T,4):'–'}</td></tr>`).join('')
+    +`<tr class="tot"><td>T<sub>1</sub> · T<sub>3</sub></td><td></td><td class="n">${fx(r.g.De*1000,1)}</td><td></td><td class="n">${fx(r.g.T1,4)} · ${fx(r.g.T3,4)}</td></tr>`;
+  if(hoverLayer!=null)setHover(hoverLayer);
+  drawSection(r);drawInstall(r);drawLadder(r);
+  /* result */
+  const IL=P.IL,hasL=IL>0,thL=hasL?loadTemp(r,IL):NaN,sc=scCheck(r);
+  const needI=V.mode==='size'?num('Ireq'):IL;
+  const pass=V.mode==='size'?r.Iph>=needI:(hasL?r.Iph>=IL:null);
+  const res=$('res');res.className='result'+(pass===false?' fail':pass==null?' na':'');
+  $('resLabel').textContent=V.mode==='size'?'Minimum conductor size':'Continuous current rating';
+  const desc=`${r.lay.np>1?r.lay.np+' × ':''}${P.A} mm² ${P.mat} / ${INS[P.ins].n.split(' ')[0]} ${fx(P.U0,1)}/${fx(Uline,0)} kV, ${r.air?'free air':P.inst==='buried'?'direct buried':P.inst==='duct'?'in ducts':'duct bank'}, ${r.lay.tre?'trefoil':'flat'}, ${{both:'both-ends',single:'single-point',cross:'cross-'}[P.bond]} bonded`;
+  $('desig').innerHTML=V.mode==='size'
+    ?`${r.lay.np>1?r.lay.np+' × ':''}${P.A} mm² → ${fx(r.Iph,0)} A per phase<small>${esc(desc)} · required ${fx(needI,0)} A</small>`
+    :`${fx(r.I,0)} A per cable${r.lay.np>1?' · '+fx(r.Iph,0)+' A per phase':''}<small>${esc(desc)} · governing ${esc(r.lay.cables[r.gi].lab||'cable')} at ${fx(P.thmax,0)} °C</small>`;
+  $('stamp').textContent=pass===null?'RATED':pass?'PASS':'FAIL';
+  $('kpis').innerHTML=[
+    ['Rating / cable',fx(r.I,0)+' A',r.lay.cables.length+' cable'+(r.lay.cables.length>1?'s':'')+' in group'],
+    ['R<sub>ac</sub> at θ<sub>max</sub>',fx(r.R*1e6,2),'µΩ/m · y<sub>s</sub> '+fx(r.ys,3)+' y<sub>p</sub> '+fx(r.yp,3)],
+    ['λ<sub>1</sub> screen loss',fx(r.lam1,3),'λ′ '+fx(r.l1p,3)+' · λ″ '+fx(r.l1pp,3)],
+    ['W<sub>d</sub> dielectric',fx(r.Wd,3)+' W/m',r.wdOn?'included':'neglected'],
+    ['T<sub>4</sub> governing',fx(r.T4g,3),'K·m/W'+(r.DxG>0?' · ext. Δθ '+fx(r.DxG,1)+' K':'')],
+    hasL?['θ<sub>c</sub> at load',fx(thL,1)+' °C',fx(IL,0)+' A per phase']:['θ<sub>screen</sub>',fx(r.thS,1)+' °C','at rating']
+  ].map(k=>`<div class="kpi"><span class="k">${k[0]}</span><span class="v">${k[1]}</span><span class="s">${k[2]}</span></div>`).join('');
+  const lk=(lab,v,ok)=>`<span class="lk ${ok?'ok':'bad'}"><small>${lab}</small><b>${v}</b></span>`;
+  let ch='<span class="lbl">Checks</span>';
+  if(needI>0)ch+=lk(V.mode==='size'?'Required':'Load I<sub>b</sub>',fx(needI,0)+' A',true)+'<i>≤</i>'+lk('Rating I<sub>z</sub>',fx(r.Iph,0)+' A',r.Iph>=needI);
+  if(hasL)ch+=lk('θ at load',fx(thL,1)+' °C',thL<=P.thmax+0.05);
+  ch+=lk('Conductor I<sub>ad</sub>',fx(sc.Ic,1)+' kA',sc.Ic>=P.Isc)+lk('Screen I<sub>ad</sub>',fx(sc.Is,1)+' kA',sc.Is>=P.Iscs);
+  $('chain').innerHTML=ch;
+  /* size table */
+  if(V.mode==='size'){
+    $('sizeTbl').querySelector('tbody').innerHTML=sizeRes.map(x=>`<tr class="${x.p.A===P.A?'sel':''}"><td>${x.p.A}</td><td class="n">${fx(x.p.dc,1)}</td><td class="n">${fx(x.g.De*1000,1)}</td><td class="n">${fx(x.R*1000,4)}</td><td class="n">${fx(x.lam1,3)}</td><td class="n">${fx(x.I,0)}</td><td class="n ${x.Iph>=needI?'ok':'bad'}">${fx(x.Iph,0)}</td><td>${x.Iph>=needI?'<span class="chip ok">OK</span>':'<span class="chip bad">Low</span>'}${x.flags.some(f=>f[0]==='bad')?' <span class="chip warn">Check</span>':''}</td></tr>`).join('');
+    lineChart($('sizeChart'),SIZES.map((_,i)=>i),sizeRes.map(x=>x.Iph),{bars:true,y0:0,ref:needI,refl:'Required '+fx(needI,0)+' A',xl:'Conductor size (mm²)',ticks:SIZES.map((_,i)=>i).filter(i=>i%2===0),tf:i=>SIZES[i],colf:i=>sizeRes[i].p.A===P.A?'var(--ok)':sizeRes[i].Iph>=needI?'var(--navy)':'var(--rule)'});
+  }
+  /* losses */
+  const parts=[['Conductor W<sub>c</sub>',r.W,'#b5652b'],['Screen W<sub>s</sub>',r.Ws,'#1d3557'],['Dielectric W<sub>d</sub>',r.Wd,'#7b4bb0']];
+  $('lossBar').innerHTML=parts.map(q=>q[1]>0?`<div style="width:${q[1]/r.Wtot*100}%;background:${q[2]}">${q[1]/r.Wtot>0.12?fx(q[1],1):''}</div>`:'').join('');
+  $('lossLeg').innerHTML=parts.map(q=>`<span><i style="background:${q[2]}"></i>${q[0]} ${fx(q[1],2)} W/m (${fx(q[1]/r.Wtot*100,1)} %)</span>`).join('');
+  const thRows=[['T<sub>1</sub> insulation &amp; screens',fx(r.g.T1,4)],['T<sub>3</sub> outer sheath',fx(r.g.T3,4)]];
+  if(r.inDuct){thRows.push(['T<sub>4</sub>′ air/filling in duct',fx(r.T4air,4)+(P.dfill==='air'?' <span class="src">θ<sub>m</sub> '+fx(r.thM,0)+' °C</span>':'')]);thRows.push(['T<sub>4</sub>″ duct wall'+(r.nPer>1?' × 3':''),fx(r.nPer*r.T4dd,4)]);}
+  if(r.air)thRows.push(['h, free air (Z, E, g: '+ZEG[r.zk].n+')',fx(r.hA,3)+' W/m²·K<sup>5/4</sup>']);
+  else thRows.push([r.inDuct?'T<sub>4</sub>‴ external incl. mutual':'T<sub>4</sub> external incl. mutual',fx(r.Text[r.lay.cables[r.gi].obj],4)]);
+  if(r.bg)thRows.push(['Duct-bank correction (r<sub>b</sub> '+fx(r.bg.rb*1000,0)+' mm)',fx(r.bankCorr,4)]);
+  thRows.push(['<b>T<sub>4</sub> total, governing</b>','<b>'+fx(r.T4g,4)+'</b>']);
+  $('thTbl').querySelector('tbody').innerHTML=thRows.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]}</td></tr>`).join('');
+  /* group table */
+  $('grpTbl').querySelector('tbody').innerHTML=r.lay.cables.map((c,i)=>`<tr class="${i===r.gi?'gov':''}"><td>${esc(c.lab||c.ph)}</td><td class="n">${fx(c.x,3)}</td><td class="n">${r.air?'–':fx(c.y,3)}</td><td class="n">${fx(r.T4i[i],4)}</td><td class="n">${fx(r.air?r.H*r.g.De*r.T4i[i]:r.Dx[c.obj],2)}</td><td class="n">${fx(r.res[i],0)}</td><td class="n">${fx(r.temps[i],1)}</td></tr>`).join('');
+  /* neighbour Δθ */
+  (V.nb||[]).forEach((n,i)=>{const e=$('nbdt'+i);if(!e)return;const o=r.lay.objs[r.lay.cables[r.gi].obj],x=parseFloat(n.x),y=parseFloat(n.y),Wn=parseFloat(n.W);
+    e.textContent=(r.air||!(y>0)||!(Wn>0))?'–':fx(Wn*P.rsoil/(2*Math.PI)*Math.log(Math.hypot(o.x-x,o.y+y)/Math.max(Math.hypot(o.x-x,o.y-y),1e-3)),2)+' K';});
+  /* SC table */
+  const row=(a,b,c,d,ok)=>`<tr><td>${a}</td><td class="n">${b}</td><td class="n">${c}</td><td class="n">${d}</td><td>${ok==null?'<span class="chip na">Info</span>':ok?'<span class="chip ok">OK</span>':'<span class="chip bad">Fail</span>'}</td></tr>`;
+  let sct=row('Conductor short-circuit, '+P.A+' mm² '+P.mat,`K ${fx(sc.Kc,0)} · ${fx(P.thmax,0)}→${fx(P.thf,0)} °C`,fx(sc.Ic,2)+' kA',fx(P.Isc,2)+' kA',sc.Ic>=P.Isc);
+  sct+=row('Screen short-circuit, '+fx(sc.As,1)+' mm² '+METAL[P.scrMat].n,`K ${fx(sc.Ks,0)} · ${fx(sc.thi,0)}→${fx(P.thfs,0)} °C · ε ${fx(P.epsS,2)}`,fx(sc.Is,2)+' kA',fx(P.Iscs,2)+' kA',sc.Is>=P.Iscs);
+  if(hasL)sct+=row('Conductor temperature at load',fx(IL,0)+' A per phase',fx(P.thmax,0)+' °C max',fx(thL,1)+' °C',thL<=P.thmax+0.05);
+  if(hasL)sct+=row('Loading of the rating','I / I<sub>z</sub>','100 %',fx(IL/r.Iph*100,1)+' %',IL<=r.Iph);
+  $('scTbl').querySelector('tbody').innerHTML=sct;
+  /* steps */
+  const g=r.g,m=METAL[P.mat];
+  $('steps').innerHTML=[
+    '<div class="h">AC resistance (IEC 60287-1-1 §2.1)</div>',
+    `R′ = R<sub>20</sub>[1 + α(θ − 20)] = ${fx(r.R20*1e6,2)} × [1 + ${m.a} × (${fx(P.thmax,0)} − 20)] = ${fx(r.Rp*1e6,3)} µΩ/m`,
+    `x<sub>s</sub> = √(8πf·k<sub>s</sub>·10⁻⁷/R′) = ${fx(r.xs,3)} → y<sub>s</sub> = ${fx(r.ys,4)};  x<sub>p</sub> = ${fx(r.xp,3)}, d<sub>c</sub>/s = ${fx(g.dc*1000,1)}/${fx(r.s*1000,1)} → y<sub>p</sub> = ${fx(r.yp,4)}`,
+    `R = R′(1 + y<sub>s</sub> + y<sub>p</sub>) = ${fx(r.R*1e6,3)} µΩ/m`,
+    '<div class="h">Dielectric loss (§2.2)</div>',
+    `C = ε/[18 ln(D<sub>i</sub>/d<sub>c</sub>)]·10⁻⁹ = ${fx(P.eps,2)}/[18 ln(${fx(g.Di*1000,1)}/${fx(g.Dcs*1000,1)})] = ${fx(r.C*1e9,4)} µF/km;  W<sub>d</sub> = ωCU₀²tan δ = ${fx(r.Wd0,4)} W/m${r.wdOn?'':' (neglected)'}`,
+    '<div class="h">Screen loss factor (§2.3)</div>',
+    `R<sub>s</sub>(θ<sub>s</sub> = ${fx(r.thS,1)} °C) = ${fx(r.Rs*1e6,1)} µΩ/m;  X = 2ω·10⁻⁷ ln(${r.lay.tre?'2s/d':'2·∛2·s/d'}) = ${fx(r.X*1e6,2)} µΩ/m`,
+    `λ<sub>1</sub>′ = (R<sub>s</sub>/R)/[1 + (R<sub>s</sub>/X)²]${P.bond!=='both'?' × residual '+fx(P.lres,2):''} = ${fx(r.l1p,4)};  λ<sub>1</sub>″ = ${fx(r.l1pp,4)};  λ<sub>1</sub> = ${fx(r.lam1,4)}`,
+    '<div class="h">Thermal resistances (IEC 60287-2-1)</div>',
+    `T<sub>1</sub> = ${fx(g.T1,4)};  T<sub>3</sub> = ${fx(g.T3,4)};  T<sub>4</sub> = ${fx(r.T4g,4)} K·m/W${r.air?'  (h = Z/D<sub>e</sub><sup>g</sup> + E = '+fx(r.hA,3)+')':''}`,
+    '<div class="h">Rating (§1.4.1.1)</div>',
+    `I = √{[Δθ − W<sub>d</sub>(½T<sub>1</sub> + T<sub>3</sub> + T<sub>4</sub>)${r.air?' − σD<sub>e</sub>H·T<sub>4</sub>':' − Δθ<sub>ext</sub>'}] / [R·T<sub>1</sub> + R(1 + λ<sub>1</sub>)(T<sub>3</sub> + T<sub>4</sub>)]}`,
+    `I = √{[${fx(P.thmax-P.amb,1)} − ${fx(r.Wd*(0.5*g.T1+g.T3+r.T4g),3)} − ${fx(r.air?r.H*g.De*r.T4g:r.DxG,3)}] / [${fx(r.R*g.T1*1e6,3)} + ${fx(r.R*(1+r.lam1)*(g.T3+r.T4g)*1e6,3)}]·10⁻⁶} = <b>${fx(r.I,1)} A</b>`,
+    `I<sub>phase</sub> = n × I = ${r.lay.np} × ${fx(r.I,1)} = <b>${fx(r.Iph,1)} A</b>`,
+    '<div class="h">Short circuit (IEC 60949)</div>',
+    `I<sub>ad</sub> = K·S·√[ln((θ<sub>f</sub> + β)/(θ<sub>i</sub> + β))/t] = ${fx(sc.Kc,0)} × ${P.A} × √[ln((${P.thf} + ${m.b})/(${P.thmax} + ${m.b}))/${P.tsc}] = ${fx(sc.Ic,2)} kA`
+  ].map(x=>x.startsWith('<div')?x:`<div>${x}</div>`).join('');
+  /* flags */
+  $('flags').innerHTML=r.flags.length?r.flags.map(f=>`<li class="${f[0]==='info'?'info':f[0]==='bad'?'bad':''}">${f[1]}</li>`).join(''):'<li class="info">No data-sheet or geometry flags.</li>';
+  /* footer & mirror title block */
+  $('footDoc').textContent=[V.t_doc,V.t_rev&&'Rev '+V.t_rev,V.t_tag].filter(Boolean).join(' · ');
+  ['co','proj','doc','rev','date','tag','prep','chk','appr'].forEach(k=>document.querySelectorAll('.x_'+k).forEach(e=>e.textContent=V['t_'+k]||''));
+  $('sensBase').textContent=`${fx(r.I,0)} A / cable`;
+  if(tab==='sens')drawSens(r);
+  store.set(LS,V);
+}
+
+/* ---------- sensitivity ---------- */
+function drawSens(r){
+  const P=r.p,base=r.I,air=r.air,host=$('sensCharts');
+  const rng=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+  const run=o=>solve({...P,...o}).I;
+  const defs=air?[
+    {t:'Air temperature',xl:'Air temperature (°C)',xs:rng(20,55,15),k:'amb',cur:P.amb},
+    {t:'Solar radiation',xl:'Solar radiation H (W/m²)',xs:rng(0,1200,13),k:'sol',cur:P.sol}]
+   :[{t:'Soil thermal resistivity',xl:'Soil ρT (K·m/W)',xs:rng(0.5,3.0,11),k:'rsoil',cur:P.rsoil,tf:v=>v.toFixed(1)},
+    {t:'Ground temperature',xl:'Ground temperature (°C)',xs:rng(15,45,13),k:'amb',cur:P.amb},
+    {t:'Burial depth',xl:'Depth to top cable/duct (mm)',xs:rng(500,2500,11),k:'depth',cur:P.depth}];
+  if(P.touch==='spaced'||P.form==='flat')defs.push({t:'Axial spacing',xl:'Spacing s (mm)',xs:rng(Math.max(r.g.De*1000,P.inst!=='buried'?P.dDo:0),400,10).map(Math.round),k:'sp',cur:P.sp,ov:{touch:'spaced'}});
+  host.innerHTML=defs.map((d,i)=>`<div class="chart"><h3>${d.t}</h3><svg id="sc${i}"></svg></div>`).join('');
+  defs.forEach((d,i)=>{const ys=d.xs.map(x=>run({...(d.ov||{}),[d.k]:x}));const cy=run({...(d.ov||{}),[d.k]:d.cur});
+    lineChart($('sc'+i),d.xs,ys,{xl:d.xl,mark:[Math.min(Math.max(d.cur,d.xs[0]),d.xs[d.xs.length-1]),cy],tf:d.tf});});
+  const v=[];
+  if(!air){[0.7,1.0,1.5,2.0,2.5].forEach(x=>v.push(['Soil ρT '+x+' K·m/W',run({rsoil:x})]));
+    v.push(['Ground '+(P.amb-5)+' °C',run({amb:P.amb-5})],['Ground '+(P.amb+5)+' °C',run({amb:P.amb+5})]);
+    v.push(['Depth 800 mm',run({depth:800})],['Depth 1500 mm',run({depth:1500})]);
+    if(P.rows*P.cols===1&&!(P.nb||[]).length)v.push(['Second identical circuit, 600 mm apart',run({cols:2,ch:600})]);}
+  else{v.push(['Shaded (H = 0)',run({sol:0})],['Air '+(P.amb+5)+' °C',run({amb:P.amb+5})]);}
+  if(P.bond==='both')v.push(['Single-point / cross-bonded',run({bond:'single',lres:0})]);else v.push(['Both-ends bonded',run({bond:'both'})]);
+  v.push([P.form==='trefoil'?'Flat formation, touching':'Trefoil, touching',run({form:P.form==='trefoil'?'flat':'trefoil',touch:'touch'})]);
+  v.push([P.mat==='Cu'?'Aluminium conductor, same size':'Copper conductor, same size',run({mat:P.mat==='Cu'?'Al':'Cu',rdc:RDC[P.mat==='Cu'?'Al':'Cu'][Math.max(sizeIdx(P.A),0)]})]);
+  const mx=Math.max(base,...v.map(x=>x[1]));
+  $('sensTbl').querySelector('tbody').innerHTML=`<tr class="gov"><td>Base case</td><td class="n">${fx(base,0)}</td><td class="n">—</td><td><div style="height:10px;width:${base/mx*100}%;background:var(--navy)"></div></td></tr>`+
+    v.map(x=>{const d=(x[1]/base-1)*100;return `<tr><td>${x[0]}</td><td class="n">${fx(x[1],0)}</td><td class="n" style="color:${d>=0?'var(--ok)':'var(--bad)'}">${d>=0?'+':''}${fx(d,0)} %</td><td><div style="height:10px;width:${x[1]/mx*100}%;background:${d>=0?'var(--ok)':'var(--copper)'}"></div></td></tr>`;}).join('');
+}
+
+/* ---------- reference tables ---------- */
+function renderDb(){
+  $('dbCond').querySelector('tbody').innerHTML=SIZES.map((s,i)=>`<tr class="${String(s)===String(V.A)?'cur':''}"><td>${s}</td><td class="n">${fx(DCT[i],1)}</td><td class="n">${RDC.Cu[i]}</td><td class="n">${RDC.Al[i]}</td><td class="noprint"><button type="button" data-use="${s}">Use</button></td></tr>`).join('');
+  $('dbIns').querySelector('tbody').innerHTML=Object.values(INS).map(d=>`<tr><td>${d.n}</td><td class="n">${d.th}</td><td class="n">${d.sc}</td><td class="n">${d.eps}</td><td class="n">${d.tand}</td><td class="n">${d.rho}</td><td class="n">${d.thr}</td></tr>`).join('');
+  $('dbMat').querySelector('tbody').innerHTML=Object.values(METAL).map(d=>`<tr><td>${d.n}</td><td class="n">${d.rho.toExponential(3)}</td><td class="n">${d.a}</td><td class="n">${d.b}</td><td class="n">${d.sc.toExponential(2)}</td><td class="n">${fx(Kof(d),0)}</td></tr>`).join('');
+  $('dbDuct').querySelector('tbody').innerHTML=Object.values(DUCT).map(d=>`<tr><td>${d.n}</td><td class="n">${d.U}</td><td class="n">${d.V}</td><td class="n">${d.Y}</td><td class="n">${d.rho}</td></tr>`).join('');
+  $('dbAir').querySelector('tbody').innerHTML=Object.values(ZEG).map(d=>`<tr><td>${d.n}</td><td class="n">${d.v[0]}</td><td class="n">${d.v[1]}</td><td class="n">${d.v[2]}</td></tr>`).join('');
+}
+$('dbCond').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(!b)return;V.A=b.dataset.use;V.dc='';V.rdc='';setMode('rating',true);load(V);setTab('calc');update();toast(b.dataset.use+' mm² applied');});
+
+/* ---------- tabs ---------- */
+let tab='calc';
+function setTab(t){tab=t;['calc','sens','db'].forEach(k=>{$('sh_'+k).hidden=k!==t;$('tab_'+k).setAttribute('aria-selected',String(k===t));});
+  if(t==='sens'&&last)drawSens(last);if(t==='db')renderDb();if(t==='calc'&&last){drawSection(last);drawInstall(last);drawLadder(last);}
+  try{localStorage.setItem('amp-calc-tab',t)}catch(e){}}
+['calc','sens','db'].forEach(k=>$('tab_'+k).onclick=()=>setTab(k));
+
+/* ---------- toast ---------- */
+let tt;function toast(m){$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3500);}
+
+/* ---------- logo ---------- */
+function applyLogo(url){url=url||"../assets/4.png";document.querySelectorAll('.logo').forEach(i=>{i.src=url||'';i.hidden=!url;});
+  document.querySelectorAll('.lg-rm').forEach(b=>b.hidden=!url);$('t_co').hidden=!!url;document.querySelectorAll('.x_co').forEach(e=>e.hidden=!!url);}
+document.querySelectorAll('.lg-up').forEach(b=>b.onclick=()=>$('logoFile').click());
+document.querySelectorAll('.lg-rm').forEach(b=>b.onclick=()=>{applyLogo(null);try{localStorage.removeItem(LS_LOGO)}catch(e){}});
+$('logoFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{
+  const sc=Math.min(1,400/img.width,160/img.height),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const url=c.toDataURL('image/png');applyLogo(url);try{localStorage.setItem(LS_LOGO,url)}catch(_){}toast('Logo added');};
+  img.onerror=()=>toast('That file could not be read as an image.');img.src=rd.result;};rd.readAsDataURL(f);e.target.value='';};
+try{const lg=localStorage.getItem(LS_LOGO);applyLogo(lg||"../assets/4.png");}catch(_){}
+
+/* ---------- theme ---------- */
+function applyTheme(m){if(m==='light'||m==='dark')document.documentElement.setAttribute('data-theme',m);else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===(m||'auto'))));if(last)setTab(tab);}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);store.set(LS_TH,b.dataset.themeSet);});
+
+/* ---------- PDF export ---------- */
+const LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+function loadScript(u){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src===u))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s);});}
+let framed=true;try{framed=window.self!==window.top}catch(e){}
+async function deliver(blob,name){
+  let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads');}catch(_){}
+  if(dl){try{await dl.save({filename:name,data:blob});toast('PDF saved');}catch(err){toast(err&&err.code==='declined'?'Export cancelled':'The PDF could not be saved here.');}return;}
+  if(!framed){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('PDF downloaded');return;}
+  toast('PDF export is not available in this view. Download the page as .html and open it to export.');
+}
+$('btnPdf').onclick=async()=>{
+  const btn=$('btnPdf');if(btn.disabled)return;const lbl=btn.textContent;btn.disabled=true;btn.textContent='Preparing PDF…';
+  const prevTheme=document.documentElement.getAttribute('data-theme');
+  try{
+    await Promise.all(LIBS.map(loadScript));if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    document.documentElement.setAttribute('data-theme','light');setTab(tab);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const el=$('sh_'+tab),pg={w:210,h:297,m:9},cw=pg.w-2*pg.m,ch=pg.h-2*pg.m,Wpx=Math.round(cw/25.4*96);
+    const canvas=await window.html2canvas(el,{scale:3,backgroundColor:'#ffffff',windowWidth:Math.max(Wpx,el.scrollWidth),logging:false,
+      onclone:doc=>{doc.documentElement.setAttribute('data-iph-pdf','');doc.querySelectorAll('.noprint').forEach(n=>n.remove());
+        doc.querySelectorAll('input:not([type=file]):not([type=hidden]):not([type=checkbox]),select').forEach(f=>{const sp=doc.createElement('span');sp.className='pdfv';sp.hidden=f.hidden||f.closest('[hidden]')!=null;
+          sp.textContent=f.tagName==='SELECT'?((f.options[f.selectedIndex]||{}).text||''):(f.value||f.placeholder||'');f.replaceWith(sp);});
+        const st=doc.createElement('style');st.textContent='.pdfv{display:block;min-height:1.25em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #cfd5de;font:500 12px "IBM Plex Sans",Arial,sans-serif;color:#16202c;padding:3px 0}.tb .pdfv{border:0}';doc.head.appendChild(st);}});
+    const {jsPDF}=window.jspdf,pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+    const pxmm=canvas.width/cw,slice=Math.floor(ch*pxmm);
+    for(let y=0,i=0;y<canvas.height;y+=slice,i++){const h=Math.min(slice,canvas.height-y),c=document.createElement('canvas');c.width=canvas.width;c.height=h;const gx=c.getContext('2d');gx.fillStyle='#fff';gx.fillRect(0,0,c.width,h);gx.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+      if(i)pdf.addPage('a4','portrait');pdf.addImage(c,'PNG',pg.m,pg.m,cw,h/pxmm,undefined,'FAST');}
+    const base=(V.t_doc||'Cable-Ampacity').trim()+(tab==='sens'?'_Sensitivity':tab==='db'?'_Reference':'')+(V.t_tag?'_'+V.t_tag:'');
+    await deliver(pdf.output('blob'),base.replace(/[^\w.-]+/g,'_')+'.pdf');
+  }catch(err){toast('PDF export needs an internet connection to load its tools.');}
+  finally{if(prevTheme)document.documentElement.setAttribute('data-theme',prevTheme);else document.documentElement.removeAttribute('data-theme');setTab(tab);btn.disabled=false;btn.textContent=lbl;}
+};
+if(!framed){$('btnPrint').hidden=false;$('btnPrint').onclick=()=>window.print();}
+
+$('btnReset').onclick=()=>{load({...EXAMPLE,t_co:V.t_co,t_proj:V.t_proj,t_doc:V.t_doc,t_prep:V.t_prep,t_chk:V.t_chk,t_appr:V.t_appr});update();toast('Example values restored');};
+
+/* ---------- start ---------- */
+{const th=store.get(LS_TH);if(th&&th!=='auto')applyTheme(th);}
+load(store.get(LS)||EXAMPLE);update();
+let t0='calc';try{t0=localStorage.getItem('amp-calc-tab')||'calc'}catch(e){}setTab(t0);
+let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(last)setTab(tab);},120);});ro.observe($('instWrap'));
+}
+</script>
+<script>(function(){function apply(){document.querySelectorAll('img[alt="Company logo"],img[alt="Engineering Tools"]').forEach(function(img){if(!img.getAttribute('src')){img.src='../assets/4.png';img.hidden=false}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();</script><script id="iph-rev12-tool-ui">(function(){'use strict';
+const logo="../assets/4.png", isPrint=/\b(?:print|pdf)\b|export full report|save print file/i, isOutput=/\b(?:export|download)\b|\bsave\s+(?:project|data|\.json|logo in html)|\bsave inputs.*json/i;
+function normalize(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(el=>{const t=((el.textContent||'').trim()+' '+(el.title||'')+' '+(el.getAttribute('aria-label')||'')).trim();if(t.length>250)return;if((isOutput.test(t)&&!isPrint.test(t))||/^(?:upload|replace|change|remove|reset|restore|choose|pick|title-block)\s+(?:(?:the|default|sizecalc|company|report)\s+)*logo/i.test(t))el.setAttribute('data-iph-output-hidden','true');});
+ document.querySelectorAll('img.iph-rev12-logo,.iph-brand img,img.sizecalc-brand-mark,img.brand-logo,.tb-co img.logo:not(.user-logo),.tb-co img#logo,#iph-load-logo,#logoImg,#logo-img').forEach(img=>{if(img.closest('.tb-co')?.querySelector('img.brand-logo')&&img.classList.contains('user-logo'))return;if(img.getAttribute('src')!==logo)img.setAttribute('src',logo);if(img.alt!=='InhinyeroPH')img.alt='InhinyeroPH';if(img.hidden)img.hidden=false;});
+}
+let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;normalize()})}normalize();document.addEventListener('DOMContentLoaded',normalize);window.addEventListener('load',normalize);window.addEventListener('beforeprint',normalize);new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});
+})();</script><script id="iph-rev16-branding">
+(function(){'use strict';
+const logo="../assets/4.png";
+const sel='img[alt="InhinyeroPH" i],img[alt="SizeCalc" i],img[alt="Company logo" i],img[alt="Report logo" i],img.brand-logo,img.sizecalc-brand-mark,img.iph-rev12-logo,.iph-brand-window img,.iph-brand img,.tb-co img.logo,.tb-co img.user-logo,.tb-co img#logo,#logoImg,#logo-img,#iph-load-logo,#estimate-brand-logo,.dh-logo img,.iph-top-logo,.report-logo img,img.report-logo,img#logo';
+const word=/\bSizeCalc(?:\s+Tools)?\b/g;
+const skip='script,style,textarea,code,pre,noscript';
+function fixText(n){if(n.parentElement&&!n.parentElement.closest(skip)){const v=n.nodeValue.replace(word,'Engineering Tools');if(v!==n.nodeValue)n.nodeValue=v;}}
+function fix(root){if(!root||!root.querySelectorAll)return;let d=root.nodeType===9?root:root.ownerDocument;let walker=d.createTreeWalker(root,4);let n;while(n=walker.nextNode())fixText(n);
+ let imgs=[...(root.matches?.(sel)?[root]:[]),...root.querySelectorAll(sel)];imgs.forEach(i=>{if(i.getAttribute('src')!==logo)i.setAttribute('src',logo);if(i.alt!=='InhinyeroPH')i.alt='InhinyeroPH';if(i.hidden)i.hidden=false;if(!i.hasAttribute('data-iph-rev16-logo'))i.setAttribute('data-iph-rev16-logo','');});
+ root.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const k of ['aria-label','title','placeholder']){let v=el.getAttribute(k);if(v){let u=v.replace(word,'Engineering Tools');if(u!==v)el.setAttribute(k,u);}}});
+}
+function bind(doc){if(!doc||doc.__iphRev16)return;doc.__iphRev16=true;let win=doc.defaultView;if(!win)return;
+ function run(){if(!doc.body)return;fix(doc.body);doc.title=doc.title.replace(word,'Engineering Tools');doc.querySelectorAll('iframe').forEach(frame=>{if(frame.__iphRev16Bound)return;frame.__iphRev16Bound=true;let next=()=>{try{bind(frame.contentDocument)}catch(e){}};frame.addEventListener('load',next);next();});}
+ let pending=false;const queue=()=>{if(!pending){pending=true;win.requestAnimationFrame(()=>{pending=false;run()})}};
+ function init(){if(!doc.body)return;run();new win.MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.type==='characterData'||(x.target.matches?.(sel)&&x.target.getAttribute('src')!==logo)))queue()}).observe(doc.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','hidden']});}
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();win.addEventListener('beforeprint',run);win.addEventListener('load',run,{once:true});
+}bind(document);
+})();</script></body>
+</html>

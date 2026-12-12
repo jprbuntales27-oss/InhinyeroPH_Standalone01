@@ -1660,7 +1660,8 @@
       if (a === 'new') { S.view = 'new'; S.query = ''; S.peopleFor = null; render(); findPeople(); return; }
       if (a === 'alerts') {
         window.IPH_ALERTS.toggle().then(r => {
-          if (r === 'denied') dlg().alert('Your browser is blocking alerts from InhinyeroPH. Allow notifications for this site in the browser settings (the icon at the left of the address bar), then try again.', { title: 'Alerts are blocked' });
+          if (r === 'denied' && window.IPH_ALERTS.app) dlg().alert('Notifications for the InhinyeroPH app are turned off. Open your phone\'s Settings, then Apps, InhinyeroPH, Notifications, turn them on, and tap this bell again.', { title: 'Alerts are blocked' });
+          else if (r === 'denied') dlg().alert('Your browser is blocking alerts from InhinyeroPH. Allow notifications for this site in the browser settings (the icon at the left of the address bar), then try again.', { title: 'Alerts are blocked' });
           if (r === 'homescreen') dlg().alert('On iPhone and iPad, alerts work in the InhinyeroPH Home Screen app. In Safari, tap the Share button, then "Add to Home Screen". Open InhinyeroPH from your Home Screen, sign in, and tap this bell again.', { title: 'Add InhinyeroPH to your Home Screen' });
           render();
         });

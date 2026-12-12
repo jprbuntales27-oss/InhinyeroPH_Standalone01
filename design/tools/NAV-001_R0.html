@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html data-iph-layout="tool" data-iph-sheet="naval-marine" lang="en">
+<head><style id="iph-apple74-theme">
+@layer iph-apple74, iph-rev69-apple;
+@layer iph-apple74 {
+  @media screen {
+    :root {
+      --apple74-white: #fff;
+      --apple74-page: #f5f5f7;
+      --apple74-line: #d2d2d7;
+      --apple74-hairline: #e8e8ed;
+      --apple74-text: #1d1d1f;
+      --apple74-muted: #6e6e73;
+      --apple74-blue: #0071e3;
+      --apple74-link: #0066cc;
+      --apple74-hover: #0062c5;
+      --apple74-selected: #e8f2ff;
+      --apple74-focus: #0071e3;
+      --apple74-card-radius: 18px;
+      --apple74-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --apple74-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ds-body: var(--apple74-font) !important;
+      --ds-display: var(--apple74-font) !important;
+      --ds-rounded: var(--apple74-font) !important;
+      --ds-serif: var(--apple74-font) !important;
+      --ds-mono: var(--apple74-mono) !important;
+      --iph-ui-bg: var(--apple74-page) !important;
+      --iph-ui-white: var(--apple74-white) !important;
+      --iph-ui-ink: var(--apple74-text) !important;
+      --iph-ui-primary: var(--apple74-blue) !important;
+      --iph-ui-muted: var(--apple74-muted) !important;
+      --iph-ui-border: var(--apple74-hairline) !important;
+      --iph-ui-blue: var(--apple74-selected) !important;
+      --iph-search-focus: var(--apple74-focus) !important;
+      --iph-search-placeholder: var(--apple74-muted) !important;
+      --iph-tab-active-color: var(--apple74-blue) !important;
+      --old-muted: var(--apple74-muted) !important;
+      --old-panel: var(--apple74-white) !important;
+      accent-color: var(--apple74-blue);
+      color-scheme: light;
+    }
+
+    :root:not([data-iph-pdf]) > body:not(.preview, .printing, .pall) {
+      background: var(--apple74-page) !important;
+      color: var(--apple74-text) !important;
+      font-family: var(--apple74-font) !important;
+    }
+    :root:not([data-iph-pdf]) {
+      background: var(--apple74-page) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3, h4, button, input, select, textarea) {
+      font-family: var(--apple74-font) !important;
+    }
+    body:not(.preview, .printing, .pall) :where(h1, h2, h3) {
+      letter-spacing: -.024em;
+      text-wrap: balance;
+    }
+    :where(pre, code, kbd, samp) {
+      font-family: var(--apple74-mono) !important;
+    }
+    :where(output, input[type="number"], table, .kpi, .metric, .ek-total) {
+      font-variant-numeric: tabular-nums;
+    }
+    :where(a[href], button, summary, select, input, textarea, [role="tab"]):focus-visible {
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 3px;
+    }
+    :where(input, textarea)::placeholder {
+      color: var(--apple74-muted) !important;
+      opacity: 1;
+    }
+    ::selection {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-text) !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]) {
+      background: var(--apple74-blue) !important;
+      border-color: var(--apple74-blue) !important;
+      color: #fff !important;
+    }
+    :where(.btn-primary, .button-primary, .primary-btn, button.primary, button.pri):not(:disabled, [aria-disabled="true"]):hover {
+      background: var(--apple74-hover) !important;
+      border-color: var(--apple74-hover) !important;
+    }
+    :where(.btn-primary, .btn-outline, .primary-btn, .button-primary, .feature-back, .iph-std-back, .iph-community-back) {
+      border-radius: 999px !important;
+    }
+    .unified-tabs-wrapper {
+      background: var(--apple74-page) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: 12px !important;
+    }
+    .unified-tabs-wrapper .tab-btn {
+      border-radius: 9px !important;
+    }
+    .unified-tabs-wrapper .tab-btn:is(.iph-tab-active, [aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--apple74-white) !important;
+      color: var(--apple74-link) !important;
+      box-shadow: inset 0 0 0 1px #c5dfff !important;
+    }
+    :where(.iph-std-search, .ip36-search-bar, .sc35-search, .ek-search-wrap):focus-within {
+      border-color: var(--apple74-focus) !important;
+      outline: 2px solid var(--apple74-focus) !important;
+      outline-offset: 2px;
+    }
+
+    :root[data-iph-layout="tool"] {
+      --f-body: var(--apple74-font) !important;
+      --f-display: var(--apple74-font) !important;
+      --f-mono: var(--apple74-mono) !important;
+    }
+    :root[data-iph-layout="tool"][data-iph]:not([data-iph-pdf]) {
+      --iph-slate: #263341 !important;
+      --iph-gold: var(--apple74-blue) !important;
+      --iph-page: var(--apple74-page) !important;
+      --iph-field: var(--apple74-white) !important;
+      --iph-surface: var(--apple74-white) !important;
+      --iph-text: var(--apple74-text) !important;
+      --iph-muted: var(--apple74-muted) !important;
+      --iph-small: var(--apple74-muted) !important;
+      --iph-border: var(--apple74-line) !important;
+      --iph-link: var(--apple74-link) !important;
+      --iph-tint: var(--apple74-page) !important;
+      --iph-highlight: var(--apple74-selected) !important;
+    }
+    html[data-iph-layout="tool"]:not([data-iph-pdf]) body:not(.preview, .printing, .pall) :where(.sheet, .calc-sheet) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-line) !important;
+    }
+    html[data-iph-layout="tool"] .tabs .cnt {
+      background: var(--apple74-selected) !important;
+      color: var(--apple74-link) !important;
+    }
+    :root[data-iph-layout="toolkit"] {
+      --ek-body: var(--apple74-font) !important;
+      --ek-display: var(--apple74-font) !important;
+      --ek-mono: var(--apple74-mono) !important;
+      --bg: var(--apple74-page) !important;
+      --muted: var(--apple74-muted) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, .tile, .category-grid button, #hero.hero, .ek-search-wrap, #dlg) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] :is(.ek-heading, #hero.hero, #dlg) {
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading {
+      padding: 20px 24px !important;
+      margin-bottom: 16px !important;
+      border: 1px solid var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .ek-heading h1 {
+      font-size: 36px !important;
+    }
+    html[data-iph-layout="toolkit"] .tile:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button:is(:hover, :focus-visible),
+    html[data-iph-layout="toolkit"] .category-grid button[aria-pressed="true"] {
+      background-color: var(--apple74-selected) !important;
+      border-color: #c5dfff !important;
+    }
+    html[data-iph-layout="toolkit"] body > aside {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-layout="toolkit"] .tile small {
+      color: var(--apple74-muted) !important;
+    }
+
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"], [data-iph-sheet="roadmap"], [data-iph-sheet="trends"]) :is(
+      .iph-community-title, .iph-community-panel, .discussion, .profile-card, .stat-card, .chart-card, .roadmap-card, .step-card
+    ) {
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="cost"], [data-iph-sheet="estimate-tool"]) :is(.panel, .work-panel, .input-card, .result-card) {
+      border-color: var(--apple74-hairline) !important;
+    }
+    html[data-iph-sheet="converter"] :is(.iph-utility, section[aria-label="Unit Categories"]) {
+      background-color: var(--apple74-white) !important;
+      border-color: var(--apple74-hairline) !important;
+      border-radius: var(--apple74-card-radius) !important;
+    }
+    html:is([data-iph-sheet="community"], [data-iph-sheet="contribution"]) .iph-community-title h1 {
+      font-size: 36px !important;
+    }
+    @media (max-width: 760px) {
+      html:is([data-iph-layout="toolkit"], [data-iph-sheet="community"], [data-iph-sheet="contribution"]) :is(.ek-heading, .iph-community-title) h1 {
+        font-size: 28px !important;
+      }
+      html[data-iph-layout="toolkit"] .ek-heading {
+        padding: 16px !important;
+      }
+    }
+    @media (forced-colors: active) {
+      :root { --apple74-focus: Highlight; }
+    }
+  }
+}
+</style><style id="iph-rev73-tool-palette">
+@media screen {
+  :root {
+    --tool-blue: #0071e3;
+    --tool-paper: #fff;
+    --tool-off-white: #f5f5f7;
+    --tool-silver: #e8e8ed;
+    --tool-ink: #1d1d1f;
+    --tool-secondary: #6e6e73;
+    --tool-selection: #edf5ff;
+    --tool-favorite: #925000;
+    --tool-green-ink: #176a32;
+    --tool-red-ink: #a3211c;
+  }
+
+  /* Use the brighter system color for the tile and a darker shade for the symbol. */
+  [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+    --tool-tone: #0071e3;
+    --tool-tone-ink: #005dbb;
+    --tool-tile: color-mix(in srgb, var(--tool-tone) 15%, var(--tool-paper));
+    --tool-tile-edge: color-mix(in srgb, var(--tool-tone) 28%, var(--tool-paper));
+  }
+  [data-iph-tool-tone="sky"] { --tool-tone: #2997ff; --tool-tone-ink: #005b9e; }
+  [data-iph-tool-tone="green"] { --tool-tone: #34c759; --tool-tone-ink: var(--tool-green-ink); }
+  [data-iph-tool-tone="orange"] { --tool-tone: #ff9500; --tool-tone-ink: var(--tool-favorite); }
+  [data-iph-tool-tone="red"] { --tool-tone: #ff3b30; --tool-tone-ink: var(--tool-red-ink); }
+  [data-iph-tool-tone="teal"] { --tool-tone: #30b0c7; --tool-tone-ink: #006478; }
+  [data-iph-tool-tone="purple"] { --tool-tone: #af52de; --tool-tone-ink: #73279c; }
+  [data-iph-tool-tone="gray"] { --tool-tone: #86868b; --tool-tone-ink: #525258; }
+
+  @media (forced-colors: active) {
+    :root { --tool-blue: LinkText; --tool-secondary: CanvasText; --tool-favorite: LinkText; }
+    [data-iph-tool-tone], :where(.iph-ek59-icon, #drop > .glyph) {
+      --tool-tone-ink: CanvasText;
+      --tool-tile: Canvas;
+      --tool-tile-edge: ButtonText;
+    }
+  }
+}
+@media screen {
+  /* Native UI glyphs use the palette while technical diagrams keep their drawing colors. */
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button, summary, a[role="button"]) > svg[fill="currentColor"] {
+    color: var(--tool-blue);
+  }
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[stroke="currentColor"],
+  html[data-iph-layout="tool"] :is(button.primary, button.run, button.btn-primary, [aria-pressed="true"]) > svg[fill="currentColor"] {
+    color: inherit;
+  }
+  html[data-iph-layout="tool"] button:disabled > svg { color: inherit; }
+
+}
+</style><style id="iph-rev71-layer-order">@layer iph-rev71-white;</style><style id="iph-rev71-white">@layer iph-rev71-white{@media screen{html,html body,html body[class]{background:#FFFFFF!important;background-color:#FFFFFF!important}}}</style><link rel="stylesheet" media="print" data-iph-print-styles href="../assets/73.css"><link rel="stylesheet" media="screen" data-html2canvas-ignore href="../assets/84.css"><style id="iph-centralized-theme-css">.iph-theme,#themeBtn,#themeToggle,#theme-switch,#thSw,#swTheme,#themeSw,#modeBtn,#bTheme,#fuelTheme,#embeddedTheme,button#theme,[data-theme-set],[data-thset],[data-action="theme-toggle"],[data-act="theme"],[aria-label="Theme"],[title="Colour theme"],label:has(> #swTheme),.sw:has(> #thSw),.sw:has(> #themeSw),.seg:has(> [data-theme-set]),.sw:has(> #themeToggle){display:none!important;visibility:hidden!important}</style><script>window.IPH_START="";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABYC E-11 Ampacity Calculator</title>
+
+
+<style>
+/* VOICE: engineering calculation sheet, same family as the LV Cable Sizing tool.
+   IDEA: a marine calc sheet with the vessel drawn live on the drafting table.
+   PICTURE: interactive elevation / plan / chart sized from the inputs.
+   COLOUR & TYPE: navy section bands, copper accent, green/amber/red checks; Archivo / IBM Plex.
+   LAYOUT: toolbar, title block, inputs, drawing, result, calculation, method & basis. */
+:root{
+  --ground:#FFFFFF; --paper:#ffffff; --ink:#16202c; --ink-2:#56606e; --rule:#cfd5de; --field:#FFFFFF;
+  --navy:#16243a; --navy-ink:#ffffff; --copper:#9e2a2b; --copper-soft:#FFFFFF;
+  --ok:#1d7a46; --ok-bg:#dff3e7; --warn:#9a6200; --warn-bg:#fdf0d2; --bad:#b42a2a; --bad-bg:#fbe1df;
+  --sel:#e5f4ea; --sel-line:#1d7a46; --air:#2f6fb0; --hot:#d9480f;
+  --sea:#a9cde9; --sea-2:#6b9fcc; --deep:#2d5d8f; --hull:#34495e; --hull-2:#22303f; --deck:#c9a66b;
+  --bed:#c4b28a; --bed-2:#96835d; --sky:#eaf1f8; --steel:#4f6378;
+  --lred:#d92d20; --lgrn:#12a150; --lyel:#e8a800; --lwht:#fff6cf; --night:#0b1626;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --air:#6ea8e6; --hot:#ff8a4c;
+  --sea:#2b5f8e; --sea-2:#1f4a73; --deep:#163453; --hull:#8fa6bd; --hull-2:#6b7f95; --deck:#8a6f43;
+  --bed:#6a5c40; --bed-2:#4e432e; --sky:#1a2533; --steel:#8fa6bd; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0f141b; --paper:#18202b; --ink:#e6ebf2; --ink-2:#9aa6b6; --rule:#2f3a48; --field:#1f2935;
+  --navy:#28466f; --copper:#efaaa2; --copper-soft:#3a2a1e;
+  --ok:#5fd18e; --ok-bg:#16351f; --warn:#f0b54a; --warn-bg:#3a2c10; --bad:#ff8a80; --bad-bg:#3d1a1a;
+  --sel:#173023; --sel-line:#5fd18e; --air:#6ea8e6; --hot:#ff8a4c;
+  --sea:#2b5f8e; --sea-2:#1f4a73; --deep:#163453; --hull:#8fa6bd; --hull-2:#6b7f95; --deck:#8a6f43;
+  --bed:#6a5c40; --bed-2:#4e432e; --sky:#1a2533; --steel:#8fa6bd; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:13px/1.45 var(--f-body);padding:20px max(16px,env(safe-area-inset-left,0px)) 48px;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:14px}
+.mono,td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar .hint{color:var(--ink-2);font-size:12px;min-width:0;flex:1 1 320px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 12.5px var(--f-body);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+button.pri{background:var(--copper);border-color:var(--copper);color:#fff}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,select:focus-visible,svg:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--rule);padding:8px 12px;background:transparent;color:var(--ink-2)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+.toast{font-size:12px;color:var(--ok);font-weight:600;min-height:0}
+.sheet{background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(20,30,50,.06);padding:22px 24px 26px;display:grid;gap:18px;min-width:0}
+.tb{display:grid;grid-template-columns:20% 1fr 1fr 27%;border:1.5px solid var(--ink)}
+.tb-co{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 14px;border-right:1px solid var(--ink);min-width:0}
+.tb-co .logo{max-width:100%;max-height:72px;object-fit:contain}
+.tb-co input{border:0;background:transparent;width:100%;font:700 20px var(--f-mono);letter-spacing:.04em;color:var(--ink);padding:0}
+.logo-ctl{display:flex;flex-wrap:wrap;gap:4px}.logo-ctl button{padding:2px 8px;font-size:10.5px}
+.tb-main{grid-column:span 2;padding:14px 16px;border-right:1px solid var(--ink);display:grid;gap:5px;align-content:center;min-width:0}
+.eyebrow{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+h1{font:800 23px/1.1 var(--f-display);font-stretch:78%;margin:0;text-wrap:balance}
+.tb-meta{display:grid;grid-template-columns:auto 1fr;min-width:0}
+.tb-meta label,.tb-meta .v{border-bottom:1px solid var(--rule);padding:5px 9px;display:flex;align-items:center;min-width:0}
+.tb-meta label{font:500 11.5px var(--f-body);color:var(--ink-2);border-right:1px solid var(--rule);white-space:nowrap}
+.tb-meta label:last-of-type,.tb-meta .v:last-child{border-bottom:0}
+.tb-meta input{border:0;background:transparent;width:100%;padding:0;font:500 12px var(--f-mono);color:var(--ink)}
+.tb-f{border-top:1.5px solid var(--ink);border-right:1px solid var(--rule);padding:6px 10px 7px;min-width:0}
+.tb-f:last-child{border-right:0}
+.tb-f label{display:block;font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.tb-f input{border:0;background:transparent;width:100%;padding:1px 0 0;font:500 12.5px var(--f-body);color:var(--ink)}
+section{display:grid;gap:10px;min-width:0}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--navy);color:var(--navy-ink);padding:6px 10px;border-left:5px solid var(--copper)}
+.sh b{font:700 15px var(--f-display);font-stretch:85%;letter-spacing:.02em;text-transform:uppercase}
+.sh span{font-size:11.5px;opacity:.85}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.groups.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gcol{display:grid;gap:12px;align-content:start;min-width:0}
+fieldset{border:1px solid var(--rule);margin:0;padding:8px 10px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;min-width:0;align-content:start}
+legend{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding:0 4px}
+.f{display:grid;gap:2px;min-width:0;align-content:end}
+.f.wide{grid-column:1/-1}
+.f label{font-size:11px;color:var(--ink-2);font-weight:500}
+.f input,.f select{width:100%;min-width:0;font:500 12.5px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:5px 7px}
+.f input[type=number]{font-family:var(--f-mono)}
+.f input::placeholder{color:var(--copper);opacity:.85}
+.src{color:var(--ink-2);font-size:11px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{font:600 10.5px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:6px 7px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+th.n{text-align:right}
+td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+td.sym{font-family:var(--f-mono);color:var(--copper);white-space:nowrap}
+tr.grp td{background:var(--field);font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:700}
+tr.hl td{background:var(--sel);font-weight:600}
+tr.pick{cursor:pointer}
+tr.dimrow td{color:var(--ink-2);opacity:.6}
+.chip{display:inline-block;font:700 10px var(--f-body);letter-spacing:.06em;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.bad{background:var(--bad-bg);color:var(--bad)}.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.na{background:var(--field);color:var(--ink-2)}
+.flags{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.flags li{padding:6px 10px;border-left:4px solid var(--ok);background:var(--ok-bg);font-size:12px}
+.flags li.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.flags li.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.flags li.info{border-left-color:var(--navy);background:var(--field)}
+.panel{border:1px solid var(--rule);display:grid;grid-template-rows:auto 1fr auto;min-width:0;background:var(--paper)}
+.ph{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid var(--rule)}
+.ph b{font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.ph .btns button,.ph .seg button{padding:4px 10px;font-size:11.5px}
+.ph input[type=range]{accent-color:var(--copper);width:140px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:var(--f-body);fill:var(--ink-2);font-size:11px}
+svg .mono{font-family:var(--f-mono)}
+svg .dim{stroke:var(--ink-2);stroke-width:1;fill:none}
+svg .dimt{fill:var(--ink);font:600 11px var(--f-mono)}
+svg .lbl{fill:var(--ink);font-weight:600}
+svg .wht{fill:#fff}
+svg .grab{cursor:grab}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--ink-2);padding:6px 10px;border-top:1px solid var(--rule)}
+.legend i{display:inline-block;width:12px;height:10px;vertical-align:middle;margin-right:4px;border:1px solid var(--rule)}
+.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.nb-head{font:700 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+.formula{font-family:var(--f-mono);font-size:11.5px;background:var(--field);padding:8px 10px;border:1px solid var(--rule);display:grid;gap:3px;overflow-x:auto;white-space:pre}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule)}
+.sig div{padding:6px 10px 26px;border-right:1px solid var(--rule);font:600 9.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sig div:last-child{border-right:0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.wide2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.result{border:1.5px solid var(--ok);background:var(--sel)}
+.result.fail{border-color:var(--bad);background:var(--bad-bg)}
+.result.warnr{border-color:var(--warn);background:var(--warn-bg)}
+.res-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.res-label{font:600 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.desig{font:800 24px/1.1 var(--f-display);font-stretch:80%;text-wrap:balance}
+.desig small{display:block;font:500 12.5px var(--f-body);color:var(--ink-2);margin-top:3px;font-stretch:100%}
+.stamp{font:800 16px var(--f-display);font-stretch:85%;letter-spacing:.1em;padding:5px 12px;border:2px solid currentColor;color:var(--ok);transform:rotate(-2deg);white-space:nowrap}
+.result.fail .stamp{color:var(--bad)}.result.warnr .stamp{color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-top:1px solid var(--rule);background:var(--paper)}
+.kpi{padding:8px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;gap:2px;min-width:0}
+.kpi .k{font:600 10px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.kpi .v{font:500 18px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .v.bad{color:var(--bad)}.kpi .v.warn{color:var(--warn)}
+.kpi .s{font-size:11px;color:var(--ink-2)}
+.meter{display:grid;gap:4px}
+.meter .row{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:8px;align-items:center;font-size:11.5px}
+.meter .trk{height:12px;background:var(--field);border:1px solid var(--rule);position:relative;overflow:hidden}
+.meter .trk i{position:absolute;inset:0 auto 0 0;background:var(--copper);transition:width .35s}
+.meter .row span:last-child{font-family:var(--f-mono);text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{padding:4px 10px;font:600 11.5px var(--f-mono);border-radius:14px}
+.chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.rtbl input,.rtbl select{width:100%;min-width:52px;font:500 12px var(--f-mono);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:4px;padding:4px 6px;text-align:right}
+.rtbl input.d,.rtbl select{font-family:var(--f-body);text-align:left;min-width:110px}
+.rtbl td{vertical-align:middle}
+.rtbl td.act button{padding:2px 8px;font-size:11px}
+.rbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.flow{animation:dash 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.15}}
+@media (max-width:760px){.groups,.groups.g2{grid-template-columns:minmax(0,1fr)}.two,.wide2{grid-template-columns:minmax(0,1fr)}.meter .row{grid-template-columns:100px minmax(0,1fr) 92px}}
+@media (max-width:620px){
+  .tb{grid-template-columns:1fr 1fr}.tb-co,.tb-main,.tb-meta{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--ink)}
+  .sheet{padding:14px 12px 18px}.sig{grid-template-columns:1fr}.sig div{border-right:0;border-bottom:1px solid var(--rule)}
+}
+@page{size:A4 portrait;margin:9mm 10mm 9mm}
+@media print{
+  :root:root:root{--ground:#fff;--paper:#fff;--ink:#16202c;--ink-2:#56606e;--rule:#cfd5de;--field:#FFFFFF;--navy:#16243a;--copper:#9e2a2b;--copper-soft:#FFFFFF;--ok:#1d7a46;--ok-bg:#dff3e7;--warn:#9a6200;--warn-bg:#fdf0d2;--bad:#b42a2a;--bad-bg:#fbe1df;--sel:#e5f4ea;--air:#2f6fb0;--hot:#d9480f;--sea:#a9cde9;--sea-2:#6b9fcc;--deep:#2d5d8f;--hull:#34495e;--hull-2:#22303f;--deck:#c9a66b;--bed:#c4b28a;--bed-2:#96835d;--sky:#eaf1f8;--steel:#4f6378;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;background:#fff;font-size:8.6pt}
+  .wrap{max-width:none;gap:0}
+  .noprint,.screen-only{display:none!important}
+  .sheet{border:0;box-shadow:none;padding:0;gap:8px}
+  section,fieldset,.result,.tb,tr,.panel,.sig{break-inside:avoid}
+  .f input,.f select,.rtbl input,.rtbl select{background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0;appearance:none;-webkit-appearance:none;font-size:8.4pt}
+  .f label{font-size:7.4pt}
+  ::placeholder{color:var(--ink)!important}
+  table{font-size:7.8pt}td,th{padding:2px 5px}
+  .sh{padding:3px 8px}.sh b{font-size:10pt}.sh span{font-size:7.5pt}
+  h1{font-size:13.5pt}.desig{font-size:16pt}.kpi .v{font-size:11.5pt}
+  .tb{grid-template-columns:20% 1fr 1fr 27%}
+  .tb-co,.tb-main{border-right:1px solid var(--ink);border-bottom:0}
+  .groups{grid-template-columns:repeat(3,1fr);gap:6px}.groups.g2{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1fr}.wide2{grid-template-columns:1.6fr 1fr}
+  .flags{grid-template-columns:1fr 1fr;gap:3px}.flags li{padding:2px 6px;font-size:7.2pt}
+  .flow,.anim{animation:none!important}
+}
+
+</style>
+<link rel="stylesheet" media="screen" href="../assets/72.css">
+<style id="iph-naval-marine-palette">
+@media screen {
+html:root[data-iph-sheet] {
+ --ground:var(--ds-paper);--paper:var(--ds-surface);--ink:var(--ds-ink);--ink-2:var(--ds-secondary);
+ --rule:#c3baa2;--field:var(--ds-field);--navy:#16243a;--navy-ink:#f6eed6;
+ --copper:#9e2a2b;--copper-soft:#FFFFFF;--sel:rgba(0,113,227,.12);--sel-line:#897e68;
+}
+html:root[data-iph-sheet][data-theme="dark"] {
+ --ground:#16243a;--paper:#203149;--ink:#f6eed6;--ink-2:#d7d8cf;--rule:#52657b;--field:#23354b;
+ --navy:#2b4059;--copper:#efaaa2;--copper-soft:#2b4059;--sel:#2b4059;--sel-line:#c3baa2;
+}
+html[data-iph-sheet] .tb-co .logo {background:transparent}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar noprint">
+    <div class="hint">Current, run length, voltage and installation · minimum AWG from voltage drop and allowable ampacity. Inputs are kept in this browser.</div>
+    <div class="btns">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button id="btnReset" type="button">Reset example</button>
+      <button id="btnCopy" type="button" title="Copy the result summary as text">Copy summary</button>
+      <button id="btnPdf" class="pri" type="button">Export to PDF</button>
+    </div>
+  </div>
+  <div id="toast" class="toast noprint" aria-live="polite"></div>
+
+  <article class="sheet">
+    <header class="tb">
+      <div class="tb-co"><img class="logo" id="logo" alt="Company logo" hidden><input id="t_co" aria-label="Company"><div class="logo-ctl noprint"><button type="button" id="lgUp">Upload logo</button><button type="button" id="lgRm" hidden>Remove logo</button><input type="file" id="lgFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden></div></div>
+      <div class="tb-main">
+        <div class="eyebrow">Calculation sheet · marine electrical</div>
+        <h1>ABYC E-11 Conductor Sizing — Ampacity &amp; Voltage Drop</h1>
+        <div class="src">ABYC E-11 · 33 CFR 183.425 Table 5 · CM = K·I·2L / E · engine-space and bundling correction</div>
+      </div>
+      <div class="tb-meta">
+        <label for="t_proj">Project No.</label><div class="v"><input id="t_proj" placeholder="BI-xx-xxxxx"></div>
+        <label for="t_doc">Doc. No.</label><div class="v"><input id="t_doc" placeholder="CALC-M-xxx-xxx"></div>
+        <label for="t_rev">Revision</label><div class="v"><input id="t_rev"></div>
+        <label for="t_date">Date</label><div class="v"><input id="t_date"></div>
+        <label for="t_status">Status</label><div class="v"><input id="t_status"></div>
+      </div>
+      <div class="tb-f"><label for="t_prep">Prepared</label><input id="t_prep"></div>
+      <div class="tb-f"><label for="t_chk">Checked</label><input id="t_chk"></div>
+      <div class="tb-f"><label for="t_appr">Approved</label><input id="t_appr"></div>
+      <div class="tb-f"><label for="t_disc">Discipline</label><input id="t_disc"></div>
+    </header>
+
+    <section>
+      <div class="sh"><b>1 · Inputs</b><span>Circuit and installation — every field can be changed</span></div>
+      <div class="groups">
+        <div class="gcol">
+          <fieldset>
+            <legend>Circuit</legend>
+            <div class="f"><label for="amps">Circuit current (A)</label><input id="amps" type="number" step="1" min="0"></div>
+            <div class="f"><label for="volt">System voltage</label><select id="volt"><option value="12">12 V DC</option><option value="24">24 V DC</option><option value="32">32 V DC</option><option value="48">48 V DC</option><option value="120">120 V AC</option><option value="240">240 V AC</option></select></div>
+            <div class="f"><label for="len">One-way length (<span data-u="len">ft</span>)</label><input id="len" type="number" step="1" min="0"></div>
+            <div class="f"><label for="units">Length unit</label><select id="units"><option value="imp">feet</option><option value="met">metres</option></select></div>
+            <div class="f wide"><label for="vd">Allowable voltage drop</label><select id="vd"><option value="3">3 % — critical: nav lights, bilge pumps, electronics, panel feeders</option><option value="10">10 % — non-critical: cabin lighting, general loads</option></select></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Conductor &amp; installation</legend>
+            <div class="f"><label for="temp">Insulation rating</label><select id="temp"><option value="60">60 °C</option><option value="75">75 °C</option><option value="80">80 °C</option><option value="90">90 °C</option><option value="105">105 °C</option><option value="125">125 °C</option><option value="200">200 °C</option></select></div>
+            <div class="f"><label for="loc">Location</label><select id="loc"><option value="out">Outside engine space</option><option value="in">Inside engine space (50 °C)</option></select></div>
+            <div class="f wide"><label for="bund">Current-carrying conductors bundled together</label><select id="bund"><option value="1">1 or 2 — no correction</option><option value="0.7">3 — × 0.70</option><option value="0.6">4 to 6 — × 0.60</option><option value="0.5">7 to 24 — × 0.50</option><option value="0.4">25 or more — × 0.40</option></select></div>
+          </fieldset>
+        </div>
+        <div class="gcol">
+          <fieldset>
+            <legend>Size to evaluate</legend>
+            <div class="f wide"><label for="pick">Conductor size</label><select id="pick"></select></div>
+            <div class="f wide src">Leave on automatic for the minimum size, or pick a size (or click one in the drawing) to check it.</div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>2 · Circuit picture</b><span>Source, out-and-back run and load · click a conductor size to try it</span></div>
+      <div class="wide2">
+        <div class="panel">
+          <div class="ph"><b>Circuit and voltage drop</b><span class="btns noprint"><span class="chips"><button type="button" data-set="vd:3">3 %</button><button type="button" data-set="vd:10">10 %</button></span><button type="button" data-set="pick:auto">Auto size</button></span></div>
+          <div class="fig" style="min-height:350px"><svg id="ckt" role="img" aria-label="Circuit diagram with voltage at source and load and conductor cross-sections to scale"></svg></div>
+          <div class="legend"><span><i style="background:var(--ok)"></i>Passes both checks</span><span><i style="background:var(--warn)"></i>Voltage drop too high</span><span><i style="background:var(--bad)"></i>Over its ampacity</span></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><b>Each size against the limits</b><span class="src noprint">click a bar</span></div>
+          <div class="fig" style="min-height:350px"><svg id="bars" role="img" aria-label="Voltage drop and ampacity for each conductor size against the limits"></svg></div>
+          <div class="legend"><span><i style="background:var(--copper)"></i>Voltage drop %</span><span><i style="background:var(--steel)"></i>Corrected ampacity</span><span><i style="background:transparent;border:1.5px dashed var(--bad)"></i>Limit / load</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><b>3 · Result</b><span>Minimum conductor size</span></div>
+      <div class="result" id="res">
+        <div class="res-head">
+          <div><div class="res-label" id="resLbl">Minimum conductor</div><div class="desig" id="desig"></div></div>
+          <div class="stamp" id="stamp">—</div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+      </div>
+      <ul class="flags" id="flags"></ul>
+    </section>
+
+    <section>
+      <div class="sh"><b>4 · Calculation</b><span>Step by step</span></div>
+      <div class="tblwrap"><table id="qTbl"></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>5 · Conductor schedule</b><span>Every size checked for this circuit · click a row to evaluate it</span></div>
+      <div class="tblwrap"><table id="aTbl"></table></div>
+    </section>
+
+    <section>
+      <div class="sh"><b>6 · Allowable amperage table</b><span>Single conductors, outside engine spaces, before correction (A)</span></div>
+      <div class="tblwrap"><table id="tTbl"></table></div>
+      <div class="src">Values as published in 33 CFR 183.425 Table 5, which the ABYC E-11 ampacity tables follow. The column and row in use are highlighted.</div>
+    </section>
+    <div class="sig"><div>Prepared</div><div>Checked</div><div>Approved</div></div>
+    <div class="foot"><span id="footDoc"></span><span>Table values reproduced for convenience. Check against the current ABYC E-11 before issue.</span></div>
+    <section class="screen-only">
+      <div class="sh"><b>7 · Method &amp; basis</b><span>Formulas and constants used on this sheet</span></div>
+      <div class="formula"><span>Circular mils required   CM = K × I × 2L / E          K = 10.75 Ω·CM/ft (copper), L = one-way length (ft)</span><span>                         E = system voltage × allowable drop (3 % or 10 %)</span><span>Voltage-drop size        smallest AWG whose circular-mil area ≥ CM</span><span>Corrected ampacity       I_z = table ampacity × engine-space factor × bundling factor</span><span>Ampacity size            smallest AWG with I_z ≥ circuit current</span><span>Minimum conductor        the larger of the two sizes</span><span>Actual drop              Vd = K × I × 2L / CM_selected        Vd % = Vd / V × 100</span><span>Engine-space factor      60 °C 0.58 · 75 °C 0.75 · 80 °C 0.78 · 90 °C 0.82 · 105 °C 0.85 · 125 °C 0.89 · 200 °C 1.00</span><span>Bundling factor          3 conductors 0.70 · 4–6 0.60 · 7–24 0.50 · 25 or more 0.40</span></div>
+      <ul class="notes">
+        <li><b>Two checks, largest wins.</b> On 12 V and 24 V systems the voltage-drop check almost always governs once the run is more than a few feet. On 120/240 V circuits ampacity usually governs.</li>
+        <li><b>Length is one way.</b> The sheet doubles it for the out-and-back path. Measure along the cable route, not in a straight line.</li>
+        <li><b>Engine-space factor:</b> the reference page applies 0.58 to every insulation rating. That value belongs to 60 °C insulation only; this sheet uses the factor for the insulation selected, so 105 °C boat cable is reduced by 0.85.</li>
+        <li><b>Bundling</b> applies where conductors are bundled or sheathed together for more than 24 in (610 mm). ABYC applies it to AC and to DC circuits of 50 V and above; applying it to low-voltage DC as well is conservative.</li>
+        <li><b>Overcurrent protection:</b> rate the fuse or breaker to protect the conductor, normally no more than its corrected ampacity, and place it within 7 in (178 mm) of the source unless an exception applies.</li>
+        <li><b>Wire type:</b> use stranded, tinned copper boat cable (UL 1426, type BC-5W2 or similar). SAE-gauge automotive wire has up to 12 % less copper than the same AWG number; this sheet uses AWG circular-mil areas.</li>
+        <li><b>Sizes listed:</b> 3 AWG appears in the regulation's table but is rarely stocked as boat cable, so the schedule steps from 4 AWG to 2 AWG, as the reference page does.</li>
+        <li><b>Minimum size:</b> 16 AWG generally, 18 AWG inside a sheath or for short panel runs. Connections add drop that the formula does not count.</li>
+      </ul>
+      <div class="nb-head">References</div><div class="tblwrap"><table id="stdTbl"></table></div>
+    </section>
+  </article>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const fi=x=>Number.isFinite(x)?Math.round(x).toLocaleString('en-US'):'–';
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{$('toast').textContent=t;clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').textContent='',4000)};
+const num=id=>{const el=$(id);if(!el)return 0;const v=parseFloat(el.value);if(Number.isFinite(v))return v;const p=parseFloat(el.placeholder);return Number.isFinite(p)?p:0};
+const val=id=>{const el=$(id);return el?el.value:''};
+const setv=(id,v)=>{const el=$(id);if(el)el.value=v};
+const rnd=(x,d=2)=>{const k=Math.pow(10,d);return Math.round(x*k)/k};
+const DRAWS=[];
+function fig(id,fn){const s=$(id);const d=()=>{const W=s.clientWidth,H=s.clientHeight;if(W<10||H<10)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);try{s.innerHTML=fn(W,H,s)}catch(e){console.error(e)}};DRAWS.push(d);const ro=new ResizeObserver(d);ro.observe(s);return d}
+const redraw=()=>DRAWS.forEach(d=>d());
+const n1=v=>Number(v).toFixed(1);
+const T=(x,y,t,a='')=>`<text x="${n1(x)}" y="${n1(y)}" ${a}>${esc(t)}</text>`;
+const Ln=(x1,y1,x2,y2,a='')=>`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" ${a}/>`;
+const pts=p=>p.map(q=>n1(q[0])+','+n1(q[1])).join(' ');
+const Pg=(p,a='')=>`<polygon points="${pts(p)}" ${a}/>`;
+const Pl=(p,a='')=>`<polyline points="${pts(p)}" fill="none" ${a}/>`;
+const Rc=(x,y,w,h,a='')=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0,w))}" height="${n1(Math.max(0,h))}" ${a}/>`;
+const Ci=(x,y,r,a='')=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(Math.max(0,r))}" ${a}/>`;
+const Pa=(d,a='')=>`<path d="${d}" ${a}/>`;
+const tag=(x,y,t,anchor='middle')=>{const w=String(t).length*6.7+8;const x0=anchor==='middle'?x-w/2:anchor==='end'?x-w:x;return `<rect x="${n1(x0)}" y="${n1(y-11)}" width="${n1(w)}" height="15" rx="2" fill="var(--paper)" opacity=".92"/>`+T(anchor==='middle'?x:anchor==='end'?x-4:x+4,y,t,`class="dimt" text-anchor="${anchor}"`)};
+const arrowDefs=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-2)"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--copper)"/></marker><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--air)"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--hot)"/></marker></defs>`;
+const dimH=(x1,x2,y,t)=>Ln(x1,y,x2,y,'class="dim" marker-start="url(#ah)" marker-end="url(#ah)"')+Ln(x1,y-6,x1,y+6,'class="dim"')+Ln(x2,y-6,x2,y+6,'class="dim"')+tag((x1+x2)/2,y+4,t);
+const dimV=(x,y1,y2,t,anchor='middle')=>Ln(x,y1,x,y2,'class="dim" marker-start="url(#ah)" marker-end="url(#ah)"')+Ln(x-6,y1,x+6,y1,'class="dim"')+Ln(x-6,y2,x+6,y2,'class="dim"')+tag(anchor==='middle'?x:anchor==='end'?x-8:x+8,(y1+y2)/2+4,t,anchor);
+const hatch=(id,col,sp=7,ang=45,w=1)=>`<pattern id="${id}" patternUnits="userSpaceOnUse" width="${sp}" height="${sp}" patternTransform="rotate(${ang})"><line x1="0" y1="0" x2="0" y2="${sp}" stroke="${col}" stroke-width="${w}"/></pattern>`;
+const fmtT=v=>Math.abs(v)>=1000?Math.round(v).toLocaleString('en-US'):String(+v.toFixed(3));
+function ticks(a,b,n=5){const span=b-a;if(!(span>0))return[a];const st0=Math.pow(10,Math.floor(Math.log10(span/n)));const e=span/n/st0;const st=st0*(e>=5?10:e>=2?5:e>=1?2:1);const out=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9;v+=st)out.push(+v.toFixed(10));return out}
+function axes(W,H,o){const ml=o.ml??48,mr=o.mr??24,mt=o.mt??14,mb=o.mb??36;const X=x=>ml+(x-o.x0)/(o.x1-o.x0)*(W-ml-mr),Y=y=>H-mb-(y-o.y0)/(o.y1-o.y0)*(H-mt-mb);let s='';
+ ticks(o.x0,o.x1,o.nx||6).forEach(v=>{s+=Ln(X(v),mt,X(v),H-mb,'stroke="var(--rule)" stroke-width=".6"')+T(X(v),H-mb+14,fmtT(v),'text-anchor="middle" class="mono"')});
+ ticks(o.y0,o.y1,o.ny||5).forEach(v=>{s+=Ln(ml,Y(v),W-mr,Y(v),'stroke="var(--rule)" stroke-width=".6"')+T(ml-6,Y(v)+4,fmtT(v),'text-anchor="end" class="mono"')});
+ s+=Ln(ml,H-mb,W-mr,H-mb,'stroke="var(--ink)"')+Ln(ml,mt,ml,H-mb,'stroke="var(--ink)"');
+ if(o.xl)s+=T((ml+W-mr)/2,H-5,o.xl,'text-anchor="middle"');
+ if(o.yl)s+=`<text transform="translate(12,${n1((mt+H-mb)/2)}) rotate(-90)" text-anchor="middle">${esc(o.yl)}</text>`;
+ return{s,X,Y,xi:px=>o.x0+(px-ml)/(W-ml-mr)*(o.x1-o.x0),yi:py=>o.y0+(H-mb-py)/(H-mt-mb)*(o.y1-o.y0),ml,mr,mt,mb,W,H}}
+const curve=(ax,fn,a,b,n=60)=>{const p=[];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;const y=fn(x);if(Number.isFinite(y))p.push([ax.X(x),ax.Y(y)])}return p};
+function drag(id,fn){const s=$(id);let on=false;const p=e=>{const r=s.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ s.addEventListener('pointerdown',e=>{const q=p(e);if(fn(q[0],q[1],'down')===false)return;on=true;try{s.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ s.addEventListener('pointermove',e=>{if(!on)return;const q=p(e);fn(q[0],q[1],'move')});
+ const up=()=>{if(on){on=false;fn(0,0,'up')}};s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);s.style.touchAction='none';s.style.cursor='crosshair'}
+function calcTbl(id,rows){$(id).innerHTML=`<thead><tr><th>Item</th><th>Symbol</th><th class="n">Value</th><th>Unit</th><th>Basis</th></tr></thead><tbody>${rows.map(r=>typeof r==='string'?`<tr class="grp"><td colspan="5">${esc(r)}</td></tr>`:`<tr class="${r[5]||''}"><td>${esc(r[0])}</td><td class="sym">${esc(r[1]||'')}</td><td class="n">${esc(r[2])}</td><td>${esc(r[3]||'')}</td><td class="src">${esc(r[4]||'')}</td></tr>`).join('')}</tbody>`}
+function kpis(list){$('kpis').innerHTML=list.map(k=>`<div class="kpi"><span class="k">${esc(k[0])}</span><span class="v ${k[3]||''}">${esc(k[1])}</span><span class="s">${esc(k[2]||'')}</span></div>`).join('')}
+function flags(list){$('flags').innerHTML=list.map(l=>`<li class="${l[0]}">${esc(l[1])}</li>`).join('')}
+function setResult(state,desig,small,stamp){$('res').className='result'+(state==='bad'?' fail':state==='warn'?' warnr':'');$('desig').innerHTML=esc(desig)+(small?`<small>${esc(small)}</small>`:'');$('stamp').textContent=stamp||(state==='bad'?'FAIL':state==='warn'?'CHECK':'PASS')}
+function meter(id,rows){const mx=Math.max(1e-9,...rows.map(r=>r[1]));$(id).innerHTML=rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><span class="trk"><i style="width:${clamp(r[1]/mx*100,0,100).toFixed(1)}%;background:${r[3]||'var(--copper)'}"></i></span><span>${esc(r[2])}</span></div>`).join('')}
+const worst=list=>list.some(c=>c[0]==='bad')?'bad':list.some(c=>c[0]==='warn')?'warn':'ok';
+const chip=(c,t)=>`<span class="chip ${c}">${esc(t||(c==='ok'?'OK':c==='bad'?'FAIL':c==='warn'?'CHECK':'–'))}</span>`;
+let LAST=null;
+
+/* ---------- calculator ---------- */
+const FT=0.3048,KCU=10.75;
+const AWG=['18','16','14','12','10','8','6','4','2','1','1/0','2/0','3/0','4/0'];
+const CM=[1620,2580,4110,6530,10380,16510,26240,41740,66360,83690,105600,133100,167800,211600];
+const TR=[60,75,80,90,105,125,200];
+const AMP={60:[10,15,20,25,40,55,80,105,140,165,195,225,260,300],75:[10,15,20,25,40,65,95,125,170,195,230,265,310,360],80:[15,20,25,35,50,70,100,130,175,210,245,285,330,385],90:[20,25,30,40,55,70,100,135,180,210,245,285,330,385],105:[20,25,35,45,60,80,120,160,210,245,285,330,385,445],125:[25,30,40,50,70,90,125,170,225,265,305,355,410,475],200:[25,35,45,55,70,100,135,180,240,280,325,370,430,510]};
+const ENG={60:0.58,75:0.75,80:0.78,90:0.82,105:0.85,125:0.89,200:1};
+$('pick').innerHTML=`<option value="auto">Automatic — minimum size</option>`+AWG.map((a,i)=>`<option value="${i}">${a} AWG — ${(CM[i]*0.0005067).toFixed(CM[i]<20000?1:0)} mm²</option>`).join('');
+const nm=i=>i<0?'none':(AWG[i].includes('/')?AWG[i]:'#'+AWG[i])+' AWG';
+const APP={
+ key:'mar_abyc_e11_v1',disc:'Electrical',u:'imp',
+ ex:{amps:30,volt:'12',len:25,units:'imp',vd:'3',temp:'75',loc:'out',bund:'1',pick:'auto'},
+ std:[['ABYC E-11','AC and DC electrical systems on boats','Ampacity tables, voltage drop limits, bundling'],['33 CFR 183.425','Conductors: general (Table 5)','Allowable amperage and correction factors'],['UL 1426','Electrical cables for boats','Boat cable construction and temperature ratings'],['SAE J378 / J1127 / J1128','Marine and low-voltage wiring','SAE conductor sizes (smaller than AWG)'],['Reference page','calcspec.com — ABYC E-11 ampacity calculator','Inputs, outputs and formula']],
+ onField(id){if(id==='units'){const nu=val('units');if(nu!==this.u){setv('len',rnd(nu==='met'?num('len')*FT:num('len')/FT,3));this.u=nu}}},
+ init(){this.u=val('units')},reset(){this.u='imp'},
+ render(){
+  const met=val('units')==='met';document.querySelectorAll('[data-u="len"]').forEach(e=>e.textContent=met?'m':'ft');
+  const I=Math.max(0,num('amps')),V=parseFloat(val('volt'))||12,ac=V>=100,Lft=Math.max(0,met?num('len')/FT:num('len')),pct=parseFloat(val('vd'))||3,tr=parseInt(val('temp'))||105,eng=val('loc')==='in',fe=eng?ENG[tr]:1,fb=parseFloat(val('bund'))||1;
+  const E=V*pct/100,cmReq=E>0?KCU*I*2*Lft/E:0;
+  const rows=AWG.map((a,i)=>{const iz=AMP[tr][i]*fe*fb,vdV=KCU*I*2*Lft/CM[i],vdp=vdV/V*100,okA=iz>=I-1e-9,okV=vdp<=pct+1e-9;return{i,a,cm:CM[i],mm2:CM[i]*0.0005067,tab:AMP[tr][i],iz,vdV,vdp,okA,okV}});
+  const iV=rows.findIndex(r=>r.okV),iA=rows.findIndex(r=>r.okA),iMin=(iV<0||iA<0)?-1:Math.max(iV,iA);
+  const pk=val('pick'),auto=pk==='auto',iSel=auto?iMin:parseInt(pk),S=iSel>=0?rows[iSel]:null,gov=iV<0||iA<0?'none':iV>iA?'Voltage drop':iA>iV?'Ampacity':'Both';
+  LAST={I,V,ac,Lft,pct,tr,eng,fe,fb,E,cmReq,rows,iV,iA,iMin,iSel,S,auto,gov,met};
+  const C=[];let st='ok',stamp='PASS';
+  if(!(I>0&&Lft>0)){C.push(['bad','Enter the circuit current and one-way length.']);st='bad';stamp='INPUT'}
+  else if(!S){C.push(['bad',`No single conductor up to 4/0 AWG meets ${iV<0?'the voltage-drop limit':''}${iV<0&&iA<0?' or ':''}${iA<0?'the ampacity needed':''}. Use parallel conductors, a shorter run or a higher system voltage.`]);st='bad';stamp='NO SIZE'}
+  else{
+   if(S.okA)C.push(['ok',`Ampacity: ${nm(iSel)} carries ${f(S.iz,1)} A after correction (${S.tab} A × ${f(fe,2)} × ${f(fb,2)}), against a load of ${f(I,1)} A.`]);
+   else{C.push(['bad',`Ampacity: ${nm(iSel)} is good for only ${f(S.iz,1)} A after correction, less than the ${f(I,1)} A load. Minimum for ampacity is ${nm(iA)}.`]);st='bad';stamp='FAIL'}
+   if(S.okV)C.push(['ok',`Voltage drop: ${f(S.vdV,3)} V = ${f(S.vdp,2)} % on ${nm(iSel)}, within the ${pct} % limit (${f(pct-S.vdp,2)} points in hand).`]);
+   else{C.push([st==='bad'?'bad':'warn',`Voltage drop: ${f(S.vdV,2)} V = ${f(S.vdp,1)} % on ${nm(iSel)}, over the ${pct} % limit. Minimum for voltage drop is ${nm(iV)}.`]);if(st!=='bad'){st='bad';stamp='FAIL'}}
+   if(auto)C.push(['info',gov==='Both'?'Voltage drop and ampacity call for the same size.':`${gov} governs: voltage drop needs ${nm(iV)}, ampacity needs ${nm(iA)}.`]);
+   else if(st==='ok'&&iSel>iMin)C.push(['info',`${nm(iSel)} is larger than the minimum (${nm(iMin)}). That is acceptable and lowers the drop.`]);
+   if(eng&&tr<105)C.push(['warn',`Conductors in engine spaces should have insulation rated 105 °C or better; ${tr} °C wire is heavily derated there (× ${f(fe,2)}).`]);
+   if(S&&iSel<1)C.push(['warn','18 AWG is permitted only inside a sheath or for short panel wiring. Use 16 AWG or larger for a run on its own.']);
+   C.push(['info',`Protect the conductor with a fuse or breaker rated no more than ${f(S.iz,0)} A, and at least the ${f(I,0)} A load.`]);
+  }
+  $('resLbl').textContent=auto?'Minimum conductor':'Conductor evaluated';
+  setResult(st,S?`${nm(iSel)} copper`:'No size up to 4/0 AWG',S?`${fi(S.cm)} CM (${f(S.mm2,S.mm2<10?1:0)} mm²) · drop ${f(S.vdV,3)} V = ${f(S.vdp,2)} % · ampacity ${f(S.iz,0)} A · ${auto?gov.toLowerCase()+' governs':'picked by hand'}`:'',stamp);
+  kpis([['Minimum AWG',nm(iMin),gov==='none'?'':gov+' governs'],['Voltage-drop AWG',nm(iV),`needs ${fi(cmReq)} CM`],['Ampacity AWG',nm(iA),iA>=0?`${f(rows[iA].iz,0)} A corrected`:'over 4/0'],['Actual drop',S?`${f(S.vdV,3)} V`:'–',S?`${f(S.vdp,2)} % of ${V} V`:'',S&&!S.okV?'bad':''],['Voltage at the load',S?`${f(V-S.vdV,2)} V`:'–',`limit ${f(V-E,2)} V`],['Correction',`× ${f(fe*fb,2)}`,`engine ${f(fe,2)} · bundle ${f(fb,2)}`]]);
+  flags(C);
+  calcTbl('qTbl',['Circuit',['Circuit current','I',f(I,1),'A','continuous load'],['System voltage','V',String(V),ac?'V AC':'V DC',''],['One-way length','L',f(Lft,1),'ft',`${f(Lft*FT,2)} m · round trip ${f(2*Lft,1)} ft`],['Allowable drop','E',f(E,3),'V',`${pct} % of ${V} V`],'Voltage drop',
+   ['Circular mils required','CM',fi(cmReq),'CM',`10.75 × ${f(I,1)} × ${f(2*Lft,1)} / ${f(E,3)}`],['Voltage-drop size','',nm(iV),'',iV>=0?`${fi(CM[iV])} CM${iV>0?`; ${nm(iV-1)} (${fi(CM[iV-1])} CM) is too small`:''}`:'none up to 4/0','hl'],'Ampacity',
+   ['Insulation rating','',String(tr),'°C',''],['Engine-space factor','',f(fe,2),'–',eng?'inside engine space':'outside engine space'],['Bundling factor','',f(fb,2),'–',$('bund').selectedOptions[0].textContent.split(' — ')[0]+' conductors'],['Ampacity size','',nm(iA),'',iA>=0?`${AMP[tr][iA]} A × ${f(fe,2)} × ${f(fb,2)} = ${f(rows[iA].iz,1)} A ≥ ${f(I,1)} A`:'none up to 4/0','hl'],'Selection',
+   [auto?'Minimum conductor':'Conductor evaluated','',nm(iSel),'',auto?'larger of the two sizes':'picked by hand','hl'],...(S?[['Actual voltage drop','Vd',f(S.vdV,3),'V',`10.75 × ${f(I,1)} × ${f(2*Lft,1)} / ${fi(S.cm)}`],['Actual voltage drop','',f(S.vdp,2),'%',`limit ${pct} %`],['Voltage at the load','',f(V-S.vdV,2),'V',''],['Power lost in the cable','',f(S.vdV*I,1),'W','Vd × I']]:[])]);
+  $('aTbl').innerHTML=`<thead><tr><th>AWG</th><th class="n">Circular mils</th><th class="n">mm²</th><th class="n">Table A</th><th class="n">Corrected A</th><th>Ampacity</th><th class="n">Drop V</th><th class="n">Drop %</th><th>Voltage drop</th></tr></thead><tbody>${rows.map(r=>`<tr class="pick ${r.i===iSel?'hl':''}" data-i="${r.i}"><td class="mono">${r.a}${r.i===iMin?' ◄ min':''}</td><td class="n">${fi(r.cm)}</td><td class="n">${f(r.mm2,r.mm2<10?2:1)}</td><td class="n">${r.tab}</td><td class="n">${f(r.iz,1)}</td><td>${chip(r.okA?'ok':'bad')}</td><td class="n">${f(r.vdV,3)}</td><td class="n">${f(r.vdp,2)}</td><td>${chip(r.okV?'ok':'bad')}</td></tr>`).join('')}</tbody>`;
+  $('tTbl').innerHTML=`<thead><tr><th>AWG</th>${TR.map(t=>`<th class="n">${t} °C</th>`).join('')}</tr></thead><tbody>${AWG.map((a,i)=>`<tr class="${i===iSel?'hl':''}"><td class="mono">${a}</td>${TR.map(t=>`<td class="n" ${t===tr?'style="background:var(--sel);font-weight:600"':''}>${AMP[t][i]}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td>Engine-space factor</td>${TR.map(t=>`<td class="n">${ENG[t].toFixed(2)}</td>`).join('')}</tr></tbody>`;
+ },
+ summary(){const R=LAST,S=R.S;return [`${f(R.I,1)} A · ${R.V} V · ${f(R.Lft,1)} ft one way · ${R.pct} % drop · ${R.tr} °C ${R.eng?'in engine space':'outside engine space'} · bundle × ${R.fb}`,`Voltage-drop size ${nm(R.iV)} (needs ${fi(R.cmReq)} CM) · ampacity size ${nm(R.iA)}`,S?`${R.auto?'Minimum':'Evaluated'} ${nm(R.iSel)}: drop ${f(S.vdV,3)} V (${f(S.vdp,2)} %), corrected ampacity ${f(S.iz,0)} A`:'No size up to 4/0 AWG']}
+};
+$('aTbl').addEventListener('click',e=>{const tr=e.target.closest('[data-i]');if(!tr)return;setv('pick',tr.dataset.i);render()});
+const colOf=r=>!r.okA?'var(--bad)':!r.okV?'var(--warn)':'var(--ok)';
+let CG=null;
+fig('ckt',(W,H)=>{const R=LAST;if(!R)return'';const S=R.S,xs=58,xl=W-70,yt=64,yb=150,wd=S?clamp(Math.sqrt(S.cm)/40,2,11):3,col=S?colOf(S):'var(--ink-2)';
+  let o=arrowDefs;
+  if(R.eng)o+=Rc(xs+50,yt-34,xl-xs-100,yb-yt+68,'fill="var(--warn-bg)" stroke="var(--warn)" stroke-dasharray="5 4" rx="4"')+T(xs+58,yb+28,'engine space · 50 °C','style="fill:var(--warn)"');
+  o+=Ln(xs,yt,xl,yt,`stroke="${col}" stroke-width="${n1(wd)}" stroke-linecap="round"`)+Ln(xs,yb,xl,yb,`stroke="${col}" stroke-width="${n1(wd)}" stroke-linecap="round" opacity=".75"`);
+  if(R.I>0)o+=Ln(xs+20,yt,xl-20,yt,'stroke="var(--paper)" stroke-width="1.6" stroke-dasharray="6 8" class="flow"')+`<g transform="rotate(180 ${n1((xs+xl)/2)} ${yb})">`+Ln(xs+20,yb,xl-20,yb,'stroke="var(--paper)" stroke-width="1.6" stroke-dasharray="6 8" class="flow"')+`</g>`;
+  // source
+  o+=Rc(xs-34,yt-12,40,yb-yt+24,'fill="var(--field)" stroke="var(--ink)" rx="3"')+(R.ac?Pa(`M${xs-26},${(yt+yb)/2} q6,-12 12,0 t12,0`,'stroke="var(--ink)" fill="none" stroke-width="1.6"'):Ln(xs-24,(yt+yb)/2-8,xs-4,(yt+yb)/2-8,'stroke="var(--ink)" stroke-width="2"')+Ln(xs-19,(yt+yb)/2,xs-9,(yt+yb)/2,'stroke="var(--ink)" stroke-width="4"'))+T(xs-14,yt-18,`${R.V} V`,'text-anchor="middle" class="dimt"')+T(xs-14,yb+28,'source','text-anchor="middle"');
+  // load
+  o+=Rc(xl-6,yt-12,46,yb-yt+24,'fill="var(--field)" stroke="var(--ink)" rx="3"')+Ci(xl+17,(yt+yb)/2,12,'fill="none" stroke="var(--ink)" stroke-width="1.6"')+T(xl+17,(yt+yb)/2+4,'M','text-anchor="middle" class="dimt"')+T(xl+17,yt-18,S?`${f(R.V-S.vdV,2)} V`:'–','text-anchor="middle" class="dimt"'+(S&&!S.okV?' style="fill:var(--bad)"':''))+T(xl+17,yb+28,'load','text-anchor="middle"');
+  o+=tag((xs+xl)/2,yt-12,`${f(R.I,1)} A  →`)+tag((xs+xl)/2,yb+18,'←  return');
+  o+=dimH(xs+8,xl-8,(yt+yb)/2+4,`${R.met?f(R.Lft*FT,1)+' m':f(R.Lft,1)+' ft'} one way`);
+  if(S)o+=T((xs+xl)/2,yb+50,`${nm(R.iSel)} · drop ${f(S.vdV,3)} V (${f(S.vdp,2)} %) over ${f(2*R.Lft,0)} ft of copper`,'text-anchor="middle" class="lbl"'+(S.okV?'':' style="fill:var(--bad)"'));
+  if(R.fb<1){const n=R.fb===0.7?3:R.fb===0.6?5:R.fb===0.5?9:14,bx=xs+86,by=(yt+yb)/2-26;o+=`<g opacity=".9">`+Array.from({length:n},(_,k)=>Ci(bx+(k%5)*9,by+Math.floor(k/5)*9,4,`fill="${k===0?col:'var(--steel)'}" stroke="var(--paper)" stroke-width=".8"`)).join('')+`</g>`+T(bx-4,by-10,`bundle × ${R.fb.toFixed(2)}`,'')}
+  // cross-sections to scale
+  const y0=yb+76,rowH=H-y0-8,n=AWG.length,cw=(W-20)/n,rmax=Math.min(cw*0.46,rowH*0.34),k=rmax/Math.sqrt(CM[n-1]);CG={y0,cw};
+  o+=T(10,y0-6,'Conductor sizes to scale — click to evaluate','class="lbl"');
+  R.rows.forEach(r=>{const cx=10+cw*(r.i+0.5),cy=y0+rowH*0.42,rr=Math.max(1.5,k*Math.sqrt(r.cm));
+    o+=(r.i===R.iSel?Ci(cx,cy,rr+5,'fill="none" stroke="var(--copper)" stroke-width="2.2"'):'')+Ci(cx,cy,rr+1.6,`fill="${colOf(r)}" opacity=".9"`)+Ci(cx,cy,rr,'fill="var(--deck)" stroke="var(--hull-2)" stroke-width=".5"')+T(cx,y0+rowH-4,r.a,`text-anchor="middle" class="mono" ${r.i===R.iSel?'style="fill:var(--copper);font-weight:700"':''}`)});
+  return o});
+$('ckt').addEventListener('click',e=>{if(!CG)return;const r=$('ckt').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(y<CG.y0-4)return;const i=clamp(Math.floor((x-10)/CG.cw),0,AWG.length-1);setv('pick',String(i));render()});
+let BG=null;
+fig('bars',(W,H)=>{const R=LAST;if(!R)return'';const ml=40,mr=10,n=AWG.length,bw=(W-ml-mr)/n,h1=[26,H*0.46],h2=[H*0.56,H-30];BG={ml,bw};
+  const vmax=R.pct*3,Y1=v=>h1[1]-(h1[1]-h1[0])*clamp(v,0,vmax)/vmax,amax=Math.max(R.I*1.6,...R.rows.slice(0,10).map(r=>r.iz))||1,Y2=v=>h2[1]-(h2[1]-h2[0])*clamp(v,0,amax)/amax;
+  let o=T(ml,14,'Voltage drop (%)','class="lbl"')+T(ml,h2[0]-10,'Corrected ampacity (A)','class="lbl"');
+  ticks(0,vmax,3).forEach(v=>{o+=Ln(ml,Y1(v),W-mr,Y1(v),'stroke="var(--rule)" stroke-width=".6"')+T(ml-5,Y1(v)+4,fmtT(v),'text-anchor="end" class="mono"')});
+  ticks(0,amax,3).forEach(v=>{o+=Ln(ml,Y2(v),W-mr,Y2(v),'stroke="var(--rule)" stroke-width=".6"')+T(ml-5,Y2(v)+4,fmtT(v),'text-anchor="end" class="mono"')});
+  R.rows.forEach(r=>{const x=ml+bw*r.i+bw*0.14,w=bw*0.72,sel=r.i===R.iSel;
+    if(sel)o+=Rc(ml+bw*r.i,h1[0]-6,bw,h2[1]-h1[0]+10,'fill="var(--sel)"');
+    o+=Rc(x,Y1(r.vdp),w,h1[1]-Y1(r.vdp),`fill="${r.okV?'var(--copper)':'var(--warn)'}" opacity="${r.okV?1:.55}"`)+(r.vdp>vmax?T(x+w/2,h1[0]-1,'↑','text-anchor="middle"'):'');
+    o+=Rc(x,Y2(r.iz),w,h2[1]-Y2(r.iz),`fill="${r.okA?'var(--steel)':'var(--bad)'}" opacity="${r.okA?1:.55}"`)+(r.iz>amax?T(x+w/2,h2[0]+9,'↑','text-anchor="middle"'):'');
+    o+=T(x+w/2,H-12,r.a,`text-anchor="middle" class="mono" style="font-size:${bw<26?9:10.5}px${sel?';fill:var(--copper);font-weight:700':''}"`)});
+  o+=Ln(ml,Y1(R.pct),W-mr,Y1(R.pct),'stroke="var(--bad)" stroke-width="1.4" stroke-dasharray="6 3"')+tag(W-mr-2,Y1(R.pct)-5,`limit ${R.pct} %`,'end');
+  o+=Ln(ml,Y2(R.I),W-mr,Y2(R.I),'stroke="var(--bad)" stroke-width="1.4" stroke-dasharray="6 3"')+tag(ml+4,Y2(R.I)-5,`load ${f(R.I,0)} A`,'start');
+  o+=Ln(ml,h1[1],W-mr,h1[1],'stroke="var(--ink)"')+Ln(ml,h2[1],W-mr,h2[1],'stroke="var(--ink)"');
+  return o});
+$('bars').addEventListener('click',e=>{if(!BG)return;const r=$('bars').getBoundingClientRect(),i=Math.floor((e.clientX-r.left-BG.ml)/BG.bw);if(i>=0&&i<AWG.length){setv('pick',String(i));render()}});
+$('bars').style.cursor='pointer';$('ckt').style.cursor='pointer';
+/* ---------- shared sheet behaviour ---------- */
+const TBF=['t_co','t_proj','t_doc','t_rev','t_date','t_status','t_prep','t_chk','t_appr','t_disc'];
+const today=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
+const TBD={t_co:'',t_rev:'0',t_date:today,t_status:'For review',t_disc:APP.disc||'Marine'};
+const IDS=Object.keys(APP.ex);
+function save(){const o=store.get(APP.key)||{};[...TBF,...IDS].forEach(id=>{const el=$(id);if(el)o[id]=el.value});if(APP.getState)o.state=APP.getState();store.set(APP.key,o)}
+function load(){const o=store.get(APP.key)||{};if(o.t_co===String.fromCharCode(83,65,83,69,67))o.t_co='';TBF.forEach(id=>{$(id).value=o[id]!=null?o[id]:(TBD[id]||'')});IDS.forEach(id=>{const el=$(id);if(!el)return;el.value=o[id]!=null?o[id]:APP.ex[id];if(el.tagName==='SELECT'&&el.selectedIndex<0)el.value=APP.ex[id]});if(o.logo){$('logo').src=o.logo;$('logo').hidden=false;$('lgRm').hidden=false}if(APP.setState)APP.setState(o.state)}
+function applyWhen(){document.querySelectorAll('[data-when]').forEach(el=>{const [k,v]=el.dataset.when.split(':');el.hidden=!v.split(',').includes(val(k))})}
+function syncCtl(){document.querySelectorAll('[data-set]').forEach(b=>{const [k,v]=b.dataset.set.split(':');b.setAttribute('aria-pressed',String(val(k)===v||(parseFloat(val(k))===parseFloat(v)&&!isNaN(parseFloat(v)))))});document.querySelectorAll('[data-bind]').forEach(r=>{if(document.activeElement!==r)r.value=val(r.dataset.bind)})}
+function footer(){$('footDoc').textContent=[val('t_doc'),val('t_rev')&&('Rev '+val('t_rev')),val('t_date')].filter(Boolean).join(' · ')}
+function render(){applyWhen();try{APP.render()}catch(e){console.error(e)}syncCtl();redraw();save();footer()}
+const onEdit=e=>{const el=e.target;if(el.closest('[data-row]')||el.dataset.bind)return;if(IDS.includes(el.id)){if(APP.onField)APP.onField(el.id);render()}else if(TBF.includes(el.id)){save();footer()}};
+document.querySelector('.sheet').addEventListener('input',onEdit);
+document.querySelector('.sheet').addEventListener('change',e=>{if(e.target.tagName==='SELECT')onEdit(e)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;const [k,v]=b.dataset.set.split(':');$(k).value=v;if(APP.onField)APP.onField(k);render()});
+document.querySelectorAll('[data-bind]').forEach(r=>r.addEventListener('input',()=>{$(r.dataset.bind).value=r.value;if(APP.onField)APP.onField(r.dataset.bind);render()}));
+$('btnReset').addEventListener('click',()=>{IDS.forEach(id=>{$(id).value=APP.ex[id]});if(APP.reset)APP.reset();render();toast('Example restored. Title block kept.')});
+$('btnPdf').addEventListener('click',()=>{toast('Opening the print dialog — choose “Save as PDF”. If nothing opens, download the HTML file and print it from your browser.');try{window.print()}catch(e){}});
+$('btnCopy').addEventListener('click',async()=>{const head=`${document.querySelector('h1').textContent} — ${val('t_proj')} ${val('t_doc')} Rev ${val('t_rev')}`.replace(/\s+/g,' ').trim();let lines=[];try{lines=APP.summary()}catch(e){}
+  try{await navigator.clipboard.writeText([head,...lines].join('\n'));toast('Summary copied.')}catch(e){toast('Copy was blocked by the browser.')}});
+$('lgUp').addEventListener('click',()=>$('lgFile').click());
+$('lgFile').addEventListener('change',e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{$('logo').src=rd.result;$('logo').hidden=false;$('lgRm').hidden=false;const o=store.get(APP.key)||{};store.set(APP.key,{...o,logo:rd.result})};rd.readAsDataURL(fl)});
+$('lgRm').addEventListener('click',()=>{$('logo').hidden=true;$('logo').removeAttribute('src');$('lgRm').hidden=true;const o=store.get(APP.key)||{};delete o.logo;store.set(APP.key,o)});
+const setTheme=m=>{if(m==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',m);document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===m)));try{localStorage.setItem('marine_calc_theme',m)}catch(e){};setTimeout(redraw,30)};
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeSet)));
+try{const tm=localStorage.getItem('marine_calc_theme');if(tm)setTheme(tm)}catch(e){}
+if(APP.std)$('stdTbl').innerHTML=`<thead><tr><th>Reference</th><th>Title</th><th>Used for</th></tr></thead><tbody>${APP.std.map(s=>`<tr><td class="sym">${esc(s[0])}</td><td>${esc(s[1])}</td><td class="src">${esc(s[2])}</td></tr>`).join('')}</tbody>`;
+load();if(APP.init)APP.init();render();
+window.addEventListener('beforeprint',redraw);
+
+}
+</script>
+<script id="iph-naval-marine-integration">
+(function(){
+ try{document.documentElement.dataset.theme=parent.document.documentElement.dataset.theme||'light';}catch(e){}
+ const logo=document.querySelector('.tb-co img.logo');
+ if(logo&&!logo.getAttribute('src')){logo.src='../assets/4.png';logo.alt='InhinyeroPH';logo.hidden=false;}
+ document.querySelectorAll('.bar-left a[href="index.html"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+   event.preventDefault();
+   try{parent.location.hash='calculators';}catch(e){location.hash='calculators';}
+  });
+ });
+})();
+</script>
+</body>
+</html>

@@ -2128,7 +2128,7 @@ PAGE_PATCHES += [
     # button go), one "All Discussions", the thread list (not a second "Featured discussions" list), and one
     # contributors-by-country panel.
     ("pages/forums.html", "</body>", _dedupe_script(
-        ["#center .tools .tool-row > button.btn-primary", "button.btn.fab", "#refForumViews > button:first-child"],
+        ["#center .tools .tool-row > button.btn-primary", "button.btn.fab"],
         [["#right .card.widget", "h3", "Featured discussions"], ["#right .card.widget", "h3", "Engineering knowledge becomes"],
          ["details.ref-community-extra", "summary", "Where contributing members work"]]) + "</body>"),
 ]
@@ -3134,40 +3134,6 @@ PAGE_PATCHES += [
      "</style></head>"),
 ]
 
-# Engineering Tools: the first tools are retired (split.py, RETIRE_OLD_TOOLS) while the upgraded tools are built.
-# The page keeps its heading and shows "New tools coming soon" in place of the directory, search and filters.
-MAIN_PATCHES += [
-    ('<span class="sc35-total" id="sc35Total" aria-live="polite">333 calculators</span>\n    </header>',
-     # The count stays in the page (hidden): the page script still writes to it.
-     '<span class="sc35-total" id="sc35Total" aria-live="polite" hidden></span>\n    </header>\n    <section class="iph-tools-soon" aria-labelledby="iphToolsSoonTitle">'
-     '<span class="iph-tools-soon-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-     '<rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M16 14.5v3.5M8 18h.01M12 18h.01"/></svg></span>'
-     '<h2 id="iphToolsSoonTitle">New tools coming soon</h2>'
-     '<p>We are rebuilding InhinyeroPH Engineering Tools from the ground up: upgraded calculators with clear step-by-step results, '
-     'the latest codes and standards, and reports you can save and print. They will open here discipline by discipline.</p>'
-     '<p class="iph-tools-soon-sub">New tools will be announced in the Feed.</p>'
-     '<div class="iph-tools-soon-acts"><a class="iph-tools-soon-btn primary" href="#engineeringkit">Open the Tool Kit</a>'
-     '<a class="iph-tools-soon-btn" href="#top">Go to the Feed</a></div></section>'),
-    ('</head>', '<style id="iph-tools-soon">'
-     # In the site's "iph-reference-priority" layer: its own !important rules there (the toolbar is display:grid)
-     # beat any rule outside the layer, whatever the selector.
-     '@layer iph-reference-priority{html body #calculators .sc35-shell>:not(.iph-std-back):not(.sc35-breadcrumb):not(.sc35-heading):not(.iph-tools-soon){display:none!important}}'
-     'html body #calculators .sc35-shell>:not(.iph-std-back):not(.sc35-breadcrumb):not(.sc35-heading):not(.iph-tools-soon){display:none!important}'
-     'html body #calculators .sc35-total{display:none!important}'
-     '#calculators .iph-tools-soon{grid-column:1/-1;justify-self:center;box-sizing:border-box;width:min(640px,100%);margin:8px auto 24px;padding:40px 28px 34px;background:#fff;border:1px solid #e8e8ed;border-radius:20px;text-align:center;'
-     'box-shadow:0 1px 2px rgba(29,29,31,.04)}'
-     '#calculators .iph-tools-soon-ico{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#eef4ff;color:#0071e3;margin-bottom:14px}'
-     '#calculators .iph-tools-soon-ico svg{width:28px;height:28px}'
-     '#calculators .iph-tools-soon h2{margin:0 0 8px;font-size:22px;font-weight:700;letter-spacing:-.01em;color:#1d1d1f}'
-     '#calculators .iph-tools-soon p{margin:0 auto;max-width:520px;font-size:14.5px;line-height:1.6;color:#515154}'
-     '#calculators .iph-tools-soon .iph-tools-soon-sub{margin-top:8px;font-size:13px;color:#6e6e73}'
-     '#calculators .iph-tools-soon-acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}'
-     'html body #calculators a.iph-tools-soon-btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(134,134,139,.45);'
-     'background:#fff;color:#1d1d1f;font:600 13px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-decoration:none}'
-     'html body #calculators a.iph-tools-soon-btn.primary{background:#0071e3;border-color:#0071e3;color:#fff}'
-     '</style></head>'),
-]
-
 # ---------------- Plans (subscriptions, src/worker.js "subscriptions"): /plans is a page frame under the site header, like
 # the Privacy Policy. The frame shows /pricing (build/static/pricing.html), which moves there when a signed-in member
 # opens it alone; signed out it stays a stand-alone page. PayMongo's checkout comes back to /plans?paid=1.
@@ -3176,4 +3142,46 @@ PATCHES += [
     ("31", "name==='email-notifications'?'Email notifications':", "name==='email-notifications'?'Email notifications':name==='plans'?'Plans':"),
     ("31", "else if(name==='email-notifications')frame.src='/email-settings';",
      "else if(name==='email-notifications')frame.src='/email-settings';else if(name==='plans')frame.src='/pricing';"),
+]
+
+# ---------------- Forum: no view list (Latest, Unanswered, Answered, Trending, Following, Saved, My Questions) at the
+# top of the left sidebar. The topic groups and categories stay; answer status and sort are still in the filters.
+PATCHES += [
+    ("32", "  let views=document.getElementById('refForumViews');\n"
+           "  if(!views){views=document.createElement('div');views.id='refForumViews';views.className='ref-forum-views';$('#left').prepend(views);}\n"
+           "  views.innerHTML=VIEWS.map(([key,label,i])=>'<button type=\"button\" data-view=\"'+key+'\" aria-current=\"'+String(F.view===key&&!openId)+'\">'+icon(i)+label+'</button>').join('');\n",
+     ""),
+]
+
+# ---------------- Engineering Tools from the Master Catalog (build/split.py, new_tools): every tool keeps the sheet's
+# discipline and category, carries a tag for the plan it needs, and opens only for a member whose plan includes it.
+# Otherwise the page offers the Plans page. The Worker checks the plan again when the tool page is downloaded
+# (src/worker.js, serveToolPage), so the check here is only for a clear message.
+_TOOL_ACCESS = r"""function iphToolAccess(tool){
+  fetch('/api/billing/access?tool='+encodeURIComponent(tool.id),{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(d=>{
+    if(d&&d.allowed){window.__iphToolOk.add(tool.id);showStandaloneSizeCalc(tool);return}
+    returnStandaloneToDirectory();
+    const need=(d&&d.needName)||({professional:'Professional',professional_plus:'Professional Plus'})[tool.plan]||'a paid';
+    const msg=tool.name+' is included in the '+need+' plan. Upgrade your plan to open it.',D=window.IPH_DIALOG;
+    const go=y=>{if(y)location.hash='#plans'};
+    if(D)D.confirm(msg,{title:'Upgrade to open this tool',ok:'See plans',cancel:'Not now'}).then(go);else go(confirm(msg));
+  },()=>{returnStandaloneToDirectory();const D=window.IPH_DIALOG;D?D.alert('This tool could not open. Check your connection and try again.'):alert('This tool could not open.')});
+}
+function showStandaloneSizeCalc(tool){if(!window.IPH_TOOLS_LIVE)"""
+PATCHES += [
+    ("31", "function sc35Classify(t){", "function sc35Classify(t){if(t.plan)return [t.discipline,t.categoryName];"),
+    ("31", """(t.standard?'<span class="sc35-standard" title="'+safe(t.standard)+'">'+safe(t.standard)+'</span>':'')+""",
+     """(t.plan&&t.plan!=='free'?'<span class="iph-plan-tag is-'+t.plan+'" title="Included in the '+(t.plan==='professional'?'Professional':'Professional Plus')+' plan">'+(t.plan==='professional'?'Professional':'Professional Plus')+'</span>':'')+"""
+     """(t.standard?'<span class="sc35-standard" title="'+safe(t.standard)+'">'+safe(t.standard)+'</span>':'')+"""),
+    ("31", "function showStandaloneSizeCalc(tool){if(!window.IPH_TOOLS_LIVE)", _TOOL_ACCESS),
+    ("31", "if(!IPH_TOOLS_LIVE.has(tool.id)&&!window.IPH_TOOLS_PREVIEW){returnStandaloneToDirectory();return}",
+     "if(!IPH_TOOLS_LIVE.has(tool.id)&&!window.IPH_TOOLS_PREVIEW){returnStandaloneToDirectory();return}"
+     "if(tool.plan&&tool.plan!=='free'&&!(window.__iphToolOk||(window.__iphToolOk=new Set())).has(tool.id)){iphToolAccess(tool);return}"),
+]
+MAIN_PATCHES += [
+    ('</head>', '<style id="iph-tool-plan-tags">'
+     '#calculators .iph-plan-tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11px;'
+     'font-weight:650;letter-spacing:.01em;white-space:nowrap;flex:none;background:#e8f2ff;color:#0058b0}'
+     '#calculators .iph-plan-tag.is-professional_plus{background:#f1e9ff;color:#6a32c9}'
+     '</style></head>'),
 ]
