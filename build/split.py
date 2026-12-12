@@ -89,6 +89,11 @@ CALLER_PATCH_MAIN = (
 )
 
 
+def _ver(name):
+    """Short content hash for a static file's ?v= so a changed file is never served from an old cache."""
+    return h((HERE / "static" / name).read_bytes())[:10]
+
+
 def h(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()[:16]
 
@@ -283,8 +288,8 @@ def main(src, out):
     # login page to visitors who are not signed in.
     html = replace_once(html, "<head>", '<head><script src="/route.js"></script><script src="/dialog.js"></script><script src="/gate.js"></script>', "index.html")
     # Web app manifest (static/manifest.webmanifest): lets members add the site to the Home Screen, which iPhone and
-    # iPad need before web push alerts work there.
-    html = replace_once(html, "</head>", '<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InhinyeroPH"></head>', "index.html")
+    # iPad need before web push alerts work there. app.js (static/app.js) offers the install and registers sw.js.
+    html = replace_once(html, "</head>", '<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InhinyeroPH"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#ffffff"><script src="/app.js?v=' + _ver("app.js") + '" defer></script></head>', "index.html")
 
     # Large inline images in markup/CSS become cacheable files. Images held in JavaScript string
     # constants stay inline, since code may draw them onto a canvas or into a PDF.

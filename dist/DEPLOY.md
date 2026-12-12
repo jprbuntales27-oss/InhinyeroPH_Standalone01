@@ -499,3 +499,10 @@ the same plan adds time to the end; a different plan starts today and the time l
 `canUseTool(user, toolId)` in `src/worker.js` does the same check on the server. Admins can open every tool.
 
 Local test: `PAYMONGO_API_URL` in `.dev.vars` points the Worker at a stand-in for PayMongo's API.
+
+## Installed app (mobile plan, Phase 1; no database change)
+InhinyeroPH installs from the site itself, with no app store. Deploy as usual (`npm.cmd run build`, `npx.cmd wrangler deploy`).
+- `build/static/app.js` (loaded in `<head>` by `split.py`): registers `/sw.js` on every visit, not only when alerts are on. Signed-in members see a **Get the InhinyeroPH app** card from their second visit on: Android/Chrome/Edge get the browser's install prompt; iPhone/iPad get a Share → Add to Home Screen guide; Facebook, Messenger, Instagram and other in-app browsers get "open in your browser first", since they cannot install. **Not now** hides it for 14 days (`localStorage` `iph_app_install`). Me menu → **Install the app** does the same at any time. Home-screen shortcut `/?app=messages` opens Messages.
+- `build/static/sw.js`: page loads go to the network (with navigation preload); with no connection they show `build/static/offline.html`. Files under `/assets/`, `/pages/` and `/vendor/` (content-addressed) are kept in the `iph-files-v1` cache (at most 400) so the app opens fast on mobile data. `/api/` is never cached. Change `SHELL` when `offline.html` or its icon changes. Cloudflare redirects `/offline.html` to `/offline`, so the worker stores a plain copy: a redirected response cannot be shown as a page.
+- `manifest.webmanifest`: adds maskable icons (`icon-maskable-192.png`, `icon-maskable-512.png`, the logo padded into Android's safe zone) and long-press shortcuts (Messages, Forum, Community, Board Exam).
+- App icon badge: `connect.js` (`setTitle`) puts the unread notification + message count on the installed app's icon; `sw.js` sets a dot when a push arrives while the app is closed.

@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Shown by the service worker (sw.js) when a page is opened with no internet connection. Kept in the
+     service worker's cache, together with /icon-192.png, so it needs nothing from the network. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>You're offline · InhinyeroPH</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background: #f5f5f7;
+    color: #1d1d1f; font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 360px; text-align: center; background: #fff; border: 1px solid #e8e8ed; border-radius: 18px; padding: 32px 24px; }
+  img { width: 72px; height: 72px; border-radius: 16px; }
+  h1 { font-size: 20px; margin: 16px 0 6px; }
+  p { margin: 0 0 20px; color: #6e6e73; }
+  button { font: inherit; font-weight: 600; color: #fff; background: #0071e3; border: 0; border-radius: 999px; padding: 10px 22px; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #0071e3; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icon-192.png" alt="InhinyeroPH">
+  <h1>You're offline</h1>
+  <p>InhinyeroPH needs an internet connection. Check your Wi-Fi or mobile data, then try again.</p>
+  <button type="button" id="retry">Try again</button>
+</main>
+<script>
+  document.getElementById('retry').onclick = () => location.reload();
+  // Back online: open the page that was asked for.
+  addEventListener('online', () => location.reload());
+</script>
+</body>
+</html>

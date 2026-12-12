@@ -373,6 +373,9 @@
     const n = N.unseen + Math.max(0, L.dm);
     const base = document.title.replace(/^\(\d+\+?\)\s*/, ''); // pages may change the title; keep theirs
     document.title = n ? `(${n > 99 ? '99+' : n}) ${base}` : base;
+    // The installed app's icon shows the same count (Android, iPhone Home Screen app, desktop); sw.js sets a dot
+    // when a push alert arrives while the app is closed.
+    try { if ('setAppBadge' in navigator) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); } catch (_) {}
   }
 
   async function live(now) {

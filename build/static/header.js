@@ -22,7 +22,8 @@
     bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
     camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
-    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',   // the "Menu" button: three lines
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    app: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/>',   // Install the app (app.js)   // the "Menu" button: three lines
     grid: '<rect x="3" y="3" width="4" height="4" rx=".5"/><rect x="10" y="3" width="4" height="4" rx=".5"/><rect x="17" y="3" width="4" height="4" rx=".5"/><rect x="3" y="10" width="4" height="4" rx=".5"/><rect x="10" y="10" width="4" height="4" rx=".5"/><rect x="17" y="10" width="4" height="4" rx=".5"/><rect x="3" y="17" width="4" height="4" rx=".5"/><rect x="10" y="17" width="4" height="4" rx=".5"/><rect x="17" y="17" width="4" height="4" rx=".5"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     chev: '<path d="m6 9 6 6 6-6"/>',
@@ -150,12 +151,14 @@
          <a href="#email-notifications">${ico('bell')}<span>Email notifications</span></a>
          <button type="button" data-hact="saved">${ico('save')}<span>Saved posts</span></button>
          ${u.role === 'admin' || u.role === 'moderator' ? `<a href="#moderation">${ico('wrench')}<span>${u.role === 'admin' ? 'Admin and moderation' : 'Moderation'}</span></a>` : ''}
+         ${window.IPH_APP && window.IPH_APP.canInstall() ? `<button type="button" data-hact="install">${ico('app')}<span>Install the app</span></button>` : ''}
          <div class="sep"></div><button type="button" data-hact="signout">${ico('out')}<span>Sign out</span></button>`
       : `<h2>Your account</h2><button type="button" data-hact="signin">${ico('in')}<span>Sign in</span></button>
          <a href="#members-register">${ico('plus')}<span>Register</span></a>`;
   }
   renderMe();
   if (A) { A.onChange(renderMe); if (A.ready) A.ready.then(renderMe, renderMe); }
+  document.addEventListener('iph:app', renderMe); // app.js: whether "Install the app" can be offered changed
 
   // ---------------------------------------------------------------- menus
   function closeMenus(except) {
@@ -180,6 +183,7 @@
     browse: () => document.getElementById('browseTab')?.click(),
     signin: () => { const b = document.getElementById('loginButton'); if (b) b.click(); else location.hash = '#members-login'; },
     signout: () => A && A.logout().catch(e => alert(e.message)),
+    install: () => window.IPH_APP && window.IPH_APP.install(),
     saved: () => {
       if (location.hash && location.hash !== '#top') document.querySelector('.iphh-brand').click();
       document.dispatchEvent(new CustomEvent('iph:feed-tab', { detail: 'saved' }));
