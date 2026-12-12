@@ -726,7 +726,7 @@
     flashNote('Copied');
   }
   function flashNote(text) {
-    const n = document.createElement('div'); n.className = 'ims-flash'; n.setAttribute('role', 'status'); n.textContent = text;
+    const n = document.createElement('div'); n.className = 'ims-toastnote'; n.setAttribute('role', 'status'); n.textContent = text;
     panel.appendChild(n); setTimeout(() => n.remove(), 1400);
   }
   lpEl.addEventListener('click', e => {
