@@ -257,7 +257,23 @@ dialog.iphf-lightbox img { max-width: 100%; max-height: calc(100vh - 140px); obj
 .iphf-lb-x:hover { background: rgba(255, 255, 255, .26); }
 
 /* Reactions: Like, Appreciate, Support, Love, Brilliant, Eureka!, Smile (icons in /badges/react-*.png) */
-.iphf-rsum { display: inline-flex; align-items: center; gap: 6px; cursor: default; }
+.iphf-rsum { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.iphf-rsum:hover .iphf-rwho { text-decoration: underline; }
+.iphf-rwho { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iphf-rxdlg { width: min(460px, calc(100% - 28px)); }
+.iphf-rxtabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid #e8e8ed; margin: -4px 0 8px; }
+.iphf-rxtabs button { display: inline-flex; align-items: center; gap: 5px; padding: 8px 10px; border: 0; border-bottom: 3px solid transparent; background: none; font: 600 14px/1 inherit; font-family: inherit; color: #6e6e73; cursor: pointer; }
+.iphf-rxtabs button[aria-selected="true"] { color: #0071e3; border-bottom-color: #0071e3; }
+.iphf-rxlist { list-style: none; margin: 0; padding: 0; max-height: 60vh; overflow: auto; }
+.iphf-rxlist li { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+.iphf-rxav { position: relative; flex: none; }
+.iphf-rxbadge { position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #fff; }
+.iphf-rxname { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.iphf-rxname b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iphf-rxtop { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.iphf-rxtop .iphf-badge { flex: none; }
+.iphf-rxname .iphf-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iphf-rxlist .iphf-btn { flex: none; padding: 5px 12px; font-size: 13px; }
 .iphf-remo { display: inline-flex; }
 .iphf-rsm { width: 20px; height: 20px; margin-left: -5px; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; background: #fff; }
 .iphf-rsm:first-child { margin-left: 0; }
@@ -410,3 +426,10 @@ img.iphf-rcsm{width:16px;height:16px;vertical-align:-3px;margin-right:2px}
 :where(.iphf-postmodal) :is(h1,h2,h3,p){margin:0}
 .iphf-postmodal :is(button,a,input,textarea,select):focus-visible{outline:3px solid rgba(0,113,227,.35);outline-offset:2px}
 .iphf-postmodal .iphf-dhead button{font-size:22px;line-height:1;padding:2px 8px}
+
+/* Engineering news card (RSS) under Trending now. */
+a.iphf-news { color: inherit; text-decoration: none; }
+a.iphf-news em { color: #c2410c; }
+.iphf-newsfrom { margin: 8px 4px 0; font-size: 11.5px; color: var(--f-muted); }
+.iphf-newsfrom a { color: var(--f-muted); }
+.iphf-newsfrom a:hover { color: var(--f-blue); }

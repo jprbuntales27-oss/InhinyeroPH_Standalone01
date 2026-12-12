@@ -306,6 +306,7 @@ async function route(req, env, ctx, url) {
   if (path === '/api/members/summary' && method === 'GET') return membersSummary(req, env);
   if (path.startsWith('/api/members/') && method === 'GET') return memberOne(req, env, decodeURIComponent(path.slice(13)));
   if (path === '/api/search' && method === 'GET') return siteSearch(req, env, url);
+  if (path === '/api/news' && method === 'GET') return engineeringNews(env);
   if (path === '/api/admin/users' && method === 'GET') return adminUsers(req, env);
   if (path === '/api/admin/stats' && method === 'GET') return adminStats(req, env);
   if (path === '/api/admin/content' && method === 'GET') return adminContent(req, env, url);
@@ -661,6 +662,84 @@ async function memberSuggestions(env, me) {
     r.sort((a, b) => b[0] - a[0]);
     return { ...m, score: r.reduce((n, x) => n + x[0], 0), why: r.slice(0, 2).map(x => x[1]).join(' · ') };
   }).filter(m => m.score > 0).sort((a, b) => b.score - a.score || (b.online - a.online)).slice(0, 8);
+}
+
+// ---- Engineering news (the RSS card on the Feed's right panel, under Trending now).
+// Power Philippines has an RSS feed. Daily Tribune has no feed for a topic, so its Engineering page is read: the page
+// lists its stories (title and link) in its schema.org data. Manila Bulletin's tag page is behind a bot check and every
+// /rss/... address there gives its general news feed, so that feed is read and only engineering stories are kept.
+// Each source is kept for 30 minutes; if a source fails or has no engineering story now, its last good list (up to a
+// week old) is used.
+const NEWS_SOURCES = [
+  { id: 'power', name: 'Power Philippines', home: 'https://powerphilippines.com/', url: 'https://powerphilippines.com/feed/', kind: 'rss' },
+  { id: 'tribune', name: 'Daily Tribune', home: 'https://tribune.net.ph/topic/engineering', url: 'https://tribune.net.ph/topic/engineering', kind: 'ldjson' },
+  { id: 'mb', name: 'Manila Bulletin', home: 'https://mb.com.ph/tag/-engineering', url: 'https://mb.com.ph/rss/tag/-engineering', kind: 'rss',
+    only: /\bengineer(s|ed|ing)?\b|\bDPWH\b|infrastructure|\bbridges?\b|flood control|power (plant|supply|rates?|grid)|\bgrid\b|\bNGCP\b|Meralco|\benergy\b|renewable|\bsolar\b|\bconstruction\b|\brailway\b|\bexpressway\b|\bdam\b|board exam|\bPRC\b/i },
+];
+const NEWS_PER_SOURCE = 5, NEWS_SHOWN = 10;
+function newsText(x) {
+  return String(x || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]*>/g, ' ')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&(quot|apos|lt|gt|nbsp|amp);/g, (_, e) => ({ quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ', amp: '&' })[e])
+    .replace(/\uFFFD/g, '’').replace(/\s+/g, ' ').trim();
+}
+const newsLink = (u, host) => { try { const x = new URL(u); return x.protocol === 'https:' && x.hostname.endsWith(host) ? x.href : ''; } catch (_) { return ''; } };
+function newsParse(src, body) {
+  const host = new URL(src.home).hostname.replace(/^www\./, '');
+  const out = [];
+  if (src.kind === 'rss') {
+    for (const m of body.matchAll(/<item\b[\s\S]*?<\/item>/g)) {
+      const tag = n => { const t = m[0].match(new RegExp(`<${n}\\b[^>]*>([\\s\\S]*?)</${n}>`)); return t ? t[1] : ''; };
+      const title = newsText(tag('title')).slice(0, 200), url = newsLink(newsText(tag('link')), host), at = Date.parse(newsText(tag('pubDate'))) || 0;
+      if (!title || !url || (src.only && !src.only.test(title + ' ' + newsText(tag('category'))))) continue;
+      out.push({ t: title, url, at });
+    }
+  } else {
+    for (const m of body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      let d; try { d = JSON.parse(m[1]); } catch (_) { continue; }
+      for (const x of [].concat(d)) {
+        const list = x && x['@type'] === 'CollectionPage' && x.mainEntity && x.mainEntity.itemListElement;
+        if (!Array.isArray(list)) continue;
+        for (const it of list) {
+          const url = newsLink(it.url, host), title = newsText(it.name).slice(0, 200);
+          const d8 = url.match(/\/(20\d\d)\/(\d\d)\/(\d\d)\//);
+          if (title && url) out.push({ t: title, url, at: d8 ? Date.UTC(+d8[1], +d8[2] - 1, +d8[3]) - 8 * 3600000 : 0 });
+        }
+      }
+    }
+  }
+  return out.sort((a, b) => b.at - a.at).slice(0, NEWS_PER_SOURCE).map(x => ({ ...x, src: src.id }));
+}
+async function newsSource(src, cache) {
+  const fresh = new Request(`https://news.internal/v1/${src.id}`), stale = new Request(`https://news.internal/v1/${src.id}/stale`);
+  const hit = cache && await cache.match(fresh);
+  if (hit) return hit.json();
+  let items = null;
+  try {
+    const r = await fetch(src.url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; InhinyeroPH news reader)', Accept: 'application/rss+xml, application/xml, text/html' }, signal: AbortSignal.timeout(8000) });
+    if (r.ok) items = newsParse(src, (await r.text()).slice(0, 2_000_000));
+    else console.warn(`news: ${src.id} answered ${r.status}`);
+  } catch (e) { console.warn(`news: ${src.id} failed: ${e && e.message}`); }
+  if (!items || !items.length) {
+    const old = cache && await cache.match(stale);
+    if (old) return old.json();
+    items = items || [];
+  }
+  if (cache) {
+    const body = JSON.stringify(items);
+    await cache.put(fresh, new Response(body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=1800' } }));
+    if (items.length) await cache.put(stale, new Response(body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=604800' } }));
+  }
+  return items;
+}
+async function engineeringNews(env) {
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const lists = await Promise.all(NEWS_SOURCES.map(s => newsSource(s, cache).catch(() => [])));
+  // Newest first, but every source that has stories keeps at least its newest one in view.
+  const all = lists.flat().sort((a, b) => b.at - a.at);
+  const firsts = lists.map(l => l[0]).filter(Boolean);
+  const shown = [...firsts, ...all.filter(x => !firsts.includes(x))].slice(0, NEWS_SHOWN).sort((a, b) => b.at - a.at);
+  return json({ items: shown, sources: NEWS_SOURCES.map(s => ({ id: s.id, name: s.name, url: s.home })) }, 200, { 'Cache-Control': 'public, max-age=600' });
 }
 
 // Totals for the side panels, the country filter and the world map. The same for everyone, so it is kept for a minute.
@@ -2439,7 +2518,8 @@ const FEED_SELECT = `SELECT p.*,
     (SELECT COUNT(*) FROM forum_replies fr WHERE p.thread_id IS NOT NULL AND fr.thread_id = p.thread_id AND fr.deleted = 0) AS nreplies,
     (SELECT COUNT(*) FROM feed_posts s WHERE s.repost_id = p.id AND s.deleted = 0) AS nshares,
     (SELECT x.kind FROM feed_reactions x WHERE x.post_id = p.id AND x.user_id = ?) AS my_kind,
-    (SELECT json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(x.kind = '${k}')`).join(', ')}) FROM feed_reactions x WHERE x.post_id = p.id) AS rkinds
+    (SELECT json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(x.kind = '${k}')`).join(', ')}) FROM feed_reactions x WHERE x.post_id = p.id) AS rkinds,
+    (SELECT json_group_array(u) FROM (SELECT x.user_id AS u FROM feed_reactions x WHERE x.post_id = p.id ORDER BY x.created_at DESC LIMIT 3)) AS rby
   FROM feed_posts p`;
 
 // ---- Engineering Tools: Upcoming until an admin enables them.
@@ -2540,6 +2620,7 @@ async function feedRoute(req, env, url, path, method) {
     if (method === 'DELETE') return feedDelete(req, env, 'post', m[1]);
   }
   if ((m = path.match(/^\/api\/feed\/posts\/([\w-]{4,40})\/(react|helpful)$/)) && method === 'POST') return feedReact(req, env, m[1], m[2]);
+  if ((m = path.match(/^\/api\/feed\/posts\/([\w-]{4,40})\/reactions$/)) && method === 'GET') return feedReactorList(env, m[1]);
   if ((m = path.match(/^\/api\/feed\/posts\/([\w-]{4,40})\/comments$/))) {
     if (method === 'GET') return json(await feedComments(env, m[1], await currentUser(req, env)));
     if (method === 'POST') return feedComment(req, env, m[1]);
@@ -2571,10 +2652,15 @@ function feedReactionCounts(raw) {
   return out;
 }
 
+// The latest few members who reacted (ids), for "You, Ana Cruz and 3 others" under a post.
+function feedReactors(raw) {
+  try { const a = JSON.parse(raw || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string').slice(0, 3) : []; } catch (_) { return []; }
+}
+
 function feedPostView(r, user) {
   return {
     id: r.id, author: r.author_id, kind: r.kind, discipline: r.discipline, title: r.title, body: r.body, tag: r.tag,
-    created: r.created_at, edited: r.edited_at || null, helpful: r.helpful, comments: r.ncomments, mine: !!r.my_kind, my: r.my_kind || null, reactions: feedReactionCounts(r.rkinds),
+    created: r.created_at, edited: r.edited_at || null, helpful: r.helpful, comments: r.ncomments, mine: !!r.my_kind, my: r.my_kind || null, reactions: feedReactionCounts(r.rkinds), rby: feedReactors(r.rby),
     own: !!user && r.author_id === user.id,
     photo: r.photo_id ? { id: r.photo_id, w: r.photo_w, h: r.photo_h } : null,
     video: r.video_id ? { id: r.video_id, w: r.video_w, h: r.video_h, poster: r.video_poster || null } : null,
@@ -2642,7 +2728,7 @@ async function feedList(req, env, url) {
   }
   await freshMentions(env, posts, ['body']);
   const out = { posts, hasMore, role: user ? user.role : 'guest' };
-  let authorIds = posts.map(p => p.author).concat(await withReposts(env, posts, user));
+  let authorIds = posts.map(p => p.author).concat(await withReposts(env, posts, user), posts.flatMap(p => p.rby || []));
 
   if (q.get('sidebars') === '1') {
     const monthAgo = Date.now() - 30 * DAY;
@@ -2699,6 +2785,7 @@ async function feedMix(env, user, seed, page) {
       (SELECT COUNT(*) FROM feed_posts s WHERE s.repost_id = p.id AND s.deleted = 0) AS nshares,
       (SELECT x.kind FROM feed_reactions x WHERE x.post_id = p.id AND x.user_id = ?1) AS my_kind,
       (SELECT json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(x.kind = '${k}')`).join(', ')}) FROM feed_reactions x WHERE x.post_id = p.id) AS rkinds,
+      (SELECT json_group_array(u) FROM (SELECT x.user_id AS u FROM feed_reactions x WHERE x.post_id = p.id ORDER BY x.created_at DESC LIMIT 3)) AS rby,
       max(p.created_at, COALESCE(p.edited_at, 0),
         COALESCE((SELECT MAX(c.created_at) FROM feed_comments c WHERE c.post_id = p.id AND c.deleted = 0), 0),
         COALESCE((SELECT MAX(fr.created_at) FROM forum_replies fr WHERE p.thread_id IS NOT NULL AND fr.thread_id = p.thread_id AND fr.deleted = 0), 0)) AS act,
@@ -2737,7 +2824,7 @@ async function feedOne(env, id, user) {
   const post = feedPostView(r, user);
   await freshMentions(env, [post], ['body']);
   const more = await withReposts(env, [post], user);
-  return { post, authors: await feedAuthors(env, [post.author, ...more]) };
+  return { post, authors: await feedAuthors(env, [post.author, ...more, ...post.rby]) };
 }
 
 function feedFields(b, kind, hasPhoto = false) {
@@ -3088,9 +3175,22 @@ async function feedReact(req, env, id, route) {
   else await env.DB.prepare('DELETE FROM feed_reactions WHERE post_id = ? AND user_id = ?').bind(id, user.id).run();
   if (kind) await notifyReaction(env, post.author_id, 'feed_reaction', user.id, id, `${REACT_LABEL[kind]}|${post.title || post.body}`);
   else await unnotify(env, post.author_id, 'feed_reaction', user.id, id);
-  const r = await env.DB.prepare(`SELECT COUNT(*) AS n, json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(kind = '${k}')`).join(', ')}) AS rkinds
-    FROM feed_reactions WHERE post_id = ?`).bind(id).first();
-  return json({ helpful: r.n, reactions: feedReactionCounts(r.rkinds), my: kind, mine: !!kind });
+  const r = await env.DB.prepare(`SELECT COUNT(*) AS n, json_object(${FEED_REACTIONS.map(k => `'${k}', SUM(kind = '${k}')`).join(', ')}) AS rkinds,
+    (SELECT json_group_array(u) FROM (SELECT user_id AS u FROM feed_reactions WHERE post_id = ?1 ORDER BY created_at DESC LIMIT 3)) AS rby
+    FROM feed_reactions WHERE post_id = ?1`).bind(id).first();
+  const rby = feedReactors(r.rby);
+  return json({ helpful: r.n, reactions: feedReactionCounts(r.rkinds), my: kind, mine: !!kind, rby, authors: await feedAuthors(env, rby) });
+}
+
+// Everyone who reacted to a post, newest first, for the "who reacted" list (like Facebook's).
+async function feedReactorList(env, id) {
+  const post = await env.DB.prepare('SELECT 1 FROM feed_posts WHERE id = ? AND deleted = 0').bind(id).first();
+  if (!post) fail(404, 'That post no longer exists.');
+  const rows = await env.DB.prepare(`SELECT x.user_id, x.kind, x.created_at FROM feed_reactions x JOIN users u ON u.id = x.user_id
+    WHERE x.post_id = ? AND u.status = 'active' ORDER BY x.created_at DESC LIMIT 300`).bind(id).all();
+  const authors = {};
+  for (let i = 0; i < rows.results.length; i += 90) Object.assign(authors, await feedAuthors(env, rows.results.slice(i, i + 90).map(r => r.user_id)));
+  return json({ list: rows.results.map(r => ({ user: r.user_id, kind: r.kind, at: r.created_at })), authors });
 }
 
 async function feedComments(env, postId, user) {

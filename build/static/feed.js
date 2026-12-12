@@ -92,6 +92,7 @@
     arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
     up: '<path d="M12 19V5m-6 6 6-6 6 6"/>',
     trend: '<path d="m3 17 6-6 4 4 8-8m-5 0h5v5"/>',
+    rss: '<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/>',
     logout: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',
     photo: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
     video: '<rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3z"/>',
@@ -187,6 +188,8 @@
           <a class="iphf-more" href="#members">Discover members →</a></section>
         <!-- Trending: shown only while some posts or Forum discussions are trending (worker: out.hot). -->
         <section class="iphf-card iphf-pad" id="iphfTrendCard" hidden><h2 class="iphf-h">Trending now <span style="color:#0071e3">${ico('trend')}</span></h2><p class="iphf-sub" style="margin:-4px 0 4px">Most discussed in the last 7 days</p><div id="iphfTrending"></div></section>
+        <!-- Engineering news from Philippine news sites (worker: GET /api/news). Hidden until stories arrive. -->
+        <section class="iphf-card iphf-pad" id="iphfNewsCard" hidden><h2 class="iphf-h">Engineering news <span style="color:#f26522">${ico('rss')}</span></h2><p class="iphf-sub" style="margin:-4px 0 4px">Latest from Philippine news sites</p><div id="iphfNews"></div><p class="iphf-newsfrom" id="iphfNewsFrom"></p></section>
         <div class="iphf-foot"><a href="#aboutUs">About</a> · <a href="#contactUs">Contact</a> · <a href="#privacy-policy">Privacy</a> · <a href="#terms-of-use">Terms</a><br>InhinyeroPH © ${new Date().getFullYear()} · Engineering knowledge, shared.</div>
       </aside>
     </div></div>`;
@@ -326,7 +329,46 @@
     if (!total) return '<span></span>';
     const top = REACTIONS.filter(r => counts[r.k]).sort((a, b) => counts[b.k] - counts[a.k]).slice(0, 3);
     const title = REACTIONS.filter(r => counts[r.k]).map(r => `${r.label} ${counts[r.k]}`).join(' · ');
-    return `<span class="iphf-rsum" title="${esc(title)}"><span class="iphf-remo">${top.map(r => rIcon(r, 'iphf-rsm')).join('')}</span>${total}</span>`;
+    return `<button type="button" class="iphf-rsum" data-act="reactors" title="${esc(title)}" aria-label="See who reacted (${total})"><span class="iphf-remo">${top.map(r => rIcon(r, 'iphf-rsm')).join('')}</span><span class="iphf-rwho">${esc(reactorsText(p, total))}</span></button>`;
+  }
+  // "You, Ana Cruz and 3 others", as on Facebook: you first, then the latest members who reacted.
+  function reactorsText(p, total) {
+    const u = me(), names = [];
+    if (p.my) names.push('You');
+    for (const id of p.rby || []) {
+      if (names.length >= 2) break;
+      if (u && id === u.id) continue;
+      const a = S.authors[id];
+      if (a && !a.former && a.username) names.push(handle(a));
+    }
+    if (!names.length) return String(total);
+    const rest = total - names.length;
+    if (rest <= 0) return names.length === 2 ? names.join(' and ') : names[0];
+    return `${names.join(', ')} and ${rest} ${rest === 1 ? 'other' : 'others'}`;
+  }
+  // Everyone who reacted, with tabs per reaction.
+  async function openReactors(p) {
+    const d = dialog('Reactions', '<div class="iphf-loading" role="status"><span class="iphf-spin"></span>Loading…</div>');
+    d.classList.add('iphf-rxdlg');
+    let data;
+    try { data = await api('GET', '/api/feed/posts/' + encodeURIComponent(p.id) + '/reactions'); }
+    catch (x) { d.querySelector('.iphf-dbody').innerHTML = `<p class="iphf-sub">${esc(x.message)}</p>`; return; }
+    Object.assign(S.authors, data.authors || {});
+    const list = data.list || [], kinds = REACTIONS.filter(r => list.some(x => x.kind === r.k));
+    const draw = tab => {
+      const rows = tab === 'all' ? list : list.filter(x => x.kind === tab);
+      d.querySelector('.iphf-dbody').innerHTML = `<div class="iphf-rxtabs" role="tablist">
+          <button type="button" role="tab" data-rxtab="all" aria-selected="${tab === 'all'}">All ${list.length}</button>
+          ${kinds.map(r => `<button type="button" role="tab" data-rxtab="${r.k}" aria-selected="${tab === r.k}" title="${r.label}">${rIcon(r, 'iphf-rcsm')}${list.filter(x => x.kind === r.k).length}</button>`).join('')}</div>
+        <ul class="iphf-rxlist">${rows.map(x => { const a = author(x.user), r = reactionOf(x.kind);
+          return `<li><span class="iphf-rxav">${avatar(a, 'sm')}${r ? rIcon(r, 'iphf-rxbadge') : ''}</span><span class="iphf-rxname"><span class="iphf-rxtop"><b>${esc(handle(a))}</b>${roleBadge(a)}</span><span class="iphf-sub">${esc(headline(a))}</span></span>${a.username && !a.former && window.IPH_CONNECT ? `<button type="button" class="iphf-btn outline" data-rxprofile="${esc(a.username)}">Profile</button>` : ''}</li>`; }).join('') || '<li class="iphf-sub">No reactions yet.</li>'}</ul>`;
+    };
+    d.addEventListener('click', e => {
+      const t = e.target.closest('[data-rxtab]'), pr = e.target.closest('[data-rxprofile]');
+      if (t) draw(t.dataset.rxtab);
+      if (pr) { d.close(); if (modalOpen()) modalEl.close(); window.IPH_CONNECT.openProfile(pr.dataset.rxprofile); }
+    });
+    draw('all');
   }
   function reactButton(p) {
     const cur = reactionOf(p.my);
@@ -346,7 +388,8 @@
     });
     try {
       const d = await api('POST', '/api/feed/posts/' + encodeURIComponent(p.id) + '/react', { kind });
-      updatePost(p.id, x => { x.my = d.my; x.mine = d.mine; x.helpful = d.helpful; x.reactions = d.reactions; });
+      Object.assign(S.authors, d.authors || {});
+      updatePost(p.id, x => { x.my = d.my; x.mine = d.mine; x.helpful = d.helpful; x.reactions = d.reactions; if (d.rby) x.rby = d.rby; });
     } catch (x) { updatePost(p.id, y => Object.assign(y, before, { mine: !!before.my })); toast(x.message); }
   }
 
@@ -1217,6 +1260,7 @@
       if (S.open.has(p.id) && me()) scope().querySelector(`[data-post="${CSS.escape(p.id)}"] :is([data-cform],[data-fform]) textarea`)?.focus();
       return;
     }
+    if (act === 'reactors') { openReactors(p); return; }
     if (act === 'react') {
       if (el.dataset.held) { delete el.dataset.held; return; } // a long press opened the picker
       setReaction(p, p.my ? null : 'like');
@@ -1352,8 +1396,22 @@
   // Connection buttons and counts follow the member's connections (connect.js).
   document.addEventListener('iph:connections', () => { renderProfile(); if (S.posts.length || S.shared) renderFeed(); });
 
+  // ---------------------------------------------------------------- engineering news (RSS)
+  async function loadNews() {
+    const card = $('#iphfNewsCard'); if (!card) return;
+    let d;
+    try { d = await api('GET', '/api/news'); } catch (_) { return; }
+    const items = (d && d.items) || [], names = Object.fromEntries(((d && d.sources) || []).map(x => [x.id, x]));
+    if (!items.length) return;
+    const safe = u => /^https:\/\//.test(u) ? u : '#';
+    $('#iphfNews').innerHTML = items.map(n => `<a class="iphf-trend iphf-news" href="${esc(safe(n.url))}" target="_blank" rel="noopener noreferrer"><em>${esc((names[n.src] || {}).name || 'News')}</em><b>${esc(n.t)}</b>${n.at ? `<span>${esc(ago(n.at))}</span>` : ''}</a>`).join('');
+    $('#iphfNewsFrom').innerHTML = 'Sources: ' + Object.values(names).map(x => `<a href="${esc(safe(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a>`).join(' · ');
+    card.hidden = false;
+  }
+
   // ---------------------------------------------------------------- start
   renderAll();
+  loadNews();
   const start = () => { load(); openShared(); };
   if (A && A.ready) {
     A.ready.then(() => { if (!A.available) { S.live = false; renderAll(); return; } renderAll(); start(); });

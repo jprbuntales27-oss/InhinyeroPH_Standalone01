@@ -450,3 +450,32 @@ a.ims-filecard:hover { background: #ecebf3; }
 .ims-file-size { font-size: 12px; color: var(--m-muted); }
 .ims-filecard .ims-up { left: 12px; right: 12px; bottom: 4px; height: 3px; background: rgba(0,0,0,.08); }
 .ims-tray-thumb .ims-file-ico { width: 64px; height: 64px; border-radius: 10px; font-size: 13px; }
+
+/* Long press on a message: quick reactions and the actions, in a sheet over the conversation. */
+.ims-lp { position: absolute; inset: 0; z-index: 55; display: flex; align-items: flex-end; background: rgba(20, 20, 28, .32); animation: ims-lp-in .14s ease; }
+@keyframes ims-lp-in { from { opacity: 0; } }
+.ims-lp-box { width: 100%; padding: 12px 12px calc(14px + env(safe-area-inset-bottom)); background: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, .15); animation: ims-lp-up .18s ease; }
+@keyframes ims-lp-up { from { transform: translateY(24px); } }
+.ims-lp-what { margin: 0 4px 10px; padding: 8px 10px; border-radius: 10px; background: #f4f3f9; font-size: 12.5px; color: #5f5a78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ims-lp-rx { display: flex; justify-content: space-between; gap: 4px; margin: 0 2px 10px; padding: 6px 8px; border-radius: 999px; background: #fff; box-shadow: 0 2px 12px rgba(29, 29, 31, .14); }
+html body .ims-lp-rx button { width: 40px; height: 40px; padding: 0 !important; border: 0 !important; border-radius: 50% !important; background: none !important; font-size: 24px; line-height: 40px; cursor: pointer; transition: transform .12s; }
+html body .ims-lp-rx button:hover, html body .ims-lp-rx button:focus-visible { transform: scale(1.18); background: var(--m-soft) !important; }
+html body .ims-lp-rx button.on { background: #e5f0fd !important; }
+html body .ims-lp-rx button.ims-lp-plus { font-size: 22px; font-weight: 500; color: var(--m-muted) !important; background: var(--m-soft) !important; }
+.ims-lp-acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+html body .ims-lp-acts button { display: flex !important; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 8px 2px !important; border: 0 !important; border-radius: 12px !important; background: none !important; color: var(--m-ink) !important; font-size: 12px; font-weight: 500; cursor: pointer; }
+html body .ims-lp-acts button .ims-i { width: 40px; height: 40px; padding: 10px; box-sizing: border-box; border-radius: 50%; background: var(--m-soft); color: var(--m-ink); }
+html body .ims-lp-acts button:hover .ims-i, html body .ims-lp-acts button:focus-visible .ims-i { background: #e6e6ec; }
+html body .ims-lp-acts button.danger, html body .ims-lp-list button.danger { color: #c4001a !important; }
+html body .ims-lp-acts button.danger .ims-i { color: #c4001a; background: #fdecee; }
+.ims-lp-acts span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ims-lp-list { display: flex; flex-direction: column; gap: 2px; }
+html body .ims-lp-list button { display: flex !important; align-items: center; gap: 12px; width: 100%; padding: 10px 12px !important; border: 0 !important; border-radius: 10px !important; background: none !important; color: var(--m-ink) !important; font-size: 14px; text-align: left; cursor: pointer; }
+html body .ims-lp-list button:hover, html body .ims-lp-list button:focus-visible { background: var(--m-soft) !important; }
+.ims-lp-list .ims-i { width: 18px; height: 18px; color: var(--m-muted); }
+.ims-msg[data-lp] .ims-bubble { transform: scale(1.03); box-shadow: 0 4px 16px rgba(29, 29, 31, .18); transition: transform .12s; }
+.ims-flash { position: absolute; left: 50%; bottom: 84px; z-index: 60; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: rgba(29, 29, 31, .86); color: #fff; font-size: 13px; pointer-events: none; animation: ims-lp-in .14s ease; }
+/* On a touch screen, holding a message opens the sheet, not the phone's text selection or callout. */
+@media (hover: none) {
+  .ims-msg .ims-bubble, .ims-msg .ims-stack { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+}

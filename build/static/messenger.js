@@ -20,6 +20,7 @@
     buzz: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>',   // Psst!: a lightning bolt
     forward: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.2a1.7 1.7 0 0 0-1.7-1.7H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
     send: '<path d="M4 12 20 4l-4 16-4-7-8-1Z" fill="currentColor" stroke="none"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
@@ -285,6 +286,7 @@
   }
 
   function render() {
+    if (L && (S.view !== 'thread' || !S.open)) { L = null; lpEl.remove(); }
     // Leaving the conversation (or closing Messages) while recording discards the recording.
     if (rec && (!S.open || S.view !== 'thread' || S.thread !== rec.t)) stopRecording(false);
     if (!S.open) return;
@@ -518,6 +520,8 @@
     const sub = panel.querySelector('.ims-who span'), tl = typingLine(t, t.typing);
     if (sub) { sub.textContent = tl || subtitle; sub.classList.toggle('ims-typing-snip', !!tl); }
     if (F && !fwdEl.isConnected) panel.appendChild(fwdEl);
+    if (L && !t.messages.has(L.id)) { L = null; lpEl.remove(); }
+    if (L && !lpEl.isConnected) panel.appendChild(lpEl);
     trayRender(t);
     gate(t);
   }
@@ -614,7 +618,7 @@
       const canReact = !m.deleted && !m.pending && !m.failed && !String(m.id).startsWith('tmp');
       const rbtn = canReact ? `<button type="button" class="ims-reactbtn" data-reactbtn="${esc(m.id)}" aria-label="React to message" title="React" aria-expanded="${S.reactFor === m.id}">${ico('smile')}</button>` : '';
       const rbar = canReact && S.reactFor === m.id ? `<div class="ims-rbar" role="dialog" aria-label="Choose a reaction">${QUICK_REACT.map(x => `<button type="button" data-rx-pick="${x}" aria-label="React with ${x}"${(m.reactions || []).some(r => r.mine && r.e === x) ? ' class="on"' : ''}>${x}</button>`).join('')}<button type="button" class="ims-rmore" data-act="reactmore" aria-label="More emoji" title="More emoji">+</button></div>` : '';
-      html += `<div class="${cls}${S.menuFor === m.id ? ' menu-open' : ''}" data-mid="${esc(m.id)}" data-when="${esc(fullTime(m.created))}">${av}${m.mine ? rbtn + tools + bubble : bubble + rbtn + tools}${rbar}</div>`;
+      html += `<div class="${cls}${S.menuFor === m.id ? ' menu-open' : ''}" data-mid="${esc(m.id)}"${L && L.id === m.id ? ' data-lp="1"' : ''} data-when="${esc(fullTime(m.created))}">${av}${m.mine ? rbtn + tools + bubble : bubble + rbtn + tools}${rbar}</div>`;
       if (S.timeFor === m.id) html += `<div class="ims-edited ims-when ${m.mine ? 'mine' : 'theirs'}">${esc(fullTime(m.created))}</div>`;
       if (m.pinned) html += `<div class="ims-edited ims-pinned ${m.mine ? 'mine' : 'theirs'}">${ico('pin')}Pinned</div>`;
       if (!m.deleted && (m.reactions || []).length) {
@@ -664,6 +668,110 @@
       render(); loadThread(false);
     } catch (e) { S.err = e.message; render(); }
   }
+
+  // ---------------------------------------------------------------- long press on a message (like Messenger)
+  // Holding a message (or right-clicking it) opens a sheet: the quick reactions on top, then Reply, Forward, Copy,
+  // Pin and Delete. Anything more (Edit, the date and time) is under "More", so the row never gets too long.
+  let L = null, lpTimer = 0, lpStart = null, lpSuppress = 0;
+  const LP_SHOWN = 5;
+  const lpEl = document.createElement('div'); lpEl.className = 'ims-lp'; lpEl.setAttribute('role', 'dialog'); lpEl.setAttribute('aria-label', 'Message actions');
+  function lpActions(t, m) {
+    const main = [
+      !m.deleted && !t.with.gone && { k: 'reply', icon: 'reply', label: 'Reply' },
+      !m.deleted && { k: 'forward', icon: 'forward', label: 'Forward' },
+      !m.deleted && m.body && { k: 'copy', icon: 'copy', label: 'Copy' },
+      !m.deleted && !t.with.gone && { k: 'pin', icon: 'pin', label: m.pinned ? 'Unpin' : 'Pin' },
+      { k: 'delete', icon: 'trash', label: 'Delete', danger: true },
+    ].filter(Boolean);
+    const extra = [
+      m.mine && !m.deleted && !m.media && { k: 'edit', icon: 'edit', label: 'Edit' },
+      { k: 'time', icon: 'info', label: S.timeFor === m.id ? 'Hide time' : 'Date and time' },
+    ].filter(Boolean);
+    // The main actions stay in the row (at most five); the rest are under "More".
+    return { row: main.slice(0, LP_SHOWN), more: [...main.slice(LP_SHOWN), ...extra] };
+  }
+  function openLongPress(id) {
+    const t = S.thread, m = t && t.messages.get(id);
+    if (!m || m.notice || m.pending || m.failed || String(m.id).startsWith('tmp')) return;
+    if (L && L.id === id) return;
+    S.menuFor = null; S.reactFor = null; toggleEmoji(false);
+    L = { id, more: false };
+    try { navigator.vibrate && navigator.vibrate(12); } catch (_) {}
+    lpRender(); panel.appendChild(lpEl); render();
+    setTimeout(() => lpEl.querySelector('button')?.focus({ preventScroll: true }), 0);
+  }
+  function closeLongPress() { if (!L) return; L = null; lpEl.remove(); render(); }
+  function lpRender() {
+    const t = S.thread, m = L && t && t.messages.get(L.id);
+    if (!m) { closeLongPress(); return; }
+    const { row, more } = lpActions(t, m);
+    const btn = a => `<button type="button" data-lp-act="${a.k}" class="${a.danger ? 'danger' : ''}">${ico(a.icon)}<span>${esc(a.label)}</span></button>`;
+    const canReact = !m.deleted;
+    const what = m.deleted ? (m.mine ? 'You removed a message' : 'Message removed') : !m.body && m.media && m.media.name ? m.media.name : quoteText({ body: m.body, media: m.media && m.media.kind });
+    lpEl.innerHTML = `<div class="ims-lp-box">
+      <p class="ims-lp-what">${esc(String(what).slice(0, 140))}</p>
+      ${canReact ? `<div class="ims-lp-rx" role="group" aria-label="React">${QUICK_REACT.map(x => `<button type="button" data-lp-rx="${x}" aria-label="React with ${x}"${(m.reactions || []).some(r => r.mine && r.e === x) ? ' class="on"' : ''}>${x}</button>`).join('')}<button type="button" class="ims-lp-plus" data-lp-act="emoji" aria-label="More emoji" title="More emoji">+</button></div>` : ''}
+      ${L.more
+        ? `<div class="ims-lp-list" role="menu">${more.map(btn).join('')}<button type="button" data-lp-act="less">${ico('back')}<span>Back</span></button></div>`
+        : `<div class="ims-lp-acts" role="menu">${row.map(btn).join('')}${more.length ? `<button type="button" data-lp-act="more">${ico('more')}<span>More</span></button>` : ''}</div>`}
+    </div>`;
+  }
+  async function copyMessage(m) {
+    const text = String(m.body || '');
+    try { await navigator.clipboard.writeText(text); }
+    catch (_) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (__) {} ta.remove();
+    }
+    flashNote('Copied');
+  }
+  function flashNote(text) {
+    const n = document.createElement('div'); n.className = 'ims-flash'; n.setAttribute('role', 'status'); n.textContent = text;
+    panel.appendChild(n); setTimeout(() => n.remove(), 1400);
+  }
+  lpEl.addEventListener('click', e => {
+    e.stopPropagation();
+    if (e.target === lpEl) { closeLongPress(); return; }
+    const t = S.thread, id = L && L.id, m = t && id && t.messages.get(id);
+    if (!m) { closeLongPress(); return; }
+    const rx = e.target.closest('[data-lp-rx]');
+    if (rx) { L = null; lpEl.remove(); react(id, rx.dataset.lpRx); return; }
+    const a = e.target.closest('[data-lp-act]'); if (!a) return;
+    const k = a.dataset.lpAct;
+    if (k === 'more' || k === 'less') { L.more = k === 'more'; lpRender(); lpEl.querySelector('button[data-lp-act]')?.focus(); return; }
+    L = null; lpEl.remove();
+    if (k === 'emoji') { S.reactFor = id; S.reactPick = true; render(); toggleEmoji(true); panel.querySelector('.ims-emoji button')?.focus(); return; }
+    if (k === 'reply') { render(); startReply(id); return; }
+    if (k === 'forward') { render(); openForward(id); return; }
+    if (k === 'copy') { render(); copyMessage(m); return; }
+    if (k === 'pin') { render(); pinMessage(id, !m.pinned); return; }
+    if (k === 'delete') { render(); if (S.editing === id) stopEdit(true); unsend(id); return; }
+    if (k === 'edit') { render(); startEdit(id); return; }
+    if (k === 'time') { S.timeFor = S.timeFor === id ? null : id; render(); return; }
+  });
+  lpEl.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closeLongPress(); });
+  // Holding a message for half a second opens the sheet; moving, scrolling or letting go first does not.
+  const lpTarget = e => e.target.closest && e.target.closest('.ims-msg[data-mid]:not(.ims-typing) :is(.ims-bubble, .ims-stack)');
+  const lpCancel = () => { clearTimeout(lpTimer); lpTimer = 0; lpStart = null; };
+  panel.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const b = lpTarget(e); if (!b) return;
+    const id = b.closest('.ims-msg').dataset.mid;
+    lpCancel(); lpStart = { x: e.clientX, y: e.clientY };
+    lpTimer = setTimeout(() => { lpTimer = 0; lpSuppress = Date.now() + 700; openLongPress(id); }, 480);
+  });
+  panel.addEventListener('pointermove', e => { if (lpStart && Math.hypot(e.clientX - lpStart.x, e.clientY - lpStart.y) > 9) lpCancel(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => panel.addEventListener(t, lpCancel));
+  panel.addEventListener('scroll', lpCancel, true);
+  // Right-click on a computer opens the same sheet (and the phone's own long-press menu stays away).
+  panel.addEventListener('contextmenu', e => {
+    const b = lpTarget(e); if (!b) return;
+    if (window.getSelection && String(window.getSelection()) && e.pointerType !== 'touch') return; // keep the browser's Copy for a selection
+    e.preventDefault(); lpCancel(); lpSuppress = Date.now() + 700;
+    openLongPress(b.closest('.ims-msg').dataset.mid);
+  });
+  // The tap that ends a long press does not also count as a tap on the message.
+  panel.addEventListener('click', e => { if (Date.now() < lpSuppress && e.target.closest && e.target.closest('.ims-msgs')) { e.stopPropagation(); e.preventDefault(); } }, true);
 
   // ---------------------------------------------------------------- forward (like Messenger)
   // A dialog over the conversation lists your chats and connections, with a search; each has its own Send button that
