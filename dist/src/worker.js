@@ -257,7 +257,7 @@ async function sitemap(env, url) {
   const urls = [`<url><loc>${site}/</loc><changefreq>daily</changefreq></url>`]
     .concat(['forums', 'members', 'jobs', 'calculators'].map(x => `<url><loc>${site}/${x}</loc><changefreq>daily</changefreq></url>`))
     // Forum category pages: /forums-electrical (see forumPath in build/patches.py).
-    .concat([...FORUM_IDS].map(x => `<url><loc>${site}/forums-${x}</loc><changefreq>daily</changefreq></url>`))
+    .concat((await forumTree(env)).flatMap(c => c.forums).map(f => f.id).map(x => `<url><loc>${site}/forums-${x}</loc><changefreq>daily</changefreq></url>`))
     .concat(rows.filter(r => !PROFILE_RESERVED.has(r.username) && profileShown({ hidden_at: 0 }, parseProfile(r.profile)))
       .map(r => `<url><loc>${site}/${r.username}</loc><lastmod>${day(r.updated_at || r.created_at)}</lastmod></url>`));
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
@@ -1281,21 +1281,50 @@ const FORUM_TREE = [
     { id: 'others', name: 'Others', subs: ['General Discussion'] },
   ] },
 ];
-FORUM_TREE.forEach((c, i) => {
-  c.letter = String.fromCharCode(65 + i);
-  for (const f of c.forums) if (!f.subs.includes('Others')) f.subs.push('Others');
-});
-const FORUM_BY_ID = new Map(FORUM_TREE.flatMap(c => c.forums.map(f => [f.id, f])));
-const FORUM_IDS = new Set(FORUM_BY_ID.keys());
+// Short descriptions shown on the board index under each category (moderators can change them).
+const FORUM_DESC = {
+  electrical: 'Power distribution, load lists, sizing, studies, protection and earthing.',
+  electronics: 'Circuits, power electronics, embedded systems, PCB design and repair.',
+  communications: 'Telecom, fiber optics, wireless and RF, microwave links and networks.',
+  mechanical: 'HVAC, rotating equipment, pumps and compressors, sizing and installation.',
+  plumbing: 'Domestic water, drainage and sanitary systems, pumps and calculations.',
+  fire: 'Fire fighting, sprinklers, fire pumps and water networks, suppression and detection.',
+  piping: 'Piping design, stress analysis, supports, pipelines and materials.',
+  process: 'Process design, PFDs and P&IDs, equipment, hydraulics and process safety.',
+  ic: 'Instruments, PLC and SCADA, DCS, control philosophy and instrument sizing.',
+  bms: 'Building management, ELV communication, fire alarm, CCTV, access control and cabling.',
+  civil: 'Site works, foundations, concrete and steel structures, BIM and coordination.',
+  architectural: 'Architectural design, building codes and permits, space planning and finishes.',
+  cp: 'Corrosion, impressed current and sacrificial anode systems, CP design.',
+};
+// The board admins and moderators edit (Forum › Moderation › Board) is stored in forum_board; FORUM_TREE above is
+// only the starting point until the first change. Every category keeps an "Others" sub-category, last.
+function normalTree(tree) {
+  return tree.map((c, i) => ({
+    id: c.id, name: c.name, notice: c.notice || '', letter: String.fromCharCode(65 + i),
+    forums: c.forums.map(f => ({ id: f.id, name: f.name, desc: 'desc' in f ? f.desc : FORUM_DESC[f.id] || '', locked: !!f.locked,
+      subs: [...f.subs.filter(x => x !== 'Others'), 'Others'] })),
+  }));
+}
+let BOARD_CACHE = null; // { tree, at }: a few seconds per Worker instance
+async function forumTree(env, fresh = false) {
+  if (!fresh && BOARD_CACHE && Date.now() - BOARD_CACHE.at < 10000) return BOARD_CACHE.tree;
+  let saved = null;
+  try { const row = await env.DB.prepare('SELECT tree FROM forum_board WHERE id = 1').first(); saved = row && JSON.parse(row.tree); } catch { /* table not yet migrated */ }
+  const tree = normalTree(Array.isArray(saved) && saved.length ? saved : FORUM_TREE);
+  BOARD_CACHE = { tree, at: Date.now() };
+  return tree;
+}
+const treeForum = (tree, id) => tree.flatMap(c => c.forums).find(f => f.id === id) || null;
 // A forum and sub-category from a request; a sub-category is matched without regard to case.
-function forumPlace(forum, sub) {
-  const f = FORUM_BY_ID.get(String(forum || '')) || fail(400, 'Choose a category.');
+function forumPlace(tree, forum, sub) {
+  const f = treeForum(tree, String(forum || '')) || fail(400, 'Choose a category.');
   const want = String(sub ?? '').trim().toLowerCase();
   const s = f.subs.find(x => x.toLowerCase() === want) || fail(400, `Choose a sub-category of ${f.name}.`);
   return { forum: f.id, sub: s };
 }
 // Older discussions may name a sub-category that is no longer listed: they show under "Others".
-const shownSub = (forum, sub) => { const f = FORUM_BY_ID.get(forum); return !f || f.subs.includes(sub) ? sub : 'Others'; };
+const shownSub = (tree, forum, sub) => { const f = treeForum(tree, forum); return !f || f.subs.includes(sub) ? sub : 'Others'; };
 // Forum discussions also show in the home feed; this maps each forum to a feed discipline (FEED_DISCIPLINES).
 const FORUM_FEED_DISCIPLINE = { electrical: 'Electrical', electronics: 'Electrical', communications: 'Electrical',
   mechanical: 'Mechanical', civil: 'Civil & Structural', architectural: 'Civil & Structural', student: 'Careers & Licensure',
@@ -1317,6 +1346,11 @@ async function forumRoute(req, env, path, method) {
   if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/accept$/)) && method === 'POST') return acceptReply(req, env, m[1]);
   if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/close$/)) && method === 'POST') return closeThread(req, env, m[1]);
   if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/move$/)) && method === 'POST') return moveThread(req, env, m[1]);
+  if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/pin$/)) && method === 'POST') return pinThread(req, env, m[1]);
+  if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/edit$/)) && method === 'POST') return retitleThread(req, env, m[1]);
+  if (path === '/api/forum/bulk' && method === 'POST') return bulkThreads(req, env);
+  if (path === '/api/forum/board' && method === 'POST') return boardOp(req, env);
+  if (path === '/api/forum/modlog' && method === 'GET') return modLogList(req, env);
   if ((m = path.match(/^\/api\/forum\/threads\/([\w-]{4,40})\/view$/)) && method === 'POST') {
     await env.DB.prepare('UPDATE forum_threads SET views = views + 1 WHERE id = ? AND deleted = 0').bind(m[1]).run();
     return json({ ok: true });
@@ -1358,6 +1392,7 @@ async function forumPayload(env, user) {
     db.prepare('SELECT v.reply_id FROM forum_votes v JOIN forum_replies r ON r.id = v.reply_id JOIN forum_threads t ON t.id = r.thread_id WHERE v.user_id = ? AND r.deleted = 0 AND t.deleted = 0').bind(user ? user.id : ''),
   ]);
   await freshMentions(env, [...threads.results, ...replies.results], ['body', 'text']);
+  const tree = await forumTree(env);
   const helpful = Object.fromEntries(counts.results.map(r => [r.reply_id, r.n]));
   const byThread = {};
   for (const r of replies.results) {
@@ -1365,14 +1400,16 @@ async function forumPayload(env, user) {
   }
   return {
     threads: threads.results.map(t => ({
-      id: t.id, author: authorView({ ...t, a_id: t.author_id }), forum: t.forum, sub: shownSub(t.forum, t.sub), title: t.title, body: t.body,
+      id: t.id, author: authorView({ ...t, a_id: t.author_id }), forum: t.forum, sub: shownSub(tree, t.forum, t.sub), title: t.title, body: t.body,
       standard: t.standard, tags: safeJsonArray(t.tags), stage: t.stage, jurisdiction: t.jurisdiction, params: t.params,
       closed: !!t.closed, accepted: t.accepted_reply_id || null, views: t.views, created: t.created_at, buzz: t.buzz || 0,
+      pinned: t.pinned_at || 0,
     })),
     replies: byThread,
     myVotes: mine.results.map(r => r.reply_id),
     role: user ? user.role : 'guest',
-    categories: FORUM_TREE,
+    categories: tree,
+    moderator: isMod(user),
   };
 }
 // One discussion's replies, for the forum cards in the feed.
@@ -1409,7 +1446,9 @@ async function createThread(req, env) {
   const title = text(b.title, 10, 150, 'The question');
   const { text: body, ids: mentioned } = await saveMentions(env, text(b.body, 0, 8000, 'The details'));
   const standard = text(b.standard, 0, 160, 'The code or standard'); // optional
-  const { forum, sub } = forumPlace(b.forum, b.sub);
+  const tree = await forumTree(env);
+  const { forum, sub } = forumPlace(tree, b.forum, b.sub);
+  if (treeForum(tree, forum).locked && !isMod(user)) fail(403, 'Only moderators can start discussions in this category.');
   const tags = (Array.isArray(b.tags) ? b.tags : []).filter(t => typeof t === 'string').map(t => t.trim().toLowerCase().slice(0, 30)).filter(Boolean).slice(0, 5);
   await throttle(env, [[`thread:${user.id}`, 10, 3600000]]);
   await note(env, `thread:${user.id}`);
@@ -1475,36 +1514,227 @@ async function acceptReply(req, env, threadId) {
   return json(await forumPayload(env, user));
 }
 
-async function closeThread(req, env, threadId) {
+// ---------------------------------------------------------------- forum moderation
+// Admins and moderators maintain the board: categories and sub-categories (boardOp), and discussions: close, pin,
+// move, rename, delete, one at a time or in bulk. Every action is written to forum_modlog (Moderation › Log).
+async function requireMod(req, env) {
   const user = await requireUser(req, env);
-  if (!isMod(user)) fail(403, 'Only moderators can close or reopen a discussion.');
-  await liveThread(env, threadId);
+  if (!isMod(user)) fail(403, 'Admins and moderators only.');
+  return user;
+}
+const modLog = (env, user, action, target, detail = '') => env.DB.prepare(
+  'INSERT INTO forum_modlog (id, actor_id, action, target, detail, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+  .bind(newId('m'), user.id, action, String(target || '').slice(0, 200), String(detail || '').slice(0, 300), Date.now());
+const placeName = (tree, forum, sub) => `${treeForum(tree, forum)?.name || forum} › ${sub}`;
+
+async function closeThread(req, env, threadId) {
+  const user = await requireMod(req, env);
+  const thread = await liveThread(env, threadId);
   const { closed } = await readJson(req);
-  await env.DB.prepare('UPDATE forum_threads SET closed = ?, updated_at = ? WHERE id = ?').bind(closed ? 1 : 0, Date.now(), threadId).run();
+  await env.DB.batch([
+    env.DB.prepare('UPDATE forum_threads SET closed = ?, updated_at = ? WHERE id = ?').bind(closed ? 1 : 0, Date.now(), threadId),
+    modLog(env, user, closed ? 'Closed' : 'Reopened', thread.title),
+  ]);
+  return json(await forumPayload(env, user));
+}
+
+async function pinThread(req, env, threadId) {
+  const user = await requireMod(req, env);
+  const thread = await liveThread(env, threadId);
+  const { pinned } = await readJson(req);
+  await env.DB.batch([
+    env.DB.prepare('UPDATE forum_threads SET pinned_at = ? WHERE id = ?').bind(pinned ? Date.now() : null, threadId),
+    modLog(env, user, pinned ? 'Pinned' : 'Unpinned', thread.title),
+  ]);
+  return json(await forumPayload(env, user));
+}
+
+// Moderators correct a discussion's title; its home-feed card follows.
+async function retitleThread(req, env, threadId) {
+  const user = await requireMod(req, env);
+  const thread = await liveThread(env, threadId);
+  const title = text((await readJson(req)).title, 10, 150, 'The title');
+  if (title === thread.title) fail(400, 'The title is unchanged.');
+  await env.DB.batch([
+    env.DB.prepare('UPDATE forum_threads SET title = ?, updated_at = ? WHERE id = ?').bind(title, Date.now(), threadId),
+    env.DB.prepare('UPDATE feed_posts SET title = ? WHERE thread_id = ?').bind(title, threadId),
+    modLog(env, user, 'Renamed', title, 'was: ' + thread.title),
+  ]);
   return json(await forumPayload(env, user));
 }
 
 // Moderators move a discussion to another category or sub-category. Its card in the home feed follows it
 // (the feed discipline comes from the forum, FORUM_FEED_DISCIPLINE).
 async function moveThread(req, env, threadId) {
-  const user = await requireUser(req, env);
-  if (!isMod(user)) fail(403, 'Only moderators can move a discussion.');
+  const user = await requireMod(req, env);
   const thread = await liveThread(env, threadId);
-  const b = await readJson(req);
-  const { forum, sub } = forumPlace(b.forum, b.sub);
+  const b = await readJson(req), tree = await forumTree(env);
+  const { forum, sub } = forumPlace(tree, b.forum, b.sub);
   if (forum === thread.forum && sub === thread.sub) fail(400, 'The discussion is already there.');
   const now = Date.now();
   await env.DB.batch([
     env.DB.prepare('UPDATE forum_threads SET forum = ?, sub = ?, updated_at = ? WHERE id = ?').bind(forum, sub, now, threadId),
     env.DB.prepare('UPDATE feed_posts SET discipline = ? WHERE thread_id = ?').bind(FORUM_FEED_DISCIPLINE[forum] || 'General Engineering', threadId),
+    modLog(env, user, 'Moved', thread.title, 'to ' + placeName(tree, forum, sub)),
   ]);
   return json(await forumPayload(env, user));
+}
+
+// Several discussions at once (Select on a discussion list): close, reopen, pin, unpin, move or delete.
+async function bulkThreads(req, env) {
+  const user = await requireMod(req, env);
+  const b = await readJson(req);
+  const ids = [...new Set((Array.isArray(b.ids) ? b.ids : []).filter(x => typeof x === 'string' && /^[\w-]{4,40}$/.test(x)))].slice(0, 200);
+  if (!ids.length) fail(400, 'Select at least one discussion.');
+  const db = env.DB, list = JSON.stringify(ids), now = Date.now(), live = 'id IN (SELECT value FROM json_each(?1)) AND deleted = 0';
+  const found = (await db.prepare(`SELECT COUNT(*) AS n FROM forum_threads WHERE ${live}`).bind(list).first()).n;
+  if (!found) fail(404, 'Those discussions no longer exist.');
+  const n = `${found} ${found === 1 ? 'discussion' : 'discussions'}`, stmts = [];
+  switch (b.action) {
+    case 'close': case 'reopen':
+      stmts.push(db.prepare(`UPDATE forum_threads SET closed = ?2, updated_at = ?3 WHERE ${live}`).bind(list, b.action === 'close' ? 1 : 0, now));
+      stmts.push(modLog(env, user, b.action === 'close' ? 'Closed' : 'Reopened', n)); break;
+    case 'pin': case 'unpin':
+      stmts.push(db.prepare(`UPDATE forum_threads SET pinned_at = ?2 WHERE ${live}`).bind(list, b.action === 'pin' ? now : null));
+      stmts.push(modLog(env, user, b.action === 'pin' ? 'Pinned' : 'Unpinned', n)); break;
+    case 'move': {
+      const tree = await forumTree(env), { forum, sub } = forumPlace(tree, b.forum, b.sub);
+      stmts.push(db.prepare(`UPDATE forum_threads SET forum = ?2, sub = ?3, updated_at = ?4 WHERE ${live}`).bind(list, forum, sub, now));
+      stmts.push(db.prepare('UPDATE feed_posts SET discipline = ?2 WHERE thread_id IN (SELECT value FROM json_each(?1))').bind(list, FORUM_FEED_DISCIPLINE[forum] || 'General Engineering'));
+      stmts.push(modLog(env, user, 'Moved', n, 'to ' + placeName(tree, forum, sub))); break;
+    }
+    case 'delete':
+      stmts.push(db.prepare('UPDATE feed_posts SET deleted = 1, deleted_by = ?2, updated_at = ?3 WHERE thread_id IN (SELECT value FROM json_each(?1)) AND deleted = 0').bind(list, user.id, now));
+      stmts.push(db.prepare("UPDATE forum_reports SET status = 'removed', resolved_by = ?2, resolved_at = ?3 WHERE target_type = 'thread' AND target_id IN (SELECT value FROM json_each(?1)) AND status = 'open'").bind(list, user.id, now));
+      stmts.push(db.prepare(`UPDATE forum_threads SET deleted = 1, deleted_by = ?2, updated_at = ?3 WHERE ${live}`).bind(list, user.id, now));
+      stmts.push(modLog(env, user, 'Deleted', n)); break;
+    default: fail(400, 'Unknown action.');
+  }
+  await db.batch(stmts);
+  return json(await forumPayload(env, user));
+}
+
+// The board: groups (A. Student...), their categories and each category's sub-categories. One change per request.
+// Renaming or removing a sub-category, or removing a category, moves its discussions in the same batch.
+const BOARD_LIMITS = { groups: 26, forums: 40, subs: 40 };
+async function boardOp(req, env) {
+  const user = await requireMod(req, env);
+  const b = await readJson(req), db = env.DB;
+  const tree = structuredClone(await forumTree(env, true)), stmts = [];
+  const group = id => tree.find(c => c.id === id) || fail(404, 'That group no longer exists. Reload the page.');
+  const forum = id => treeForum(tree, id) || fail(404, 'That category no longer exists. Reload the page.');
+  const groupOf = id => tree.find(c => c.forums.some(f => f.id === id));
+  const name = (v, label, max = 80) => text(v, 2, max, label).replace(/\s+/g, ' ');
+  const shift = (arr, i, dir) => { const j = i + (Number(dir) < 0 ? -1 : 1); if (i < 0 || j < 0 || j >= arr.length) fail(400, 'It cannot move further.'); [arr[i], arr[j]] = [arr[j], arr[i]]; };
+  // Ids are lowercase letters only: they become addresses (/forums-<id>-<sub-category>).
+  const newKey = n => {
+    const used = new Set(tree.flatMap(c => [c.id, ...c.forums.map(f => f.id)]).concat(['all', 'categories']));
+    const base = n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z]/g, '').slice(0, 20) || 'forum';
+    let k = base, i = 0;
+    while (used.has(k)) { i++; k = base + String.fromCharCode(97 + ((i - 1) % 26)).repeat(Math.ceil(i / 26)); }
+    return k;
+  };
+  const subName = (f, v, except = '') => {
+    const n = name(v, 'The sub-category name', 60);
+    if (n.toLowerCase() === 'others' || f.subs.some(x => x !== except && x.toLowerCase() === n.toLowerCase())) fail(400, `${f.name} already has “${n}”.`);
+    return n;
+  };
+  const realSub = (f, s) => f.subs.includes(s) && s !== 'Others' ? s : fail(400, s === 'Others' ? '“Others” is always kept.' : 'That sub-category no longer exists.');
+  const threadsTo = (fromForum, fromSub, toForum, toSub) => {
+    const where = fromSub == null ? 'forum = ?1' : 'forum = ?1 AND sub = ?2';
+    if (toForum !== fromForum) stmts.push(db.prepare(`UPDATE feed_posts SET discipline = ?3 WHERE thread_id IN (SELECT id FROM forum_threads WHERE ${where})`)
+      .bind(fromForum, fromSub ?? '', FORUM_FEED_DISCIPLINE[toForum] || 'General Engineering'));
+    stmts.push(db.prepare(`UPDATE forum_threads SET forum = ?3, sub = ?4 WHERE ${where}`).bind(fromForum, fromSub ?? '', toForum, toSub));
+  };
+  let action, target, detail = '';
+  switch (b.op) {
+    case 'group.add': {
+      if (tree.length >= BOARD_LIMITS.groups) fail(400, `The board has at most ${BOARD_LIMITS.groups} groups.`);
+      const n = name(b.name, 'The group name');
+      tree.push({ id: newKey(n), name: n, notice: '', forums: [] });
+      [action, target] = ['Added group', n]; break;
+    }
+    case 'group.edit': {
+      const g = group(b.group), n = name(b.name, 'The group name');
+      g.notice = text(b.notice, 0, 300, 'The notice');
+      [action, target, detail] = ['Edited group', n, g.name !== n ? 'was: ' + g.name : ''];
+      g.name = n; break;
+    }
+    case 'group.move': { const i = tree.findIndex(c => c.id === b.group); shift(tree, i, b.dir); [action, target] = ['Reordered groups', tree[i + (b.dir < 0 ? -1 : 1)].name]; break; }
+    case 'group.delete': {
+      const g = group(b.group);
+      if (g.forums.length) fail(400, 'Move or delete its categories first.');
+      tree.splice(tree.indexOf(g), 1);
+      [action, target] = ['Deleted group', g.name]; break;
+    }
+    case 'forum.add': {
+      const g = group(b.group), n = name(b.name, 'The category name');
+      if (tree.flatMap(c => c.forums).length >= BOARD_LIMITS.forums) fail(400, `The board has at most ${BOARD_LIMITS.forums} categories.`);
+      g.forums.push({ id: newKey(n), name: n, desc: text(b.desc, 0, 200, 'The description'), locked: false, subs: ['Others'] });
+      [action, target, detail] = ['Added category', n, 'in ' + g.name]; break;
+    }
+    case 'forum.edit': {
+      const f = forum(b.forum), n = name(b.name, 'The category name'), from = groupOf(f.id), to = b.group ? group(b.group) : from;
+      [action, target, detail] = ['Edited category', n, [f.name !== n && 'was: ' + f.name, !!b.locked !== f.locked && (b.locked ? 'locked' : 'unlocked'), to !== from && 'moved to ' + to.name].filter(Boolean).join(', ')];
+      Object.assign(f, { name: n, desc: text(b.desc, 0, 200, 'The description'), locked: !!b.locked });
+      if (to !== from) { from.forums.splice(from.forums.indexOf(f), 1); to.forums.push(f); }
+      break;
+    }
+    case 'forum.move': { const g = groupOf(b.forum) || forum(b.forum); const i = g.forums.findIndex(f => f.id === b.forum); shift(g.forums, i, b.dir); [action, target] = ['Reordered categories', g.forums[i + (b.dir < 0 ? -1 : 1)].name]; break; }
+    case 'forum.delete': {
+      const f = forum(b.forum), g = groupOf(f.id);
+      if (tree.flatMap(c => c.forums).length === 1) fail(400, 'The board needs at least one category.');
+      if (b.to === f.id) fail(400, 'Choose another category for its discussions.');
+      const to = forumPlace(tree, b.to, b.toSub);
+      threadsTo(f.id, null, to.forum, to.sub);
+      g.forums.splice(g.forums.indexOf(f), 1);
+      [action, target, detail] = ['Deleted category', f.name, 'discussions moved to ' + placeName(tree, to.forum, to.sub)]; break;
+    }
+    case 'sub.add': {
+      const f = forum(b.forum), n = subName(f, b.name);
+      if (f.subs.length >= BOARD_LIMITS.subs) fail(400, `A category has at most ${BOARD_LIMITS.subs} sub-categories.`);
+      f.subs.splice(f.subs.length - 1, 0, n);
+      [action, target] = ['Added sub-category', placeName(tree, f.id, n)]; break;
+    }
+    case 'sub.rename': {
+      const f = forum(b.forum), old = realSub(f, b.sub), n = subName(f, b.name, old);
+      f.subs[f.subs.indexOf(old)] = n;
+      threadsTo(f.id, old, f.id, n);
+      [action, target, detail] = ['Renamed sub-category', placeName(tree, f.id, n), 'was: ' + old]; break;
+    }
+    case 'sub.move': {
+      const f = forum(b.forum), list = f.subs.slice(0, -1), i = list.indexOf(realSub(f, b.sub));
+      shift(list, i, b.dir); f.subs = [...list, 'Others'];
+      [action, target] = ['Reordered sub-categories', f.name]; break;
+    }
+    case 'sub.delete': {
+      const f = forum(b.forum), old = realSub(f, b.sub), to = f.subs.includes(b.to) && b.to !== old ? b.to : 'Others';
+      f.subs.splice(f.subs.indexOf(old), 1);
+      threadsTo(f.id, old, f.id, to);
+      [action, target, detail] = ['Deleted sub-category', placeName(tree, f.id, old), 'discussions moved to ' + to]; break;
+    }
+    default: fail(400, 'Unknown change.');
+  }
+  const saved = tree.map(({ letter, ...c }) => c);
+  stmts.push(db.prepare(`INSERT INTO forum_board (id, tree, updated_at, updated_by) VALUES (1, ?1, ?2, ?3)
+    ON CONFLICT(id) DO UPDATE SET tree = ?1, updated_at = ?2, updated_by = ?3`).bind(JSON.stringify(saved), Date.now(), user.id));
+  stmts.push(modLog(env, user, action, target, detail));
+  await db.batch(stmts);
+  BOARD_CACHE = null;
+  return json(await forumPayload(env, user));
+}
+
+async function modLogList(req, env) {
+  await requireMod(req, env);
+  const rows = await env.DB.prepare(`SELECT l.*, u.username FROM forum_modlog l LEFT JOIN users u ON u.id = l.actor_id
+    ORDER BY l.created_at DESC LIMIT 200`).all();
+  return json({ log: rows.results.map(r => ({ id: r.id, by: r.username || 'former member', action: r.action, target: r.target, detail: r.detail, date: r.created_at })) });
 }
 
 async function deletePost(req, env, type, id) {
   const user = await requireUser(req, env);
   const table = type === 'thread' ? 'forum_threads' : 'forum_replies';
-  const row = await env.DB.prepare(`SELECT author_id FROM ${table} WHERE id = ? AND deleted = 0`).bind(id).first();
+  const row = await env.DB.prepare(`SELECT author_id, ${type === 'thread' ? 'title' : 'text'} AS label FROM ${table} WHERE id = ? AND deleted = 0`).bind(id).first();
   if (!row) fail(404, 'That post no longer exists.');
   if (row.author_id !== user.id && !isMod(user)) fail(403, 'You can only delete your own posts.');
   const now = Date.now(), stmts = [env.DB.prepare(`UPDATE ${table} SET deleted = 1, deleted_by = ?, updated_at = ? WHERE id = ?`).bind(user.id, now, id)];
@@ -1512,6 +1742,7 @@ async function deletePost(req, env, type, id) {
   else stmts.push(env.DB.prepare('UPDATE feed_posts SET deleted = 1, deleted_by = ?, updated_at = ? WHERE thread_id = ? AND deleted = 0').bind(user.id, now, id));
   // Reports about removed content are settled automatically.
   stmts.push(env.DB.prepare("UPDATE forum_reports SET status = 'removed', resolved_by = ?, resolved_at = ? WHERE target_type = ? AND target_id = ? AND status = 'open'").bind(user.id, now, type, id));
+  if (row.author_id !== user.id) stmts.push(modLog(env, user, type === 'thread' ? 'Deleted' : 'Deleted reply', String(row.label || '').slice(0, 120)));
   await env.DB.batch(stmts);
   return json(await forumPayload(env, user));
 }
@@ -1570,9 +1801,13 @@ async function resolveReport(req, env, reportId) {
     if (report.target_type === 'thread') stmts.push(env.DB.prepare('UPDATE feed_posts SET deleted = 1, deleted_by = ?, updated_at = ? WHERE thread_id = ? AND deleted = 0').bind(user.id, now, report.target_id));
     if (report.target_type === 'post') stmts.push(env.DB.prepare(`UPDATE forum_threads SET deleted = 1, deleted_by = ?, updated_at = ?
       WHERE id = (SELECT thread_id FROM feed_posts WHERE id = ?) AND deleted = 0`).bind(user.id, now, report.target_id));
+    stmts.push(modLog(env, user, 'Removed reported ' + report.target_type, report.label || report.target_id, report.reason));
     await env.DB.batch(stmts);
   } else if (action === 'dismiss') {
-    await env.DB.prepare("UPDATE forum_reports SET status = 'dismissed', resolved_by = ?, resolved_at = ? WHERE id = ?").bind(user.id, now, reportId).run();
+    await env.DB.batch([
+      env.DB.prepare("UPDATE forum_reports SET status = 'dismissed', resolved_by = ?, resolved_at = ? WHERE id = ?").bind(user.id, now, reportId),
+      modLog(env, user, 'Dismissed report', report.label || report.target_id, report.reason),
+    ]);
   } else fail(400, 'Unknown action.');
   return json({ ok: true });
 }

@@ -437,5 +437,31 @@ adds an index on `forum_threads(forum, sub, deleted)`.
   and `/forums-<category>-<sub-category>` (e.g. `/forums-electrical-cable-and-cable-tray-sizing`). The older
   `/forums-categories` still opens the board index. Back and Forward work; the category pages are listed in
   `/sitemap.xml`.
-- Renaming a sub-category: change it in both lists, then move its discussions with an UPDATE of `forum_threads.sub`
-  (otherwise they show under "Others" until moved).
+- Renaming a sub-category: do it in Forum › Moderation › Board (see below), which moves its discussions too.
+
+## Forum moderation (migration 0034)
+
+Apply `migrations/0034_forum_moderation.sql` before deploying the Worker:
+`npx.cmd wrangler d1 migrations apply inhinyeroph-db --remote`. It adds `forum_board` (the edited category tree),
+`forum_threads.pinned_at` and `forum_modlog`.
+- Admins and moderators see **Moderation** on the board index and in the account menu. It has three tabs:
+  - **Board**: add, edit, reorder (↑ ↓) and delete groups (A., B., …), categories and sub-categories; give a
+    category a description and lock it (only admins and moderators start discussions there; members can still
+    reply). Renaming or deleting a sub-category, and deleting a category, moves its discussions in the same step.
+    "Others" is always kept as the last sub-category, a group can only be deleted when empty, and the board keeps at
+    least one category. Limits: 26 groups, 40 categories, 40 sub-categories each.
+  - **Flagged content**: the reports queue as before.
+  - **Log**: the latest 200 moderator actions. Board changes, pin, close, move, rename, deletions of other people's
+    posts, bulk actions and report decisions are all recorded.
+- A discussion has **Pin / Unpin** and **Rename** next to Move, Close and Delete. Pinned discussions are listed first
+  (except in search results) with a "Pinned" label.
+- A discussion list has **Select discussions**: pick rows (or "Select this page"), then Pin, Unpin, Close, Reopen,
+  Move or Delete them together (`POST /api/forum/bulk`, up to 200).
+- API (all admins and moderators only): `POST /api/forum/board { op, ... }`, `POST /api/forum/bulk`,
+  `POST /api/forum/threads/:id/pin { pinned }`, `POST /api/forum/threads/:id/edit { title }`, `GET /api/forum/modlog`.
+- Until the first board change the Worker uses `FORUM_TREE` in `src/worker.js`; after that the saved board in
+  `forum_board` wins, so editing `FORUM_TREE` no longer changes the live board. To return to `FORUM_TREE`, run
+  `DELETE FROM forum_board`, but first move every discussion out of categories that `FORUM_TREE` does not have:
+  the Forum page cannot show a discussion whose category is missing.
+- New categories file their home-feed cards under "General Engineering". The home feed's own Ask categories
+  (`ASK_CATEGORIES` in `build/static/feed.js`) are a fixed list and do not follow board changes.

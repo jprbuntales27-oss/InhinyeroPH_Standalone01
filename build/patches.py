@@ -3046,3 +3046,64 @@ PAGE_PATCHES += [
      "@media(max-width:820px){.iph-catindex,.iph-subbar,.iph-cathead{padding-left:16px;padding-right:16px}}"
      "</style></head>"),
 ]
+
+# ---------------------------------------------------------------- Forum moderation (build/forum_moderation.js)
+# Admins and moderators maintain the whole board: Moderation (Board: groups, categories and sub-categories; Flagged
+# content; Log), Pin and Rename on a discussion, Select on a list for bulk pin, close, move and delete, pinned
+# discussions first, and locked categories. The server side is boardOp, bulkThreads, pinThread and retitleThread in
+# src/worker.js (migration 0034).
+with open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'forum_moderation.js'), encoding='utf-8') as _f:
+    _FORUM_MOD_JS = _f.read()
+PATCHES += [
+    ('32', "/* ---------- FORUM CATEGORIES (build/forum_categories.js", _FORUM_MOD_JS + "\n/* ---------- FORUM CATEGORIES (build/forum_categories.js"),
+    ('32', "const list=filtered(),shown", "const list=iphPinnedFirst(filtered()),shown"),
+    ('32', '<span class="dtitle">${stBadge(t.status)}', '<span class="dtitle">${iphPinTag(t)}${stBadge(t.status)}'),
+    ('32', '<button class="drow" data-open="${t.id}" type="button">', '<button class="drow${iphRowClass(t)}" data-open="${t.id}" type="button"${iphRowAttrs(t)}>'),
+    ('32', '  <div class="dlist">', '  ${iphBulkBar()}<div class="dlist">'),
+    ('32', "  if(d.open){",
+     "  if(d.bulk){iphBulk(d.bulk);return}\n"
+     "  if(d.open&&iphSel.on&&b.classList.contains('drow')){if(!allThreads().find(t=>t.id===d.open)?.sample)iphSel.has(d.open)?iphSel.delete(d.open):iphSel.add(d.open);renderList();return}\n"
+     "  if(d.open){"),
+    ('32', 'data-act="move" type="button">Move</button>',
+     'data-act="move" type="button">Move</button><button class="btn btn-outline btn-sm" data-act="pin" type="button">${t.pinned?\'Unpin\':\'Pin\'}</button>'
+     '<button class="btn btn-outline btn-sm" data-act="retitle" type="button">Rename</button>'),
+    ('32', "move:()=>iphOpenMove(openId),", "move:()=>iphOpenMove(openId),modhub:()=>iphModHub(),pin:()=>iphPinOpen(),retitle:()=>iphRetitle(openId),"),
+    ('32', '<button data-act="reports" type="button">${canModerate()?\'Review flagged content\':\'My reports\'}</button>',
+     '${canModerate()&&forumLive?\'<button data-act="modhub" type="button">Moderation</button>\':\'\'}<button data-act="reports" type="button">${canModerate()?\'Review flagged content\':\'My reports\'}</button>'),
+]
+PAGE_PATCHES += [
+    ("pages/forums.html", "</head>", "<style id=\"iph-forum-mod\">"
+     ".iph-pin{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:99px;background:#fff1d6;color:#8a5a00;font-size:10.5px;font-weight:800;vertical-align:1px}"
+     ".iph-locked{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--muted);font-size:10.5px;font-weight:700;vertical-align:1px}"
+     ".iph-bulk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 22px 10px}"
+     ".iph-bulk.on{position:sticky;top:0;z-index:5;margin:0 12px 10px;padding:8px 10px;border:1px solid var(--blue);border-radius:12px;background:var(--blue-p)}"
+     ".iph-bulk strong{font-size:12.5px;margin-right:4px}.iph-bulk-sep{flex:1}"
+     ".iph-danger{color:#b42318!important;border-color:#f1b5ae!important}.iph-danger:hover{background:#fdecea!important}"
+     ".drow.iph-selecting{box-shadow:inset 4px 0 0 var(--line)}.drow.iph-selected{background:var(--blue-p)!important;box-shadow:inset 4px 0 0 var(--blue)}"
+     ".iph-mtabs{display:flex;gap:4px;margin:0 0 12px;border-bottom:1px solid var(--line)}"
+     ".iph-mtabs button{border:0;background:none;padding:8px 12px;font-size:13px;font-weight:650;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}"
+     ".iph-mtabs button[aria-selected=\"true\"]{color:var(--blue);border-bottom-color:var(--blue)}"
+     ".iph-mb-hint{margin:0 0 12px}"
+     ".iph-mb-group{border:1px solid var(--line);border-radius:11px;margin:0 0 10px;overflow:hidden}"
+     ".iph-mb-ghead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:var(--soft)}.iph-mb-ghead small{color:var(--muted);font-size:11.5px}"
+     ".iph-mb-tools{margin-left:auto;display:flex;gap:4px;flex:none}"
+     ".iph-mb-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;padding:3px 9px;font-size:12px;cursor:pointer}"
+     ".iph-mb-btn:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}.iph-mb-btn:disabled{opacity:.35;cursor:default}"
+     ".iph-mb-list{list-style:none;margin:0;padding:0}"
+     ".iph-mb-list li{display:flex;align-items:center;gap:8px;padding:7px 10px;border-top:1px solid var(--line);font-size:13px}"
+     ".iph-mb-list li>span:first-child{min-width:0}.iph-mb-list small{margin-left:8px;color:var(--muted);font-size:11.5px}"
+     ".iph-mb-empty{margin:0;padding:8px 10px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}"
+     ".iph-mb-add{display:block;padding:7px 10px;border-top:1px solid var(--line);font-size:12.5px}"
+     ".iph-mb-inline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;padding:6px 0;font-size:12.5px}"
+     ".iph-mb-group>.iph-mb-inline{padding:8px 10px;border-top:1px solid var(--line)}"
+     ".iph-mb-inline input,.iph-mb-inline select{flex:1 1 160px;min-width:0;padding:6px 9px;border:1px solid var(--border);border-radius:8px;font:inherit;background:var(--card);color:var(--ink)}"
+     ".iph-mb-newgroup{margin-top:4px}"
+     ".iph-mb-form{margin:10px 0 4px}.iph-mb-form h3,.iph-mb-h{font-size:14px;margin:14px 0 8px}"
+     ".iph-mb-check{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin:4px 0 10px}"
+     ".iph-mb-list form.iph-mb-inline{padding:0}"
+     ".iph-mlog{list-style:none;margin:0;padding:0;max-height:60vh;overflow:auto}"
+     ".iph-mlog li{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:12.5px}"
+     ".iph-mlog-when{color:var(--muted);font-size:11.5px}.iph-mlog small{color:var(--muted)}"
+     "@media(max-width:560px){.iph-mlog li{grid-template-columns:1fr;gap:2px}.iph-mb-list li{flex-wrap:wrap}}"
+     "</style></head>"),
+]

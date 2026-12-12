@@ -9,7 +9,7 @@
      - Posting picks a category and a sub-category; moderators can move a discussion (POST .../move). */
 function iphSyncCategories(list){
   if(!Array.isArray(list)||!list.length)return;
-  const next=list.map(c=>({id:c.id,name:(c.letter?c.letter+'. ':'')+c.name,notice:c.notice,forums:c.forums.map(f=>({id:f.id,name:f.name,subs:[...f.subs]}))}));
+  const next=list.map(c=>({id:c.id,raw:c.name,name:(c.letter?c.letter+'. ':'')+c.name,notice:c.notice,forums:c.forums.map(f=>({id:f.id,name:f.name,desc:f.desc,locked:!!f.locked,subs:[...f.subs]}))}));
   CATEGORIES.splice(0,CATEGORIES.length,...next);
   FORUMS.splice(0,FORUMS.length,...CATEGORIES.flatMap(c=>c.forums.map(f=>({...f,cat:c}))));
 }
@@ -83,6 +83,8 @@ const IPH_FORUM_DESC={
   civil:'Site works, foundations, concrete and steel structures, BIM and coordination.',
   architectural:'Architectural design, building codes and permits, space planning and finishes.',
   cp:'Corrosion, impressed current and sacrificial anode systems, CP design.'};
+// The server's description wins; this built-in copy shows until /api/forum answers.
+const iphDesc=f=>f.desc!==undefined?f.desc:IPH_FORUM_DESC[f.id]||'';
 const iphWhen=d=>new Date(d).toLocaleString('en',{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
 function iphBoardStats(list){
   const st={},add=(k,t)=>{const o=st[k]||(st[k]={topics:0,posts:0,last:null});o.topics++;o.posts+=1+t.replies.length;
@@ -101,15 +103,15 @@ function iphRenderIndex(){
     return `<button class="iph-blast-t" data-open="${o.last.t.id}" type="button" title="${esc(o.last.t.title)}">${o.last.reply?'Re: ':''}${esc(o.last.t.title)}</button><span>by <b>${esc(m.name||'Former member')}</b></span><span>${esc(iphWhen(o.last.when))}</span>`};
   const nums=o=>`<div class="iph-bnum">${o.topics.toLocaleString('en')}</div><div class="iph-bnum">${o.posts.toLocaleString('en')}</div>`;
   const small=o=>`<span class="iph-bsmall">${iphTopics(o.topics)} · ${o.posts} ${o.posts===1?'post':'posts'}</span>`;
-  const row=(title,attrs,desc,subs,o)=>`<div class="iph-brow" role="row"><div class="iph-bmain" role="cell"><span class="iph-bico${o.topics?'':' iph-bzero'}">${IPH_ROW_ICON}</span><div class="iph-btext">
-      <button class="iph-btitle" ${attrs} type="button">${esc(title)}</button>${desc?`<p class="iph-bdesc">${esc(desc)}</p>`:''}${subs}${small(o)}</div></div>
+  const row=(title,attrs,desc,subs,o,locked)=>`<div class="iph-brow" role="row"><div class="iph-bmain" role="cell"><span class="iph-bico${o.topics?'':' iph-bzero'}">${IPH_ROW_ICON}</span><div class="iph-btext">
+      <button class="iph-btitle" ${attrs} type="button">${esc(title)}</button>${locked?'<span class="iph-locked" title="Only moderators start discussions here">Locked</span>':''}${desc?`<p class="iph-bdesc">${esc(desc)}</p>`:''}${subs}${small(o)}</div></div>
     ${nums(o)}<div class="iph-blast" role="cell">${last(o)}</div></div>`;
   const sections=CATEGORIES.map(c=>{
     let rows;
     if(c.forums.length===1){const f=c.forums[0];
-      rows=f.subs.filter(s=>hit(c.name,f.name,s)).map(s=>row(s,`data-forum="${f.id}" data-sub="${esc(s)}"`,'','',stat('s|'+f.id+'|'+s))).join('');
-    }else rows=c.forums.filter(f=>hit(c.name,f.name,IPH_FORUM_DESC[f.id]||'',...f.subs)).map(f=>row(f.name,`data-forum="${f.id}" data-sub=""`,IPH_FORUM_DESC[f.id]||'',
-      `<div class="iph-bsubs"><b>Sub-categories:</b> ${f.subs.map(s=>`<button data-forum="${f.id}" data-sub="${esc(s)}" type="button">${esc(s)}</button>`).join(', ')}</div>`,stat('f|'+f.id))).join('');
+      rows=f.subs.filter(s=>hit(c.name,f.name,s)).map(s=>row(s,`data-forum="${f.id}" data-sub="${esc(s)}"`,'','',stat('s|'+f.id+'|'+s),f.locked)).join('');
+    }else rows=c.forums.filter(f=>hit(c.name,f.name,iphDesc(f),...f.subs)).map(f=>row(f.name,`data-forum="${f.id}" data-sub=""`,iphDesc(f),
+      `<div class="iph-bsubs"><b>Sub-categories:</b> ${f.subs.map(s=>`<button data-forum="${f.id}" data-sub="${esc(s)}" type="button">${esc(s)}</button>`).join(', ')}</div>`,stat('f|'+f.id),f.locked)).join('');
     if(!rows)return '';
     const shut=folded.has(c.id),one=c.forums.length===1;
     return `<section class="iph-board${shut?' folded':''}" role="table" aria-label="${esc(c.name)}"><div class="iph-bhead" role="row">
@@ -121,7 +123,7 @@ function iphRenderIndex(){
   const posts=all.reduce((s,t)=>s+1+t.replies.length,0),subTotal=FORUMS.reduce((s,f)=>s+f.subs.length,0);
   $('#center').innerHTML=`<div class="center-head"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h2 style="font-size:19px;margin:0">Board index</h2></div><button aria-label="Show or hide forum navigation" class="icon-btn" data-act="toggleLeft" type="button">${icon('side')}</button></div></div>
   <div class="tools"><label class="search-big">${icon('search')}<input aria-label="Find a category" autocomplete="off" id="iphCatQ" placeholder="Find a category or sub-category, e.g. cable sizing, P6, board exam" type="search" value="${esc(iphRenderIndex.q||'')}"/></label>
-  <div class="tool-row"><button class="btn btn-primary" data-act="ask" type="button">${icon('plus')}Ask a Question</button><button class="btn btn-outline" data-act="browse" type="button">${icon('list')}All discussions</button></div></div>
+  <div class="tool-row"><button class="btn btn-primary" data-act="ask" type="button">${icon('plus')}Ask a Question</button><button class="btn btn-outline" data-act="browse" type="button">${icon('list')}All discussions</button>${canModerate()&&forumLive?'<button class="btn btn-outline" data-act="modhub" type="button">Moderation</button>':''}</div></div>
   <div class="iph-catindex">${sections||`<div class="empty"><strong>No category matches “${esc(q)}”.</strong>Try another word, or search the discussions instead.</div>`}
   <p class="iph-bstats"><b>Statistics:</b> Total topics ${all.length.toLocaleString('en')} · Total posts ${posts.toLocaleString('en')} · ${FORUMS.length} categories · ${subTotal} sub-categories</p></div>`;
   const i=$('#iphCatQ');i.addEventListener('input',()=>{iphRenderIndex.q=i.value;const p=i.selectionStart;iphRenderIndex();const j=$('#iphCatQ');j.focus();j.setSelectionRange(p,p)});
@@ -146,9 +148,8 @@ function iphSubBar(){
 
 /* Category and sub-category fields, for asking and for moving a discussion. */
 function iphPlaceFields(forum,sub){
-  return `<div class="grid2"><div class="fld"><label for="aCat">Category *</label><select id="aCat" required><option value="">Choose…</option>${CATEGORIES.map(c=>c.forums.length===1
-      ?`<option value="${c.forums[0].id}" ${c.forums[0].id===forum?'selected':''}>${esc(c.name)}</option>`
-      :`<optgroup label="${esc(c.name)}">${c.forums.map(f=>`<option value="${f.id}" ${f.id===forum?'selected':''}>${esc(f.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>
+  return `<div class="grid2"><div class="fld"><label for="aCat">Category *</label><select id="aCat" required><option value="">Choose…</option>${CATEGORIES.filter(c=>c.forums.length).map(c=>{const o=(f,label)=>{const shut=f.locked&&!canModerate();return `<option value="${f.id}" ${f.id===forum&&!shut?'selected':''} ${shut?'disabled':''}>${esc(label)}${f.locked?' (locked)':''}</option>`};
+      return c.forums.length===1?o(c.forums[0],c.name):`<optgroup label="${esc(c.name)}">${c.forums.map(f=>o(f,f.name)).join('')}</optgroup>`}).join('')}</select></div>
    <div class="fld" id="aSubFld"><label for="aSub">Sub-category *</label><select id="aSub" required></select></div></div>`;
 }
 function iphPlaceWire(sub){
