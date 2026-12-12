@@ -1360,6 +1360,30 @@ PAGE_PATCHES += [
     for page in ("pages/engineeringkit.html", "pages/forums.html", "pages/members.html",
                  "pages/prc-statistics.html", "pages/contribution.html")
 ]
+# ---------------- Compact footer on phones (640 px wide and less). The four footer columns stacked into a 1,000 px
+# block, taller than the screen. On phones: a smaller logo, About and Contact on one line, the three link lists as
+# one wrapped block of links without their headings (the header's Menu has the same pages), no Back to Top, and
+# tighter spacing. The framed tool pages copy these styles (_SITE_FOOTER_JS above copies computed styles), so they
+# get the same footer. The site's footer rules are !important inside the cascade layer iph-reference-priority (the
+# "ref-layout" style), which beats any !important outside a layer: these rules join that same layer, later, so
+# they win there by the usual order.
+_FOOTER_COMPACT_CSS = (
+    '@layer iph-reference-priority{@media (max-width:640px){'
+    'html body>footer{margin-top:20px!important;padding:18px 0 calc(12px + env(safe-area-inset-bottom,0px))!important}'
+    'html body>footer .footer-grid{display:block!important}'
+    'html body>footer .footer-col{display:inline!important;margin:0!important;padding:0!important}'
+    'html body>footer .footer-col.ip36-footer-about{display:block!important;margin:0 0 10px!important;padding:0 0 10px!important;border-bottom:1px solid #e8e8ed!important}'
+    'html body>footer .footer-col h4{display:none!important}'
+    'html body>footer .footer-col .brand{display:inline-block!important;margin:0!important}'
+    'html body>footer .iph-brand-window{width:112px!important;margin:0!important}'
+    'html body>footer .footer-desc{margin:6px 0 2px!important;font-size:12px!important;line-height:1.45!important}'
+    'html body>footer .footer-col a:not(.brand){display:inline-block!important;margin:0 16px 0 0!important;padding:0!important;'
+    'font-size:13px!important;line-height:32px!important}'
+    'html body>footer .footer-col a[href="#top"]:not(.brand){display:none!important}'
+    'html body>footer .footer-bottom{margin-top:10px!important;padding-top:10px!important;gap:4px!important;font-size:11px!important;line-height:1.45!important}'
+    '}}')
+MAIN_PATCHES += [('</head>', '<style id="iph-footer-compact">' + _FOOTER_COMPACT_CSS + '</style></head>')]
+
 PAGE_PATCHES += [
     # Contribution's note sat outside the content column; line it up with <main> (1280px max, 24px gutters).
     ("pages/contribution.html", "</body>", std_style(
