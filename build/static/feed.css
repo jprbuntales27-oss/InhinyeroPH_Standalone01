@@ -27,6 +27,8 @@ body.iph-home #sectionDock { display: none !important; }
 .iphf-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
 .iphf-col > *, .iphf-feed > * { min-width: 0; }
 .iphf-side { position: sticky; top: calc(var(--header-h, 64px) + 16px); }
+/* A side column taller than the screen scrolls on its own, so its last cards are not cut off while it stays in place. */
+.iphf-side { max-height: calc(100vh - var(--header-h, 64px) - 32px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, .18) transparent; border-radius: var(--f-radius); }
 .iphf-card { background: #fff; border: 1px solid var(--f-line); border-radius: var(--f-radius); overflow: hidden; }
 .iphf-pad { padding: 18px; }
 .iphf-h { font-size: 15px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }

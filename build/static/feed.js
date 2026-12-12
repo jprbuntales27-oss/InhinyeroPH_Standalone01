@@ -172,20 +172,19 @@
   // ---------------------------------------------------------------- page frame
   root.innerHTML = `<div class="iphf-wrap">
     <div class="iphf-layout">
-      <aside class="iphf-col iphf-left iphf-side" aria-label="Your profile and disciplines">
+      <aside class="iphf-col iphf-left iphf-side" aria-label="Your profile and top contributors">
         <section class="iphf-card" id="iphfProfile"></section>
-        <section class="iphf-card iphf-pad"><h2 class="iphf-h">Engineering disciplines</h2><div id="iphfDisc"></div>
-          <a class="iphf-more" href="#forums">Open the Forum →</a></section>
+        <!-- The Engineering disciplines card (filter the feed by discipline) was removed on 2026-12-12. -->
+        <section class="iphf-card iphf-pad"><h2 class="iphf-h">Top contributors</h2><p class="iphf-sub" style="margin:-4px 0 6px">Most active members in the last 30 days</p><div id="iphfTop"></div>
+          <a class="iphf-more" href="#members">Discover members →</a></section>
       </aside>
       <section class="iphf-col" aria-label="Community feed">
         <section class="iphf-card iphf-composer" id="iphfComposer"></section>
         <div class="iphf-filters" id="iphfFilters"></div>
         <div class="iphf-feed" id="iphfFeedList" aria-live="polite"></div>
       </section>
-      <aside class="iphf-col iphf-right iphf-side" aria-label="Tools and community">
-        <!-- The Engineering tools card is gone: the header's Tools menu has the same links. -->
-        <section class="iphf-card iphf-pad"><h2 class="iphf-h">Top contributors</h2><p class="iphf-sub" style="margin:-4px 0 6px">Most active members in the last 30 days</p><div id="iphfTop"></div>
-          <a class="iphf-more" href="#members">Discover members →</a></section>
+      <aside class="iphf-col iphf-right iphf-side" aria-label="Trending and news">
+        <!-- The Engineering tools card is gone: the header's Tools menu has the same links. Top contributors is in the left column. -->
         <!-- Trending: shown only while some posts or Forum discussions are trending (worker: out.hot). -->
         <section class="iphf-card iphf-pad" id="iphfTrendCard" hidden><h2 class="iphf-h">Trending now <span style="color:#0071e3">${ico('trend')}</span></h2><p class="iphf-sub" style="margin:-4px 0 4px">Most discussed in the last 7 days</p><div id="iphfTrending"></div></section>
         <!-- Engineering news from Philippine news sites (worker: GET /api/news). Hidden until stories arrive. -->
@@ -215,6 +214,7 @@
   }
 
   function renderDisciplines() {
+    if (!$('#iphfDisc')) return;   // the disciplines card was removed from the page
     $('#iphfDisc').innerHTML = DISCIPLINES.map(([n, i]) => `<button class="iphf-link${S.discipline === n ? ' on' : ''}" type="button" data-disc="${esc(n)}">${ico(i)}<span>${esc(n)}</span></button>`).join('');
   }
 
