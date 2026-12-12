@@ -96,21 +96,22 @@ function iphBoardStats(list){
 const IPH_FOLD_KEY='iph-board-folded';
 const iphFolded=()=>{try{return JSON.parse(localStorage.getItem(IPH_FOLD_KEY))||[]}catch(_){return []}};
 const IPH_ROW_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 7.5h8M8 10.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+/* One board row: icon, title, description, sub-category links, Topics, Posts and Last post. */
+const iphBLast=o=>{if(!o.last)return '<span class="iph-bnone">No posts yet</span>';const m=member(o.last.by);
+    return `<button class="iph-blast-t" data-open="${o.last.t.id}" type="button" title="${esc(o.last.t.title)}">${o.last.reply?'Re: ':''}${esc(o.last.t.title)}</button><span>by <b>${esc(m.name||'Former member')}</b></span><span>${esc(iphWhen(o.last.when))}</span>`};
+const iphBNums=o=>`<div class="iph-bnum">${o.topics.toLocaleString('en')}</div><div class="iph-bnum">${o.posts.toLocaleString('en')}</div>`;
+const iphBSmall=o=>`<span class="iph-bsmall">${iphTopics(o.topics)} · ${o.posts} ${o.posts===1?'post':'posts'}</span>`;
+const iphBRow=(title,attrs,desc,subs,o,locked)=>`<div class="iph-brow" role="row"><div class="iph-bmain" role="cell"><span class="iph-bico${o.topics?'':' iph-bzero'}">${IPH_ROW_ICON}</span><div class="iph-btext">
+      <button class="iph-btitle" ${attrs} type="button">${esc(title)}</button>${locked?'<span class="iph-locked" title="Only moderators start discussions here">Locked</span>':''}${desc?`<p class="iph-bdesc">${esc(desc)}</p>`:''}${subs}${iphBSmall(o)}</div></div>
+    ${iphBNums(o)}<div class="iph-blast" role="cell">${iphBLast(o)}</div></div>`;
 function iphRenderIndex(){
   const all=allThreads(),stat=iphBoardStats(all),q=(iphRenderIndex.q||'').trim().toLowerCase(),folded=new Set(q?[]:iphFolded());
   const hit=(...s)=>!q||s.join(' ').toLowerCase().includes(q);
-  const last=o=>{if(!o.last)return '<span class="iph-bnone">No posts yet</span>';const m=member(o.last.by);
-    return `<button class="iph-blast-t" data-open="${o.last.t.id}" type="button" title="${esc(o.last.t.title)}">${o.last.reply?'Re: ':''}${esc(o.last.t.title)}</button><span>by <b>${esc(m.name||'Former member')}</b></span><span>${esc(iphWhen(o.last.when))}</span>`};
-  const nums=o=>`<div class="iph-bnum">${o.topics.toLocaleString('en')}</div><div class="iph-bnum">${o.posts.toLocaleString('en')}</div>`;
-  const small=o=>`<span class="iph-bsmall">${iphTopics(o.topics)} · ${o.posts} ${o.posts===1?'post':'posts'}</span>`;
-  const row=(title,attrs,desc,subs,o,locked)=>`<div class="iph-brow" role="row"><div class="iph-bmain" role="cell"><span class="iph-bico${o.topics?'':' iph-bzero'}">${IPH_ROW_ICON}</span><div class="iph-btext">
-      <button class="iph-btitle" ${attrs} type="button">${esc(title)}</button>${locked?'<span class="iph-locked" title="Only moderators start discussions here">Locked</span>':''}${desc?`<p class="iph-bdesc">${esc(desc)}</p>`:''}${subs}${small(o)}</div></div>
-    ${nums(o)}<div class="iph-blast" role="cell">${last(o)}</div></div>`;
   const sections=CATEGORIES.map(c=>{
     let rows;
     if(c.forums.length===1){const f=c.forums[0];
-      rows=f.subs.filter(s=>hit(c.name,f.name,s)).map(s=>row(s,`data-forum="${f.id}" data-sub="${esc(s)}"`,'','',stat('s|'+f.id+'|'+s),f.locked)).join('');
-    }else rows=c.forums.filter(f=>hit(c.name,f.name,iphDesc(f),...f.subs)).map(f=>row(f.name,`data-forum="${f.id}" data-sub=""`,iphDesc(f),
+      rows=f.subs.filter(s=>hit(c.name,f.name,s)).map(s=>iphBRow(s,`data-forum="${f.id}" data-sub="${esc(s)}"`,'','',stat('s|'+f.id+'|'+s),f.locked)).join('');
+    }else rows=c.forums.filter(f=>hit(c.name,f.name,iphDesc(f),...f.subs)).map(f=>iphBRow(f.name,`data-forum="${f.id}" data-sub=""`,iphDesc(f),
       `<div class="iph-bsubs"><b>Sub-categories:</b> ${f.subs.map(s=>`<button data-forum="${f.id}" data-sub="${esc(s)}" type="button">${esc(s)}</button>`).join(', ')}</div>`,stat('f|'+f.id),f.locked)).join('');
     if(!rows)return '';
     const shut=folded.has(c.id),one=c.forums.length===1;
@@ -140,10 +141,20 @@ function iphCatPath(){
   const f=F.forum&&forumOf(F.forum);if(!f)return '';
   return `<div class="iph-catpath"><button class="link" data-act="cats" type="button">Board index</button> › ${esc(f.cat.name)}${F.sub?` › <button class="link" data-forum="${f.id}" data-sub="" type="button">${esc(f.name)}</button>`:''}</div>`;
 }
+/* A category page: its sub-category index (the same board rows: Topics, Posts, Last post) above its discussions.
+   A sub-category page keeps the quick bar of sub-categories instead. */
 function iphSubBar(){
   const f=F.forum&&forumOf(F.forum);if(!f)return '';
+  const head=`<div class="iph-cathead"><h2>${esc(F.sub||f.name)}</h2>${iphCatPath()}${!F.sub&&iphDesc(f)?`<p class="iph-cathint">${esc(iphDesc(f))}</p>`:''}</div>`;
+  if(!F.sub){
+    const stat=iphBoardStats(allThreads());
+    const rows=f.subs.map(s=>iphBRow(s,`data-forum="${f.id}" data-sub="${esc(s)}"`,'','',stat('s|'+f.id+'|'+s),false)).join('');
+    return head+`<div class="iph-catindex iph-subindex"><section class="iph-board" role="table" aria-label="Sub-categories of ${esc(f.name)}"><div class="iph-bhead" role="row">
+      <div role="columnheader">Sub-categories${f.locked?' <span class="iph-locked">Locked</span>':''}</div><div role="columnheader">Topics</div><div role="columnheader">Posts</div><div role="columnheader">Last post</div><span></span></div>
+      <div class="iph-brows">${rows}</div></section><h3 class="iph-subindex-h">Discussions in ${esc(f.name)}</h3></div>`;
+  }
   const n=iphCounts();
-  return `<div class="iph-cathead"><h2>${esc(F.sub||f.name)}</h2>${iphCatPath()}</div><div class="iph-subbar" role="group" aria-label="Sub-categories of ${esc(f.name)}"><button aria-pressed="${!F.sub}" data-forum="${f.id}" data-sub="" type="button">All<span>${n.forum[f.id]||0}</span></button>${f.subs.map(s=>`<button aria-pressed="${F.sub===s}" data-forum="${f.id}" data-sub="${esc(s)}" type="button">${esc(s)}<span>${n.sub[f.id+'|'+s]||0}</span></button>`).join('')}</div>`;
+  return head+`<div class="iph-subbar" role="group" aria-label="Sub-categories of ${esc(f.name)}"><button aria-pressed="false" data-forum="${f.id}" data-sub="" type="button">All<span>${n.forum[f.id]||0}</span></button>${f.subs.map(s=>`<button aria-pressed="${F.sub===s}" data-forum="${f.id}" data-sub="${esc(s)}" type="button">${esc(s)}<span>${n.sub[f.id+'|'+s]||0}</span></button>`).join('')}</div>`;
 }
 
 /* Category and sub-category fields, for asking and for moving a discussion. */

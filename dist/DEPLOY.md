@@ -430,9 +430,11 @@ adds an index on `forum_threads(forum, sub, deleted)`.
   (`/forums`). Each lettered group is a bar with Topics, Posts and Last post columns. A group of several categories
   (B. Engineering Design) has a row per category, with a short description and its sub-categories listed under it.
   A group of one category has a row per sub-category. Groups fold up with the +/− button, remembered on that device.
-  The descriptions are `IPH_FORUM_DESC` in `build/forum_categories.js`. Counts and the last post come from the
-  discussions the page already loads (`/api/forum`), so no server change was needed. Category pages have a
-  sub-category bar, the side menu has counts, and "Ask" picks a category and a sub-category.
+  Moderators edit the descriptions (Moderation › Board); `IPH_FORUM_DESC` in `build/forum_categories.js` only shows
+  until `/api/forum` answers. Counts and the last post come from the discussions the page already loads.
+- **Sub-category index**: each category page (`/forums-electrical`) opens with a table of its sub-categories
+  (Topics, Posts, Last post) above "Discussions in …"; a sub-category page keeps the quick bar of sub-categories.
+  The side menu has counts, and "Ask" picks a category and a sub-category.
 - Addresses: `/forums` (board index), `/forums-all` (all discussions), `/forums-<category>` (e.g. `/forums-electrical`)
   and `/forums-<category>-<sub-category>` (e.g. `/forums-electrical-cable-and-cable-tray-sizing`). The older
   `/forums-categories` still opens the board index. Back and Forward work; the category pages are listed in

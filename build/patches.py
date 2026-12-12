@@ -3041,6 +3041,8 @@ PAGE_PATCHES += [
      ".iph-blast-t{border:0;background:none;padding:0;font-size:12.5px;font-weight:700;color:var(--blue);text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.iph-blast-t:hover{text-decoration:underline}"
      ".iph-bnone{font-style:italic}"
      ".iph-bstats{margin:4px 2px 0;font-size:12px;color:var(--muted)}.iph-bstats b{color:var(--ink)}"
+     # A category page: its sub-category index above the discussions.
+     ".iph-subindex{padding-bottom:6px}.iph-subindex .iph-board{margin-bottom:10px}.iph-subindex-h{font-size:14px;margin:6px 0 0}"
      "@container (max-width:540px){.iph-bhead,.iph-brow{grid-template-columns:minmax(0,1fr) 24px}"
      ".iph-bhead>div:nth-child(n+2),.iph-bnum,.iph-blast{display:none}.iph-bsmall{display:block}}"
      "@media(max-width:820px){.iph-catindex,.iph-subbar,.iph-cathead{padding-left:16px;padding-right:16px}}"
