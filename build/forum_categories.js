@@ -2,9 +2,10 @@
    Every discussion sits in a category (a forum: Electrical Engineering, Testing and Commissioning...) and one of its
    sub-categories (t.forum, t.sub). Categories are grouped under lettered headings (A. Student, B. Engineering Design...).
      - The server's list (worker FORUM_TREE, sent with /api/forum) replaces the built-in copy once it arrives.
-     - "Browse Categories" (F.cats) is an index of every category and sub-category with topic counts.
+     - The board index (F.cats) is the Forum's front page: every category and sub-category with topic and post
+       counts and the last post. All discussions are at /forums-all.
      - A category page (F.forum, F.sub) has a sub-category bar with counts, and its own address:
-       /forums-categories, /forums-electrical, /forums-electrical-cable-and-cable-tray-sizing.
+       /forums (board index), /forums-all, /forums-electrical, /forums-electrical-cable-and-cable-tray-sizing.
      - Posting picks a category and a sub-category; moderators can move a discussion (POST .../move). */
 function iphSyncCategories(list){
   if(!Array.isArray(list)||!list.length)return;
@@ -27,15 +28,15 @@ const iphTopics=n=>n+' '+(n===1?'topic':'topics');
 
 /* Addresses. The Forum page runs in a frame; the site's address bar is the parent's (build/static/route.js). */
 function iphForumPath(){
-  if(F.cats)return 'forums-categories';
-  if(!F.forum)return 'forums';
+  if(F.cats)return 'forums';
+  if(!F.forum)return 'forums-all';
   return 'forums-'+F.forum+(F.sub?'-'+iphSlug(F.sub):'');
 }
-// '' (all discussions), 'categories', 'electrical', 'electrical-cable-and-cable-tray-sizing'. False if unknown.
+// '' or 'categories' (the board index), 'all' (all discussions), 'electrical', 'electrical-cable-and-cable-tray-sizing'. False if unknown.
 function iphApplyStart(start){
   start=String(start||'');
-  if(start==='categories'){Object.assign(F,{cats:true});return true}
-  if(!start){Object.assign(F,{cats:false,forum:'',sub:''});return true}
+  if(!start||start==='categories'){Object.assign(F,{cats:true,forum:'',sub:''});return true}
+  if(start==='all'){Object.assign(F,{cats:false,forum:'',sub:''});return true}
   const i=start.indexOf('-'),id=i<0?start:start.slice(0,i),rest=i<0?'':start.slice(i+1),f=forumOf(id);
   if(!f)return false;
   const s=rest?f.subs.find(x=>iphSlug(x)===rest):'';
@@ -56,7 +57,7 @@ window.addEventListener('message',e=>{if(e.source===parent&&e.data?.iph==='show'
    category of a larger group lists its own. */
 function iphCatNav(all){
   const n=iphCounts(all),sb=(f,s)=>`<button class="iph-sub" aria-current="${F.forum===f.id&&F.sub===s}" data-forum="${f.id}" data-sub="${esc(s)}" type="button">${esc(s)}<span class="n">${n.sub[f.id+'|'+s]||0}</span></button>`;
-  return `<button class="iph-catidx" type="button" data-act="cats" aria-current="${!!F.cats&&!openId}">${icon('grid')}Browse all categories</button>`+CATEGORIES.map(c=>{
+  return `<button class="iph-catidx" type="button" data-act="cats" aria-current="${!!F.cats&&!openId}">${icon('grid')}Board index</button>`+CATEGORIES.map(c=>{
     const one=c.forums.length===1,open=c.forums.some(f=>f.id===F.forum);
     const inner=one?`<button aria-current="${F.forum===c.forums[0].id&&!F.sub}" data-forum="${c.forums[0].id}" data-sub="" type="button"><b>All in ${esc(c.forums[0].name)}</b><span class="n">${n.forum[c.forums[0].id]||0}</span></button>`+c.forums[0].subs.map(s=>sb(c.forums[0],s)).join('')
       :c.forums.map(f=>`<button aria-current="${F.forum===f.id&&!F.sub}" data-forum="${f.id}" data-sub="" type="button">${esc(f.name)}<span class="n">${n.forum[f.id]||0}</span></button>${F.forum===f.id?`<div class="iph-subnav">${f.subs.map(s=>sb(f,s)).join('')}</div>`:''}`).join('');
@@ -64,33 +65,78 @@ function iphCatNav(all){
   }).join('');
 }
 
-/* The category index (Browse Categories). */
+/* The board index: the Forum's front page (/forums), laid out like a classic message board. Each lettered group is a
+   bar with Topics, Posts and Last post columns; a group of several categories has a row per category with its
+   sub-categories listed under it, and a group of one category has a row per sub-category. Groups fold up (+/−),
+   and the choice is kept on this device. */
+const IPH_FORUM_DESC={
+  electrical:'Power distribution, load lists, sizing, studies, protection and earthing.',
+  electronics:'Circuits, power electronics, embedded systems, PCB design and repair.',
+  communications:'Telecom, fiber optics, wireless and RF, microwave links and networks.',
+  mechanical:'HVAC, rotating equipment, pumps and compressors, sizing and installation.',
+  plumbing:'Domestic water, drainage and sanitary systems, pumps and calculations.',
+  fire:'Fire fighting, sprinklers, fire pumps and water networks, suppression and detection.',
+  piping:'Piping design, stress analysis, supports, pipelines and materials.',
+  process:'Process design, PFDs and P&IDs, equipment, hydraulics and process safety.',
+  ic:'Instruments, PLC and SCADA, DCS, control philosophy and instrument sizing.',
+  bms:'Building management, ELV communication, fire alarm, CCTV, access control and cabling.',
+  civil:'Site works, foundations, concrete and steel structures, BIM and coordination.',
+  architectural:'Architectural design, building codes and permits, space planning and finishes.',
+  cp:'Corrosion, impressed current and sacrificial anode systems, CP design.'};
+const iphWhen=d=>new Date(d).toLocaleString('en',{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
+function iphBoardStats(list){
+  const st={},add=(k,t)=>{const o=st[k]||(st[k]={topics:0,posts:0,last:null});o.topics++;o.posts+=1+t.replies.length;
+    const r=t.replies.reduce((m,x)=>!m||x.date>m.date?x:m,null),when=r?r.date:t.created;
+    if(!o.last||when>o.last.when)o.last={t,when,by:r?r.author:t.author,reply:!!r}};
+  for(const t of list){add('f|'+t.forum,t);add('s|'+t.forum+'|'+t.sub,t);const c=forumOf(t.forum)?.cat;if(c)add('c|'+c.id,t)}
+  return k=>st[k]||{topics:0,posts:0,last:null};
+}
+const IPH_FOLD_KEY='iph-board-folded';
+const iphFolded=()=>{try{return JSON.parse(localStorage.getItem(IPH_FOLD_KEY))||[]}catch(_){return []}};
+const IPH_ROW_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 7.5h8M8 10.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 function iphRenderIndex(){
-  const all=allThreads(),n=iphCounts(all),q=(iphRenderIndex.q||'').trim().toLowerCase();
+  const all=allThreads(),stat=iphBoardStats(all),q=(iphRenderIndex.q||'').trim().toLowerCase(),folded=new Set(q?[]:iphFolded());
   const hit=(...s)=>!q||s.join(' ').toLowerCase().includes(q);
+  const last=o=>{if(!o.last)return '<span class="iph-bnone">No posts yet</span>';const m=member(o.last.by);
+    return `<button class="iph-blast-t" data-open="${o.last.t.id}" type="button" title="${esc(o.last.t.title)}">${o.last.reply?'Re: ':''}${esc(o.last.t.title)}</button><span>by <b>${esc(m.name||'Former member')}</b></span><span>${esc(iphWhen(o.last.when))}</span>`};
+  const nums=o=>`<div class="iph-bnum">${o.topics.toLocaleString('en')}</div><div class="iph-bnum">${o.posts.toLocaleString('en')}</div>`;
+  const small=o=>`<span class="iph-bsmall">${iphTopics(o.topics)} · ${o.posts} ${o.posts===1?'post':'posts'}</span>`;
+  const row=(title,attrs,desc,subs,o)=>`<div class="iph-brow" role="row"><div class="iph-bmain" role="cell"><span class="iph-bico${o.topics?'':' iph-bzero'}">${IPH_ROW_ICON}</span><div class="iph-btext">
+      <button class="iph-btitle" ${attrs} type="button">${esc(title)}</button>${desc?`<p class="iph-bdesc">${esc(desc)}</p>`:''}${subs}${small(o)}</div></div>
+    ${nums(o)}<div class="iph-blast" role="cell">${last(o)}</div></div>`;
   const sections=CATEGORIES.map(c=>{
-    const cards=c.forums.map(f=>{
-      const subs=f.subs.filter(s=>hit(c.name,f.name,s));if(!subs.length)return '';
-      const lt=n.latest[f.id];
-      return `<article class="iph-catcard"><div class="iph-catcard-head"><button class="iph-catcard-title" data-forum="${f.id}" data-sub="" type="button">${esc(f.name)}</button><span class="iph-catcount">${iphTopics(n.forum[f.id]||0)}</span></div>
-        <div class="iph-catsubs">${subs.map(s=>{const k=n.sub[f.id+'|'+s]||0;return `<button data-forum="${f.id}" data-sub="${esc(s)}" type="button" class="${k?'':'zero'}">${esc(s)}<span>${k}</span></button>`}).join('')}</div>
-        ${lt?`<button class="iph-catlatest" data-open="${lt.id}" type="button"><small>Latest</small> ${esc(lt.title)} <small>· ${ago(lt.last)}</small></button>`:''}</article>`}).join('');
-    return cards?`<section class="iph-catsec"><h3>${esc(c.name)}<span>${iphTopics(n.group[c.id]||0)}</span></h3>${c.notice?`<p class="notice warn">${esc(c.notice)}</p>`:''}<div class="iph-catcards">${cards}</div></section>`:'';
+    let rows;
+    if(c.forums.length===1){const f=c.forums[0];
+      rows=f.subs.filter(s=>hit(c.name,f.name,s)).map(s=>row(s,`data-forum="${f.id}" data-sub="${esc(s)}"`,'','',stat('s|'+f.id+'|'+s))).join('');
+    }else rows=c.forums.filter(f=>hit(c.name,f.name,IPH_FORUM_DESC[f.id]||'',...f.subs)).map(f=>row(f.name,`data-forum="${f.id}" data-sub=""`,IPH_FORUM_DESC[f.id]||'',
+      `<div class="iph-bsubs"><b>Sub-categories:</b> ${f.subs.map(s=>`<button data-forum="${f.id}" data-sub="${esc(s)}" type="button">${esc(s)}</button>`).join(', ')}</div>`,stat('f|'+f.id))).join('');
+    if(!rows)return '';
+    const shut=folded.has(c.id),one=c.forums.length===1;
+    return `<section class="iph-board${shut?' folded':''}" role="table" aria-label="${esc(c.name)}"><div class="iph-bhead" role="row">
+      <div role="columnheader">${one?`<button class="iph-bhead-t" data-forum="${c.forums[0].id}" data-sub="" type="button">${esc(c.name)}</button>`:esc(c.name)}</div>
+      <div role="columnheader">Topics</div><div role="columnheader">Posts</div><div role="columnheader">Last post</div>
+      <button class="iph-bfold" data-fold="${c.id}" type="button" aria-expanded="${!shut}" aria-label="${shut?'Show':'Hide'} ${esc(c.name)}">${shut?'+':'−'}</button></div>
+      ${c.notice?`<p class="iph-bnotice">${esc(c.notice)}</p>`:''}<div class="iph-brows">${rows}</div></section>`;
   }).join('');
-  const subTotal=FORUMS.reduce((s,f)=>s+f.subs.length,0);
-  $('#center').innerHTML=`<div class="center-head"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h2 style="font-size:19px;margin:0">Forum Categories</h2></div><button aria-label="Show or hide forum navigation" class="icon-btn" data-act="toggleLeft" type="button">${icon('side')}</button></div></div>
+  const posts=all.reduce((s,t)=>s+1+t.replies.length,0),subTotal=FORUMS.reduce((s,f)=>s+f.subs.length,0);
+  $('#center').innerHTML=`<div class="center-head"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h2 style="font-size:19px;margin:0">Board index</h2></div><button aria-label="Show or hide forum navigation" class="icon-btn" data-act="toggleLeft" type="button">${icon('side')}</button></div></div>
   <div class="tools"><label class="search-big">${icon('search')}<input aria-label="Find a category" autocomplete="off" id="iphCatQ" placeholder="Find a category or sub-category, e.g. cable sizing, P6, board exam" type="search" value="${esc(iphRenderIndex.q||'')}"/></label>
-  <div class="tool-row"><button class="btn btn-primary" data-act="ask" type="button">${icon('plus')}Ask a Question</button><button aria-pressed="true" class="btn btn-outline" data-act="browse" type="button">Back to discussions</button></div></div>
-  <div class="iph-cathead"><h2>Forum Categories</h2><p class="iph-cathint">${FORUMS.length} categories · ${subTotal} sub-categories · ${iphTopics(all.length)}. Choose one to see only its discussions.</p></div>
-  <div class="iph-catindex">${sections||`<div class="empty"><strong>No category matches “${esc(q)}”.</strong>Try another word, or search the discussions instead.</div>`}</div>`;
+  <div class="tool-row"><button class="btn btn-primary" data-act="ask" type="button">${icon('plus')}Ask a Question</button><button class="btn btn-outline" data-act="browse" type="button">${icon('list')}All discussions</button></div></div>
+  <div class="iph-catindex">${sections||`<div class="empty"><strong>No category matches “${esc(q)}”.</strong>Try another word, or search the discussions instead.</div>`}
+  <p class="iph-bstats"><b>Statistics:</b> Total topics ${all.length.toLocaleString('en')} · Total posts ${posts.toLocaleString('en')} · ${FORUMS.length} categories · ${subTotal} sub-categories</p></div>`;
   const i=$('#iphCatQ');i.addEventListener('input',()=>{iphRenderIndex.q=i.value;const p=i.selectionStart;iphRenderIndex();const j=$('#iphCatQ');j.focus();j.setSelectionRange(p,p)});
+  $('#center').querySelectorAll('[data-fold]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();
+    const k=b.dataset.fold,set=new Set(iphFolded());set.has(k)?set.delete(k):set.add(k);
+    try{localStorage.setItem(IPH_FOLD_KEY,JSON.stringify([...set]))}catch(_){}
+    const sec=b.closest('.iph-board'),shut=set.has(k);sec.classList.toggle('folded',shut);b.textContent=shut?'+':'−';b.setAttribute('aria-expanded',String(!shut));
+    b.setAttribute('aria-label',(shut?'Show ':'Hide ')+sec.getAttribute('aria-label'))}));
 }
 
 /* A category page: its title, where it sits, and its sub-categories with counts. */
 function iphListTitle(viewName){const f=F.forum&&forumOf(F.forum);return esc(f?F.sub||f.name:viewName)}
 function iphCatPath(){
   const f=F.forum&&forumOf(F.forum);if(!f)return '';
-  return `<div class="iph-catpath"><button class="link" data-act="cats" type="button">Forum Categories</button> › ${esc(f.cat.name)}${F.sub?` › <button class="link" data-forum="${f.id}" data-sub="" type="button">${esc(f.name)}</button>`:''}</div>`;
+  return `<div class="iph-catpath"><button class="link" data-act="cats" type="button">Board index</button> › ${esc(f.cat.name)}${F.sub?` › <button class="link" data-forum="${f.id}" data-sub="" type="button">${esc(f.name)}</button>`:''}</div>`;
 }
 function iphSubBar(){
   const f=F.forum&&forumOf(F.forum);if(!f)return '';

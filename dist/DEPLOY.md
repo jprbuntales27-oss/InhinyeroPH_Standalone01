@@ -426,11 +426,16 @@ adds an index on `forum_threads(forum, sub, deleted)`.
 - `POST /api/forum/threads` now refuses a category or sub-category that is not listed ("Choose a sub-category of …").
 - Moderators and admins can move a discussion: Move button on the discussion, `POST /api/forum/threads/:id/move`
   with `{ forum, sub }`. Its home-feed card follows (feed discipline from `FORUM_FEED_DISCIPLINE`).
-- Forum page (`build/forum_categories.js`, patched into the page): "Browse all categories" index with topic counts for
-  every category and sub-category, a sub-category bar on each category page, counts in the side menu, and "Ask"
-  picks a category and a sub-category.
-- Addresses: `/forums-categories`, `/forums-<category>` (e.g. `/forums-electrical`) and
-  `/forums-<category>-<sub-category>` (e.g. `/forums-electrical-cable-and-cable-tray-sizing`). Back and Forward work;
-  the category pages are listed in `/sitemap.xml`.
+- Forum page (`build/forum_categories.js`, patched into the page): the **board index** is the Forum's front page
+  (`/forums`). Each lettered group is a bar with Topics, Posts and Last post columns. A group of several categories
+  (B. Engineering Design) has a row per category, with a short description and its sub-categories listed under it.
+  A group of one category has a row per sub-category. Groups fold up with the +/− button, remembered on that device.
+  The descriptions are `IPH_FORUM_DESC` in `build/forum_categories.js`. Counts and the last post come from the
+  discussions the page already loads (`/api/forum`), so no server change was needed. Category pages have a
+  sub-category bar, the side menu has counts, and "Ask" picks a category and a sub-category.
+- Addresses: `/forums` (board index), `/forums-all` (all discussions), `/forums-<category>` (e.g. `/forums-electrical`)
+  and `/forums-<category>-<sub-category>` (e.g. `/forums-electrical-cable-and-cable-tray-sizing`). The older
+  `/forums-categories` still opens the board index. Back and Forward work; the category pages are listed in
+  `/sitemap.xml`.
 - Renaming a sub-category: change it in both lists, then move its discussions with an UPDATE of `forum_threads.sub`
   (otherwise they show under "Others" until moved).

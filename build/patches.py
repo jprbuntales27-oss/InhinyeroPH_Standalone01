@@ -2933,9 +2933,10 @@ PAGE_PATCHES += [
 
 # ---------------------------------------------------------------- Forum categories (build/forum_categories.js)
 # Every discussion sits in a category (forum) and a sub-category (sub); the list is FORUM_TREE in src/worker.js, which
-# /api/forum sends and the page uses in place of its built-in copy. "Browse Categories" is an index with topic counts,
+# /api/forum sends and the page uses in place of its built-in copy. The board index (/forums, the Forum's front page)
+# lists every category with topic and post counts and the last post; all discussions are at /forums-all;
 # a category page has a sub-category bar, the side menu shows counts at every level, asking picks a category and a
-# sub-category, and moderators can move a discussion. Category pages have addresses: /forums-categories,
+# sub-category, and moderators can move a discussion. Category pages have addresses: /forums-all,
 # /forums-electrical, /forums-electrical-cable-and-cable-tray-sizing (the site's page map, asset 31, below).
 with open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'forum_categories.js'), encoding='utf-8') as _f:
     _FORUM_CATS_JS = _f.read()
@@ -2974,8 +2975,11 @@ PATCHES += [
      '${canModerate()&&forumLive?`<button class="btn btn-outline btn-sm" data-act="move" type="button">Move</button>`:\'\'}'
      '${canModerate()?`<button class="btn btn-outline btn-sm" data-closet="${t.id}" type="button">'),
     ('32', "browse:()=>{openId=null;F.cats=!F.cats;renderCenter();window.scrollTo({top:0})},",
-     "browse:()=>{openId=null;F.cats=!F.cats;renderCenter();window.scrollTo({top:0})},"
-     "cats:()=>{openId=null;F.cats=true;renderCenter();closeLeftMobile();window.scrollTo({top:0})},move:()=>iphOpenMove(openId),"),
+     "browse:()=>{openId=null;F.cats=!F.cats;F.forum='';F.sub='';F.group='';F.shown=PAGE;renderCenter();window.scrollTo({top:0})},"
+     "cats:()=>{openId=null;F.cats=true;F.forum='';F.sub='';F.group='';renderCenter();closeLeftMobile();window.scrollTo({top:0})},move:()=>iphOpenMove(openId),"),
+    # The list's "Browse Categories" button leads back to the board index, the Forum's front page.
+    ('32', '<button aria-pressed="${F.cats}" class="btn btn-outline" data-act="browse" type="button">Browse Categories</button>',
+     '<button class="btn btn-outline" data-act="cats" type="button">${icon(\'grid\')}Board index</button>'),
     ('32', "if(d.forum!==undefined&&!d.act){F.forum=d.forum;F.sub=d.sub||'';F.cats=false;go();",
      "if(d.forum!==undefined&&!d.act){F.forum=d.forum;F.sub=d.sub||'';F.cats=false;F.group='';go();"),
     # Opened at /forums-<category>: the site passes the rest of the address as IPH_START.
@@ -3008,14 +3012,37 @@ PAGE_PATCHES += [
      ".iph-catindex{padding:0 22px 22px}"
      ".iph-catsec{margin:0 0 20px}.iph-catsec h3{display:flex;align-items:baseline;gap:10px;font-size:14px;margin:0 0 10px}"
      ".iph-catsec h3 span{font-size:11.5px;font-weight:600;color:var(--muted)}"
-     ".iph-catcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}"
-     ".iph-catcard{border:1px solid var(--line);border-radius:13px;padding:13px;background:var(--card);display:flex;flex-direction:column;gap:9px}"
-     ".iph-catcard-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}"
-     ".iph-catcard-title{border:0;background:none;padding:0;font-size:13.5px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}.iph-catcard-title:hover{color:var(--blue);text-decoration:underline}"
-     ".iph-catcount{flex:none;font-size:11px;font-weight:700;color:var(--muted)}"
-     ".iph-catsubs{display:flex;flex-wrap:wrap;gap:5px}"
-     ".iph-catlatest{border:0;border-top:1px solid var(--line);background:none;padding:8px 0 0;text-align:left;font-size:12px;color:var(--ink);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-     ".iph-catlatest small{color:var(--muted);font-size:11px}.iph-catlatest:hover{color:var(--blue)}"
+     # The board index: a bar per group with Topics, Posts and Last post columns, and a row per category.
+     ".iph-board{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 16px;background:var(--card)}"
+     ".iph-catindex{container-type:inline-size}"
+     ".iph-bhead,.iph-brow{display:grid;grid-template-columns:minmax(0,1fr) 50px 50px minmax(0,170px) 24px;align-items:center;gap:0 8px}"
+     ".iph-bhead{background:linear-gradient(#5c6773,#444e59);color:#fff;padding:8px 8px 8px 14px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}"
+     ".iph-bhead>div:nth-child(2),.iph-bhead>div:nth-child(3){text-align:center}"
+     ".iph-bhead-t{border:0;background:none;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-align:left}.iph-bhead-t:hover{text-decoration:underline}"
+     ".iph-bfold{width:24px;height:22px;border:0;border-radius:5px;background:rgba(255,255,255,.88);color:#3a434d;font-size:16px;font-weight:800;line-height:1;cursor:pointer;padding:0}"
+     ".iph-bfold:hover{background:#fff}"
+     ".iph-board.folded .iph-brows,.iph-board.folded .iph-bnotice{display:none}"
+     ".iph-bnotice{margin:0;padding:8px 14px;font-size:12px;background:var(--amber-p,#fff6e0);color:var(--ink);border-bottom:1px solid var(--line)}"
+     ".iph-brow{padding:10px 8px 10px 14px;border-top:1px solid var(--line);font-size:12.5px}"
+     ".iph-brows .iph-brow:first-child{border-top:0}.iph-brow:nth-child(even){background:var(--soft)}"
+     ".iph-brow>.iph-blast{grid-column:4/6}"
+     ".iph-bmain{display:flex;gap:11px;align-items:flex-start;min-width:0}"
+     ".iph-bico{flex:none;margin-top:1px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--blue-p);color:var(--blue)}"
+     ".iph-bico svg{display:block;width:19px;height:19px;margin:0}.iph-bico.iph-bzero{background:var(--soft);color:var(--muted)}"
+     ".iph-btext{min-width:0}"
+     ".iph-btitle{border:0;background:none;padding:0;font-size:14px;font-weight:700;color:var(--blue);text-align:left;cursor:pointer}.iph-btitle:hover{text-decoration:underline}"
+     ".iph-bdesc{margin:2px 0 0;color:var(--ink);font-size:12.5px;line-height:1.4}"
+     ".iph-bsubs{margin-top:3px;font-size:12px;color:var(--muted);line-height:1.5}.iph-bsubs b{color:var(--ink);font-weight:650}"
+     ".iph-bsubs button{display:inline;width:auto;min-height:0;border:0;background:none;padding:0;margin:0;font:inherit;font-size:12px;color:var(--blue);text-align:left;white-space:normal;cursor:pointer}.iph-bsubs button:hover{text-decoration:underline}"
+     ".iph-bsmall{display:none;margin-top:3px;font-size:11.5px;color:var(--muted)}"
+     ".iph-bnum{text-align:center;font-size:14px;color:var(--ink)}"
+     ".iph-blast{display:flex;flex-direction:column;min-width:0;font-size:12px;color:var(--muted);line-height:1.45}"
+     ".iph-blast b{color:var(--ink);font-weight:650}"
+     ".iph-blast-t{border:0;background:none;padding:0;font-size:12.5px;font-weight:700;color:var(--blue);text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.iph-blast-t:hover{text-decoration:underline}"
+     ".iph-bnone{font-style:italic}"
+     ".iph-bstats{margin:4px 2px 0;font-size:12px;color:var(--muted)}.iph-bstats b{color:var(--ink)}"
+     "@container (max-width:540px){.iph-bhead,.iph-brow{grid-template-columns:minmax(0,1fr) 24px}"
+     ".iph-bhead>div:nth-child(n+2),.iph-bnum,.iph-blast{display:none}.iph-bsmall{display:block}}"
      "@media(max-width:820px){.iph-catindex,.iph-subbar,.iph-cathead{padding-left:16px;padding-right:16px}}"
      "</style></head>"),
 ]
