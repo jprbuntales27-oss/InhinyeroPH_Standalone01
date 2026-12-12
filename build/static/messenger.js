@@ -349,9 +349,7 @@
       <button type="button" class="ims-btn" data-act="new">New message</button>${me() ? ` <button type="button" class="ims-btn" data-person="${esc(me().username)}">Message yourself</button>` : ''}</div>`;
     else {
       const known = new Set(S.threads.map(t => t.with.username));
-      const you = selfPerson(), qn = q.replace(/^engr\.?\s*/, '');
-      const youHit = you && q && !known.has(you.username) && ((you.name + ' ' + you.username).toLowerCase().includes(qn) || 'yourself notes'.includes(qn));
-      const people = [...(youHit ? [you] : []), ...(q && S.peopleFor === q ? S.people.filter(p => !known.has(p.username)) : [])];
+      const people = q && S.peopleFor === q ? S.people.filter(p => !known.has(p.username)) : [];
       body = (list.length ? list.map(threadRow).join('') : (q ? '' : '')) +
         (people.length ? `<h3 class="ims-sub">More people</h3>${people.map(personRow).join('')}` : '') +
         (q && !list.length && !people.length ? `<p class="ims-note">No members match “${esc(S.query)}”.</p>` : '');
@@ -368,13 +366,14 @@
     const q = S.query.trim().toLowerCase();
     const results = S.peopleFor === q ? S.people : null;
     const you = selfPerson();
-    const youRow = you && (!q || nameOf(you).toLowerCase().includes(q) || you.username.includes(q) || 'yourself notes'.includes(q))
+    // Nothing typed: a "Message yourself" shortcut. Typing your name: the search finds you like anyone else.
+    const youRow = you && !q
       ? `<button type="button" class="ims-row" data-person="${esc(you.username)}">${avatar(you, 40)}<span class="ims-row-main"><span class="ims-row-name">Message yourself</span><span class="ims-row-last"><span class="ims-snip">Notes, links and files only you can see</span></span></span></button>` : '';
     panel.innerHTML = head('New message', { back: true }) +
       `<label class="ims-to"><span>To:</span><input type="search" placeholder="Type a name" aria-label="Find a member by name" value="${esc(S.query)}" autocomplete="off"></label>
       <div class="ims-list" role="list">${results === null ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
-        : youRow + (results.length ? `<h3 class="ims-sub">Professional Connections</h3>` + results.map(personRow).join('')
-          : q ? (youRow ? '' : `<p class="ims-note">None of your connections match “${esc(S.query)}”.</p>`)
+        : youRow + (results.length ? (q ? '' : `<h3 class="ims-sub">Professional Connections</h3>`) + results.map(personRow).join('')
+          : q ? `<p class="ims-note">No one matches “${esc(S.query)}”. You can message your connections and yourself.</p>`
           : `<div class="ims-empty">${ico('chat')}<h3>No connections yet</h3><p>To message other members, connect with them first. Find engineers on the Members page and send a connection request.</p><a class="ims-btn" href="#members" data-act="close">Find members</a></div>`)}</div>`;
     const i = panel.querySelector('.ims-to input'); i.focus(); if (pos !== null) try { i.setSelectionRange(pos, pos); } catch (_) {}
   }
@@ -384,7 +383,7 @@
   const pickRow = p => `<label class="ims-row ims-pick"><input type="checkbox" data-pick="${esc(p.username)}"${S.pick.has(p.username) ? ' checked' : ''}>${avatar(p, 36)}
     <span class="ims-row-main"><span class="ims-row-name">${esc(nameOf(p))}</span><span class="ims-row-last"><span class="ims-snip">${esc([p.discipline, p.title].filter(Boolean).join(' · ') || 'InhinyeroPH member')}</span></span></span></label>`;
   function peopleList(exclude) {
-    const q = S.query.trim().toLowerCase(), results = S.peopleFor === q ? S.people.filter(p => !exclude || !exclude.has(p.username)) : null;
+    const q = S.query.trim().toLowerCase(), results = S.peopleFor === q ? S.people.filter(p => !isSelf(p) && (!exclude || !exclude.has(p.username))) : null;
     return results === null ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
       : results.length ? results.map(pickRow).join('')
       : `<p class="ims-note">${q ? `None of your connections match “${esc(S.query)}”.` : 'No connections to add. Connect with engineers in Community first.'}</p>`;

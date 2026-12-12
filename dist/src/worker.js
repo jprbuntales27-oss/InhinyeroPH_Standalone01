@@ -2192,12 +2192,12 @@ async function dmRoute(req, env, url, path, method) {
   // Members to start a conversation with.
   if (path === '/api/dm/people' && method === 'GET') {
     const term = String(q.get('q') || '').trim().replace(/^engr\.?\s*/i, '').toLowerCase().slice(0, 40).replace(/[!%_]/g, (c) => '!' + c);
-    // Only connections can be messaged, so only they are offered.
+    // Only connections can be messaged, so only they are offered; a search by name also finds yourself (your notes chat).
     const mine = `id IN (SELECT CASE WHEN user_a = ?1 THEN user_b ELSE user_a END FROM connections WHERE (user_a = ?1 OR user_b = ?1) AND status = 'accepted')`;
     const rows = term
-      ? await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND hidden_at = 0 AND ${mine}
+      ? await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND (id = ?1 OR (hidden_at = 0 AND ${mine}))
           AND (username LIKE ?2 ESCAPE '!' OR lower(coalesce(json_extract(profile, '$.name'), '')) LIKE ?2 ESCAPE '!')
-          ORDER BY lower(coalesce(json_extract(profile, '$.last'), username)) LIMIT 12`).bind(user.id, `%${term}%`).all()
+          ORDER BY id = ?1 DESC, lower(coalesce(json_extract(profile, '$.last'), username)) LIMIT 12`).bind(user.id, `%${term}%`).all()
       : await env.DB.prepare(`SELECT ${DM_MEMBER} FROM users WHERE status = 'active' AND hidden_at = 0 AND ${mine} ORDER BY lower(coalesce(json_extract(profile, '$.last'), username)) LIMIT 30`).bind(user.id).all();
     return json({ people: rows.results.map(dmPerson) });
   }
