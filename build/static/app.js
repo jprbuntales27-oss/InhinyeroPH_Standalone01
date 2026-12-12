@@ -9,6 +9,9 @@
  *      first, since those cannot install anything. Many members arrive from Facebook links.
  *  - window.IPH_APP for the header's Me menu ("Install the app"); it raises 'iph:app' on document when that changes.
  *  - Home-screen shortcuts (manifest.webmanifest): /?app=messages opens Messages.
+ *  - Inside the Android app (mobile/, Capacitor; its WebView adds "InhinyeroPHApp/" to the user agent): no install
+ *    offers, and the phone's Back button closes what is open (a window, Messages, Alerts, a header menu) before it
+ *    goes back a page; on the first page it puts the app in the background, as Android apps do.
  * Loaded in <head> with defer (build/patches.py). The app icon badge count is set in connect.js (setTitle). */
 (function () {
   'use strict';
@@ -17,8 +20,9 @@
   const ua = navigator.userAgent || '';
   const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/i.test(ua);
+  const nativeApp = /InhinyeroPHApp\//.test(ua);
   const inApp = /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|Snapchat|Twitter/i.test(ua);
-  const standalone = () => (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches))
+  const standalone = () => nativeApp || (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches))
     || navigator.standalone === true;
   const KEY = 'iph_app_install';   // { visits, until, installed }
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (_) { return {}; } };
@@ -187,9 +191,38 @@ dialog.iapp-sheet::backdrop { background: rgba(29, 29, 31, .45); }
     })();
   })();
 
+  // ---------------------------------------------------------------- Android app: Back button and opened links
+  (function backButton() {
+    const C = window.Capacitor, App = C && C.Plugins && C.Plugins.App;
+    if (!nativeApp || !App || !App.addListener) return;
+    const shown = el => !!el && !el.hidden && el.getClientRects().length > 0;
+    const escape = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    App.addListener('backButton', ({ canGoBack }) => {
+      const dialogs = [...document.querySelectorAll('dialog[open]')];
+      const top = dialogs[dialogs.length - 1];
+      if (top) { top.requestClose ? top.requestClose() : top.close(); return; }
+      if (shown(document.getElementById('imsPanel')) && window.IPH_MESSENGER) { window.IPH_MESSENGER.close(); return; }
+      const ntf = document.querySelector('[role="dialog"][aria-label="Notifications"]');
+      const menu = document.querySelector('#iphHeader [aria-expanded="true"]');
+      if (shown(ntf) || menu) { escape(); return; }
+      if (canGoBack) { history.back(); return; }
+      App.minimizeApp();
+    });
+    // A tapped inhinyeroph.com link (email, Facebook, chat) opened the app: show that page.
+    App.addListener('appUrlOpen', ({ url }) => {
+      try {
+        const u = new URL(url);
+        if (!/^(www\.)?inhinyeroph\.com$/i.test(u.hostname)) return;
+        const here = location.pathname + location.search + location.hash, there = u.pathname + u.search + u.hash;
+        if (there !== here) location.href = there;
+      } catch (_) {}
+    });
+  })();
+
   window.IPH_APP = {
     // 'prompt', 'ios', 'browser' or '': whether the Me menu offers "Install the app".
     canInstall: () => !!how(),
+    nativeApp,
     installed: standalone,
     install,
   };
