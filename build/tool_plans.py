@@ -1,7 +1,7 @@
 """Write dist/src/tool-plans.json from design/engineering-tools.xlsx: the lowest plan that opens each tool.
 
 The sheet is the source of truth for which plan includes which tool (columns Free, Review Pass, Professional and
-Professional Plus: "Included" or "Upgrade"). The Review Pass column may be left out: Review Pass then opens the same
+Professional Plus: "Included" or "Upgrade"), read from the tab whose heading row (one of the first 10) has "Tool ID". The Review Pass column may be left out: Review Pass then opens the same
 tools as Free. Other columns (an old Business column, notes) are ignored. Run this after changing the sheet, then deploy:
 
     python build/tool_plans.py
@@ -23,18 +23,30 @@ OPTIONAL = {'Review Pass'}
 
 
 def main():
-    ws = openpyxl.load_workbook(SHEET, data_only=True).worksheets[0]
-    head = [str(c.value or '').strip() for c in ws[2]]
-    missing = [c for c in ['Tool ID'] + [c for c, _ in COLUMNS] if c not in head and c not in OPTIONAL]
+    # The tab and row with a "Tool ID" heading (the Master Catalog tab, row 3; older sheets: the first tab, row 2).
+    found = None
+    for ws in openpyxl.load_workbook(SHEET, data_only=True).worksheets:
+        for n in range(1, 11):
+            head = [str(c.value or '').strip() for c in ws[n]]
+            if 'Tool ID' in head:
+                found = ws, n, head
+                break
+        if found:
+            break
+    if not found:
+        print('No tab of the sheet has a "Tool ID" column heading in its first 10 rows.')
+        sys.exit(1)
+    ws, head_row, head = found
+    missing = [c for c in [c for c, _ in COLUMNS] if c not in head and c not in OPTIONAL]
     if missing:
-        print('The sheet has no column ' + ', '.join(missing) + ' (in row 2).')
+        print('The sheet has no column ' + ', '.join(missing) + f' (in row {head_row} of {ws.title}).')
         sys.exit(1)
     col = {name: head.index(name) for name in ['Tool ID'] + [c for c, _ in COLUMNS] if name in head}
     # Without a Review Pass column, Review Pass includes what Free includes.
     if 'Review Pass' not in col:
         col['Review Pass'] = col['Free']
     out, problems = {}, []
-    for row in ws.iter_rows(min_row=3, values_only=True):
+    for row in ws.iter_rows(min_row=head_row + 1, values_only=True):
         tid = str(row[col['Tool ID']] or '').strip()
         if not tid:
             continue
