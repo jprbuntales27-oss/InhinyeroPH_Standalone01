@@ -695,7 +695,7 @@
     if (!m || m.notice || m.pending || m.failed || String(m.id).startsWith('tmp')) return;
     if (L && L.id === id) return;
     S.menuFor = null; S.reactFor = null; toggleEmoji(false);
-    L = { id, more: false };
+    L = { id, more: false, at: Date.now() };
     try { navigator.vibrate && navigator.vibrate(12); } catch (_) {}
     lpRender(); panel.appendChild(lpEl); render();
     setTimeout(() => lpEl.querySelector('button')?.focus({ preventScroll: true }), 0);
@@ -731,7 +731,7 @@
   }
   lpEl.addEventListener('click', e => {
     e.stopPropagation();
-    if (e.target === lpEl) { closeLongPress(); return; }
+    if (e.target === lpEl) { if (L && Date.now() - L.at > 500) closeLongPress(); return; }
     const t = S.thread, id = L && L.id, m = t && id && t.messages.get(id);
     if (!m) { closeLongPress(); return; }
     const rx = e.target.closest('[data-lp-rx]');
@@ -750,28 +750,67 @@
     if (k === 'time') { S.timeFor = S.timeFor === id ? null : id; render(); return; }
   });
   lpEl.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closeLongPress(); });
-  // Holding a message for half a second opens the sheet; moving, scrolling or letting go first does not.
-  const lpTarget = e => e.target.closest && e.target.closest('.ims-msg[data-mid]:not(.ims-typing) :is(.ims-bubble, .ims-stack)');
+  // Holding a message for half a second opens the sheet; moving the finger or letting go first does not.
+  // Phones differ in what they report during a hold, so:
+  // - touch events and pointer events both start the hold (whichever comes first), and only real movement
+  //   (more than 12 px) or lifting the finger stops it;
+  // - "pointercancel" is ignored: a phone sends it when it sees a long press itself, which is just what we want;
+  // - the chat's own refresh (every 2 s, which can scroll the list) does not stop it;
+  // - the phone's own long-press menu ("contextmenu") opens the sheet too.
+  const lpTarget = e => e.target && e.target.closest && e.target.closest('.ims-msg[data-mid]:not(.ims-typing) :is(.ims-bubble, .ims-stack)');
   const lpCancel = () => { clearTimeout(lpTimer); lpTimer = 0; lpStart = null; };
-  panel.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const lpPoint = e => (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e;
+  function lpBegin(e) {
     const b = lpTarget(e); if (!b) return;
-    const id = b.closest('.ims-msg').dataset.mid;
-    lpCancel(); lpStart = { x: e.clientX, y: e.clientY };
-    lpTimer = setTimeout(() => { lpTimer = 0; lpSuppress = Date.now() + 700; openLongPress(id); }, 480);
-  });
-  panel.addEventListener('pointermove', e => { if (lpStart && Math.hypot(e.clientX - lpStart.x, e.clientY - lpStart.y) > 9) lpCancel(); });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => panel.addEventListener(t, lpCancel));
-  panel.addEventListener('scroll', lpCancel, true);
-  // Right-click on a computer opens the same sheet (and the phone's own long-press menu stays away).
+    if (e.touches && e.touches.length > 1) { lpCancel(); return; }
+    // A phone sends the rest of this touch to the element it started on, even once the messages are redrawn and that
+    // element is no longer in the page: listen there too. (Phones send pointerdown and touchstart in either order.)
+    if (e.type === 'touchstart' && e.target && e.target.addEventListener) {
+      const el = e.target, off = () => { el.removeEventListener('touchmove', lpMove); el.removeEventListener('touchend', end); el.removeEventListener('touchcancel', end); };
+      const end = ev => { off(); if (!el.isConnected) lpEnd(ev); };
+      el.addEventListener('touchmove', lpMove, { passive: true });
+      el.addEventListener('touchend', end, { passive: true });
+      el.addEventListener('touchcancel', end, { passive: true });
+    }
+    if (lpTimer) return;   // touchstart and pointerdown for the same finger
+    const id = b.closest('.ims-msg').dataset.mid, pt = lpPoint(e);
+    lpStart = { x: pt.clientX, y: pt.clientY, id, opened: false };
+    lpTimer = setTimeout(() => { lpTimer = 0; if (!lpStart) return; lpStart.opened = true; lpSuppress = Date.now() + 2500; openLongPress(id); }, 480);   // until the finger lifts (lpEnd), at most 2.5 s
+  }
+  function lpMove(e) {
+    if (!lpStart || lpStart.opened) return;
+    const pt = lpPoint(e);
+    if (Math.hypot(pt.clientX - lpStart.x, pt.clientY - lpStart.y) > 12) lpCancel();
+  }
+  function lpEnd() {
+    // Lifting the finger after the sheet opened: the tap that follows must not close it or act on the message.
+    if (lpStart && lpStart.opened) lpSuppress = Date.now() + 450;
+    lpCancel();
+  }
+  panel.addEventListener('touchstart', lpBegin, { passive: true });
+  // Moving and lifting are heard on the whole page: opening the sheet redraws the messages, and a phone keeps sending
+  // the rest of a touch to the bubble it started on even after that bubble is replaced (so it no longer reaches panel).
+  document.addEventListener('touchmove', lpMove, { passive: true, capture: true });
+  document.addEventListener('touchend', lpEnd, { passive: true, capture: true });
+  document.addEventListener('touchcancel', () => { if (lpStart && lpStart.opened) lpEnd(); }, { passive: true, capture: true });
+  panel.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return; lpBegin(e); });
+  document.addEventListener('pointermove', lpMove, true);
+  document.addEventListener('pointerup', lpEnd, true);
+  // Right-click on a computer, or the phone's own long press, opens the same sheet (and keeps the phone's menu away).
   panel.addEventListener('contextmenu', e => {
     const b = lpTarget(e); if (!b) return;
-    if (window.getSelection && String(window.getSelection()) && e.pointerType !== 'touch') return; // keep the browser's Copy for a selection
-    e.preventDefault(); lpCancel(); lpSuppress = Date.now() + 700;
-    openLongPress(b.closest('.ims-msg').dataset.mid);
+    const touch = e.pointerType === 'touch' || (lpStart && !lpStart.opened) || matchMedia('(hover: none), (pointer: coarse)').matches;
+    if (!touch && window.getSelection && String(window.getSelection())) return; // keep the browser's Copy for a selection
+    e.preventDefault();
+    const id = b.closest('.ims-msg').dataset.mid;
+    // A finger still down: block taps until it lifts (lpEnd). A right-click: only the click that may follow it.
+    if (lpStart) lpStart.opened = true;
+    clearTimeout(lpTimer); lpTimer = 0;
+    lpSuppress = Date.now() + (lpStart ? 2500 : 300);
+    openLongPress(id);
   });
-  // The tap that ends a long press does not also count as a tap on the message.
-  panel.addEventListener('click', e => { if (Date.now() < lpSuppress && e.target.closest && e.target.closest('.ims-msgs')) { e.stopPropagation(); e.preventDefault(); } }, true);
+  // The tap that ends a long press does not also count as a tap: not on the message, and not on the sheet's background.
+  panel.addEventListener('click', e => { if (Date.now() < lpSuppress) { e.stopPropagation(); e.preventDefault(); } }, true);
 
   // ---------------------------------------------------------------- forward (like Messenger)
   // A dialog over the conversation lists your chats and connections, with a search; each has its own Send button that
