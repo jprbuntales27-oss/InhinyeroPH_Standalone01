@@ -1271,13 +1271,17 @@ async function verifyGoogleToken(token, clientId) {
 
 // ---------------------------------------------------------------- throttling
 
-async function throttle(env, rules) {
-  for (const [bucket, limit, windowMs, message] of rules) {
-    const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM auth_attempts WHERE bucket = ? AND ts > ?').bind(bucket, Date.now() - windowMs).first('n');
-    if (n >= limit) fail(429, message || 'Too many attempts. Please wait 15 minutes and try again.');
-  }
+// All the rules are counted in one query (one database round trip); throttleCheck then fails on the first one over.
+const throttleQuery = (env, rules) => env.DB.prepare('SELECT ' + rules.map((r, i) => `(SELECT COUNT(*) FROM auth_attempts WHERE bucket = ? AND ts > ?) AS n${i}`).join(', '))
+  .bind(...rules.flatMap(([bucket, , windowMs]) => [bucket, Date.now() - windowMs])).first();
+function throttleCheck(rules, counts) {
+  rules.forEach(([, limit, , message], i) => { if ((counts || {})['n' + i] >= limit) fail(429, message || 'Too many attempts. Please wait 15 minutes and try again.'); });
 }
-const note = (env, bucket) => env.DB.prepare('INSERT INTO auth_attempts (bucket, ts) VALUES (?, ?)').bind(bucket, Date.now()).run();
+async function throttle(env, rules) {
+  throttleCheck(rules, await throttleQuery(env, rules));
+}
+const noteStmt = (env, bucket) => env.DB.prepare('INSERT INTO auth_attempts (bucket, ts) VALUES (?, ?)').bind(bucket, Date.now());
+const note = (env, bucket) => noteStmt(env, bucket).run();
 async function prune(env) {
   const now = Date.now();
   await env.DB.batch([
@@ -1993,9 +1997,10 @@ async function dmRepliesFor(env, rows) {
   if (!ids.length) return {};
   const got = (await env.DB.prepare(`SELECT id, sender_id, body, deleted, media_kind FROM dm_messages WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all()).results;
   const out = {};
-  for (const r of got) out[r.id] = { id: r.id, sender: r.sender_id, deleted: !!r.deleted, body: r.deleted ? '' : clip(r.body, 140), media: r.deleted ? '' : r.media_kind || '' };
+  for (const r of got) out[r.id] = dmReplyOf(r);
   return out;
 }
+const dmReplyOf = r => ({ id: r.id, sender: r.sender_id, deleted: !!r.deleted, body: r.deleted ? '' : clip(r.body, 140), media: r.deleted ? '' : r.media_kind || '' });
 // Reactions on the listed messages of one thread: { messageId: [{ e, n, mine, who: [ids] }] }.
 async function dmReactionsFor(env, threadId, list, me) {
   if (!list.length) return {};
@@ -2072,9 +2077,10 @@ async function dmConnectionsByName(env, user, names) {
   return rows.results;
 }
 const dmNames = list => [...new Set((Array.isArray(list) ? list : []).map(x => String(x).trim().toLowerCase()).filter(x => /^[a-z0-9_]{3,20}$/.test(x)))].slice(0, DM_GROUP_MAX);
+const dmMarkReadStmt = (env, threadId, userId, at) => env.DB.prepare(`INSERT INTO dm_reads (thread_id, user_id, last_read_at) VALUES (?, ?, ?)
+    ON CONFLICT (thread_id, user_id) DO UPDATE SET last_read_at = MAX(last_read_at, excluded.last_read_at)`).bind(threadId, userId, at);
 async function dmMarkRead(env, threadId, userId, at) {
-  await env.DB.prepare(`INSERT INTO dm_reads (thread_id, user_id, last_read_at) VALUES (?, ?, ?)
-    ON CONFLICT (thread_id, user_id) DO UPDATE SET last_read_at = MAX(last_read_at, excluded.last_read_at)`).bind(threadId, userId, at).run();
+  await dmMarkReadStmt(env, threadId, userId, at).run();
 }
 
 // The inbox: every conversation with the other member, the last message, and how many are unread.
@@ -2235,13 +2241,30 @@ async function dmRoute(req, env, url, path, method) {
     if (b.forward) { if (!fwd) fail(404, 'That message was removed.'); await dmThreadFor(env, user, fwd.thread_id); }
     const fwdMedia = fwd && fwd.media_id ? await env.DB.prepare('SELECT * FROM dm_media WHERE id = ?').bind(fwd.media_id).first() : null;
     if (fwd && fwd.media_id && (!fwdMedia || !env.MEDIA)) fail(400, 'That photo or video is no longer available.');
-    const media = !fwd && b.media ? await env.DB.prepare('SELECT * FROM dm_media WHERE id = ? AND owner_id = ? AND message_id IS NULL').bind(String(b.media), user.id).first() : null;
+    // Sending must feel instant, and every database query is a round trip to D1: the checks below run at the same
+    // time, all the writes go in one batch, and pushes and mention notifications are sent after the response.
+    const tid = b.threadId ? String(b.threadId) : '';
+    const dmLimits = [[`dm-min:${user.id}`, 30, 60000, 'You are sending messages too fast. Please wait a moment.'],
+      [`dm-day:${user.id}`, 1000, 86400000, "You have reached today's message limit. Please try again tomorrow."]];
+    const replyQuery = threadId => env.DB.prepare("SELECT * FROM dm_messages WHERE id = ? AND thread_id = ? AND deleted = 0 AND COALESCE(media_kind, '') <> 'notice'").bind(String(b.replyTo).slice(0, 40), threadId).first();
+    const [media, mention, access, counts, replyFound] = await Promise.all([
+      !fwd && b.media ? env.DB.prepare('SELECT * FROM dm_media WHERE id = ? AND owner_id = ? AND message_id IS NULL').bind(String(b.media), user.id).first() : null,
+      fwd ? null : saveMentions(env, String(b.body ?? '').trim()),
+      // The conversation, whether this member is in it, and (one-to-one) whether the two are still connected.
+      tid ? env.DB.prepare(`SELECT t.*, (SELECT 1 FROM dm_members m WHERE m.thread_id = t.id AND m.user_id = ?2) AS in_group,
+          (SELECT 1 FROM connections c WHERE c.user_a = t.user_a AND c.user_b = t.user_b AND c.status = 'accepted') AS connected
+        FROM dm_threads t WHERE t.id = ?1`).bind(tid, user.id).first() : null,
+      throttleQuery(env, dmLimits),
+      tid && b.replyTo && !fwd ? replyQuery(tid) : null,
+    ]);
     if (!fwd && b.media && !media) fail(400, 'That photo or video is no longer available. Attach it again.');
-    const { text: body, ids: mentioned } = fwd ? { text: String(fwd.body || '').replace(MENTION_RE, (x, name) => '@' + name), ids: [] }
-      : await saveMentions(env, text(b.body, media ? 0 : 1, 2000, 'The message'));
+    if (!fwd) text(b.body, media ? 0 : 1, 2000, 'The message');
+    const { text: body, ids: mentioned } = fwd ? { text: String(fwd.body || '').replace(MENTION_RE, (x, name) => '@' + name), ids: [] } : mention;
     let thread;
-    if (b.threadId) thread = await dmThreadFor(env, user, String(b.threadId));
-    else {
+    if (tid) {
+      if (!access || (access.is_group ? !access.in_group : access.user_a !== user.id && access.user_b !== user.id)) fail(404, 'Conversation not found.');
+      thread = access;
+    } else {
       const other = await env.DB.prepare("SELECT id FROM users WHERE username = ? AND status = 'active'").bind(String(b.to || '').toLowerCase()).first();
       if (!other) fail(404, 'That member was not found.');
       if (other.id === user.id) fail(400, 'You cannot message yourself.');
@@ -2257,13 +2280,10 @@ async function dmRoute(req, env, url, path, method) {
       }
     }
     const otherId = thread.is_group ? null : thread.user_a === user.id ? thread.user_b : thread.user_a;
-    if (!thread.is_group && b.threadId && !(await areConnected(env, user.id, otherId))) fail(403, 'You can message members once you are connected. Send a connection request first.');
-    await throttle(env, [[`dm-min:${user.id}`, 30, 60000, 'You are sending messages too fast. Please wait a moment.'],
-      [`dm-day:${user.id}`, 1000, 86400000, "You have reached today's message limit. Please try again tomorrow."]]);
-    await note(env, `dm-min:${user.id}`);
-    await note(env, `dm-day:${user.id}`);
+    if (!thread.is_group && tid && !thread.connected) fail(403, 'You can message members once you are connected. Send a connection request first.');
+    throttleCheck(dmLimits, counts);
     // A reply: to a message of this conversation that is still there (not a "joined the group" notice).
-    const replyTo = b.replyTo && !fwd ? await env.DB.prepare("SELECT id FROM dm_messages WHERE id = ? AND thread_id = ? AND deleted = 0 AND COALESCE(media_kind, '') <> 'notice'").bind(String(b.replyTo).slice(0, 40), thread.id).first() : null;
+    const replyTo = b.replyTo && !fwd ? (tid ? replyFound : await replyQuery(thread.id)) : null;
     if (b.replyTo && !replyTo) fail(400, 'The message you are replying to was removed.');
     const id = newId('n'), now = Date.now();
     let att = media;
@@ -2275,22 +2295,31 @@ async function dmRoute(req, env, url, path, method) {
       await env.DB.prepare('INSERT INTO dm_media (id, owner_id, message_id, kind, mime, width, height, duration, bytes, created_at, name) VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?)')
         .bind(att.id, user.id, att.kind, att.mime, att.width, att.height, att.duration || 0, att.bytes, now, att.name || null).run();
     }
+    const preview = (fwd ? 'Forwarded: ' : '') + (body || (att ? (att.kind === 'video' ? 'Sent a video' : att.kind === 'voice' ? 'Sent a voice message' : att.kind === 'file' ? 'Sent a file: ' + (att.name || 'file') : 'Sent a photo') : ''));
+    // One batch (one round trip, all or nothing): the message, the conversation's order, the sender's read mark, the
+    // notification, the rate-limit notes, and the saved row back for the answer.
     const stmts = [
       env.DB.prepare('INSERT INTO dm_messages (id, thread_id, sender_id, body, created_at, updated_at, media_id, media_kind, media_w, media_h, media_d, reply_to, forwarded, media_name, media_size) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
         .bind(id, thread.id, user.id, body, now, now, att ? att.id : null, att ? att.kind : null, att ? att.width : null, att ? att.height : null, att ? att.duration : null, replyTo ? replyTo.id : null, fwd ? 1 : 0,
           att && att.kind === 'file' ? att.name || 'file' : null, att && att.kind === 'file' ? att.bytes : null),
       env.DB.prepare('UPDATE dm_threads SET last_message_at = ? WHERE id = ?').bind(now, thread.id),
       env.DB.prepare('DELETE FROM dm_typing WHERE thread_id = ? AND user_id = ?').bind(thread.id, user.id),   // sent: no longer typing
+      ...(att ? [env.DB.prepare('UPDATE dm_media SET message_id = ? WHERE id = ?').bind(id, att.id)] : []),
+      dmMarkReadStmt(env, thread.id, user.id, now),
+      ...(thread.is_group ? notifyGroupStmts(env, thread, user.id, preview) : notifyMessageStmts(env, otherId, user, preview)),
+      ...dmLimits.map(([bucket]) => noteStmt(env, bucket)),
+      env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id),
     ];
-    if (att) stmts.push(env.DB.prepare('UPDATE dm_media SET message_id = ? WHERE id = ?').bind(id, att.id));
-    await env.DB.batch(stmts);
-    await dmMarkRead(env, thread.id, user.id, now);
-    const preview = (fwd ? 'Forwarded: ' : '') + (body || (att ? (att.kind === 'video' ? 'Sent a video' : att.kind === 'voice' ? 'Sent a voice message' : att.kind === 'file' ? 'Sent a file: ' + (att.name || 'file') : 'Sent a photo') : ''));
-    if (thread.is_group) await notifyGroup(env, thread, user.id, preview);
-    else await notifyMessage(env, otherId, user.id, preview);
-    await notifyDmMentions(env, thread, mentioned, user.id, body, hasEveryone(body));
-    const row = await env.DB.prepare('SELECT * FROM dm_messages WHERE id = ?').bind(id).first();
-    return json({ threadId: thread.id, message: dmMessage(row, user, null, await dmRepliesFor(env, [row])) });
+    const done = await env.DB.batch(stmts);
+    const row = done[done.length - 1].results[0];
+    // After the response: web pushes and notifications for @mentions.
+    const later = (async () => {
+      if (thread.is_group) await pushGroup(env, thread, user.id);
+      else queuePush(env, [otherId], 'message', user.id, user.username);
+      await notifyDmMentions(env, thread, mentioned, user.id, body, hasEveryone(body));
+    })().catch(e => console.error('dm send: notifications', e));
+    if (env.waitUntil) env.waitUntil(later); else await later;
+    return json({ threadId: thread.id, message: dmMessage(row, user, null, replyTo ? { [replyTo.id]: dmReplyOf(replyTo) } : {}) });
   }
 
   // Group chats: create with two or more connections, rename, add connections, leave.
@@ -3760,8 +3789,16 @@ const unnotify = (env, ownerId, type, actorId, target) => env.DB.prepare(
 
 // A new group message: one unread notification per member and group, kept up to date.
 async function notifyGroup(env, thread, actorId, body, push = true) {
+  await env.DB.batch(notifyGroupStmts(env, thread, actorId, body));
+  if (push) await pushGroup(env, thread, actorId);
+}
+async function pushGroup(env, thread, actorId) {
+  const ids = (await env.DB.prepare('SELECT user_id FROM dm_members WHERE thread_id = ? AND user_id <> ?').bind(thread.id, actorId).all()).results.map(r => r.user_id);
+  queuePush(env, ids, 'group_message', actorId, thread.id);
+}
+function notifyGroupStmts(env, thread, actorId, body) {
   const now = Date.now(), text = clip(`${thread.name || 'Group chat'}|${body}`, 160);
-  await env.DB.batch([
+  return [
     env.DB.prepare(`UPDATE notifications SET text = ?, actor_id = ?, created_at = ?, seen_at = NULL
       WHERE type = 'group_message' AND target = ? AND read_at IS NULL AND user_id IN (SELECT user_id FROM dm_members WHERE thread_id = ? AND user_id <> ?)`)
       .bind(text, actorId, now, thread.id, thread.id, actorId),
@@ -3769,10 +3806,7 @@ async function notifyGroup(env, thread, actorId, body, push = true) {
       SELECT ${NOTIF_ID}, m.user_id, 'group_message', ?, ?, ?, ? FROM dm_members m WHERE m.thread_id = ? AND m.user_id <> ?
         AND NOT EXISTS (SELECT 1 FROM notifications n WHERE n.user_id = m.user_id AND n.type = 'group_message' AND n.target = ? AND n.read_at IS NULL)`)
       .bind(actorId, thread.id, text, now, thread.id, actorId, thread.id),
-  ]);
-  if (!push) return;
-  const ids = (await env.DB.prepare('SELECT user_id FROM dm_members WHERE thread_id = ? AND user_id <> ?').bind(thread.id, actorId).all()).results.map(r => r.user_id);
-  queuePush(env, ids, 'group_message', actorId, thread.id);
+  ];
 }
 
 // Mentions in a group chat notify only members of that group; in a one-to-one chat the message notification is enough.
@@ -3793,6 +3827,18 @@ const notifyConnections = (env, actorId, type, target, text) => env.DB.prepare(
 
 // A new message: one notification per conversation, kept up to date until it is read.
 // An edited message updates the notification without a new push (push = false).
+// The same as statements for a batch, for a sender whose username is known (sending a message).
+function notifyMessageStmts(env, userId, actor, body) {
+  const now = Date.now(), text = clip(body, 160);
+  return [
+    env.DB.prepare(`UPDATE notifications SET text = ?, created_at = ?, seen_at = NULL, target = ?
+      WHERE user_id = ? AND type = 'message' AND actor_id = ? AND read_at IS NULL`).bind(text, now, actor.username, userId, actor.id),
+    env.DB.prepare(`INSERT INTO notifications (id, user_id, type, actor_id, target, text, created_at)
+      SELECT ${NOTIF_ID}, ?, 'message', ?, ?, ?, ? WHERE NOT EXISTS
+        (SELECT 1 FROM notifications WHERE user_id = ? AND type = 'message' AND actor_id = ? AND read_at IS NULL)`)
+      .bind(userId, actor.id, actor.username, text, now, userId, actor.id),
+  ];
+}
 async function notifyMessage(env, userId, actorId, body, push = true) {
   const actor = await env.DB.prepare('SELECT username FROM users WHERE id = ?').bind(actorId).first();
   const now = Date.now(), target = actor ? actor.username : '';
