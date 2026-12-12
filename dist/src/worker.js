@@ -4491,11 +4491,13 @@ async function emailPrefsRoute(req, env, url) {
 //
 // To change a plan's name or price: PLANS below. To change which tools a plan opens: design/engineering-tools.xlsx,
 // then python build/tool_plans.py (writes src/tool-plans.json). Prices are in centavos: 19900 = PHP 199.00.
+// The proposed membership plans (Master Catalog R0): a year costs ten months. Review Pass opens the same tools as Free
+// (the General Engineering toolbox); what it adds is board exam review.
 const PLANS = {
   free:              { name: 'Free',              rank: 0, month: 0,     year: 0 },
-  professional:      { name: 'Professional',      rank: 1, month: 19900, year: 199000 },
-  professional_plus: { name: 'Professional Plus', rank: 2, month: 39900, year: 399000 },
-  business:          { name: 'Business',          rank: 3, month: 99900, year: 999000 },
+  review_pass:       { name: 'Review Pass',       rank: 1, month: 9900,  year: 99000 },
+  professional:      { name: 'Professional',      rank: 2, month: 19900, year: 199000 },
+  professional_plus: { name: 'Professional Plus', rank: 3, month: 49900, year: 499000 },
 };
 const PAID_PLANS = Object.keys(PLANS).filter(k => PLANS[k].rank > 0);
 const PAYMONGO_METHODS = 'qrph,gcash,paymaya,card,grab_pay';
@@ -4517,7 +4519,7 @@ function canUseTool(user, toolId) {
   return PLANS[planOf(user).key].rank >= PLANS[need].rank;
 }
 // Where a new plan period starts. The same plan: at the end of the current one. Another plan: today, plus the time left
-// on the current plan converted at its value (30 days of a PHP 399 plan become 12 days of a PHP 999 plan), so a member
+// on the current plan converted at its value (30 days of a PHP 199 plan become 12 days of a PHP 499 plan), so a member
 // who upgrades keeps what they paid for.
 function planStart(sub, plan, now) {
   if (!sub || sub.expires_at <= now || !PLANS[sub.plan]) return now;

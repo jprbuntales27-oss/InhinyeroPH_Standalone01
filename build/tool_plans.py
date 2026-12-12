@@ -1,7 +1,8 @@
 """Write dist/src/tool-plans.json from design/engineering-tools.xlsx: the lowest plan that opens each tool.
 
-The sheet is the source of truth for which plan includes which tool (columns Free, Professional, Professional Plus and
-Business: "Included" or "Upgrade"). Run this after changing the sheet, then deploy:
+The sheet is the source of truth for which plan includes which tool (columns Free, Review Pass, Professional and
+Professional Plus: "Included" or "Upgrade"). The Review Pass column may be left out: Review Pass then opens the same
+tools as Free. Other columns (an old Business column, notes) are ignored. Run this after changing the sheet, then deploy:
 
     python build/tool_plans.py
 
@@ -17,13 +18,21 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHEET = ROOT / 'design' / 'engineering-tools.xlsx'
 OUT = ROOT / 'dist' / 'src' / 'tool-plans.json'
 # Sheet column -> plan key in the Worker (PLANS), lowest first.
-COLUMNS = [('Free', 'free'), ('Professional', 'professional'), ('Professional Plus', 'professional_plus'), ('Business', 'business')]
+COLUMNS = [('Free', 'free'), ('Review Pass', 'review_pass'), ('Professional', 'professional'), ('Professional Plus', 'professional_plus')]
+OPTIONAL = {'Review Pass'}
 
 
 def main():
     ws = openpyxl.load_workbook(SHEET, data_only=True).worksheets[0]
     head = [str(c.value or '').strip() for c in ws[2]]
-    col = {name: head.index(name) for name in ['Tool ID'] + [c for c, _ in COLUMNS]}
+    missing = [c for c in ['Tool ID'] + [c for c, _ in COLUMNS] if c not in head and c not in OPTIONAL]
+    if missing:
+        print('The sheet has no column ' + ', '.join(missing) + ' (in row 2).')
+        sys.exit(1)
+    col = {name: head.index(name) for name in ['Tool ID'] + [c for c, _ in COLUMNS] if name in head}
+    # Without a Review Pass column, Review Pass includes what Free includes.
+    if 'Review Pass' not in col:
+        col['Review Pass'] = col['Free']
     out, problems = {}, []
     for row in ws.iter_rows(min_row=3, values_only=True):
         tid = str(row[col['Tool ID']] or '').strip()

@@ -4,7 +4,7 @@
 -- Each member's current plan. No row (or expires_at in the past) means the Free plan.
 CREATE TABLE IF NOT EXISTS subscriptions (
   user_id    TEXT PRIMARY KEY,
-  plan       TEXT NOT NULL,              -- professional | professional_plus | business
+  plan       TEXT NOT NULL,              -- review_pass | professional | professional_plus
   expires_at INTEGER NOT NULL,           -- the plan ends at this time (ms)
   source     TEXT NOT NULL,              -- paymongo | admin
   updated_at INTEGER NOT NULL

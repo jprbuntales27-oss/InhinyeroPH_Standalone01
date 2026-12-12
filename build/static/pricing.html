@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plans — InhinyeroPH</title>
-<meta name="description" content="InhinyeroPH plans for Filipino engineers: Free, Professional, Professional Plus and Business. Pay with GCash, Maya, QR Ph or card.">
+<meta name="description" content="InhinyeroPH plans for Filipino engineers: Free, Review Pass, Professional and Professional Plus. Pay with GCash, Maya, QR Ph or card.">
 <script>
   // Inside the site this page is the /plans page frame. Opened alone by a signed-in member, it moves to the site page.
   (function(){var top=window.top===window,hint='';try{hint=localStorage.getItem('iph_member_session')==='true'}catch(_){}
@@ -83,7 +83,7 @@
   <div class="plans" id="plans"><p class="load">Loading plans…</p></div>
   <ul class="fine">
     <li>Plans are prepaid and do not renew by themselves. Your plan’s end date is shown here.</li>
-    <li>Paying again for the plan you have adds the time to the end of it. Choosing a higher plan starts it today, and the time left on your current plan is added to it at its value (for example, 30 days of a ₱399 plan become 12 days of a ₱999 plan).</li>
+    <li>Paying again for the plan you have adds the time to the end of it. Choosing a higher plan starts it today, and the time left on your current plan is added to it at its value (for example, 30 days of a ₱199 plan become 12 days of a ₱499 plan).</li>
     <li>Payments are handled by PayMongo on its own checkout page. InhinyeroPH never sees your card or e-wallet details.</li>
   </ul>
   <div id="history"></div>
@@ -95,10 +95,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const peso=c=>'₱'+(c/100).toLocaleString('en-PH',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
 const day=t=>t?new Date(t).toLocaleDateString('en-PH',{dateStyle:'medium'}):'';
 const PERKS={
-  free:['The Free engineering tools','Feed, Forum, Messages and Members','Career Hub and board exam pages'],
-  professional:['Everything in Free','More engineering tools'],
-  professional_plus:['Everything in Professional','Every engineering tool'],
-  business:['Everything in Professional Plus'],
+  free:['The General Engineering toolbox','Feed, Forum, Messages and Members','Career Hub and PRC board exam pages'],
+  review_pass:['Everything in Free','For engineering students and PRC board exam reviewees'],
+  professional:['Everything in Review Pass','About 20% of the tools in every core discipline'],
+  professional_plus:['Everything in Professional','Every engineering tool in all 22 core disciplines'],
 };
 const METHOD={gcash:'GCash',paymaya:'Maya',card:'Card',qrph:'QR Ph',grab_pay:'GrabPay',admin:'Given by InhinyeroPH',dob:'Online banking',billease:'BillEase',shopee_pay:'ShopeePay'};
 let P=null,ME=null,period='month',busy=false,signedIn=false;
