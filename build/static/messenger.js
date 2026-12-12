@@ -345,11 +345,13 @@
     let body;
     if (!S.inboxLoaded && !S.inboxErr) body = '<div class="ims-loading"><span></span><span></span><span></span></div>';
     else if (S.inboxErr) body = `<p class="ims-note">${esc(S.inboxErr)}</p>`;
-    else if (!S.threads.length && !q) body = `<div class="ims-empty">${ico('chat')}<h3>No messages yet</h3><p>Start a private conversation with one of your connections.</p>
-      <button type="button" class="ims-btn" data-act="new">New message</button></div>`;
+    else if (!S.threads.length && !q) body = `<div class="ims-empty">${ico('chat')}<h3>No messages yet</h3><p>Start a private conversation with one of your connections, or keep notes in a chat with yourself.</p>
+      <button type="button" class="ims-btn" data-act="new">New message</button>${me() ? ` <button type="button" class="ims-btn" data-person="${esc(me().username)}">Message yourself</button>` : ''}</div>`;
     else {
       const known = new Set(S.threads.map(t => t.with.username));
-      const people = q && S.peopleFor === q ? S.people.filter(p => !known.has(p.username)) : [];
+      const you = selfPerson(), qn = q.replace(/^engr\.?\s*/, '');
+      const youHit = you && q && !known.has(you.username) && ((you.name + ' ' + you.username).toLowerCase().includes(qn) || 'yourself notes'.includes(qn));
+      const people = [...(youHit ? [you] : []), ...(q && S.peopleFor === q ? S.people.filter(p => !known.has(p.username)) : [])];
       body = (list.length ? list.map(threadRow).join('') : (q ? '' : '')) +
         (people.length ? `<h3 class="ims-sub">More people</h3>${people.map(personRow).join('')}` : '') +
         (q && !list.length && !people.length ? `<p class="ims-note">No members match “${esc(S.query)}”.</p>` : '');
@@ -372,8 +374,8 @@
       `<label class="ims-to"><span>To:</span><input type="search" placeholder="Type a name" aria-label="Find a member by name" value="${esc(S.query)}" autocomplete="off"></label>
       <div class="ims-list" role="list">${results === null ? '<div class="ims-loading"><span></span><span></span><span></span></div>'
         : youRow + (results.length ? `<h3 class="ims-sub">Professional Connections</h3>` + results.map(personRow).join('')
-        : q ? `<p class="ims-note">None of your connections match “${esc(S.query)}”.</p>`
-        : `<div class="ims-empty">${ico('chat')}<h3>No connections yet</h3><p>You can message members once you are connected. Find engineers on the Members page and send a connection request.</p><a class="ims-btn" href="#members" data-act="close">Find members</a></div>`)}</div>`;
+          : q ? (youRow ? '' : `<p class="ims-note">None of your connections match “${esc(S.query)}”.</p>`)
+          : `<div class="ims-empty">${ico('chat')}<h3>No connections yet</h3><p>To message other members, connect with them first. Find engineers on the Members page and send a connection request.</p><a class="ims-btn" href="#members" data-act="close">Find members</a></div>`)}</div>`;
     const i = panel.querySelector('.ims-to input'); i.focus(); if (pos !== null) try { i.setSelectionRange(pos, pos); } catch (_) {}
   }
 
@@ -1585,7 +1587,7 @@
     if (tb && !e.target.closest('a, button') && !(window.getSelection && String(window.getSelection()))) { const id = tb.closest('.ims-msg').dataset.mid; S.timeFor = S.timeFor === id ? null : id; render(); }
     const tr = e.target.closest('.ims-row[data-thread]');
     if (tr) { const t = S.threads.find(x => x.id === tr.dataset.thread); if (t) { S.query = ''; openThread(t); } return; }
-    const pr = e.target.closest('.ims-row[data-person]');
+    const pr = e.target.closest('[data-person]');
     if (pr) { const name = pr.dataset.person; S.query = ''; const known = S.threads.find(t => t.with.username === name); if (known) openThread(known); else openWith(name); return; }
     if (e.target.closest('.ims-mmenu')) { S.menuFor = null; render(); }   // choosing from a message's menu closes it
     const ed = e.target.closest('[data-edit]');

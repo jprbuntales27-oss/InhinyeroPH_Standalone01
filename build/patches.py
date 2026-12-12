@@ -1827,7 +1827,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
   const btn=(cls,act,label,user,extra='')=>`<button class="btn ${cls} btn-sm" type="button" data-conn="${act}" data-user="${h(user)}"${extra}>${label}</button>`;
   function buttons(user,full){
     const c=C(),st=c&&signedIn()?c.status(user):'none';
-    if(st==='self')return '';
+    if(st==='self')return full?btn('btn-primary','message','Message yourself',user,' title="Your private notes chat in Connect"'):'';
     if(st==='connected')return btn('btn-primary','message','Direct Message',user)+(full?btn('btn-outline','remove','Remove connection',user,' data-confirm="1"'):'');
     if(st==='out')return btn('btn-outline','remove','Pending · Withdraw',user);
     if(st==='in')return btn('btn-primary','accept','Accept',user)+btn('btn-outline','remove','Decline',user);
@@ -2306,7 +2306,7 @@ PATCHES += [
   <div class="iph-pp">
     <section class="iph-pp-card iph-pp-top"><div class="iph-pp-cover"></div>
       <div class="iph-pp-id"><div class="iph-pp-av">${avatar(member,'lg')}${member.online||member.you?'<span class="iph-pp-on" title="Online now"></span>':''}</div>
-        <div class="iph-pp-actions">${own?'':`<span class="iph-conn" data-conn-user="${safe(member.username)}" data-conn-full></span><button class="btn btn-outline btn-sm" data-report="profile of ${safe(member.name)}" type="button">Report</button>`}</div></div>
+        <div class="iph-pp-actions">${own?`<span class="iph-conn" data-conn-user="${safe(member.username)}" data-conn-full></span>`:`<span class="iph-conn" data-conn-user="${safe(member.username)}" data-conn-full></span><button class="btn btn-outline btn-sm" data-report="profile of ${safe(member.name)}" type="button">Report</button>`}</div></div>
       <div class="iph-pp-main"><h2>${safe(member.name)} ${tagOf(member)}</h2>
         ${headline?`<p class="iph-pp-head">${safe(headline)}</p>`:''}
         <p class="iph-pp-muted">${[location,member.school].filter(Boolean).map(safe).join(' · ')}</p>
