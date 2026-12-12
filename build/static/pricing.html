@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plans — InhinyeroPH</title>
-<meta name="description" content="InhinyeroPH plans for Filipino engineers: Free, Review Pass, Professional and Professional Plus. Pay with GCash, Maya, QR Ph or card.">
+<meta name="description" content="InhinyeroPH membership plans for Filipino engineers: Free, Review Pass, Professional and Professional Plus. Engineering tools across 23 disciplines, PRC board exam review and more. Pay with GCash, Maya, QR Ph or card.">
 <script>
   // Inside the site this page is the /plans page frame. Opened alone by a signed-in member, it moves to the site page.
   (function(){var top=window.top===window,hint='';try{hint=localStorage.getItem('iph_member_session')==='true'}catch(_){}
@@ -12,163 +12,408 @@
     if(!top)document.documentElement.classList.add('framed')})();
 </script>
 <style>
-  /* Plans and payment (src/worker.js, "subscriptions"). Shown inside the site as /plans (a page frame under the site
-     header, like the Privacy Policy); opened alone (signed out) it adds a small header. */
-  :root{--ink:#2d2a3e;--muted:#7d7892;--line:#e6e8ef;--line2:#d9dcea;--blue:#5d6bc9;--blue2:#5563c0;--bg:#f3f0fb;--soft:#eef0fb;--green:#1e7d3b;--red:#c0392b;
-    --shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.05)}
+  /* Plans and payment (src/worker.js, "subscriptions"), after the Proposed Membership Plans (Rev04). Shown inside the
+     site as /plans (a page frame under the site header, like the Privacy Policy); opened alone (signed out) it adds a
+     small header. Prices and the member's plan come from /api/billing; tool counts, discipline coverage and the
+     catalogue come from /plans-catalog.json (build/split.py, from design/engineering-tools.xlsx). */
+  :root{--ink:#152236;--sub:#64748b;--line:#e2e7ee;--blue:#0069e8;--bg:#f6f8fb;--green:#147d63;--purple:#7954b3;--amber:#d97706;--red:#c0392b;--r:20px;
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg)}
-  body{font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
-  a{color:var(--blue2)}
-  .solo{display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line)}
-  .solo img{height:44px;width:auto;display:block}
-  .solo a.back{margin-left:auto;font-size:14px;font-weight:600;text-decoration:none}
-  html.framed .solo{display:none}
-  main{max-width:1180px;margin:0 auto;padding:16px 24px 56px}
-  .page-head{margin:0 0 16px}
-  .kicker{font:550 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue2)}
-  h1{font-size:36px;font-weight:680;letter-spacing:-.038em;line-height:1.08;margin:4px 0 6px}
-  .page-head p{margin:0;color:var(--muted);font-size:14px}
-  .note{padding:12px 16px;border-radius:12px;margin:0 0 14px;font-size:14px}
-  .note.test{background:#fff8e1;border:1px solid #f0d77a}
-  .note.ok{background:#e6f4ea;border:1px solid #a8d5b5;color:#14532d}
-  .note.err{background:#fdecea;border:1px solid #f3b8b1;color:#8a1f15}
-  .note.info{background:#fff;border:1px solid var(--line)}
-  .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-  .mine{display:flex;align-items:center;gap:14px;padding:16px 20px;margin:0 0 16px;flex-wrap:wrap}
-  .mine b{font-size:17px}
-  .mine span{color:var(--muted);font-size:14px}
-  .switch{display:inline-flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);margin:0 0 16px}
-  .switch button{height:38px;padding:0 18px;border:0;border-radius:999px;background:none;font:600 14px/1 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
-  .switch button[aria-pressed=true]{background:var(--blue);color:#fff}
-  .switch small{font-weight:600;font-size:11.5px;margin-left:6px;opacity:.85}
-  .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
-  .plan{display:flex;flex-direction:column;padding:20px;gap:10px;position:relative}
-  .plan.current{border-color:var(--blue);box-shadow:0 0 0 2px rgba(93,107,201,.25),var(--shadow)}
-  .plan h2{margin:0;font-size:18px;font-weight:680;letter-spacing:-.01em}
-  .plan .badge{position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--blue2)}
-  .price{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
-  .price small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
-  .plan .per{color:var(--muted);font-size:13px;min-height:20px}
-  .plan ul{margin:4px 0 8px;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
-  .plan li{display:flex;gap:8px;align-items:flex-start}
-  .plan li::before{content:"✓";color:var(--green);font-weight:700}
-  .plan .go{margin-top:auto}
-  button.btn{width:100%;height:42px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
-  button.btn:hover{background:var(--blue2)}
-  button.btn.ghost{background:#fff;color:var(--blue2)}
-  button.btn:disabled{opacity:.55;cursor:default}
-  .fine{margin:16px 0 0;color:var(--muted);font-size:13px}
+  body{font-size:15px;line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  button,select,input{font:inherit}
+  button{cursor:pointer}
+  button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #8dbafa;outline-offset:3px}
+  h1,h2,h3,p{margin:0}
+  .wrap{max-width:1320px;margin:auto;padding:0 30px}
+  /* Header when opened alone (not inside the site). */
+  .top{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  html.framed .top{display:none}
+  .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand img{height:42px;width:auto;display:block}
+  .navlinks{display:flex;gap:24px;color:var(--sub);font-size:13px;font-weight:600}
+  .navlinks a:hover{color:var(--blue)}
+  .home{font-size:13px;font-weight:650;color:var(--blue);white-space:nowrap}
+  .hero{text-align:center;padding:62px 0 30px;background:radial-gradient(ellipse at 50% 0%,#e9f1ff 0%,transparent 74%)}
+  html.framed .hero{padding-top:40px}
+  .eyebrow{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.17em;color:var(--blue)}
+  h1{font-size:clamp(36px,5.1vw,62px);line-height:1.05;letter-spacing:-.055em;margin:14px 0 18px}
+  h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.045em;line-height:1.15}
+  .lead{max-width:690px;margin:auto;font-size:17px;color:var(--sub)}
+  .billing{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+  .seg{display:inline-flex;padding:4px;border:1px solid var(--line);background:#e8edf4;border-radius:100px;gap:3px}
+  .seg button{border:0;background:transparent;padding:8px 17px;color:#526278;border-radius:100px;font-weight:650;font-size:13px}
+  .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 5px #22334b1c}
+  .save{font-size:12px;color:var(--green);font-weight:700}
+  /* Messages (test mode, payment confirmed …) and the member's own plan. */
+  #notes{max-width:880px;margin:18px auto 0}
+  .msg{padding:12px 16px;border-radius:12px;margin:0 0 10px;font-size:14px;text-align:left}
+  .msg.test{background:#fff8e1;border:1px solid #f0d77a}
+  .msg.ok{background:#e6f4ea;border:1px solid #a8d5b5;color:#14532d}
+  .msg.err{background:#fdecea;border:1px solid #f3b8b1;color:#8a1f15}
+  .msg.info{background:#fff;border:1px solid var(--line)}
+  .mine{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;max-width:880px;margin:16px auto 0;padding:12px 18px;background:#fff;
+    border:1px solid var(--line);border-radius:14px;font-size:14px;color:var(--sub)}
+  .mine b{font-size:16px;color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:26px 0 18px}
+  .plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;min-width:0;box-shadow:0 6px 22px #20375706}
+  .plan.featured{border:2px solid var(--blue);padding:23px}
+  .plan.review{border-color:#f3d299;background:linear-gradient(180deg,#fffdf8 0%,#ffffff 34%)}
+  .plan.current{box-shadow:0 0 0 3px rgba(0,105,232,.18),0 6px 22px #20375706}
+  .tag{position:absolute;top:-13px;right:16px;background:var(--blue);color:#fff;border-radius:30px;font-size:10px;font-weight:700;letter-spacing:.04em;padding:4px 12px}
+  .tag.amber{background:var(--amber)}
+  .tag.mine{background:var(--green)}
+  .plan .over{font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:8px;color:var(--accent)}
+  .plan h3{font-size:24px;letter-spacing:-.025em}
+  .desc{color:var(--sub);font-size:13px;min-height:44px;margin-top:8px}
+  .price{font-size:clamp(30px,3.1vw,44px);line-height:1.15;letter-spacing:-.06em;font-weight:760;margin-top:20px;white-space:nowrap}
+  .price small{font-weight:500;font-size:13px;letter-spacing:0;color:var(--sub)}
+  .pricehint{font-size:12px;color:var(--sub);min-height:38px;margin-top:5px}
+  .cta{display:block;text-align:center;border:1px solid #c9d9ef;background:#f1f6ff;color:#005ecb;padding:11px;border-radius:11px;font-size:13px;font-weight:700;margin:9px 0 17px;width:100%}
+  .featured .cta{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .review .cta{background:#fff7e6;border-color:#f3d299;color:#b45309}
+  .cta:hover:not(:disabled){filter:brightness(.96)}
+  .cta:disabled,.featured .cta:disabled,.review .cta:disabled{background:#f4f6f9;border-color:var(--line);color:var(--sub);cursor:default}
+  .plan ul{padding:16px 0 0;margin:0;border-top:1px solid var(--line);list-style:none;display:grid;gap:11px;font-size:13px}
+  .plan li{display:flex;align-items:baseline;gap:8px}
+  .tick{color:var(--green);font-weight:750;flex:none}
+  .note{color:var(--sub);font-size:12px}
+  .center{text-align:center}
+  .fine{max-width:900px;margin:14px auto 0;padding:0 0 0 18px;color:var(--sub);font-size:12.5px}
   .fine li{margin:3px 0}
-  h3{font-size:16px;margin:28px 0 10px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
-  tbody tr:last-child td{border-bottom:0}
-  th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
-  .tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11.5px;font-weight:600;background:#f1f0f6;color:#5b5770}
-  .tag.paid,.tag.granted{background:#e6f4ea;color:var(--green)}.tag.pending{background:#fff4e0;color:#9a5b00}.tag.revoked{background:#fdecea;color:var(--red)}
-  .load{color:var(--muted);padding:30px 0}
-  @media(max-width:980px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:560px){main{padding:12px 14px 40px}h1{font-size:28px}.plans{grid-template-columns:1fr}.hide-sm{display:none}th,td{padding:10px 8px}}
+  .section{padding:48px 0;scroll-margin-top:90px}
+  html.framed .section{scroll-margin-top:16px}
+  .sectionhead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
+  .sectionhead p{color:var(--sub);max-width:660px;margin-top:9px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{border:1px solid var(--line);background:#fff;padding:21px;border-radius:16px}
+  .stat b{font-size:32px;display:block;letter-spacing:-.05em;line-height:1.2}
+  .stat span{font-size:12px;color:var(--sub)}
+  .allocation{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+  .stack{display:flex;height:16px;border-radius:20px;overflow:hidden;background:#eee;margin:16px 0 12px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+  .panel{border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden}
+  .panel details+details{border-top:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:700;padding:19px 22px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:'+';font-size:22px;color:var(--sub);font-weight:400}
+  details[open]>summary:after{content:'−'}
+  .scroll{overflow-x:auto}
+  .matrix{border-collapse:collapse;width:100%;min-width:710px;font-size:13px}
+  .matrix th,.matrix td{padding:11px 15px;border-top:1px solid #edf0f4;text-align:center}
+  .matrix th:first-child,.matrix td:first-child{text-align:left;width:36%}
+  .matrix th{background:#f7f9fc;color:#41546c;font-size:12px}
+  .matrix td:nth-child(4){background:#f5f9ff}
+  .matrix tr:hover td{background:#f2f6fc}
+  .dash{color:#adb5c1}
+  .controls{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr;gap:10px;padding:18px 20px;background:#fff}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field label{color:var(--sub);font-size:11px;font-weight:650}
+  input,select{border:1px solid #d8e0e9;padding:11px 12px;border-radius:10px;background:#fff;color:var(--ink);width:100%;min-width:0}
+  input::placeholder{color:#8290a3}
+  .catalog{min-width:760px}
+  .catalog th,.catalog td{text-align:left}
+  .catalog td:first-child,.catalog th:first-child{width:auto}
+  .catalog td:nth-child(4){background:transparent}
+  .catalog td:nth-child(1){font-weight:650}
+  .tid{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:#334155;background:#eef2f7;padding:2px 6px;border-radius:5px;margin-right:7px;vertical-align:1px}
+  .px{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;font-weight:700;color:#475569;background:#eef2f7;padding:1px 5px;border-radius:4px;margin-right:6px}
+  .status{font-size:11px;font-weight:650;padding:4px 7px;border-radius:6px;background:#eef2f7;white-space:nowrap}
+  .available{color:#116c52;background:#eaf7f1}
+  .soon{color:#916522;background:#fff5df}
+  .pager{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);color:var(--sub);font-size:12px}
+  .pager button,.secondary{border:1px solid var(--line);border-radius:9px;background:#fff;padding:8px 13px;font-size:12px;color:var(--ink);font-weight:600}
+  .pager button:disabled{opacity:.35;cursor:default}
+  .discipline{display:grid;grid-template-columns:repeat(2,1fr);gap:13px 35px;padding:20px}
+  .drow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px}
+  .drow b{font-weight:650}
+  .bar{grid-column:1/-1;height:7px;background:#edf1f5;border-radius:10px;overflow:hidden}
+  .bar span{display:block;background:var(--blue);height:100%;border-radius:10px}
+  .bar span.freebar{background:var(--green)}
+  .faq p{padding:0 22px 20px;color:var(--sub);font-size:14px}
+  h3.sub{font-size:18px;letter-spacing:-.02em;margin:0 0 12px}
+  table.pay{width:100%;border-collapse:collapse;font-size:14px}
+  table.pay th,table.pay td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+  table.pay tbody tr:last-child td{border-bottom:0}
+  table.pay th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--sub);font-weight:600;background:#f7f9fc}
+  .st{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11.5px;font-weight:600;background:#f1f0f6;color:#5b5770}
+  .st.paid,.st.granted{background:#e6f4ea;color:var(--green)}.st.pending{background:#fff4e0;color:#9a5b00}.st.revoked{background:#fdecea;color:var(--red)}
+  .load{color:var(--sub);padding:30px 0;grid-column:1/-1;text-align:center}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--sub);font-size:12px}
+  .footerflex{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  @media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.desc{min-height:0}.price{font-size:40px}.navlinks{gap:13px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.wrap{padding:0 16px}.nav{height:60px}.navlinks{display:none}.brand img{height:36px}.home{font-size:11px}
+    .hero{padding:40px 0 22px}html.framed .hero{padding-top:28px}.lead{font-size:15px}.cards{grid-template-columns:1fr;gap:19px}.plan{padding:22px}.plan.featured{padding:21px}.pricehint{min-height:0}
+    .section{padding:32px 0;scroll-margin-top:65px}.sectionhead{align-items:start;flex-direction:column;gap:10px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:15px}.stat b{font-size:26px}
+    .discipline{grid-template-columns:1fr}.controls{padding:14px;grid-template-columns:1fr 1fr}.field:first-child,.field:nth-child(2){grid-column:1/-1}.allocation{padding:18px}
+    .matrix th,.matrix td{padding:10px}.legend{gap:10px}.footerflex{flex-direction:column}.hide-sm{display:none}table.pay th,table.pay td{padding:10px 8px}}
+  @media print{.top,.billing,.cta,.controls,.pager,.secondary,#notes,.mine,#history{display:none!important}.wrap{max-width:none;padding:0 10px}.hero{padding:12px 0}
+    .cards{grid-template-columns:repeat(4,1fr);gap:8px}.plan{padding:12px;box-shadow:none}.plan.featured{padding:11px}.price{font-size:24px}.section{padding:20px 0}
+    .panel,.plan,.stat{break-inside:avoid}.scroll{overflow:visible}.matrix{min-width:0;font-size:10px}.matrix td,.matrix th{padding:5px}.catalogsection{display:none}
+    body{background:#fff;font-size:11px}.discipline{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<header class="solo"><a href="/"><img src="/login-logo.png" alt="InhinyeroPH"></a><a class="back" href="/">Sign in to InhinyeroPH →</a></header>
+<header class="top"><div class="wrap nav"><a class="brand" href="/" aria-label="InhinyeroPH home"><img src="/login-logo.png" alt="InhinyeroPH"></a>
+  <nav class="navlinks" aria-label="Page sections"><a href="#plans">Plans</a><a href="#coverage">Engineering tools</a><a href="#compare">Compare</a><a href="#catalog">App catalogue</a><a href="#faq">FAQ</a></nav>
+  <a class="home" href="/">Sign in to InhinyeroPH →</a></div></header>
 <main>
-  <div class="page-head"><div class="kicker">Plans</div><h1>Choose your plan</h1>
-    <p>Engineering tools for Filipino engineers. Pay once for a month or a year with GCash, Maya, QR Ph or card. No automatic renewals.</p></div>
+<section class="hero" id="plans"><div class="wrap">
+  <div class="eyebrow">Membership plans</div>
+  <h1>Engineering, without limits.</h1>
+  <p class="lead" id="lead">Choose the right membership for your engineering journey — from PRC board exam review to engineering tools across every discipline.</p>
+  <div class="billing"><div class="seg" role="group" aria-label="Billing period"><button type="button" data-period="month" aria-pressed="true">Monthly</button><button type="button" data-period="year" aria-pressed="false">Annually</button></div><span class="save" id="save"></span></div>
   <div id="notes"></div>
   <div id="mine"></div>
-  <div class="switch" role="group" aria-label="Billing period"><button type="button" data-period="month" aria-pressed="true">Monthly</button><button type="button" data-period="year" aria-pressed="false">Yearly<small id="save"></small></button></div>
-  <div class="plans" id="plans"><p class="load">Loading plans…</p></div>
+</div></section>
+<div class="wrap">
+  <div class="cards" id="planCards"><p class="load">Loading plans…</p></div>
+  <p class="note center">Prices in Philippine pesos. All plans are cumulative: each one includes everything in the plans before it. <a href="#compare" style="color:var(--blue);font-weight:650">Compare every membership ↓</a></p>
   <ul class="fine">
     <li>Plans are prepaid and do not renew by themselves. Your plan’s end date is shown here.</li>
     <li>Paying again for the plan you have adds the time to the end of it. Choosing a higher plan starts it today, and the time left on your current plan is added to it at its value (for example, 30 days of a ₱199 plan become 12 days of a ₱499 plan).</li>
-    <li>Payments are handled by PayMongo on its own checkout page. InhinyeroPH never sees your card or e-wallet details.</li>
+    <li>Payments are handled by PayMongo on its own checkout page (GCash, Maya, QR Ph or card). InhinyeroPH never sees your card or e-wallet details.</li>
   </ul>
   <div id="history"></div>
+
+  <section class="section" id="coverage">
+    <div class="sectionhead"><div><div class="eyebrow">Engineering access</div><h2 id="covTitle">Engineering tools across every discipline.</h2><p id="covText"></p></div></div>
+    <div class="stats" id="stats"></div>
+    <div class="allocation"><b>Exclusive tool allocation</b><div class="stack" id="stack"></div><div class="legend" id="legend"></div><p class="note" style="margin-top:12px" id="allocNote"></p></div>
+    <div class="panel"><details><summary>View membership coverage by discipline <span class="note" id="discCount"></span></summary><div class="discipline" id="disciplineRows"></div></details></div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="sectionhead"><div><div class="eyebrow">Features and entitlements</div><h2>Compare every membership.</h2><p>Explore engineering tools, PRC board review, estimating, networking, and career tools.</p></div><button type="button" class="secondary" id="toggleCompare">Expand all sections</button></div>
+    <div class="panel" id="comparison"></div>
+    <p class="note" style="margin-top:12px">Fair-use limits apply to storage, computation, messaging and unlimited records. AI credits, licensed standards and other paid services may have separate restrictions. Paid membership is not proof of professional licensure.</p>
+  </section>
+
+  <section class="section catalogsection" id="catalog">
+    <div class="sectionhead"><div><div class="eyebrow">Full engineering catalogue</div><h2>Find the right engineering app.</h2><p id="catText">Search every tool in the catalogue by name, Tool ID, discipline, or standard.</p></div></div>
+    <div class="panel">
+      <div class="controls">
+        <div class="field"><label for="search">Search tools or Tool ID</label><input id="search" type="search" placeholder="e.g. EE-002, cable, concrete, HVAC"></div>
+        <div class="field"><label for="discipline">Discipline</label><select id="discipline"><option value="">All disciplines</option></select></div>
+        <div class="field"><label for="tier">Minimum membership</label><select id="tier"><option value="">All tiers</option><option>Free</option><option>Professional</option><option>Professional Plus</option></select></div>
+        <div class="field"><label for="status">Availability</label><select id="status"><option value="">All statuses</option><option>Available</option><option>Coming Soon</option></select></div>
+      </div>
+      <div class="scroll"><table class="matrix catalog"><thead><tr><th>Engineering application</th><th>Discipline</th><th>Minimum membership</th><th>Availability</th></tr></thead><tbody id="catalogRows"><tr><td colspan="4" class="center" style="padding:30px">Loading the catalogue…</td></tr></tbody></table></div>
+      <div class="pager"><span id="resultCount" aria-live="polite"></span><div><button type="button" id="prev">Previous</button> <span id="pageNo" style="padding:0 7px"></span> <button type="button" id="next">Next</button></div></div>
+    </div>
+    <p class="note" style="margin-top:12px">Available tools open on the Engineering Tools page as they are released there. Coming Soon tools are still being built.</p>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="sectionhead"><div><div class="eyebrow">Frequently asked questions</div><h2>Good to know.</h2></div><button type="button" class="secondary" id="print">Print comparison</button></div>
+    <div class="panel faq" id="faqList"></div>
+  </section>
+</div>
 </main>
+<footer><div class="wrap footerflex"><span>InhinyeroPH · Membership Plans</span><span>Engineering tool allocation: InhinyeroPH Master Catalog</span></div></footer>
 <script>
 (function(){'use strict';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const peso=c=>'₱'+(c/100).toLocaleString('en-PH',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
+const num=n=>Number(n||0).toLocaleString('en-PH');
 const day=t=>t?new Date(t).toLocaleDateString('en-PH',{dateStyle:'medium'}):'';
-const PERKS={
-  free:['The General Engineering toolbox','Feed, Forum, Messages and Members','Career Hub and PRC board exam pages'],
-  review_pass:['Everything in Free','For engineering students and PRC board exam reviewees'],
-  professional:['Everything in Review Pass','About 20% of the tools in every core discipline'],
-  professional_plus:['Everything in Professional','Every engineering tool in all 22 core disciplines'],
-};
 const METHOD={gcash:'GCash',paymaya:'Maya',card:'Card',qrph:'QR Ph',grab_pay:'GrabPay',admin:'Given by InhinyeroPH',dob:'Online banking',billease:'BillEase',shopee_pay:'ShopeePay'};
-let P=null,ME=null,period='month',busy=false,signedIn=false;
+const COLORS={free:'#7c8798',review_pass:'#d97706',professional:'#0069e8',professional_plus:'#7954b3'};
+const TIER_COLORS={'Free':'#7c8798','Professional':'#0069e8','Professional Plus':'#7954b3'};
+const GE='General Engineering';
+let P=null,ME=null,C=null,period='month',busy=false,signedIn=false;
 // Inside the Android app (mobile/, user agent InhinyeroPHApp/): Google Play allows digital plans to be sold in an app only
 // through its own billing, so the app shows the plans but offers no purchase. Plans bought on the website work in the app.
 const inApp=/InhinyeroPHApp\//.test(navigator.userAgent);
 const top=(()=>{try{return window.top.location}catch(_){return location}})();
+
+// ---- Tool counts from the catalogue (or the plan totals until it loads).
+function counts(){
+  if(!C){const t=k=>((P&&P.plans.find(p=>p.key===k))||{}).tools||0;
+    return {total:t('professional_plus'),free:t('free'),prof:t('professional')-t('free'),plus:t('professional_plus')-t('professional'),
+      core:t('professional_plus')-t('free'),profAvail:null,coreAvail:null,freeSoon:null,coreDisc:22,disc:23}}
+  const by=x=>C.filter(x).length,discs=[...new Set(C.map(a=>a.discipline))];
+  return {total:C.length,free:by(a=>a.tier==='Free'),prof:by(a=>a.tier==='Professional'),plus:by(a=>a.tier==='Professional Plus'),
+    core:by(a=>a.discipline!==GE),profAvail:by(a=>a.tier==='Professional'&&a.status==='Available'),
+    coreAvail:by(a=>a.discipline!==GE&&a.status==='Available'),freeSoon:by(a=>a.tier==='Free'&&a.status!=='Available'),
+    coreDisc:discs.filter(d=>d!==GE).length,disc:discs.length};
+}
+
+// ---- Plan cards: the wording of the proposal; prices from the server.
+function planInfo(key,n){
+  const soon=n.freeSoon?' (Coming Soon)':'';
+  return {
+    free:{over:'Learn and connect',desc:'For students and the engineering community.',items:[`${num(n.free)} General Engineering toolbox apps${soon}`,'Community feed, forums and messaging','Basic PRC exam calendar and trends','250 MB cloud storage','1 project workspace']},
+    review_pass:{over:'Prepare and pass',desc:'For engineering students and PRC board exam reviewees.',items:[`${num(n.free)} General Engineering toolbox apps`,'Unlimited timed PRC mock board exams','Smart study planner & weak-topic analytics','Worked solutions, formulas & memory tricks','Ad-free experience · 2 GB cloud storage']},
+    professional:{over:'Design and work',desc:'For practicing engineers and freelancers.',items:[`${num(n.free+n.prof)} catalog tools${n.profAvail!=null?` (${num(n.profAvail)} core apps available now)`:''}`,`~20% coverage across all ${n.coreDisc} core disciplines`,'Full Review Pass board-prep suite included','Excel export and standard PDF reports','5 GB cloud storage · 10 project workspaces']},
+    professional_plus:{over:'Advance and specialize',desc:'For senior engineers and consultants.',items:[`All ${num(n.total)} catalog tools${n.coreAvail!=null?` (${num(n.coreAvail)} core apps available now)`:''}`,`100% access across all ${n.coreDisc} core disciplines`,'Advanced design and batch calculations','Custom branded reports & revision tracking','20 GB cloud storage · 50 project workspaces']},
+  }[key]||{over:'',desc:'',items:[]};
+}
+function msg(kind,html){const n=document.createElement('div');n.className='msg '+kind;n.innerHTML=html;$('#notes').appendChild(n);return n}
+function cur(){return (ME&&ME.plan)||(P&&P.plan)||{key:'free',name:'Free',expires:0}}
+function render(){
+  if(!P)return;
+  const c=cur(),rank=k=>(P.plans.find(p=>p.key===k)||{}).rank||0,n=counts();
+  const m=P.plans.find(p=>p.rank>0);
+  const months=m&&m.month?Math.round(12-m.year/m.month):0;
+  $('#save').textContent=months>0?`Save ${months} month${months===1?'':'s'} with annual billing`:'';
+  document.querySelectorAll('[data-period]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.period===period)));
+  $('#lead').textContent=`Choose the right membership for your engineering journey — from PRC board exam review to ${num(n.total)} engineering tools across ${n.disc} disciplines.`;
+  $('#mine').innerHTML=signedIn?`<div class="mine"><span>Your plan</span><b>${esc(c.name)}</b>${c.key!=='free'?`<span>until ${esc(day(c.expires))}</span>`:'<span>Choose a plan below to open more tools.</span>'}</div>`:'';
+  $('#planCards').innerHTML=P.plans.map(p=>{
+    const info=planInfo(p.key,n),mine=signedIn&&p.key===c.key,price=p[period];
+    const cls=p.key==='professional'?'featured':p.key==='review_pass'?'review':'';
+    const tag=mine?'<span class="tag mine">YOUR PLAN</span>':p.key==='professional'?'<span class="tag">RECOMMENDED</span>':p.key==='review_pass'?'<span class="tag amber">BOARD REVIEW</span>':'';
+    const hint=p.rank===0?'Free forever':period==='year'?(p.month*12>p.year?`Equivalent to ${peso(Math.round(p.year/12))}/month · save ${peso(p.month*12-p.year)}`:''):`${peso(p.year)}/year with annual billing`;
+    let btn;
+    if(p.rank===0)btn=`<button class="cta" type="button" disabled>${mine?'Your plan':'Free for everyone'}</button>`;
+    else if(!signedIn)btn=`<button class="cta" type="button" data-signin>Sign in to choose ${esc(p.name)}</button>`;
+    else if(!P.ready)btn='<button class="cta" type="button" disabled>Coming soon</button>';
+    else if(inApp)btn=`<button class="cta" type="button" disabled>${mine?'Your plan':'Not available in the app'}</button>`;
+    else if(rank(c.key)>p.rank)btn='<button class="cta" type="button" disabled>Included in your plan</button>';
+    else btn=`<button class="cta" type="button" data-buy="${esc(p.key)}">${mine?'Add '+(period==='year'?'1 year':'1 month'):'Choose '+esc(p.name)}</button>`;
+    return `<article class="plan ${cls}${mine?' current':''}" style="--accent:${COLORS[p.key]||'#0069e8'}" aria-label="${esc(p.name)} plan">${tag}
+      <div class="over">${esc(info.over)}</div><h3>${esc(p.name)}</h3><p class="desc">${esc(info.desc)}</p>
+      <div class="price">${p.rank===0?'₱0':peso(price)}<small> /${period==='year'?'year':'month'}</small></div>
+      <p class="pricehint">${hint}</p>${btn}
+      <ul>${info.items.map(x=>`<li><span class="tick" aria-hidden="true">✓</span>${esc(x)}</li>`).join('')}</ul></article>`;
+  }).join('');
+  renderHistory();renderCoverage();renderCompare();renderFaq();
+}
+function renderHistory(){
+  const h=(ME&&ME.history)||[];
+  $('#history').innerHTML=h.length?`<section class="section" id="payments" style="padding-bottom:0"><h3 class="sub">Your payments</h3><div class="panel"><div class="scroll"><table class="pay"><thead><tr><th>Date</th><th>Plan</th><th class="hide-sm">Paid with</th><th>Amount</th><th>Status</th></tr></thead><tbody>${h.map(x=>`<tr>
+    <td>${esc(day(x.paid||x.created))}</td>
+    <td>${esc(x.name)}<br><small style="color:var(--sub)">${x.status==='revoked'?'Ended':x.period==='days'?x.days+' days':x.period==='year'?'1 year':'1 month'}${x.ends&&x.status!=='revoked'?' · until '+esc(day(x.ends)):''}</small></td>
+    <td class="hide-sm">${esc(METHOD[x.method]||x.method||'—')}</td>
+    <td>${x.amount?esc(peso(x.amount)):'—'}</td>
+    <td><span class="st ${esc(x.status)}">${x.status==='pending'?'Not completed':x.status==='paid'?'Paid':x.status==='granted'?'Given':x.status==='revoked'?'Ended':esc(x.status)}</span></td></tr>`).join('')}</tbody></table></div></div></section>`:'';
+}
+
+// ---- Engineering access: totals, allocation bar and coverage by discipline.
+function renderCoverage(){
+  const n=counts(),pct=x=>n.total?x/n.total*100:0;
+  $('#covTitle').textContent=`${num(n.total)} tools across ${n.disc} disciplines.`;
+  $('#covText').textContent=`All ${num(n.free)} General Engineering toolbox apps are free for everyone. Professional unlocks ~20% of every core discipline (${num(n.prof)} tools), and Professional Plus unlocks all ${num(n.core)} core engineering tools.`;
+  $('#stats').innerHTML=[[num(n.total),'Total catalog engineering tools'],[num(n.coreAvail!=null?n.coreAvail:n.core),'Core discipline tools'+(n.coreAvail!=null?' · Available now':'')],
+    [num(n.free),'General Engineering · Free & Review Pass'],[n.disc,`Disciplines (${n.coreDisc} core + General)`]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+  const parts=[['Free & Review Pass',n.free,'#98a2b3',''],['Professional',n.prof,'#0069e8','+'],['Professional Plus',n.plus,'#7954b3','+']];
+  $('#stack').setAttribute('aria-label',parts.map(p=>`${p[1]} ${p[0]}`).join(', '));
+  $('#stack').innerHTML=parts.map(p=>`<span style="width:${pct(p[1])}%;background:${p[2]}"></span>`).join('');
+  $('#legend').innerHTML=parts.map(p=>`<span><i class="dot" style="background:${p[2]}"></i>${esc(p[0])} · ${p[3]}${num(p[1])} (${pct(p[1]).toFixed(1)}%)</span>`).join('');
+  $('#allocNote').textContent=C?`${num(n.coreAvail)} of the ${num(n.core)} core discipline tools (${num(n.prof)} Professional + ${num(n.plus)} Professional Plus) are available now.`+
+    (n.freeSoon?` ${num(n.freeSoon)} of the ${num(n.free)} General Engineering toolbox items are Coming Soon and included in Free and Review Pass.`:''):'';
+  if(!C)return;
+  const ds=[...new Set(C.map(a=>a.discipline))].sort((a,b)=>a.localeCompare(b,'en'));
+  $('#discCount').textContent=`${ds.length} disciplines · Tool ID directory`;
+  $('#disciplineRows').innerHTML=ds.map(d=>{
+    const t=C.filter(a=>a.discipline===d),tot=t.length,free=t.filter(a=>a.tier==='Free').length,prof=t.filter(a=>a.tier==='Professional').length;
+    const px=(t[0]&&t[0].id.split('-')[0])||'',share=free?100:tot?prof/tot*100:0;
+    return `<div class="drow"><b><span class="px">${esc(px)}</span>${esc(d)}</b><span>${free?`${free}/${tot} Free · 100%`:`${prof}/${tot} Prof (${share.toFixed(1)}%) · ${tot} Pro+`}</span><div class="bar"><span class="${free?'freebar':''}" style="width:${share}%"></span></div></div>`;
+  }).join('');
+}
+
+// ---- Feature comparison (columns: Free, Review Pass, Professional, Professional Plus; 1 = included, 0 = not).
+const FEATURES={
+  'Education & PRC board review':[['PRC exam calendar and trends',1,1,1,1],['Engineering school directory',1,1,1,1],['Exam reminders',1,1,1,1],['Learning roadmaps',1,1,1,1],['Basic learning modules',1,1,1,1],['Timed PRC mock board exams','Sample','Unlimited','Unlimited','Unlimited'],['Smart study planner & countdown tracker',0,1,1,1],['Worked solutions, formulas & memory tricks','Limited','Full','Full','Full'],['Weak-topic performance analytics',0,1,1,1],['Advanced learning modules',0,1,1,1],['Practical exercises','Limited','Full','Full','Full'],['Premium training discount','—','5%','10%','20%'],['Mentorship',0,0,1,1],['Premium templates',0,'Study','Limited',1]],
+  'Cost & Estimate':[['Basic construction estimating',1,1,1,1],['Philippine material cost database','Basic','Basic','Full','Full'],['Regional material pricing',0,0,1,1],['Labor productivity database','Limited','Limited','Full','Full'],['Sample project estimates',1,1,1,1],['Saved estimates','2','5','25','Fair use'],['Detailed BOQ and material takeoff','Limited','Limited','Full','Full'],['Equipment cost estimation',0,0,1,1],['Custom material database',0,0,1,1],['Contractor quotations',0,0,1,1],['Progress billing',0,0,0,1],['Cost comparison and markup analysis',0,0,0,1],['Company-branded quotations',0,0,0,1]],
+  'Community & professional networking':[['Professional profile',1,1,1,1],['Community feed and forums',1,1,1,1],['Engineering groups',1,1,1,1],['Connections and articles',1,1,1,1],['Arcana achievement badges',1,1,1,1],['Project portfolio','Basic','Basic','Full','Full'],['Profile analytics',0,0,1,1],['Advanced member search',0,0,1,1],['Premium membership badge',0,'Review Pass',1,1]],
+  'Messaging & collaboration':[['Private and group messaging',1,1,1,1],['Online status and read receipts',1,1,1,1],['Typing and message notifications',1,1,1,1],['Recorded voice messages',1,1,1,1],['Image and document sharing',1,1,1,1],['Max. attachment size','10 MB','25 MB','50 MB','100 MB'],['Max. private group size','10','25','50','100'],['Message search','Basic','Basic','Advanced','Advanced'],['Pinned and saved messages',1,1,1,1],['Message export',0,0,1,1],['Scheduled messages',0,0,0,1],['InMail to non-connections / month','—','—','10','50'],['Private project channels',0,0,0,1]],
+  'Careers & recruitment':[['Job search and applications',1,1,1,1],['CV Builder','Basic','Basic','Full','Full'],['Job alerts','Basic','Basic','Advanced','Advanced'],['Profile visibility enhancement',0,0,1,1],['Career analytics',0,0,0,1]],
+  'Storage, security & support':[['User accounts','1','1','1','1'],['Cloud storage','250 MB','2 GB','5 GB','20 GB'],['Project workspaces','1','3','10','50'],['Web, Android and iOS access',1,1,1,1],['Cloud synchronization',1,1,1,1],['Two-factor authentication',1,1,1,1],['Automated backup and data export',1,1,1,1],['Advertising','Yes','None','None','None'],['Support','Community','Community','Standard','Priority']],
+};
+function toolRows(n){
+  const s=num(n.free),pro=num(n.free+n.prof),all=num(n.total),pa=n.profAvail!=null?num(n.profAvail):num(n.prof),ca=n.coreAvail!=null?num(n.coreAvail):num(n.core);
+  return [['Total catalog engineering tools',s,s,pro,all],['Available now (core discipline tools)','0','0',pa,ca],
+    ...(n.freeSoon?[['Coming soon (General Engineering toolbox)',num(n.freeSoon),num(n.freeSoon),num(n.freeSoon),num(n.freeSoon)]]:[]),
+    [`Core discipline coverage (${n.coreDisc} disciplines)`,'—','—',`~20% (${num(n.prof)})`,`100% (${num(n.core)})`],[`General Engineering toolbox (${num(n.free)} apps)`,1,1,1,1],
+    ['Core engineering design calculators',0,0,`Selected (${num(n.prof)})`,`Full (${num(n.core)})`],['Specialized design and simulation',0,0,'Selected','Full'],['Methodology and standards references',1,1,1,1],
+    ['Saved calculations','5','25','100','Fair use'],['Calculation history','7 days','90 days','1 year','Full'],['PDF reports','Watermarked','Study sheets','Standard','Custom'],['Excel export',0,0,1,1],
+    ['Batch calculations',0,0,0,1],['Custom report templates',0,0,0,1],['Company logo in reports',0,0,0,1],['Revision tracking',0,0,0,1],['Engineering AI assistance',0,'Study Q&A','Limited','Extended']];
+}
+const cell=v=>v===1?'<span class="tick" aria-label="Included">✓</span>':v===0||v==='—'?'<span class="dash" aria-label="Not included">—</span>':esc(v);
+let openSections=null;
+function renderCompare(){
+  const box=$('#comparison');
+  if(openSections===null)openSections=new Set(['Engineering tools']);
+  else openSections=new Set([...box.querySelectorAll('details')].filter(d=>d.open).map(d=>d.dataset.name));
+  const groups=[['Engineering tools',toolRows(counts())],...Object.entries(FEATURES)];
+  box.innerHTML=groups.map(([name,rows])=>`<details data-name="${esc(name)}"${openSections.has(name)?' open':''}><summary>${esc(name)}</summary><div class="scroll"><table class="matrix"><thead><tr><th scope="col">Feature</th>${P.plans.map(p=>`<th scope="col">${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td>${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`).join('');
+  box.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',toggleLabel));toggleLabel();
+}
+function toggleLabel(){const s=[...document.querySelectorAll('#comparison details')];$('#toggleCompare').textContent=s.length&&s.every(d=>d.open)?'Collapse all sections':'Expand all sections'}
+
+// ---- FAQ (prices from the server).
+function renderFaq(){
+  const n=counts(),pl=k=>P.plans.find(p=>p.key===k)||{month:0,year:0},rp=pl('review_pass'),open=$('#faqList').querySelector('details[open]');
+  const openIdx=open?[...$('#faqList').querySelectorAll('details')].indexOf(open):0;
+  const items=[
+    ['What is included in Review Pass?',`Review Pass (${peso(rp.month)}/month or ${peso(rp.year)}/year) is built for undergraduate engineering students and PRC board exam reviewees. It includes all ${num(n.free)} General Engineering toolbox apps, unlimited timed mock board exams, a smart study planner with countdown tracking, worked solutions with formula sheets and memory tricks, weak-topic analytics, 2 GB cloud storage, and an ad-free experience. No university email is required.`],
+    ['Which engineering apps are included in Free, Professional, and Professional Plus?',`Free and Review Pass include the full ${num(n.free)}-tool General Engineering toolbox${n.freeSoon?' (currently Coming Soon)':''}. Professional adds ${num(n.prof)} core discipline picks (~20% of every one of the ${n.coreDisc} core disciplines) for ${num(n.free+n.prof)} total tools. Professional Plus unlocks all ${num(n.core)} core discipline tools plus the ${num(n.free)} General Engineering tools (${num(n.total)} total).`],
+    ['What does annual billing include?','Annual billing provides twelve months of access for the price of ten. The yearly amount is paid once; a monthly equivalent is shown for comparison.'],
+    ['How do I pay, and does my plan renew?','Choose a plan and pay on PayMongo’s secure checkout with GCash, Maya, QR Ph or card. Plans are prepaid for one month or one year and do not renew by themselves; your end date is shown on this page. Paying again adds the time to your plan.'],
+    ['Can I change to a higher plan?','Yes. A higher plan starts on the day you pay, and the time left on your current plan is added to it at its value, so you keep what you paid for.'],
+    ['Can I use the same membership on mobile?','Yes. One account works on the website and in the InhinyeroPH Android app, with the same plan. Plans cannot be bought inside the app: choose them here on the website.'],
+    ['Does messaging include live calling?','No. Messaging covers private and group text messages, file sharing and recorded voice messages. Live voice and video calls are not included.'],
+  ];
+  $('#faqList').innerHTML=items.map(([q,a],i)=>`<details${i===openIdx?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+}
+
+// ---- Catalogue: every tool, searchable.
+let page=1;const SIZE=25;
+function renderCatalog(){
+  if(!C)return;
+  const q=$('#search').value.trim().toLowerCase(),d=$('#discipline').value,t=$('#tier').value,s=$('#status').value;
+  const f=C.filter(a=>(!d||a.discipline===d)&&(!t||a.tier===t)&&(!s||a.status===s)&&(!q||[a.id,a.name,a.discipline,a.category,a.ref].join(' ').toLowerCase().includes(q)));
+  const pages=Math.max(1,Math.ceil(f.length/SIZE));page=Math.min(Math.max(page,1),pages);const start=(page-1)*SIZE;
+  $('#catalogRows').innerHTML=f.slice(start,start+SIZE).map(a=>`<tr><td><span class="tid">${esc(a.id)}</span>${esc(a.name)}<div class="note">${esc(a.category)}</div></td><td>${esc(a.discipline)}</td><td><span style="color:${TIER_COLORS[a.tier]||'#152236'};font-weight:650">${esc(a.tier)}</span></td><td><span class="status ${a.status==='Available'?'available':'soon'}">${esc(a.status)}</span></td></tr>`).join('')||'<tr><td colspan="4" class="center" style="padding:30px">No tools match these filters.</td></tr>';
+  $('#resultCount').textContent=f.length?`${start+1}–${Math.min(start+SIZE,f.length)} of ${num(f.length)} tools`:'0 tools';
+  $('#pageNo').textContent=`${page} / ${pages}`;$('#prev').disabled=page<=1;$('#next').disabled=page>=pages;
+}
+async function loadCatalog(){
+  try{
+    const r=await fetch('/plans-catalog.json',{cache:'no-cache'});if(!r.ok)throw Error(r.status);
+    C=await r.json();
+    const ds=[...new Set(C.map(a=>a.discipline))].sort((a,b)=>a.localeCompare(b,'en'));
+    $('#discipline').innerHTML=`<option value="">All disciplines (${ds.length})</option>`+ds.map(d=>`<option value="${esc(d)}">${esc(d)} (${C.filter(a=>a.discipline===d).length})</option>`).join('');
+    $('#catText').textContent=`Search all ${num(C.length)} tools in the catalogue by name, Tool ID, discipline, or standard.`;
+    render();renderCatalog();
+  }catch(_){$('#catalogRows').innerHTML='<tr><td colspan="4" class="center" style="padding:30px">The catalogue could not load. Please try again later.</td></tr>'}
+}
+
+// ---- Account and payment.
 async function api(method,path,body){
   const r=await fetch(path,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
   let d={};try{d=await r.json()}catch(_){}
   if(!r.ok)throw Object.assign(new Error(d.error||('Request failed ('+r.status+')')),{status:r.status});
   return d;
 }
-function note(kind,html){const n=document.createElement('div');n.className='note '+kind;n.innerHTML=html;$('#notes').appendChild(n);return n}
-function cur(){return (ME&&ME.plan)||(P&&P.plan)||{key:'free',name:'Free',expires:0}}
-function render(){
-  if(!P)return;
-  const c=cur(),rank=k=>(P.plans.find(p=>p.key===k)||{}).rank||0;
-  const paid=P.plans.filter(p=>p.rank>0);
-  const m=paid[0];$('#save').textContent=m&&m.month*12>m.year?`${Math.round((1-m.year/(m.month*12))*100)}% off`:'';
-  document.querySelectorAll('[data-period]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.period===period)));
-  $('#mine').innerHTML=signedIn?`<div class="card mine"><span>Your plan</span><b>${esc(c.name)}</b>${c.key!=='free'?`<span>until ${esc(day(c.expires))}</span>`:'<span>Choose a plan below to open more tools.</span>'}</div>`:'';
-  $('#plans').innerHTML=P.plans.map(p=>{
-    const mine=signedIn&&p.key===c.key,price=p[period];
-    let btn;
-    if(p.rank===0)btn=mine?'<button class="btn ghost" disabled>Your plan</button>':'<button class="btn ghost" disabled>Free for everyone</button>';
-    else if(!signedIn)btn=`<button class="btn" data-signin>Sign in to choose</button>`;
-    else if(!P.ready)btn='<button class="btn" disabled>Coming soon</button>';
-    else if(inApp)btn=mine?'<button class="btn ghost" disabled>Your plan</button>':'<button class="btn ghost" disabled>Not available in the app</button>';
-    else if(rank(c.key)>p.rank)btn='<button class="btn ghost" disabled>Included in your plan</button>';
-    else btn=`<button class="btn${mine?' ghost':''}" data-buy="${esc(p.key)}">${mine?'Add '+(period==='year'?'1 year':'1 month'):'Choose '+esc(p.name)}</button>`;
-    return `<section class="card plan${mine?' current':''}" aria-label="${esc(p.name)} plan">${mine?'<span class="badge">Your plan</span>':''}
-      <h2>${esc(p.name)}</h2>
-      <div class="price">${p.rank===0?'₱0':peso(price)}<small>${p.rank===0?'':period==='year'?' / year':' / month'}</small></div>
-      <div class="per">${p.rank>0&&period==='year'&&p.month*12>p.year?`${peso(Math.round(p.year/12))} a month · save ${peso(p.month*12-p.year)}`:p.rank>0?'Pay monthly, no renewals':'Always free'}</div>
-      <ul>${(PERKS[p.key]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}<li>${p.tools} of ${P.plans[P.plans.length-1].tools} planned tools, as they are released</li></ul>
-      <div class="go">${btn}</div></section>`;
-  }).join('');
-  renderHistory();
-}
-function renderHistory(){
-  const h=(ME&&ME.history)||[];
-  $('#history').innerHTML=h.length?`<h3>Your payments</h3><div class="card"><table><thead><tr><th>Date</th><th>Plan</th><th class="hide-sm">Paid with</th><th>Amount</th><th>Status</th></tr></thead><tbody>${h.map(x=>`<tr>
-    <td>${esc(day(x.paid||x.created))}</td>
-    <td>${esc(x.name)}<br><small style="color:var(--muted)">${x.status==='revoked'?'Ended':x.period==='days'?x.days+' days':x.period==='year'?'1 year':'1 month'}${x.ends&&x.status!=='revoked'?' · until '+esc(day(x.ends)):''}</small></td>
-    <td class="hide-sm">${esc(METHOD[x.method]||x.method||'—')}</td>
-    <td>${x.amount?esc(peso(x.amount)):'—'}</td>
-    <td><span class="tag ${esc(x.status)}">${x.status==='pending'?'Not completed':x.status==='paid'?'Paid':x.status==='granted'?'Given':x.status==='revoked'?'Ended':esc(x.status)}</span></td></tr>`).join('')}</tbody></table></div>`:'';
-}
 async function buy(key,btn){
   if(busy)return;busy=true;const label=btn.textContent;btn.disabled=true;btn.textContent='Opening PayMongo…';
   try{
     const d=await api('POST','/api/billing/checkout',{plan:key,period});
     top.href=d.url;   // PayMongo's checkout page; it comes back to /plans
-  }catch(e){note('err',esc(e.message));btn.disabled=false;btn.textContent=label;busy=false}
+  }catch(e){msg('err',esc(e.message));btn.disabled=false;btn.textContent=label;busy=false}
 }
 async function loadMe(){
   ME=await api('GET','/api/billing/me');
-  if(ME.activated)note('ok',`<b>Thank you! Your ${esc(ME.activated.name)} plan is on</b> until ${esc(day(ME.plan.expires))}.`);
+  if(ME.activated)msg('ok',`<b>Thank you! Your ${esc(ME.activated.name)} plan is on</b> until ${esc(day(ME.plan.expires))}.`);
   try{const A=window.top.IPH_ACCOUNT,o=A&&A.user&&A.user.plan;if(A&&A.setPlan&&(!o||o.key!==ME.plan.key||o.expires!==ME.plan.expires))A.setPlan(ME.plan)}catch(_){}
   render();
   return ME;
 }
 async function start(){
+  loadCatalog();
   try{
     P=await api('GET','/api/billing/plans');
+    P.plans.sort((a,b)=>a.rank-b.rank);
     signedIn=!!P.plan;
-    if(P.mode==='test')note('test','<b>Test mode.</b> Payments use PayMongo’s test environment: no real money is charged.');
-    if(!P.ready)note('info','Payments open soon. You can see the plans and prices now.');
-    else if(inApp)note('info','Plans cannot be bought in the app.');
+    if(P.mode==='test')msg('test','<b>Test mode.</b> Payments use PayMongo’s test environment: no real money is charged.');
+    if(!P.ready)msg('info','Payments open soon. You can see the plans and prices now.');
+    else if(inApp)msg('info','Plans cannot be bought in the app.');
     render();
     if(!signedIn)return;
     await loadMe();
@@ -177,22 +422,31 @@ async function start(){
     if(/[?&]paid=1/.test(top.search)&&!ME.activated){
       const recent=()=>ME.history.find(x=>x.status==='paid'&&Date.now()-x.paid<15*60e3);
       if(!recent()&&ME.history.some(x=>x.status==='pending')){
-        const wait=note('info','Confirming your payment with PayMongo…');
+        const wait=msg('info','Confirming your payment with PayMongo…');
         for(let i=0;i<10&&!ME.activated&&!recent();i++){await new Promise(r=>setTimeout(r,3000));await loadMe()}
         wait.remove();
       }
       const r=recent();
-      if(r&&!ME.activated)note('ok',`<b>Thank you! Your ${esc(r.name)} plan is on</b> until ${esc(day(ME.plan.expires))}.`);
-      else if(!ME.activated)note('info','We have not received the payment yet. If you paid, it will show here within a few minutes. If not, you can choose a plan again.');
+      if(r&&!ME.activated)msg('ok',`<b>Thank you! Your ${esc(r.name)} plan is on</b> until ${esc(day(ME.plan.expires))}.`);
+      else if(!ME.activated)msg('info','We have not received the payment yet. If you paid, it will show here within a few minutes. If not, you can choose a plan again.');
     }
     try{if(/[?&]paid=1/.test(top.search)&&window.top.history)window.top.history.replaceState(window.top.history.state,'',top.origin+'/plans')   /* a full address: route.js leaves it as it is */}catch(_){}
-  }catch(e){$('#plans').innerHTML=`<p class="load">${esc(e.message)}</p>`}
+  }catch(e){$('#planCards').innerHTML=`<p class="load">${esc(e.message)}</p>`}
 }
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-period]');if(p){period=p.dataset.period;render();return}
   const b=e.target.closest('[data-buy]');if(b){buy(b.dataset.buy,b);return}
-  if(e.target.closest('[data-signin]'))top.href='/';   // the site's sign-in page
+  if(e.target.closest('[data-signin]')){top.href='/';return}   // the site's sign-in page
+  // Section links scroll inside this page (also when it is a frame in the site).
+  const a=e.target.closest('a[href^="#"]');if(a){const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}}
 });
+$('#toggleCompare').addEventListener('click',()=>{const s=[...document.querySelectorAll('#comparison details')],open=!s.every(d=>d.open);s.forEach(d=>d.open=open);toggleLabel()});
+['search','discipline','tier','status'].forEach(id=>$('#'+id).addEventListener(id==='search'?'input':'change',()=>{page=1;renderCatalog()}));
+$('#prev').addEventListener('click',()=>{page--;renderCatalog()});$('#next').addEventListener('click',()=>{page++;renderCatalog()});
+let printState=[];
+$('#print').addEventListener('click',()=>window.print());
+addEventListener('beforeprint',()=>{const s=[...document.querySelectorAll('#comparison details')];printState=s.map(d=>d.open);s.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{document.querySelectorAll('#comparison details').forEach((d,i)=>d.open=printState[i])});
 start();
 })();
 </script>
