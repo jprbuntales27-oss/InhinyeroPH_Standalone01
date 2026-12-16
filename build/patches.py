@@ -3185,3 +3185,9 @@ MAIN_PATCHES += [
      '#calculators .iph-plan-tag.is-professional_plus{background:#f1e9ff;color:#6a32c9}'
      '</style></head>'),
 ]
+
+# Footer: the site's creator, linked, right after "© 2026 InhinyeroPH" (opens in a new tab).
+MAIN_PATCHES += [
+    ('<span>© <span id="currentYear">2026</span> InhinyeroPH · Created for Filipino Engineers Worldwide.',
+     '<span>© <span id="currentYear">2026</span> InhinyeroPH · Created by <a href="https://thryvoprints.cc" target="_blank" rel="noopener" title="thryvoprints.cc, creator of InhinyeroPH">thryvoprints.cc</a> · Created for Filipino Engineers Worldwide.'),
+]
