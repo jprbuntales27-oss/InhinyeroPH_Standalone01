@@ -2047,7 +2047,7 @@ async function chatRoute(req, env, path, method) {
 const DM_PAGE = 40;
 // The member is in thread t: one of the pair, or a member of the group. Bind the member's id as ?1.
 const DM_MINE = '(t.user_a = ?1 OR t.user_b = ?1 OR t.id IN (SELECT thread_id FROM dm_members WHERE user_id = ?1))';
-const DM_GROUP_MAX = 50;
+const DM_GROUP_MAX = 100;   // the most for any plan; each group's own limit: groupMax
 const DM_PIN_MAX = 10; // pinned chats per member
 const DM_MEMBER = 'id, username, role, profile, created_at, google_sub';
 
@@ -2408,7 +2408,9 @@ async function dmRoute(req, env, url, path, method) {
     needName(user);
     const b = await readJson(req);
     const name = String(b.name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
-    const names = dmNames(b.members).filter(n => n !== user.username).slice(0, DM_GROUP_MAX - 1);
+    const max = limitsFor(user).groupSize, all = dmNames(b.members).filter(n => n !== user.username);
+    if (all.length > max - 1) fail(403, `Your ${PLANS[planOf(user).key].name} plan allows groups of up to ${max} people. Choose fewer people, or upgrade your plan for larger groups.`);
+    const names = all.slice(0, max - 1);
     if (names.length < 2) fail(400, 'Choose at least two of your connections for a group chat.');
     const people = await dmConnectionsByName(env, user, names);
     if (people.length < 2) fail(400, 'You can add only your connections to a group chat.');
@@ -2444,10 +2446,16 @@ async function dmRoute(req, env, url, path, method) {
     const before = await dmGroupView(env, t);
     if (before.admin !== user.id && !t.members_can_add) fail(403, 'Only the group admin can add people to this group.');
     const inGroup = new Set(before.members.map(p => p.username));
-    const names = dmNames((await readJson(req)).members).filter(n => !inGroup.has(n)).slice(0, Math.max(0, DM_GROUP_MAX - before.members.length));
+    // The group's size limit comes from its admin's plan.
+    const owner = before.admin === user.id ? user : await userById(env, before.admin);
+    const max = limitsFor(owner).groupSize, room = Math.max(0, max - before.members.length);
+    const wanted = dmNames((await readJson(req)).members).filter(n => !inGroup.has(n));
+    if (wanted.length > room) fail(403, room ? `This group can take ${room} more ${room === 1 ? 'person' : 'people'} (up to ${max} on the group admin’s plan).`
+      : `This group is full (${max} people on the group admin’s plan).`);
+    const names = wanted;
     // Each member adds from their own connections.
     const people = await dmConnectionsByName(env, user, names);
-    if (!people.length) fail(400, before.members.length >= DM_GROUP_MAX ? 'This group is full (50 people).' : 'Choose people from your connections to add.');
+    if (!people.length) fail(400, 'Choose people from your connections to add.');
     const now = Date.now(), id = newId('n');
     const who = people.map(p => publicMember(p).name || '@' + p.username);
     const body = clip('added ' + (who.length <= 3 ? who.join(', ').replace(/, ([^,]*)$/, ' and $1') : `${who.slice(0, 2).join(', ')} and ${who.length - 2} others`), 300);
@@ -3121,6 +3129,34 @@ const DM_VOICE_TYPES = {
   'audio/mp4': b => b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70,
   'audio/ogg': b => b[0] === 0x4f && b[1] === 0x67 && b[2] === 0x67 && b[3] === 0x53,
 };
+// Reads the first bytes of an upload (to check its type) and passes the whole body on to R2 as a stream, so a large
+// file (up to 100 MB on Professional Plus) is never held in the Worker's memory. Browsers send Content-Length for files.
+async function uploadStream(req, max, tooBig) {
+  const size = Number(req.headers.get('Content-Length') || 0);
+  if (!size || !req.body) fail(411, 'The upload has no length. Please try again.');
+  if (size > max) fail(413, tooBig);
+  const reader = req.body.getReader(), parts = [];
+  let got = 0;
+  while (got < 8192) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; }
+  const head = new Uint8Array(got);
+  let at = 0;
+  for (const p of parts) { head.set(p, at); at += p.length; }
+  const { readable, writable } = new FixedLengthStream(size);
+  const put = async (bucket, key, opts) => {
+    const w = writable.getWriter();
+    const pump = (async () => {
+      try { await w.write(head); for (;;) { const { done, value } = await reader.read(); if (done) break; await w.write(value); } await w.close(); }
+      catch (e) { await w.abort(e).catch(() => {}); throw e; }
+    })();
+    try { await Promise.all([bucket.put(key, readable, opts), pump]); }
+    catch (e) { await bucket.delete(key).catch(() => {}); fail(400, 'The upload did not finish. Please try again.'); }
+  };
+  return { head, size, put };
+}
+const mbText = n => Math.round(n / 1048576) + ' MB';
+const tooBigText = (what, user) => `That ${what} is larger than ${mbText(attachMax(user))}, the limit on your ${PLANS[planOf(user).key].name} plan.`
+  + (planOf(user).key === 'professional_plus' || (user && user.role === 'admin') ? '' : ' Upgrade your plan to send larger files.');
+
 async function dmMediaUpload(req, env, url, user) {
   needName(user);
   if (!env.MEDIA) fail(503, 'Photo and video sending is not available right now.');
@@ -3128,23 +3164,23 @@ async function dmMediaUpload(req, env, url, user) {
   if (kind === 'file') return dmFileUpload(req, env, url, user);
   const mime = String(req.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
   const types = kind === 'video' ? FEED_VIDEO_TYPES : kind === 'voice' ? DM_VOICE_TYPES : FEED_PHOTO_TYPES;
-  const max = kind === 'video' ? FEED_VIDEO_MAX : kind === 'voice' ? DM_VOICE_MAX : FEED_PHOTO_MAX;
-  const tooBig = kind === 'video' ? 'That video is larger than 50 MB.' : kind === 'voice' ? 'That voice message is too long.' : 'That photo is too large.';
+  // Videos follow the plan's attachment limit (Messages only; Feed videos stay at FEED_VIDEO_MAX).
+  const max = kind === 'video' ? attachMax(user) : kind === 'voice' ? DM_VOICE_MAX : FEED_PHOTO_MAX;
+  const tooBig = kind === 'video' ? tooBigText('video', user) : kind === 'voice' ? 'That voice message is too long.' : 'That photo is too large.';
   const wrongType = kind === 'video' ? 'Videos must be MP4, WebM or MOV.' : kind === 'voice' ? 'That recording format is not supported.' : 'Photos must be JPG, PNG or WebP.';
   if (!Object.hasOwn(types, mime)) fail(415, wrongType);
   if (Number(req.headers.get('Content-Length') || 0) > max) fail(413, tooBig);
   const limited = 'You have sent a lot of photos and videos recently. Please wait a while before sending another.';
   await throttle(env, [[`dm-media:${user.id}`, 40, 3600000, limited], [`dm-media-day:${user.id}`, 150, DAY, limited]]);
-  const bytes = new Uint8Array(await req.arrayBuffer());
-  if (bytes.length < 16) fail(400, 'The file is empty.');
-  if (bytes.length > max) fail(413, tooBig);
+  const up = await uploadStream(req, max, tooBig), bytes = up.head;
+  if (up.size < 16 || bytes.length < 16) fail(400, 'The file is empty.');
   if (!types[mime](bytes)) fail(415, kind === 'video' ? 'That file is not an MP4, WebM or MOV video.' : kind === 'voice' ? 'That file is not a voice recording.' : 'That file is not a JPG, PNG or WebP photo.');
   await note(env, `dm-media:${user.id}`);
   await note(env, `dm-media-day:${user.id}`);
   const q = url.searchParams, dim = v => Math.min(10000, Math.max(1, Math.round(Number(v) || 0)));
   const w = dim(q.get('w')), h = dim(q.get('h')), duration = kind === 'photo' ? 0 : Math.max(0, Math.min(36000, Number(q.get('d')) || 0));
   const id = newId('a'), now = Date.now();
-  await env.MEDIA.put(`dm/${id}`, bytes, { httpMetadata: { contentType: mime } });
+  await up.put(env.MEDIA, `dm/${id}`, { httpMetadata: { contentType: mime } });
   // Files attached but never sent are removed after a day (file and row).
   const stale = await env.DB.prepare('SELECT id FROM dm_media WHERE owner_id = ? AND message_id IS NULL AND created_at < ?').bind(user.id, now - DAY).all();
   if (stale.results.length) {
@@ -3152,13 +3188,12 @@ async function dmMediaUpload(req, env, url, user) {
     await env.DB.prepare(`DELETE FROM dm_media WHERE id IN (${stale.results.map(() => '?').join(',')})`).bind(...stale.results.map(r => r.id)).run();
   }
   await env.DB.prepare('INSERT INTO dm_media (id, owner_id, message_id, kind, mime, width, height, duration, bytes, created_at) VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?, ?)')
-    .bind(id, user.id, kind, mime, w, h, duration, bytes.length, now).run();
+    .bind(id, user.id, kind, mime, w, h, duration, up.size, now).run();
   return json({ id, kind, w, h });
 }
 
 // Files sent in Messages: documents and drawings engineers share. The type comes from the file's extension (never from
 // the browser), and the first bytes must match it. Files are always served as downloads, with no script allowed.
-const DM_FILE_MAX = 25 * 1024 * 1024;
 const isZip = b => b[0] === 0x50 && b[1] === 0x4b && (b[2] === 3 || b[2] === 5 || b[2] === 7);
 const isOle = b => b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0;
 const isPlain = b => !b.subarray(0, 8192).includes(0);
@@ -3180,20 +3215,21 @@ async function dmFileUpload(req, env, url, user) {
   const ext = (name.match(/\.([a-z0-9]{2,5})$/i) || [])[1];
   const type = ext && DM_FILE_TYPES[ext.toLowerCase()];
   if (!type) fail(415, 'You can send PDF, Word, Excel, PowerPoint, text, CSV, ZIP, DWG, DXF or APK files.');
-  if (Number(req.headers.get('Content-Length') || 0) > DM_FILE_MAX) fail(413, 'That file is larger than 25 MB.');
+  // The plan's attachment limit (PLAN_LIMITS).
+  const max = attachMax(user), tooBig = tooBigText('file', user);
+  if (Number(req.headers.get('Content-Length') || 0) > max) fail(413, tooBig);
   const limited = 'You have sent a lot of files recently. Please wait a while before sending another.';
   await throttle(env, [[`dm-media:${user.id}`, 40, 3600000, limited], [`dm-media-day:${user.id}`, 150, DAY, limited]]);
-  const bytes = new Uint8Array(await req.arrayBuffer());
+  const up = await uploadStream(req, max, tooBig), bytes = up.head;
   if (!bytes.length) fail(400, 'The file is empty.');
-  if (bytes.length > DM_FILE_MAX) fail(413, 'That file is larger than 25 MB.');
   if (!type[1](bytes)) fail(415, `That file is not a real .${ext.toLowerCase()} file.`);
   await note(env, `dm-media:${user.id}`);
   await note(env, `dm-media-day:${user.id}`);
   const id = newId('a'), now = Date.now();
-  await env.MEDIA.put(`dm/${id}`, bytes, { httpMetadata: { contentType: type[0] } });
+  await up.put(env.MEDIA, `dm/${id}`, { httpMetadata: { contentType: type[0] } });
   await env.DB.prepare("INSERT INTO dm_media (id, owner_id, message_id, kind, mime, width, height, duration, bytes, created_at, name) VALUES (?, ?, NULL, 'file', ?, 0, 0, 0, ?, ?, ?)")
-    .bind(id, user.id, type[0], bytes.length, now, name).run();
-  return json({ id, kind: 'file', name, size: bytes.length });
+    .bind(id, user.id, type[0], up.size, now, name).run();
+  return json({ id, kind: 'file', name, size: up.size });
 }
 
 // Streams a file from R2, with byte ranges so video players can seek.
@@ -4713,6 +4749,19 @@ const PLANS = {
   professional_plus: { name: 'Professional Plus', rank: 3, month: 49900, year: 499000 },
 };
 const PAID_PLANS = Object.keys(PLANS).filter(k => PLANS[k].rank > 0);
+// What each plan allows besides engineering tools, as the Plans page (build/static/pricing.html) lists it. The site gets
+// these with the member's plan (planView), so the browser can say the limit before an upload; the server checks again.
+//   attachMB:  largest file or video sent in Messages
+//   groupSize: most people in a group chat, by the plan of the group's admin
+//   review:    PRC board review ('sample': starter mock exam and one worked solution; 'full': study planner, progress
+//              tracking, own question banks and every worked solution)
+const PLAN_LIMITS = {
+  free:              { attachMB: 10,  groupSize: 10,  review: 'sample' },
+  review_pass:       { attachMB: 25,  groupSize: 25,  review: 'full' },
+  professional:      { attachMB: 50,  groupSize: 50,  review: 'full' },
+  professional_plus: { attachMB: 100, groupSize: 100, review: 'full' },
+};
+const GROUP_SIZE_MAX = 100;   // the largest groupSize above
 const PAYMONGO_METHODS = 'qrph,gcash,paymaya,card,grab_pay';
 const PENDING_CHECK_MS = 2 * DAY;     // unpaid checkouts older than this are no longer checked with PayMongo
 
@@ -4721,7 +4770,10 @@ function planOf(user) {
   if (user && user.sub_plan && PLANS[user.sub_plan] && user.sub_expires > Date.now()) return { key: user.sub_plan, expires: user.sub_expires };
   return { key: 'free', expires: 0 };
 }
-const planView = user => { const p = planOf(user); return { key: p.key, name: PLANS[p.key].name, expires: p.expires }; };
+// Admins get the highest limits, as they may open every tool (to check the site).
+const limitsFor = user => PLAN_LIMITS[user && user.role === 'admin' ? 'professional_plus' : planOf(user).key];
+const planView = user => { const p = planOf(user); return { key: p.key, name: PLANS[p.key].name, expires: p.expires, limits: limitsFor(user) }; };
+const attachMax = user => limitsFor(user).attachMB * 1024 * 1024;
 // The lowest plan that opens a tool (from the sheet), or null for a Tool ID the sheet does not have.
 const toolNeed = id => (Object.prototype.hasOwnProperty.call(TOOL_PLANS, id) ? TOOL_PLANS[id] : null);
 // May this member open this tool? Admins may open every tool (to check them); signed-out visitors only Free tools.
@@ -4844,7 +4896,7 @@ async function billingMe(env, user) {
       WHERE user_id = ? AND (status <> 'pending' OR created_at > ?) ORDER BY created_at DESC LIMIT 30`).bind(user.id, Date.now() - PENDING_CHECK_MS),
   ]);
   const s = sub.results[0];
-  const plan = planView({ sub_plan: s && s.plan, sub_expires: s && s.expires_at });
+  const plan = planView({ sub_plan: s && s.plan, sub_expires: s && s.expires_at, role: user.role });
   return json({
     plan, activated, ready: !!env.PAYMONGO_SECRET_KEY, mode: pmMode(env),
     history: hist.results.map(h => ({ id: h.id, plan: h.plan, name: (PLANS[h.plan] || {}).name || h.plan, period: h.period, days: h.days, amount: h.amount,

@@ -3186,6 +3186,44 @@ MAIN_PATCHES += [
      '</style></head>'),
 ]
 
+# ---------------- PRC board review by plan (PLAN_LIMITS in src/worker.js, review: 'sample' or 'full'). Free members get
+# the starter mock exam, flashcards, notes, quick review and one worked solution; Review Pass and higher plans add the
+# study planner, progress tracking, their own question banks and every worked solution. Admins count as 'full'.
+_REVIEW_PLAN = r"""function iphReviewFull(){const u=window.IPH_ACCOUNT&&window.IPH_ACCOUNT.user,p=u&&u.plan;return !!(p&&p.limits&&p.limits.review==='full')}
+function iphReviewUpsell(what){return '<div class="iph-review-lock"><strong>'+what+' is included in Review Pass</strong><p>Review Pass and higher plans add the study planner, progress tracking, your own question banks and every worked solution.</p><a class="btn btn-primary btn-sm" href="#plans">See plans</a></div>'}
+function initExamReview(){"""
+PATCHES += [
+    ("31", "function initExamReview(){", _REVIEW_PLAN),
+    ("31", "    panel.innerHTML=({planner:plannerPanel,timed:practicePanel,tutor:tutorPanel,progress:progressPanel,cards:flashcardPanel,quick:quickPanel})[tool]();",
+     "    document.documentElement.classList.toggle('iph-review-sample',!iphReviewFull());\n"
+     "    for(const button of tools.querySelectorAll('[data-review-tool]'))button.classList.toggle('iph-review-locked',!iphReviewFull()&&(button.dataset.reviewTool==='planner'||button.dataset.reviewTool==='progress'));\n"
+     "    panel.innerHTML=!iphReviewFull()&&tool==='planner'?heading('Study planner')+iphReviewUpsell('The study planner')"
+     ":!iphReviewFull()&&tool==='progress'?heading('Progress tracking')+iphReviewUpsell('Progress tracking')"
+     ":({planner:plannerPanel,timed:practicePanel,tutor:tutorPanel,progress:progressPanel,cards:flashcardPanel,quick:quickPanel})[tool]();"),
+    # Mock exams: Free members take the starter set; their own question bank needs Review Pass.
+    ("31", "    const own=review.bank||[],last=review.result;\n    return `${heading('Mock exams')}",
+     "    const own=iphReviewFull()?(review.bank||[]):[],last=review.result;\n    return `${heading('Mock exams')}"),
+    ("31", """      <details class="exam-details" id="examBankDetails"><summary>""",
+     """      ${iphReviewFull()?'':iphReviewUpsell('Your own question bank')}<details class="exam-details" id="examBankDetails"${iphReviewFull()?'':' hidden'}><summary>"""),
+    # Worked solutions: the first one on Free.
+    ("31", "      exam.questions.map(item=>`<details class=\"exam-details\"><summary>${safe(item.question)}</summary><p><strong>${safe(item.choices[item.answer])}</strong></p><p>${safe(item.explanation)}</p></details>`).join('');",
+     "      exam.questions.slice(0,iphReviewFull()?Infinity:1).map(item=>`<details class=\"exam-details\"><summary>${safe(item.question)}</summary><p><strong>${safe(item.choices[item.answer])}</strong></p><p>${safe(item.explanation)}</p></details>`).join('')"
+     "+(iphReviewFull()||exam.questions.length<2?'':iphReviewUpsell('Every worked solution'));"),
+    # Redraw when the plan becomes known (the account loads after this page) or changes.
+    ("31", "  tracks.innerHTML=EXAM_TRACKS.map((track,i)=>",
+     "  try{const A=window.IPH_ACCOUNT;if(A){A.onChange&&A.onChange(()=>renderPanel());A.ready&&A.ready.then(()=>renderPanel(),()=>{})}}catch(_){}\n"
+     "  tracks.innerHTML=EXAM_TRACKS.map((track,i)=>"),
+]
+MAIN_PATCHES += [
+    ('</head>', '<style id="iph-review-plan">'
+     '#exams .iph-review-lock{margin:14px 0;padding:16px 18px;border:1px solid #f3d299;border-radius:14px;background:#fffaf0}'
+     '#exams .iph-review-lock strong{display:block;font-size:15px}#exams .iph-review-lock p{margin:6px 0 12px}'
+     'html.iph-review-sample #iphExamProgressMetrics,html.iph-review-sample #iphExamProgressEmpty{display:none!important}'
+     '#exams .exam-tool.iph-review-locked strong::after{content:"Review Pass";margin-left:8px;padding:1px 8px;border-radius:999px;'
+     'background:#fff4e0;color:#9a5b00;font-size:11px;font-weight:650;vertical-align:1px}'
+     '</style></head>'),
+]
+
 # Footer: the site's creator, linked, right after "© 2026 InhinyeroPH" (opens in a new tab).
 MAIN_PATCHES += [
     ('<span>© <span id="currentYear">2026</span> InhinyeroPH · Created for Filipino Engineers Worldwide.',
