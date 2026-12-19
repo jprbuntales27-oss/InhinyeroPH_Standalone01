@@ -377,11 +377,27 @@ def main(src, out):
     (out / "index.html").write_text(recolor(html), encoding="utf-8", newline="\n")
 
     write_tools_manifest(out)
+    write_plan_catalog(out)
 
     total = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     biggest = max((f for f in out.rglob("*") if f.is_file()), key=lambda f: f.stat().st_size)
     print(f"index.html {len(html.encode()):,} bytes; {sum(1 for _ in out.rglob('*') if _.is_file())} files, {total:,} bytes total")
     print(f"largest file: {biggest.relative_to(out)} {biggest.stat().st_size:,} bytes")
+
+
+def write_plan_catalog(out):
+    """plans-catalog.json: every tool in the Master Catalog (Available and Coming Soon) with the lowest plan that opens it,
+    for the Plans page (static/pricing.html): its counts, discipline coverage and searchable catalogue."""
+    from xlsx_read import rows_with_heading
+    _, head, rows = rows_with_heading(TOOL_SHEET, "Tool ID")
+    plans = json.loads(TOOL_PLANS.read_text(encoding="utf-8"))
+    names = {"free": "Free", "review_pass": "Review Pass", "professional": "Professional", "professional_plus": "Professional Plus"}
+    data = [{"id": r["Tool ID"], "name": r.get("Tool / Calculator Name", ""), "discipline": r.get("Discipline", ""),
+             "category": r.get("Category / Site Subcategory", ""), "ref": r.get("Key Standard / Reference", ""),
+             "status": r.get("Status", ""), "tier": names.get(plans.get(r["Tool ID"], ""), "")}
+            for r in rows if r.get("Tool ID") and r["Tool ID"] in plans]
+    (out / "plans-catalog.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"plans-catalog.json: {len(data)} tools")
 
 
 def write_tools_manifest(out):

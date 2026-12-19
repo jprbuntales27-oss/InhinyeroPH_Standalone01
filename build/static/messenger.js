@@ -1,5 +1,5 @@
 /* InhinyeroPH Messenger: private one-to-one messages between connected members, in a Messenger-style panel.
-   Group chats (Engineering Circles) hold up to 50 connections. Members can message each other once they are connected (connect.js / IPH_CONNECT); the server enforces it too.
+   Group chats (Engineering Circles) hold up to 10, 25, 50 or 100 people, by the plan of the group's admin (PLAN_LIMITS in src/worker.js). Members can message each other once they are connected (connect.js / IPH_CONNECT); the server enforces it too.
    Replaces the old room-based Members Chat. Talks to /api/dm/* in the Worker (src/worker.js).
    Open it with window.IPH_MESSENGER.open() or .openWith('username'). */
 (function () {
@@ -407,7 +407,7 @@
     const kq = keepInput('.ims-to input'), kn = keepInput('.ims-gname');
     panel.innerHTML = head('New group chat', { back: true }) +
       `<div class="ims-gform"><input class="ims-gname" maxlength="60" placeholder="Group name (optional), e.g. Riyadh Electrical Engineers" aria-label="Group name" value="${esc(S.gname)}">
-        <p class="ims-note" style="margin:6px 0 0">Choose two or more of your connections. ${S.pick.size ? `<b>${S.pick.size} selected</b>` : ''}</p></div>
+        <p class="ims-note" style="margin:6px 0 0">Choose two or more of your connections. Groups on your plan hold up to ${planLimits().groupSize} people, you included. ${S.pick.size ? `<b>${S.pick.size} selected</b>` : ''}</p></div>
       <label class="ims-to"><span>Add:</span><input type="search" placeholder="Search your connections" aria-label="Search your connections" value="${esc(S.query)}" autocomplete="off"></label>
       <div class="ims-list" role="list">${peopleList()}</div>
       <p class="ims-err"${S.err ? '' : ' hidden'}>${esc(S.err)}</p>
@@ -947,14 +947,18 @@
   const quotePlain = v => String(v || '').replace(/@\[([^\]]+)\]\([^)]*\)/g, '@$1').replace(/\s+/g, ' ').trim();
   const mediaWord = k => ({ photo: 'Photo', image: 'Photo', video: 'Video', voice: 'Voice message', file: 'File' })[k] || (k ? 'Attachment' : '');
   // ---------------------------------------------------------------- files (documents and drawings)
-  const FILE_MAX = 25 * 1024 * 1024;
+  // The largest file or video the member's plan allows (PLAN_LIMITS in src/worker.js; the server checks again).
+  const planLimits = () => { const p = A && A.user && A.user.plan; return (p && p.limits) || { attachMB: 10, groupSize: 10 }; };
+  const attachMax = () => planLimits().attachMB * 1048576;
+  const tooBigMsg = (what, size) => `That ${what} is ${(size / 1048576).toFixed(0)} MB. The limit on your ${(A && A.user && A.user.plan && A.user.plan.name) || 'Free'} plan is ${planLimits().attachMB} MB`
+    + (planLimits().attachMB >= 100 ? '.' : ': upgrade your plan to send larger files.');
   const FILE_EXT = /\.(pdf|docx?|xlsx?|pptx?|txt|csv|zip|dwg|dxf|apk)$/i;
   const fileSize = n => n >= 1048576 ? (n / 1048576).toFixed(n >= 10485760 ? 0 : 1) + ' MB' : n >= 1024 ? Math.round(n / 1024) + ' KB' : (n || 0) + ' bytes';
   const fileExt = name => ((String(name || '').match(/\.([a-z0-9]{2,5})$/i) || [])[1] || 'file').toUpperCase();
   function readFile(file) {
     if (!FILE_EXT.test(file.name || '')) throw new Error('You can send photos, videos, and PDF, Word, Excel, PowerPoint, text, CSV, ZIP, DWG, DXF or APK files.');
     if (!file.size) throw new Error('That file is empty.');
-    if (file.size > FILE_MAX) throw new Error(`That file is ${(file.size / 1048576).toFixed(0)} MB. The limit is 25 MB.`);
+    if (file.size > attachMax()) throw new Error(tooBigMsg('file', file.size));
     return { kind: 'file', body: file, type: 'application/octet-stream', name: file.name, size: file.size, w: 1, h: 1, url: 'file:' + file.name + ':' + file.size + ':' + file.lastModified };
   }
   function fileHtml(m) {
@@ -1003,7 +1007,6 @@
   }
 
   // ---------------------------------------------------------------- photos and videos
-  const VIDEO_MAX = 50 * 1024 * 1024;
   const mediaUrl = m => m.local || '/api/dm/media/' + encodeURIComponent(m.id);
   const clock = sec => { sec = Math.max(0, Math.round(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
   const canSend = (t, ta) => !!t && !t.with.gone && (!!ta.value.trim() || !!(t.attach && t.attach.ready && !S.editing));
@@ -1191,7 +1194,7 @@
   async function readVideo(file) {
     const type = file.type || (/\.mov$/i.test(file.name) ? 'video/quicktime' : /\.webm$/i.test(file.name) ? 'video/webm' : 'video/mp4');
     if (!['video/mp4', 'video/webm', 'video/quicktime'].includes(type)) throw new Error('Choose an MP4, WebM or MOV video.');
-    if (file.size > VIDEO_MAX) throw new Error(`That video is ${(file.size / 1048576).toFixed(0)} MB. The limit is 50 MB: trim it or export it at a lower resolution.`);
+    if (file.size > attachMax()) throw new Error(tooBigMsg('video', file.size));
     const url = URL.createObjectURL(file), v = document.createElement('video');
     v.muted = true; v.playsInline = true; v.preload = 'metadata'; v.src = url;
     try {

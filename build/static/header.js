@@ -54,7 +54,8 @@
     tools: { title: 'Engineering tools', grid: true, items: [
       ['Engineering Tools', '#calculators', 'calc'], ['Tool Kit', '#engineeringkit', 'wrench'], ['Cost & Estimate', '#cost-estimate', 'file'],
       // Quantity Takeoff and Simulations searched the first Engineering Tools, retired for the upgraded tools.
-      ['Design Software', '#skills-training', 'spark'], ['Plans', '#plans', 'award']] },
+      // Design Software (#skills-training) hidden 2026-12-19; Skills Training under Academy still opens that page.
+      ['Plans', '#plans', 'award']] },
     learn: { title: 'Academy', items: [
       ['Learning Paths', '#learning-paths', 'learn'], ['Resources', '#learning-resources', 'folder'], ['Skills Training', '#skills-training', 'spark'], ['Tutorials', '#blog', 'book']] },
     jobs: { title: 'Career Hub', items: [
